@@ -222,6 +222,12 @@ function buildUnifiedRecords(
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
       }
+    } else if (s.id.startsWith("m5-")) {
+      const candidate = `m5-adm-${s.id.slice(3)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
     }
 
     const alsoList: LiveWireSchoolBadge[] = [];

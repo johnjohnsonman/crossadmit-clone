@@ -49,12 +49,38 @@ export async function POST(request: Request) {
 
     const body = await request.json().catch(() => ({}));
     const target = String(body?.target || "all"); // "all" | "universities" | "crossadmit" | "admissions"
+    const offset = Math.max(0, Number(body?.offset || 0) || 0);
+    const chunkLimit = Number(body?.limit || 0) > 0 ? Number(body.limit) : 0;
+
+    const sliceRows = <T,>(arr: T[]): T[] =>
+      chunkLimit > 0 ? arr.slice(offset, offset + chunkLimit) : arr;
 
     const results: Record<string, number> = {};
     const batchSize = 200;
 
     if (target === "all" || target === "universities") {
-      const uRows = getUniversities().map(toUniversityRow);
+      // Preserve any real YouTube videos already cached in Supabase ca_universities.profile.youtube
+      const { data: existingUnis } = await sb
+        .from("ca_universities")
+        .select("slug, profile");
+      const existingYtMap = new Map<string, unknown[]>();
+      for (const row of existingUnis || []) {
+        const yt = (row.profile as { youtube?: Array<{ youtubeId?: string }> } | null)?.youtube;
+        if (Array.isArray(yt) && yt.some((v) => Boolean(v?.youtubeId))) {
+          existingYtMap.set(String(row.slug), yt);
+        }
+      }
+
+      const uRows = sliceRows(
+        getUniversities().map((u) => {
+          const cachedYt = existingYtMap.get(u.slug);
+          const merged =
+            cachedYt && !(u.youtube || []).some((v) => Boolean(v.youtubeId))
+              ? { ...u, youtube: cachedYt as typeof u.youtube }
+              : u;
+          return toUniversityRow(merged);
+        })
+      );
       for (let i = 0; i < uRows.length; i += batchSize) {
         const { error } = await sb
           .from("ca_universities")
@@ -65,7 +91,7 @@ export async function POST(request: Request) {
     }
 
     if (target === "all" || target === "crossadmit") {
-      const caRows = getCrossAdmitSubmissions().map(toCrossAdmitRow);
+      const caRows = sliceRows(getCrossAdmitSubmissions().map(toCrossAdmitRow));
       for (let i = 0; i < caRows.length; i += batchSize) {
         const { error } = await sb
           .from("crossadmit_submissions")
@@ -76,7 +102,7 @@ export async function POST(request: Request) {
     }
 
     if (target === "all" || target === "admissions") {
-      const admRows = getAdmissionRecords().map(toAdmissionRow);
+      const admRows = sliceRows(getAdmissionRecords().map(toAdmissionRow));
       for (let i = 0; i < admRows.length; i += batchSize) {
         const { error } = await sb
           .from("admissions_records")

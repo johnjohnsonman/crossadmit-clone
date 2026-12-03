@@ -176,6 +176,9 @@ export async function GET(request: Request) {
       if (id.startsWith("w4-") && admIds.has(`w4-adm-${id.slice(3)}`)) {
         return `/admissions/w4-adm-${id.slice(3)}`;
       }
+      if (id.startsWith("m5-") && admIds.has(`m5-adm-${id.slice(3)}`)) {
+        return `/admissions/m5-adm-${id.slice(3)}`;
+      }
       return `/card/${id}`;
     };
 
