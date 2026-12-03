@@ -284,7 +284,7 @@ export async function checkSupabaseHealth() {
   }
   const sb = getSupabaseAdmin()!;
   const tableNames = [
-    "universities",
+    "ca_universities",
     "crossadmit_submissions",
     "admissions_records",
     "university_posts",
@@ -307,7 +307,7 @@ export async function checkSupabaseHealth() {
   }
 
   const probes: Array<[typeof tableNames[number], string]> = [
-    ["universities", "slug,region,country,country_code,name_ko,name_en,short_name,yield_rate,has_medical,official_stats,profile"],
+    ["ca_universities", "slug,region,country,country_code,name_ko,name_en,short_name,yield_rate,has_medical,official_stats,profile"],
     ["crossadmit_submissions", "id,registered_slug,registered_university,admitted_slugs,admitted_universities,year,admission_type,verified,source,review,reason_tags,specs,payload"],
     ["admissions_records", "id,university_slug,university,university_en,major,year,admission_type,status,source,also_admitted,review,likes,payload"],
     ["university_posts", "id,university_slug,board,author,title,content,tag,likes,payload"],

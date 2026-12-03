@@ -2,7 +2,8 @@
 -- Run this once in Supabase Dashboard -> SQL Editor -> New Query -> Run
 
 -- 1. Universities Catalog (410+ global universities across 48 countries)
-create table if not exists public.universities (
+-- Uses `ca_universities` so any legacy `universities` table stays untouched.
+create table if not exists public.ca_universities (
   slug text primary key,
   region text not null,
   country text not null,
@@ -17,8 +18,8 @@ create table if not exists public.universities (
   updated_at timestamptz default now()
 );
 
-create index if not exists idx_universities_region on public.universities (region);
-create index if not exists idx_universities_country_code on public.universities (country_code);
+create index if not exists idx_ca_universities_region on public.ca_universities (region);
+create index if not exists idx_ca_universities_country_code on public.ca_universities (country_code);
 
 -- 2. Cross-Admit Multi-Offer Submissions
 create table if not exists public.crossadmit_submissions (
@@ -83,13 +84,13 @@ create table if not exists public.university_posts (
 create index if not exists idx_uposts_slug_board on public.university_posts (university_slug, board, created_at desc);
 
 -- Row Level Security (Public Read, Service-Role Write via Next.js Server APIs)
-alter table public.universities enable row level security;
+alter table public.ca_universities enable row level security;
 alter table public.crossadmit_submissions enable row level security;
 alter table public.admissions_records enable row level security;
 alter table public.university_posts enable row level security;
 
-drop policy if exists "Public read universities" on public.universities;
-create policy "Public read universities" on public.universities for select using (true);
+drop policy if exists "Public read ca_universities" on public.ca_universities;
+create policy "Public read ca_universities" on public.ca_universities for select using (true);
 
 drop policy if exists "Public read crossadmit" on public.crossadmit_submissions;
 create policy "Public read crossadmit" on public.crossadmit_submissions for select using (true);

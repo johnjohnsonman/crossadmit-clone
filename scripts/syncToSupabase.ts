@@ -87,8 +87,8 @@ async function main() {
   const caRows = ca.map(toCrossAdmitRow);
   const admRows = adm.map(toAdmissionRow);
 
-  await upsertBatches("universities", uRows, async (b) =>
-    sb.from("universities").upsert(b, { onConflict: "slug" })
+  await upsertBatches("ca_universities", uRows, async (b) =>
+    sb.from("ca_universities").upsert(b, { onConflict: "slug" })
   );
   await upsertBatches("crossadmit_submissions", caRows, async (b) =>
     sb.from("crossadmit_submissions").upsert(b, { onConflict: "id" })

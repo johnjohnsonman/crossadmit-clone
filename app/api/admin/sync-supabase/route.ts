@@ -53,11 +53,11 @@ export async function POST(request: Request) {
       const uRows = getUniversities().map(toUniversityRow);
       for (let i = 0; i < uRows.length; i += batchSize) {
         const { error } = await sb
-          .from("universities")
+          .from("ca_universities")
           .upsert(uRows.slice(i, i + batchSize), { onConflict: "slug" });
-        if (error) throw new Error(`universities: ${error.message}`);
+        if (error) throw new Error(`ca_universities: ${error.message}`);
       }
-      results.universities = uRows.length;
+      results.ca_universities = uRows.length;
     }
 
     if (target === "all" || target === "crossadmit") {
