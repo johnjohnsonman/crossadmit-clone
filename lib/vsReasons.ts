@@ -82,12 +82,26 @@ const DRIVER_RULES: Array<[RegExp, string]> = [
 
 const DRIVER_TAG_SET = new Set(DRIVER_RULES.map(([, label]) => label));
 
+function canonicalizeTag(raw: string): string | null {
+  const t = raw.trim();
+  if (!t || t.length > 18 || t === "공개 아카이브 실측") return null;
+  if (/장학|학비|등록금|비용|재정/.test(t)) return "장학금·비용";
+  if (/캠퍼스|입지|위치|서울|교통/.test(t)) return "캠퍼스·위치";
+  if (/학풍|분위기|문화/.test(t)) return "학풍·분위기";
+  if (/전공|커리큘럼|학과/.test(t)) return "전공·커리큘럼";
+  if (/취업|진로|커리어|동문|네트워크/.test(t)) return "진로·취업";
+  if (/연구|대학원/.test(t)) return "연구·대학원";
+  if (/입시|면접|세특|내신|수능/.test(t)) return "입시팁·준비";
+  return t;
+}
+
 function extractReasonTags(text: string, existing?: string[]): string[] {
-  const set = new Set<string>(
-    (existing || [])
-      .filter((t) => t && t.length <= 16 && t !== "공개 아카이브 실측")
-      .slice(0, 3)
-  );
+  const set = new Set<string>();
+  for (const raw of existing || []) {
+    const canon = canonicalizeTag(raw);
+    if (canon) set.add(canon);
+    if (set.size >= 3) break;
+  }
   const low = text.toLowerCase();
   for (const [rx, label] of DRIVER_RULES) {
     if (set.size >= 3) break;
