@@ -22,13 +22,17 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const adminSecret = process.env.ADMIN_SECRET;
+    const allowedSecrets = [
+      process.env.SYNC_ADMIN_KEY,
+      process.env.ADMIN_SECRET,
+    ].filter((s): s is string => Boolean(s && s !== "[SENSITIVE]" && s.length >= 8));
+
     const provided =
       request.headers.get("x-admin-secret") ||
       new URL(request.url).searchParams.get("secret") ||
       "";
 
-    if (!adminSecret || adminSecret === "[SENSITIVE]" || provided !== adminSecret) {
+    if (allowedSecrets.length === 0 || !allowedSecrets.includes(provided)) {
       return NextResponse.json(
         { success: false, error: "Unauthorized: valid x-admin-secret required" },
         { status: 401 }
