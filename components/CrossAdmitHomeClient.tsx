@@ -12,7 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import { pickText } from "@/lib/i18n";
+import { pickText, formatUniversityName, formatShortLabel } from "@/lib/i18n";
 import InteractiveVsHero from "./InteractiveVsHero";
 import UniversityEmblem from "./UniversityEmblem";
 import type { ComputedComparison } from "@/lib/dataStore";
@@ -192,6 +192,8 @@ export default function CrossAdmitHomeClient() {
             const u2 = c.slug2 ? uniBySlug.get(c.slug2) : undefined;
             const targetHref =
               c.slug1 && c.slug2 ? `/vs/${c.slug1}-vs-${c.slug2}` : `/crossadmit/${c.id}`;
+            const short1Display = formatShortLabel(c.short1, lang);
+            const short2Display = formatShortLabel(c.short2, lang);
             return (
               <Link
                 key={c.id}
@@ -204,13 +206,13 @@ export default function CrossAdmitHomeClient() {
                       {c.tag}
                     </span>
                     <span className="font-bold text-stone-500 tabular">
-                      표본 n={c.totalAdmitted.toLocaleString()}
+                      {lang === "ko" ? `표본 n=${c.totalAdmitted.toLocaleString()}` : `n=${c.totalAdmitted.toLocaleString()}`}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <UniversityEmblem
-                      shortName={c.short1}
+                      shortName={short1Display}
                       color={u1?.color || "#1D4ED8"}
                       logoUrl={u1?.logoUrl}
                       size="md"
@@ -219,13 +221,15 @@ export default function CrossAdmitHomeClient() {
                       VS
                     </span>
                     <UniversityEmblem
-                      shortName={c.short2}
+                      shortName={short2Display}
                       color={u2?.color || "#0F766E"}
                       logoUrl={u2?.logoUrl}
                       size="md"
                     />
                     <h3 className="text-base sm:text-lg font-black leading-snug ml-1 line-clamp-2">
-                      {pickText(c.title, lang)}
+                      {u1 && u2 && !c.isCurated
+                        ? `${formatUniversityName(u1.name, lang, u1.countryCode)} vs ${formatUniversityName(u2.name, lang, u2.countryCode)}`
+                        : pickText(c.title, lang)}
                     </h3>
                   </div>
                 </div>
@@ -233,10 +237,10 @@ export default function CrossAdmitHomeClient() {
                 <div className="space-y-2 pt-1">
                   <div className="flex justify-between text-sm font-black tabular">
                     <span style={{ color: c.percentage1 >= c.percentage2 ? u1?.color || "#111" : "#71717A" }}>
-                      {c.short1} {c.percentage1}%
+                      {short1Display} {c.percentage1}%
                     </span>
                     <span style={{ color: c.percentage2 > c.percentage1 ? u2?.color || "#111" : "#71717A" }}>
-                      {c.percentage2}% {c.short2}
+                      {c.percentage2}% {short2Display}
                     </span>
                   </div>
                   <div className="h-3.5 rounded-full bg-stone-100 flex overflow-hidden">
@@ -245,7 +249,9 @@ export default function CrossAdmitHomeClient() {
                   </div>
                   <div className="flex justify-between items-center text-xs font-semibold text-stone-500 pt-1">
                     <span className="tabular">95% CI {c.ciMargin}</span>
-                    <span className="text-[#111111] font-black">상세 비교 →</span>
+                    <span className="text-[#111111] font-black">
+                      {lang === "ko" ? "상세 비교 →" : "Details →"}
+                    </span>
                   </div>
                 </div>
               </Link>
@@ -287,10 +293,14 @@ export default function CrossAdmitHomeClient() {
             </div>
           </div>
           <Link
-            href="/admissions"
+            href="/raw"
             className="nb-btn bg-[#FDE047] text-[#111111] px-3.5 py-1.5 text-xs font-black inline-flex items-center gap-1"
           >
-            <span>전체 데이터셋 열기 ({totalRawCount.toLocaleString()}건)</span>
+            <span>
+              {lang === "ko"
+                ? `전체 로우 데이터 열기 (${totalRawCount.toLocaleString()}건)`
+                : `Open Full Raw Dataset (${totalRawCount.toLocaleString()})`}
+            </span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -299,12 +309,18 @@ export default function CrossAdmitHomeClient() {
           <table className="w-full text-xs border-collapse">
             <thead>
               <tr className="bg-[#FEF9C3] border-b-2 border-[#111111] text-[11px] font-black text-stone-800">
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">연도</th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">국가</th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">최종 등록 (Enrolled)</th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">동시 합격 (Also Admitted)</th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">스펙 (GPA · 시험)</th>
-                <th className="text-left px-3 py-2.5">후기 요약</th>
+                <th className="text-left px-3 py-2.5 whitespace-nowrap">{lang === "ko" ? "연도" : "Year"}</th>
+                <th className="text-left px-3 py-2.5 whitespace-nowrap">{lang === "ko" ? "국가" : "Region"}</th>
+                <th className="text-left px-3 py-2.5 whitespace-nowrap">
+                  {lang === "ko" ? "최종 등록 (Enrolled)" : "Enrolled"}
+                </th>
+                <th className="text-left px-3 py-2.5 whitespace-nowrap">
+                  {lang === "ko" ? "동시 합격 (Also Admitted)" : "Also Admitted"}
+                </th>
+                <th className="text-left px-3 py-2.5 whitespace-nowrap">
+                  {lang === "ko" ? "스펙 (GPA · 시험)" : "Stats (GPA · Test)"}
+                </th>
+                <th className="text-left px-3 py-2.5">{lang === "ko" ? "후기 요약" : "Review"}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-200 font-mono">
@@ -332,7 +348,11 @@ export default function CrossAdmitHomeClient() {
                           style={{ backgroundColor: r.registeredColor }}
                         />
                       )}
-                      <span>{r.registeredUniversity}</span>
+                      <span>
+                        {r.registeredNameLocalized
+                          ? formatUniversityName(r.registeredNameLocalized, lang, r.registeredRegion)
+                          : r.registeredUniversity}
+                      </span>
                     </Link>
                     <span className="text-stone-500 text-[11px] ml-1.5">{r.major}</span>
                   </td>

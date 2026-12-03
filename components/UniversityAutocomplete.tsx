@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, ChevronDown } from "lucide-react";
 import { useApp } from "./AppContext";
-import { pickText } from "@/lib/i18n";
+import { formatUniversityName } from "@/lib/i18n";
 
 export interface AutocompleteUniversity {
   slug: string;
@@ -46,7 +46,7 @@ export default function UniversityAutocomplete({
 
   useEffect(() => {
     if (selected) {
-      setQuery(pickText(selected.name, lang));
+      setQuery(formatUniversityName(selected.name, lang, selected.countryCode));
     }
   }, [selected, lang]);
 
@@ -54,7 +54,7 @@ export default function UniversityAutocomplete({
     const onDocClick = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
-        if (selected) setQuery(pickText(selected.name, lang));
+        if (selected) setQuery(formatUniversityName(selected.name, lang, selected.countryCode));
       }
     };
     document.addEventListener("mousedown", onDocClick);
@@ -63,7 +63,9 @@ export default function UniversityAutocomplete({
 
   const matches = useMemo(() => {
     const raw = query.trim().toLowerCase();
-    const selectedDisplay = selected ? pickText(selected.name, lang).toLowerCase() : "";
+    const selectedDisplay = selected
+      ? formatUniversityName(selected.name, lang, selected.countryCode).toLowerCase()
+      : "";
     const isUnedited = raw === selectedDisplay;
     const list = universities.filter((u) => u.slug !== excludeSlug);
     if (!raw || isUnedited) {
@@ -86,7 +88,7 @@ export default function UniversityAutocomplete({
 
   const handleChoose = (u: AutocompleteUniversity) => {
     onSelect(u);
-    setQuery(pickText(u.name, lang));
+    setQuery(formatUniversityName(u.name, lang, u.countryCode));
     setOpen(false);
     setHighlightIndex(0);
   };
@@ -120,10 +122,10 @@ export default function UniversityAutocomplete({
               handleChoose(matches[highlightIndex]);
             } else if (e.key === "Escape") {
               setOpen(false);
-              if (selected) setQuery(pickText(selected.name, lang));
+              if (selected) setQuery(formatUniversityName(selected.name, lang, selected.countryCode));
             }
           }}
-          placeholder={placeholder || "대학명 입력 (자동완성)..."}
+          placeholder={placeholder || (lang === "ko" ? "대학명 입력 (자동완성)..." : "Search university...")}
           className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-white pl-9 pr-8 py-2.5 text-sm font-bold focus:outline-none focus:bg-[#FFFBEB] transition"
         />
         <button
@@ -168,9 +170,11 @@ export default function UniversityAutocomplete({
                     />
                   )}
                   <div className="min-w-0">
-                    <div className="text-xs font-black truncate">{pickText(u.name, lang)}</div>
+                    <div className="text-xs font-black truncate">
+                      {formatUniversityName(u.name, lang, u.countryCode)}
+                    </div>
                     <div className="text-[11px] font-semibold text-stone-500 truncate">
-                      {u.name.en} · {u.city}
+                      {u.countryCode === "KR" && lang === "ko" ? `${u.name.en} · ${u.city}` : `${u.city}, ${u.country}`}
                     </div>
                   </div>
                 </div>

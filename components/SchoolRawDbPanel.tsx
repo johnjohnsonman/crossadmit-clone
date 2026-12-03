@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import type { LiveWireRecord } from "@/app/api/livewire/route";
 import UniversityEmblem from "./UniversityEmblem";
+import { useApp } from "./AppContext";
+import { formatUniversityName } from "@/lib/i18n";
 
 interface CompanionSchool {
   slug: string;
@@ -49,6 +51,7 @@ export default function SchoolRawDbPanel({
   initialRows?: number;
   onCountLoaded?: (count: number) => void;
 }) {
+  const { lang } = useApp();
   const [records, setRecords] = useState<LiveWireRecord[]>([]);
   const [stats, setStats] = useState<SchoolStatsPayload | null>(null);
   const [typeFacets, setTypeFacets] = useState<Array<{ label: string; count: number }>>([]);
@@ -454,7 +457,11 @@ export default function SchoolRawDbPanel({
                             />
                             <div className="min-w-0">
                               <div className="font-black text-[#111111] flex items-center gap-1 flex-wrap leading-snug">
-                                <span>{row.registeredUniversity}</span>
+                                <span>
+                                  {row.registeredNameLocalized
+                                    ? formatUniversityName(row.registeredNameLocalized, lang, row.registeredRegion)
+                                    : row.registeredUniversity}
+                                </span>
                                 {row.verified && (
                                   <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                                 )}

@@ -108,8 +108,12 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
   const primaryKey = (primaryUni?.slug || record.university).toLowerCase();
   seenKeys.add(primaryKey);
   offerSchools.push({
-    name: primaryUni?.name.ko || record.university,
-    enName: primaryUni?.name.en || record.universityEn,
+    name: primaryUni
+      ? primaryUni.region === "KR"
+        ? primaryUni.name.ko
+        : primaryUni.name.en
+      : record.universityEn || record.university,
+    enName: primaryUni?.region === "KR" ? primaryUni?.name.en || record.universityEn : undefined,
     shortName: primaryUni?.shortName || record.university.slice(0, 8),
     slug: primaryUni?.slug || record.universitySlug,
     color: primaryUni?.color || "#18181B",
@@ -122,14 +126,18 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
 
   const pushCoAdmit = (nameOrSlug?: string, explicitSlug?: string) => {
     const u = findUni(explicitSlug) || findUni(nameOrSlug);
-    const displayName = u?.name.ko || (nameOrSlug || "").trim();
+    const displayName = u
+      ? u.region === "KR"
+        ? u.name.ko
+        : u.name.en
+      : (nameOrSlug || "").trim();
     if (!displayName) return;
     const key = (u?.slug || displayName).toLowerCase();
     if (seenKeys.has(key)) return;
     seenKeys.add(key);
     offerSchools.push({
       name: displayName,
-      enName: u?.name.en,
+      enName: u?.region === "KR" ? u?.name.en : undefined,
       shortName: u?.shortName || displayName.slice(0, 8),
       slug: u?.slug,
       color: u?.color || "#334155",

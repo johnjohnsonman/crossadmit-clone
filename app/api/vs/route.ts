@@ -207,11 +207,49 @@ export async function GET(request: Request) {
       return `/card/${id}`;
     };
 
-    const pairSubmissions = matchedPairSubs.slice(0, 300).map((s) => ({
-      ...s,
-      choiceSide: resolveSubmissionChoiceSide(s, leftUni, rightUni),
-      detailHref: resolveDetailHref(s.id),
-    }));
+    const allUnis = getUniversities();
+    const uniBySlugMap = new Map(allUnis.map((u) => [u.slug.toLowerCase(), u]));
+    const uniByNameMap = new Map<string, (typeof allUnis)[number]>();
+    for (const u of allUnis) {
+      uniByNameMap.set(u.name.ko.toLowerCase(), u);
+      uniByNameMap.set(u.name.en.toLowerCase(), u);
+      uniByNameMap.set(u.shortName.toLowerCase(), u);
+    }
+    const lookupUni = (slugOrName?: string) => {
+      if (!slugOrName) return undefined;
+      const k = slugOrName.trim().toLowerCase();
+      return uniBySlugMap.get(k) || uniByNameMap.get(k);
+    };
+
+    const pairSubmissions = matchedPairSubs.slice(0, 300).map((s) => {
+      const regU = lookupUni(s.registeredSlug) || lookupUni(s.registeredUniversity);
+      const admittedDetails = (s.admittedUniversities || []).map((rawName, idx) => {
+        const u = lookupUni(s.admittedSlugs?.[idx]) || lookupUni(rawName);
+        return {
+          name: u?.name || { ko: rawName, en: rawName, zh: rawName, ja: rawName },
+          displayName: u ? (u.region === "KR" ? u.name.ko : u.name.en) : rawName,
+          shortName: u?.shortName || rawName,
+          slug: u?.slug || s.admittedSlugs?.[idx],
+          region: u?.region,
+          logoUrl: u?.logoUrl,
+        };
+      });
+      return {
+        ...s,
+        registeredUniversity: regU
+          ? regU.region === "KR"
+            ? regU.name.ko
+            : regU.name.en
+          : s.registeredUniversity,
+        registeredNameLocalized: regU?.name,
+        registeredRegion: regU?.region,
+        registeredLogoUrl: regU?.logoUrl,
+        admittedUniversities: admittedDetails.map((d) => d.displayName),
+        admittedDetails,
+        choiceSide: resolveSubmissionChoiceSide(s, leftUni, rightUni),
+        detailHref: resolveDetailHref(s.id),
+      };
+    });
     const totalPairSubmissionsCount = matchedPairSubs.length;
 
     const rawPageHref = leftTrack
@@ -221,7 +259,6 @@ export async function GET(request: Request) {
       : `/raw?left=${encodeURIComponent(leftUni.slug)}&right=${encodeURIComponent(rightUni.slug)}`;
 
     // Related pairs for internal discovery / SEO
-    const allUnis = getUniversities();
     const peers = allUnis
       .filter(
         (u) =>

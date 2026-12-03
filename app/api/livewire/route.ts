@@ -4,13 +4,14 @@ import {
   getAdmissionRecords,
   getUniversities,
 } from "@/lib/dataStore";
-import type { UniversityProfile, WorldRegion } from "@/lib/types";
+import type { LocalizedText, UniversityProfile, WorldRegion } from "@/lib/types";
 
 export type ProgramTrack = "undergrad" | "mba" | "grad" | "law" | "transfer" | "kr";
 export type TestCategory = "SAT/ACT" | "GMAT/GRE" | "LSAT" | "KR" | "IB/AP" | "OTHER";
 
 export interface LiveWireSchoolBadge {
   name: string;
+  nameLocalized?: LocalizedText;
   slug?: string;
   shortName: string;
   color: string;
@@ -25,6 +26,7 @@ export interface LiveWireSchoolBadge {
 export interface LiveWireSchoolFacet {
   slug: string;
   name: string;
+  nameLocalized: LocalizedText;
   shortName: string;
   color: string;
   logoUrl?: string;
@@ -45,6 +47,7 @@ export interface LiveWireRecord {
   id: string;
   detailHref: string;
   registeredUniversity: string;
+  registeredNameLocalized?: LocalizedText;
   registeredSlug?: string;
   registeredShort: string;
   registeredColor: string;
@@ -205,7 +208,8 @@ function buildUnifiedRecords(): {
       seenAlso.add(dedupKey);
       if (u?.region) regionSet.add(u.region);
       alsoList.push({
-        name: u?.name.ko || aName,
+        name: u ? (u.region === "KR" ? u.name.ko : u.name.en) : aName,
+        nameLocalized: u?.name,
         slug: u?.slug,
         shortName: u?.shortName || aName.slice(0, 8),
         color: u?.color || "#334155",
@@ -225,7 +229,12 @@ function buildUnifiedRecords(): {
     records.push({
       id: s.id,
       detailHref: linkedAdmId ? `/admissions/${linkedAdmId}` : `/card/${s.id}`,
-      registeredUniversity: regUni?.name.ko || s.registeredUniversity,
+      registeredUniversity: regUni
+        ? regUni.region === "KR"
+          ? regUni.name.ko
+          : regUni.name.en
+        : s.registeredUniversity,
+      registeredNameLocalized: regUni?.name,
       registeredSlug: regUni?.slug || s.registeredSlug,
       registeredShort: regUni?.shortName || s.registeredUniversity.slice(0, 8),
       registeredColor: regUni?.color || "#111111",
@@ -278,7 +287,8 @@ function buildUnifiedRecords(): {
       seenAlso.add(key);
       if (u?.region) regionSet.add(u.region);
       alsoList.push({
-        name: u?.name.ko || otherName,
+        name: u ? (u.region === "KR" ? u.name.ko : u.name.en) : otherName,
+        nameLocalized: u?.name,
         slug: u?.slug,
         shortName: u?.shortName || otherName.slice(0, 8),
         color: u?.color || "#334155",
@@ -299,7 +309,12 @@ function buildUnifiedRecords(): {
     records.push({
       id: a.id,
       detailHref: `/admissions/${a.id}`,
-      registeredUniversity: regUni?.name.ko || a.university,
+      registeredUniversity: regUni
+        ? regUni.region === "KR"
+          ? regUni.name.ko
+          : regUni.name.en
+        : a.universityEn || a.university,
+      registeredNameLocalized: regUni?.name,
       registeredSlug: regUni?.slug || a.universitySlug,
       registeredShort: regUni?.shortName || a.university.slice(0, 8),
       registeredColor: regUni?.color || "#111111",
@@ -382,7 +397,8 @@ function buildUnifiedRecords(): {
     if (!cur) {
       cur = {
         slug: u.slug,
-        name: u.name.ko,
+        name: u.region === "KR" ? u.name.ko : u.name.en,
+        nameLocalized: u.name,
         shortName: u.shortName,
         color: u.color,
         logoUrl: u.logoUrl,

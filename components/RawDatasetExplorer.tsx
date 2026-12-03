@@ -28,6 +28,8 @@ import {
 } from "lucide-react";
 import type { LiveWireRecord, LiveWireSchoolFacet } from "@/app/api/livewire/route";
 import UniversityEmblem from "./UniversityEmblem";
+import { useApp } from "./AppContext";
+import { formatUniversityName } from "@/lib/i18n";
 
 interface SummaryStats {
   total: number;
@@ -132,6 +134,8 @@ function matchesSchoolFacet(facet: LiveWireSchoolFacet, term: string): boolean {
   if (!q) return true;
   if (
     facet.name.toLowerCase().includes(q) ||
+    facet.nameLocalized?.ko?.toLowerCase().includes(q) ||
+    facet.nameLocalized?.en?.toLowerCase().includes(q) ||
     facet.shortName.toLowerCase().includes(q) ||
     facet.slug.toLowerCase().includes(q) ||
     facet.country.toLowerCase().includes(q)
@@ -144,6 +148,7 @@ function matchesSchoolFacet(facet: LiveWireSchoolFacet, term: string): boolean {
 
 export default function RawDatasetExplorer() {
   const searchParams = useSearchParams();
+  const { lang } = useApp();
 
   const [records, setRecords] = useState<LiveWireRecord[]>([]);
   const [schoolFacets, setSchoolFacets] = useState<LiveWireSchoolFacet[]>([]);
@@ -733,7 +738,9 @@ export default function RawDatasetExplorer() {
                           />
                         </span>
                       )}
-                      <span>{meta?.name || slug}</span>
+                      <span>
+                        {meta ? formatUniversityName(meta.nameLocalized, lang, meta.region) : slug}
+                      </span>
                       <button
                         type="button"
                         onClick={() => removeSchoolFilter(slug)}
@@ -794,7 +801,9 @@ export default function RawDatasetExplorer() {
                           size="sm"
                         />
                         <div className="min-w-0">
-                          <div className="text-xs font-black text-[#111111] truncate">{f.name}</div>
+                          <div className="text-xs font-black text-[#111111] truncate">
+                            {formatUniversityName(f.nameLocalized, lang, f.region)}
+                          </div>
                           <div className="text-[10px] font-semibold text-stone-400">
                             {f.shortName} · {f.country}
                           </div>
@@ -1337,7 +1346,11 @@ export default function RawDatasetExplorer() {
                                 className="font-black text-[#111111] hover:underline flex items-center gap-1 flex-wrap leading-snug text-left cursor-pointer"
                                 title={`${row.registeredUniversity} 포함 전체 데이터 보기`}
                               >
-                                <span>{row.registeredUniversity}</span>
+                                <span>
+                                  {row.registeredNameLocalized
+                                    ? formatUniversityName(row.registeredNameLocalized, lang, row.registeredRegion)
+                                    : row.registeredUniversity}
+                                </span>
                                 {row.verified && (
                                   <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                                 )}

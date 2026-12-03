@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, MapPin, Map, Building2 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
-import { pickText } from "@/lib/i18n";
+import { pickText, formatUniversityName } from "@/lib/i18n";
 import type { StudyInKoreaInfo, UniversityNotice, WorldRegion } from "@/lib/types";
 
 interface LoungeSummary {
@@ -186,7 +186,9 @@ export default function LoungeDirectoryPage() {
                       </div>
                     )}
                     <div className="bg-[#111111]/80 px-2.5 py-1 min-w-0">
-                      <div className="text-sm font-black truncate">{pickText(u.name, lang)}</div>
+                      <div className="text-sm font-black truncate">
+                        {formatUniversityName(u.name, lang, u.region)}
+                      </div>
                       <div className="text-[11px] text-stone-300 font-semibold flex items-center gap-1">
                         <MapPin className="w-3 h-3 shrink-0" />
                         <span className="truncate">

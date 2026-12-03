@@ -26,10 +26,10 @@ import {
   Award,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import { pickText } from "@/lib/i18n";
+import { pickText, formatUniversityName } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
-import type { UniversityProfile, CrossAdmitSubmission } from "@/lib/types";
+import type { UniversityProfile, CrossAdmitSubmission, LocalizedText, WorldRegion } from "@/lib/types";
 
 interface VsApiResponse {
   success: boolean;
@@ -69,7 +69,21 @@ interface VsApiResponse {
     tags: string[];
   }>;
   pairSubmissions: Array<
-    CrossAdmitSubmission & { detailHref?: string; choiceSide?: "LEFT" | "RIGHT" | "OTHER" }
+    CrossAdmitSubmission & {
+      detailHref?: string;
+      choiceSide?: "LEFT" | "RIGHT" | "OTHER";
+      registeredNameLocalized?: LocalizedText;
+      registeredRegion?: WorldRegion;
+      registeredLogoUrl?: string;
+      admittedDetails?: Array<{
+        name: LocalizedText;
+        displayName: string;
+        shortName: string;
+        slug?: string;
+        region?: WorldRegion;
+        logoUrl?: string;
+      }>;
+    }
   >;
   totalPairSubmissionsCount?: number;
   relatedPairs: Array<{
@@ -279,6 +293,8 @@ export default function VsDetailClient({
 
   const { left, right, stats, subBreakdown, reasonsLeft, reasonsRight, pairSubmissions, relatedPairs } =
     data;
+  const leftDisplay = formatUniversityName(left.name, lang, left.countryCode);
+  const rightDisplay = formatUniversityName(right.name, lang, right.countryCode);
   const totalPairCount = data.totalPairSubmissionsCount ?? pairSubmissions.length;
   const leftWins = stats.leftPct >= stats.rightPct;
 
@@ -434,7 +450,7 @@ export default function VsDetailClient({
               size="xl"
             />
             <div className="space-y-0.5">
-              <div className="text-lg sm:text-xl font-black">{pickText(left.name, lang)}</div>
+              <div className="text-lg sm:text-xl font-black">{leftDisplay}</div>
               <div className="text-xs font-semibold text-stone-500">
                 {left.city}, {left.country}
               </div>
@@ -488,7 +504,7 @@ export default function VsDetailClient({
               size="xl"
             />
             <div className="space-y-0.5">
-              <div className="text-lg sm:text-xl font-black">{pickText(right.name, lang)}</div>
+              <div className="text-lg sm:text-xl font-black">{rightDisplay}</div>
               <div className="text-xs font-semibold text-stone-500">
                 {right.city}, {right.country}
               </div>
@@ -524,13 +540,13 @@ export default function VsDetailClient({
             className="flex items-center pl-4 text-white truncate"
             style={{ width: `${stats.leftPct}%`, backgroundColor: left.color }}
           >
-            {pickText(left.name, lang)} {stats.leftPct}%
+            {leftDisplay} {stats.leftPct}%
           </div>
           <div
             className="flex items-center justify-end pr-4 text-white truncate"
             style={{ width: `${stats.rightPct}%`, backgroundColor: right.color }}
           >
-            {stats.rightPct}% {pickText(right.name, lang)}
+            {stats.rightPct}% {rightDisplay}
           </div>
         </div>
 
@@ -751,8 +767,12 @@ export default function VsDetailClient({
                       (u) => u.slug === s.registeredSlug || u.name.ko === s.registeredUniversity
                     )?.logoUrl;
                     const choiceLogo =
+                      s.registeredLogoUrl ||
                       matchedUniLogo ||
                       (isLeftChoice ? left.logoUrl : isRightChoice ? right.logoUrl : undefined);
+                    const enrolledDisplay = s.registeredNameLocalized
+                      ? formatUniversityName(s.registeredNameLocalized, lang, s.registeredRegion)
+                      : s.registeredUniversity;
                     const expanded = expandedRawId === s.id;
                     const specParts = [
                       s.specs?.gpa || "",
@@ -760,9 +780,16 @@ export default function VsDetailClient({
                       s.specs?.apIb || "",
                       s.specs?.scholarship ? `🏆 ${s.specs.scholarship}` : "",
                     ].filter(Boolean);
-                    const others = s.admittedUniversities.filter(
-                      (u) => u !== s.registeredUniversity
-                    );
+                    const others =
+                      s.admittedDetails && s.admittedDetails.length > 0
+                        ? s.admittedDetails
+                            .filter((d) => d.slug !== s.registeredSlug && d.displayName !== s.registeredUniversity)
+                            .map((d) =>
+                              lang === "ko"
+                                ? formatUniversityName(d.name, lang, d.region)
+                                : d.shortName || formatUniversityName(d.name, lang, d.region)
+                            )
+                        : s.admittedUniversities.filter((u) => u !== s.registeredUniversity);
                     const reviewText = s.review || s.quote || "";
 
                     return (
@@ -805,10 +832,10 @@ export default function VsDetailClient({
                               )}
                               <div>
                                 <div className="font-black" style={{ color: choiceColor }}>
-                                  {s.registeredUniversity}
+                                  {enrolledDisplay}
                                 </div>
                                 <div className="text-[11px] font-semibold text-stone-500">
-                                  {s.registeredMajor || "전공 미상"}
+                                  {s.registeredMajor || (lang === "ko" ? "전공 미상" : "Undeclared")}
                                 </div>
                               </div>
                             </div>

@@ -14,10 +14,10 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import { pickText } from "@/lib/i18n";
+import { formatUniversityName, formatShortLabel } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
-import type { Lang } from "@/lib/types";
+import type { Lang, LocalizedText, WorldRegion } from "@/lib/types";
 
 interface VsStatsResult {
   leftPct: number;
@@ -36,9 +36,20 @@ interface RawPairRow {
   year?: number | null;
   admissionType?: string;
   registeredUniversity: string;
+  registeredNameLocalized?: LocalizedText;
+  registeredRegion?: WorldRegion;
+  registeredLogoUrl?: string;
   registeredSlug?: string;
   registeredMajor: string;
   admittedUniversities: string[];
+  admittedDetails?: Array<{
+    name: LocalizedText;
+    displayName: string;
+    shortName: string;
+    slug?: string;
+    region?: WorldRegion;
+    logoUrl?: string;
+  }>;
   review?: string;
   quote?: string;
   specs?: {
@@ -180,6 +191,11 @@ export default function InteractiveVsHero({
 
   const pairUrl = `/vs/${encodeURIComponent(leftUni.slug)}-vs-${encodeURIComponent(rightUni.slug)}`;
   const leftWins = stats.leftPct >= stats.rightPct;
+  const leftDisplayName = formatUniversityName(leftUni.name, lang, leftUni.countryCode);
+  const rightDisplayName = formatUniversityName(rightUni.name, lang, rightUni.countryCode);
+  const leftShortDisplay = formatShortLabel(leftUni.shortName, lang);
+  const rightShortDisplay = formatShortLabel(rightUni.shortName, lang);
+  const isKo = lang === "ko";
 
   return (
     <section className="nb-box bg-white p-6 sm:p-10 space-y-8">
@@ -187,16 +203,22 @@ export default function InteractiveVsHero({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <span className="inline-block bg-[#FDE047] border border-[#18181B] rounded-md px-2.5 py-0.5 text-xs font-black">
-            CROSS-ADMIT VS · {universities.length || 144}개 대학
+            CROSS-ADMIT VS · {isKo ? `${universities.length || 144}개 대학` : `${universities.length || 144} Universities`}
           </span>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight mt-2">
-            두 대학에 동시 합격하면 어디를 선택할까?
+            {isKo
+              ? "두 대학에 동시 합격하면 어디를 선택할까?"
+              : "Which university do dual admits choose?"}
           </h1>
         </div>
         <div className="text-xs sm:text-sm font-bold text-stone-600 bg-stone-100 border border-stone-200 rounded-lg px-3.5 py-2 tabular self-start sm:self-center">
           {stats.dataSource === "estimated"
-            ? "Yield 모델 추정 · 첫 기록 참여 가능"
-            : `실측 표본 n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`}
+            ? isKo
+              ? "Yield 모델 추정 · 첫 기록 참여 가능"
+              : "Yield model estimate · Be the first to submit"
+            : isKo
+            ? `실측 표본 n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`
+            : `Sample n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`}
         </div>
       </div>
 
@@ -205,7 +227,7 @@ export default function InteractiveVsHero({
         {/* LEFT UNIVERSITY */}
         <div className="md:col-span-5 bg-[#FAFAF9] border border-stone-200 rounded-2xl p-6 flex flex-col items-center text-center space-y-4">
           <UniversityEmblem
-            shortName={leftUni.shortName}
+            shortName={leftShortDisplay}
             color={leftUni.color}
             logoUrl={leftUni.logoUrl}
             countryCode={leftUni.countryCode}
@@ -214,7 +236,7 @@ export default function InteractiveVsHero({
 
           <div className="space-y-1">
             <h2 className="text-lg sm:text-xl font-black tracking-tight">
-              {pickText(leftUni.name, lang)}
+              {leftDisplayName}
             </h2>
             <div className="text-xs font-semibold text-stone-500">
               {leftUni.city}, {leftUni.country}
@@ -280,7 +302,7 @@ export default function InteractiveVsHero({
 
           <div className="space-y-1">
             <h2 className="text-lg sm:text-xl font-black tracking-tight">
-              {pickText(rightUni.name, lang)}
+              {rightDisplayName}
             </h2>
             <div className="text-xs font-semibold text-stone-500">
               {rightUni.city}, {rightUni.country}
@@ -326,13 +348,13 @@ export default function InteractiveVsHero({
             className="flex items-center justify-start pl-4 text-white transition-all duration-300 truncate"
             style={{ width: `${stats.leftPct}%`, backgroundColor: leftUni.color }}
           >
-            {pickText(leftUni.name, lang)} {stats.leftPct}%
+            {leftDisplayName} {stats.leftPct}%
           </div>
           <div
             className="flex items-center justify-end pr-4 text-white transition-all duration-300 truncate"
             style={{ width: `${stats.rightPct}%`, backgroundColor: rightUni.color }}
           >
-            {stats.rightPct}% {pickText(rightUni.name, lang)}
+            {stats.rightPct}% {rightDisplayName}
           </div>
         </div>
 
@@ -480,29 +502,43 @@ export default function InteractiveVsHero({
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#FAFAF9] border-b border-stone-200 text-[11px] font-black text-stone-500">
-                    <th className="py-2.5 px-3 w-[64px]">연도</th>
-                    <th className="py-2.5 px-3 w-[112px]">전형</th>
-                    <th className="py-2.5 px-3 min-w-[180px]">최종 선택 (대학·전공)</th>
-                    <th className="py-2.5 px-3 min-w-[140px]">함께 합격</th>
-                    <th className="py-2.5 px-3 min-w-[150px]">스펙 (내신·수능·GPA)</th>
-                    <th className="py-2.5 px-3 min-w-[200px]">선택 사유 / 후기</th>
+                    <th className="py-2.5 px-3 w-[64px]">{isKo ? "연도" : "Year"}</th>
+                    <th className="py-2.5 px-3 w-[112px]">{isKo ? "전형" : "Round"}</th>
+                    <th className="py-2.5 px-3 min-w-[180px]">{isKo ? "최종 선택 (대학·전공)" : "Enrolled (School · Major)"}</th>
+                    <th className="py-2.5 px-3 min-w-[140px]">{isKo ? "함께 합격" : "Also Admitted"}</th>
+                    <th className="py-2.5 px-3 min-w-[150px]">{isKo ? "스펙 (내신·수능·GPA)" : "Stats (GPA · Test)"}</th>
+                    <th className="py-2.5 px-3 min-w-[200px]">{isKo ? "선택 사유 / 후기" : "Review / Reason"}</th>
                     <th className="py-2.5 px-2 w-[32px]" />
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-100 text-xs">
                   {filteredPreview.slice(0, 6).map((row) => {
                     const isLeftChoice =
-                      row.registeredSlug === leftUni.slug || row.registeredUniversity === leftUni.name.ko;
+                      row.choiceSide === "LEFT" ||
+                      (!row.choiceSide &&
+                        (row.registeredSlug === leftUni.slug || row.registeredUniversity === leftUni.name.ko));
                     const isRightChoice =
-                      row.registeredSlug === rightUni.slug || row.registeredUniversity === rightUni.name.ko;
+                      row.choiceSide === "RIGHT" ||
+                      (!row.choiceSide &&
+                        (row.registeredSlug === rightUni.slug || row.registeredUniversity === rightUni.name.ko));
                     const choiceColor = isLeftChoice
                       ? leftUni.color
                       : isRightChoice
                       ? rightUni.color
                       : "#18181B";
-                    const others = (row.admittedUniversities || []).filter(
-                      (u) => u !== row.registeredUniversity
-                    );
+                    const enrolledDisplay = row.registeredNameLocalized
+                      ? formatUniversityName(row.registeredNameLocalized, lang, row.registeredRegion)
+                      : row.registeredUniversity;
+                    const others =
+                      row.admittedDetails && row.admittedDetails.length > 0
+                        ? row.admittedDetails
+                            .filter((d) => d.slug !== row.registeredSlug && d.displayName !== row.registeredUniversity)
+                            .map((d) =>
+                              lang === "ko"
+                                ? formatUniversityName(d.name, lang, d.region)
+                                : d.shortName || formatUniversityName(d.name, lang, d.region)
+                            )
+                        : (row.admittedUniversities || []).filter((u) => u !== row.registeredUniversity);
                     const specParts = [
                       row.specs?.gpa,
                       row.specs?.testScore,
@@ -524,24 +560,33 @@ export default function InteractiveVsHero({
                           </td>
                           <td className="py-2.5 px-3 align-top">
                             <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700 whitespace-nowrap">
-                              {row.admissionType && row.admissionType !== "-" ? row.admissionType : "일반전형"}
+                              {row.admissionType && row.admissionType !== "-" ? row.admissionType : isKo ? "일반전형" : "Regular"}
                             </span>
                           </td>
                           <td className="py-2.5 px-3 align-top">
                             <div className="flex items-start gap-1.5">
-                              <span
-                                className="mt-1 w-2 h-2 rounded-full shrink-0"
-                                style={{ backgroundColor: choiceColor }}
-                              />
+                              {row.registeredLogoUrl ? (
+                                <img
+                                  src={row.registeredLogoUrl}
+                                  alt={enrolledDisplay}
+                                  loading="lazy"
+                                  className="w-4 h-4 object-contain mt-0.5 shrink-0"
+                                />
+                              ) : (
+                                <span
+                                  className="mt-1 w-2 h-2 rounded-full shrink-0"
+                                  style={{ backgroundColor: choiceColor }}
+                                />
+                              )}
                               <div className="min-w-0">
                                 <div className="font-black text-[#111111] flex items-center gap-1 flex-wrap">
-                                  <span>{row.registeredUniversity}</span>
+                                  <span>{enrolledDisplay}</span>
                                   {row.verified && (
                                     <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                                   )}
                                 </div>
                                 <div className="text-[11px] font-semibold text-stone-500 truncate max-w-[180px]">
-                                  {row.registeredMajor || "전공 미기재"}
+                                  {row.registeredMajor || (isKo ? "전공 미기재" : "Undeclared")}
                                 </div>
                               </div>
                             </div>

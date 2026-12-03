@@ -372,3 +372,41 @@ export function pickText(text: LocalizedText | string, lang: Lang): string {
   if (typeof text === "string") return text;
   return text[lang] || text.en || text.ko;
 }
+
+/**
+ * Smart university name formatting:
+ * - "en": always English (never Hangul)
+ * - "ko": Korean universities in Korean, overseas universities in English
+ * - "zh" / "ja": localized name with English fallback
+ */
+export function formatUniversityName(
+  name: LocalizedText | string | undefined,
+  lang: Lang,
+  regionOrCountryCode?: string
+): string {
+  if (!name) return "";
+  if (typeof name === "string") return name;
+  const code = (regionOrCountryCode || "").trim().toUpperCase();
+  const isKoreanUni = code === "KR" || code === "SOUTH KOREA" || code === "KOREA";
+  if (lang === "en") return name.en || name.ko;
+  if (lang === "ko") {
+    return isKoreanUni ? name.ko || name.en : name.en || name.ko;
+  }
+  return name[lang] || name.en || name.ko;
+}
+
+const TRACK_SHORT_EN: Record<string, string> = {
+  의대: "Med School",
+  치대: "Dental",
+  약대: "Pharmacy",
+  한의대: "Oriental Med",
+  수의대: "Vet School",
+  서울대: "SNU",
+  연세대: "Yonsei",
+  고려대: "Korea U.",
+};
+
+export function formatShortLabel(shortName: string, lang: Lang): string {
+  if (lang === "ko") return shortName;
+  return TRACK_SHORT_EN[shortName] || shortName;
+}

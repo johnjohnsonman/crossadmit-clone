@@ -20,7 +20,7 @@ import {
   BarChart3,
 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
-import { pickText } from "@/lib/i18n";
+import { pickText, formatUniversityName } from "@/lib/i18n";
 import UniversityEmblem from "@/components/UniversityEmblem";
 import SchoolRawDbPanel from "@/components/SchoolRawDbPanel";
 import type { UniversityProfile, AdmissionRecord, UniversityVideo } from "@/lib/types";
@@ -120,7 +120,7 @@ function UniversityLoungeDetailInner() {
     );
   }
 
-  const displayName = pickText(university.name, lang);
+  const displayName = formatUniversityName(university.name, lang, university.countryCode);
   const rawTotalCount = schoolRawCount ?? admissions.length;
 
   const tabs: Array<{ key: TabKey; label: string; icon: typeof Database; count: number }> = [
