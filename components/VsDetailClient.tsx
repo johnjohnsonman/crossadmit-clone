@@ -31,6 +31,23 @@ import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
 import type { UniversityProfile, CrossAdmitSubmission, LocalizedText, WorldRegion } from "@/lib/types";
 
+interface VsReasonItem {
+  id: string;
+  user: string;
+  year?: number;
+  major?: string;
+  admissionType?: string;
+  specSummary?: string;
+  verified: boolean;
+  also: string;
+  coAdmitted?: string[];
+  text: string;
+  likes: number;
+  tags: string[];
+  scope?: "direct" | "school" | "curated";
+  detailHref?: string;
+}
+
 interface VsApiResponse {
   success: boolean;
   pairSlug: string;
@@ -50,24 +67,8 @@ interface VsApiResponse {
     matchedComparisonId: string | null;
   };
   subBreakdown: Array<{ label: string; leftPct: number; rightPct: number; n: number }>;
-  reasonsLeft: Array<{
-    id: string;
-    user: string;
-    verified: boolean;
-    also: string;
-    text: string;
-    likes: number;
-    tags: string[];
-  }>;
-  reasonsRight: Array<{
-    id: string;
-    user: string;
-    verified: boolean;
-    also: string;
-    text: string;
-    likes: number;
-    tags: string[];
-  }>;
+  reasonsLeft: VsReasonItem[];
+  reasonsRight: VsReasonItem[];
   pairSubmissions: Array<
     CrossAdmitSubmission & {
       detailHref?: string;
@@ -93,6 +94,411 @@ interface VsApiResponse {
     leftShort: string;
     rightShort: string;
   }>;
+}
+
+function ReasonColumnPanel({
+  uni,
+  displayName,
+  reasons,
+  registerHref,
+  lang,
+}: {
+  uni: UniversityProfile;
+  displayName: string;
+  reasons: VsReasonItem[];
+  registerHref: string;
+  lang: "ko" | "en" | "zh" | "ja";
+}) {
+  const [scopeFilter, setScopeFilter] = useState<"all" | "direct">("all");
+  const [tagFilter, setTagFilter] = useState<string>("ALL");
+  const [visibleCount, setVisibleCount] = useState<number>(4);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  // Reset pagination when university changes
+  useEffect(() => {
+    setScopeFilter("all");
+    setTagFilter("ALL");
+    setVisibleCount(4);
+    setExpandedIds({});
+  }, [uni.slug, reasons.length]);
+
+  const directCount = useMemo(
+    () => reasons.filter((r) => r.scope === "direct").length,
+    [reasons]
+  );
+
+  const topTags = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const r of reasons) {
+      if (scopeFilter === "direct" && r.scope !== "direct") continue;
+      for (const tg of r.tags || []) {
+        counts.set(tg, (counts.get(tg) || 0) + 1);
+      }
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5);
+  }, [reasons, scopeFilter]);
+
+  const filtered = useMemo(() => {
+    return reasons.filter((r) => {
+      if (scopeFilter === "direct" && r.scope !== "direct") return false;
+      if (tagFilter !== "ALL" && !(r.tags || []).includes(tagFilter)) return false;
+      return true;
+    });
+  }, [reasons, scopeFilter, tagFilter]);
+
+  const visibleItems = filtered.slice(0, visibleCount);
+  const remaining = Math.max(0, filtered.length - visibleCount);
+
+  return (
+    <div className="nb-box bg-white overflow-hidden flex flex-col">
+      {/* Brand Header */}
+      <div
+        className="px-4 py-3 border-b-[2.5px] border-[#111111] text-white flex flex-wrap items-center justify-between gap-2"
+        style={{ backgroundColor: uni.color }}
+      >
+        <div className="min-w-0">
+          <h3 className="font-black text-sm sm:text-base truncate">
+            {lang === "en" ? `Why ${displayName}` : `${displayName} 선택 사유 · 합격자 후기`}
+          </h3>
+        </div>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {directCount > 0 && (
+            <span className="rounded-md bg-[#FDE047] text-[#111111] px-2 py-0.5 text-[11px] font-black tabular">
+              {lang === "en" ? `Direct ${directCount}` : `직접 동시합격 ${directCount}건`}
+            </span>
+          )}
+          <span className="rounded-md bg-black/25 text-white px-2 py-0.5 text-[11px] font-black tabular">
+            {lang === "en" ? `${reasons.length} total` : `총 ${reasons.length}건`}
+          </span>
+        </div>
+      </div>
+
+      {/* Scope & Topic Keyword Filter Bar */}
+      {(directCount > 0 || topTags.length > 0) && (
+        <div className="px-4 py-2.5 bg-[#FAFAF9] border-b border-stone-200 space-y-2">
+          {directCount > 0 && directCount < reasons.length && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setScopeFilter("all");
+                  setTagFilter("ALL");
+                  setVisibleCount(4);
+                }}
+                className={`rounded-lg border px-2.5 py-1 text-[11px] font-black cursor-pointer transition ${
+                  scopeFilter === "all"
+                    ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                    : "bg-white text-stone-700 border-stone-300 hover:border-stone-500"
+                }`}
+              >
+                {lang === "en" ? `All Reviews (${reasons.length})` : `전체 후기 (${reasons.length})`}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setScopeFilter("direct");
+                  setTagFilter("ALL");
+                  setVisibleCount(4);
+                }}
+                className={`rounded-lg border px-2.5 py-1 text-[11px] font-black cursor-pointer transition ${
+                  scopeFilter === "direct"
+                    ? "bg-[#A3E635] text-[#111111] border-[#18181B]"
+                    : "bg-white text-stone-700 border-stone-300 hover:border-stone-500"
+                }`}
+              >
+                {lang === "en" ? `Direct Cross-Admit (${directCount})` : `직접 동시합격만 (${directCount})`}
+              </button>
+            </div>
+          )}
+
+          {topTags.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setTagFilter("ALL");
+                  setVisibleCount(4);
+                }}
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold cursor-pointer border transition ${
+                  tagFilter === "ALL"
+                    ? "bg-stone-800 text-white border-stone-800"
+                    : "bg-white text-stone-600 border-stone-200 hover:border-stone-400"
+                }`}
+              >
+                #전체
+              </button>
+              {topTags.map(([tg, cnt]) => (
+                <button
+                  key={tg}
+                  type="button"
+                  onClick={() => {
+                    setTagFilter((prev) => (prev === tg ? "ALL" : tg));
+                    setVisibleCount(6);
+                  }}
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold cursor-pointer border transition ${
+                    tagFilter === tg
+                      ? "bg-[#FDE047] text-[#111111] border-[#18181B] font-black"
+                      : "bg-white text-stone-600 border-stone-200 hover:border-stone-400"
+                  }`}
+                >
+                  #{tg} <span className="opacity-70">{cnt}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Reason Cards List */}
+      <div className="p-4 space-y-3">
+        {visibleItems.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-stone-300 bg-[#FAFAF9] p-6 text-center space-y-2">
+            <p className="text-xs sm:text-sm font-bold text-stone-500">
+              {lang === "en"
+                ? "No reviews match this filter yet."
+                : "선택한 조건에 맞는 후기가 아직 없습니다."}
+            </p>
+            {(scopeFilter !== "all" || tagFilter !== "ALL") && (
+              <button
+                type="button"
+                onClick={() => {
+                  setScopeFilter("all");
+                  setTagFilter("ALL");
+                }}
+                className="text-xs font-black underline cursor-pointer text-[#111111]"
+              >
+                필터 초기화
+              </button>
+            )}
+          </div>
+        ) : (
+          visibleItems.map((c) => {
+            const isLong = c.text.length > 210;
+            const isExpanded = Boolean(expandedIds[c.id]);
+            const coList =
+              c.coAdmitted && c.coAdmitted.length > 0
+                ? c.coAdmitted
+                : c.also
+                ? c.also
+                    .split(",")
+                    .map((s) => s.trim())
+                    .filter(Boolean)
+                : [];
+
+            return (
+              <article
+                key={c.id}
+                className="rounded-xl border border-stone-200 hover:border-[#18181B] bg-[#FFFDF7] p-3.5 space-y-2.5 transition"
+              >
+                {/* Row 1: Structured Badges */}
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    {c.scope === "direct" ? (
+                      <span className="rounded bg-[#A3E635] border border-[#18181B] px-1.5 py-0.5 text-[10px] font-black text-[#111111]">
+                        {lang === "en" ? "Direct Cross-Admit" : "직접 동시합격"}
+                      </span>
+                    ) : c.scope === "curated" ? (
+                      <span className="rounded bg-amber-100 border border-amber-300 px-1.5 py-0.5 text-[10px] font-black text-amber-900">
+                        {lang === "en" ? "Key Takeaway" : "핵심 요약"}
+                      </span>
+                    ) : (
+                      <span className="rounded bg-stone-100 border border-stone-300 px-1.5 py-0.5 text-[10px] font-black text-stone-700">
+                        {lang === "en" ? "Enrolled Student" : "합격자 후기"}
+                      </span>
+                    )}
+
+                    {c.year && (
+                      <span className="rounded bg-stone-800 text-white px-1.5 py-0.5 text-[10px] font-black tabular">
+                        {c.year}
+                      </span>
+                    )}
+
+                    {c.major ? (
+                      <span className="text-xs font-black text-[#111111] truncate max-w-[200px]">
+                        {c.major}
+                      </span>
+                    ) : (
+                      <span className="text-xs font-black text-[#111111] truncate max-w-[200px]">
+                        {c.scope === "curated" ? `@${c.user}` : c.user}
+                      </span>
+                    )}
+
+                    {c.admissionType && (
+                      <span className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[10px] font-bold text-sky-900">
+                        {c.admissionType}
+                      </span>
+                    )}
+
+                    {c.verified && (
+                      <CheckCircle2
+                        className="w-3.5 h-3.5 text-emerald-600 shrink-0"
+                        aria-label="Verified"
+                      />
+                    )}
+                  </div>
+
+                  {c.detailHref && (
+                    <Link
+                      href={c.detailHref}
+                      className="text-[11px] font-black text-stone-500 hover:text-[#111111] hover:underline shrink-0"
+                    >
+                      {lang === "en" ? "Details →" : "상세 보기 →"}
+                    </Link>
+                  )}
+                </div>
+
+                {/* Row 2: Specs & Co-admitted Chips (cleanly separated, never colliding) */}
+                {(c.specSummary || coList.length > 0) && (
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    {c.specSummary && (
+                      <span className="rounded-md bg-white border border-stone-200 px-2 py-0.5 font-mono font-bold text-stone-700">
+                        {c.specSummary}
+                      </span>
+                    )}
+                    {coList.length > 0 && (
+                      <span className="inline-flex flex-wrap items-center gap-1 text-stone-500 font-bold">
+                        <span className="text-[10px] text-stone-400">
+                          {lang === "en" ? "Also admitted:" : "동시합격:"}
+                        </span>
+                        {coList.slice(0, 4).map((school, idx) => (
+                          <span
+                            key={`${school}-${idx}`}
+                            className="rounded-md bg-white border border-stone-200 px-1.5 py-0.5 text-[10px] font-bold text-stone-700"
+                          >
+                            {school}
+                          </span>
+                        ))}
+                        {coList.length > 4 && (
+                          <span className="text-[10px] text-stone-400 font-bold">
+                            +{coList.length - 4}
+                          </span>
+                        )}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {/* Row 3: Review Body with Clean Expand/Collapse */}
+                <div className="space-y-1.5">
+                  <p
+                    className={`text-xs sm:text-[13px] font-medium text-stone-800 leading-relaxed whitespace-pre-line ${
+                      isLong && !isExpanded ? "line-clamp-4" : ""
+                    }`}
+                  >
+                    {c.text}
+                  </p>
+                  {isLong && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedIds((prev) => ({ ...prev, [c.id]: !prev[c.id] }))
+                      }
+                      className="text-[11px] font-black text-stone-600 hover:text-[#111111] inline-flex items-center gap-0.5 cursor-pointer"
+                    >
+                      <span>
+                        {isExpanded
+                          ? lang === "en"
+                            ? "Show less"
+                            : "간략히 접기"
+                          : lang === "en"
+                          ? "Read full review"
+                          : "전문 더 보기"}
+                      </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform ${
+                          isExpanded ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  )}
+                </div>
+
+                {/* Row 4: Auto-extracted Topic Tags */}
+                {c.tags && c.tags.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                    {c.tags.map((tg) => (
+                      <button
+                        key={tg}
+                        type="button"
+                        onClick={() => {
+                          setTagFilter((prev) => (prev === tg ? "ALL" : tg));
+                          setVisibleCount(6);
+                        }}
+                        className="rounded-full bg-stone-100 hover:bg-[#FEF08A] px-2 py-0.5 text-[10px] font-bold text-stone-600 hover:text-[#111111] cursor-pointer transition"
+                      >
+                        #{tg}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })
+        )}
+      </div>
+
+      {/* Pagination & Contribution Footer */}
+      <div className="px-4 py-3 bg-[#FAFAF9] border-t border-stone-200 space-y-2.5">
+        {filtered.length > 4 && (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-bold text-stone-500 tabular">
+              {lang === "en"
+                ? `Showing ${Math.min(visibleCount, filtered.length)} of ${filtered.length}`
+                : `현재 ${Math.min(visibleCount, filtered.length)} / ${filtered.length}건 표시 중`}
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {remaining > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 5)}
+                  className="nb-btn bg-[#18181B] text-[#FDE047] px-3 py-1.5 text-xs font-black cursor-pointer"
+                >
+                  {lang === "en"
+                    ? `Load +${Math.min(5, remaining)} more`
+                    : `+${Math.min(5, remaining)}건 더 보기`}
+                </button>
+              )}
+              {remaining > 5 && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(filtered.length)}
+                  className="nb-btn bg-white text-[#111111] px-3 py-1.5 text-xs font-black cursor-pointer"
+                >
+                  {lang === "en" ? `Show all (${filtered.length})` : `전체 ${filtered.length}건 펼치기`}
+                </button>
+              )}
+              {visibleCount > 4 && remaining === 0 && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(4)}
+                  className="nb-btn bg-white text-stone-700 px-3 py-1.5 text-xs font-bold cursor-pointer"
+                >
+                  {lang === "en" ? "Collapse" : "4건만 보기"}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        <div className="flex items-center justify-between gap-2 pt-0.5 text-[11px]">
+          <span className="text-stone-500 font-semibold">
+            {lang === "en"
+              ? `Admitted to ${displayName}? Share why you chose it.`
+              : `${displayName}에 합격하셨나요? 선택 이유를 남겨보세요.`}
+          </span>
+          <Link
+            href={registerHref}
+            className="font-black text-[#111111] hover:underline shrink-0 inline-flex items-center gap-1"
+          >
+            <FilePlus2 className="w-3.5 h-3.5" />
+            <span>{lang === "en" ? "Add reason →" : "내 선택 사유 남기기 →"}</span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default function VsDetailClient({
@@ -644,7 +1050,7 @@ export default function VsDetailClient({
                 실제 선택 로우 데이터 자세히 보기 ({totalPairCount.toLocaleString()}건)
               </h2>
               <p className="text-xs text-stone-300 font-medium">
-                {pickText(left.name, lang)} · {pickText(right.name, lang)} 동시합격자의 연도·전형·최종선택·스펙·후기 원본 데이터 (행 클릭 시 원문 펼침)
+                {leftDisplay} · {rightDisplay} 동시합격자의 연도·전형·최종선택·스펙·후기 원본 데이터 (행 클릭 시 원문 펼침)
               </p>
             </div>
           </div>
@@ -1082,7 +1488,9 @@ export default function VsDetailClient({
                     </div>
                   )}
                   <div className="bg-[#111111]/85 px-3 py-1.5 min-w-0">
-                    <div className="text-sm font-black truncate">{pickText(u.name, lang)}</div>
+                    <div className="text-sm font-black truncate">
+                      {formatUniversityName(u.name, lang, u.countryCode)}
+                    </div>
                     <div className="text-[11px] text-stone-300 flex items-center gap-1">
                       <MapPin className="w-3 h-3 shrink-0" />
                       <span className="truncate">
@@ -1101,7 +1509,7 @@ export default function VsDetailClient({
                   className="nb-btn bg-[#FDE047] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
                 >
                   <Building2 className="w-3.5 h-3.5" />
-                  <span>{u.shortName} 8개 게시판 라운지 →</span>
+                  <span>{u.shortName} 라운지 바로가기 →</span>
                 </Link>
                 <a
                   href={u.website}
@@ -1124,10 +1532,10 @@ export default function VsDetailClient({
               <tr className="bg-[#FEF9C3] border-b-[2.5px] border-[#111111]">
                 <th className="text-left p-3.5 font-black w-1/4 border-r-2 border-[#111111]">비교 항목</th>
                 <th className="text-left p-3.5 font-black w-[37.5%] border-r-2 border-[#111111]">
-                  {pickText(left.name, lang)}
+                  {leftDisplay}
                 </th>
                 <th className="text-left p-3.5 font-black w-[37.5%]">
-                  {pickText(right.name, lang)}
+                  {rightDisplay}
                 </th>
               </tr>
             </thead>
@@ -1153,7 +1561,9 @@ export default function VsDetailClient({
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-black inline-flex items-center gap-1.5">
                 <BookOpen className="w-4 h-4" />
-                <span>{pickText(u.name, lang)} 대표 학과 ({u.majors.length})</span>
+                <span>
+                  {formatUniversityName(u.name, lang, u.countryCode)} 대표 학과 ({u.majors.length})
+                </span>
               </h3>
               <span
                 className="w-3 h-3 rounded-full border border-[#111111]"
@@ -1174,7 +1584,7 @@ export default function VsDetailClient({
         ))}
       </section>
 
-      {/* 4. Sub-Breakdown & Selection Reasons (if present) */}
+      {/* 4. Sub-Breakdown & Selection Reasons */}
       {subBreakdown.length > 0 && (
         <section className="nb-box bg-white p-5 space-y-3">
           <h2 className="text-base font-black">세부 학과 · 전형별 선택 비율</h2>
@@ -1198,47 +1608,40 @@ export default function VsDetailClient({
       )}
 
       {(reasonsLeft.length > 0 || reasonsRight.length > 0) && (
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="nb-box bg-white p-4 space-y-3">
-            <div
-              className="px-3 py-2 border-2 border-[#111111] font-black text-sm text-white"
-              style={{ backgroundColor: left.color }}
-            >
-              {pickText(left.name, lang)} 선택 사유
+        <section id="selection-reasons" className="space-y-3">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 className="text-lg sm:text-xl font-black text-[#111111]">
+                {lang === "en"
+                  ? "Selection Reasons & Student Reviews"
+                  : "합격자 선택 사유 · 실제 후기 비교"}
+              </h2>
+              <p className="text-xs sm:text-sm font-semibold text-stone-500">
+                {lang === "en"
+                  ? "Filter by direct cross-admit decisions or topic keywords, and expand to read full reviews."
+                  : "직접 동시합격 사유와 해당 대학 합격자 후기를 키워드별로 필터링하고 더 보기로 끝까지 읽어보세요."}
+              </p>
             </div>
-            {reasonsLeft.map((c) => (
-              <div key={c.id} className="bg-[#FFFBEB] border-2 border-[#111111] p-3 space-y-1.5">
-                <div className="flex justify-between text-xs">
-                  <span className="font-black inline-flex items-center gap-1">
-                    @{c.user}
-                    {c.verified && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />}
-                  </span>
-                  <span className="text-stone-500 font-bold">동시합격: {c.also}</span>
-                </div>
-                <p className="text-xs sm:text-sm font-semibold">{c.text}</p>
-              </div>
-            ))}
+            <span className="text-xs font-black text-stone-500 tabular">
+              {leftDisplay} {reasonsLeft.length}건 · {rightDisplay} {reasonsRight.length}건
+            </span>
           </div>
 
-          <div className="nb-box bg-white p-4 space-y-3">
-            <div
-              className="px-3 py-2 border-2 border-[#111111] font-black text-sm text-white"
-              style={{ backgroundColor: right.color }}
-            >
-              {pickText(right.name, lang)} 선택 사유
-            </div>
-            {reasonsRight.map((c) => (
-              <div key={c.id} className="bg-[#FFFBEB] border-2 border-[#111111] p-3 space-y-1.5">
-                <div className="flex justify-between text-xs">
-                  <span className="font-black inline-flex items-center gap-1">
-                    @{c.user}
-                    {c.verified && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />}
-                  </span>
-                  <span className="text-stone-500 font-bold">동시합격: {c.also}</span>
-                </div>
-                <p className="text-xs sm:text-sm font-semibold">{c.text}</p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+            <ReasonColumnPanel
+              uni={left}
+              displayName={leftDisplay}
+              reasons={reasonsLeft}
+              registerHref={`/crossadmit/register?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(right.slug)}`}
+              lang={lang}
+            />
+            <ReasonColumnPanel
+              uni={right}
+              displayName={rightDisplay}
+              reasons={reasonsRight}
+              registerHref={`/crossadmit/register?left=${encodeURIComponent(right.slug)}&right=${encodeURIComponent(left.slug)}`}
+              lang={lang}
+            />
           </div>
         </section>
       )}
@@ -1250,7 +1653,7 @@ export default function VsDetailClient({
             <div className="flex items-center justify-between border-b-2 border-[#111111] pb-2">
               <h3 className="text-sm font-black inline-flex items-center gap-1.5">
                 <Bell className="w-4 h-4" />
-                <span>{pickText(u.name, lang)} 최근 공지 · 뉴스</span>
+                <span>{formatUniversityName(u.name, lang, u.countryCode)} 최근 공지 · 뉴스</span>
               </h3>
               <Link href={`/univ/${u.slug}`} className="text-xs font-black underline">
                 전체 보기 →
