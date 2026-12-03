@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 import { getAdmissionRecords, saveAdmissionRecords } from "@/lib/dataStore";
+import { upsertAdmissionToSupabase } from "@/lib/supabase";
 import type { AdmissionRecord } from "@/lib/types";
 
 function isAuthorized(request: Request): boolean {
-  const token = process.env.ADMIN_API_TOKEN;
-  if (!token || token.length < 16) return false;
+  const token = process.env.ADMIN_API_TOKEN || process.env.ADMIN_SECRET;
+  if (!token || token.length < 8 || token === "[SENSITIVE]") return false;
   const authHeader = request.headers.get("authorization") || "";
-  return authHeader === `Bearer ${token}`;
+  const secretHeader = request.headers.get("x-admin-secret") || "";
+  return authHeader === `Bearer ${token}` || secretHeader === token;
 }
 
 export async function POST(request: Request) {
@@ -28,10 +30,17 @@ export async function POST(request: Request) {
     const merged = [...records, ...existing];
     saveAdmissionRecords(merged);
 
+    let syncedToSupabase = 0;
+    for (const rec of records) {
+      const res = await upsertAdmissionToSupabase(rec);
+      if (res.ok) syncedToSupabase++;
+    }
+
     return NextResponse.json({
       success: true,
       totalRecords: merged.length,
       newRecords: records.length,
+      syncedToSupabase,
     });
   } catch (error) {
     console.error("[API /admissions/upload] Error:", error);

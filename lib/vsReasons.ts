@@ -173,6 +173,9 @@ export function buildAllReasonsForSide(params: {
     if (id.startsWith("pub-kr-") && admIds.has(`pub-kr-adm-${id.slice(7)}`)) {
       return `/admissions/pub-kr-adm-${id.slice(7)}`;
     }
+    if (id.startsWith("intl-") && admIds.has(`intl-adm-${id.slice(5)}`)) {
+      return `/admissions/intl-adm-${id.slice(5)}`;
+    }
     return `/card/${id}`;
   };
 

@@ -14,6 +14,7 @@ import {
   queryPaginatedReasons,
   type CuratedReasonRaw,
 } from "@/lib/vsReasons";
+import { fetchLiveCrossAdmitsFromSupabase } from "@/lib/supabase";
 
 export async function GET(request: Request) {
   try {
@@ -36,7 +37,10 @@ export async function GET(request: Request) {
     const rightTrack = getTrackGroupBySlugOrName(rightUni.slug);
 
     const comparisons = buildAllComparisons(verifiedOnly);
-    const allSubs = getCrossAdmitSubmissions();
+    const localSubs = getCrossAdmitSubmissions();
+    const liveSubs = await fetchLiveCrossAdmitsFromSupabase();
+    const seenSubIds = new Set(liveSubs.map((s) => s.id));
+    const allSubs = [...liveSubs, ...localSubs.filter((s) => !seenSubIds.has(s.id))];
     const subs = verifiedOnly ? allSubs.filter((s) => s.verified) : allSubs;
 
     // 1. Check if a curated matchup directly matches this pair
@@ -165,6 +169,9 @@ export async function GET(request: Request) {
       }
       if (id.startsWith("pub-kr-") && admIds.has(`pub-kr-adm-${id.slice(7)}`)) {
         return `/admissions/pub-kr-adm-${id.slice(7)}`;
+      }
+      if (id.startsWith("intl-") && admIds.has(`intl-adm-${id.slice(5)}`)) {
+        return `/admissions/intl-adm-${id.slice(5)}`;
       }
       return `/card/${id}`;
     };

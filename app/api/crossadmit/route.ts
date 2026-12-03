@@ -7,7 +7,12 @@ import {
   getAdmissionRecords,
   saveAdmissionRecords,
 } from "@/lib/dataStore";
-import type { CrossAdmitSubmission } from "@/lib/types";
+import {
+  fetchLiveCrossAdmitsFromSupabase,
+  upsertCrossAdmitToSupabase,
+  upsertAdmissionToSupabase,
+} from "@/lib/supabase";
+import type { CrossAdmitSubmission, AdmissionRecord } from "@/lib/types";
 
 export async function GET(request: Request) {
   try {
@@ -18,7 +23,10 @@ export async function GET(request: Request) {
     const university2 = searchParams.get("university2");
     const verifiedOnly = searchParams.get("verified") === "true";
 
-    const submissions = getCrossAdmitSubmissions();
+    const localSubs = getCrossAdmitSubmissions();
+    const liveSubs = await fetchLiveCrossAdmitsFromSupabase();
+    const seenIds = new Set(liveSubs.map((s) => s.id));
+    const submissions = [...liveSubs, ...localSubs.filter((s) => !seenIds.has(s.id))];
 
     // 1. Lookup single submission record (for /card/[id])
     if (submissionId) {
@@ -141,8 +149,10 @@ export async function POST(request: Request) {
       registeredMajor: registeredMajor || (admittedMajors && admittedMajors[registeredUniversity]) || "",
       reasonTags: cleanTags,
       quote: cleanQuote,
+      review: cleanQuote || undefined,
       verified: Boolean(verified),
       year: typeof year === "number" ? year : 2027,
+      source: "direct",
       createdAt: new Date().toISOString(),
     };
 
@@ -151,8 +161,7 @@ export async function POST(request: Request) {
 
     // Also mirror into all-admissions.json for the Admissions DB
     const regUni = byName.get(registeredUniversity) || byEn.get(registeredUniversity);
-    const allAdm = getAdmissionRecords();
-    allAdm.unshift({
+    const newAdmRecord: AdmissionRecord = {
       id: `adm-${newSubmission.id}`,
       university: regUni?.name.ko || registeredUniversity,
       universityEn: regUni?.name.en || registeredUniversity,
@@ -168,13 +177,22 @@ export async function POST(request: Request) {
       review: cleanQuote || undefined,
       likes: 1,
       comments: [],
-    });
+    };
+    const allAdm = getAdmissionRecords();
+    allAdm.unshift(newAdmRecord);
     saveAdmissionRecords(allAdm);
+
+    // Persist permanently to Supabase Postgres (when configured)
+    const [sbCa, sbAdm] = await Promise.all([
+      upsertCrossAdmitToSupabase(newSubmission),
+      upsertAdmissionToSupabase(newAdmRecord),
+    ]);
 
     return NextResponse.json({
       success: true,
       id: newSubmission.id,
       submission: newSubmission,
+      persistedToSupabase: sbCa.ok && sbAdm.ok,
     });
   } catch (error) {
     console.error("[API /crossadmit POST] Error:", error);

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getUniversities, saveUniversities } from "@/lib/dataStore";
+import { insertUniversityPostToSupabase } from "@/lib/supabase";
 
 export async function POST(
   request: Request,
@@ -42,8 +43,12 @@ export async function POST(
     const cleanUser = String(user || "member_27").trim().slice(0, 30);
     const today = new Date().toISOString().slice(0, 10);
 
+    let sbBoard: "free" | "lifeQA" | "career" | "gallery" = "free";
+    let sbPayload: Record<string, unknown> = {};
+    let sbId = "";
+
     if (board === "free") {
-      uni.freePosts.unshift({
+      const item = {
         id: `${slug}-f-${Date.now()}`,
         user: cleanUser,
         badge: uni.region === "KR" ? ".ac.kr 멤버" : ".edu 멤버",
@@ -53,9 +58,13 @@ export async function POST(
         likes: 1,
         comments: 0,
         createdAt: today,
-      });
+      };
+      uni.freePosts.unshift(item);
+      sbBoard = "free";
+      sbPayload = item;
+      sbId = item.id;
     } else if (board === "career") {
-      uni.careerPosts.unshift({
+      const item = {
         id: `${slug}-c-${Date.now()}`,
         user: cleanUser,
         badge: "동문·재학생",
@@ -65,9 +74,13 @@ export async function POST(
         likes: 1,
         comments: 0,
         createdAt: today,
-      });
+      };
+      uni.careerPosts.unshift(item);
+      sbBoard = "career";
+      sbPayload = item;
+      sbId = item.id;
     } else if (board === "life") {
-      uni.lifeQA.unshift({
+      const item = {
         id: `${slug}-qa-${Date.now()}`,
         q: cleanTitle,
         a: String(answer || "커뮤니티 재학생 및 동문의 답변을 기다리고 있습니다.").trim().slice(0, 600),
@@ -75,13 +88,17 @@ export async function POST(
         user: cleanUser,
         likes: 1,
         createdAt: today,
-      });
+      };
+      uni.lifeQA.unshift(item);
+      sbBoard = "lifeQA";
+      sbPayload = item;
+      sbId = item.id;
     } else if (board === "gallery") {
       const safeImageUrl =
         typeof imageUrl === "string" && /^https?:\/\//i.test(imageUrl.trim())
           ? imageUrl.trim().slice(0, 500)
           : undefined;
-      uni.gallery.unshift({
+      const item = {
         id: `${slug}-g-${Date.now()}`,
         title: cleanTitle,
         author: `@${cleanUser}`,
@@ -90,14 +107,35 @@ export async function POST(
         icon: "📸",
         likes: 1,
         createdAt: today,
-      });
+      };
+      uni.gallery.unshift(item);
+      sbBoard = "gallery";
+      sbPayload = item;
+      sbId = item.id;
     } else {
       return NextResponse.json({ success: false, error: "Invalid board" }, { status: 400 });
     }
 
     uni.members += 1;
     saveUniversities(list);
-    return NextResponse.json({ success: true, university: uni });
+
+    // Persist permanently to Supabase Postgres (when configured)
+    const sbRes = await insertUniversityPostToSupabase({
+      id: sbId,
+      universitySlug: uni.slug,
+      board: sbBoard,
+      author: cleanUser,
+      title: cleanTitle,
+      content: content ? String(content).trim().slice(0, 1000) : undefined,
+      tag: tag ? String(tag) : undefined,
+      payload: sbPayload,
+    });
+
+    return NextResponse.json({
+      success: true,
+      university: uni,
+      persistedToSupabase: sbRes.ok,
+    });
   } catch (error) {
     console.error("[API /universities/[slug]/posts] Error:", error);
     return NextResponse.json({ success: false, error: "Failed to save post" }, { status: 500 });

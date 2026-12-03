@@ -4,7 +4,17 @@ import {
   getAdmissionRecords,
   getUniversities,
 } from "@/lib/dataStore";
-import type { LocalizedText, UniversityProfile, WorldRegion } from "@/lib/types";
+import {
+  fetchLiveCrossAdmitsFromSupabase,
+  fetchLiveAdmissionsFromSupabase,
+} from "@/lib/supabase";
+import type {
+  LocalizedText,
+  UniversityProfile,
+  WorldRegion,
+  CrossAdmitSubmission,
+  AdmissionRecord,
+} from "@/lib/types";
 
 export type ProgramTrack = "undergrad" | "mba" | "grad" | "law" | "transfer" | "kr";
 export type TestCategory = "SAT/ACT" | "GMAT/GRE" | "LSAT" | "KR" | "IB/AP" | "OTHER";
@@ -130,7 +140,10 @@ function findUni(
   return bySlug.get(key) || byName.get(key);
 }
 
-function buildUnifiedRecords(): {
+function buildUnifiedRecords(
+  liveCrossSubs: CrossAdmitSubmission[] = [],
+  liveAdmRecords: AdmissionRecord[] = []
+): {
   records: LiveWireRecord[];
   schoolFacets: LiveWireSchoolFacet[];
   regionCounts: Record<string, number>;
@@ -148,8 +161,19 @@ function buildUnifiedRecords(): {
     byName.set(u.shortName.toLowerCase(), u);
   }
 
-  const crossSubs = getCrossAdmitSubmissions();
-  const admRecords = getAdmissionRecords();
+  const localCrossSubs = getCrossAdmitSubmissions();
+  const seenCrossIds = new Set(liveCrossSubs.map((s) => s.id));
+  const crossSubs = [
+    ...liveCrossSubs,
+    ...localCrossSubs.filter((s) => !seenCrossIds.has(s.id)),
+  ];
+
+  const localAdmRecords = getAdmissionRecords();
+  const seenAdmIds = new Set(liveAdmRecords.map((a) => a.id));
+  const admRecords = [
+    ...liveAdmRecords,
+    ...localAdmRecords.filter((a) => !seenAdmIds.has(a.id)),
+  ];
   const admById = new Map(admRecords.map((a) => [a.id, a]));
 
   const records: LiveWireRecord[] = [];
@@ -182,6 +206,12 @@ function buildUnifiedRecords(): {
       }
     } else if (s.id.startsWith("pub-kr-")) {
       const candidate = `pub-kr-adm-${s.id.slice(7)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
+    } else if (s.id.startsWith("intl-")) {
+      const candidate = `intl-adm-${s.id.slice(5)}`;
       if (admById.has(candidate)) {
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
@@ -475,12 +505,16 @@ let cachedPayload: {
   data: ReturnType<typeof buildUnifiedRecords>;
 } | null = null;
 
-function getUnifiedRecordsCached() {
+async function getUnifiedRecordsCached() {
   const now = Date.now();
   if (cachedPayload && now - cachedPayload.at < 20_000) {
     return cachedPayload.data;
   }
-  const data = buildUnifiedRecords();
+  const [liveCa, liveAdm] = await Promise.all([
+    fetchLiveCrossAdmitsFromSupabase(),
+    fetchLiveAdmissionsFromSupabase(),
+  ]);
+  const data = buildUnifiedRecords(liveCa, liveAdm);
   cachedPayload = { at: now, data };
   return data;
 }
@@ -491,7 +525,7 @@ export async function GET(request: Request) {
     const mode = searchParams.get("mode") || "full";
 
     const { records, schoolFacets, regionCounts, admissionTypeFacets, topPairs } =
-      getUnifiedRecordsCached();
+      await getUnifiedRecordsCached();
 
     if (mode === "ticker") {
       const krRich = records
