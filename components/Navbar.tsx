@@ -12,6 +12,7 @@ import {
   FilePlus2,
   Database,
   ShieldCheck,
+  Trophy,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import LiveDecisionTicker from "./LiveDecisionTicker";
@@ -35,6 +36,12 @@ export default function Navbar() {
       label: lang === "ko" ? "로우 데이터" : "Raw Dataset",
       icon: Database,
       match: (p: string) => p.startsWith("/raw") || p.startsWith("/admissions"),
+    },
+    {
+      href: "/tier",
+      label: lang === "ko" ? "티어표·월드컵" : "Tiers & Bracket",
+      icon: Trophy,
+      match: (p: string) => p.startsWith("/tier"),
     },
     {
       href: "/map",

@@ -200,18 +200,46 @@ export default function InteractiveVsHero({
   return (
     <section className="nb-box bg-white p-6 sm:p-10 space-y-8">
       {/* Clean Focused Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <span className="inline-block bg-[#FDE047] border border-[#18181B] rounded-md px-2.5 py-0.5 text-xs font-black">
-            CROSS-ADMIT VS · {isKo ? `${universities.length || 144}개 대학` : `${universities.length || 144} Universities`}
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight mt-2">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-block bg-[#FDE047] border border-[#18181B] rounded-md px-2.5 py-0.5 text-xs font-black">
+              CROSS-ADMIT VS · {isKo ? `48개국 ${universities.length || 410}개 대학` : `${universities.length || 410} Global Universities`}
+            </span>
+            <Link
+              href="/tier"
+              className="inline-block bg-[#18181B] text-[#A3E635] hover:bg-stone-800 rounded-md px-2.5 py-0.5 text-xs font-black transition"
+            >
+              {isKo ? "🏆 선호도 티어표 · 16강 월드컵 →" : "🏆 Preference Tiers & Bracket →"}
+            </Link>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
             {isKo
               ? "두 대학에 동시 합격하면 어디를 선택할까?"
               : "Which university do dual admits choose?"}
           </h1>
+          <p className="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed max-w-2xl">
+            {isKo ? (
+              <>
+                <strong className="text-[#111111] bg-[#FEF9C3] px-1.5 py-0.5 rounded">
+                  Cross-Admit(크로스어드밋)
+                </strong>
+                은 미국·해외 입시에서 가장 신뢰하는{" "}
+                <strong className="text-[#111111]">실제 대학 선호도(Revealed Preference)</strong>{" "}
+                지표입니다. 인위적인 대학 순위가 아니라, 두 학교에 동시 합격한 학생들의 진짜 최종 선택으로 증명합니다.
+              </>
+            ) : (
+              <>
+                <strong className="text-[#111111] bg-[#FEF9C3] px-1.5 py-0.5 rounded">
+                  Cross-Admit
+                </strong>{" "}
+                is the gold-standard metric of{" "}
+                <strong className="text-[#111111]">revealed university preference</strong> used across U.S. &amp; global admissions—measuring where dual-admitted students actually enroll.
+              </>
+            )}
+          </p>
         </div>
-        <div className="text-xs sm:text-sm font-bold text-stone-600 bg-stone-100 border border-stone-200 rounded-lg px-3.5 py-2 tabular self-start sm:self-center">
+        <div className="text-xs sm:text-sm font-bold text-stone-600 bg-stone-100 border border-stone-200 rounded-lg px-3.5 py-2 tabular self-start shrink-0">
           {stats.dataSource === "estimated"
             ? isKo
               ? "Yield 모델 추정 · 첫 기록 참여 가능"

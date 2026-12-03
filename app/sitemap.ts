@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
     { url: `${baseUrl}/en`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: `${baseUrl}/raw`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${baseUrl}/tier`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: `${baseUrl}/map`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/lounge`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
     { url: `${baseUrl}/study-in-korea`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
