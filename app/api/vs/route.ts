@@ -192,8 +192,8 @@ export async function GET(request: Request) {
 
     const admIds = new Set(getAdmissionRecords().map((a) => a.id));
     const resolveDetailHref = (id: string) => {
-      if (id.startsWith("kr-orbi-") && admIds.has(`kr-orbi-adm-${id.slice(8)}`)) {
-        return `/admissions/kr-orbi-adm-${id.slice(8)}`;
+      if (id.startsWith("kr-dc-") && admIds.has(`kr-dc-adm-${id.slice(6)}`)) {
+        return `/admissions/kr-dc-adm-${id.slice(6)}`;
       }
       if (id.startsWith("pub-") && admIds.has(`pub-adm-${id.slice(4)}`)) {
         return `/admissions/pub-adm-${id.slice(4)}`;

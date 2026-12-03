@@ -64,7 +64,7 @@ function findLinkedCrossAdmit(
 ): CrossAdmitSubmission | undefined {
   const candidates: string[] = [];
   if (admId.startsWith("pub-adm-")) candidates.push(`pub-${admId.slice(8)}`);
-  if (admId.startsWith("kr-orbi-adm-")) candidates.push(`kr-orbi-${admId.slice(12)}`);
+  if (admId.startsWith("kr-dc-adm-")) candidates.push(`kr-dc-${admId.slice(10)}`);
   if (admId.startsWith("legacy-adm-")) candidates.push(`legacy-ca-${admId.slice(11)}`);
   if (admId.startsWith("pub-kr-adm-")) candidates.push(`pub-kr-${admId.slice(11)}`);
   candidates.push(admId);

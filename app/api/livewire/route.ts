@@ -174,8 +174,8 @@ function buildUnifiedRecords(): {
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
       }
-    } else if (s.id.startsWith("kr-orbi-")) {
-      const candidate = `kr-orbi-adm-${s.id.slice(8)}`;
+    } else if (s.id.startsWith("kr-dc-")) {
+      const candidate = `kr-dc-adm-${s.id.slice(6)}`;
       if (admById.has(candidate)) {
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
