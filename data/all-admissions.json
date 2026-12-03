@@ -1,5 +1,3489 @@
 [
   {
+    "id": "w4-adm-bb72035039a6d5a0",
+    "university": "맨체스터 대학교",
+    "universityEn": "University of Manchester",
+    "universitySlug": "manchester",
+    "major": "Business & Economics",
+    "year": 2024,
+    "admissionType": "UCAS",
+    "status": "등록",
+    "createdAt": "2024-02-27T16:20:48.000Z",
+    "source": "web",
+    "username": "archive_bb7203",
+    "alsoAdmitted": [
+      "킹스 칼리지 런던",
+      "버밍엄 대학교"
+    ],
+    "review": "Help choosing a college - Msc Management. I am an international student from India and I need help choosing between University of Birmingham, University of Manchester (for msc management) and Kings College London (msc international management). I was initially very much into going to kings, its been a long standing dream of mine. But Birmingham and Manchester are ranked higher for business programs. Would employers prefer a graduate from one of these unis over the other? Whic",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-8858db77ee23578a",
+    "university": "킹스 칼리지 런던",
+    "universityEn": "King's College London",
+    "universitySlug": "kcl",
+    "major": "Undecided",
+    "year": 2023,
+    "admissionType": "UCAS",
+    "status": "등록",
+    "createdAt": "2023-02-27T19:13:09.000Z",
+    "source": "web",
+    "username": "archive_8858db",
+    "alsoAdmitted": [
+      "유니버시티 칼리지 런던 (UCL)"
+    ],
+    "review": "UCAS Email. So, I firmed KCL and insured Cardiff for Politics on Saturday. On my King’s portal, it says I’ve firmed/accepted my place. The only offers I declined were Bath, UCL and an alternative Cardiff course. Today, I get a strange email from UCAS saying that I have declined all my offers for this cycle and should look at UCAS extra, yet when I go on UCAS website it says I have still firmed and insured. Someone help, this is so weird and a bit scary since, well, I’d like t",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-ddb0cb93ea51da1d",
+    "university": "에든버러 대학교",
+    "universityEn": "University of Edinburgh",
+    "universitySlug": "edinburgh",
+    "major": "Pre-Med & Bio",
+    "year": 2024,
+    "admissionType": "UCAS",
+    "status": "등록",
+    "createdAt": "2024-02-29T15:35:14.000Z",
+    "source": "web",
+    "username": "archive_ddb0cb",
+    "alsoAdmitted": [
+      "맨체스터 대학교"
+    ],
+    "review": "Help in choosing between University of Manchester and University of Edinburgh. Which is worth studying at?. Hey guys, I'm an Indian Student who received an offer from University of Manchester (MS in Infection Biology) and University of Edinburgh (MS in Biotechnology) , and am expected to join during September of this year. I had a few questions I would like to enquire about, hoping you guys can answer them: 1) Firstly, the job opportunities in the respective fields and locati",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-f46fc12279da4fbf",
+    "university": "일리노이 대학교 (UIUC)",
+    "universityEn": "UIUC",
+    "universitySlug": "uiuc",
+    "major": "Business & Economics",
+    "year": 2026,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2026-02-24T20:11:06.000Z",
+    "source": "web",
+    "username": "archive_f46fc1",
+    "gpa": {
+      "unweighted": "3.71"
+    },
+    "review": "Transfer to LAS. I am an Parkland student, and my current GPA is 3.73. I am interested in applying for the Economics major at UIUC, but I am unsure about my competitiveness. I have heard that applicants usually need a GPA of 3.8 or higher to be admitted to the Economics program, so I am wondering whether a 3.71 GPA would still give me a realistic chance of admission.",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-fe8d445a558bd069",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Computer Science & AI",
+    "year": 2020,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2020-12-18T15:52:14.000Z",
+    "source": "web",
+    "username": "archive_fe8d44",
+    "alsoAdmitted": [
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "조지아 공과대학교",
+      "텍사스 대학교 오스틴",
+      "버지니아 대학교",
+      "밴더빌트 대학교",
+      "노스캐롤라이나 대학교 채플힐",
+      "UC 어바인"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1580"
+    },
+    "review": "Hispanic/Native American kid deferred from Harvard REA. I was hyped up by , and I thought that my results would be valuable to some people. I'm also just looking for some extra clarity and maybe some tips for RD! Demographics Gender: Male Race/Ethnicity: White/Hispanic/Native American Residence: Virginia Income: Upper-middle class Hooks: URM, advanced in math Intended Major(s) : I'm really undecided but I applied as mathematics and Chinese Academics GPA/Rank: 3.57/4.0 UW, 4.0",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-0f8b6afd75d1700d",
+    "university": "하버드 대학교",
+    "universityEn": "Harvard University",
+    "universitySlug": "harvard",
+    "major": "Business & Economics",
+    "year": 2020,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2020-12-19T19:59:25.000Z",
+    "source": "web",
+    "username": "archive_0f8b6a",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 33"
+    },
+    "review": "Harvard REA. I got into Harvard REA and I am literally crying. Here are my stats!! & x200B; Demographics Gender: Female Race/Ethnicity: Black Residence: Ohio Income Bracket: <$60k Type of School: Public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): First-gen, URM Intended Major(s) : Molecular and Cellular Biology Academics GPA (UW/W): 4.49, we don't do UW Rank (or percentile): We don't rank due to toxicity :) \\ of Honors/AP/IB/Dual Enrollment/etc.: 8 ho",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-16610f84dbda4ca6",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2020,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2020-12-19T22:04:41.000Z",
+    "source": "web",
+    "username": "archive_16610f",
+    "alsoAdmitted": [
+      "옥스퍼드 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1410 / IELTS 7.0"
+    },
+    "review": "International rejected from Cornell ED, updating with results as i go. First off, I just wanted to say congrats to everyone who has been getting accepted to their ED/EA schools recently!!! It’s a huge accomplishment Also any tips for RD would be highly appreciated :) I applied Cornell CALS ED and was rejected Basic info: Asian, male, from Kazakhstan, studying in top 5 school around country (we have 11 years of school, so I will graduate in my junior year) Intended Major: Envi",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-abc342ff8ff78927",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Engineering",
+    "year": 2020,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2020-12-20T02:35:53.000Z",
+    "source": "web",
+    "username": "archive_abc342",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "oop black female in stem. Demographics Gender: Female Race/Ethnicity: Black (Nigerian) Residence: Texas Income Bracket: $60,000 Type of School: Public Charter Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): URM, Top 2% (for Texas schools) Intended Major(s) : Mechanical Engineering Academics GPA (UW/W): 4.0/103.5 Rank (or percentile): 4/140 \\ of Honors/AP/IB/Dual Enrollment/etc.: 9 completed, 4 left Senior Year Course Load: AP Calc AB, Dual Credit World Li",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-21f275a871b143a8",
+    "university": "다트머스 대학교",
+    "universityEn": "Dartmouth College",
+    "universitySlug": "dartmouth",
+    "major": "Engineering",
+    "year": 2020,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2020-12-21T05:45:03.000Z",
+    "source": "web",
+    "username": "archive_21f275",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 36"
+    },
+    "review": "Dartmouth ED Acceptance Unhooked. CORONA YEAR Gender: Male Race/Ethnicity: White, Jewish Residence: California, Bay Area Income Bracket: Upper Middle Class/1% Type of School: Non-magnet Public (600 class size) Hooks: None Intended Major: Physics, but I made it clear in my essays that I was interested in all sciences Academics GPA (UW/W): 3.97/4.16 Rank (or percentile): School doesn't rank Senior Year Course Load - Quarter Grade: AP Physics C Mechanics - A AP Chemistry - A AP ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-2a20b6c7db9d4e80",
+    "university": "워싱턴 대학교 세인트루이스",
+    "universityEn": "Washington University in St. Louis",
+    "universitySlug": "washu",
+    "major": "Engineering",
+    "year": 2020,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2020-12-21T23:16:52.000Z",
+    "source": "web",
+    "username": "archive_2a20b6",
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1500"
+    },
+    "review": "accepted to harvard ea!. my demographics: gender: female race/ethnicity: black (african-american) Residence: north carolina income bracket: \\ 200k type of school: boarding, private hooks (ecruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): urm intended major(s) : economics, business, biomedical engineering academics: GPA (UW/W): 4.33 / N/A (not reported my by school) Rank (or percentile): N/A (not reported my by school) an idea of my courseload 6 honors (history/engl",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-81ba9720f58b649b",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "Undecided",
+    "year": 2020,
+    "admissionType": "Regular / EA",
+    "status": "등록",
+    "createdAt": "2020-12-22T00:59:44.000Z",
+    "source": "web",
+    "username": "archive_81ba97",
+    "alsoAdmitted": [
+      "시카고 대학교",
+      "UCLA",
+      "뉴욕 대학교 (NYU)",
+      "UC 샌디에이고",
+      "UC 데이비스",
+      "포덤 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1280"
+    },
+    "review": "Accepted to UChicago EA without a Test Score. Demographics Race/Gender: African-American Female Residence: Southern California Type of School: Public high school, not really competitive (the majority of students go to community college after graduating) Hooks: URM, parents are African immigrants but they both have graduate degrees Intended Major(s) : English, Media Studies Academics GPA (UW/W): 3.94/4.56 Rank (or percentile): 7/485 \\ of Honors/AP/IB/Dual Enrollment/etc.: 5 ho",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-46fd4bb06aa2ee16",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Natural Sciences & Math",
+    "year": 2020,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2020-12-23T05:05:00.000Z",
+    "source": "web",
+    "username": "archive_46fd4b",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 29"
+    },
+    "gpa": {
+      "unweighted": "3.8/4."
+    },
+    "review": "Midwest kid to UChicago (ED). (Note: I am using an alternate account in order to share my results. Too much self-identifying info on my other account lol) Demographics Gender: Male Race/Ethnicity: Central American Residence: Midwest Income Bracket: Upper Middle Type of School: Public, semi-competitive Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): URM Intended Major(s) - Undecided Academics/testing: ACT: 29 English / 35 Math / 35 Reading / 32 Science -- ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-3c10387bf2db3b85",
+    "university": "UCLA",
+    "universityEn": "UCLA",
+    "universitySlug": "ucla",
+    "major": "Engineering",
+    "year": 2020,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2020-12-25T20:52:35.000Z",
+    "source": "web",
+    "username": "archive_3c1038",
+    "alsoAdmitted": [
+      "UC 산타바바라",
+      "UC 데이비스"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "Stanford REA. Demographics Gender: Male Race/Ethnicity: White, Jewish Residence: California Income Bracket: $150K Type of School: Public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : Science, Technology, and Society; HumBio Academics GPA (UW/W): 3.97/4.2 Rank (or percentile): Top 3%(?) \\ of Honors/AP/IB/Dual Enrollment/etc.: WHAP (5), AP Lang (4), AP Calc BC (5), APUSH (5), AP Psych (4), Honors Chemistry Senior Year Course Load:",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-34b60978ec842d2e",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Business & Economics",
+    "year": 2020,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2020-12-30T18:52:24.000Z",
+    "source": "web",
+    "username": "archive_34b609",
+    "alsoAdmitted": [
+      "노스웨스턴 대학교",
+      "뉴욕 대학교 (NYU)",
+      "보스턴 대학교",
+      "워싱턴 대학교 세인트루이스",
+      "오하이오 주립대학교",
+      "노스이스턴 대학교",
+      "조지 워싱턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "gpa": {
+      "unweighted": "3.92"
+    },
+    "review": "Accepted Northwestern ED, also OSU Honors if anyone is interested. Demographics Gender: Male Race/Ethnicity: Asian Income Bracket: prefer to not disclose Type of School: Public Hooks: None Intended Major(s) : PoliSci, Econ Academics GPA (UW/W): 3.92 UW, 4.42 W Rank (or percentile): School doesn't rank, I estimate top 10-15%? out of about 400 students \\ of Honors/AP/IB/Dual Enrollment/etc.: 6 honors classes, 13 AP classes Senior Year Course Load: AP Chem, AP Research, Band, AP",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-25a9e9c7caf0f354",
+    "university": "매사추세츠 대학교 애머스트",
+    "universityEn": "UMass Amherst",
+    "universitySlug": "umass-amherst",
+    "major": "Business & Economics",
+    "year": 2020,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2020-12-31T00:18:47.000Z",
+    "source": "web",
+    "username": "archive_25a9e9",
+    "alsoAdmitted": [
+      "피츠버그 대학교",
+      "웰즐리 칼리지"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "Accepted Wellesley ED!!!!. Demographics Gender: Female/Nonbinary Race/Ethnicity: Asian Residence: MA (but i go to boarding school in my state as well) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : Economics, Theatre Arts Academics GPA/Rank (or percentile): n/a; my school has a weird system about grading so idk if it would be relevant + we have no ranking system but maybe a 3.8/4.0???? idk \\ of Honors/AP/IB/Dual Enrollment/etc.: ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-6fefa1865bacabca",
+    "university": "밴더빌트 대학교",
+    "universityEn": "Vanderbilt University",
+    "universitySlug": "vanderbilt",
+    "major": "Undecided",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-02T18:19:45.000Z",
+    "source": "web",
+    "username": "archive_6fefa1",
+    "alsoAdmitted": [
+      "노스캐롤라이나 대학교 채플힐",
+      "툴레인 대학교",
+      "피츠버그 대학교",
+      "포덤 대학교",
+      "애머스트 칼리지"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 31"
+    },
+    "gpa": {
+      "unweighted": "3.47"
+    },
+    "review": "Finally an average student!. & x200B; Demographics Gender: F Race/Ethnicity: White Residence: Midwest Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): First-Gen Intended Major(s) : Philosophy Academics GPA/Rank (or percentile):3.47 UW 3.89 W \\ of Honors/AP/IB/Dual Enrollment/etc.: Senior Year Course Load: Standardized Testing List the highest scores earned and all scores that were reported. SAT/ACT: 31 SAT II: AP/IB: Other (ex. IELTS, TOEFL, etc.): Extracu",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-080374b96b048ab7",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-05T04:44:57.000Z",
+    "source": "web",
+    "username": "archive_080374",
+    "alsoAdmitted": [
+      "칼텍 (Caltech)",
+      "존스홉킨스 대학교",
+      "워싱턴 대학교 세인트루이스"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1490 / ACT 35"
+    },
+    "review": "Finessed them test scores - recruited athlete - MIT & Caltech. Demographics Gender: Female Race/Ethnicity: White Residence: South Carolina Type of School: Public + STEM Governor's School Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Recruited athlete Intended Major(s) : CS Academics GPA (UW/W): 4.0/4.76 Rank (or percentile): 1% \\ of Honors/AP/IB/Dual Enrollment/etc.: 12 (taking 4 atm) Senior Year Course Load: AP Lang, AP Gov, APCSA, Multiva Algebra, Phy",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-4000f0b54fb9d655",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "Undecided",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-06T04:18:41.000Z",
+    "source": "web",
+    "username": "archive_4000f0",
+    "alsoAdmitted": [
+      "뉴욕 대학교 (NYU)",
+      "UC 샌디에이고"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 27"
+    },
+    "gpa": {
+      "unweighted": "3.56"
+    },
+    "review": "slightly above average student (maybe). Demographics Gender: female Race/Ethnicity: white Residence: southeast Income Bracket: $56,000/4 Type of School: public school, has gifted program and health academy Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): i struggle with borderline personality disorder Intended Major(s) : double major in psychology and english Academics GPA (UW/W): 3.56 UW/3.78 W, Rank (or percentile): 83/389 (top 25%) \\ of Honors/AP/IB/Dua",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-25613c2bb40e364e",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Pre-Med & Bio",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-07T00:05:02.000Z",
+    "source": "web",
+    "username": "archive_25613c",
+    "alsoAdmitted": [
+      "노스웨스턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "gpa": {
+      "unweighted": "3.91"
+    },
+    "review": "first-gen applicant from the midwest realizes he's going to northwestern. Demographics Gender: Male Race: White Residence: Midwest Bracket: Lower Middle Class Type of School: Public, Big City Hooks: First-generation college student, first-generation immigrant Intended Major: Biology/Pre-med Academics GPA: 3.91 UW / 4.77 W Class Rank: 13/775 Honors/APs/IBs/Dual-Enrollment/etc.: 11 Honors, 3 APs: APUSH (4), Bio (5), Chem (5), 7 IBs (Senior Year included): Math Studies SL (7), R",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-7128c990095a9379",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Engineering",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-08T05:03:14.000Z",
+    "source": "web",
+    "username": "archive_7128c9",
+    "alsoAdmitted": [
+      "UC 버클리",
+      "UCLA",
+      "뉴욕 대학교 (NYU)",
+      "조지아 공과대학교",
+      "버지니아 대학교",
+      "밴더빌트 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 36"
+    },
+    "gpa": {
+      "unweighted": "4.47"
+    },
+    "review": "“small town” public school basic girl going into mathematics. Demographics Gender: female Race/Ethnicity: white Residence: franklin tennessee Income Bracket: i do not remember exactly but it’s pretty high it’s between 200k-300k Type of School: public school Hooks: this doesn’t rly count but i included it in one of my apps, i’m the first female on my dads side to even graduate high school Intended Major(s) : industrial design, mathematics, mechanical engineering, IDM (for nyu)",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-3125259bbd064f3e",
+    "university": "브라운 대학교",
+    "universityEn": "Brown University",
+    "universitySlug": "brown",
+    "major": "Pre-Med & Bio",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-11T04:48:39.000Z",
+    "source": "web",
+    "username": "archive_312525",
+    "alsoAdmitted": [
+      "미시간 대학교",
+      "보스턴 대학교",
+      "워싱턴 대학교 세인트루이스",
+      "플로리다 대학교",
+      "터프츠 대학교",
+      "피츠버그 대학교",
+      "콜로라도 대학교 볼더",
+      "조지 워싱턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "An average girl with an above-average ACT. Will update as I hear back from schools :) Demographics Gender: Female Race/Ethnicity: White Residence: FL Type of School: basic Christian private school(but I’m Jewish) Hooks: girl in stem Intended Major(s) : biology, neuroscience, microbiology Academics GPA (UW/W): 3.6 UW, 3.87W I want to note here that I am what colleges like to call an upward trend: all B's in freshman year- all A's junior year Rank (or percentile): school doesn'",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-3bebf972015c4606",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-11T04:56:25.000Z",
+    "source": "web",
+    "username": "archive_3bebf9",
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1560"
+    },
+    "gpa": {
+      "unweighted": "3.8"
+    },
+    "review": "Late ED results!!. Demographics Gender: Female Race/Ethnicity: White Residence: NY Hooks: None & x200B; Intended Major(s ): Econ and public policy & x200B; Academics GPA: 3.8 UW, 4.79 W Rank: Top 10% \\ Honors/AP/IB/Dual Enrollment: IB student, all IB/AP/honors classes junior and senior year Senior Year: 3 IB HLs, 1 IB SL, AP Gov, AP Physics C, Multivariable calc & x200B; Standardized Testing SAT: 1560 (760RW, 800M) SAT2: 800 Math 2 AP: Calc BC: 5 (AB subscore 5), Computer Sci",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-bbc35f49952bfa6d",
+    "university": "뉴욕 대학교 (NYU)",
+    "universityEn": "New York University",
+    "universitySlug": "nyu",
+    "major": "Business & Economics",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-13T20:23:11.000Z",
+    "source": "web",
+    "username": "archive_bbc35f",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "ED NYU Result. Gender: Male Race/Ethnicity: White Residence: North East Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Intended Major(s):Environmental Studies GPA/Rank (or percentile): 3.6 UW (school does weight) \\ of Honors/AP/IB/Dual Enrollment/etc.: AP Macroeconomics, AP stats, Calc AB Senior Year Course Load: All AP courses were taken in senior year SAT/ACT: 35 SAT II: Math 800 AP/IB: Other (ex. IELTS, TOEFL, etc.): Extracurriculars/Activities: Eagle",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-2679638b0c6da539",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Business & Economics",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-16T21:02:08.000Z",
+    "source": "web",
+    "username": "archive_267963",
+    "alsoAdmitted": [
+      "버지니아 대학교",
+      "밴더빌트 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "specialSkills": [
+      "🏆 Presidential Scholarship"
+    ],
+    "review": "Quirky polisci girl tests her luck at LACs and a few T20s (will update as we go!). Here we go, folks! I’ll keep updating this as I hear back from places. & x200B; Demographics • Gender: female • Race/Ethnicity: white • Residence: mountain west • Income Bracket: 100k - 150k • Type of School: public • Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): underrepresented state, if that’s a thing? Otherwise, nah. Intended Major(s): political science/public policy/",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-fb751327e8563dee",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Business & Economics",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-17T05:39:30.000Z",
+    "source": "web",
+    "username": "archive_fb7513",
+    "alsoAdmitted": [
+      "존스홉킨스 대학교",
+      "밴더빌트 대학교",
+      "워싱턴 대학교 세인트루이스"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "poli sci/bio at some t20s and LACs (will update). Demographics Gender: Male Race/Ethnicity: White Residence: Tennessee Income Bracket: 80k-120k Type of School: tiny classical christian school (think liberal arts high school) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): N/A Intended Major(s) : poli sci/public policy/biology/environmental science (depends on school) Academics GPA (UW/W): 4.0 UW (school doesn't weight) Rank (or percentile): 1/4 (like I sa",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-49e6492465d2ca5b",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Pre-Med & Bio",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-27T20:22:10.000Z",
+    "source": "web",
+    "username": "archive_49e649",
+    "alsoAdmitted": [
+      "UC 버클리",
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "존스홉킨스 대학교",
+      "UC 샌디에이고",
+      "워싱턴 대학교 (UW)",
+      "UC 어바인",
+      "UC 산타바바라"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "I applied to 24 schools (regrets+results)- almost bay area asian. Demographics Gender: Female Race/Ethnicity: Asian (Indian) Residence: California (near Bay Area) Income Bracket: Upper Type of School: Public, competitive Hooks: um... Intended Major(s) : Human Bio/Bio (depends on school), intended pre-med Academics GPA (UW/W): 4.0/4.37 (end of junior year, current is 4.4, UC GPA is 4.4, senior year 4.0/4.6) Rank (or percentile): first decile (top 10%) \\ of Honors/AP/IB/Dual En",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-c0364a90adffe084",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-29T23:25:22.000Z",
+    "source": "web",
+    "username": "archive_c0364a",
+    "alsoAdmitted": [
+      "코넬 대학교",
+      "카네기멜론 대학교 (CMU)",
+      "뉴욕 대학교 (NYU)",
+      "보스턴 대학교",
+      "터프츠 대학교",
+      "보스턴 칼리지",
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 33"
+    },
+    "gpa": {
+      "unweighted": "4.24"
+    },
+    "review": "Another under qualified Asian student from New Jersey (will update as I receive decisions). Demographics Gender: M Race/Ethnicity: Asian (Indian) Residence: New Jersey Income Bracket: Highest (I think my parents make like $400k+ per year but not too sure) Type of School: Private (Catholic) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): URM, I guess Intended Major(s) : Computer science/engineering Academics GPA: 4.2484/4 (school doesn't do unweighted, but",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-ed32de27315e682a",
+    "university": "노스캐롤라이나 대학교 채플힐",
+    "universityEn": "University of North Carolina at Chapel Hill",
+    "universitySlug": "unc",
+    "major": "Law & Policy",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-01-30T21:51:59.000Z",
+    "source": "web",
+    "username": "archive_ed32de",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 33"
+    },
+    "review": "Brown boi talks his way into T30’s(will update with RD). Demographics Gender: Male Race/Ethnicity: Asian(Indian) Residence: NC Income Bracket: 130Kish Type of School: Competitive public- dozen or so T20’s each year Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Nah Intended Major(s) : Political Science/Public policy Academics GPA (UW/W): 3.75/4.33 Rank (or percentile):50/440ish just outside top 10% \\ of Honors/AP/IB/Dual Enrollment/etc.: 8 Senior Year Co",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-7f6d23b85a2e6d2a",
+    "university": "미시간 대학교",
+    "universityEn": "University of Michigan",
+    "universitySlug": "umich",
+    "major": "Business & Economics",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "등록",
+    "createdAt": "2021-01-30T22:37:55.000Z",
+    "source": "web",
+    "username": "archive_7f6d23",
+    "alsoAdmitted": [
+      "뉴욕 대학교 (NYU)"
+    ],
+    "specialSkills": [
+      "🏆 full ride"
+    ],
+    "review": "latino boi college search ends abruptly with a full ride. Demographics Gender: nonbinary boy type? some schools didn't allow me to mark nonbinary so malee i guess AGHKJSDHGFKJSDHGFKJSDFJKN Race/Ethnicity: white mixed puerto rican latino Residence: midwest (michigan) Income Bracket: i literally do not know but i'd say something like \\ 50-70k depending on the year my parents own a small business so income really fluctuates Type of School: public, standard large-ish city high sc",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-ff9eec3120a8d9b0",
+    "university": "버지니아 대학교",
+    "universityEn": "University of Virginia",
+    "universitySlug": "uva",
+    "major": "Business & Economics",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-02T22:05:37.000Z",
+    "source": "web",
+    "username": "archive_ff9eec",
+    "alsoAdmitted": [
+      "노스이스턴 대학교",
+      "툴레인 대학교",
+      "매사추세츠 대학교 애머스트",
+      "포덤 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 31"
+    },
+    "gpa": {
+      "unweighted": "3.44"
+    },
+    "review": "chick w/ ADHD who doesn’t care about RD decisions. EA Schools: UMass Amherst, University of Vermont, University of Virginia, Fordham, Tulane, Villanova, Northeastern, Case Western Reserve Demographics Gender: Female Race/Ethnicity: White Residence: MA Income Bracket: 250k ish Type of School: Urban public exam school Hooks: 3rd gen UVA legacy (won’t even help bc i’m OOS and have low GPA) Intended Major(s) : Accounting Academics GPA (UW/W): 3.44UW / 3.64W (includes first half o",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-a354131b8cba87a6",
+    "university": "맥길 대학교",
+    "universityEn": "McGill University",
+    "universitySlug": "mcgill",
+    "major": "Pre-Med & Bio",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-04T15:16:03.000Z",
+    "source": "web",
+    "username": "archive_a35413",
+    "alsoAdmitted": [
+      "세인트앤드루스 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "specialSkills": [
+      "🏆 Presidential Scholarship"
+    ],
+    "review": "super weird list of schools bc i'm pre-med but oh well!. Demographics Gender: Male Race/Ethnicity: White Residence: Tennessee Income Bracket: Upper Middle Type of School: Highly competitive small independent school Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): N/A Intended Major(s) : International Studies (Double Minor in Bio and Spanish + I'm strangely pre-med) Academics GPA (UW/W): 3.5UW/4.31W Rank (or percentile): N/A (small school) \\ of Honors/AP/IB",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-2ccd45c0dbbc8fa5",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-05T02:46:41.000Z",
+    "source": "web",
+    "username": "archive_2ccd45",
+    "alsoAdmitted": [
+      "칼텍 (Caltech)",
+      "시카고 대학교",
+      "UC 버클리",
+      "카네기멜론 대학교 (CMU)",
+      "조지아 공과대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 36"
+    },
+    "gpa": {
+      "unweighted": "3.9"
+    },
+    "review": "A hookless Asian male's successful STEM shotgun!. Demographics Gender: Male Race/Ethnicity: Asian Region: Midwest Income: Middle? Upper-Middle? idk Type of School: Private, not a feeder Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): N/A Academics Intended Major: Math/CS/Physics (still undecided) - GPA: 3.9UW, no weighted - Rank (or percentile): N/A - ACT: 36 (36E/36M/35R/36S/10) - SAT: N/A - SAT II: Math II: 800, Physics: 800 Course Load : - \\ of Honors/",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-273f804da3d41bf5",
+    "university": "프린스턴 대학교",
+    "universityEn": "Princeton University",
+    "universitySlug": "princeton",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-06T06:53:16.000Z",
+    "source": "web",
+    "username": "archive_273f80",
+    "alsoAdmitted": [
+      "존스홉킨스 대학교",
+      "밴더빌트 대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.9"
+    },
+    "review": "Asian girl in CS. Demographics Gender: Female Race/Ethnicity: Asian Income: Middle? Bottom Middle idk Type of School: Public Geographic: NY Hooks: Female in Comp Sci ig Academics Intended Major: Comp Sci/ Info Sci depending on the school - GPA: 3.9UW, 4.1 W - Rank (or percentile): N/A - SAT: N/A Course Load : - \\ of Honors/AP/IB/Dual Enrollment/etc.: 1 Honors, 5 AP (Three 4s) in AP Lang, APUSH, and AP environmental sci - Totally flunked AP Calc so I didn’t include that and di",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-99428bee85566850",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "Engineering",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-28T02:25:56.000Z",
+    "source": "web",
+    "username": "archive_99428b",
+    "alsoAdmitted": [
+      "UCLA",
+      "미시간 대학교",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "UC 산타바바라",
+      "위스콘신 대학교 매디슨"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1500"
+    },
+    "gpa": {
+      "unweighted": "4.00/4.0"
+    },
+    "review": "Int’l girl SURVIVED public ivy day: ACCEPTED Engineering GaTech, UIUC, Purdue, UW-Madison, UMN, Penn State. Demographics : Asian female, international not applying for FA from one of the three nation’s most competitive private school Intended Major : Chemical Engineering Test Scores : SAT: 1500 (ERW700, MATH800) submitting scores SAT Subject: Math II 800, Chem 770, Phys 780 AP: Physics C Mechanics 5, Chemistry 5, Calculus BC 5, Biology 5 UW/W GPA and Rank : UW GPA 4.00/4.00, ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-482a14105c8d7dee",
+    "university": "카네기멜론 대학교 (CMU)",
+    "universityEn": "Carnegie Mellon University",
+    "universitySlug": "cmu",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-28T04:01:05.000Z",
+    "source": "web",
+    "username": "archive_482a14",
+    "alsoAdmitted": [
+      "미시간 대학교",
+      "일리노이 대학교 (UIUC)",
+      "텍사스 대학교 오스틴"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "Asian CS Shotgunner w/ Unique EC(?) Early Results. Demographics Gender: Male Race/Ethnicity: Asian Residence: East Coast Income Bracket: No Aid Type of School: Comp. Private Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): 💀 Intended Major(s) : For earlies, applied straight CS. For RD did biomedical engineering Academics GPA (UW/W): 3.9/4.0, no weighted Rank (or percentile): school doesn't rank, but around top 10%? \\ of Honors/AP/IB/Dual Enrollment/etc.: ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-90b79bf240c1734f",
+    "university": "미시간 대학교",
+    "universityEn": "University of Michigan",
+    "universitySlug": "umich",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-28T04:08:55.000Z",
+    "source": "web",
+    "username": "archive_90b79b",
+    "alsoAdmitted": [
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "워털루 대학교",
+      "밴더빌트 대학교",
+      "위스콘신 대학교 매디슨"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1570"
+    },
+    "review": "Indian International gets f ked early. Both Good and Bad. The Math isn't Math-ing up too. Indian International Male CS, Not full-pay, ED. Can it get any worse? Demographics Gender: Male (RIP) Race/Ethnicity: Indian (RIP 2) Residence: India (Non-US Citizen, No Green Card) ( RIP) Income Bracket: 130k; need aid, Full pay at publics | \\[RIP-ped my ass open 💀\\] Type of School: Private, not well knows, non-feeder \\[Fuck my life already\\] Hooks (Recruited Athlete, URM, First-Gen, G",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-36cd62cbb1d4b40d",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-28T14:54:08.000Z",
+    "source": "web",
+    "username": "archive_36cd62",
+    "alsoAdmitted": [
+      "UCLA",
+      "카네기멜론 대학교 (CMU)",
+      "미시간 대학교",
+      "UC 샌디에이고",
+      "일리노이 대학교 (UIUC)",
+      "UC 어바인",
+      "펜실베이니아 주립대학교",
+      "노스캐롤라이나 주립대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.97"
+    },
+    "review": "TEST OPTIONAL GETS INTO T20. demographics: female, asian, no financial aid required gpa: 3.97 UW my counselor says a lot of colleges consider this as 4.3 W for my curriculum 9th grade: 96% 10th grade: 93% 11th grade: 97% 12th mid year: 86% 🚩(i gave a half assed explanation lol) Predicted Final: 93-97% SAT: TO / 1450 🚩 (I could only give it once because firstly dates were limited and secondly covid got much worse in 2021 no one knew if they would even go to college) TOEFL: 1",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-ab05924848ac84f9",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-28T15:19:27.000Z",
+    "source": "web",
+    "username": "archive_ab0592",
+    "alsoAdmitted": [
+      "칼텍 (Caltech)",
+      "카네기멜론 대학교 (CMU)",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "텍사스 대학교 오스틴",
+      "노스이스턴 대학교",
+      "렌셀러 폴리테크닉 인스티튜트"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1530"
+    },
+    "review": "Asian Male gets into Top Engineering Schools OOS. Demographics: Asian Male, rural, medium sized and semi-competitive public high school, no hooks Intended Major: Electrical/Computer Engineering. Applied as Computer Engineering wherever I could. SAT: 1530 (790M, 740R) GPA: 5.021 (mixture of two GPA scales, so this number is a bit convoluted). All A's, handful of A-s and 1B. Overall, A average. APs/Dual Enrollments: DE Calc 1 and Calc 2, DE Multivariable Calculus, DE Applied Li",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-f0c70e02bb30c151",
+    "university": "위스콘신 대학교 매디슨",
+    "universityEn": "University of Wisconsin-Madison",
+    "universitySlug": "uw-madison",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-28T16:46:07.000Z",
+    "source": "web",
+    "username": "archive_f0c70e",
+    "alsoAdmitted": [
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 29"
+    },
+    "gpa": {
+      "unweighted": "3.77"
+    },
+    "review": "Top of the world to rock bottom.. Demographics Gender: Male Race/Ethnicity: Nepalese/Asian (rip) Residence: North Carolina Income Bracket: \\ 130k Type of School: semi-competitive public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : CS (rip) Academics GPA (UW/W): 4.33W/3.77UW Rank (or percentile): 86/415 (barely outside of top 20%) \\ of Honors/AP/IB/Dual Enrollment/etc.: 7 APs, 7 DEs, 15 honors by end of high school Senior Year C",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-1b50efb5ab52cd99",
+    "university": "하버드 대학교",
+    "universityEn": "Harvard University",
+    "universitySlug": "harvard",
+    "major": "Business & Economics",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-28T16:51:28.000Z",
+    "source": "web",
+    "username": "archive_1b50ef",
+    "alsoAdmitted": [
+      "컬럼비아 대학교",
+      "펜실베이니아 대학교 (UPenn)",
+      "코넬 대학교",
+      "브라운 대학교",
+      "시카고 대학교",
+      "서던캘리포니아 대학교 (USC)",
+      "듀크 대학교",
+      "노스웨스턴 대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.71"
+    },
+    "review": "African American Test Optional Chemistry Major takes a few Ws so far (Shotgunning, so most decisions pending). Demographics: African-American Male, LGBTQ(+) Title I HS in TX, income 40k & x200B; Intended Major: Chemistry + Political Science & x200B; Test Scores : Test Optional & x200B; UW/W GPA and Rank: 3.71 UW, 4.27 W, 98 W 14/343 & x200B; Coursework : 11 Dual Enrollment, 2 AP, 8 Honor (Max curriculum) (16 DE for RD) (Graduating w/ Associates of Arts, 60 Hours) & x200B; Sen",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-d8cd9adbd50309cf",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-28T23:11:48.000Z",
+    "source": "web",
+    "username": "archive_d8cd9a",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)",
+      "칼텍 (Caltech)",
+      "시카고 대학교",
+      "UC 버클리",
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "카네기멜론 대학교 (CMU)",
+      "존스홉킨스 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 36"
+    },
+    "review": "Asian Male in CS + his best friend get W results. Demographics Gender: Asian Male from competetive bay area public, no hooks Intended Major(s) : CS/CS+Econ/CS+BA Academics GPA (UW/W): 3.97, one B+ Rank (or percentile): None, school doesn't rank. \\ of Honors/AP/IB/Dual Enrollment/etc.: highest course rigor, honors freshman/sophomore, 3 AP's junior yr, 4 this yr (school doesn't let us take AP's until junior yr because \"stress\") Senior Year Course Load: AP Physics C, AP Stats, A",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-49c621183fe5acda",
+    "university": "조지아 공과대학교",
+    "universityEn": "Georgia Tech",
+    "universitySlug": "gatech",
+    "major": "Engineering",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-29T02:10:28.000Z",
+    "source": "web",
+    "username": "archive_49c621",
+    "alsoAdmitted": [
+      "워털루 대학교"
+    ],
+    "testScores": {
+      "type": "IB",
+      "score": "IB 45"
+    },
+    "gpa": {
+      "unweighted": "3.99"
+    },
+    "review": "Unhooked int’l gets into T10s for engineering. Demographics Gender: Male Race/Ethnicity: South Asian Residence: East Asia Income Bracket: Middle class Type of School: Small private Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : Mechanical Engineering Academics GPA (UW/W): not officially calculated but approximated to 3.99 UW using GPA calculator Rank (or percentile): no ranks \\ of Honors/AP/IB/Dual Enrollment/etc.: Math AA HL, Ph",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-e9078d7efc745979",
+    "university": "뉴욕 대학교 (NYU)",
+    "universityEn": "New York University",
+    "universitySlug": "nyu",
+    "major": "Natural Sciences & Math",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-30T01:11:48.000Z",
+    "source": "web",
+    "username": "archive_e9078d",
+    "alsoAdmitted": [
+      "일리노이 대학교 (UIUC)",
+      "보스턴 대학교",
+      "밴더빌트 대학교",
+      "노스캐롤라이나 대학교 채플힐",
+      "오하이오 주립대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 32"
+    },
+    "gpa": {
+      "unweighted": "3.88"
+    },
+    "review": "southern average white girl is afraid!. Demographics Gender: F Race/Ethnicity: white Residence: south carolina Income Bracket: Upper Middle Type of School: public school Hooks: none Intended Major(s) : chemistry Academics GPA (UW/W): 3.88 UW / 4.32 W (top 4% of my grade) \\ of Honors/AP/IB/Dual Enrollment/etc.: 5 AP credits, 6 IB credits, 5 honors Senior Year Course Load: IB HL history, english, and another; IB SL chem, math, foreign language; AP environmental Standardized Tes",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-59ed86cbb0efd211",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Business & Economics",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-30T02:14:55.000Z",
+    "source": "web",
+    "username": "archive_59ed86",
+    "alsoAdmitted": [
+      "조지아 공과대학교",
+      "노스캐롤라이나 대학교 채플힐"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "Out of State accepted UNC EA. Demographics Gender: Male Race/Ethnicity: White Residence: Georgia Income Bracket: 100k Type of School: Noncompetitive small-ish public Hooks - LGBTQ+(?), semi-rural area Intended Major(s) : Urban Studies, Public Policy Academics GPA (UW/W): 4.0, 4.45 Rank (or percentile):20/ 330 \\ of Honors/AP/IB/Dual Enrollment/etc.:15 APs, 9(?) Honors classes Senior Year Course Load: AP calc ab/bc AP lang APES AP gov AP macro Chorus AP Art 2D Standardized Test",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-1f447755448e3be5",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Engineering",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-30T02:49:34.000Z",
+    "source": "web",
+    "username": "archive_1f4477",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)",
+      "카네기멜론 대학교 (CMU)",
+      "미시간 대학교",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "노스이스턴 대학교",
+      "매사추세츠 대학교 애머스트"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "gpa": {
+      "unweighted": "3.89"
+    },
+    "review": "First-gen boy is somewhat content. Demographics Gender: Male Race/Ethnicity: Chinese Residence: East Coast Income Bracket: Upper middle class (six digits) Type of School: Semi-competitive Public Hooks: First-gen?? One of my parents didn’t finish middle school lol Intended Major(s): Chemical engineering Academics GPA (UW/W): 3.89 UW and 4.3/4.5 W when I applied; dropped to 3.85 and 4.25 after the mid-year report :( Rank (or percentile): None \\ of Honors/AP/IB/Dual Enrollment/e",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-ba4bb8cedbe4a043",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-30T16:41:27.000Z",
+    "source": "web",
+    "username": "archive_ba4bb8",
+    "alsoAdmitted": [
+      "카네기멜론 대학교 (CMU)",
+      "미시간 대학교",
+      "일리노이 대학교 (UIUC)",
+      "텍사스 대학교 오스틴",
+      "밴더빌트 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1520"
+    },
+    "gpa": {
+      "unweighted": "4.23"
+    },
+    "review": "Intl male with mid awards/ECs somehow gets into top CS program...?. I initially wasn't going to apply for CS, because I knew it was way too competitive, and I instead applied for statistics. The only schools I applied for CS were schools that did not offer a statistics major or had some sort of joint major of CS and statistics. & x200B; Demographics: Gender: M Race: East Asian State: Texas (in state, but intl) Type of school: mid tier small private school full of rich stupid ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-223257f3b659adc0",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-30T18:35:27.000Z",
+    "source": "web",
+    "username": "archive_223257",
+    "alsoAdmitted": [
+      "칼텍 (Caltech)",
+      "UC 버클리",
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "카네기멜론 대학교 (CMU)",
+      "미시간 대학교",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)"
+    ],
+    "testScores": {
+      "type": "IELTS",
+      "score": "IELTS 8.0"
+    },
+    "review": "Indian Male with Mid ECs/Awards gets into UIUC CS Grainger??????. Demographics Gender: Male Race/Ethnicity: Indian Residence: India Income Bracket: - Type of School: Private Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): No hooks Intended Major(s) : Computer Science Academics GPA (UW/W):Grade 9: 6 A\\ sGrade 10: 5A\\ 1 AGrade 11: Term 1 and Term 2: 40/42IB Predicted: 43 Rank (or percentile): - \\ of Honors/AP/IB/Dual Enrollment/etc.:IB Mathematics Analysis ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-1205fb7cb47e87c4",
+    "university": "컬럼비아 대학교",
+    "universityEn": "Columbia University",
+    "universitySlug": "columbia",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-31T00:43:04.000Z",
+    "source": "web",
+    "username": "archive_1205fb",
+    "alsoAdmitted": [
+      "서던캘리포니아 대학교 (USC)"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 36"
+    },
+    "review": "Texas asian male survives .... Demographics Gender: Male Race/Ethnicity: Asian Residence: Texas (Dallas) Income Bracket: $100,000+ Type of School: Public Magnet Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : Mathematics, Data Science Academics GPA (UW/W): 4.0/school doesn't weight Rank (or percentile): school doesn't rank \\ of Honors/AP/IB/Dual Enrollment/etc.: all honors and 4 AP in 9th/10th, 11th/12th dual enrollment Senior Yea",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-d07455d83ae336e1",
+    "university": "버지니아 공과대학교",
+    "universityEn": "Virginia Tech",
+    "universitySlug": "vt",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-31T01:10:19.000Z",
+    "source": "web",
+    "username": "archive_d07455",
+    "alsoAdmitted": [
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1550"
+    },
+    "review": "Potato boi accepted to Northeastern CS. Demographics Gender: Male Race/Ethnicity: White Residence: Rural Idaho Income Bracket: $300k (we are not that rich lol, parents just own a small business) Type of School: Rural public Hooks: From the land of Napoleon Dynamite, nationally televised murders and famous potatoes Intended Major(s) : CS Academics GPA (UW/W): 4.0/4.3 Rank (or percentile): 6/245 \\ of Honors/AP/IB/Dual Enrollment/etc.: Probably like 10 honors, 7 APs (very rigoro",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-95dcd4b80bad7486",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "Business & Economics",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-01-31T19:25:25.000Z",
+    "source": "web",
+    "username": "archive_95dcd4",
+    "alsoAdmitted": [
+      "UCLA",
+      "텍사스 대학교 오스틴",
+      "버지니아 대학교",
+      "플로리다 대학교",
+      "보스턴 칼리지",
+      "노스이스턴 대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.87"
+    },
+    "review": "OOS white girl gets into UT Austin!!!!. Demographics Gender: F Race/Ethnicity: White Residence: Florida Income Bracket: 200k+ Type of School: Competitive PUBLIC School Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): legacy (sibling) Intended Major(s) : public relations, but I'm planning on applying to McCombs if I attend, for everywhere else on my list its a mix of marketing, media studies, and econ Academics GPA: 3.87 unweighted 4.98/6 weighted 2 AP, 11 ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-7cbbf7ea43b9ac6e",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-01T03:36:34.000Z",
+    "source": "web",
+    "username": "archive_7cbbf7",
+    "alsoAdmitted": [
+      "서던캘리포니아 대학교 (USC)",
+      "카네기멜론 대학교 (CMU)",
+      "뉴욕 대학교 (NYU)",
+      "미시간 대학교",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "버지니아 대학교",
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 33"
+    },
+    "review": "International CS Major with unexpected Early Acceptances. Demographics Gender: F Race/Ethnicity: East Asian Residence: East Asia (studied high school in an Oceanian country) Income Bracket: Upper middle Type of School: Public state school, semi-competitive Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : Computer Science Academics GPA (UW/W): No official GPA but approximately 3.8-3.9 UW Rank (or percentile): Top 1% (class of \\ 300)",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-f4cf18c42086d45f",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-04T20:40:59.000Z",
+    "source": "web",
+    "username": "archive_f4cf18",
+    "alsoAdmitted": [
+      "카네기멜론 대학교 (CMU)",
+      "미시간 대학교",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "버지니아 대학교",
+      "밴더빌트 대학교",
+      "위스콘신 대학교 매디슨",
+      "버지니아 공과대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.8"
+    },
+    "review": "artsy girl in stem does much better than she expected. Demographics Gender: female Race/Ethnicity: east asian Type of School: avg large public w/ very competitive program Hooks: legacy at upenn but they didn't care LOL Intended Major(s) : computer engineering (applied CS at some schools) Academics GPA: 3.8 UW/4.6 W when i applied, \\ 3.83/4.64 after mid-year report 4.0 excluding sophomore year (i think i had a sub 3.4 gpa that year. yikes!) C in precalc (lmao) explained the dr",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-66eda03319b4ad67",
+    "university": "퍼듀 대학교",
+    "universityEn": "Purdue University",
+    "universitySlug": "purdue",
+    "major": "Pre-Med & Bio",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-05T03:41:00.000Z",
+    "source": "web",
+    "username": "archive_66eda0",
+    "alsoAdmitted": [
+      "위스콘신 대학교 매디슨",
+      "케이스 웨스턴 리저브 대학교",
+      "포덤 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "gpa": {
+      "unweighted": "3.87"
+    },
+    "specialSkills": [
+      "🏆 full ride"
+    ],
+    "review": "Gamer girl gets a three stock. Demographics Gender: Female Race/Ethnicity: White Residence: WI Income Bracket: Middle class Type of School: Large, competitive public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : Genetics (or the closest thing available) and creative writing. I want to work in gene therapy and write novels Academics GPA (UW/W): 3.87 UW, no weighted Rank (or percentile): N/A \\ of Honors/AP/IB/Dual Enrollment/etc.:",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-0aa7f062faf5e67e",
+    "university": "뉴욕 대학교 (NYU)",
+    "universityEn": "New York University",
+    "universitySlug": "nyu",
+    "major": "Engineering",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-06T16:42:00.000Z",
+    "source": "web",
+    "username": "archive_0aa7f0",
+    "alsoAdmitted": [
+      "미시간 대학교",
+      "일리노이 대학교 (UIUC)",
+      "케임브리지 대학교",
+      "밴더빌트 대학교",
+      "로체스터 대학교",
+      "웨스턴 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1500 / IELTS 8.0"
+    },
+    "review": "Physics major Asian International apply after gap year in the middle of 11th Grade. School list (no Ivies): Vanderbilt, Stanford, Umich, UIUC,UFlorida, all UCs (except Riverside and Merced),NYU, University of Rochester, Case Western University Demographics Gender: Male (Straight) Race/Ethnicity: South East Asian Residence: International Type of School: 9th-10th at a private school abide by the country's education program(around 260 students; I attend standard class at 9th Gra",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-14a7af1b2ed68b15",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "Law & Policy",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-07T23:18:13.000Z",
+    "source": "web",
+    "username": "archive_14a7af",
+    "alsoAdmitted": [
+      "뉴욕 대학교 (NYU)",
+      "UC 산타바바라",
+      "노스이스턴 대학교",
+      "매사추세츠 대학교 애머스트"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1460"
+    },
+    "specialSkills": [
+      "🏆 Presidential scholarship"
+    ],
+    "review": "asian female + so far so good!. if i could edit my title i would but i realized it would probably have been good to let people know that i'm graduating in 3 years and not 4, which is why my activities and sat aren't as strong as they could be! early graduation is not a thing in my school and it was a real hassle to get administration to approve it but i made it!! Demographics Gender: female Race/Ethnicity: asian, chinese Residence: massachusetts Income Bracket: 100k Type of S",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-e3e496323e914327",
+    "university": "미시간 대학교",
+    "universityEn": "University of Michigan",
+    "universitySlug": "umich",
+    "major": "Pre-Med & Bio",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-01-28T23:45:40.000Z",
+    "source": "web",
+    "username": "archive_e3e496",
+    "alsoAdmitted": [
+      "조지아 공과대학교",
+      "노스이스턴 대학교",
+      "케이스 웨스턴 리저브 대학교",
+      "피츠버그 대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.95"
+    },
+    "review": "early action results!. (Friday, January 28th, 2022) Today I received my last early action decision and I thought it’d be nice to share how things went! Demographics Gender: Male Race/Ethnicity: Black/African-American Income: Solidly Middle Class State: Georgia School Type: Small Private Christian School Intended Major(s): Neuroscience, Biopsychology, Cognitive Science, Psychology, etc. Stats/Awards + ECs I had a 1420 SAT, 3.95 UW GPA, 4.44 W GPA (note: this was my gpa at the ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-ff109004f584aaf8",
+    "university": "위스콘신 대학교 매디슨",
+    "universityEn": "University of Wisconsin-Madison",
+    "universitySlug": "uw-madison",
+    "major": "Business & Economics",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-01-29T01:31:01.000Z",
+    "source": "web",
+    "username": "archive_ff1090",
+    "alsoAdmitted": [
+      "버지니아 공과대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1300 / ACT 30"
+    },
+    "review": "EA RESULTS. Demographics Gender: Male Race/Ethnicity: White Residence: Minnesota Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): UMN Legacy Intended Major(s) : Business Academics GPA/Rank (or percentile): 3.6uw 4.1w \\ of Honors/AP/IB/Dual Enrollment/etc.: 6 APs and about 10 honors Senior Year Course Load: AP Calc BC, Honors Anatomy, German 4 Honors, couple business classes, AP Gov, AP Psychology Standardized Testing ACT: 30 SAT: 1300 Extracurriculars/Acti",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-e614ff911f08498e",
+    "university": "카네기멜론 대학교 (CMU)",
+    "universityEn": "Carnegie Mellon University",
+    "universitySlug": "cmu",
+    "major": "Computer Science & AI",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-01-30T06:18:04.000Z",
+    "source": "web",
+    "username": "archive_e614ff",
+    "alsoAdmitted": [
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "보스턴 대학교",
+      "버지니아 대학교",
+      "워싱턴 대학교 세인트루이스",
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1560"
+    },
+    "review": "Average Kid With Bad EC's Applies to CS Colleges. Demographics Gender: Male Race/Ethnicity: White/Latino Residence: CT Income Bracket: Upper Class Type of School: Elite Private School Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Yale Legacy Intended Major(s) : Computer Science Academics GPA (UW/W): 4.0 UW Rank (or percentile): N/A \\ of Honors/AP/IB/Dual Enrollment/etc.: 8 APs, Everything else honors Standardized Testing List the highest scores earned a",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-c0164dfd3bf7c269",
+    "university": "위스콘신 대학교 매디슨",
+    "universityEn": "University of Wisconsin-Madison",
+    "universitySlug": "uw-madison",
+    "major": "Business & Economics",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-01-30T10:31:12.000Z",
+    "source": "web",
+    "username": "archive_c0164d",
+    "alsoAdmitted": [
+      "매사추세츠 대학교 애머스트"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1540"
+    },
+    "review": "Lucky Indian guy miraculously gets into all his EA schools. Demographics Gender: Male Race/Ethnicity: Indian Residence: India, but I hold US citizenship Income Bracket: Around 85k USD/year, EFC (based on the FAFSA) of 30k Type of School: Private, 250 students in graduating class Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : Mathematics Academics CBSE Curriculum, we don't do GPAs 9th grade: English- 81 Math- 94 Science- 86 Social",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-1e9774782d5d444b",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Pre-Med & Bio",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-01-30T19:59:29.000Z",
+    "source": "web",
+    "username": "archive_1e9774",
+    "alsoAdmitted": [
+      "텍사스 대학교 오스틴",
+      "밴더빌트 대학교",
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "Asian female with good stats losing her confidence. Demographics • Gender: female • Race/Ethnicity: Chinese • Residence: mid-south • Income Bracket: $80,000 (my parents live in China) • Type of School: small private religious school (only 30 students in my class) • Hooks: am US citizen but grew up in China; moved here by myself when I was 15; living with my parents friends Intended Major(s): biochemistry/neuroscience Academics • GPA (UW/W): 3.99/5.22 (school does weighted gpa",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-cae248ca4f036495",
+    "university": "컬럼비아 대학교",
+    "universityEn": "Columbia University",
+    "universitySlug": "columbia",
+    "major": "Business & Economics",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-01-31T20:52:15.000Z",
+    "source": "web",
+    "username": "archive_cae248",
+    "alsoAdmitted": [
+      "시카고 대학교",
+      "존스홉킨스 대학교",
+      "에모리 대학교",
+      "조지타운 대학교",
+      "노스이스턴 대학교",
+      "포덤 대학교",
+      "클레어몬트 맥케나 칼리지"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 31"
+    },
+    "gpa": {
+      "unweighted": "3.81"
+    },
+    "specialSkills": [
+      "🏆 Presidential Scholarship"
+    ],
+    "review": "7/7 In Early Action Round!. I've made a few posts on here (and deleted all of them lol) but since I have all my early action results back, I thought I could make another haha Demographics Gender: Female Race/Ethnicity: Black (Caribbean-American) Residence: Connecticut Income Bracket: Upper Middle Class (400k-500k) Type of School: Public Magnet High School (Competitive, but not as competitive as I thought) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): UR",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-6742edafa8a2cb0d",
+    "university": "텍사스 대학교 오스틴",
+    "universityEn": "UT Austin",
+    "universitySlug": "ut-austin",
+    "major": "Computer Science & AI",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-01-31T22:33:18.000Z",
+    "source": "web",
+    "username": "archive_6742ed",
+    "alsoAdmitted": [
+      "라이스 대학교",
+      "노스이스턴 대학교",
+      "포덤 대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.62"
+    },
+    "review": "deferred from Harvard + all my early action results !!! (giving some hope for my low GPA & test-optional ppl 😁). I just posted but I deleted it due to formatting issues sorryyyy </3 Demographics Gender: Female Race/Ethnicity: Black/first-gen immigrant Residence: Texas (😹) Income Bracket: 25k for 5 ppl Type of School: Public School Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): URM, First-Gen Intended Major(s) : Girlboss in STEM (computer science), appl",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-a969a3645fe3a4d1",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-01T00:58:14.000Z",
+    "source": "web",
+    "username": "archive_a969a3",
+    "alsoAdmitted": [
+      "서던캘리포니아 대학교 (USC)",
+      "카네기멜론 대학교 (CMU)",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "밴더빌트 대학교",
+      "워싱턴 대학교 세인트루이스",
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 36"
+    },
+    "gpa": {
+      "unweighted": "3.98"
+    },
+    "review": "some pretty aight results for EA (obligatory asian male in engineering). posting from a throwaway so as not to have this info tied to my main i am bored, tired, and procrastinating my homework so i resubbed and am writing this Demographics Gender: Male Race/Ethnicity: Asian Residence: MO Type of School: public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): nah Intended Major(s) : applied to EECS and computer engineering wherever possible, listed electric",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-a18e83889dabce77",
+    "university": "브라운 대학교",
+    "universityEn": "Brown University",
+    "universitySlug": "brown",
+    "major": "Law & Policy",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-01T01:40:45.000Z",
+    "source": "web",
+    "username": "archive_a18e83",
+    "alsoAdmitted": [
+      "보스턴 대학교",
+      "노스이스턴 대학교",
+      "조지 워싱턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "specialSkills": [
+      "🏆 Presidential Scholarship"
+    ],
+    "review": "imposter syndrome still exists !. Demographics Gender: Female Race/Ethnicity: Korean-American, half-white and half-Korean (second gen) Residence: Tennessee Income Bracket: Upper Middle Class Type of School: Public School, well-funded and many opportunities Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Legacy at NEU Intended Major(s) : Political Science Academics GPA (UW/W): 4.61 W, no UW Rank (or percentile): n/a \\ of Honors/AP/IB/Dual Enrollment/etc.: ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-b38aa788ac34a6d3",
+    "university": "카네기멜론 대학교 (CMU)",
+    "universityEn": "Carnegie Mellon University",
+    "universitySlug": "cmu",
+    "major": "Computer Science & AI",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-01T04:21:36.000Z",
+    "source": "web",
+    "username": "archive_b38aa7",
+    "alsoAdmitted": [
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "매사추세츠 대학교 애머스트"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 31"
+    },
+    "review": "32/31 (33) ACT, Four (4) total ECs, accepted to CS @ UMass Honors College, Georgia Tech 2023 transfer pathway.. Warning: mobile user (formatting) Demographics: 15/YO white male, Florida. ACT: 31 (35E, 31R, 30S, 26M) 32 (35E, 34R, 28S, 32M) 33 superscored GPA/Rank: 4UW/4.16W, 9/164 Coursework (DE = Dual Enrollment): Honors Algebra II, Honors US History, Honor English, Honors Biology, General Biology DE, Intro to Philosophy DE, Intro to Sociology DE, Intro to Computer Programmi",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-64ff88dac8e7fee4",
+    "university": "밴더빌트 대학교",
+    "universityEn": "Vanderbilt University",
+    "universitySlug": "vanderbilt",
+    "major": "Natural Sciences & Math",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-08T03:52:36.000Z",
+    "source": "web",
+    "username": "archive_64ff88",
+    "alsoAdmitted": [
+      "노스캐롤라이나 대학교 채플힐",
+      "오하이오 주립대학교",
+      "버지니아 공과대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "specialSkills": [
+      "🏆 full ride"
+    ],
+    "review": "White band kid from the NC suburbs applies to college!. Demographics Gender: M Race/Ethnicity: White Residence: North Carolina Income Bracket: Upper Middle Class Type of School: Suburban Public School Hooks: None really, gonna do marching band? Intended Major(s) : Put down undecided on all applications. Academics GPA (UW/W): 4.0 UW / 4.48 W Rank (or percentile): 32/397 (top 8%) \\ of Honors/AP/IB/Dual Enrollment/etc.: 8 total AP's: AP Lit, AP Gov, AP Physics I, APUSH, AP Lang,",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-aa3e15333921d70d",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Pre-Med & Bio",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-08T07:13:51.000Z",
+    "source": "web",
+    "username": "archive_aa3e15",
+    "alsoAdmitted": [
+      "UC 버클리",
+      "UCLA",
+      "존스홉킨스 대학교",
+      "뉴욕 대학교 (NYU)",
+      "미시간 대학교",
+      "UC 샌디에이고",
+      "버지니아 대학교",
+      "워싱턴 대학교 세인트루이스"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1580"
+    },
+    "gpa": {
+      "unweighted": "4.65"
+    },
+    "review": "Screw it, here are my results 😎 also sorry if formatting is terrible lol (will update as results arrive). Demographics Sex: No :(... Jk, Male Race/Ethnicity: Jew mixed white/North African (i look white but all my siblings are definitely brown-toned) Residence: NY (not NYC), but foreign national (applied w/o need) Hooks: Idk if it counts but I had $0 income for freshman and sophomore year (we were like visibly broke), other than that not too sure Intended Major : Biology, som",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-95318bc0ebbec7ca",
+    "university": "서던캘리포니아 대학교 (USC)",
+    "universityEn": "University of Southern California",
+    "universitySlug": "usc",
+    "major": "Pre-Med & Bio",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-09T05:43:05.000Z",
+    "source": "web",
+    "username": "archive_95318b",
+    "alsoAdmitted": [
+      "보스턴 대학교",
+      "밴더빌트 대학교",
+      "워싱턴 대학교 세인트루이스",
+      "케이스 웨스턴 리저브 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 31"
+    },
+    "review": "16 Applications Later.... Idk how I found this subreddit but it'll help me keep track of all my colleges so Demographics Gender: Female Race/Ethnicity: Korean American Residence: Illinois Income Bracket: Middle Class Type of School: Private Christian School Hooks: First-Gen Intended Major(s) : Psychology Academics GPA (UW/W): 3.99/4.01 Rank (or percentile): 5/24 \\ of Honors/AP/IB/Dual Enrollment/etc.: 2 Senior Year Course Load: World Literature/College Prep Composition, US Hi",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-e20a1a364f9bc7d2",
+    "university": "UC 샌디에이고",
+    "universityEn": "UC San Diego",
+    "universitySlug": "ucsd",
+    "major": "Business & Economics",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-10T19:48:01.000Z",
+    "source": "web",
+    "username": "archive_e20a1a",
+    "alsoAdmitted": [
+      "워싱턴 대학교 (UW)",
+      "UC 산타바바라",
+      "UC 데이비스",
+      "마이애미 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "applying to colleges my GPA is too low for 😁😁😁. Demographics Gender: F Race/Ethnicity: White Residence: Midwest Income Bracket: Don’t qualify for aid Type of School: Competitive Public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None (other than being a lesbian but I don’t think that counts) Intended Major(s) : Biology or Undecided Academics GPA (UW/W): 3.4UW/4.39W Rank (or percentile): School doesn’t rank \\ of Honors/AP/IB/Dual Enrollment/etc.: 3 ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-30284663b052ef63",
+    "university": "뉴욕 대학교 (NYU)",
+    "universityEn": "New York University",
+    "universitySlug": "nyu",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-11T14:58:13.000Z",
+    "source": "web",
+    "username": "archive_302846",
+    "alsoAdmitted": [
+      "퍼듀 대학교",
+      "노스이스턴 대학교",
+      "리하이 대학교",
+      "매사추세츠 대학교 애머스트"
+    ],
+    "gpa": {
+      "unweighted": "3.65"
+    },
+    "review": "Hispanic Girl with low GPA compared to colleges gets accepted at her dream school. \\ \\ Demographics\\ \\ \\ Gender: female \\ Race/Ethnicity: Hispanic \\ Residence: CT \\ Income Bracket: lower-middle \\ Type of School: Extremely competitive HS, one of the top public HS in the state. I go to a school outside of my town because I was selected out of a lottery to go to another town in the state for school to receive a better education when I was going into first grade. \\ Hooks: First g",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-61826d2f99ec5d35",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Engineering",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-12T00:21:48.000Z",
+    "source": "web",
+    "username": "archive_61826d",
+    "alsoAdmitted": [
+      "시카고 대학교",
+      "노스웨스턴 대학교",
+      "미시간 대학교",
+      "오하이오 주립대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "I am super-duper late, but better late than never! Northwestern ED acceptance!. Demographics Gender: Male Race/Ethnicity: White Residence: Cleveland, Ohio Income Bracket: 60k Type of School: Public School Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): First-Gen, low-income until very recently. Intended Major(s) : Economics and possibly industrial engineering Academics GPA (UW/W): 4.0/4.5 Rank (or percentile): school doesn't do rank. \\ of Honors/AP/IB/Dua",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-abc419483858a1eb",
+    "university": "툴레인 대학교",
+    "universityEn": "Tulane University",
+    "universitySlug": "tulane",
+    "major": "Pre-Med & Bio",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-12T22:15:22.000Z",
+    "source": "web",
+    "username": "archive_abc419",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 28"
+    },
+    "specialSkills": [
+      "🏆 full scholarship"
+    ],
+    "review": "applying to elite universities when your school offers no rigorous courses (but it worked out!). Demographics Gender: Female Race/Ethnicity: Caucasian Residence: Mid-Alantic Income Bracket: <25k Type of School: Vocational Public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): First-Gen, Disabled, Raised by Single Parent, Immigrant Parent Intended Major(s) : Biology, Peace & Conflict Studies Academics GPA (UW: 3.92 Rank (or percentile): 19/400 \\ of Honors/",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-af68b7ea1b905820",
+    "university": "스탠포드 대학교",
+    "universityEn": "Stanford University",
+    "universitySlug": "stanford",
+    "major": "Business & Economics",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-13T02:22:39.000Z",
+    "source": "web",
+    "username": "archive_af68b7",
+    "alsoAdmitted": [
+      "예일 대학교",
+      "컬럼비아 대학교",
+      "서던캘리포니아 대학교 (USC)",
+      "밴더빌트 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 29"
+    },
+    "review": "Yale & USC Acceptances (very hooked). Demographics Gender: Male Race/Ethnicity: Native American Residence: Oklahoma Income Bracket: <$10k/year Type of School: Medium-Sized Public Hooks: URM, First Gen, Low Income Intended Major(s) : Political Science, Urban Studies Academics GPA (UW/W): 3.903UW/4.41W Rank (or percentile): 7/300 \\ of Honors/AP/IB/Dual Enrollment/etc.: (prior to senior year) 2 APs, 2 Dual Enrollment, 6 Honors Senior Year Course Load: AP Calc BC, AP Phys C: Mech",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-6d149df9e63c6b81",
+    "university": "서던캘리포니아 대학교 (USC)",
+    "universityEn": "University of Southern California",
+    "universitySlug": "usc",
+    "major": "Business & Economics",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-15T02:46:02.000Z",
+    "source": "web",
+    "username": "archive_6d149d",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 26"
+    },
+    "review": "I am one of the USC merit scholarship finalists :). Demographics Gender: Female Race/Ethnicity: Two or More Races, Black and White Residence: Midwest Income Bracket: Lower Middle class Type of School: Middle-sized public high school (1000, grad class 401) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): 2nd-Gen, Independent Intended Major(s) : International Business (might minor in psychology and/or a language) Academics GPA (UW/W): 3.9/4.4 Rank (or percen",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-ac8766dd7a9f6482",
+    "university": "존스홉킨스 대학교",
+    "universityEn": "Johns Hopkins University",
+    "universitySlug": "jhu",
+    "major": "Engineering",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-15T19:37:29.000Z",
+    "source": "web",
+    "username": "archive_ac8766",
+    "alsoAdmitted": [
+      "조지아 공과대학교",
+      "텍사스 대학교 오스틴",
+      "라이스 대학교",
+      "밴더빌트 대학교",
+      "워싱턴 대학교 세인트루이스"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "gpa": {
+      "unweighted": "4.0"
+    },
+    "review": "Unexpected Acceptance. Unexpected acceptance Hello peoples, I thought this would be interesting to make after the stressful college process. Academics Competitive HS in DFW Area Rank: 25/825 GPA: 4.0 UW, 4.7321 W ACT: 35 SAT Subject Test: 800/Math 2 780/Physics AP Scores: 5-Physics C Mech, Physics C E&amp;amp;amp;amp;amp;M, Calc BC, Chem, AP Lang 4- APUSH and Psych Current Classes- Internship, Symphony Orchestra, UIL Competitions Class, AP Bio, AP Comp Sci A, Dual Credit Calc",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-a42061d6f18d69aa",
+    "university": "뉴욕 대학교 (NYU)",
+    "universityEn": "New York University",
+    "universitySlug": "nyu",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-15T20:05:50.000Z",
+    "source": "web",
+    "username": "archive_a42061",
+    "alsoAdmitted": [
+      "미시간 대학교",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "워싱턴 대학교 (UW)",
+      "버지니아 공과대학교",
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 33"
+    },
+    "review": "Mixed Race Kid Takes On Computer Science/Engineering Schools. Demographics Gender: Male Race/Ethnicity: Mixed (Part Indian, White, and has Native American affiliation) Residence: NJ Income Bracket: $125,000+ Type of School: Top, competitive public high school Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : Computer Science/Engineering Academics GPA (UW/W): UW: 3.74, W: 4.12 (at the time of submission) Rank (or percentile): N/A (Sc",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-5c98102cb2d95cc4",
+    "university": "서던캘리포니아 대학교 (USC)",
+    "universityEn": "University of Southern California",
+    "universitySlug": "usc",
+    "major": "Business & Economics",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-16T04:35:23.000Z",
+    "source": "web",
+    "username": "archive_5c9810",
+    "alsoAdmitted": [
+      "듀크 대학교",
+      "노스캐롤라이나 대학교 채플힐",
+      "노스캐롤라이나 주립대학교",
+      "하비 머드 칼리지"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 30"
+    },
+    "review": "I got really lucky. Demographics Gender: Female Race/Ethnicity: Cuban American Residence: North Carolina Income Bracket: Upper Middle Class Type of School: Public Mid-level High school Hooks URM, First-Gen Intended Major(s) : Neuroscience Academics GPA (UW/W): 3.85/4.56 Rank (or percentile): 32/520 \\ of Honors/AP/IB/Dual Enrollment/etc.: 11 APs, 6 Dual Enrollment, 9 Honors (incl. senior year) Senior Year Course Load: AP Stats, AP Lit, PE, Dual Enrolled Calc II, Psychology, an",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-8a294c4bec0b3b95",
+    "university": "뉴욕 대학교 (NYU)",
+    "universityEn": "New York University",
+    "universitySlug": "nyu",
+    "major": "Business & Economics",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-16T13:53:19.000Z",
+    "source": "web",
+    "username": "archive_8a294c",
+    "alsoAdmitted": [
+      "보스턴 대학교",
+      "밴더빌트 대학교",
+      "에모리 대학교",
+      "노스캐롤라이나 대학교 채플힐",
+      "마이애미 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 32"
+    },
+    "specialSkills": [
+      "🏆 full scholarship"
+    ],
+    "review": "i can’t believe it! vanderbilt 2025!. hey guys! i got into vandy ed2 yesterday! best day of my life 🥲here are my stats. I applied as a violin performance major (BM) to the Blair School of Music! Btw for music ik that stats aren’t everything, it’s more about your auditon, interview, and connections. Just wanted to share anyway. Demographics: white, female, Jewish, public HS, middle-class & dad owns a small business GPA: not on a 4.0 scale… so 94.652 W and 92.522 UW. I think t",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-b08ae1c3f898f7b6",
+    "university": "뉴욕 대학교 (NYU)",
+    "universityEn": "New York University",
+    "universitySlug": "nyu",
+    "major": "Natural Sciences & Math",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-16T23:41:36.000Z",
+    "source": "web",
+    "username": "archive_b08ae1",
+    "alsoAdmitted": [
+      "스토니브룩 대학교",
+      "애리조나 주립대학교"
+    ],
+    "gpa": {
+      "unweighted": "2.97"
+    },
+    "review": "film geek gets an unexpected acceptance. Gender: Female Race: Asian and African-American Lower-Middle Class GPA: 2.97 UW/ 3.28 W SAT: N/A (cancelled due to COVID) ACT: N/A (same applies here) AP courses: AP Psych, AP Environmental Science, AP English Lit, AP Statistics, AP Seminar, AP World History, AP United States History, AP English Comp Honors: Chemistry, Pre-Calculus Extra-Curriculars: JROTC Unarmed Drill Team (two years), JROTC S-1 Assistant (two years), President of a ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-dfc4fad36fb427c9",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-17T04:29:52.000Z",
+    "source": "web",
+    "username": "archive_dfc4fa",
+    "alsoAdmitted": [
+      "미시간 대학교",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "텍사스 대학교 오스틴"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "Stereotypical bay area girl gets into a top LAC (somehow). Demographics Gender: Female Race/Ethnicity: Asian Residence: CA Income Bracket: Middle Class Type of School: Large Public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s): pretty much CS or econ/business with many variations Academics GPA (UW/W): 3.8 UW, 4.4 W (higher with first-semester senior grades) overall my GPA is pretty decent but I got 4 b's junior year (explained in ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-70cb1d751e9e120c",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-17T17:34:32.000Z",
+    "source": "web",
+    "username": "archive_70cb1d",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)",
+      "시카고 대학교",
+      "UC 버클리",
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "UC 샌디에이고",
+      "텍사스 대학교 오스틴",
+      "밴더빌트 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "8 B's but Taking on Top Engineering Schools (will update). Demographics Gender: Female Race/Ethnicity: White (European) Residence: IL Income Bracket: middle class Type of School: competitive public Hooks: none Intended Major(s) : Aerospace/Mechanical Engineering or Astrophysics (depending on the school) & Russian Studies Academics GPA (UW/W): 3.8 UW/4.5 weighted - I've gotten 8 semester B's yikes Rank (or percentile): no rank \\ of Honors/AP/IB/Dual Enrollment/etc.: 5 honors, ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-6e3ad9b3e5aed2ca",
+    "university": "일리노이 대학교 (UIUC)",
+    "universityEn": "UIUC",
+    "universitySlug": "uiuc",
+    "major": "Engineering",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "등록",
+    "createdAt": "2021-02-21T01:15:05.000Z",
+    "source": "web",
+    "username": "archive_6e3ad9",
+    "alsoAdmitted": [
+      "미시간 대학교",
+      "텍사스 대학교 오스틴",
+      "퍼듀 대학교",
+      "오하이오 주립대학교",
+      "버지니아 공과대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "gpa": {
+      "unweighted": "4.0"
+    },
+    "review": "Brown Guy from the South does Engineering - 6 for 6!. Hey y'all! I've been following this subreddit for quite some time now and have looked forward to making a post of my own. I just heard back from my last two colleges, so I figured now is the perfect time to make this post while my thoughts on the college application process are still fresh on my mind. I know some of y'all are just here for the decisions, and if that's the case, I won't bore you with the rest. Here they are",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-0ba1c94a6315b74c",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-21T03:26:54.000Z",
+    "source": "web",
+    "username": "archive_0ba1c9",
+    "alsoAdmitted": [
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "카네기멜론 대학교 (CMU)",
+      "존스홉킨스 대학교",
+      "뉴욕 대학교 (NYU)",
+      "조지아 공과대학교",
+      "UC 샌디에이고",
+      "일리노이 대학교 (UIUC)"
+    ],
+    "gpa": {
+      "unweighted": "3.85"
+    },
+    "review": "Average-Stat-Student Hail Mary's to Top Colleges. Demographics Gender: Male Race/Ethnicity: Asian Residence: TX Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : (write here) Computer Engineering, Computer Science, or Data Science/Stats Academics GPA/Rank (or percentile): GPA : 3.85 UW | 4.16 W | 97.65/100 W | Rank: 122 / 647 (highly-competitive public school, feeder into many colleges) \\ of Honors/AP/IB/Dual Enrollment/etc: 7 AP, 5",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-e42680330f47a8e1",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Natural Sciences & Math",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-21T21:40:41.000Z",
+    "source": "web",
+    "username": "archive_e42680",
+    "alsoAdmitted": [
+      "조지아 공과대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 33"
+    },
+    "gpa": {
+      "unweighted": "3.82"
+    },
+    "review": "Small town white gal makes it to an ivy!!. Made an account just to post here! :) Demographics Gender: Female Race/Ethnicity: White (non-Hispanic) Residence: Rural Kansas; Medium-sized, noncompetitive public high school (200 kids in grade, most go to KSU or another state school) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Geographic? Single Mother? Intended Major(s) : Sociology/Social Work Academics GPA/Rank (or percentile): 3.82 UW (3 B’s); No rank \\ ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-3966bc47caed72a6",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-22T20:45:56.000Z",
+    "source": "web",
+    "username": "archive_3966bc",
+    "alsoAdmitted": [
+      "일리노이 대학교 (UIUC)"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 31"
+    },
+    "review": "midwest liberal arts decisions. Demographics Gender: female Race/Ethnicity: white Residence: chicago suburbs Income Bracket: upper middle class Type of School: huge competitive public high school Hooks: legacy at drake university Intended Major(s) : biology (pre-med) and gender studies Academics GPA (UW/W): 3.92/4.74 (out of 4.84) Rank (or percentile): unsure but at least top 15% \\ of Honors/AP/IB/Dual Enrollment/etc.: 5 APs, 12 honors Senior Year Course Load: AP Bio, Sports ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-426d91426de6f8d4",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-23T02:10:19.000Z",
+    "source": "web",
+    "username": "archive_426d91",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)",
+      "브라운 대학교",
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "UC 어바인",
+      "보스턴 칼리지",
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "gpa": {
+      "unweighted": "3.94/4.0"
+    },
+    "review": "Asian male accepted in Brown ED. Hey yall, I'm currently a sophomore at Brown, so I'm considered old now, but back when I was in highschool I remember luring on A2C and here all the time. I wanted to give back with my own experience! Demographics Background: Chinese/Asian American Male Location: Southern California Income: Upper-Middle Class (150k-ish) School: non-feeder boarding school Hooks: absolutely none lmao Intended Major CS/Philosophy Academics SAT: n/a took the ACT S",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-d3c8f49196ba6bab",
+    "university": "밴더빌트 대학교",
+    "universityEn": "Vanderbilt University",
+    "universitySlug": "vanderbilt",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-24T10:14:12.000Z",
+    "source": "web",
+    "username": "archive_d3c8f4",
+    "gpa": {
+      "unweighted": "3.86"
+    },
+    "review": "getting into vandy ed2 as an int'l student!!. although i told myself i wasn't gonna end up like the chance me kids, i just wanted to make this post as another file to the mental case studies for people who are also applying/waiting for decisions from T20 schools... that being said, I WAS ACCEPTED INTO VANDERBILT UNIVERSITY UNDER THE ED2 DECISION PLAN AS AN INTERNATIONAL STUDENT!!! side note: i know i wasn't perfect on paper in the context of the pool of applicants that vandy ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-9e51bfed52ea0a55",
+    "university": "미시간 대학교",
+    "universityEn": "University of Michigan",
+    "universitySlug": "umich",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "등록",
+    "createdAt": "2021-02-25T01:30:53.000Z",
+    "source": "web",
+    "username": "archive_9e51bf",
+    "alsoAdmitted": [
+      "UC 버클리",
+      "UCLA",
+      "조지아 공과대학교",
+      "퍼듀 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 36"
+    },
+    "gpa": {
+      "unweighted": "3.97"
+    },
+    "review": "STEM girl who sucks at writing gets mixed results. Demographics Gender: female Race/Ethnicity: white Residence: MA Type of School: public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): woman in stem? does that count? otherwise none Intended Major(s) : undecided engineering (if the app made me choose I chose either chemical or biomedical) Academics GPA (UW/W): 3.97 UW (one A-)/4.87 W Rank (or percentile): n/a \\ of Honors/AP/IB/Dual Enrollment/etc.: Honors",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-a1e0dd8e7a29c284",
+    "university": "칼텍 (Caltech)",
+    "universityEn": "Caltech",
+    "universitySlug": "caltech",
+    "major": "Natural Sciences & Math",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-26T04:26:09.000Z",
+    "source": "web",
+    "username": "archive_a1e0dd",
+    "alsoAdmitted": [
+      "UC 버클리",
+      "UCLA",
+      "UC 샌디에이고",
+      "일리노이 대학교 (UIUC)",
+      "워싱턴 대학교 (UW)",
+      "UC 어바인",
+      "UC 산타바바라",
+      "UC 데이비스"
+    ],
+    "gpa": {
+      "unweighted": "3.22"
+    },
+    "review": "California white boy with mediocre stats. Demographics Gender: Male Race/Ethnicity: White and Hispanic/Latino Residence: CA Type of School: Public (competitive bay area HS) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Single parent household Intended Major(s) : Physics for all schools Academics GPA (UW/W): 3.22 UW 3.67 W (3.83UW/4.5 W junior year) \\ of Honors/AP/IB/Dual Enrollment/etc.: 6 (10 including senior year) Senior Year Course Load: AP Lang, AP ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-5f346de1ccdb32d1",
+    "university": "스와스모어 칼리지",
+    "universityEn": "Swarthmore College",
+    "universitySlug": "swarthmore",
+    "major": "Computer Science & AI",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-27T16:20:12.000Z",
+    "source": "web",
+    "username": "archive_5f346d",
+    "alsoAdmitted": [
+      "미들베리 칼리지"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 36"
+    },
+    "gpa": {
+      "unweighted": "3.95"
+    },
+    "specialSkills": [
+      "🏆 full ride"
+    ],
+    "review": "Guy from the Midwest applies to small schools in the US and Canada. Demographics - Gender: Male (transgender FTM) - Race/Ethnicity: White; Ashkenazi Jewish (so white for the purposes of the application) - Residence: Midwestern USA - Type of School: Competitive public, small (less than 200 people per grade) - Hooks: none Intended Major(s): Cognitive Science/Philosophy/Biochemistry (very undecided, didn't apply into a specific major at any school) Academics - GPA: 3.95 UW, 5.4 ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-fc9f71e22a38bb37",
+    "university": "미시간 대학교",
+    "universityEn": "University of Michigan",
+    "universitySlug": "umich",
+    "major": "Business & Economics",
+    "year": 2021,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2021-02-28T02:34:31.000Z",
+    "source": "web",
+    "username": "archive_fc9f71",
+    "alsoAdmitted": [
+      "일리노이 대학교 (UIUC)"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 30"
+    },
+    "review": "Asian Male with mediocre test scores. Demographics Gender: Male Race/Ethnicity: Asian Residence: Illinois Income Bracket: Top Bracket Type of School: Private, Under 100 students Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Legacy at Michigan Intended Major(s) : Analytical Marketing and Political Science Academics GPA (UW/W): UW, 4.0 Rank (or percentile): NA \\ of Honors/AP/IB/Dual Enrollment/etc.: 2 AP's Senior Year Course Load: Advanced Physics, Calac,",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-bcd2e24475f0ea0d",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-10T05:41:35.000Z",
+    "source": "web",
+    "username": "archive_bcd2e2",
+    "alsoAdmitted": [
+      "피츠버그 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1530"
+    },
+    "review": "FGLI with Rory Gilmore dreams gets Likely Letter to Yale!. Hey guys! I was really hesitant on posting here but I wanted to \\ possibly\\ give reassurance to others and document my journey through the college application process! Might get doxxed but honestly, if it helps one person then it's worth it. DMs are open to anyone who has any questions are just wants to talk <3 Demographics: Female African American Midwest: competitive catholic school (sends about 1-2 to T20s each yea",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-4c8090850e7d36dc",
+    "university": "서던캘리포니아 대학교 (USC)",
+    "universityEn": "University of Southern California",
+    "universitySlug": "usc",
+    "major": "Law & Policy",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-11T03:30:43.000Z",
+    "source": "web",
+    "username": "archive_4c8090",
+    "alsoAdmitted": [
+      "뉴욕 대학교 (NYU)",
+      "버지니아 대학교",
+      "조지타운 대학교",
+      "노스캐롤라이나 대학교 채플힐",
+      "노스이스턴 대학교",
+      "마이애미 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1420"
+    },
+    "review": "Florida Girl Officially Traumatized From EA. Demographics Gender: female Race/Ethnicity: white/hispanic Residence: Florida Income Bracket: 120k Type of School: gifted magnet school, roughly 180 in graduating class Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): legacy at Miami Intended Major(s) : Political Science/International Affairs Academics GPA (UW/W): 3.7/4.7 Rank (or percentile): no rank \\ of Honors/AP/IB/Dual Enrollment/etc.: 18 APs, rest honors S",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-f9259a5fa4193217",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-11T06:17:04.000Z",
+    "source": "web",
+    "username": "archive_f9259a",
+    "alsoAdmitted": [
+      "시카고 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1570 / ACT 36"
+    },
+    "gpa": {
+      "unweighted": "4.54"
+    },
+    "review": "Results for white dude with 36 ACT, CS, accepted UChicago. Demographics: Middle Income (150k) Both parents went to community colleges, second generation German Standardized Tests: ACT: 36 (took 3 times, 28 - 32 - 36), SAT: 1570 (took once for fun) Grades: 4.54 GPA, 48th in a class of 903 Attended a pretty competitive school where it was easy to game the system, people took classes through the community college for easy 5.0s but I didn’t think there was any honor in that. 14 A",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-7be83c3b69244941",
+    "university": "버지니아 대학교",
+    "universityEn": "University of Virginia",
+    "universitySlug": "uva",
+    "major": "Business & Economics",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-11T18:54:44.000Z",
+    "source": "web",
+    "username": "archive_7be83c",
+    "alsoAdmitted": [
+      "노트르담 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 31"
+    },
+    "review": "Ohioan surprised by UVA acceptance. Demographics Gender: Male Race/Ethnicity: White Residence: Southeastern Ohio Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): First-gen Intended Major(s) : History Academics GPA/Rank (or percentile): 3.93 \\ of Honors/AP/IB/Dual Enrollment/etc.: 4 APs Senior Year Course Load: AP Language and World History, Latin 2, Economics, Stats, Physics, Agricultural and Environmental Capstone Standardized Testing List the highest sco",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-dcf7605da0dfc806",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-11T22:49:42.000Z",
+    "source": "web",
+    "username": "archive_dcf760",
+    "alsoAdmitted": [
+      "칼텍 (Caltech)",
+      "서던캘리포니아 대학교 (USC)",
+      "뉴욕 대학교 (NYU)",
+      "브리티시컬럼비아 대학교 (UBC)",
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 33"
+    },
+    "gpa": {
+      "unweighted": "3.95"
+    },
+    "review": "Asian CS major gets deferred from Columbia!. Demographics Gender: Male Race/Ethnicity: Indian Residence: Washington Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): First-gen Intended Major(s) : CS and Physics Academics GPA/Rank (or percentile): 3.95 UW, no weighted or rank \\ of Honors/AP/IB/Dual Enrollment/etc.: 6 APs (AP Calc AB BC in 10th grade and Adv Calc/DifEQ in 11th) and roughly 18 DE (By the time I graduate, I will have 105 college credits). I've ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-a424aa7c55b08d82",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "Business & Economics",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-12T00:18:46.000Z",
+    "source": "web",
+    "username": "archive_a424aa",
+    "alsoAdmitted": [
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "버지니아 대학교",
+      "밴더빌트 대학교",
+      "UC 어바인",
+      "보스턴 칼리지"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "White male with amazing early round! (UVA OOS + more). Demographics Gender: Male Race/Ethnicity: White Residence: Coastal Western state Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): n/a Intended Major(s) : Business or Econ Academics GPA/Rank (or percentile): 4.0 UW/top 5% \\ of Honors/AP/IB/Dual Enrollment/etc.: 8 APs, 2 DE Senior Year Course Load: AP Calc AB, AP Lit, AP Micro/Macro, AP Gov Standardized Testing List the highest scores earned and all scor",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-2fa9cf07cc7cce0a",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Engineering",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-12T19:43:41.000Z",
+    "source": "web",
+    "username": "archive_2fa9cf",
+    "alsoAdmitted": [
+      "칼텍 (Caltech)",
+      "존스홉킨스 대학교",
+      "조지아 공과대학교",
+      "버지니아 대학교",
+      "밴더빌트 대학교",
+      "노트르담 대학교",
+      "오하이오 주립대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "review": "Rural Ohio Boy gets decent early results and hopes for a big march. Copy and paste this template when creating your own post. Demographics Gender: Male Race/Ethnicity: White Residence: Ohio Income Bracket: 250k+ Type of School: Rural, Noncompetitive Public (Never sent a student to a t20 ) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Recruited athlete at MIT, still good awards for other schools Intended Major(s) : Chemical Engineering, Math, Chemistry (",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-736747563f0179f6",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Business & Economics",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-16T00:42:19.000Z",
+    "source": "web",
+    "username": "archive_736747",
+    "alsoAdmitted": [
+      "뉴욕 대학교 (NYU)",
+      "밴더빌트 대학교"
+    ],
+    "testScores": {
+      "type": "IELTS",
+      "score": "IELTS 8.5"
+    },
+    "review": "Mid-ass international requesting aid w mental health essay gets into NYU Stern (aid TBD). Gender: Female Race/Ethnicity: White Residence: Georgia (country, not state) Income Bracket: 100k-ish Type of School: private school with rep for grade inflation (as in, it’s literally addressed in the school counselor’s LOR) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): none Intended Major(s) : Business/finance/etc Academics GPA (UW/W): 4.0 UW (our school doesn’t ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-9e441e3b5f767884",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Pre-Med & Bio",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-17T04:40:52.000Z",
+    "source": "web",
+    "username": "archive_9e441e",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 31"
+    },
+    "review": "Typical restaurant kid unexpectedly gets into an Ivy ED. typical in terms of T20 applicants (in fact, I’m pretty sure some would consider me below average) Demographics Gender: Female Race/Ethnicity: East Asian Residence: small town in populous state Income Bracket: low income with some assets Type of School: small public Hooks: first-gen, LGBTQ(?) Intended Major(s): English/creative writing, psychology/neuro. For the Ivy I EDed to, I think they had a third option and I chose",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-fa418245566da255",
+    "university": "밴더빌트 대학교",
+    "universityEn": "Vanderbilt University",
+    "universitySlug": "vanderbilt",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-17T12:56:47.000Z",
+    "source": "web",
+    "username": "archive_fa4182",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "gpa": {
+      "unweighted": "4.22"
+    },
+    "review": "Accepted to Vanderbilt!. Major: CS Demographics: White Male Class rank: 1/106 Hooks: Rural State, Low Income ACT: 34 composite and superscore (31 M, 34 R-superscore/ 33 for highest composite 34 E 36 S) GPA: 4.22 W, 3.93 UW(self calculated) AP Classes (took most AP courses offered by school [3/4] plus 7 online through my states’s virtual program): APUSH, AP Lang, AP CSP, AP Stats, AP Chem, AP World, AP Psych, AP Calc BC, AP Bio, AP Government DE: College Composition 1&2 Extrac",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-87ce1b06a1881bb8",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Business & Economics",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-18T23:23:23.000Z",
+    "source": "web",
+    "username": "archive_87ce1b",
+    "alsoAdmitted": [
+      "워싱턴 대학교 세인트루이스",
+      "위스콘신 대학교 매디슨",
+      "조지 워싱턴 대학교",
+      "윌리엄스 칼리지",
+      "스와스모어 칼리지",
+      "미들베리 칼리지"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 26"
+    },
+    "specialSkills": [
+      "🏆 FULL RIDE"
+    ],
+    "review": "Test Optional Kid from Hawai'i GETS PAID to go to a top 10 LAC after ED Rejection.. Demographics Gender: M Race/Ethnicity: White Residence: Hawai'i Income Bracket: 50-75k Type of School: Private Int'l Boarding School Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): First-Gen, Hawai'i Intended Major(s) :Political Science / Econ Academics GPA (UW/W): 3.87 / 4.47 Rank (or percentile): N/A \\ of Honors/AP/IB/Dual Enrollment/etc.: 12AP's, 8 Honors. Senior Year C",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-cba71f17e6b0a194",
+    "university": "케임브리지 대학교",
+    "universityEn": "University of Cambridge",
+    "universitySlug": "cambridge",
+    "major": "Business & Economics",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-19T07:47:48.000Z",
+    "source": "web",
+    "username": "archive_cba71f",
+    "alsoAdmitted": [
+      "런던정경대 (LSE)",
+      "토론토 대학교",
+      "세인트앤드루스 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 33"
+    },
+    "gpa": {
+      "unweighted": "3.89"
+    },
+    "specialSkills": [
+      "🏆 full ride"
+    ],
+    "review": "Black Brit in US somehow gets into Cambridge & top reaches. Demographics Gender: Male Race/Ethnicity: Black Residence: DFW-area, Texas Income Bracket: $100k Type of School: Competitive Public Hooks: URM (Black + LGBTQ+) Intended Major(s) : Political Science/Philosophy/Sociology Academics GPA (UW/W): 4.32 W, 3.89 UW Rank (or percentile): Unranked out of 1.3k \\ of Honors/AP/IB/Dual Enrollment/etc.: 12 APs including 12th grade (APHG, APWH, Bio, French, Lang, APUSH, Lit, Stats, A",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-5b59d0ee05eeb055",
+    "university": "미시간 대학교",
+    "universityEn": "University of Michigan",
+    "universitySlug": "umich",
+    "major": "Business & Economics",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-19T08:18:46.000Z",
+    "source": "web",
+    "username": "archive_5b59d0",
+    "alsoAdmitted": [
+      "버지니아 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "specialSkills": [
+      "🏆 merit aid"
+    ],
+    "review": "basic asian gal goes 7/7 early round including YALE?!?!?!. Demographics Gender: female Race/Ethnicity: asian Residence: a very boring state Income Bracket: middle class Type of School: public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): none lol Intended Major(s) : ppe when available, poli sci/international relations, econ, east asian studies Academics GPA (UW/W): 4.0/4.7ish? Rank (or percentile): top 1% \\ of Honors/AP/IB/Dual Enrollment/etc.: like 14 ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-2ade8edcd0c7144d",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Undecided",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-19T16:23:06.000Z",
+    "source": "web",
+    "username": "archive_2ade8e",
+    "alsoAdmitted": [
+      "UCLA",
+      "UC 샌디에이고",
+      "UC 어바인",
+      "UC 산타바바라",
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "gpa": {
+      "unweighted": "3.82"
+    },
+    "review": "mixed results in the early round. Demographics Gender: Male Race/Ethnicity: White, Middle-East Residence: Europe Type of School: Competitive Private Hooks: None Intended Major(s): Creative Writing Academics GPA: 3.82 with upward progression - 3.5, 4.0, 3.9, 3.91 (senior sem 1). Last 3 years have been a 3.94 average. Grades surged after I learnt that I had ADHD and was given accommodations to counteract it. Will be emphasizing this in my extra info section as I feel that is a ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-e78410e1573ce060",
+    "university": "조지아 공과대학교",
+    "universityEn": "Georgia Tech",
+    "universitySlug": "gatech",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-19T19:13:02.000Z",
+    "source": "web",
+    "username": "archive_e78410",
+    "alsoAdmitted": [
+      "일리노이 대학교 (UIUC)",
+      "텍사스 대학교 오스틴",
+      "위스콘신 대학교 매디슨",
+      "버지니아 공과대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.92"
+    },
+    "review": "1480 SAT international asian male in CS gets an unexpected result. Demographic Gender: Male Race/Ethnicity: Asian Residence: Japan (international) Income: $300k\\ (Full Pay) Type of School: Boarding HS in the U.S. (top 2 private school in state) Hooks: single-parent household? (I lost my father when I was five years old) Intended major Computer Science😭 Academics GPA (UW/W): 3.92 UW (4.0 for UC schools), 4.31 W Rank: (Not Available but top 10%) \\ of Honors/AP/IB/Dual Enrollme",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-0fb43bcf310ad722",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-21T01:21:37.000Z",
+    "source": "web",
+    "username": "archive_0fb43b",
+    "alsoAdmitted": [
+      "카네기멜론 대학교 (CMU)",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1590"
+    },
+    "review": "bay area asian with upward trajectory grades (and a C?!) finesses their way into CS flagships. only EAed the typical cs flagships, i'll update with the fancy RDs next month. ask any questions i'm super bored. Demographics Gender: female (passing references to not being cis in some essays though) Race/Ethnicity: east asian Residence: california \\ bay area\\ Income Bracket: 300k Type of School: public, pretty competitive Hooks: uhh none but i did milk the fact that i was gay a L",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-71b22f562ceec507",
+    "university": "뉴욕 대학교 (NYU)",
+    "universityEn": "New York University",
+    "universitySlug": "nyu",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-21T02:20:59.000Z",
+    "source": "web",
+    "username": "archive_71b22f",
+    "alsoAdmitted": [
+      "위스콘신 대학교 매디슨",
+      "스토니브룩 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 26"
+    },
+    "gpa": {
+      "unweighted": "3.51"
+    },
+    "review": "Alright student has a nice EA round. Gender: Male Race/Ethnicity: Black asf Residence: MN Income Bracket: EFC: 5k for a family of 5 Type of School: Your average public school Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): URM? Low Income?????? Intended Major(s) : Geography, Environmental Studies. I just think they're cool Academics GPA (UW/W): 3.51 UW 3.72W. I don't really got an excuse for this im just not a great student Rank (or percentile): N/A \\ of ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-1195c170b7d7f091",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-21T07:44:45.000Z",
+    "source": "web",
+    "username": "archive_1195c1",
+    "alsoAdmitted": [
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "존스홉킨스 대학교",
+      "UC 샌디에이고",
+      "UC 어바인",
+      "UC 산타바바라",
+      "노스이스턴 대학교",
+      "툴레인 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1550 / ACT 36"
+    },
+    "specialSkills": [
+      "🏆 full ride"
+    ],
+    "review": "Asian Male has Scrumptious EA Round. Demographics Gender: Male Race/Ethnicity: Tunak tunak tun Residence: CA Income Bracket: \\ 150k Type of School: competitive public school Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): nah Intended Major(s) : Neuroscience, Computer Science Academics GPA (UW/W): 3.98/4.4 Rank (or percentile): school doesn't rank but definitely top 20 (out of 600ish) \\ of Honors/AP/IB/Dual Enrollment/etc.: 14 APs, 7 DE (includes senior y",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-0341858be6dcdca2",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Business & Economics",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-22T07:29:39.000Z",
+    "source": "web",
+    "username": "archive_034185",
+    "alsoAdmitted": [
+      "시카고 대학교",
+      "서던캘리포니아 대학교 (USC)",
+      "미시간 대학교",
+      "옥스퍼드 대학교",
+      "런던정경대 (LSE)",
+      "유니버시티 칼리지 런던 (UCL)",
+      "노스이스턴 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1540"
+    },
+    "review": "International student who applied to T25s. Demographics Gender: Male Race/Ethnicity: South Asian (Indian) Residence: India Income Bracket: didn’t apply for financial aid Type of School: Indian Private School ( 366 Students) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : PPE Academics GPA (UW/W): No GPA in CBSE (Indian) Board; Received 90.8% (9th), 94.4% (10th), 93% (11th), and 96.8% (12th Predicted) Rank (or percentile): Top 3% \\",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-899d4e296971e225",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-22T08:20:14.000Z",
+    "source": "web",
+    "username": "archive_899d4e",
+    "alsoAdmitted": [
+      "UC 버클리",
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "뉴욕 대학교 (NYU)",
+      "미시간 대학교",
+      "텍사스 대학교 오스틴",
+      "UC 어바인",
+      "UC 산타바바라"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1560"
+    },
+    "review": "Asian Male gets into dream liberal arts school for STEM. doing this cus im super bored during break so f it we ball Demographics Gender: Male Race/Ethnicity: Asian Residence: CA Income Bracket: FAFSA EFC 999999 💀 Type of School: one of the most competitive publics in the nation lmao Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): recruited athlete at some of the D3 colleges Intended Major(s) : Applied Mathematics, Math, Statistics etc. (honestly might pi",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-44e7524446a381f6",
+    "university": "포덤 대학교",
+    "universityEn": "Fordham University",
+    "universitySlug": "fordham",
+    "major": "Pre-Med & Bio",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-23T00:36:48.000Z",
+    "source": "web",
+    "username": "archive_44e752",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "international latine premed needing aid breaks ivy!!!. Demographics Gender: Non-Binary Race/Ethnicity: Latine Residence: Dominican Repoblic Income Bracket: 70,000 - 80,000 Type of School: Private Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Latine, Non-Binary Intended Major(s) : Physics/ Biochemistry Academics GPA (UW/W): 3.95/4.98 Rank (or percentile): 1 \\ of Honors/AP/IB/Dual Enrollment/etc. 15 APs, 3 Honors Senior Year Course Load: AP Physics C: Mec",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-1091455463f6717b",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-23T13:57:42.000Z",
+    "source": "web",
+    "username": "archive_109145",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)",
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "카네기멜론 대학교 (CMU)",
+      "미시간 대학교",
+      "UC 샌디에이고",
+      "일리노이 대학교 (UIUC)",
+      "텍사스 대학교 오스틴"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1530"
+    },
+    "review": "With one T30 acceptance in the bag, will this Indian male in CS hopefully get niced in RD?. Demographics Gender: Male/hetero Race/Ethnicity: Indian Residence: India(intl student born in the US so technically OOS) Income Bracket: enough to get me no aid lol Type of School: Technical schools and T30s(ideally) Hooks: None. Full pay tho. Intended Major(s): CS, Computational Linguistics, Finance Academics GPA (UW/W): 96 (our school has a scale of 100 and offers no weighted courses",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-517dfdb44647b376",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-23T22:58:38.000Z",
+    "source": "web",
+    "username": "archive_517dfd",
+    "alsoAdmitted": [
+      "듀크 대학교",
+      "존스홉킨스 대학교",
+      "미시간 대학교",
+      "조지아 공과대학교",
+      "버지니아 대학교",
+      "노스캐롤라이나 대학교 채플힐"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "Asian male Economics specialist who skipped 9th grade gets into UVA!. Demographics Gender: Male Race/Ethnicity: Asian Residence: Northern Virginia Income Bracket: Very well off Type of School: Very competitive public school Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s) : Economics Academics GPA (UW/W): 3.8 UW, 4.27 W I got a B every single year in English. I generally did well in everything else. Another critical thing to mention ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-ec47fa3a4bd02395",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-24T06:28:42.000Z",
+    "source": "web",
+    "username": "archive_ec47fa",
+    "alsoAdmitted": [
+      "UC 버클리",
+      "카네기멜론 대학교 (CMU)"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "Mattie B Raps gets into Cornell ED (stellar stats/mid EC's). Demographics Gender: Male Race/Ethnicity: White Residence: West Coast Income Bracket: 100-150k Type of School: Public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): N/A Intended Major(s) : (CS, but applied InfoSci at Cornell) Academics GPA (UW/W): 4.0/4.37 (4.43 after 1st sem Sr. Year) Rank (or percentile): N/A \\ of Honors/AP/IB/Dual Enrollment/etc.: 10 APs, 1 Dual Enrollment Senior Year Course",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-c666e3ac881d321c",
+    "university": "텍사스 대학교 오스틴",
+    "universityEn": "UT Austin",
+    "universitySlug": "ut-austin",
+    "major": "Business & Economics",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-26T21:49:55.000Z",
+    "source": "web",
+    "username": "archive_c666e3",
+    "gpa": {
+      "unweighted": "3.67"
+    },
+    "review": "Low Stats FGLI URM from TX scores T5 LAC. Demographics Gender: Female Race/Ethnicity: Hispanic Residence: South TX Border city Income Bracket: $33k/4 people Type of School: Large Public School Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): URM, FGLI, Border Town if that counts Intended Major(s) : Mathematics Academics GPA (UW/W): 3.67 UW/4.4 W Rank (or percentile): Top 10% \\ of Honors/AP/IB/Dual Enrollment/etc.: 15 APs, 12 DE, the rest being Pre-AP Stand",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-02c7d9a7c3240965",
+    "university": "스탠포드 대학교",
+    "universityEn": "Stanford University",
+    "universitySlug": "stanford",
+    "major": "Computer Science & AI",
+    "year": 2023,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2023-02-27T00:53:08.000Z",
+    "source": "web",
+    "username": "archive_02c7d9",
+    "alsoAdmitted": [
+      "UC 버클리",
+      "서던캘리포니아 대학교 (USC)",
+      "미시간 대학교",
+      "일리노이 대학교 (UIUC)",
+      "텍사스 대학교 오스틴",
+      "워싱턴 대학교 (UW)",
+      "보스턴 대학교",
+      "라이스 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "review": "Deferred Area 51 CS Shotgunner with Incentive for RD Guesses. Bored and anxious, but I'll be happy to Venmo anybody $20 if they can correctly predict at least 10/13 of my remaining RD decisions! (see below) All my comments and thoughts while writing this was left for the end for limited bias. Cheers! Demographics Gender: Male Race/Ethnicity: Asian Residence: Area 51 (NV) Income Bracket: Full Pay Type of School: Public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Lega",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-5edc945a2a84b3d8",
+    "university": "하버드 대학교",
+    "universityEn": "Harvard University",
+    "universitySlug": "harvard",
+    "major": "Computer Science & AI",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-10T02:18:45.000Z",
+    "source": "web",
+    "username": "archive_5edc94",
+    "alsoAdmitted": [
+      "MIT",
+      "예일 대학교",
+      "프린스턴 대학교",
+      "컬럼비아 대학교",
+      "펜실베이니아 대학교 (UPenn)",
+      "코넬 대학교",
+      "브라운 대학교",
+      "칼텍 (Caltech)"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 36"
+    },
+    "review": "Asian Male in CS Scores T10 Likely After Deferral Mayhem. Demographics Gender: Male Race/Ethnicity: Asian Residence: Midwest Income Bracket: Middle Class (\\ $100k) Type of School: Large public high school (lots of \"economically disadvantaged\" students with 60% on free/reduced lunch; school average ACT is \\ 17) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): First-generation Intended Major(s) : Computer Science Academics GPA (UW/W): 4.0 UW (school does not",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-8c20d6b928a89a05",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Engineering",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-10T08:34:35.000Z",
+    "source": "web",
+    "username": "archive_8c20d6",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)",
+      "칼텍 (Caltech)",
+      "UC 버클리",
+      "UCLA",
+      "카네기멜론 대학교 (CMU)",
+      "UC 샌디에이고",
+      "워싱턴 대학교 세인트루이스",
+      "노스이스턴 대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.78"
+    },
+    "review": "Jewish/Asian Male (2021). Demographics Gender: Male Race/Ethnicity: Jewish/White/Asian Residence: Small Tourist Town Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): UPenn/Lehigh Legacy Intended Major(s) : Mechanical Engineering + BEM Academics GPA/Rank (or percentile): 3.78 UW / 4.32 W \\ of Honors/AP/IB/Dual Enrollment/etc.:13 APs Senior Year Course Load: 4 APs + 2 normal Standardized Testing List the highest scores earned and all scores that were reporte",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-8e47c05c1d5c7bca",
+    "university": "버지니아 공과대학교",
+    "universityEn": "Virginia Tech",
+    "universitySlug": "vt",
+    "major": "Computer Science & AI",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-11T01:05:54.000Z",
+    "source": "web",
+    "username": "archive_8e47c0",
+    "gpa": {
+      "unweighted": "4.05"
+    },
+    "review": "most of my results (still waiting on 3 more). Demographics Gender: Female Race/Ethnicity: Asian (East & Southeast Asian) Residence: Northern VA Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): N/A Intended Major(s) : Biology/health science Academics GPA/Rank (or percentile): 4.3W/4.05 UW, 90 out of 350/top 26% (Weighted) \\ of Honors/AP/IB/Dual Enrollment/etc.: 6 honors (English 9 & 10, earth science, chemistry, bio, Spanish III) 4 APs (Lang, environmental ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-f4d04d58704e587b",
+    "university": "버지니아 공과대학교",
+    "universityEn": "Virginia Tech",
+    "universitySlug": "vt",
+    "major": "Undecided",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-11T03:03:26.000Z",
+    "source": "web",
+    "username": "archive_f4d04d",
+    "alsoAdmitted": [
+      "노스이스턴 대학교",
+      "글래스고 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 33"
+    },
+    "review": "EDII Northeastern White Female. Demographics Gender: Female Race/Ethnicity: White Residence: Southeast Hooks: Intended Major(s) : Pharmaceutical Sciences Academics GPA/Rank (or percentile): W (4.31) UW (3.87) \\ of Honors/AP/IB/Dual Enrollment/etc.: 4 honors classes total, 6 AP classes total (counting senior year) Senior Year Course Load: AP Lit, AP Bio, AP Gov, Calc, Psych Standardized Testing List the highest scores earned and all scores that were reported. SAT/ACT: 33 SAT I",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-1e59aa89354d2063",
+    "university": "버지니아 대학교",
+    "universityEn": "University of Virginia",
+    "universitySlug": "uva",
+    "major": "Business & Economics",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-11T05:23:59.000Z",
+    "source": "web",
+    "username": "archive_1e59aa",
+    "alsoAdmitted": [
+      "노트르담 대학교",
+      "위스콘신 대학교 매디슨"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "review": "Good stats, meh ECs gives up after getting into good school. Demographics Gender: Girl Race/Ethnicity: White Residence: Wisconsin Income Bracket: idk Type of School: Private, non-religious Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): none Intended Major(s) : Finance Academics GPA (UW/W): 3.98/4.20 \\ of Honors/AP/IB/Dual Enrollment/etc.: 6 APs, 5 Dual Enrollment, lots of honors Senior Year Course Load: AP Calc, AP Chem, Latin IV, 3 Dual Enrollment Stand",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-be0f276db0a35836",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Business & Economics",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-12T06:12:51.000Z",
+    "source": "web",
+    "username": "archive_be0f27",
+    "alsoAdmitted": [
+      "보스턴 대학교",
+      "밴더빌트 대학교",
+      "보스턴 칼리지"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "specialSkills": [
+      "🏆 Full Tuition"
+    ],
+    "review": "Hella hooked kid gets into ED School. Demographics Gender: Male Race/Ethnicity: Black (African-American) & Asian (Indian) Religion: Unitarian Universalist Residence: Pennsylvania Income Bracket: 200k + Type of School: Semi-Competitive Public Hooks: Parent who is staff at UPenn, Double Legacy at Cornell, URM, Large spike in education EC's Intended Major(s) : Urban Studies, Education Academics GPA (UW/W): 4.42 Weighted (My school doesn't do UW thank god) Rank (or percentile): T",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-22b4fe969e5b4d8a",
+    "university": "뉴욕 대학교 (NYU)",
+    "universityEn": "New York University",
+    "universitySlug": "nyu",
+    "major": "Business & Economics",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-12T07:03:00.000Z",
+    "source": "web",
+    "username": "archive_22b4fe",
+    "alsoAdmitted": [
+      "보스턴 대학교",
+      "오하이오 주립대학교",
+      "펜실베이니아 주립대학교",
+      "노스이스턴 대학교",
+      "로체스터 대학교",
+      "매사추세츠 대학교 애머스트",
+      "조지 워싱턴 대학교",
+      "시러큐스 대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1400"
+    },
+    "review": "Indian Kid applies to safeties, MF gets in, look down for a SURPRISEEEE. Demographics Gender: Male Race/Ethnicity: Indian(South East Asian)(US Citizen) Residence: India Income Bracket: 50-60k USD Type of School: Public/Private but a few kids every year from our school get into Foreign Unis(Harvard, NYU, Yale, Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None Intended Major(s): Undecided, Health Science/Life Sciences related major(Interested) but I'm no",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-9c0ea31f5411e34a",
+    "university": "다트머스 대학교",
+    "universityEn": "Dartmouth College",
+    "universitySlug": "dartmouth",
+    "major": "Computer Science & AI",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-13T05:35:05.000Z",
+    "source": "web",
+    "username": "archive_9c0ea3",
+    "alsoAdmitted": [
+      "존스홉킨스 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "Asian Boy accepted to Hopkins. Demographics Gender: Male Race/Ethnicity: Prefer not to say Residence: Missouri Income Bracket: Upper Class Type of School: Private Catholic Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): N/A Intended Major(s) : Public Health and Economics Academics GPA (UW/W): 3.98/4.2 Rank (or percentile): Unofficial top 10 \\ of Honors/AP/IB/Dual Enrollment/etc.: 6 APs, 4 College courses at local uni Senior Year Course Load: AP calc AB, A",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-942c235b14958434",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "Computer Science & AI",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-15T04:33:24.000Z",
+    "source": "web",
+    "username": "archive_942c23",
+    "alsoAdmitted": [
+      "카네기멜론 대학교 (CMU)",
+      "미시간 대학교",
+      "조지아 공과대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.88"
+    },
+    "review": "Decent Student gets unexpected Regent and Chancellor's interview at Berkeley. Demographics Gender: Male Race/Ethnicity: Chinese Residence: CA Income Bracket: High( 800k) Type of School: Pretty highly ranked Private High Schools(400 students) Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None really other than Eagle Scout who loves community service Intended Major(s) : Computer Science Academics GPA (UW/W): (3.88 UW/ 4.17) Rank (or percentile): School do",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-b3fbe925065e592d",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Business & Economics",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-18T01:07:32.000Z",
+    "source": "web",
+    "username": "archive_b3fbe9",
+    "alsoAdmitted": [
+      "브라운 대학교",
+      "포덤 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "review": "Asian Female in Competitive California HS gets into Dream School!. Demographics Gender: Female Race/Ethnicity: Chinese Residence: California Income Bracket: Upper middle class Type of School: Top ranked public California school Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Legacy at Brown Intended Major(s) : Business Academics GPA (UW/W): 3.98/4.4 Rank (or percentile): doesn't rank \\ of Honors/AP/IB/Dual Enrollment/etc.: 15 Senior Year Course Load: AP P",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-dec92b513977765a",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Pre-Med & Bio",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-19T19:00:35.000Z",
+    "source": "web",
+    "username": "archive_dec92b",
+    "alsoAdmitted": [
+      "존스홉킨스 대학교",
+      "미시간 대학교",
+      "버지니아 대학교",
+      "노스캐롤라이나 대학교 채플힐",
+      "노스이스턴 대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.99"
+    },
+    "review": "South Asian girl from PWI private school gets into T30s!. Demographics Gender: Female Race/Ethnicity: Asian (Indian) Residence: Maryland Income Bracket: Upper Middle Class Type of School: Private Catholic Hooks: Feeder School? Intended Major(s) : Pre-med majoring in Neuroscience/Neurobiology. Possibly double-majoring or minoring in Public Health or Sociology. Academics GPA (UW/W): 3.99UW/4.41W Rank (or percentile): My school doesn't rank but I'm in the top 20% of my class \\ o",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-0217f95beac7d3a4",
+    "university": "오하이오 주립대학교",
+    "universityEn": "Ohio State University",
+    "universitySlug": "ohio-state",
+    "major": "Natural Sciences & Math",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-20T23:23:29.000Z",
+    "source": "web",
+    "username": "archive_0217f9",
+    "alsoAdmitted": [
+      "펜실베이니아 주립대학교",
+      "버지니아 공과대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.2"
+    },
+    "review": "AVERAGE(literally) Black girl from private school gets into 16/17 colleges!. •This probably won’t get a lot of comments since I did not apply to T20s and all those schools most people on reddit care to read about/ apply to, but I never seen an ACTUAL average student post here and if any students like me are scrolling,hoping this helps yall because I wish i saw more of these. :)) Demographics: Gender: Female Race: Black Residence: NY Type of school: Private Hooks: None Intende",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-a2a64ef47296a256",
+    "university": "매사추세츠 대학교 애머스트",
+    "universityEn": "UMass Amherst",
+    "universitySlug": "umass-amherst",
+    "major": "Natural Sciences & Math",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-23T00:23:37.000Z",
+    "source": "web",
+    "username": "archive_a2a64e",
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 28"
+    },
+    "review": "Aspiring school psychologist accepted to every school she applied to with merit scholarships!. Hey guys! I know most people here are aiming for T20's, but as an (actual) average student with a pretty non-rigorous courseload and meh extracurriculars I wanted to share my successes applying for large public state universities! I hope that this post helps other students in my position - you aren't alone, and state schools are still great schools! Demographics Gender: Female Race/",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-09157f0a31ebd0ff",
+    "university": "컬럼비아 대학교",
+    "universityEn": "Columbia University",
+    "universitySlug": "columbia",
+    "major": "Business & Economics",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-23T04:07:44.000Z",
+    "source": "web",
+    "username": "archive_09157f",
+    "alsoAdmitted": [
+      "포덤 대학교",
+      "줄리아드 스쿨"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "review": "Burnt-Out \"Gifted\" Asian-American Student in NYC with \"Okay\" Stats but Massive Spike Gets into Columbia Early (and sweeps other schools). I finally decided to do a results post after lurking for so long! Here goes… Disclaimer: gifted is in quotes, but I was actually placed in the Gifted program from elementary to middle school. I am very much burnt out. Even as I'm writing this post... Another disclaimer: \"Okay\" is in quotes because in my school, I'm really below average. Con",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-s-30b3ffa8e95d2447",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "Engineering",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "합격",
+    "createdAt": "2022-02-24T05:51:28.000Z",
+    "source": "web",
+    "username": "archive_30b3ff",
+    "alsoAdmitted": [
+      "미시간 대학교",
+      "보스턴 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 32"
+    },
+    "review": "Slightly Above Average White Female from the Midwest. I see a lot of these from highly competitive places like California and the Northeast, so figured I'd make one since my state is a little unrepresented. I'm from Oklahoma, I do go to a top state HS but that doesn't say very much considering my state. & x200B; Demographics Gender: Female Race/Ethnicity: White Residence: Oklahoma Income Bracket: 25K Type of School: Half Days at a public school and other half at a engineering",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "w4-adm-b349f7bead851112",
+    "university": "뉴욕 대학교 (NYU)",
+    "universityEn": "New York University",
+    "universitySlug": "nyu",
+    "major": "Computer Science & AI",
+    "year": 2022,
+    "admissionType": "Regular / EA",
+    "status": "등록",
+    "createdAt": "2022-02-28T12:49:43.000Z",
+    "source": "web",
+    "username": "archive_b349f7",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)",
+      "미시간 대학교",
+      "텍사스 대학교 오스틴",
+      "노스캐롤라이나 대학교 채플힐"
+    ],
+    "review": "NYU Stern EDII Admit. Demographics Gender: Male Race/Ethnicity: Indian Residence: International (India) Income Bracket: $50k p.a. Type of School: Private Hooks: None Intended Major : Business - Finance and Data Science Academics GPA (UW/W): 3.99/Approx 4.5 Rank (or percentile): N/A \\ of Honors/AP/IB/Dual Enrollment/etc.: IBDP - Physics, Economics, Math AA HL, Hindi B, English Language and Literature, Chemistry SL, TOK, Extended Essay in Economics Senior Year Course Load: IB S",
+    "likes": 0,
+    "comments": []
+  },
+  {
     "id": "intl-adm-s-39da14c9728a9e03",
     "university": "싱가포르 경영대학교 (SMU)",
     "universityEn": "Singapore Management University",

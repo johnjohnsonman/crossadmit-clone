@@ -3,32 +3,39 @@ import {
   getUniversities,
   getCuratedMatchups,
   buildAllComparisons,
+  getTrackGroupConfigs,
 } from "@/lib/dataStore";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://crossadmit.com";
+  const baseUrl = "https://www.crossadmit.com";
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
     { url: `${baseUrl}/en`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${baseUrl}/raw`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: `${baseUrl}/map`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${baseUrl}/study-in-korea`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
-    { url: `${baseUrl}/lounge`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/lounge`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
+    { url: `${baseUrl}/study-in-korea`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
     { url: `${baseUrl}/crossadmit`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/crossadmit/register`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${baseUrl}/verify`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/card`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/raw`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: `${baseUrl}/admissions`, lastModified: now, changeFrequency: "daily", priority: 0.85 },
+    { url: `${baseUrl}/verify`, lastModified: now, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${baseUrl}/card`, lastModified: now, changeFrequency: "weekly", priority: 0.75 },
   ];
 
   const universities = getUniversities();
+  const validSlugs = new Set([
+    ...universities.map((u) => u.slug),
+    ...getTrackGroupConfigs().map((t) => t.slug),
+  ]);
+
+  // All 410+ global university lounges
   const uniRoutes: MetadataRoute.Sitemap = universities.map((u) => ({
     url: `${baseUrl}/univ/${u.slug}`,
     lastModified: now,
     changeFrequency: "daily",
-    priority: 0.8,
+    priority: u.yieldRate >= 70 ? 0.85 : 0.78,
   }));
 
   const matchRoutes: MetadataRoute.Sitemap = getCuratedMatchups().map((m) => ({
@@ -38,30 +45,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  // Build top real /vs/[slug1]-vs-[slug2] SEO pair pages (up to 300 high-value pairs)
+  // Build 1,200+ high-intent global /vs/[slug1]-vs-[slug2] Programmatic SEO pages
   const seenPairs = new Set<string>();
   const vsPairs: Array<{ slug1: string; slug2: string; priority: number }> = [];
 
   const addPair = (a?: string, b?: string, priority = 0.78) => {
     if (!a || !b || a === b) return;
+    if (!validSlugs.has(a) || !validSlugs.has(b)) return;
     const key = [a, b].sort().join("__");
     if (seenPairs.has(key)) return;
     seenPairs.add(key);
     vsPairs.push({ slug1: a, slug2: b, priority });
   };
 
-  // 1. All comparisons with real/curated cross-admit records sorted by sample size
+  // 1. Real data-backed comparisons sorted by sample size
   const comparisons = buildAllComparisons(false)
     .filter((c) => c.slug1 && c.slug2 && c.slug1 !== c.slug2)
     .sort((a, b) => b.totalAdmitted - a.totalAdmitted);
 
   for (const c of comparisons) {
-    addPair(c.slug1, c.slug2, c.isCurated ? 0.9 : 0.82);
-    if (vsPairs.length >= 260) break;
+    addPair(c.slug1, c.slug2, c.isCurated ? 0.92 : 0.84);
+    if (vsPairs.length >= 450) break;
   }
 
-  // 2. High-intent regional & Study in Korea marquee pairs
+  // 2. High-search-volume global marquee pairs across all 12 regions
   const marqueePairs: Array<[string, string]> = [
+    // KR SKY / Medical / STEM / Top tiers
+    ["med", "snu"],
+    ["dent", "snu"],
+    ["pharm", "snu"],
+    ["oriental", "snu"],
     ["snu", "yonsei"],
     ["snu", "korea"],
     ["yonsei", "korea"],
@@ -69,33 +82,125 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["kaist", "postech"],
     ["skku", "hanyang"],
     ["sogang", "skku"],
+    ["sogang", "hanyang"],
     ["cau", "khu"],
+    ["hufs", "uos"],
+    // US Ivy / Top 30 / UCs / LACs
     ["harvard", "stanford"],
     ["harvard", "mit"],
     ["mit", "stanford"],
     ["harvard", "yale"],
     ["harvard", "princeton"],
+    ["yale", "princeton"],
     ["stanford", "uc-berkeley"],
     ["uc-berkeley", "ucla"],
+    ["ucla", "usc"],
     ["columbia", "upenn"],
+    ["upenn", "nyu"],
+    ["duke", "northwestern"],
+    ["cmu", "mit"],
+    ["cmu", "uc-berkeley"],
+    ["gatech", "uiuc"],
+    ["umich", "ut-austin"],
+    ["vanderbilt", "washu"],
+    ["vanderbilt", "duke"],
+    ["emory", "georgetown"],
+    ["uci", "ucsd"],
+    ["ucsb", "uc-davis"],
+    ["williams", "amherst"],
+    ["pomona", "swarthmore"],
+    // UK Russell Group
     ["oxford", "cambridge"],
     ["imperial", "ucl"],
-    ["todai", "kyodai"],
-    ["tsinghua", "peking"],
-    ["nus", "ntu"],
-    ["utoronto", "waterloo"],
+    ["lse", "ucl"],
+    ["lse", "oxford"],
+    ["kcl", "ucl"],
+    ["edinburgh", "manchester"],
+    ["warwick", "bath"],
+    ["durham", "st-andrews"],
+    // Continental Europe
     ["eth-zurich", "epfl"],
+    ["eth-zurich", "tum"],
+    ["tu-delft", "eth-zurich"],
+    ["tum", "rwth-aachen"],
+    ["lmu-munich", "heidelberg"],
+    ["hec-paris", "insead"],
+    ["bocconi", "hec-paris"],
+    ["uva-nl", "erasmus"],
+    ["kth", "aalto"],
+    ["ku-leuven", "tu-delft"],
+    ["sorbonne", "sciences-po"],
+    // India (IIT / IISc / BITS / NIT / IIM)
+    ["iit-bombay", "iit-delhi"],
+    ["iit-bombay", "iit-madras"],
+    ["iit-delhi", "iit-kanpur"],
+    ["iit-madras", "iit-kharagpur"],
+    ["iit-bombay", "iisc"],
+    ["iit-roorkee", "bits-pilani"],
+    ["bits-pilani", "iiit-hyderabad"],
+    ["nit-trichy", "nit-surathkal"],
+    ["iim-ahmedabad", "iim-bangalore"],
+    // Japan
+    ["utokyo", "kyoto"],
+    ["waseda", "keio"],
+    ["osaka", "tohoku"],
+    ["nagoya", "kyushu"],
+    ["sophia", "icu-jp"],
+    ["doshisha", "ritsumeikan"],
+    // China
+    ["tsinghua", "peking"],
+    ["fudan", "sjtu"],
+    ["zju", "ustc"],
+    ["nanjing", "wuhan"],
+    // SEA / HK / TW
+    ["nus", "ntu-sg"],
+    ["hku", "hkust"],
+    ["hku", "cuhk"],
+    ["ntu-tw", "nthu-tw"],
+    ["um-my", "chula"],
+    // Canada & Australia / NZ
+    ["utoronto", "waterloo"],
+    ["utoronto", "ubc"],
+    ["ubc", "mcgill"],
+    ["mcmaster", "queens-ca"],
     ["unimelb", "usyd"],
+    ["usyd", "unsw"],
+    ["unimelb", "monash"],
+    ["anu", "uq"],
+    // Latin America
+    ["usp", "unicamp"],
+    ["usp", "unam"],
+    ["unam", "tec-monterrey"],
+    ["uc-chile", "uchile"],
+    ["uba", "usp"],
+    ["uniandes", "unal"],
+    // Middle East & Africa
+    ["technion", "tel-aviv"],
+    ["kaust", "nyu-abudhabi"],
+    ["uct", "wits"],
   ];
 
-  const validSlugs = new Set(universities.map((u) => u.slug));
   for (const [a, b] of marqueePairs) {
-    if (validSlugs.has(a) && validSlugs.has(b)) {
-      addPair(a, b, 0.88);
+    addPair(a, b, 0.88);
+  }
+
+  // 3. Auto-generate regional peer comparisons across ALL 12 regions (top 14 per region paired with nearest yield peers)
+  const byRegion = new Map<string, typeof universities>();
+  for (const u of universities) {
+    const arr = byRegion.get(u.region) || [];
+    arr.push(u);
+    byRegion.set(u.region, arr);
+  }
+  for (const [, list] of byRegion.entries()) {
+    const sorted = [...list].sort((a, b) => b.yieldRate - a.yieldRate).slice(0, 16);
+    for (let i = 0; i < sorted.length; i++) {
+      for (let j = i + 1; j < Math.min(sorted.length, i + 4); j++) {
+        addPair(sorted[i].slug, sorted[j].slug, 0.76);
+      }
     }
   }
 
-  const vsRoutes: MetadataRoute.Sitemap = vsPairs.slice(0, 300).map((p) => ({
+  const vsRoutes: MetadataRoute.Sitemap = vsPairs.slice(0, 1200).map((p) => ({
     url: `${baseUrl}/vs/${p.slug1}-vs-${p.slug2}`,
     lastModified: now,
     changeFrequency: "weekly",

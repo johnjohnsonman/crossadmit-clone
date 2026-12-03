@@ -76,6 +76,13 @@ export interface UniversityVideo {
   bg: string;
 }
 
+export interface LoungeComment {
+  id: string;
+  user: string;
+  text: string;
+  createdAt: string;
+}
+
 export interface LoungePost {
   id: string;
   user: string;
@@ -85,6 +92,9 @@ export interface LoungePost {
   tag: string;
   likes: number;
   comments: number;
+  commentList?: LoungeComment[];
+  hasPassword?: boolean;
+  passwordHash?: string;
   createdAt: string;
 }
 

@@ -1,5 +1,291 @@
 [
   {
+    "id": "w4-bb72035039a6d5a0",
+    "admittedUniversities": [
+      "킹스 칼리지 런던",
+      "맨체스터 대학교",
+      "버밍엄 대학교"
+    ],
+    "registeredUniversity": "맨체스터 대학교",
+    "admittedSlugs": [
+      "kcl",
+      "manchester",
+      "birmingham"
+    ],
+    "registeredSlug": "manchester",
+    "admittedMajors": {
+      "킹스 칼리지 런던": "Business & Economics",
+      "맨체스터 대학교": "Business & Economics",
+      "버밍엄 대학교": "Business & Economics"
+    },
+    "registeredMajor": "Business & Economics",
+    "reasonTags": [],
+    "quote": "Help choosing a college - Msc Management. I am an international student from India and I need help choosing between University of Birmingham, University of Manchester (for msc management) and Kings College London (msc in",
+    "review": "Help choosing a college - Msc Management. I am an international student from India and I need help choosing between University of Birmingham, University of Manchester (for msc management) and Kings College London (msc international management). I was initially very much into going to kings, its been a long standing dream of mine. But Birmingham and Manchester are ranked higher for business programs. Would employers prefer a graduate from one of these unis over the other? Whic",
+    "admissionType": "UCAS",
+    "subreddit": "r/UniUK",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "bb72035039a6d5a0",
+    "createdAt": "2024-02-27T16:20:48.000Z"
+  },
+  {
+    "id": "w4-8858db77ee23578a",
+    "admittedUniversities": [
+      "유니버시티 칼리지 런던 (UCL)",
+      "킹스 칼리지 런던"
+    ],
+    "registeredUniversity": "킹스 칼리지 런던",
+    "admittedSlugs": [
+      "ucl",
+      "kcl"
+    ],
+    "registeredSlug": "kcl",
+    "admittedMajors": {
+      "유니버시티 칼리지 런던 (UCL)": "Undecided",
+      "킹스 칼리지 런던": "Undecided"
+    },
+    "registeredMajor": "Undecided",
+    "reasonTags": [],
+    "quote": "UCAS Email. So, I firmed KCL and insured Cardiff for Politics on Saturday. On my King’s portal, it says I’ve firmed/accepted my place. The only offers I declined were Bath, UCL and an alternative Cardiff course. Today, I",
+    "review": "UCAS Email. So, I firmed KCL and insured Cardiff for Politics on Saturday. On my King’s portal, it says I’ve firmed/accepted my place. The only offers I declined were Bath, UCL and an alternative Cardiff course. Today, I get a strange email from UCAS saying that I have declined all my offers for this cycle and should look at UCAS extra, yet when I go on UCAS website it says I have still firmed and insured. Someone help, this is so weird and a bit scary since, well, I’d like t",
+    "admissionType": "UCAS",
+    "subreddit": "r/6thForm",
+    "verified": false,
+    "year": 2023,
+    "source": "public-archive",
+    "sourceHash": "8858db77ee23578a",
+    "createdAt": "2023-02-27T19:13:09.000Z"
+  },
+  {
+    "id": "w4-ddb0cb93ea51da1d",
+    "admittedUniversities": [
+      "에든버러 대학교",
+      "맨체스터 대학교"
+    ],
+    "registeredUniversity": "에든버러 대학교",
+    "admittedSlugs": [
+      "edinburgh",
+      "manchester"
+    ],
+    "registeredSlug": "edinburgh",
+    "admittedMajors": {
+      "에든버러 대학교": "Pre-Med & Bio",
+      "맨체스터 대학교": "Pre-Med & Bio"
+    },
+    "registeredMajor": "Pre-Med & Bio",
+    "reasonTags": [],
+    "quote": "Help in choosing between University of Manchester and University of Edinburgh. Which is worth studying at?. Hey guys, I'm an Indian Student who received an offer from University of Manchester (MS in Infection Biology) an",
+    "review": "Help in choosing between University of Manchester and University of Edinburgh. Which is worth studying at?. Hey guys, I'm an Indian Student who received an offer from University of Manchester (MS in Infection Biology) and University of Edinburgh (MS in Biotechnology) , and am expected to join during September of this year. I had a few questions I would like to enquire about, hoping you guys can answer them: 1) Firstly, the job opportunities in the respective fields and locati",
+    "admissionType": "UCAS",
+    "subreddit": "r/UniUK",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "ddb0cb93ea51da1d",
+    "createdAt": "2024-02-29T15:35:14.000Z"
+  },
+  {
+    "id": "w4-81ba9720f58b649b",
+    "admittedUniversities": [
+      "시카고 대학교",
+      "UC 버클리",
+      "UCLA",
+      "뉴욕 대학교 (NYU)",
+      "UC 샌디에이고",
+      "UC 데이비스",
+      "포덤 대학교"
+    ],
+    "registeredUniversity": "UC 버클리",
+    "admittedSlugs": [
+      "uchicago",
+      "uc-berkeley",
+      "ucla",
+      "nyu",
+      "ucsd",
+      "uc-davis",
+      "fordham"
+    ],
+    "registeredSlug": "uc-berkeley",
+    "admittedMajors": {
+      "시카고 대학교": "Undecided",
+      "UC 버클리": "Undecided",
+      "UCLA": "Undecided",
+      "뉴욕 대학교 (NYU)": "Undecided",
+      "UC 샌디에이고": "Undecided",
+      "UC 데이비스": "Undecided",
+      "포덤 대학교": "Undecided"
+    },
+    "registeredMajor": "Undecided",
+    "reasonTags": [],
+    "quote": "Accepted to UChicago EA without a Test Score. Demographics Race/Gender: African-American Female Residence: Southern California Type of School: Public high school, not really competitive (the majority of students go to co",
+    "review": "Accepted to UChicago EA without a Test Score. Demographics Race/Gender: African-American Female Residence: Southern California Type of School: Public high school, not really competitive (the majority of students go to community college after graduating) Hooks: URM, parents are African immigrants but they both have graduate degrees Intended Major(s) : English, Media Studies Academics GPA (UW/W): 3.94/4.56 Rank (or percentile): 7/485 \\ of Honors/AP/IB/Dual Enrollment/etc.: 5 ho",
+    "specs": {
+      "testScore": "SAT 1280"
+    },
+    "admissionType": "Regular / EA",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2020,
+    "source": "public-archive",
+    "sourceHash": "81ba9720f58b649b",
+    "createdAt": "2020-12-22T00:59:44.000Z"
+  },
+  {
+    "id": "w4-7f6d23b85a2e6d2a",
+    "admittedUniversities": [
+      "뉴욕 대학교 (NYU)",
+      "미시간 대학교"
+    ],
+    "registeredUniversity": "미시간 대학교",
+    "admittedSlugs": [
+      "nyu",
+      "umich"
+    ],
+    "registeredSlug": "umich",
+    "admittedMajors": {
+      "뉴욕 대학교 (NYU)": "Business & Economics",
+      "미시간 대학교": "Business & Economics"
+    },
+    "registeredMajor": "Business & Economics",
+    "reasonTags": [],
+    "quote": "latino boi college search ends abruptly with a full ride. Demographics Gender: nonbinary boy type? some schools didn't allow me to mark nonbinary so malee i guess AGHKJSDHGFKJSDHGFKJSDFJKN Race/Ethnicity: white mixed pue",
+    "review": "latino boi college search ends abruptly with a full ride. Demographics Gender: nonbinary boy type? some schools didn't allow me to mark nonbinary so malee i guess AGHKJSDHGFKJSDHGFKJSDFJKN Race/Ethnicity: white mixed puerto rican latino Residence: midwest (michigan) Income Bracket: i literally do not know but i'd say something like \\ 50-70k depending on the year my parents own a small business so income really fluctuates Type of School: public, standard large-ish city high sc",
+    "specs": {
+      "scholarship": "full ride"
+    },
+    "admissionType": "Regular / EA",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2021,
+    "source": "public-archive",
+    "sourceHash": "7f6d23b85a2e6d2a",
+    "createdAt": "2021-01-30T22:37:55.000Z"
+  },
+  {
+    "id": "w4-6e3ad9b3e5aed2ca",
+    "admittedUniversities": [
+      "미시간 대학교",
+      "일리노이 대학교 (UIUC)",
+      "텍사스 대학교 오스틴",
+      "퍼듀 대학교",
+      "오하이오 주립대학교",
+      "버지니아 공과대학교"
+    ],
+    "registeredUniversity": "일리노이 대학교 (UIUC)",
+    "admittedSlugs": [
+      "umich",
+      "uiuc",
+      "ut-austin",
+      "purdue",
+      "ohio-state",
+      "vt"
+    ],
+    "registeredSlug": "uiuc",
+    "admittedMajors": {
+      "미시간 대학교": "Engineering",
+      "일리노이 대학교 (UIUC)": "Engineering",
+      "텍사스 대학교 오스틴": "Engineering",
+      "퍼듀 대학교": "Engineering",
+      "오하이오 주립대학교": "Engineering",
+      "버지니아 공과대학교": "Engineering"
+    },
+    "registeredMajor": "Engineering",
+    "reasonTags": [],
+    "quote": "Brown Guy from the South does Engineering - 6 for 6!. Hey y'all! I've been following this subreddit for quite some time now and have looked forward to making a post of my own. I just heard back from my last two colleges,",
+    "review": "Brown Guy from the South does Engineering - 6 for 6!. Hey y'all! I've been following this subreddit for quite some time now and have looked forward to making a post of my own. I just heard back from my last two colleges, so I figured now is the perfect time to make this post while my thoughts on the college application process are still fresh on my mind. I know some of y'all are just here for the decisions, and if that's the case, I won't bore you with the rest. Here they are",
+    "specs": {
+      "gpa": "4.0",
+      "testScore": "ACT 34"
+    },
+    "admissionType": "Regular / EA",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2021,
+    "source": "public-archive",
+    "sourceHash": "6e3ad9b3e5aed2ca",
+    "createdAt": "2021-02-21T01:15:05.000Z"
+  },
+  {
+    "id": "w4-9e51bfed52ea0a55",
+    "admittedUniversities": [
+      "UC 버클리",
+      "UCLA",
+      "미시간 대학교",
+      "조지아 공과대학교",
+      "퍼듀 대학교"
+    ],
+    "registeredUniversity": "미시간 대학교",
+    "admittedSlugs": [
+      "uc-berkeley",
+      "ucla",
+      "umich",
+      "gatech",
+      "purdue"
+    ],
+    "registeredSlug": "umich",
+    "admittedMajors": {
+      "UC 버클리": "Computer Science & AI",
+      "UCLA": "Computer Science & AI",
+      "미시간 대학교": "Computer Science & AI",
+      "조지아 공과대학교": "Computer Science & AI",
+      "퍼듀 대학교": "Computer Science & AI"
+    },
+    "registeredMajor": "Computer Science & AI",
+    "reasonTags": [],
+    "quote": "STEM girl who sucks at writing gets mixed results. Demographics Gender: female Race/Ethnicity: white Residence: MA Type of School: public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): woman in stem",
+    "review": "STEM girl who sucks at writing gets mixed results. Demographics Gender: female Race/Ethnicity: white Residence: MA Type of School: public Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): woman in stem? does that count? otherwise none Intended Major(s) : undecided engineering (if the app made me choose I chose either chemical or biomedical) Academics GPA (UW/W): 3.97 UW (one A-)/4.87 W Rank (or percentile): n/a \\ of Honors/AP/IB/Dual Enrollment/etc.: Honors",
+    "specs": {
+      "gpa": "3.97",
+      "testScore": "ACT 36"
+    },
+    "admissionType": "Regular / EA",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2021,
+    "source": "public-archive",
+    "sourceHash": "9e51bfed52ea0a55",
+    "createdAt": "2021-02-25T01:30:53.000Z"
+  },
+  {
+    "id": "w4-b349f7bead851112",
+    "admittedUniversities": [
+      "펜실베이니아 대학교 (UPenn)",
+      "뉴욕 대학교 (NYU)",
+      "미시간 대학교",
+      "텍사스 대학교 오스틴",
+      "노스캐롤라이나 대학교 채플힐"
+    ],
+    "registeredUniversity": "뉴욕 대학교 (NYU)",
+    "admittedSlugs": [
+      "upenn",
+      "nyu",
+      "umich",
+      "ut-austin",
+      "unc"
+    ],
+    "registeredSlug": "nyu",
+    "admittedMajors": {
+      "펜실베이니아 대학교 (UPenn)": "Computer Science & AI",
+      "뉴욕 대학교 (NYU)": "Computer Science & AI",
+      "미시간 대학교": "Computer Science & AI",
+      "텍사스 대학교 오스틴": "Computer Science & AI",
+      "노스캐롤라이나 대학교 채플힐": "Computer Science & AI"
+    },
+    "registeredMajor": "Computer Science & AI",
+    "reasonTags": [],
+    "quote": "NYU Stern EDII Admit. Demographics Gender: Male Race/Ethnicity: Indian Residence: International (India) Income Bracket: $50k p.a. Type of School: Private Hooks: None Intended Major : Business - Finance and Data Science A",
+    "review": "NYU Stern EDII Admit. Demographics Gender: Male Race/Ethnicity: Indian Residence: International (India) Income Bracket: $50k p.a. Type of School: Private Hooks: None Intended Major : Business - Finance and Data Science Academics GPA (UW/W): 3.99/Approx 4.5 Rank (or percentile): N/A \\ of Honors/AP/IB/Dual Enrollment/etc.: IBDP - Physics, Economics, Math AA HL, Hindi B, English Language and Literature, Chemistry SL, TOK, Extended Essay in Economics Senior Year Course Load: IB S",
+    "admissionType": "Regular / EA",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2022,
+    "source": "public-archive",
+    "sourceHash": "b349f7bead851112",
+    "createdAt": "2022-02-28T12:49:43.000Z"
+  },
+  {
     "id": "intl-5762a198a90513fc",
     "admittedUniversities": [
       "뉴욕 대학교 (NYU)",

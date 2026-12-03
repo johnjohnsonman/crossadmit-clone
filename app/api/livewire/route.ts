@@ -216,6 +216,12 @@ function buildUnifiedRecords(
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
       }
+    } else if (s.id.startsWith("w4-")) {
+      const candidate = `w4-adm-${s.id.slice(3)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
     }
 
     const alsoList: LiveWireSchoolBadge[] = [];

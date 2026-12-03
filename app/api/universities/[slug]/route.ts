@@ -35,28 +35,58 @@ export async function GET(
       gallery: [...baseUni.gallery],
     };
 
-    const seenFree = new Set(university.freePosts.map((p) => p.id));
-    const seenCareer = new Set(university.careerPosts.map((p) => p.id));
+    const sanitizePost = (p: LoungePost): LoungePost => {
+      const { passwordHash: _ignored, ...rest } = p;
+      void _ignored;
+      return rest;
+    };
+
+    const freeMap = new Map(university.freePosts.map((p) => [p.id, sanitizePost(p)]));
+    const careerMap = new Map(university.careerPosts.map((p) => [p.id, sanitizePost(p)]));
     const seenLife = new Set(university.lifeQA.map((p) => p.id));
     const seenGallery = new Set(university.gallery.map((p) => p.id));
 
     for (const lp of livePosts) {
       const id = String(lp.payload?.id || "");
       if (!id) continue;
-      if (lp.board === "free" && !seenFree.has(id)) {
-        university.freePosts.unshift(lp.payload as unknown as LoungePost);
-        seenFree.add(id);
-      } else if (lp.board === "career" && !seenCareer.has(id)) {
-        university.careerPosts.unshift(lp.payload as unknown as LoungePost);
-        seenCareer.add(id);
+      if (lp.board === "free") {
+        const clean = sanitizePost(lp.payload as unknown as LoungePost);
+        freeMap.set(id, clean);
+      } else if (lp.board === "career") {
+        const clean = sanitizePost(lp.payload as unknown as LoungePost);
+        careerMap.set(id, clean);
       } else if (lp.board === "lifeQA" && !seenLife.has(id)) {
         university.lifeQA.unshift(lp.payload as unknown as LifeQAItem);
         seenLife.add(id);
-      } else if (lp.board === "gallery" && !seenGallery.has(id)) {
+      } else if (lp.board === "gallery" && lp.payload?.kind !== "youtube" && !seenGallery.has(id)) {
         university.gallery.unshift(lp.payload as unknown as UniversityPhoto);
         seenGallery.add(id);
       }
     }
+
+    // Put Supabase live posts at the top, followed by local posts
+    const liveFreeIds = new Set(
+      livePosts.filter((lp) => lp.board === "free").map((lp) => String(lp.payload?.id || ""))
+    );
+    const liveCareerIds = new Set(
+      livePosts.filter((lp) => lp.board === "career").map((lp) => String(lp.payload?.id || ""))
+    );
+    university.freePosts = [
+      ...Array.from(liveFreeIds)
+        .map((id) => freeMap.get(id))
+        .filter((x): x is LoungePost => Boolean(x)),
+      ...Array.from(freeMap.entries())
+        .filter(([id]) => !liveFreeIds.has(id))
+        .map(([, v]) => v),
+    ];
+    university.careerPosts = [
+      ...Array.from(liveCareerIds)
+        .map((id) => careerMap.get(id))
+        .filter((x): x is LoungePost => Boolean(x)),
+      ...Array.from(careerMap.entries())
+        .filter(([id]) => !liveCareerIds.has(id))
+        .map(([, v]) => v),
+    ];
 
     const comparisons = buildAllComparisons(false).filter(
       (c) =>
