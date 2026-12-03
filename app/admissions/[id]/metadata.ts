@@ -59,7 +59,7 @@ export async function generateMetadata({
       description,
       type: "article",
       url: `https://crossadmit.com/admissions/${record.id}`,
-      publishedTime: record.createdAt.toISOString(),
+      publishedTime: new Date(record.createdAt).toISOString(),
     },
     twitter: {
       card: "summary",

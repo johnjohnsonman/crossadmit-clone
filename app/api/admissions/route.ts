@@ -8,31 +8,42 @@ function loadAdmissionData(): AdmissionRecord[] {
   try {
     const dataDir = path.join(process.cwd(), "data");
     const latestPath = path.join(dataDir, "all-admissions.json");
-    
+
     if (fs.existsSync(latestPath)) {
       const data = fs.readFileSync(latestPath, "utf-8");
       const records: AdmissionRecord[] = JSON.parse(data);
-      // Date 객체로 변환
-      const processedRecords = records.map((record) => ({
-        ...record,
-        createdAt: new Date(record.createdAt),
-      }));
-      
-      // 기본 데이터와 병합
-      const defaultData = getDefaultData();
-      const merged = [...defaultData];
-      processedRecords.forEach((record) => {
-        if (!merged.find((r) => r.id === record.id)) {
-          merged.push(record);
+      const seen = new Set<string>();
+      const merged: AdmissionRecord[] = [];
+
+      // Prioritize real records from all-admissions.json (rich specs & reviews first)
+      for (const record of records) {
+        if (!seen.has(record.id)) {
+          seen.add(record.id);
+          merged.push({
+            ...record,
+            createdAt: new Date(record.createdAt),
+          });
         }
+      }
+
+      // Sort so records with BOTH specs + review + multi-offer surface prominently
+      merged.sort((a, b) => {
+        const score = (r: AdmissionRecord) =>
+          (r.testScores?.score || r.gpa?.unweighted ? 4 : 0) +
+          (r.review && r.review.length >= 25 ? 3 : 0) +
+          (r.alsoAdmitted && r.alsoAdmitted.length > 0 ? 2 : 0) +
+          (r.specialSkills && r.specialSkills.length > 0 ? 1 : 0);
+        const diff = score(b) - score(a);
+        if (diff !== 0) return diff;
+        return (b.year || 2024) - (a.year || 2024);
       });
+
       return merged;
     }
   } catch (error) {
     console.error("Error loading admission data:", error);
   }
 
-  // 기본 데이터 반환
   return getDefaultData();
 }
 

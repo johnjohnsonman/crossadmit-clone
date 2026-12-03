@@ -1,0 +1,2897 @@
+[
+  {
+    "legacyId": "81",
+    "ko": "성균관대학교",
+    "en": "Sungkyunkwan University"
+  },
+  {
+    "legacyId": "118",
+    "ko": "중앙대학교",
+    "en": "Chung-Ang University"
+  },
+  {
+    "legacyId": "95",
+    "ko": "연세대학교(서울캠)",
+    "en": "Yonsei University"
+  },
+  {
+    "legacyId": "22",
+    "ko": "고려대학교(서울캠)",
+    "en": "Korea University"
+  },
+  {
+    "legacyId": "75",
+    "ko": "서울대학교",
+    "en": "Seoul National University"
+  },
+  {
+    "legacyId": "150",
+    "ko": "한양대학교",
+    "en": "Hanyang University"
+  },
+  {
+    "legacyId": "6",
+    "ko": "건국대학교(서울캠)",
+    "en": "Konkuk University(Seoul Campus)"
+  },
+  {
+    "legacyId": "156",
+    "ko": "홍익대학교",
+    "en": "Hongik University"
+  },
+  {
+    "legacyId": "217",
+    "ko": "경희대학교(서울캠)",
+    "en": "Kyunghee University(Seoul Campus)"
+  },
+  {
+    "legacyId": "108",
+    "ko": "이화여자대학교",
+    "en": "Ewha Womans University"
+  },
+  {
+    "legacyId": "44",
+    "ko": "동국대학교(서울캠)",
+    "en": "Dongguk University"
+  },
+  {
+    "legacyId": "47",
+    "ko": "동덕여자대학교",
+    "en": "Dongduk Women's University"
+  },
+  {
+    "legacyId": "77",
+    "ko": "서울시립대학교",
+    "en": "University of Seoul"
+  },
+  {
+    "legacyId": "239",
+    "ko": "University of California, Berkeley",
+    "en": "UC Berkeley"
+  },
+  {
+    "legacyId": "227",
+    "ko": "Stanford University",
+    "en": "Stanford University"
+  },
+  {
+    "legacyId": "232",
+    "ko": "Yale University",
+    "en": "Yale University"
+  },
+  {
+    "legacyId": "221",
+    "ko": "University of California, Los Angeles",
+    "en": "UCLA"
+  },
+  {
+    "legacyId": "137",
+    "ko": "한국외국어대학교",
+    "en": "Hankuk University of Foreign Studies"
+  },
+  {
+    "legacyId": "233",
+    "ko": "University of Pennsylvania",
+    "en": "UPenn"
+  },
+  {
+    "legacyId": "222",
+    "ko": "Harvard University",
+    "en": "Harvard University"
+  },
+  {
+    "legacyId": "243",
+    "ko": "Cornell University",
+    "en": "Cornell University"
+  },
+  {
+    "legacyId": "72",
+    "ko": "서강대학교",
+    "en": "Sogang University"
+  },
+  {
+    "legacyId": "281",
+    "ko": "Brown University",
+    "en": "Brown University"
+  },
+  {
+    "legacyId": "236",
+    "ko": "Princeton University",
+    "en": "Princeton University"
+  },
+  {
+    "legacyId": "225",
+    "ko": "Duke University",
+    "en": "Duke University"
+  },
+  {
+    "legacyId": "229",
+    "ko": "New York University",
+    "en": "New York University"
+  },
+  {
+    "legacyId": "230",
+    "ko": "Columbia University",
+    "en": "Columbia University"
+  },
+  {
+    "legacyId": "224",
+    "ko": "University of Southern California",
+    "en": "USC"
+  },
+  {
+    "legacyId": "286",
+    "ko": "Vanderbilt University",
+    "en": "Vanderbilt University"
+  },
+  {
+    "legacyId": "113",
+    "ko": "전북대학교",
+    "en": "Jeonbuk National University"
+  },
+  {
+    "legacyId": "226",
+    "ko": "University of Chicago",
+    "en": "University of Chicago"
+  },
+  {
+    "legacyId": "322",
+    "ko": "Dartmouth College",
+    "en": "Dartmouth College"
+  },
+  {
+    "legacyId": "223",
+    "ko": "MIT",
+    "en": "MIT"
+  },
+  {
+    "legacyId": "64",
+    "ko": "부산대학교",
+    "en": "Pusan National University"
+  },
+  {
+    "legacyId": "91",
+    "ko": "아주대학교",
+    "en": "Ajou University"
+  },
+  {
+    "legacyId": "231",
+    "ko": "Northwestern University",
+    "en": "Northwestern University"
+  },
+  {
+    "legacyId": "267",
+    "ko": "University of California, San Diego",
+    "en": "UC San Diego"
+  },
+  {
+    "legacyId": "218",
+    "ko": "경희대학교(국제캠)",
+    "en": "Kyunghee University(Global Campus)"
+  },
+  {
+    "legacyId": "31",
+    "ko": "국민대학교",
+    "en": "Kookmin University"
+  },
+  {
+    "legacyId": "36",
+    "ko": "단국대학교(죽전캠)",
+    "en": "Dankook University(Jukjeon Campus)"
+  },
+  {
+    "legacyId": "86",
+    "ko": "숙명여자대학교",
+    "en": "Sookmyung Women's University"
+  },
+  {
+    "legacyId": "89",
+    "ko": "숭실대학교",
+    "en": "Soongsil University"
+  },
+  {
+    "legacyId": "112",
+    "ko": "전남대학교",
+    "en": "Chonnam National University"
+  },
+  {
+    "legacyId": "292",
+    "ko": "Northeastern University",
+    "en": "Northeastern University"
+  },
+  {
+    "legacyId": "111",
+    "ko": "인하대학교",
+    "en": "Inja University"
+  },
+  {
+    "legacyId": "185",
+    "ko": "가톨릭대학교",
+    "en": "Catholic University of Korea"
+  },
+  {
+    "legacyId": "12",
+    "ko": "경북대학교",
+    "en": "Kyungpook National University"
+  },
+  {
+    "legacyId": "127",
+    "ko": "충남대학교",
+    "en": "Chungnam National University"
+  },
+  {
+    "legacyId": "270",
+    "ko": "Carnegie Mellon Univ.",
+    "en": "Carnegie Mellon Univ."
+  },
+  {
+    "legacyId": "76",
+    "ko": "서울과학기술대학교",
+    "en": "Seoul National University of Science & Technology"
+  },
+  {
+    "legacyId": "105",
+    "ko": "원광대학교",
+    "en": "Wonkwang University"
+  },
+  {
+    "legacyId": "259",
+    "ko": "Georgia Institute of Technology",
+    "en": "Georgia Tech"
+  },
+  {
+    "legacyId": "240",
+    "ko": "Johns Hopkins University",
+    "en": "Johns Hopkins University"
+  },
+  {
+    "legacyId": "388",
+    "ko": "UC Irvine",
+    "en": "UC Irvine"
+  },
+  {
+    "legacyId": "82",
+    "ko": "성신여자대학교",
+    "en": "Sungshin Women's University"
+  },
+  {
+    "legacyId": "279",
+    "ko": "University of California, Davis",
+    "en": "UC Davis"
+  },
+  {
+    "legacyId": "2",
+    "ko": "가천대학교",
+    "en": "Gachon University"
+  },
+  {
+    "legacyId": "128",
+    "ko": "충북대학교",
+    "en": "Chungbuk National University"
+  },
+  {
+    "legacyId": "347",
+    "ko": "Georgetown University",
+    "en": "Georgetown University"
+  },
+  {
+    "legacyId": "288",
+    "ko": "Rice University",
+    "en": "Rice University"
+  },
+  {
+    "legacyId": "244",
+    "ko": "University of Michigan-Ann Arbor",
+    "en": "U of Michigan-Ann Arbor"
+  },
+  {
+    "legacyId": "278",
+    "ko": "University of California, Santa Barbara",
+    "en": "UC Santa Barbara"
+  },
+  {
+    "legacyId": "300",
+    "ko": "University of Washington",
+    "en": "University of Washington"
+  },
+  {
+    "legacyId": "282",
+    "ko": "Washington University in St Louis",
+    "en": "WashU in St Louis"
+  },
+  {
+    "legacyId": "5",
+    "ko": "강원대학교",
+    "en": "Kangwon National University"
+  },
+  {
+    "legacyId": "171",
+    "ko": "광주과학기술원(GIST)",
+    "en": "Gwangju Institute of Science and Technology"
+  },
+  {
+    "legacyId": "68",
+    "ko": "상명대학교(서울캠)",
+    "en": "Sangmyung University(Seoul Campus)"
+  },
+  {
+    "legacyId": "115",
+    "ko": "제주대학교",
+    "en": "Jeju National University"
+  },
+  {
+    "legacyId": "370",
+    "ko": "Emory University",
+    "en": "Emory University"
+  },
+  {
+    "legacyId": "378",
+    "ko": "George Washington Univ.",
+    "en": "George Washington Univ."
+  },
+  {
+    "legacyId": "377",
+    "ko": "Tufts University",
+    "en": "Tufts University"
+  },
+  {
+    "legacyId": "298",
+    "ko": "University of Maryland",
+    "en": "University of Maryland"
+  },
+  {
+    "legacyId": "9",
+    "ko": "경기대학교",
+    "en": "Kyonggi University"
+  },
+  {
+    "legacyId": "54",
+    "ko": "명지대학교(인문캠)",
+    "en": "Myongji University(Social Science Campus)"
+  },
+  {
+    "legacyId": "109",
+    "ko": "인제대학교",
+    "en": "Inje University"
+  },
+  {
+    "legacyId": "392",
+    "ko": "Cal Poly Pomona",
+    "en": "Cal Poly Pomona"
+  },
+  {
+    "legacyId": "258",
+    "ko": "University of Texas, Austin",
+    "en": "U of Texas at Austin"
+  },
+  {
+    "legacyId": "332",
+    "ko": "Williams College",
+    "en": "Williams College"
+  },
+  {
+    "legacyId": "318",
+    "ko": "가톨릭관동대학교",
+    "en": "Catholic Kwangdong University"
+  },
+  {
+    "legacyId": "220",
+    "ko": "울산과학기술원(UNIST)",
+    "en": "Ulsan National Institute of Science and Technology"
+  },
+  {
+    "legacyId": "215",
+    "ko": "한국과학기술원(KAIST)",
+    "en": "Korea Advanced Institute of Science and Technology"
+  },
+  {
+    "legacyId": "406",
+    "ko": "Amherst College",
+    "en": "Amherst College"
+  },
+  {
+    "legacyId": "415",
+    "ko": "Swarthmore College",
+    "en": "Swarthmore College"
+  },
+  {
+    "legacyId": "280",
+    "ko": "University of North Carolina at Chapel Hill",
+    "en": "UNC Chapel Hill"
+  },
+  {
+    "legacyId": "399",
+    "ko": "University of Florida",
+    "en": "University of Florida"
+  },
+  {
+    "legacyId": "340",
+    "ko": "경인교육대학교",
+    "en": "Gyeongin National University of Education"
+  },
+  {
+    "legacyId": "162",
+    "ko": "서울교육대학교",
+    "en": "Seoul National University of Education"
+  },
+  {
+    "legacyId": "78",
+    "ko": "서울여자대학교",
+    "en": "Seoul Women's University"
+  },
+  {
+    "legacyId": "133",
+    "ko": "포항공과대학교",
+    "en": "Pohang University of Science and Technology"
+  },
+  {
+    "legacyId": "169",
+    "ko": "한국교원대학교",
+    "en": "Korea National University of Education"
+  },
+  {
+    "legacyId": "305",
+    "ko": "Boston College",
+    "en": "Boston College"
+  },
+  {
+    "legacyId": "276",
+    "ko": "Boston University",
+    "en": "Boston University"
+  },
+  {
+    "legacyId": "293",
+    "ko": "Penn State University",
+    "en": "Penn State University"
+  },
+  {
+    "legacyId": "289",
+    "ko": "Purdue University",
+    "en": "Purdue University"
+  },
+  {
+    "legacyId": "379",
+    "ko": "UC Santa Cruz",
+    "en": "UC Santa Cruz"
+  },
+  {
+    "legacyId": "381",
+    "ko": "UMass Amherst",
+    "en": "UMass Amherst"
+  },
+  {
+    "legacyId": "28",
+    "ko": "광운대학교",
+    "en": "Kwangwoon University"
+  },
+  {
+    "legacyId": "43",
+    "ko": "덕성여자대학교",
+    "en": "Duksung Women's University"
+  },
+  {
+    "legacyId": "45",
+    "ko": "동국대학교(경주캠)",
+    "en": "Dongguk University(Gyeongju Campus)"
+  },
+  {
+    "legacyId": "55",
+    "ko": "명지대학교(자연캠)",
+    "en": "Myongji University(Natural Science Campus)"
+  },
+  {
+    "legacyId": "71",
+    "ko": "상지대학교",
+    "en": "Sangji University"
+  },
+  {
+    "legacyId": "151",
+    "ko": "한양대학교(ERICA)",
+    "en": "Hanyang University(ERICA Campus)"
+  },
+  {
+    "legacyId": "416",
+    "ko": "Case Western Reserve University",
+    "en": "Case Western Reserve Univ"
+  },
+  {
+    "legacyId": "382",
+    "ko": "Indiana University",
+    "en": "Indiana University"
+  },
+  {
+    "legacyId": "432",
+    "ko": "University of Notre Dame",
+    "en": "University of Notre Dame"
+  },
+  {
+    "legacyId": "234",
+    "ko": "University of Oxford",
+    "en": "University of Oxford"
+  },
+  {
+    "legacyId": "290",
+    "ko": "University of Virginia",
+    "en": "University of Virginia"
+  },
+  {
+    "legacyId": "14",
+    "ko": "경상대학교",
+    "en": "Gyeongsang National University"
+  },
+  {
+    "legacyId": "25",
+    "ko": "공주대학교",
+    "en": "Kongju National University"
+  },
+  {
+    "legacyId": "37",
+    "ko": "단국대학교(천안캠)",
+    "en": "Dankook University(Cheonan Campus)"
+  },
+  {
+    "legacyId": "40",
+    "ko": "대전대학교",
+    "en": "Daejeon University"
+  },
+  {
+    "legacyId": "63",
+    "ko": "부경대학교",
+    "en": "Pukyong National University"
+  },
+  {
+    "legacyId": "161",
+    "ko": "부산교육대학교",
+    "en": "Busan National University of Education"
+  },
+  {
+    "legacyId": "84",
+    "ko": "세종대학교",
+    "en": "Sejong University"
+  },
+  {
+    "legacyId": "88",
+    "ko": "순천향대학교",
+    "en": "Soonchunhyang University"
+  },
+  {
+    "legacyId": "98",
+    "ko": "영남대학교",
+    "en": "Yeungnam University"
+  },
+  {
+    "legacyId": "138",
+    "ko": "한국외국어대학교(글로벌캠)",
+    "en": "Hankuk University of Foreign Studies(Global Campus"
+  },
+  {
+    "legacyId": "147",
+    "ko": "한성대학교",
+    "en": "Hansung University"
+  },
+  {
+    "legacyId": "422",
+    "ko": "Barnard College",
+    "en": "Barnard College"
+  },
+  {
+    "legacyId": "405",
+    "ko": "Bowdoin College",
+    "en": "Bowdoin College"
+  },
+  {
+    "legacyId": "360",
+    "ko": "Cal Poly SLO",
+    "en": "Cal Poly SLO"
+  },
+  {
+    "legacyId": "262",
+    "ko": "King’s College London",
+    "en": "King’s College London"
+  },
+  {
+    "legacyId": "430",
+    "ko": "Loyola University Chicago",
+    "en": "Loyola University Chicago"
+  },
+  {
+    "legacyId": "427",
+    "ko": "Rensselaer Polytechnic Institute",
+    "en": "RPI"
+  },
+  {
+    "legacyId": "309",
+    "ko": "Texas A&M University",
+    "en": "Texas A&M University"
+  },
+  {
+    "legacyId": "250",
+    "ko": "University of Illinois at Urbana-Champaign",
+    "en": "UIUC"
+  },
+  {
+    "legacyId": "384",
+    "ko": "University College London",
+    "en": "University College London"
+  },
+  {
+    "legacyId": "268",
+    "ko": "University of Edinburgh",
+    "en": "University of Edinburgh"
+  },
+  {
+    "legacyId": "404",
+    "ko": "University of Minnesota, Twin Cities campus",
+    "en": "University of Minnesota"
+  },
+  {
+    "legacyId": "296",
+    "ko": "University of Toronto",
+    "en": "University of Toronto"
+  },
+  {
+    "legacyId": "283",
+    "ko": "University of Wisconsin-Madison",
+    "en": "University of Wisconsin"
+  },
+  {
+    "legacyId": "434",
+    "ko": "Wellesley College",
+    "en": "Wellesley College"
+  },
+  {
+    "legacyId": "362",
+    "ko": "공주교대",
+    "en": "공주교대"
+  },
+  {
+    "legacyId": "219",
+    "ko": "대구경북과학기술원(DGIST)",
+    "en": "Daegu Gyeongbuk Institute of Science & Technology"
+  },
+  {
+    "legacyId": "104",
+    "ko": "울산대학교",
+    "en": "University of Ulsan"
+  },
+  {
+    "legacyId": "110",
+    "ko": "인천대학교",
+    "en": "Incheon National University"
+  },
+  {
+    "legacyId": "114",
+    "ko": "전주대학교",
+    "en": "Jeonju University"
+  },
+  {
+    "legacyId": "116",
+    "ko": "조선대학교",
+    "en": "Chosun University"
+  },
+  {
+    "legacyId": "166",
+    "ko": "진주교육대학교",
+    "en": "Chinju National University of Education"
+  },
+  {
+    "legacyId": "124",
+    "ko": "청주대학교",
+    "en": "Cheongju University"
+  },
+  {
+    "legacyId": "145",
+    "ko": "한림대학교",
+    "en": "Hallym University"
+  },
+  {
+    "legacyId": "349",
+    "ko": "American University",
+    "en": "American University"
+  },
+  {
+    "legacyId": "407",
+    "ko": "Arizona State University",
+    "en": "Arizona State University"
+  },
+  {
+    "legacyId": "303",
+    "ko": "Baylor University",
+    "en": "Baylor University"
+  },
+  {
+    "legacyId": "228",
+    "ko": "California Institute of Technology",
+    "en": "Caltech"
+  },
+  {
+    "legacyId": "308",
+    "ko": "Central Saint Martin",
+    "en": "Central Saint Martin"
+  },
+  {
+    "legacyId": "402",
+    "ko": "Drexel University",
+    "en": "Drexel University"
+  },
+  {
+    "legacyId": "403",
+    "ko": "Fordham University",
+    "en": "Fordham University"
+  },
+  {
+    "legacyId": "592",
+    "ko": "George Mason University",
+    "en": "George Mason University"
+  },
+  {
+    "legacyId": "396",
+    "ko": "Harvey Mudd College",
+    "en": "Harvey Mudd College"
+  },
+  {
+    "legacyId": "442",
+    "ko": "North Carolina State University",
+    "en": "North Carolina State Univ"
+  },
+  {
+    "legacyId": "335",
+    "ko": "RISD",
+    "en": "RISD"
+  },
+  {
+    "legacyId": "589",
+    "ko": "Rochester Institute of Technology",
+    "en": "Rochester Inst of Tech"
+  },
+  {
+    "legacyId": "426",
+    "ko": "Santa Clara University",
+    "en": "Santa Clara University"
+  },
+  {
+    "legacyId": "365",
+    "ko": "Savannah College of Art and Design",
+    "en": "Savannah College of Art"
+  },
+  {
+    "legacyId": "449",
+    "ko": "Stony Brook University",
+    "en": "Stony Brook University"
+  },
+  {
+    "legacyId": "311",
+    "ko": "The University of Oklahoma",
+    "en": "The Univ of Oklahoma"
+  },
+  {
+    "legacyId": "598",
+    "ko": "Trinity University",
+    "en": "Trinity University"
+  },
+  {
+    "legacyId": "409",
+    "ko": "University of Maryland, Baltimore County",
+    "en": "UMBC"
+  },
+  {
+    "legacyId": "238",
+    "ko": "University of Pennsylvania",
+    "en": "Univ. of Pennsylvania"
+  },
+  {
+    "legacyId": "394",
+    "ko": "University of Denver",
+    "en": "University of Denver"
+  },
+  {
+    "legacyId": "429",
+    "ko": "University of Miami",
+    "en": "University of Miami"
+  },
+  {
+    "legacyId": "400",
+    "ko": "University of Pittsburgh",
+    "en": "University of Pittsburgh"
+  },
+  {
+    "legacyId": "261",
+    "ko": "University of Tokyo",
+    "en": "University of Tokyo"
+  },
+  {
+    "legacyId": "355",
+    "ko": "University of Warwick",
+    "en": "University of Warwick"
+  },
+  {
+    "legacyId": "433",
+    "ko": "Villanova University",
+    "en": "Villanova University"
+  },
+  {
+    "legacyId": "609",
+    "ko": "Wake Forest University",
+    "en": "Wake Forest University"
+  },
+  {
+    "legacyId": "423",
+    "ko": "Wesleyan University",
+    "en": "Wesleyan University"
+  },
+  {
+    "legacyId": "4",
+    "ko": "강릉원주대학교",
+    "en": "Gangneung-Wonju National University"
+  },
+  {
+    "legacyId": "7",
+    "ko": "건국대학교(글로컬캠)",
+    "en": "Konkuk University(Global Campus)"
+  },
+  {
+    "legacyId": "8",
+    "ko": "건양대학교",
+    "en": "Konyang University"
+  },
+  {
+    "legacyId": "15",
+    "ko": "경성대학교",
+    "en": "Kyungsung University"
+  },
+  {
+    "legacyId": "16",
+    "ko": "경운대학교",
+    "en": "Kyungwoon University"
+  },
+  {
+    "legacyId": "21",
+    "ko": "계명대학교",
+    "en": "Keimyung University"
+  },
+  {
+    "legacyId": "24",
+    "ko": "고신대학교",
+    "en": "Kosin University"
+  },
+  {
+    "legacyId": "159",
+    "ko": "광주교육대학교",
+    "en": "Gwangju National University of Education"
+  },
+  {
+    "legacyId": "32",
+    "ko": "군산대학교",
+    "en": "Kunsan National University"
+  },
+  {
+    "legacyId": "49",
+    "ko": "동서대학교",
+    "en": "Dongseo University"
+  },
+  {
+    "legacyId": "510",
+    "ko": "백석문화대학교",
+    "en": "백석문화대학교"
+  },
+  {
+    "legacyId": "66",
+    "ko": "삼육대학교",
+    "en": "Sahmyook University"
+  },
+  {
+    "legacyId": "73",
+    "ko": "서경대학교",
+    "en": "Seokyeong University"
+  },
+  {
+    "legacyId": "79",
+    "ko": "서원대학교",
+    "en": "Seowon University"
+  },
+  {
+    "legacyId": "83",
+    "ko": "세명대학교",
+    "en": "Semyung University"
+  },
+  {
+    "legacyId": "103",
+    "ko": "우송대학교",
+    "en": "Woosong University"
+  },
+  {
+    "legacyId": "119",
+    "ko": "중앙대학교(안성캠)",
+    "en": "Chung-Ang University(Anseong Campus)"
+  },
+  {
+    "legacyId": "610",
+    "ko": "한국교통대학교",
+    "en": "한국교통대학교"
+  },
+  {
+    "legacyId": "135",
+    "ko": "한국기술교육대학교",
+    "en": "Korea University of Technology & Education"
+  },
+  {
+    "legacyId": "594",
+    "ko": "Auburn University",
+    "en": "Auburn University"
+  },
+  {
+    "legacyId": "386",
+    "ko": "Babson College",
+    "en": "Babson College"
+  },
+  {
+    "legacyId": "380",
+    "ko": "Bentley University",
+    "en": "Bentley University"
+  },
+  {
+    "legacyId": "376",
+    "ko": "Brandeis University",
+    "en": "Brandeis University"
+  },
+  {
+    "legacyId": "387",
+    "ko": "Chapman University",
+    "en": "Chapman University"
+  },
+  {
+    "legacyId": "440",
+    "ko": "City, University of London",
+    "en": "City University of London"
+  },
+  {
+    "legacyId": "593",
+    "ko": "Claremont McKenna College",
+    "en": "Claremont McKenna College"
+  },
+  {
+    "legacyId": "287",
+    "ko": "Colgate University",
+    "en": "Colgate University"
+  },
+  {
+    "legacyId": "391",
+    "ko": "CSU Fullerton",
+    "en": "CSU Fullerton"
+  },
+  {
+    "legacyId": "390",
+    "ko": "CSU Long Beach",
+    "en": "CSU Long Beach"
+  },
+  {
+    "legacyId": "389",
+    "ko": "CSU Los Angeles",
+    "en": "CSU Los Angeles"
+  },
+  {
+    "legacyId": "595",
+    "ko": "Duke Kunshan University",
+    "en": "Duke Kunshan University"
+  },
+  {
+    "legacyId": "591",
+    "ko": "East Carolina University",
+    "en": "East Carolina University"
+  },
+  {
+    "legacyId": "368",
+    "ko": "Emerson College",
+    "en": "Emerson College"
+  },
+  {
+    "legacyId": "307",
+    "ko": "F.I.T",
+    "en": "F.I.T"
+  },
+  {
+    "legacyId": "590",
+    "ko": "Hollins University",
+    "en": "Hollins University"
+  },
+  {
+    "legacyId": "431",
+    "ko": "Illinois Institute of Technology",
+    "en": "Illinois Tech"
+  },
+  {
+    "legacyId": "237",
+    "ko": "Imperial College London",
+    "en": "Imperial College London"
+  },
+  {
+    "legacyId": "320",
+    "ko": "LBS",
+    "en": "LBS"
+  },
+  {
+    "legacyId": "441",
+    "ko": "London School of Economics",
+    "en": "London School of Econ"
+  },
+  {
+    "legacyId": "414",
+    "ko": "Middlebury College",
+    "en": "Middlebury College"
+  },
+  {
+    "legacyId": "398",
+    "ko": "NYU Abu Dhabi",
+    "en": "NYU Abu Dhabi"
+  },
+  {
+    "legacyId": "336",
+    "ko": "Parsons School of Design",
+    "en": "Parsons School of Design"
+  },
+  {
+    "legacyId": "444",
+    "ko": "Pratt Institute",
+    "en": "Pratt Institute"
+  },
+  {
+    "legacyId": "346",
+    "ko": "Rutgers University",
+    "en": "Rutgers University"
+  },
+  {
+    "legacyId": "364",
+    "ko": "School of the Art Institute of Chicago",
+    "en": "School of the Art"
+  },
+  {
+    "legacyId": "363",
+    "ko": "School of Visual Arts",
+    "en": "School of Visual Arts"
+  },
+  {
+    "legacyId": "321",
+    "ko": "Sciences Po",
+    "en": "Sciences Po"
+  },
+  {
+    "legacyId": "597",
+    "ko": "Institut d'études politiques de Toulouse",
+    "en": "Sciences Po Toulouse"
+  },
+  {
+    "legacyId": "424",
+    "ko": "Scripps College",
+    "en": "Scripps College"
+  },
+  {
+    "legacyId": "410",
+    "ko": "Spelman College",
+    "en": "Spelman College"
+  },
+  {
+    "legacyId": "395",
+    "ko": "Stevens Institute of Tech",
+    "en": "Stevens Institute of Tech"
+  },
+  {
+    "legacyId": "367",
+    "ko": "Syracuse University",
+    "en": "Syracuse University"
+  },
+  {
+    "legacyId": "310",
+    "ko": "Texas Tech University",
+    "en": "Texas Tech University"
+  },
+  {
+    "legacyId": "301",
+    "ko": "The U of Sheffield",
+    "en": "The U of Sheffield"
+  },
+  {
+    "legacyId": "245",
+    "ko": "Tsinghua University",
+    "en": "Tsinghua University"
+  },
+  {
+    "legacyId": "436",
+    "ko": "University of Central Florida",
+    "en": "U of Central Florida"
+  },
+  {
+    "legacyId": "411",
+    "ko": "University of New Hampshire",
+    "en": "U of New Hampshire"
+  },
+  {
+    "legacyId": "291",
+    "ko": "U of Tech of Compiègne",
+    "en": "U of Tech of Compiègne"
+  },
+  {
+    "legacyId": "284",
+    "ko": "UC Riverside",
+    "en": "UC Riverside"
+  },
+  {
+    "legacyId": "316",
+    "ko": "Univ. of Birmingham",
+    "en": "Univ. of Birmingham"
+  },
+  {
+    "legacyId": "448",
+    "ko": "University of Alabama",
+    "en": "University of Alabama"
+  },
+  {
+    "legacyId": "446",
+    "ko": "University of Alberta",
+    "en": "University of Alberta"
+  },
+  {
+    "legacyId": "294",
+    "ko": "University of Cape Town",
+    "en": "University of Cape Town"
+  },
+  {
+    "legacyId": "608",
+    "ko": "University of Colorado Boulder",
+    "en": "University of Colorado"
+  },
+  {
+    "legacyId": "401",
+    "ko": "University of Connecticut",
+    "en": "University of Connecticut"
+  },
+  {
+    "legacyId": "369",
+    "ko": "University of Georgia",
+    "en": "University of Georgia"
+  },
+  {
+    "legacyId": "317",
+    "ko": "University of Kent",
+    "en": "University of Kent"
+  },
+  {
+    "legacyId": "393",
+    "ko": "University of La Verne",
+    "en": "University of La Verne"
+  },
+  {
+    "legacyId": "413",
+    "ko": "University of Manchester Pharmacy",
+    "en": "University of Manchester"
+  },
+  {
+    "legacyId": "397",
+    "ko": "University of Oregon",
+    "en": "University of Oregon"
+  },
+  {
+    "legacyId": "435",
+    "ko": "University of Rochester",
+    "en": "University of Rochester"
+  },
+  {
+    "legacyId": "385",
+    "ko": "University of San Diego",
+    "en": "University of San Diego"
+  },
+  {
+    "legacyId": "443",
+    "ko": "University of the Pacific",
+    "en": "University of the Pacific"
+  },
+  {
+    "legacyId": "607",
+    "ko": "University of Vermont",
+    "en": "University of Vermont"
+  },
+  {
+    "legacyId": "445",
+    "ko": "University of Waterloo",
+    "en": "University of Waterloo"
+  },
+  {
+    "legacyId": "306",
+    "ko": "UNLV",
+    "en": "UNLV"
+  },
+  {
+    "legacyId": "437",
+    "ko": "University of Texas at Dallas",
+    "en": "UT Dallas"
+  },
+  {
+    "legacyId": "345",
+    "ko": "Waseda University",
+    "en": "Waseda University"
+  },
+  {
+    "legacyId": "428",
+    "ko": "Washington State University",
+    "en": "Washington State Univ"
+  },
+  {
+    "legacyId": "371",
+    "ko": "Wheaton College",
+    "en": "Wheaton College"
+  },
+  {
+    "legacyId": "408",
+    "ko": "Worcester Polytechnic Institute",
+    "en": "Worcester Polytechnic Ins"
+  },
+  {
+    "legacyId": "596",
+    "ko": "Yale-NUS College",
+    "en": "Yale-NUS College"
+  },
+  {
+    "legacyId": "3",
+    "ko": "강남대학교",
+    "en": "Kangnam University"
+  },
+  {
+    "legacyId": "412",
+    "ko": "강릉대학교",
+    "en": "Gangneung-Wonju National University"
+  },
+  {
+    "legacyId": "23",
+    "ko": "고려대학교(세종캠)",
+    "en": "Korea University(Sejong Campus)"
+  },
+  {
+    "legacyId": "172",
+    "ko": "국립경찰대학",
+    "en": "Korea National Police University"
+  },
+  {
+    "legacyId": "34",
+    "ko": "금오공과대학교",
+    "en": "Kumoh National Institute of Technology"
+  },
+  {
+    "legacyId": "191",
+    "ko": "나사렛대학교",
+    "en": "Korea Nazarene University"
+  },
+  {
+    "legacyId": "160",
+    "ko": "대구교육대학교",
+    "en": "Daegu National University of Education"
+  },
+  {
+    "legacyId": "38",
+    "ko": "대구대학교",
+    "en": "Daegu University"
+  },
+  {
+    "legacyId": "319",
+    "ko": "대구한의대학교",
+    "en": "Daegu Haany University"
+  },
+  {
+    "legacyId": "192",
+    "ko": "대구효성가톨릭대학교",
+    "en": "Daegu Catholic University"
+  },
+  {
+    "legacyId": "312",
+    "ko": "대동대학교",
+    "en": "Daedong College"
+  },
+  {
+    "legacyId": "53",
+    "ko": "동의대학교",
+    "en": "Dong-Eui University"
+  },
+  {
+    "legacyId": "57",
+    "ko": "목원대학교",
+    "en": "Mokwon University"
+  },
+  {
+    "legacyId": "327",
+    "ko": "목원대학교",
+    "en": "Mokwon University"
+  },
+  {
+    "legacyId": "59",
+    "ko": "목포해양대학교",
+    "en": "Mokpo National Maritime University"
+  },
+  {
+    "legacyId": "612",
+    "ko": "백석대학교",
+    "en": "Baekseok University"
+  },
+  {
+    "legacyId": "69",
+    "ko": "상명대학교(천안캠)",
+    "en": "Sangmyung University(Cheonan Campus)"
+  },
+  {
+    "legacyId": "85",
+    "ko": "수원대학교",
+    "en": "The University of Suwon"
+  },
+  {
+    "legacyId": "90",
+    "ko": "신라대학교",
+    "en": "Silla University"
+  },
+  {
+    "legacyId": "102",
+    "ko": "우석대학교",
+    "en": "Woosuk University"
+  },
+  {
+    "legacyId": "383",
+    "ko": "을지대학교",
+    "en": "Eulji University"
+  },
+  {
+    "legacyId": "164",
+    "ko": "전주교육대학교",
+    "en": "Jeonju National University of Education"
+  },
+  {
+    "legacyId": "315",
+    "ko": "진주보건대",
+    "en": "Jinju Health College"
+  },
+  {
+    "legacyId": "167",
+    "ko": "청주교육대학교",
+    "en": "Cheongju National University of Education"
+  },
+  {
+    "legacyId": "168",
+    "ko": "춘천교육대학교",
+    "en": "Chuncheon National University of Education"
+  },
+  {
+    "legacyId": "614",
+    "ko": "한밭대학교",
+    "en": "Hanbat National University"
+  },
+  {
+    "legacyId": "148",
+    "ko": "한세대학교",
+    "en": "Hansei University"
+  },
+  {
+    "legacyId": "152",
+    "ko": "협성대학교",
+    "en": "Hyupsung University"
+  },
+  {
+    "legacyId": "157",
+    "ko": "홍익대학교(세종캠)",
+    "en": "Hongik University(Sejong Campus)"
+  },
+  {
+    "legacyId": "337",
+    "ko": "Air Force Academy",
+    "en": "Air Force Academy"
+  },
+  {
+    "legacyId": "248",
+    "ko": "Australian National University",
+    "en": "ANU"
+  },
+  {
+    "legacyId": "260",
+    "ko": "École Polytechnique Fédérale de Lausanne",
+    "en": "École Polytechnique"
+  },
+  {
+    "legacyId": "372",
+    "ko": "EPFL",
+    "en": "EPFL"
+  },
+  {
+    "legacyId": "273",
+    "ko": "Erasmus University Rotterdam",
+    "en": "Erasmus University"
+  },
+  {
+    "legacyId": "241",
+    "ko": "ETH Zurich",
+    "en": "ETH Zurich"
+  },
+  {
+    "legacyId": "254",
+    "ko": "Heidelberg University",
+    "en": "Heidelberg University"
+  },
+  {
+    "legacyId": "251",
+    "ko": "Hong Kong University of Science and Technology",
+    "en": "HKUST"
+  },
+  {
+    "legacyId": "419",
+    "ko": "Indian Institute of Technology Bombay",
+    "en": "IIT Bombay"
+  },
+  {
+    "legacyId": "420",
+    "ko": "Indian Institute of Technology Delhi",
+    "en": "IIT Delhi"
+  },
+  {
+    "legacyId": "606",
+    "ko": "IIT Madras",
+    "en": "IIT Madras"
+  },
+  {
+    "legacyId": "342",
+    "ko": "IMD",
+    "en": "IMD"
+  },
+  {
+    "legacyId": "603",
+    "ko": "Indian Institute of Science",
+    "en": "Indian Institute of Scien"
+  },
+  {
+    "legacyId": "604",
+    "ko": "Indian Institute of Science",
+    "en": "Indian Institute of Scien"
+  },
+  {
+    "legacyId": "341",
+    "ko": "INSEAD",
+    "en": "INSEAD"
+  },
+  {
+    "legacyId": "257",
+    "ko": "Karolinska Institute",
+    "en": "Karolinska Institute"
+  },
+  {
+    "legacyId": "351",
+    "ko": "Keio University",
+    "en": "Keio University"
+  },
+  {
+    "legacyId": "253",
+    "ko": "KU Leuven",
+    "en": "KU Leuven"
+  },
+  {
+    "legacyId": "274",
+    "ko": "Kyoto University",
+    "en": "Kyoto University"
+  },
+  {
+    "legacyId": "266",
+    "ko": "LMU Munich",
+    "en": "LMU Munich"
+  },
+  {
+    "legacyId": "302",
+    "ko": "LSE",
+    "en": "LSE"
+  },
+  {
+    "legacyId": "356",
+    "ko": "Mahidol University",
+    "en": "Mahidol University"
+  },
+  {
+    "legacyId": "256",
+    "ko": "McGill University",
+    "en": "McGill University"
+  },
+  {
+    "legacyId": "249",
+    "ko": "Nanyang Technological University, Singapore",
+    "en": "Nanyang Technological U."
+  },
+  {
+    "legacyId": "304",
+    "ko": "National Taiwan Univ.",
+    "en": "National Taiwan Univ."
+  },
+  {
+    "legacyId": "338",
+    "ko": "Naval Academy",
+    "en": "Naval Academy"
+  },
+  {
+    "legacyId": "247",
+    "ko": "National University of Singapore",
+    "en": "NUS"
+  },
+  {
+    "legacyId": "272",
+    "ko": "Ohio State University",
+    "en": "Ohio State University"
+  },
+  {
+    "legacyId": "358",
+    "ko": "Osaka University",
+    "en": "Osaka University"
+  },
+  {
+    "legacyId": "246",
+    "ko": "Peking University",
+    "en": "Peking University"
+  },
+  {
+    "legacyId": "252",
+    "ko": "Paris Sciences et Lettres – PSL Research University Paris",
+    "en": "PSL"
+  },
+  {
+    "legacyId": "295",
+    "ko": "Queen's University",
+    "en": "Queen's University"
+  },
+  {
+    "legacyId": "601",
+    "ko": "Rensselaer Polytechnic Institute",
+    "en": "Rensselaer Polytechnic In"
+  },
+  {
+    "legacyId": "600",
+    "ko": "Savannah College of Art and Design",
+    "en": "SCAD"
+  },
+  {
+    "legacyId": "255",
+    "ko": "Technical University of Munich",
+    "en": "Technical U of Munich"
+  },
+  {
+    "legacyId": "299",
+    "ko": "The University of Auckland",
+    "en": "The Uni of Auckland"
+  },
+  {
+    "legacyId": "359",
+    "ko": "Tohoku University",
+    "en": "Tohoku University"
+  },
+  {
+    "legacyId": "357",
+    "ko": "Tokyo Tech",
+    "en": "Tokyo Tech"
+  },
+  {
+    "legacyId": "343",
+    "ko": "U of Amsterdam",
+    "en": "U of Amsterdam"
+  },
+  {
+    "legacyId": "264",
+    "ko": "University of British Columbia",
+    "en": "UBC"
+  },
+  {
+    "legacyId": "271",
+    "ko": "UC San Francisco",
+    "en": "UC San Francisco"
+  },
+  {
+    "legacyId": "242",
+    "ko": "University College London",
+    "en": "UCL"
+  },
+  {
+    "legacyId": "348",
+    "ko": "UNIL",
+    "en": "UNIL"
+  },
+  {
+    "legacyId": "339",
+    "ko": "Universal Forum",
+    "en": "Universal Forum"
+  },
+  {
+    "legacyId": "235",
+    "ko": "University of Cambridge",
+    "en": "University of Cambridge"
+  },
+  {
+    "legacyId": "605",
+    "ko": "University of Delhi",
+    "en": "University of Delhi"
+  },
+  {
+    "legacyId": "263",
+    "ko": "University of Hong Kong",
+    "en": "University of Hong Kong"
+  },
+  {
+    "legacyId": "438",
+    "ko": "University of Illinois Urbana-Champaign",
+    "en": "University of Illinois Ur"
+  },
+  {
+    "legacyId": "611",
+    "ko": "University of Malaya",
+    "en": "University of Malaya"
+  },
+  {
+    "legacyId": "265",
+    "ko": "University of Melbourne",
+    "en": "University of Melbourne"
+  },
+  {
+    "legacyId": "277",
+    "ko": "University of Sydney",
+    "en": "University of Sydney"
+  },
+  {
+    "legacyId": "334",
+    "ko": "University of Vienna",
+    "en": "University of Vienna"
+  },
+  {
+    "legacyId": "373",
+    "ko": "University of Zurich",
+    "en": "University of Zurich"
+  },
+  {
+    "legacyId": "297",
+    "ko": "UNSW",
+    "en": "UNSW"
+  },
+  {
+    "legacyId": "599",
+    "ko": "Unversity of Bristol",
+    "en": "Unversity of Bristol"
+  },
+  {
+    "legacyId": "333",
+    "ko": "West Point",
+    "en": "West Point"
+  },
+  {
+    "legacyId": "1",
+    "ko": "가야대학교",
+    "en": "Kaya University"
+  },
+  {
+    "legacyId": "453",
+    "ko": "가톨릭상지대학교",
+    "en": "가톨릭상지대학교"
+  },
+  {
+    "legacyId": "186",
+    "ko": "감리교신학대학교",
+    "en": "Methodist Theological University"
+  },
+  {
+    "legacyId": "454",
+    "ko": "강동대학교",
+    "en": "강동대학교"
+  },
+  {
+    "legacyId": "455",
+    "ko": "강릉영동대학교",
+    "en": "강릉영동대학교"
+  },
+  {
+    "legacyId": "456",
+    "ko": "강원관광대학교",
+    "en": "강원관광대학교"
+  },
+  {
+    "legacyId": "457",
+    "ko": "강원도립대학교",
+    "en": "강원도립대학교"
+  },
+  {
+    "legacyId": "458",
+    "ko": "거제대학교",
+    "en": "거제대학교"
+  },
+  {
+    "legacyId": "459",
+    "ko": "경기과학기술대학교",
+    "en": "경기과학기술대학교"
+  },
+  {
+    "legacyId": "10",
+    "ko": "경남대학교",
+    "en": "Kyungnam University"
+  },
+  {
+    "legacyId": "460",
+    "ko": "경남도립거창대학",
+    "en": "경남도립거창대학"
+  },
+  {
+    "legacyId": "461",
+    "ko": "경남도립남해대학",
+    "en": "경남도립남해대학"
+  },
+  {
+    "legacyId": "462",
+    "ko": "경남정보대학교",
+    "en": "경남정보대학교"
+  },
+  {
+    "legacyId": "11",
+    "ko": "경동대학교",
+    "en": "Kyungdong University"
+  },
+  {
+    "legacyId": "463",
+    "ko": "경민대학교",
+    "en": "경민대학교"
+  },
+  {
+    "legacyId": "464",
+    "ko": "경복대학교",
+    "en": "경복대학교"
+  },
+  {
+    "legacyId": "465",
+    "ko": "경북과학대학교",
+    "en": "경북과학대학교"
+  },
+  {
+    "legacyId": "466",
+    "ko": "경북도립대학교",
+    "en": "경북도립대학교"
+  },
+  {
+    "legacyId": "467",
+    "ko": "경북보건대학교",
+    "en": "경북보건대학교"
+  },
+  {
+    "legacyId": "468",
+    "ko": "경북전문대학교",
+    "en": "경북전문대학교"
+  },
+  {
+    "legacyId": "469",
+    "ko": "경인여자대학교",
+    "en": "경인여자대학교"
+  },
+  {
+    "legacyId": "18",
+    "ko": "경일대학교",
+    "en": "Kyungil University"
+  },
+  {
+    "legacyId": "19",
+    "ko": "경주대학교",
+    "en": "Gyeongju University"
+  },
+  {
+    "legacyId": "470",
+    "ko": "계명문화대학교",
+    "en": "계명문화대학교"
+  },
+  {
+    "legacyId": "471",
+    "ko": "계원예술대학교",
+    "en": "계원예술대학교"
+  },
+  {
+    "legacyId": "472",
+    "ko": "고구려대학교",
+    "en": "고구려대학교"
+  },
+  {
+    "legacyId": "451",
+    "ko": "고려사이버대학교",
+    "en": "Korea Cyber University"
+  },
+  {
+    "legacyId": "170",
+    "ko": "공군사관학교",
+    "en": "Republic of Korea Air Force Academy"
+  },
+  {
+    "legacyId": "473",
+    "ko": "광양보건대학교",
+    "en": "광양보건대학교"
+  },
+  {
+    "legacyId": "29",
+    "ko": "광주대학교",
+    "en": "Gwangju University"
+  },
+  {
+    "legacyId": "474",
+    "ko": "광주보건대학교",
+    "en": "광주보건대학교"
+  },
+  {
+    "legacyId": "30",
+    "ko": "광주여자대학교",
+    "en": "Kwangju Women's University"
+  },
+  {
+    "legacyId": "475",
+    "ko": "구미대학교",
+    "en": "구미대학교"
+  },
+  {
+    "legacyId": "173",
+    "ko": "국립세무대학",
+    "en": "국립세무대학"
+  },
+  {
+    "legacyId": "476",
+    "ko": "국제대학교",
+    "en": "국제대학교"
+  },
+  {
+    "legacyId": "174",
+    "ko": "국제산업디자인대학원",
+    "en": "국제산업디자인대학원"
+  },
+  {
+    "legacyId": "188",
+    "ko": "국제신학대학원대학교",
+    "en": "Kukje Theological University and Seminary"
+  },
+  {
+    "legacyId": "477",
+    "ko": "군산간호대학교",
+    "en": "군산간호대학교"
+  },
+  {
+    "legacyId": "326",
+    "ko": "군산대학교",
+    "en": "Kunsan National University"
+  },
+  {
+    "legacyId": "478",
+    "ko": "군장대학교",
+    "en": "군장대학교"
+  },
+  {
+    "legacyId": "189",
+    "ko": "그리스도신학대학교",
+    "en": "KC University"
+  },
+  {
+    "legacyId": "33",
+    "ko": "극동대학교",
+    "en": "Far East University"
+  },
+  {
+    "legacyId": "479",
+    "ko": "기독간호대학교",
+    "en": "기독간호대학교"
+  },
+  {
+    "legacyId": "190",
+    "ko": "기독교신학대학원대학교",
+    "en": "기독교신학대학원대학교"
+  },
+  {
+    "legacyId": "480",
+    "ko": "김포대학교",
+    "en": "김포대학교"
+  },
+  {
+    "legacyId": "481",
+    "ko": "김해대학교",
+    "en": "김해대학교"
+  },
+  {
+    "legacyId": "35",
+    "ko": "남서울대학교",
+    "en": "Namseoul University"
+  },
+  {
+    "legacyId": "482",
+    "ko": "농협대학교",
+    "en": "농협대학교"
+  },
+  {
+    "legacyId": "483",
+    "ko": "대경대학교",
+    "en": "대경대학교"
+  },
+  {
+    "legacyId": "484",
+    "ko": "대구공업대학교",
+    "en": "대구공업대학교"
+  },
+  {
+    "legacyId": "485",
+    "ko": "대구과학대학교",
+    "en": "대구과학대학교"
+  },
+  {
+    "legacyId": "486",
+    "ko": "대구보건대학교",
+    "en": "대구보건대학교"
+  },
+  {
+    "legacyId": "487",
+    "ko": "대덕대학교",
+    "en": "대덕대학교"
+  },
+  {
+    "legacyId": "488",
+    "ko": "대동대학교",
+    "en": "대동대학교"
+  },
+  {
+    "legacyId": "489",
+    "ko": "대림대학교",
+    "en": "대림대학교"
+  },
+  {
+    "legacyId": "39",
+    "ko": "대불대학교",
+    "en": "대불대학교"
+  },
+  {
+    "legacyId": "490",
+    "ko": "대원대학교",
+    "en": "대원대학교"
+  },
+  {
+    "legacyId": "193",
+    "ko": "대전가톨릭대학교",
+    "en": "Daejeon Catholic University"
+  },
+  {
+    "legacyId": "491",
+    "ko": "대전과학기술대학교",
+    "en": "대전과학기술대학교"
+  },
+  {
+    "legacyId": "492",
+    "ko": "대전보건대학교",
+    "en": "대전보건대학교"
+  },
+  {
+    "legacyId": "41",
+    "ko": "대전산업대학교",
+    "en": "대전산업대학교"
+  },
+  {
+    "legacyId": "42",
+    "ko": "대진대학교",
+    "en": "Daejin University"
+  },
+  {
+    "legacyId": "194",
+    "ko": "대한신학교",
+    "en": "Taehan Theological Seminary & College"
+  },
+  {
+    "legacyId": "493",
+    "ko": "동강대학교",
+    "en": "동강대학교"
+  },
+  {
+    "legacyId": "46",
+    "ko": "동국대학교(바이오메디캠)",
+    "en": "Dongguk University(BMC)"
+  },
+  {
+    "legacyId": "494",
+    "ko": "동남보건대학교",
+    "en": "동남보건대학교"
+  },
+  {
+    "legacyId": "48",
+    "ko": "동명정보대학교",
+    "en": "동명정보대학교"
+  },
+  {
+    "legacyId": "495",
+    "ko": "동부산대학교",
+    "en": "동부산대학교"
+  },
+  {
+    "legacyId": "313",
+    "ko": "동서대학교",
+    "en": "Dongseo University"
+  },
+  {
+    "legacyId": "496",
+    "ko": "동서울대학교",
+    "en": "동서울대학교"
+  },
+  {
+    "legacyId": "50",
+    "ko": "동신대학교",
+    "en": "Dongshin University"
+  },
+  {
+    "legacyId": "51",
+    "ko": "동아대학교",
+    "en": "Dong-A University"
+  },
+  {
+    "legacyId": "497",
+    "ko": "동아방송예술대학교",
+    "en": "동아방송예술대학교"
+  },
+  {
+    "legacyId": "498",
+    "ko": "동아보건대학교",
+    "en": "동아보건대학교"
+  },
+  {
+    "legacyId": "52",
+    "ko": "동양대학교",
+    "en": "Dongyang University"
+  },
+  {
+    "legacyId": "499",
+    "ko": "동양미래대학교",
+    "en": "동양미래대학교"
+  },
+  {
+    "legacyId": "500",
+    "ko": "동원과학기술대학교",
+    "en": "동원과학기술대학교"
+  },
+  {
+    "legacyId": "501",
+    "ko": "동원대학교",
+    "en": "동원대학교"
+  },
+  {
+    "legacyId": "502",
+    "ko": "동의과학대학교",
+    "en": "동의과학대학교"
+  },
+  {
+    "legacyId": "503",
+    "ko": "동주대학교",
+    "en": "동주대학교"
+  },
+  {
+    "legacyId": "504",
+    "ko": "두원공과대학교",
+    "en": "두원공과대학교"
+  },
+  {
+    "legacyId": "505",
+    "ko": "마산대학교",
+    "en": "마산대학교"
+  },
+  {
+    "legacyId": "506",
+    "ko": "명지전문대학",
+    "en": "명지전문대학"
+  },
+  {
+    "legacyId": "56",
+    "ko": "명진항공대학교",
+    "en": "명진항공대학교"
+  },
+  {
+    "legacyId": "507",
+    "ko": "목포과학대학교",
+    "en": "목포과학대학교"
+  },
+  {
+    "legacyId": "58",
+    "ko": "목포대학교",
+    "en": "Mokpo National University"
+  },
+  {
+    "legacyId": "508",
+    "ko": "문경대학교",
+    "en": "문경대학교"
+  },
+  {
+    "legacyId": "60",
+    "ko": "밀양대학교",
+    "en": "Miryang National University"
+  },
+  {
+    "legacyId": "61",
+    "ko": "배재대학교",
+    "en": "Pai Chai University"
+  },
+  {
+    "legacyId": "509",
+    "ko": "배화여자대학교",
+    "en": "배화여자대학교"
+  },
+  {
+    "legacyId": "511",
+    "ko": "백제예술대학교",
+    "en": "백제예술대학교"
+  },
+  {
+    "legacyId": "62",
+    "ko": "베뢰아대학원대학교",
+    "en": "Berea International Theological Seminary"
+  },
+  {
+    "legacyId": "195",
+    "ko": "부산가톨릭대학",
+    "en": "Catholic University of Pusan"
+  },
+  {
+    "legacyId": "512",
+    "ko": "부산경상대학교",
+    "en": "부산경상대학교"
+  },
+  {
+    "legacyId": "513",
+    "ko": "부산과학기술대학교",
+    "en": "부산과학기술대학교"
+  },
+  {
+    "legacyId": "514",
+    "ko": "부산여자대학교",
+    "en": "부산여자대학교"
+  },
+  {
+    "legacyId": "515",
+    "ko": "부산예술대학교",
+    "en": "부산예술대학교"
+  },
+  {
+    "legacyId": "65",
+    "ko": "부산외국어대학교",
+    "en": "Pusan University of Foreign Studies"
+  },
+  {
+    "legacyId": "516",
+    "ko": "부천대학교",
+    "en": "부천대학교"
+  },
+  {
+    "legacyId": "517",
+    "ko": "삼육보건대학교",
+    "en": "삼육보건대학교"
+  },
+  {
+    "legacyId": "67",
+    "ko": "삼척대학교",
+    "en": "Samcheok National University"
+  },
+  {
+    "legacyId": "70",
+    "ko": "상주대학교",
+    "en": "상주대학교"
+  },
+  {
+    "legacyId": "518",
+    "ko": "상지영서대학교",
+    "en": "상지영서대학교"
+  },
+  {
+    "legacyId": "74",
+    "ko": "서남대학교",
+    "en": "Seonam University"
+  },
+  {
+    "legacyId": "519",
+    "ko": "서라벌대학교",
+    "en": "서라벌대학교"
+  },
+  {
+    "legacyId": "520",
+    "ko": "서영대학교",
+    "en": "서영대학교"
+  },
+  {
+    "legacyId": "196",
+    "ko": "서울신학대학교",
+    "en": "Seoul Theological University"
+  },
+  {
+    "legacyId": "521",
+    "ko": "서울여자간호대학교",
+    "en": "서울여자간호대학교"
+  },
+  {
+    "legacyId": "421",
+    "ko": "서울예술대학교",
+    "en": "서울예술대학교"
+  },
+  {
+    "legacyId": "522",
+    "ko": "서울예술대학교",
+    "en": "서울예술대학교"
+  },
+  {
+    "legacyId": "197",
+    "ko": "서울장신대학교",
+    "en": "Seoul Jangsin University"
+  },
+  {
+    "legacyId": "450",
+    "ko": "서울종합예술실용학교",
+    "en": "서울종합예술실용학교"
+  },
+  {
+    "legacyId": "523",
+    "ko": "서일대학교",
+    "en": "서일대학교"
+  },
+  {
+    "legacyId": "524",
+    "ko": "서정대학교",
+    "en": "서정대학교"
+  },
+  {
+    "legacyId": "525",
+    "ko": "서해대학",
+    "en": "서해대학"
+  },
+  {
+    "legacyId": "526",
+    "ko": "선린대학교",
+    "en": "선린대학교"
+  },
+  {
+    "legacyId": "80",
+    "ko": "선문대학교",
+    "en": "Sun Moon University"
+  },
+  {
+    "legacyId": "198",
+    "ko": "성결대학교",
+    "en": "Sungkyul University"
+  },
+  {
+    "legacyId": "199",
+    "ko": "성공회대학교",
+    "en": "Sungkonghoe University"
+  },
+  {
+    "legacyId": "527",
+    "ko": "성덕대학교",
+    "en": "성덕대학교"
+  },
+  {
+    "legacyId": "175",
+    "ko": "성산효도대학원대학교",
+    "en": "Sungsan Hyo University"
+  },
+  {
+    "legacyId": "528",
+    "ko": "세경대학교",
+    "en": "세경대학교"
+  },
+  {
+    "legacyId": "529",
+    "ko": "송곡대학교",
+    "en": "송곡대학교"
+  },
+  {
+    "legacyId": "530",
+    "ko": "송호대학교",
+    "en": "송호대학교"
+  },
+  {
+    "legacyId": "531",
+    "ko": "수성대학교",
+    "en": "수성대학교"
+  },
+  {
+    "legacyId": "532",
+    "ko": "수원과학대학교",
+    "en": "수원과학대학교"
+  },
+  {
+    "legacyId": "533",
+    "ko": "수원여자대학교",
+    "en": "수원여자대학교"
+  },
+  {
+    "legacyId": "200",
+    "ko": "순복음신학원",
+    "en": "순복음신학원"
+  },
+  {
+    "legacyId": "87",
+    "ko": "순천대학교",
+    "en": "Sunchon National University"
+  },
+  {
+    "legacyId": "534",
+    "ko": "순천제일대학교",
+    "en": "순천제일대학교"
+  },
+  {
+    "legacyId": "535",
+    "ko": "숭의여자대학교",
+    "en": "숭의여자대학교"
+  },
+  {
+    "legacyId": "536",
+    "ko": "신구대학교",
+    "en": "신구대학교"
+  },
+  {
+    "legacyId": "537",
+    "ko": "신성대학교",
+    "en": "신성대학교"
+  },
+  {
+    "legacyId": "538",
+    "ko": "신안산대학교",
+    "en": "신안산대학교"
+  },
+  {
+    "legacyId": "201",
+    "ko": "아세아연합신학대학교",
+    "en": "Asia United Theological University"
+  },
+  {
+    "legacyId": "539",
+    "ko": "아주자동차대학",
+    "en": "아주자동차대학"
+  },
+  {
+    "legacyId": "540",
+    "ko": "안동과학대학교",
+    "en": "안동과학대학교"
+  },
+  {
+    "legacyId": "92",
+    "ko": "안동대학교",
+    "en": "Andong National University"
+  },
+  {
+    "legacyId": "541",
+    "ko": "안산대학교",
+    "en": "안산대학교"
+  },
+  {
+    "legacyId": "93",
+    "ko": "안양대학교",
+    "en": "Anyang University"
+  },
+  {
+    "legacyId": "94",
+    "ko": "여수대학교",
+    "en": "Yosu National University"
+  },
+  {
+    "legacyId": "542",
+    "ko": "여주대학교",
+    "en": "여주대학교"
+  },
+  {
+    "legacyId": "543",
+    "ko": "연성대학교",
+    "en": "연성대학교"
+  },
+  {
+    "legacyId": "97",
+    "ko": "연세대학교(국제캠)",
+    "en": "Yonsei University(International Campus)"
+  },
+  {
+    "legacyId": "96",
+    "ko": "연세대학교(미래캠)",
+    "en": "Yonsei University(Mirae Campus)"
+  },
+  {
+    "legacyId": "544",
+    "ko": "연암공과대학교",
+    "en": "연암공과대학교"
+  },
+  {
+    "legacyId": "545",
+    "ko": "연암대학교",
+    "en": "연암대학교"
+  },
+  {
+    "legacyId": "202",
+    "ko": "영남신학대학교",
+    "en": "Youngnam Theological University and Seminary"
+  },
+  {
+    "legacyId": "546",
+    "ko": "영남외국어대학",
+    "en": "영남외국어대학"
+  },
+  {
+    "legacyId": "547",
+    "ko": "영남이공대학교",
+    "en": "영남이공대학교"
+  },
+  {
+    "legacyId": "99",
+    "ko": "영동대학교",
+    "en": "영동대학교"
+  },
+  {
+    "legacyId": "100",
+    "ko": "영산대학교",
+    "en": "Youngsan University"
+  },
+  {
+    "legacyId": "203",
+    "ko": "영산원불교대학교",
+    "en": "영산원불교대학교"
+  },
+  {
+    "legacyId": "548",
+    "ko": "영진전문대학",
+    "en": "영진전문대학"
+  },
+  {
+    "legacyId": "549",
+    "ko": "오산대학교",
+    "en": "오산대학교"
+  },
+  {
+    "legacyId": "101",
+    "ko": "용인대학교",
+    "en": "Yong In University"
+  },
+  {
+    "legacyId": "550",
+    "ko": "용인송담대학교",
+    "en": "용인송담대학교"
+  },
+  {
+    "legacyId": "323",
+    "ko": "우석대학교",
+    "en": "Woosuk University"
+  },
+  {
+    "legacyId": "551",
+    "ko": "우송정보대학",
+    "en": "우송정보대학"
+  },
+  {
+    "legacyId": "552",
+    "ko": "울산과학대학교",
+    "en": "울산과학대학교"
+  },
+  {
+    "legacyId": "553",
+    "ko": "웅지세무대학교",
+    "en": "웅지세무대학교"
+  },
+  {
+    "legacyId": "554",
+    "ko": "원광보건대학교",
+    "en": "원광보건대학교"
+  },
+  {
+    "legacyId": "204",
+    "ko": "원불교대학원대학교",
+    "en": "Won-Buddhism Graduate School"
+  },
+  {
+    "legacyId": "205",
+    "ko": "웨스트민스터신학대학원대학교",
+    "en": "Westminster Graduate School of Theology"
+  },
+  {
+    "legacyId": "106",
+    "ko": "위덕대학교",
+    "en": "Uiduk University"
+  },
+  {
+    "legacyId": "555",
+    "ko": "유한대학교",
+    "en": "유한대학교"
+  },
+  {
+    "legacyId": "176",
+    "ko": "육군3사관학교",
+    "en": "Korea Army Academy at Yeong-cheon"
+  },
+  {
+    "legacyId": "177",
+    "ko": "육군사관학교",
+    "en": "Korea Military Academy"
+  },
+  {
+    "legacyId": "107",
+    "ko": "을지의과대학",
+    "en": "Eulji University"
+  },
+  {
+    "legacyId": "439",
+    "ko": "의생명공학과",
+    "en": "의생명공학과"
+  },
+  {
+    "legacyId": "556",
+    "ko": "인덕대학교",
+    "en": "인덕대학교"
+  },
+  {
+    "legacyId": "557",
+    "ko": "인천재능대학교",
+    "en": "인천재능대학교"
+  },
+  {
+    "legacyId": "558",
+    "ko": "인하공업전문대학",
+    "en": "인하공업전문대학"
+  },
+  {
+    "legacyId": "206",
+    "ko": "장로회신학대학교",
+    "en": "Presbyterian University and Theological Seminary"
+  },
+  {
+    "legacyId": "559",
+    "ko": "장안대학교",
+    "en": "장안대학교"
+  },
+  {
+    "legacyId": "560",
+    "ko": "전남과학대학교",
+    "en": "전남과학대학교"
+  },
+  {
+    "legacyId": "561",
+    "ko": "전남도립대학교",
+    "en": "전남도립대학교"
+  },
+  {
+    "legacyId": "562",
+    "ko": "전북과학대학교",
+    "en": "전북과학대학교"
+  },
+  {
+    "legacyId": "563",
+    "ko": "전주기전대학",
+    "en": "전주기전대학"
+  },
+  {
+    "legacyId": "564",
+    "ko": "전주비전대학교",
+    "en": "전주비전대학교"
+  },
+  {
+    "legacyId": "565",
+    "ko": "제주관광대학교",
+    "en": "제주관광대학교"
+  },
+  {
+    "legacyId": "566",
+    "ko": "제주한라대학교",
+    "en": "제주한라대학교"
+  },
+  {
+    "legacyId": "567",
+    "ko": "조선간호대학교",
+    "en": "조선간호대학교"
+  },
+  {
+    "legacyId": "568",
+    "ko": "조선이공대학교",
+    "en": "조선이공대학교"
+  },
+  {
+    "legacyId": "117",
+    "ko": "중부대학교",
+    "en": "Joongbu University"
+  },
+  {
+    "legacyId": "602",
+    "ko": "중원대학교",
+    "en": "중원대학교"
+  },
+  {
+    "legacyId": "569",
+    "ko": "진주보건대학교",
+    "en": "진주보건대학교"
+  },
+  {
+    "legacyId": "120",
+    "ko": "진주산업대학교",
+    "en": "진주산업대학교"
+  },
+  {
+    "legacyId": "613",
+    "ko": "차의과학대학교",
+    "en": "Cha University"
+  },
+  {
+    "legacyId": "121",
+    "ko": "창원대학교",
+    "en": "Changwon National University"
+  },
+  {
+    "legacyId": "570",
+    "ko": "창원문성대학교",
+    "en": "창원문성대학교"
+  },
+  {
+    "legacyId": "122",
+    "ko": "천안대학교",
+    "en": "천안대학교"
+  },
+  {
+    "legacyId": "571",
+    "ko": "청강문화산업대학교",
+    "en": "청강문화산업대학교"
+  },
+  {
+    "legacyId": "572",
+    "ko": "청암대학교",
+    "en": "청암대학교"
+  },
+  {
+    "legacyId": "123",
+    "ko": "청운대학교",
+    "en": "Chungwoon University"
+  },
+  {
+    "legacyId": "125",
+    "ko": "초당대학교",
+    "en": "Chodang University"
+  },
+  {
+    "legacyId": "207",
+    "ko": "총신대학교",
+    "en": "Chongshin University"
+  },
+  {
+    "legacyId": "126",
+    "ko": "추계예술대학교",
+    "en": "Chugye University for the Arts"
+  },
+  {
+    "legacyId": "573",
+    "ko": "춘해보건대학교",
+    "en": "춘해보건대학교"
+  },
+  {
+    "legacyId": "574",
+    "ko": "충남도립대학교",
+    "en": "충남도립대학교"
+  },
+  {
+    "legacyId": "575",
+    "ko": "충북도립대학",
+    "en": "충북도립대학"
+  },
+  {
+    "legacyId": "576",
+    "ko": "충북보건과학대학교",
+    "en": "충북보건과학대학교"
+  },
+  {
+    "legacyId": "129",
+    "ko": "충주대학교",
+    "en": "Cheongju University"
+  },
+  {
+    "legacyId": "577",
+    "ko": "충청대학교",
+    "en": "충청대학교"
+  },
+  {
+    "legacyId": "208",
+    "ko": "침례신학대학교",
+    "en": "Korea Baptist Theological University / Seminary"
+  },
+  {
+    "legacyId": "130",
+    "ko": "칼빈대학교",
+    "en": "Calvin University"
+  },
+  {
+    "legacyId": "131",
+    "ko": "평택대학교",
+    "en": "Pyeongtaek University"
+  },
+  {
+    "legacyId": "578",
+    "ko": "포항대학교",
+    "en": "포항대학교"
+  },
+  {
+    "legacyId": "209",
+    "ko": "프레이즈음악신학교",
+    "en": "프레이즈음악신학교"
+  },
+  {
+    "legacyId": "134",
+    "ko": "한경대학교",
+    "en": "Hankyong National University"
+  },
+  {
+    "legacyId": "579",
+    "ko": "한국골프대학교",
+    "en": "한국골프대학교"
+  },
+  {
+    "legacyId": "580",
+    "ko": "한국관광대학교",
+    "en": "한국관광대학교"
+  },
+  {
+    "legacyId": "178",
+    "ko": "한국방송대학교",
+    "en": "Korea National Open University"
+  },
+  {
+    "legacyId": "581",
+    "ko": "한국복지대학교",
+    "en": "한국복지대학교"
+  },
+  {
+    "legacyId": "136",
+    "ko": "한국산업기술대학교",
+    "en": "Korea Polytechnic University"
+  },
+  {
+    "legacyId": "582",
+    "ko": "한국승강기대학교",
+    "en": "한국승강기대학교"
+  },
+  {
+    "legacyId": "583",
+    "ko": "한국영상대학교",
+    "en": "한국영상대학교"
+  },
+  {
+    "legacyId": "179",
+    "ko": "한국예술종합학교",
+    "en": "Korea National University of Arts"
+  },
+  {
+    "legacyId": "181",
+    "ko": "한국철도대학",
+    "en": "Korea National Railroad College"
+  },
+  {
+    "legacyId": "183",
+    "ko": "한국체육대학교",
+    "en": "Korea National Sport University"
+  },
+  {
+    "legacyId": "139",
+    "ko": "한국항공대학교",
+    "en": "Hankuk Aviation University"
+  },
+  {
+    "legacyId": "140",
+    "ko": "한국해양대학교",
+    "en": "Korea Maritime University"
+  },
+  {
+    "legacyId": "141",
+    "ko": "한남대학교",
+    "en": "Hannam University"
+  },
+  {
+    "legacyId": "142",
+    "ko": "한동대학교",
+    "en": "Handong Global University"
+  },
+  {
+    "legacyId": "143",
+    "ko": "한라대학교",
+    "en": "Halla University"
+  },
+  {
+    "legacyId": "584",
+    "ko": "한림성심대학교",
+    "en": "한림성심대학교"
+  },
+  {
+    "legacyId": "146",
+    "ko": "한서대학교",
+    "en": "Hanseo University"
+  },
+  {
+    "legacyId": "149",
+    "ko": "한신대학교",
+    "en": "Hanshin University"
+  },
+  {
+    "legacyId": "452",
+    "ko": "한양사이버대학교",
+    "en": "Hanyang Cyber University"
+  },
+  {
+    "legacyId": "585",
+    "ko": "한양여자대학교",
+    "en": "한양여자대학교"
+  },
+  {
+    "legacyId": "586",
+    "ko": "한영대학",
+    "en": "한영대학"
+  },
+  {
+    "legacyId": "210",
+    "ko": "한영신학대학교",
+    "en": "Seoul Hanyoung University"
+  },
+  {
+    "legacyId": "211",
+    "ko": "한일장신대학교",
+    "en": "Hanil University & Presbyterian Theological Seminary"
+  },
+  {
+    "legacyId": "212",
+    "ko": "합동신학대학원대학교",
+    "en": "Hapdong Theological Seminary"
+  },
+  {
+    "legacyId": "184",
+    "ko": "해군사관학교",
+    "en": "Republic of Korea Naval Academy"
+  },
+  {
+    "legacyId": "329",
+    "ko": "협성대학교",
+    "en": "Hyupsung University"
+  },
+  {
+    "legacyId": "587",
+    "ko": "혜전대학교",
+    "en": "혜전대학교"
+  },
+  {
+    "legacyId": "153",
+    "ko": "호남대학교",
+    "en": "Honam University"
+  },
+  {
+    "legacyId": "213",
+    "ko": "호남신학대학교",
+    "en": "Honam Theological University & Seminary"
+  },
+  {
+    "legacyId": "588",
+    "ko": "호산대학교",
+    "en": "호산대학교"
+  },
+  {
+    "legacyId": "154",
+    "ko": "호서대학교",
+    "en": "Hoseo University"
+  },
+  {
+    "legacyId": "155",
+    "ko": "호원대학교",
+    "en": "Howon University"
+  },
+  {
+    "legacyId": "447",
+    "ko": "화학생명공학부",
+    "en": "화학생명공학부"
+  },
+  {
+    "legacyId": "214",
+    "ko": "횃불트리니티신학대학원대학교",
+    "en": "Torch Trinity Graduate University"
+  }
+]

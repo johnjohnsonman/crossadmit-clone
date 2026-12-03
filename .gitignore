@@ -37,3 +37,7 @@ next-env.d.ts
 # data/*.json
 # !data/all-admissions.json
 # !data/crossadmit.json
+
+# IDE & local audit reports
+.vscode/
+reports/

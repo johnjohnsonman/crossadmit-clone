@@ -1,0 +1,1623 @@
+"use client";
+
+import React, { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import {
+  Database,
+  Search,
+  Download,
+  RotateCcw,
+  ArrowUpDown,
+  ArrowUp,
+  BadgeCheck,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  FilePlus2,
+  AlignJustify,
+  List,
+  Copy,
+  Check,
+  BarChart3,
+  FileJson,
+  Sparkles,
+  X,
+  Plus,
+  Building2,
+} from "lucide-react";
+import type { LiveWireRecord, LiveWireSchoolFacet } from "@/app/api/livewire/route";
+import UniversityEmblem from "./UniversityEmblem";
+
+interface SummaryStats {
+  total: number;
+  multi2Plus: number;
+  multi3Plus: number;
+  multi4Plus: number;
+  withSpecs: number;
+  withReview: number;
+  withScholarship: number;
+}
+
+interface AdmissionTypeFacet {
+  label: string;
+  count: number;
+}
+
+const REGION_TABS: Array<{ key: string; label: string }> = [
+  { key: "ALL", label: "전체" },
+  { key: "KR", label: "한국" },
+  { key: "US", label: "미국" },
+  { key: "UK", label: "영국" },
+  { key: "CA", label: "캐나다" },
+  { key: "ASIA", label: "아시아" },
+  { key: "JP", label: "일본" },
+  { key: "CN", label: "중국" },
+];
+
+const POPULAR_SINGLE_SCHOOLS: Array<{ slug: string; label: string }> = [
+  { slug: "snu", label: "서울대" },
+  { slug: "yonsei", label: "연세대" },
+  { slug: "korea", label: "고려대" },
+  { slug: "skku", label: "성균관대" },
+  { slug: "hanyang", label: "한양대" },
+  { slug: "sogang", label: "서강대" },
+  { slug: "cau", label: "중앙대" },
+  { slug: "khu", label: "경희대" },
+  { slug: "kaist", label: "KAIST" },
+  { slug: "ewha", label: "이화여대" },
+  { slug: "harvard", label: "Harvard" },
+  { slug: "ucla", label: "UCLA" },
+];
+
+// Common Korean / English abbreviations for effortless search
+const SCHOOL_ALIASES: Record<string, string[]> = {
+  snu: ["서울대", "설대", "snu", "seoul national"],
+  yonsei: ["연세대", "연대", "yonsei"],
+  korea: ["고려대", "고대", "korea", "ku"],
+  skku: ["성균관대", "성대", "skku", "sungkyunkwan"],
+  hanyang: ["한양대", "한대", "hanyang", "hyu"],
+  sogang: ["서강대", "서강", "sogang"],
+  cau: ["중앙대", "중대", "cau", "chung-ang"],
+  khu: ["경희대", "경희", "khu", "kyung hee"],
+  hufs: ["한국외대", "외대", "hufs"],
+  uos: ["서울시립대", "시립대", "uos"],
+  konkuk: ["건국대", "건대", "konkuk"],
+  dongguk: ["동국대", "동대", "dongguk"],
+  hongik: ["홍익대", "홍대", "hongik"],
+  ewha: ["이화여대", "이대", "ewha"],
+  sookmyung: ["숙명여대", "숙대", "sookmyung"],
+  kaist: ["카이스트", "과기원", "kaist"],
+  postech: ["포스텍", "포항공대", "포공", "postech"],
+  gist: ["지스트", "광주과기원", "gist"],
+  dgist: ["디지스트", "대구과기원", "dgist"],
+  unist: ["유니스트", "울산과기원", "unist"],
+  ajou: ["아주대", "ajou"],
+  inha: ["인하대", "inha"],
+  knu: ["경북대", "경대", "knu"],
+  pnu: ["부산대", "부대", "pnu"],
+  "uc-berkeley": ["버클리", "ucb", "berkeley", "uc berkeley"],
+  ucla: ["유씨엘에이", "ucla"],
+  usc: ["남가주", "usc", "southern california"],
+  harvard: ["하버드", "harvard"],
+  stanford: ["스탠포드", "스탠퍼드", "stanford"],
+  mit: ["엠아이티", "mit"],
+  upenn: ["유펜", "펜실베이니아", "upenn", "penn"],
+  columbia: ["컬럼비아", "콜롬비아", "columbia"],
+  cornell: ["코넬", "cornell"],
+  nyu: ["뉴욕대", "nyu"],
+  utokyo: ["도쿄대", "동경대", "utokyo"],
+  kyoto: ["교토대", "kyoto"],
+};
+
+const INITIAL_BATCH = 150;
+const AUTO_LOAD_STEP = 150;
+
+function escapeCsvCell(v: string | number | undefined): string {
+  const s = String(v ?? "").replace(/\r?\n/g, " ");
+  if (s.includes(",") || s.includes('"')) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
+function recordIncludesSchool(r: LiveWireRecord, slug: string): boolean {
+  if (!slug || slug === "ALL") return true;
+  if (r.registeredSlug === slug) return true;
+  return r.alsoAdmitted.some((a) => a.slug === slug);
+}
+
+function matchesSchoolFacet(facet: LiveWireSchoolFacet, term: string): boolean {
+  const q = term.trim().toLowerCase();
+  if (!q) return true;
+  if (
+    facet.name.toLowerCase().includes(q) ||
+    facet.shortName.toLowerCase().includes(q) ||
+    facet.slug.toLowerCase().includes(q) ||
+    facet.country.toLowerCase().includes(q)
+  ) {
+    return true;
+  }
+  const aliases = SCHOOL_ALIASES[facet.slug] || [];
+  return aliases.some((a) => a.toLowerCase().includes(q) || q.includes(a.toLowerCase()));
+}
+
+export default function RawDatasetExplorer() {
+  const searchParams = useSearchParams();
+
+  const [records, setRecords] = useState<LiveWireRecord[]>([]);
+  const [schoolFacets, setSchoolFacets] = useState<LiveWireSchoolFacet[]>([]);
+  const [regionCounts, setRegionCounts] = useState<Record<string, number>>({});
+  const [admissionTypeFacets, setAdmissionTypeFacets] = useState<AdmissionTypeFacet[]>([]);
+  const [summary, setSummary] = useState<SummaryStats | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  // Initial selected schools from URL (?schools=skku,hanyang or ?left=yonsei&right=korea or ?school=skku)
+  const initialSchools = useMemo(() => {
+    const out: string[] = [];
+    const schoolsParam = searchParams.get("schools");
+    if (schoolsParam) {
+      for (const s of schoolsParam.split(",")) {
+        const clean = s.trim();
+        if (clean && !out.includes(clean)) out.push(clean);
+      }
+    }
+    const single = searchParams.get("school");
+    const left = searchParams.get("left");
+    const right = searchParams.get("right");
+    for (const cand of [single, left, right]) {
+      if (cand && cand !== "ALL" && !out.includes(cand)) out.push(cand);
+    }
+    return out;
+  }, [searchParams]);
+
+  const [selectedSchools, setSelectedSchools] = useState<string[]>(initialSchools);
+  const [schoolSearchInput, setSchoolSearchInput] = useState<string>("");
+  const [schoolDropdownOpen, setSchoolDropdownOpen] = useState<boolean>(false);
+
+  // Sub-filter within selected school(s):
+  // - Single school mode: "ALL" (등록 + 합격 모두), "ENROLLED" (해당 대학 최종 등록만), "CO_ADMIT" (합격 후 타교 선택만)
+  // - Pair mode (2 schools): "ALL", "A" (첫번째 대학 선택), "B" (두번째 대학 선택)
+  const [singleRoleFilter, setSingleRoleFilter] = useState<"ALL" | "ENROLLED" | "CO_ADMIT">("ALL");
+  const [pairChoiceSide, setPairChoiceSide] = useState<"ALL" | "A" | "B">("ALL");
+
+  const [regionFilter, setRegionFilter] = useState<string>(
+    (searchParams.get("region") || "ALL").toUpperCase()
+  );
+  const [offerFilter, setOfferFilter] = useState<"ALL" | "2+" | "3+" | "4+">(
+    (searchParams.get("offers") as "ALL" | "2+" | "3+" | "4+") || "ALL"
+  );
+  const [yearFilter, setYearFilter] = useState<string>(searchParams.get("year") || "ALL");
+  const [typeFilter, setTypeFilter] = useState<string>(searchParams.get("type") || "ALL");
+  const [specsOnly, setSpecsOnly] = useState<boolean>(searchParams.get("specs") === "1");
+  const [reviewOnly, setReviewOnly] = useState<boolean>(searchParams.get("review") === "1");
+  const [scholarshipOnly, setScholarshipOnly] = useState<boolean>(false);
+  const [query, setQuery] = useState<string>(searchParams.get("q") || "");
+
+  // Sorting & viewing modes
+  const [sortBy, setSortBy] = useState<"rich" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc">("rich");
+  const [expandAllReviews, setExpandAllReviews] = useState<boolean>(false);
+  const [expandedRowId, setExpandedRowId] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_BATCH);
+  const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
+  const [copiedUrl, setCopiedUrl] = useState<boolean>(false);
+
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const schoolPickerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/livewire")
+      .then((r) => r.json())
+      .then((json) => {
+        if (!active) return;
+        if (json.success) {
+          setRecords(json.records || []);
+          setSchoolFacets(json.schoolFacets || []);
+          setRegionCounts(json.regionCounts || {});
+          setAdmissionTypeFacets(json.admissionTypeFacets || []);
+          setSummary(json.summary || null);
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 500);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (schoolPickerRef.current && !schoolPickerRef.current.contains(e.target as Node)) {
+        setSchoolDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, []);
+
+  const facetBySlug = useMemo(() => {
+    const m = new Map<string, LiveWireSchoolFacet>();
+    for (const f of schoolFacets) m.set(f.slug, f);
+    return m;
+  }, [schoolFacets]);
+
+  const schoolSuggestions = useMemo(() => {
+    return schoolFacets
+      .filter((f) => !selectedSchools.includes(f.slug) && matchesSchoolFacet(f, schoolSearchInput))
+      .slice(0, 14);
+  }, [schoolFacets, selectedSchools, schoolSearchInput]);
+
+  const isSingleMode = selectedSchools.length === 1;
+  const isPairMode = selectedSchools.length === 2;
+  const primarySchoolSlug = selectedSchools[0] || null;
+  const secondSchoolSlug = selectedSchools[1] || null;
+  const primarySchoolMeta = primarySchoolSlug ? facetBySlug.get(primarySchoolSlug) : undefined;
+  const secondSchoolMeta = secondSchoolSlug ? facetBySlug.get(secondSchoolSlug) : undefined;
+
+  const addSchoolFilter = (slug: string) => {
+    if (!slug || selectedSchools.includes(slug)) return;
+    setSelectedSchools((prev) => [...prev, slug]);
+    setSingleRoleFilter("ALL");
+    setPairChoiceSide("ALL");
+    setSchoolSearchInput("");
+    setSchoolDropdownOpen(false);
+    setExpandedRowId(null);
+  };
+
+  const setSingleSchoolFilter = (slug: string) => {
+    setSelectedSchools([slug]);
+    setSingleRoleFilter("ALL");
+    setPairChoiceSide("ALL");
+    setRegionFilter("ALL");
+    setOfferFilter("ALL");
+    setSchoolSearchInput("");
+    setSchoolDropdownOpen(false);
+    setExpandedRowId(null);
+  };
+
+  const removeSchoolFilter = (slug: string) => {
+    setSelectedSchools((prev) => prev.filter((s) => s !== slug));
+    setSingleRoleFilter("ALL");
+    setPairChoiceSide("ALL");
+    setExpandedRowId(null);
+  };
+
+  const availableYears = useMemo(() => {
+    const set = new Set<number>();
+    for (const r of records) {
+      if (r.year) set.add(r.year);
+    }
+    return Array.from(set).sort((a, b) => b - a);
+  }, [records]);
+
+  // Base filtered records BEFORE applying singleRoleFilter / pairChoiceSide (for accurate tab counts)
+  const baseFiltered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    // Expand keyword aliases if user types e.g. "성대" or "연대" in the right search bar
+    const matchedAliasSlugs = q
+      ? Object.entries(SCHOOL_ALIASES)
+          .filter(([, aliases]) => aliases.some((a) => a.toLowerCase() === q))
+          .map(([slug]) => slug)
+      : [];
+
+    return records.filter((r) => {
+      for (const slug of selectedSchools) {
+        if (!recordIncludesSchool(r, slug)) return false;
+      }
+
+      if (regionFilter !== "ALL") {
+        const inRegion =
+          r.registeredRegion === regionFilter ||
+          (r.regions && r.regions.includes(regionFilter as LiveWireRecord["registeredRegion"]));
+        if (!inRegion) return false;
+      }
+
+      if (offerFilter === "2+" && r.offerCount < 2) return false;
+      if (offerFilter === "3+" && r.offerCount < 3) return false;
+      if (offerFilter === "4+" && r.offerCount < 4) return false;
+
+      if (yearFilter === "2022-") {
+        if (r.year > 2022) return false;
+      } else if (yearFilter !== "ALL" && String(r.year) !== yearFilter) {
+        return false;
+      }
+
+      if (typeFilter !== "ALL" && r.admissionType !== typeFilter) return false;
+      if (specsOnly && !r.gpa && !r.testScore && !r.scholarship) return false;
+      if (reviewOnly && !r.review) return false;
+      if (scholarshipOnly && !r.scholarship) return false;
+
+      if (q) {
+        if (matchedAliasSlugs.some((slug) => recordIncludesSchool(r, slug))) {
+          return true;
+        }
+        const hay = [
+          r.registeredUniversity,
+          r.registeredShort,
+          r.registeredCountry,
+          r.major,
+          r.admissionType,
+          r.gpa || "",
+          r.testScore || "",
+          r.scholarship || "",
+          r.review || "",
+          ...r.alsoAdmitted.map((a) => `${a.name} ${a.shortName}`),
+          ...(r.extracurriculars || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+
+      return true;
+    });
+  }, [
+    records,
+    selectedSchools,
+    regionFilter,
+    offerFilter,
+    yearFilter,
+    typeFilter,
+    specsOnly,
+    reviewOnly,
+    scholarshipOnly,
+    query,
+  ]);
+
+  // Single-school stats & top co-admitted companion schools
+  const singleSchoolStats = useMemo(() => {
+    if (!isSingleMode || !primarySchoolSlug) return null;
+    let enrolled = 0;
+    let coAdmitOther = 0;
+    const companionCounts = new Map<string, number>();
+
+    for (const r of baseFiltered) {
+      if (r.registeredSlug === primarySchoolSlug) {
+        enrolled++;
+        for (const a of r.alsoAdmitted) {
+          if (a.slug && a.slug !== primarySchoolSlug) {
+            companionCounts.set(a.slug, (companionCounts.get(a.slug) || 0) + 1);
+          }
+        }
+      } else {
+        coAdmitOther++;
+        if (r.registeredSlug && r.registeredSlug !== primarySchoolSlug) {
+          companionCounts.set(
+            r.registeredSlug,
+            (companionCounts.get(r.registeredSlug) || 0) + 1
+          );
+        }
+        for (const a of r.alsoAdmitted) {
+          if (a.slug && a.slug !== primarySchoolSlug) {
+            companionCounts.set(a.slug, (companionCounts.get(a.slug) || 0) + 1);
+          }
+        }
+      }
+    }
+
+    const topCompanions = Array.from(companionCounts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([slug, count]) => ({
+        slug,
+        count,
+        facet: facetBySlug.get(slug),
+      }))
+      .filter((x) => Boolean(x.facet));
+
+    return {
+      total: baseFiltered.length,
+      enrolled,
+      coAdmitOther,
+      topCompanions,
+    };
+  }, [isSingleMode, primarySchoolSlug, baseFiltered, facetBySlug]);
+
+  // Pair summary counts when 2 schools are selected
+  const pairChoiceSummary = useMemo(() => {
+    if (!isPairMode || !primarySchoolSlug || !secondSchoolSlug) return null;
+    let choseA = 0;
+    let choseB = 0;
+    let choseOther = 0;
+    for (const r of baseFiltered) {
+      if (r.registeredSlug === primarySchoolSlug) choseA++;
+      else if (r.registeredSlug === secondSchoolSlug) choseB++;
+      else choseOther++;
+    }
+    const direct = choseA + choseB;
+    return {
+      total: baseFiltered.length,
+      choseA,
+      choseB,
+      choseOther,
+      pctA: direct > 0 ? Math.round((choseA / direct) * 100) : 50,
+      pctB: direct > 0 ? 100 - Math.round((choseA / direct) * 100) : 50,
+    };
+  }, [isPairMode, primarySchoolSlug, secondSchoolSlug, baseFiltered]);
+
+  // Final filtered & sorted rows
+  const filtered = useMemo(() => {
+    const list = baseFiltered.filter((r) => {
+      if (isSingleMode && primarySchoolSlug) {
+        if (singleRoleFilter === "ENROLLED" && r.registeredSlug !== primarySchoolSlug) return false;
+        if (singleRoleFilter === "CO_ADMIT" && r.registeredSlug === primarySchoolSlug) return false;
+      }
+      if (isPairMode && primarySchoolSlug && secondSchoolSlug) {
+        if (pairChoiceSide === "A" && r.registeredSlug !== primarySchoolSlug) return false;
+        if (pairChoiceSide === "B" && r.registeredSlug !== secondSchoolSlug) return false;
+      }
+      return true;
+    });
+
+    if (sortBy === "year_desc") {
+      return [...list].sort((a, b) => b.year - a.year || b.offerCount - a.offerCount);
+    }
+    if (sortBy === "year_asc") {
+      return [...list].sort((a, b) => a.year - b.year || b.offerCount - a.offerCount);
+    }
+    if (sortBy === "offers_desc") {
+      return [...list].sort((a, b) => b.offerCount - a.offerCount || b.year - a.year);
+    }
+    if (sortBy === "univ_asc") {
+      return [...list].sort((a, b) => a.registeredUniversity.localeCompare(b.registeredUniversity, "ko"));
+    }
+
+    if (isPairMode && primarySchoolSlug && secondSchoolSlug) {
+      return [...list].sort((a, b) => {
+        const dA = a.registeredSlug === primarySchoolSlug || a.registeredSlug === secondSchoolSlug ? 1 : 0;
+        const dB = b.registeredSlug === primarySchoolSlug || b.registeredSlug === secondSchoolSlug ? 1 : 0;
+        if (dB !== dA) return dB - dA;
+        const rA = (a.gpa || a.testScore ? 2 : 0) + (a.review ? 2 : 0) + (a.admissionType !== "-" ? 1 : 0);
+        const rB = (b.gpa || b.testScore ? 2 : 0) + (b.review ? 2 : 0) + (b.admissionType !== "-" ? 1 : 0);
+        if (rB !== rA) return rB - rA;
+        return b.year - a.year;
+      });
+    }
+
+    return list;
+  }, [
+    baseFiltered,
+    isSingleMode,
+    isPairMode,
+    primarySchoolSlug,
+    secondSchoolSlug,
+    singleRoleFilter,
+    pairChoiceSide,
+    sortBy,
+  ]);
+
+  // Show ALL immediately if <= 300 rows; otherwise start at 150 + auto infinite scroll
+  useEffect(() => {
+    if (filtered.length <= 300) {
+      setVisibleCount(filtered.length);
+    } else {
+      setVisibleCount(INITIAL_BATCH);
+    }
+  }, [
+    filtered.length,
+    selectedSchools,
+    singleRoleFilter,
+    pairChoiceSide,
+    regionFilter,
+    offerFilter,
+    yearFilter,
+    typeFilter,
+    specsOnly,
+    reviewOnly,
+    scholarshipOnly,
+    query,
+    sortBy,
+  ]);
+
+  // Automatic seamless infinite scroll
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || visibleCount >= filtered.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => Math.min(filtered.length, prev + AUTO_LOAD_STEP));
+        }
+      },
+      { rootMargin: "900px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [visibleCount, filtered.length]);
+
+  const resetFilters = () => {
+    setSelectedSchools([]);
+    setSchoolSearchInput("");
+    setSingleRoleFilter("ALL");
+    setPairChoiceSide("ALL");
+    setRegionFilter("ALL");
+    setOfferFilter("ALL");
+    setYearFilter("ALL");
+    setTypeFilter("ALL");
+    setSpecsOnly(false);
+    setReviewOnly(false);
+    setScholarshipOnly(false);
+    setQuery("");
+    setSortBy("rich");
+    setExpandedRowId(null);
+  };
+
+  const handleExportCsv = () => {
+    const header = [
+      "year",
+      "admission_type",
+      "region",
+      "offer_count",
+      "enrolled_university",
+      "major",
+      "also_admitted",
+      "gpa",
+      "test_score",
+      "scholarship",
+      "review",
+    ];
+    const rows = filtered.map((r) => [
+      r.year,
+      r.admissionType,
+      r.registeredRegion,
+      r.offerCount,
+      r.registeredUniversity,
+      r.major,
+      r.alsoAdmitted.map((a) => a.name).join(" | "),
+      r.gpa || "",
+      r.testScore || "",
+      r.scholarship || "",
+      r.review || "",
+    ]);
+    const csv =
+      "\uFEFF" +
+      [header, ...rows].map((row) => row.map(escapeCsvCell).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `crossadmit-raw-${filtered.length}rows.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleExportJson = () => {
+    const slim = filtered.map((r) => ({
+      year: r.year,
+      admissionType: r.admissionType,
+      region: r.registeredRegion,
+      offerCount: r.offerCount,
+      enrolledUniversity: r.registeredUniversity,
+      major: r.major,
+      alsoAdmitted: r.alsoAdmitted.map((a) => a.name),
+      gpa: r.gpa || null,
+      testScore: r.testScore || null,
+      scholarship: r.scholarship || null,
+      review: r.review || null,
+    }));
+    const blob = new Blob([JSON.stringify(slim, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `crossadmit-raw-${filtered.length}rows.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleCopyShareUrl = async () => {
+    try {
+      const params = new URLSearchParams();
+      if (selectedSchools.length === 1) params.set("school", selectedSchools[0]);
+      else if (selectedSchools.length === 2) {
+        params.set("left", selectedSchools[0]);
+        params.set("right", selectedSchools[1]);
+      } else if (selectedSchools.length > 2) {
+        params.set("schools", selectedSchools.join(","));
+      }
+      if (regionFilter !== "ALL") params.set("region", regionFilter);
+      if (offerFilter !== "ALL") params.set("offers", offerFilter);
+      if (yearFilter !== "ALL") params.set("year", yearFilter);
+      if (typeFilter !== "ALL") params.set("type", typeFilter);
+      if (specsOnly) params.set("specs", "1");
+      if (reviewOnly) params.set("review", "1");
+      if (query.trim()) params.set("q", query.trim());
+      const qs = params.toString();
+      const url = `${window.location.origin}/raw${qs ? `?${qs}` : ""}`;
+      await navigator.clipboard.writeText(url);
+      setCopiedUrl(true);
+      setTimeout(() => setCopiedUrl(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  const hasActiveFilter =
+    selectedSchools.length > 0 ||
+    regionFilter !== "ALL" ||
+    offerFilter !== "ALL" ||
+    yearFilter !== "ALL" ||
+    typeFilter !== "ALL" ||
+    specsOnly ||
+    reviewOnly ||
+    scholarshipOnly ||
+    query !== "";
+
+  const visibleRows = filtered.slice(0, visibleCount);
+  const remainingCount = Math.max(0, filtered.length - visibleRows.length);
+
+  return (
+    <main className="max-w-[1640px] mx-auto px-3 sm:px-5 py-4 space-y-3">
+      <section className="nb-box bg-white overflow-hidden">
+        {/* Compact Dark Workbench Header */}
+        <div className="bg-[#18181B] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 bg-[#FDE047] text-[#111111] rounded-md px-2.5 py-1 text-xs font-black">
+              <Database className="w-3.5 h-3.5" />
+              <span>RAW DATASET</span>
+            </span>
+            <h1 className="text-base sm:text-lg font-black tracking-tight">
+              전체 합격 · 복수합격 선택 로우 데이터
+            </h1>
+            <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-0.5 text-xs font-black tabular text-[#FDE047]">
+              {loading
+                ? "로딩 중..."
+                : `${filtered.length.toLocaleString()}건 / 전체 ${(summary?.total || records.length).toLocaleString()}건`}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleCopyShareUrl}
+              className="rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+            >
+              {copiedUrl ? <Check className="w-3.5 h-3.5 text-[#A3E635]" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copiedUrl ? "링크 복사됨" : "필터 URL 복사"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="rounded-lg bg-white text-[#111111] hover:bg-[#FEF9C3] px-2.5 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>CSV</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleExportJson}
+              className="rounded-lg bg-white/10 border border-white/20 hover:bg-white/20 text-white px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+            >
+              <FileJson className="w-3.5 h-3.5" />
+              <span>JSON</span>
+            </button>
+            <Link
+              href="/crossadmit/register"
+              className="rounded-lg bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+            >
+              <FilePlus2 className="w-3.5 h-3.5" />
+              <span>내 기록 추가</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Filter Bar */}
+        <div className="p-3 sm:p-4 bg-[#FAFAF9] border-b border-stone-200 space-y-2.5">
+          {/* Row 1: Flexible University Include Search (1 school = all records containing it, 2+ = co-admitted!) */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div ref={schoolPickerRef} className="relative flex-1 min-w-[260px] max-w-[540px]">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-xl border-2 border-[#18181B] bg-white px-2.5 py-1.5">
+                <span className="text-[11px] font-black text-stone-500 whitespace-nowrap">
+                  대학 포함 필터
+                </span>
+                {selectedSchools.map((slug) => {
+                  const meta = facetBySlug.get(slug);
+                  return (
+                    <span
+                      key={slug}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#18181B] text-[#FDE047] px-2 py-0.5 text-xs font-black"
+                    >
+                      {meta?.logoUrl && (
+                        <span className="w-4 h-4 rounded bg-white p-0.5 inline-flex items-center justify-center shrink-0">
+                          <img
+                            src={meta.logoUrl}
+                            alt={meta.shortName}
+                            className="w-full h-full object-contain"
+                          />
+                        </span>
+                      )}
+                      <span>{meta?.name || slug}</span>
+                      <button
+                        type="button"
+                        onClick={() => removeSchoolFilter(slug)}
+                        className="hover:text-white cursor-pointer ml-0.5"
+                        title="필터 제거"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  );
+                })}
+                <input
+                  type="text"
+                  value={schoolSearchInput}
+                  onFocus={() => setSchoolDropdownOpen(true)}
+                  onChange={(e) => {
+                    setSchoolSearchInput(e.target.value);
+                    setSchoolDropdownOpen(true);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && schoolSuggestions.length > 0) {
+                      e.preventDefault();
+                      addSchoolFilter(schoolSuggestions[0].slug);
+                    } else if (e.key === "Backspace" && !schoolSearchInput && selectedSchools.length > 0) {
+                      removeSchoolFilter(selectedSchools[selectedSchools.length - 1]);
+                    }
+                  }}
+                  placeholder={
+                    selectedSchools.length === 0
+                      ? "대학명 입력 (예: 성균관대, 서울대, 연대, UCLA) — 등록+동시합격 모두 표시"
+                      : "+ 동시합격 대학 추가 (VS 조합 필터)..."
+                  }
+                  className="flex-1 min-w-[140px] text-xs font-bold text-[#111111] placeholder:text-stone-400 focus:outline-none bg-transparent py-0.5"
+                />
+              </div>
+
+              {/* Autocomplete Dropdown with Official University Logos */}
+              {schoolDropdownOpen && schoolSuggestions.length > 0 && (
+                <div className="absolute left-0 right-0 top-full mt-1 z-30 bg-white border-2 border-[#18181B] rounded-xl shadow-xl max-h-72 overflow-y-auto divide-y divide-stone-100">
+                  <div className="px-3 py-1.5 bg-[#FAFAF9] text-[10px] font-black text-stone-500">
+                    {selectedSchools.length === 0
+                      ? "대학을 선택하면 최종 등록 + 합격 학교에 포함된 모든 데이터를 보여줍니다"
+                      : "추가 선택 시 선택한 대학들에 모두 동시 합격한 데이터만 필터링됩니다"}
+                  </div>
+                  {schoolSuggestions.map((f) => (
+                    <button
+                      key={f.slug}
+                      type="button"
+                      onClick={() => addSchoolFilter(f.slug)}
+                      className="w-full px-3 py-2 hover:bg-[#FEF9C3] flex items-center justify-between gap-2 text-left cursor-pointer transition"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <UniversityEmblem
+                          shortName={f.shortName}
+                          color={f.color}
+                          logoUrl={f.logoUrl}
+                          countryCode={f.countryCode}
+                          size="sm"
+                        />
+                        <div className="min-w-0">
+                          <div className="text-xs font-black text-[#111111] truncate">{f.name}</div>
+                          <div className="text-[10px] font-semibold text-stone-400">
+                            {f.shortName} · {f.country}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="rounded-md bg-stone-100 border border-stone-200 px-2 py-0.5 text-[11px] font-black tabular text-stone-700 shrink-0">
+                        포함 {f.count.toLocaleString()}건
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* One-Click Popular Single School Chips (with official logos!) */}
+            <div className="flex flex-wrap items-center gap-1">
+              <button
+                type="button"
+                onClick={resetFilters}
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-black cursor-pointer transition ${
+                  !hasActiveFilter
+                    ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                    : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
+                }`}
+              >
+                전체 쫙 보기
+              </button>
+              {POPULAR_SINGLE_SCHOOLS.map((chip) => {
+                const meta = facetBySlug.get(chip.slug);
+                const active = selectedSchools.includes(chip.slug);
+                return (
+                  <button
+                    key={chip.slug}
+                    type="button"
+                    onClick={() => {
+                      if (active) removeSchoolFilter(chip.slug);
+                      else setSingleSchoolFilter(chip.slug);
+                    }}
+                    className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-bold cursor-pointer transition ${
+                      active
+                        ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                        : "bg-white text-stone-700 border-stone-300 hover:bg-[#FEF9C3]"
+                    }`}
+                    title={`${meta?.name || chip.label} 포함 전체 데이터 보기`}
+                  >
+                    {meta?.logoUrl && (
+                      <span className="w-3.5 h-3.5 rounded bg-white p-[1px] inline-flex items-center justify-center shrink-0">
+                        <img
+                          src={meta.logoUrl}
+                          alt={chip.label}
+                          loading="lazy"
+                          className="w-full h-full object-contain"
+                        />
+                      </span>
+                    )}
+                    <span>{chip.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Row 2: Region + Offer Count + Year + Admission Type + Toggles + Search */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1 bg-white border border-stone-200 rounded-lg p-0.5">
+                {REGION_TABS.map((reg) => {
+                  const cnt = regionCounts[reg.key] ?? 0;
+                  if (reg.key !== "ALL" && cnt === 0) return null;
+                  const active = regionFilter === reg.key;
+                  return (
+                    <button
+                      key={reg.key}
+                      type="button"
+                      onClick={() => setRegionFilter(reg.key)}
+                      className={`rounded-md px-2 py-1 text-[11px] font-black cursor-pointer transition ${
+                        active
+                          ? "bg-[#18181B] text-[#FDE047]"
+                          : "text-stone-600 hover:bg-stone-100"
+                      }`}
+                    >
+                      {reg.label}
+                      <span className="ml-1 opacity-70 tabular">{cnt.toLocaleString()}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <select
+                value={offerFilter}
+                onChange={(e) => setOfferFilter(e.target.value as "ALL" | "2+" | "3+" | "4+")}
+                className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold"
+              >
+                <option value="ALL">전체 합격수</option>
+                <option value="2+">복수합격 2관왕+ ({summary?.multi2Plus?.toLocaleString() || "-"})</option>
+                <option value="3+">3관왕+ ({summary?.multi3Plus?.toLocaleString() || "-"})</option>
+                <option value="4+">4관왕+ ({summary?.multi4Plus?.toLocaleString() || "-"})</option>
+              </select>
+
+              <select
+                value={yearFilter}
+                onChange={(e) => setYearFilter(e.target.value)}
+                className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold"
+              >
+                <option value="ALL">전체 연도</option>
+                {availableYears.map((y) => (
+                  <option key={y} value={String(y)}>
+                    {y}학년도
+                  </option>
+                ))}
+                <option value="2022-">2022 이하</option>
+              </select>
+
+              <select
+                value={typeFilter}
+                onChange={(e) => setTypeFilter(e.target.value)}
+                className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold max-w-[165px]"
+              >
+                <option value="ALL">전체 전형</option>
+                {admissionTypeFacets.map((t) => (
+                  <option key={t.label} value={t.label}>
+                    {t.label} ({t.count})
+                  </option>
+                ))}
+              </select>
+
+              <button
+                type="button"
+                onClick={() => setSpecsOnly((v) => !v)}
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-black cursor-pointer ${
+                  specsOnly
+                    ? "bg-[#38BDF8] text-[#111111] border-[#18181B]"
+                    : "bg-white text-stone-700 border-stone-300"
+                }`}
+              >
+                스펙 포함
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setReviewOnly((v) => !v)}
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-black cursor-pointer ${
+                  reviewOnly
+                    ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
+                    : "bg-white text-stone-700 border-stone-300"
+                }`}
+              >
+                후기 포함
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setScholarshipOnly((v) => !v)}
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-black cursor-pointer ${
+                  scholarshipOnly
+                    ? "bg-[#A3E635] text-[#111111] border-[#18181B]"
+                    : "bg-white text-stone-700 border-stone-300"
+                }`}
+              >
+                장학 포함
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setExpandAllReviews((v) => !v)}
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer transition ${
+                  expandAllReviews
+                    ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                    : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
+                }`}
+                title="모든 행의 후기 원문을 접지 않고 쫙 펼쳐서 봅니다"
+              >
+                {expandAllReviews ? (
+                  <AlignJustify className="w-3.5 h-3.5" />
+                ) : (
+                  <List className="w-3.5 h-3.5" />
+                )}
+                <span>{expandAllReviews ? "후기 전체 펼침 ON" : "후기 전부 펼치기"}</span>
+              </button>
+
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="학과·내신·수능·후기 키워드 검색..."
+                  className="rounded-lg border border-stone-300 bg-white pl-8 pr-3 py-1.5 text-xs font-bold w-56 focus:outline-none focus:border-[#18181B]"
+                />
+              </div>
+
+              {hasActiveFilter && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>초기화</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* LIVE SINGLE-SCHOOL SUMMARY RIBBON (등록 + 동시합격 모두 포함!) */}
+          {isSingleMode && primarySchoolMeta && singleSchoolStats && (
+            <div className="rounded-xl border-2 border-[#18181B] bg-white px-4 py-3 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <UniversityEmblem
+                    shortName={primarySchoolMeta.shortName}
+                    color={primarySchoolMeta.color}
+                    logoUrl={primarySchoolMeta.logoUrl}
+                    countryCode={primarySchoolMeta.countryCode}
+                    size="sm"
+                  />
+                  <span className="text-sm font-black text-[#111111]">
+                    {primarySchoolMeta.name} 포함 전체 {singleSchoolStats.total.toLocaleString()}건
+                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setSingleRoleFilter("ALL")}
+                      className={`rounded-md border px-2.5 py-1 text-[11px] font-black cursor-pointer ${
+                        singleRoleFilter === "ALL"
+                          ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                          : "bg-stone-50 text-stone-700 border-stone-300 hover:bg-stone-100"
+                      }`}
+                    >
+                      전체 포함 ({singleSchoolStats.total.toLocaleString()})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSingleRoleFilter("ENROLLED")}
+                      className={`rounded-md border px-2.5 py-1 text-[11px] font-black cursor-pointer ${
+                        singleRoleFilter === "ENROLLED"
+                          ? "text-white border-[#18181B]"
+                          : "bg-stone-50 text-stone-700 border-stone-300 hover:bg-stone-100"
+                      }`}
+                      style={
+                        singleRoleFilter === "ENROLLED"
+                          ? { backgroundColor: primarySchoolMeta.color }
+                          : undefined
+                      }
+                    >
+                      ✓ {primarySchoolMeta.shortName} 최종 등록 ({singleSchoolStats.enrolled.toLocaleString()})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSingleRoleFilter("CO_ADMIT")}
+                      className={`rounded-md border px-2.5 py-1 text-[11px] font-black cursor-pointer ${
+                        singleRoleFilter === "CO_ADMIT"
+                          ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
+                          : "bg-stone-50 text-stone-700 border-stone-300 hover:bg-stone-100"
+                      }`}
+                    >
+                      합격 후 타교 선택 ({singleSchoolStats.coAdmitOther.toLocaleString()})
+                    </button>
+                  </div>
+                </div>
+
+                <Link
+                  href={`/univ/${encodeURIComponent(primarySchoolMeta.slug)}`}
+                  className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-stone-50 hover:bg-stone-100 px-3 py-1 text-xs font-black text-stone-800"
+                >
+                  <Building2 className="w-3.5 h-3.5" />
+                  <span>{primarySchoolMeta.shortName} 라운지 →</span>
+                </Link>
+              </div>
+
+              {singleSchoolStats.topCompanions.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-stone-100 text-[11px]">
+                  <span className="font-black text-stone-500">
+                    동시합격 조합으로 좁히기 (+클릭):
+                  </span>
+                  {singleSchoolStats.topCompanions.map((comp) => (
+                    <button
+                      key={comp.slug}
+                      type="button"
+                      onClick={() => addSchoolFilter(comp.slug)}
+                      className="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-[#FAFAF9] hover:bg-[#FEF9C3] hover:border-[#18181B] px-2 py-0.5 font-bold text-stone-700 cursor-pointer transition"
+                    >
+                      <Plus className="w-3 h-3 text-stone-400" />
+                      {comp.facet?.logoUrl && (
+                        <img
+                          src={comp.facet.logoUrl}
+                          alt={comp.facet.shortName}
+                          loading="lazy"
+                          className="w-3.5 h-3.5 object-contain"
+                        />
+                      )}
+                      <span>{comp.facet?.name}</span>
+                      <span className="text-stone-400 tabular">({comp.count})</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* LIVE PAIR SUMMARY RIBBON (2 universities selected) */}
+          {isPairMode && primarySchoolMeta && secondSchoolMeta && pairChoiceSummary && (
+            <div className="rounded-xl border-2 border-[#18181B] bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-black text-[#111111]">
+                  {primarySchoolMeta.name} × {secondSchoolMeta.name} 동시합격 실측{" "}
+                  {pairChoiceSummary.total.toLocaleString()}건
+                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setPairChoiceSide("ALL")}
+                    className={`rounded-md border px-2 py-0.5 text-[11px] font-black cursor-pointer ${
+                      pairChoiceSide === "ALL"
+                        ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                        : "bg-stone-50 text-stone-700 border-stone-300"
+                    }`}
+                  >
+                    전체 ({pairChoiceSummary.total})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPairChoiceSide("A")}
+                    className={`rounded-md border px-2 py-0.5 text-[11px] font-black cursor-pointer ${
+                      pairChoiceSide === "A"
+                        ? "text-white border-[#18181B]"
+                        : "bg-stone-50 text-stone-700 border-stone-300"
+                    }`}
+                    style={
+                      pairChoiceSide === "A"
+                        ? { backgroundColor: primarySchoolMeta.color }
+                        : undefined
+                    }
+                  >
+                    {primarySchoolMeta.shortName} 선택 ({pairChoiceSummary.choseA} ·{" "}
+                    {pairChoiceSummary.pctA}%)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPairChoiceSide("B")}
+                    className={`rounded-md border px-2 py-0.5 text-[11px] font-black cursor-pointer ${
+                      pairChoiceSide === "B"
+                        ? "text-white border-[#18181B]"
+                        : "bg-stone-50 text-stone-700 border-stone-300"
+                    }`}
+                    style={
+                      pairChoiceSide === "B"
+                        ? { backgroundColor: secondSchoolMeta.color }
+                        : undefined
+                    }
+                  >
+                    {secondSchoolMeta.shortName} 선택 ({pairChoiceSummary.choseB} ·{" "}
+                    {pairChoiceSummary.pctB}%)
+                  </button>
+                </div>
+              </div>
+              <Link
+                href={`/vs/${encodeURIComponent(primarySchoolMeta.slug)}-vs-${encodeURIComponent(
+                  secondSchoolMeta.slug
+                )}`}
+                className="inline-flex items-center gap-1 rounded-lg bg-[#18181B] text-[#FDE047] px-3 py-1 text-xs font-black"
+              >
+                <BarChart3 className="w-3.5 h-3.5" />
+                <span>VS 통계 페이지로 →</span>
+              </Link>
+            </div>
+          )}
+        </div>
+
+        {/* Status Bar */}
+        <div className="px-4 py-2 bg-white border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-stone-500">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="tabular text-[#111111] font-black">
+              {visibleRows.length.toLocaleString()} / {filtered.length.toLocaleString()}건 표시 중
+            </span>
+            {remainingCount > 0 ? (
+              <span>· 아래로 스크롤하면 끊김 없이 자동으로 계속 불러옵니다</span>
+            ) : (
+              <span>· 필터된 전체 로우 데이터를 모두 표시했습니다</span>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {remainingCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setVisibleCount(filtered.length)}
+                className="inline-flex items-center gap-1 rounded-md border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] px-2.5 py-0.5 text-[11px] font-black text-[#111111] cursor-pointer"
+              >
+                <Sparkles className="w-3 h-3" />
+                <span>전체 {filtered.length.toLocaleString()}건 한 번에 다 펼치기</span>
+              </button>
+            )}
+            <select
+              value={sortBy}
+              onChange={(e) =>
+                setSortBy(
+                  e.target.value as "rich" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc"
+                )
+              }
+              className="rounded border border-stone-300 bg-white px-2 py-0.5 text-[11px] font-black text-stone-700"
+            >
+              <option value="rich">정렬: 정보 풍부·최신순</option>
+              <option value="year_desc">정렬: 최신 연도순</option>
+              <option value="year_asc">정렬: 오래된 연도순</option>
+              <option value="offers_desc">정렬: 복수합격 많은순</option>
+              <option value="univ_asc">정렬: 대학명 가나다순</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Full-Width Spreadsheet-Style Raw Table */}
+        {loading ? (
+          <div className="p-16 text-center text-sm font-black text-stone-500">
+            5,000+건 전체 로우 데이터셋을 불러오는 중입니다...
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="p-14 text-center space-y-3">
+            <div className="text-sm font-black text-stone-700">
+              선택한 조건에 맞는 로우 데이터가 없습니다.
+            </div>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="nb-btn bg-[#FDE047] px-4 py-2 text-xs font-black cursor-pointer"
+            >
+              전체 필터 초기화
+            </button>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="sticky top-0 z-10 bg-[#FAFAF9] border-b-2 border-stone-200 text-[11px] font-black text-stone-600">
+                <tr>
+                  <th className="py-2.5 px-3 w-[48px] text-right">#</th>
+                  <th className="py-2.5 px-2.5 w-[68px]">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSortBy((s) => (s === "year_desc" ? "year_asc" : "year_desc"))
+                      }
+                      className="inline-flex items-center gap-0.5 hover:text-[#111111] cursor-pointer"
+                    >
+                      <span>연도</span>
+                      <ArrowUpDown className="w-3 h-3" />
+                    </button>
+                  </th>
+                  <th className="py-2.5 px-2.5 w-[108px]">전형</th>
+                  <th className="py-2.5 px-2.5 w-[76px]">
+                    <button
+                      type="button"
+                      onClick={() => setSortBy("offers_desc")}
+                      className="inline-flex items-center gap-0.5 hover:text-[#111111] cursor-pointer"
+                    >
+                      <span>합격수</span>
+                      <ArrowUpDown className="w-3 h-3" />
+                    </button>
+                  </th>
+                  <th className="py-2.5 px-3 min-w-[220px]">
+                    <button
+                      type="button"
+                      onClick={() => setSortBy("univ_asc")}
+                      className="inline-flex items-center gap-0.5 hover:text-[#111111] cursor-pointer"
+                    >
+                      <span>최종 선택 (대학 · 전공)</span>
+                      <ArrowUpDown className="w-3 h-3" />
+                    </button>
+                  </th>
+                  <th className="py-2.5 px-3 min-w-[200px]">함께 합격한 대학</th>
+                  <th className="py-2.5 px-3 min-w-[190px]">스펙 (내신 · 수능 · GPA · 장학)</th>
+                  <th className="py-2.5 px-3 min-w-[290px]">선택 사유 / 후기 원문</th>
+                  <th className="py-2.5 px-2.5 w-[44px] text-center">상세</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-100 text-xs">
+                {visibleRows.map((row, idx) => {
+                  const isExpanded = expandedRowId === row.id;
+                  const specTags = [
+                    row.gpa ? `내신/GPA ${row.gpa}` : null,
+                    row.testScore || null,
+                    row.apIb || null,
+                  ].filter(Boolean) as string[];
+
+                  return (
+                    <Fragment key={row.id}>
+                      <tr
+                        onClick={() => setExpandedRowId(isExpanded ? null : row.id)}
+                        className={`cursor-pointer transition ${
+                          isExpanded
+                            ? "bg-[#FEFCE8]"
+                            : idx % 2 === 1
+                            ? "bg-[#FCFCFB] hover:bg-stone-50"
+                            : "bg-white hover:bg-stone-50"
+                        }`}
+                      >
+                        <td className="py-2.5 px-3 text-right font-mono text-[11px] text-stone-400 align-top tabular">
+                          {idx + 1}
+                        </td>
+                        <td className="py-2.5 px-2.5 font-black tabular text-stone-800 align-top whitespace-nowrap">
+                          {row.year}
+                        </td>
+                        <td className="py-2.5 px-2.5 align-top">
+                          <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700 whitespace-nowrap">
+                            {row.admissionType && row.admissionType !== "-" ? row.admissionType : "일반"}
+                          </span>
+                        </td>
+                        <td className="py-2.5 px-2.5 align-top whitespace-nowrap">
+                          <span
+                            className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-black tabular border ${
+                              row.offerCount >= 4
+                                ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
+                                : row.offerCount === 3
+                                ? "bg-[#A3E635] text-[#111111] border-[#18181B]"
+                                : row.offerCount === 2
+                                ? "bg-sky-50 text-sky-900 border-sky-200"
+                                : "bg-stone-50 text-stone-500 border-stone-200"
+                            }`}
+                          >
+                            {row.offerCount >= 2 ? `${row.offerCount}관왕` : "단독"}
+                          </span>
+                        </td>
+                        <td className="py-2.5 px-3 align-top">
+                          <div className="flex items-start gap-2">
+                            <UniversityEmblem
+                              shortName={row.registeredShort}
+                              color={row.registeredColor}
+                              logoUrl={row.registeredLogoUrl}
+                              countryCode={row.registeredCountryCode}
+                              size="sm"
+                            />
+                            <div className="min-w-0">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  if (row.registeredSlug) setSingleSchoolFilter(row.registeredSlug);
+                                }}
+                                className="font-black text-[#111111] hover:underline flex items-center gap-1 flex-wrap leading-snug text-left cursor-pointer"
+                                title={`${row.registeredUniversity} 포함 전체 데이터 보기`}
+                              >
+                                <span>{row.registeredUniversity}</span>
+                                {row.verified && (
+                                  <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                )}
+                              </button>
+                              <div className="text-[11px] font-semibold text-stone-500 leading-snug">
+                                {row.major}
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="py-2.5 px-3 align-top">
+                          {row.alsoAdmitted.length > 0 ? (
+                            <div className="flex flex-wrap gap-1.5">
+                              {row.alsoAdmitted.map((other) => {
+                                const isHighlighted = Boolean(
+                                  other.slug && selectedSchools.includes(other.slug)
+                                );
+                                return (
+                                  <button
+                                    key={`${row.id}-${other.name}`}
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      if (other.slug) {
+                                        setSingleSchoolFilter(other.slug);
+                                      }
+                                    }}
+                                    className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-bold transition cursor-pointer ${
+                                      isHighlighted
+                                        ? "bg-[#FEF08A] border-[#18181B] text-[#111111] font-black"
+                                        : "bg-white hover:bg-[#FEF9C3] border-stone-200 hover:border-[#18181B] text-stone-700"
+                                    }`}
+                                    title={`${other.name} 포함 전체 데이터 보기`}
+                                  >
+                                    {other.logoUrl ? (
+                                      <img
+                                        src={other.logoUrl}
+                                        alt={other.shortName}
+                                        loading="lazy"
+                                        className="w-3.5 h-3.5 object-contain shrink-0"
+                                      />
+                                    ) : (
+                                      <span
+                                        className="w-2.5 h-2.5 rounded-full shrink-0"
+                                        style={{ backgroundColor: other.color }}
+                                      />
+                                    )}
+                                    <span>{other.shortName}</span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            <span className="text-[11px] text-stone-400">-</span>
+                          )}
+                        </td>
+                        <td className="py-2.5 px-3 align-top">
+                          <div className="flex flex-wrap gap-1">
+                            {specTags.map((sp, i) => (
+                              <span
+                                key={i}
+                                className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-sky-900"
+                              >
+                                {sp}
+                              </span>
+                            ))}
+                            {row.scholarship && (
+                              <span className="rounded bg-lime-100 border border-lime-300 px-1.5 py-0.5 text-[11px] font-bold text-lime-900">
+                                {row.scholarship}
+                              </span>
+                            )}
+                            {specTags.length === 0 && !row.scholarship && (
+                              <span className="text-[11px] text-stone-400">-</span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="py-2.5 px-3 align-top text-stone-700 font-medium leading-relaxed">
+                          <div className={expandAllReviews ? "whitespace-pre-line" : "line-clamp-2"}>
+                            {row.review || (
+                              <span className="text-stone-400">
+                                {row.offerCount >= 2 ? "복수합격 후 최종 선택 등록" : "합격 기록"}
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="py-2.5 px-2.5 align-top text-center">
+                          <div className="inline-flex items-center gap-1">
+                            <Link
+                              href={row.detailHref}
+                              onClick={(e) => e.stopPropagation()}
+                              className="p-1 rounded hover:bg-stone-200 text-stone-500 hover:text-[#111111]"
+                              title="개별 상세 페이지 열기"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </Link>
+                            {isExpanded ? (
+                              <ChevronUp className="w-3.5 h-3.5 text-[#111111]" />
+                            ) : (
+                              <ChevronDown className="w-3.5 h-3.5 text-stone-400" />
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+
+                      {isExpanded && (
+                        <tr className="bg-[#FEFCE8]/80">
+                          <td colSpan={9} className="px-5 py-4 border-t border-amber-200">
+                            <div className="space-y-3 text-xs">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="rounded bg-[#18181B] text-[#FDE047] px-2 py-0.5 text-[11px] font-black">
+                                    {row.year}학년도
+                                  </span>
+                                  <span className="rounded bg-white border border-stone-300 px-2 py-0.5 text-[11px] font-bold">
+                                    {row.admissionType}
+                                  </span>
+                                  <span className="rounded bg-white border border-stone-300 px-2 py-0.5 text-[11px] font-bold">
+                                    {row.registeredCountry} ({row.registeredRegion})
+                                  </span>
+                                  <span className="font-black text-[#111111]">
+                                    최종 등록: {row.registeredUniversity} · {row.major}
+                                  </span>
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-2">
+                                  {row.registeredSlug && row.alsoAdmitted[0]?.slug && (
+                                    <Link
+                                      href={`/vs/${encodeURIComponent(row.registeredSlug)}-vs-${encodeURIComponent(
+                                        row.alsoAdmitted[0].slug
+                                      )}`}
+                                      className="inline-flex items-center gap-1 rounded-md border border-[#18181B] bg-[#FDE047] px-2.5 py-1 text-[11px] font-black text-[#111111]"
+                                    >
+                                      <BarChart3 className="w-3 h-3" />
+                                      <span>
+                                        {row.registeredShort} vs {row.alsoAdmitted[0].shortName} 통계
+                                      </span>
+                                    </Link>
+                                  )}
+                                  <Link
+                                    href={row.detailHref}
+                                    className="inline-flex items-center gap-1 rounded-md border border-[#18181B] bg-white hover:bg-stone-100 px-2.5 py-1 text-[11px] font-black text-[#111111]"
+                                  >
+                                    <span>개별 상세 페이지 (로고 트로피 보드)</span>
+                                    <ExternalLink className="w-3 h-3" />
+                                  </Link>
+                                </div>
+                              </div>
+
+                              {row.alsoAdmitted.length > 0 && (
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span className="text-[11px] font-black text-stone-500">
+                                    동시 합격 대학 ({row.offerCount}관왕):
+                                  </span>
+                                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#18181B] text-white px-2.5 py-1 text-[11px] font-black">
+                                    {row.registeredLogoUrl && (
+                                      <span className="w-4 h-4 rounded bg-white p-0.5 inline-flex items-center justify-center shrink-0">
+                                        <img
+                                          src={row.registeredLogoUrl}
+                                          alt={row.registeredShort}
+                                          loading="lazy"
+                                          className="w-full h-full object-contain"
+                                        />
+                                      </span>
+                                    )}
+                                    <span>✓ {row.registeredUniversity}</span>
+                                  </span>
+                                  {row.alsoAdmitted.map((other) => (
+                                    <span
+                                      key={other.name}
+                                      className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-stone-300 px-2.5 py-1 text-[11px] font-bold text-stone-800"
+                                    >
+                                      {other.logoUrl && (
+                                        <img
+                                          src={other.logoUrl}
+                                          alt={other.shortName}
+                                          loading="lazy"
+                                          className="w-4 h-4 object-contain shrink-0"
+                                        />
+                                      )}
+                                      <span>{other.name}</span>
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+
+                              {(row.gpa ||
+                                row.testScore ||
+                                row.apIb ||
+                                row.scholarship ||
+                                (row.extracurriculars && row.extracurriculars.length > 0)) && (
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="text-[11px] font-black text-stone-500">
+                                    상세 스펙 · 활동:
+                                  </span>
+                                  {row.gpa && (
+                                    <span className="rounded bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-900">
+                                      내신/GPA: {row.gpa}
+                                    </span>
+                                  )}
+                                  {row.testScore && (
+                                    <span className="rounded bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-900">
+                                      시험: {row.testScore}
+                                    </span>
+                                  )}
+                                  {row.apIb && (
+                                    <span className="rounded bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-900">
+                                      AP/IB: {row.apIb}
+                                    </span>
+                                  )}
+                                  {row.scholarship && (
+                                    <span className="rounded bg-lime-100 border border-lime-300 px-2 py-0.5 text-[11px] font-bold text-lime-900">
+                                      장학: {row.scholarship}
+                                    </span>
+                                  )}
+                                  {(row.extracurriculars || []).map((ex, i) => (
+                                    <span
+                                      key={i}
+                                      className="rounded bg-stone-100 border border-stone-200 px-2 py-0.5 text-[11px] font-bold text-stone-700"
+                                    >
+                                      {ex}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+
+                              {row.review && (
+                                <div className="rounded-lg bg-white border border-stone-200 p-3.5 text-xs font-medium text-stone-800 leading-relaxed whitespace-pre-line">
+                                  {row.review}
+                                </div>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+
+            {/* Auto-Infinite-Scroll Sentinel */}
+            <div ref={sentinelRef} className="px-4 py-5 bg-[#FAFAF9] border-t border-stone-200 text-center">
+              {remainingCount > 0 ? (
+                <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-stone-500">
+                  <span>
+                    스크롤하면 다음 기록이 자동 로드됩니다 (남은 {remainingCount.toLocaleString()}건)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount(filtered.length)}
+                    className="rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] px-3 py-1 text-xs font-black text-[#111111] cursor-pointer"
+                  >
+                    남은 {remainingCount.toLocaleString()}건 한 번에 다 펼치기
+                  </button>
+                </div>
+              ) : (
+                <div className="text-xs font-black text-stone-500">
+                  총 {filtered.length.toLocaleString()}건의 로우 데이터를 모두 확인했습니다.
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {showBackToTop && (
+        <div className="fixed bottom-12 right-5 z-40 flex items-center gap-2">
+          <div className="hidden sm:block rounded-full bg-[#18181B]/90 text-white px-3 py-1.5 text-[11px] font-black tabular shadow-lg">
+            {visibleRows.length.toLocaleString()} / {filtered.length.toLocaleString()}건
+          </div>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="rounded-full border-2 border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] p-2.5 text-[#111111] shadow-lg cursor-pointer"
+            title="맨 위로"
+          >
+            <ArrowUp className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+    </main>
+  );
+}

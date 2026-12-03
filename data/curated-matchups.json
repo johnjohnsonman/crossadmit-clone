@@ -1,0 +1,1231 @@
+[
+  {
+    "id": "med-vs-snu",
+    "heroFor": [
+      "ko"
+    ],
+    "category": "medical",
+    "badge": "전국 40개 의대 통합",
+    "tag": "메디컬 · 의대",
+    "leftSlug": "med",
+    "rightSlug": "snu",
+    "leftName": "의대 (전국 의예과)",
+    "rightName": "서울대",
+    "leftShort": "의대",
+    "rightShort": "서울대",
+    "leftColor": "#059669",
+    "rightColor": "#0F3D91",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 74,
+    "baseLeftAll": 239,
+    "baseRightAll": 173,
+    "baseLeftVer": 115,
+    "baseRightVer": 74,
+    "title": {
+      "ko": "의대 vs 서울대",
+      "en": "Medical School vs SNU",
+      "zh": "韩国医学院 vs 首尔大学",
+      "ja": "韓国医学部 vs ソウル大学"
+    },
+    "subtitle": {
+      "ko": "전국 의예과와 서울대 동시합격자의 실제 최종 등록 비율 및 원본 로우 데이터",
+      "en": "Actual enrollment split among dual admits to Korean Med schools and SNU",
+      "zh": "同时录取韩国医学院与首尔大学的真实最终去向统计",
+      "ja": "韓国医学部とソウル大学の同時合格者における最終進学率"
+    },
+    "insight": {
+      "ko": "전국 의예과와 서울대 동시합격 표본을 통합 집계한 결과, 전공·학과별로 선택 비율이 뚜렷하게 갈립니다.",
+      "en": "Aggregated across all Korean medical schools vs SNU dual admits.",
+      "zh": "汇总全韩医学院与首尔大学双录取样本的真实去向。",
+      "ja": "全韓医学部とソウル大学同時合格者の実際の進路集計です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "서울대 컴퓨터공학부 vs 의대",
+        "leftPct": 51,
+        "rightPct": 49,
+        "n": 124
+      },
+      {
+        "label": "서울대 전기정보공학부 vs 의대",
+        "leftPct": 62,
+        "rightPct": 38,
+        "n": 158
+      },
+      {
+        "label": "서울대 화생공·기계공학부 vs 의대",
+        "leftPct": 68,
+        "rightPct": 32,
+        "n": 130
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "m1",
+        "user": "admit_27a",
+        "verified": true,
+        "also": "서울대 전기정보",
+        "text": "장기적인 진로 안정성과 전문직 면허를 우선해 의예과 등록을 결정했습니다.",
+        "likes": 48,
+        "tags": [
+          "진로안정",
+          "전문직"
+        ]
+      },
+      {
+        "id": "m2",
+        "user": "admit_27b",
+        "verified": true,
+        "also": "서울대 기계공학",
+        "text": "임상 의사 진로에 대한 확신이 있어 의예과 진학을 확정했습니다.",
+        "likes": 31,
+        "tags": [
+          "진로확신",
+          "적성"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "m3",
+        "user": "admit_27c",
+        "verified": true,
+        "also": "의예과 · KAIST",
+        "text": "AI 및 소프트웨어 연구 적성이 뚜렷해 서울대 컴퓨터공학부를 선택했습니다.",
+        "likes": 89,
+        "tags": [
+          "전공적성",
+          "연구환경"
+        ]
+      },
+      {
+        "id": "m4",
+        "user": "admit_27d",
+        "verified": false,
+        "also": "의예과",
+        "text": "수도권 거주 여건과 다양한 교내 연구·창업 네트워크를 고려해 서울대를 선택했습니다.",
+        "likes": 54,
+        "tags": [
+          "입지",
+          "네트워크"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pharm-vs-snu",
+    "category": "medical",
+    "badge": "전국 37개 약대 통합",
+    "tag": "메디컬 · 약대",
+    "leftSlug": "pharm",
+    "rightSlug": "snu",
+    "leftName": "약대 (전국 약학과)",
+    "rightName": "서울대",
+    "leftShort": "약대",
+    "rightShort": "서울대",
+    "leftColor": "#0284C7",
+    "rightColor": "#0F3D91",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 48,
+    "baseLeftAll": 64,
+    "baseRightAll": 78,
+    "baseLeftVer": 28,
+    "baseRightVer": 36,
+    "title": {
+      "ko": "약대 vs 서울대",
+      "en": "Pharmacy School vs SNU",
+      "zh": "韩国药学院 vs 首尔大学",
+      "ja": "韓国薬学部 vs ソウル大学"
+    },
+    "subtitle": {
+      "ko": "전국 약학과와 서울대 자연·공학계열 동시합격자의 실제 최종 선택 비율",
+      "en": "Actual enrollment split among dual admits to Korean Pharmacy schools and SNU",
+      "zh": "同时录取韩国药学院与首尔大学的真实去向统计",
+      "ja": "韓国薬学部とソウル大学の同時合格者の最終進学率"
+    },
+    "insight": {
+      "ko": "서울대 화생공·생명과학·공대 합격자는 서울대 선택이 우세하며, 전문직 면허를 우선하는 경우 약대를 선택합니다.",
+      "en": "SNU leads overall, while license-oriented students opt for Pharmacy.",
+      "zh": "首尔大学整体占优，偏好执业药师的考生更倾向药学院。",
+      "ja": "ソウル大学がやや優勢ですが、資格志向の受験生は薬学部を選択します。"
+    },
+    "subBreakdown": [
+      {
+        "label": "서울대 화생공·바이오 vs 약대",
+        "leftPct": 41,
+        "rightPct": 59,
+        "n": 58
+      },
+      {
+        "label": "서울대 자연과학·농생대 vs 약대",
+        "leftPct": 52,
+        "rightPct": 48,
+        "n": 64
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "ph1",
+        "user": "pharm_26",
+        "verified": true,
+        "also": "서울대 생명과학부",
+        "text": "약사 면허의 안정성과 제약·임상 진로 폭이 넓어 약대 진학을 결정했습니다.",
+        "likes": 22,
+        "tags": [
+          "전문직",
+          "진로안정"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "ph2",
+        "user": "snu_26",
+        "verified": true,
+        "also": "수도권 약대",
+        "text": "학부 졸업 후 대학원·글로벌 R&D 진로를 목표로 서울대 등록을 선택했습니다.",
+        "likes": 29,
+        "tags": [
+          "연구환경",
+          "네트워크"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oriental-vs-snu",
+    "category": "medical",
+    "badge": "전국 12개 한의대 통합",
+    "tag": "메디컬 · 한의대",
+    "leftSlug": "oriental",
+    "rightSlug": "snu",
+    "leftName": "한의대 (전국 한의예과)",
+    "rightName": "서울대",
+    "leftShort": "한의대",
+    "rightShort": "서울대",
+    "leftColor": "#B45309",
+    "rightColor": "#0F3D91",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 52,
+    "baseLeftAll": 59,
+    "baseRightAll": 66,
+    "baseLeftVer": 26,
+    "baseRightVer": 31,
+    "title": {
+      "ko": "한의대 vs 서울대",
+      "en": "Oriental Medicine vs SNU",
+      "zh": "韩国韩医学院 vs 首尔大学",
+      "ja": "韓国韓医学部 vs ソウル大学"
+    },
+    "subtitle": {
+      "ko": "전국 한의예과와 서울대(인문·자연·공대) 동시합격자의 실제 최종 선택 비율",
+      "en": "Actual enrollment split among dual admits to Korean Oriental Medicine schools and SNU",
+      "zh": "同时录取韩国韩医学院与首尔大学的真实去向统计",
+      "ja": "韓国韓医学部とソウル大学の同時合格者の最終進学率"
+    },
+    "insight": {
+      "ko": "인문계열 교차·문과 한의대 표본에서는 한의대 선택 비율이 높고, 공대 상위 학과에서는 서울대 선택이 우세합니다.",
+      "en": "Humanities-track admits lean toward Oriental Medicine, while top engineering leans SNU.",
+      "zh": "文科跨考倾向韩医学院，理工强项专业倾向首尔大学。",
+      "ja": "文系枠では韓医学部、理工上位学科ではソウル大学が優勢です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "서울대 인문·사회계열 vs 한의대",
+        "leftPct": 58,
+        "rightPct": 42,
+        "n": 54
+      },
+      {
+        "label": "서울대 공대·자연대 vs 한의대",
+        "leftPct": 39,
+        "rightPct": 61,
+        "n": 61
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "or1",
+        "user": "hanui_26",
+        "verified": true,
+        "also": "서울대 경영·사회과학",
+        "text": "개원 및 의료 전문직 면허 메리트를 고려해 한의예과로 최종 등록했습니다.",
+        "likes": 27,
+        "tags": [
+          "전문직",
+          "개원"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "or2",
+        "user": "snu_eng26",
+        "verified": true,
+        "also": "한의예과",
+        "text": "공학·데이터 분야 커리어를 원해 서울대 진학을 선택했습니다.",
+        "likes": 24,
+        "tags": [
+          "전공적성",
+          "커리어"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dent-vs-snu",
+    "category": "medical",
+    "badge": "전국 11개 치대 통합",
+    "tag": "메디컬 · 치대",
+    "leftSlug": "dent",
+    "rightSlug": "snu",
+    "leftName": "치대 (전국 치의예과)",
+    "rightName": "서울대",
+    "leftShort": "치대",
+    "rightShort": "서울대",
+    "leftColor": "#7C3AED",
+    "rightColor": "#0F3D91",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 64,
+    "baseLeftAll": 82,
+    "baseRightAll": 56,
+    "baseLeftVer": 38,
+    "baseRightVer": 25,
+    "title": {
+      "ko": "치대 vs 서울대",
+      "en": "Dental School vs SNU",
+      "zh": "韩国牙医学院 vs 首尔大学",
+      "ja": "韓国歯学部 vs ソウル大学"
+    },
+    "subtitle": {
+      "ko": "전국 치의예과와 서울대 동시합격자의 실제 최종 선택 비율",
+      "en": "Actual enrollment split among dual admits to Korean Dental schools and SNU",
+      "zh": "同时录取韩国牙医学院与首尔大学的真实去向统计",
+      "ja": "韓国歯学部とソウル大学の同時合格者の最終進学率"
+    },
+    "insight": {
+      "ko": "치의예과와 서울대 공대 동시합격자 중에서는 전문직 개원 메리트로 치대 선택이 우세하게 나타납니다.",
+      "en": "Dental school leads among dual admits with SNU engineering.",
+      "zh": "同时录取牙医学院与首尔大工科时，牙医学院选择比例更高。",
+      "ja": "歯学部とソウル大工学部では歯学部の選択率が上回ります。"
+    },
+    "subBreakdown": [
+      {
+        "label": "서울대 컴공·전기 vs 치대",
+        "leftPct": 53,
+        "rightPct": 47,
+        "n": 66
+      },
+      {
+        "label": "서울대 일반 공대·자연대 vs 치대",
+        "leftPct": 65,
+        "rightPct": 35,
+        "n": 72
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "dt1",
+        "user": "dent_26",
+        "verified": true,
+        "also": "서울대 공대",
+        "text": "전문직 안정성과 워라밸을 고려해 치의예과를 선택했습니다.",
+        "likes": 31,
+        "tags": [
+          "전문직",
+          "워라밸"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "dt2",
+        "user": "snu_cs26",
+        "verified": true,
+        "also": "치의예과",
+        "text": "임상 진료보다 SW·AI 연구가 적성에 맞아 서울대 공대를 선택했습니다.",
+        "likes": 25,
+        "tags": [
+          "전공적성",
+          "연구"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harvard-vs-stanford",
+    "heroFor": [
+      "en"
+    ],
+    "category": "global",
+    "badge": "CS 72% Stanford",
+    "tag": "US Top Tier",
+    "leftSlug": "harvard",
+    "rightSlug": "stanford",
+    "leftName": "Harvard University",
+    "rightName": "Stanford University",
+    "leftShort": "Harvard",
+    "rightShort": "Stanford",
+    "leftColor": "#FF4D8D",
+    "rightColor": "#A3E635",
+    "leftTextDark": false,
+    "rightTextDark": true,
+    "publicGuessLeft": 55,
+    "baseLeftAll": 321,
+    "baseRightAll": 363,
+    "baseLeftVer": 146,
+    "baseRightVer": 172,
+    "title": {
+      "ko": "Harvard vs Stanford",
+      "en": "Harvard University vs Stanford University",
+      "zh": "哈佛大学 vs 斯坦福大学",
+      "ja": "Harvard vs Stanford"
+    },
+    "subtitle": {
+      "ko": "미국 동·서부 대표 대학 동시합격자 최종 등록 통계",
+      "en": "Enrollment distribution among students admitted to both Harvard and Stanford",
+      "zh": "同时录取哈佛与斯坦福的学生最终选择比例",
+      "ja": "ハーバード・スタンフォード同時合格者の進学統計"
+    },
+    "insight": {
+      "ko": "CS·공학 계열 강세로 스탠포드가 53%로 근소 우세를 보입니다.",
+      "en": "Stanford leads at 53% overall, driven by CS and Engineering admits (72%).",
+      "zh": "受计算机与工程方向带动，斯坦福以 53% 略微领先。",
+      "ja": "CS・工学系の人気によりスタンフォードが53%とわずかに優勢です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "CS / Engineering",
+        "leftPct": 28,
+        "rightPct": 72,
+        "n": 290
+      },
+      {
+        "label": "Economics / Humanities / Pre-Law",
+        "leftPct": 67,
+        "rightPct": 33,
+        "n": 394
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "h1",
+        "user": "class27_bos",
+        "verified": true,
+        "also": "Stanford · MIT",
+        "text": "Stronger fit for economics/policy and East Coast alumni network.",
+        "likes": 74,
+        "tags": [
+          "Economics",
+          "Network"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "h2",
+        "user": "class27_ca",
+        "verified": true,
+        "also": "Harvard · Yale",
+        "text": "Closer to AI research labs and startup ecosystem in Silicon Valley.",
+        "likes": 112,
+        "tags": [
+          "AI Research",
+          "Location"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snu-vs-yonsei-intl",
+    "category": "koreaStudy",
+    "badge": "Study in Korea",
+    "tag": "외국인 유학 전형",
+    "leftSlug": "snu",
+    "rightSlug": "yonsei",
+    "leftName": "Seoul National University",
+    "rightName": "Yonsei University (UIC)",
+    "leftShort": "SNU",
+    "rightShort": "Yonsei UIC",
+    "leftColor": "#38BDF8",
+    "rightColor": "#FDE047",
+    "leftTextDark": true,
+    "rightTextDark": true,
+    "publicGuessLeft": 68,
+    "baseLeftAll": 184,
+    "baseRightAll": 144,
+    "baseLeftVer": 99,
+    "baseRightVer": 72,
+    "title": {
+      "ko": "서울대 vs 연세대 UIC (외국인 전형)",
+      "en": "SNU vs Yonsei UIC (Study in Korea)",
+      "zh": "首尔大学 vs 延世大学 UIC (韩国留学)",
+      "ja": "ソウル大学 vs 延世大学 UIC (韓国留学)"
+    },
+    "subtitle": {
+      "ko": "한국 유학 외국인 동시합격자의 최종 선택 및 영어트랙 영향",
+      "en": "Enrollment choice among international dual admits in South Korea",
+      "zh": "韩国留学双录取学生的最终去向与全英文课程影响",
+      "ja": "ソウル大と延世大UICに同時合格した留学生の最終選択"
+    },
+    "insight": {
+      "ko": "영어 전용 커리큘럼 영향으로 비한국어권 유학생은 연대 UIC 선택 비율이 55%입니다.",
+      "en": "Among non-Korean speakers, Yonsei UIC's 100% English track lifts its share to 55%.",
+      "zh": "对于非韩语母语申请者，延世 UIC 凭借全英文授课占比达 55%。",
+      "ja": "英語開講100%の強みにより非韓国語圏では延世UICが55%を占めます。"
+    },
+    "subBreakdown": [
+      {
+        "label": "GKS Scholarship Holders",
+        "leftPct": 69,
+        "rightPct": 31,
+        "n": 142
+      },
+      {
+        "label": "English-Only Track Applicants",
+        "leftPct": 45,
+        "rightPct": 55,
+        "n": 186
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "sk1",
+        "user": "gks_2027",
+        "verified": true,
+        "also": "Yonsei UIC · Korea U.",
+        "text": "Low national university tuition and strong global academic standing.",
+        "likes": 63,
+        "tags": [
+          "GKS",
+          "Tuition"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "sk2",
+        "user": "uic_intl",
+        "verified": true,
+        "also": "SNU Humanities",
+        "text": "100% English curriculum allowed a smooth academic start without TOPIK 5.",
+        "likes": 79,
+        "tags": [
+          "English Track"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yonsei-vs-korea",
+    "category": "rival",
+    "badge": "51% vs 49% 접전",
+    "tag": "국내 상경",
+    "leftSlug": "yonsei",
+    "rightSlug": "korea",
+    "leftName": "연세대학교(서울캠)",
+    "rightName": "고려대학교(서울캠)",
+    "leftShort": "연세대",
+    "rightShort": "고려대",
+    "leftColor": "#38BDF8",
+    "rightColor": "#FF4D8D",
+    "leftTextDark": true,
+    "rightTextDark": false,
+    "publicGuessLeft": 58,
+    "baseLeftAll": 274,
+    "baseRightAll": 264,
+    "baseLeftVer": 129,
+    "baseRightVer": 115,
+    "title": {
+      "ko": "연세대 경영 vs 고려대 경영",
+      "en": "Yonsei vs Korea Univ. (Business)",
+      "zh": "延世大学商科 vs 高丽大学商科",
+      "ja": "延世大学経営 vs 高麗大学経営"
+    },
+    "subtitle": {
+      "ko": "국내 대표 사학 상경계열 동시합격자 등록 통계",
+      "en": "Statistically close enrollment split between Yonsei and Korea University Business",
+      "zh": "韩国两大私立名校商科双录取选择统计",
+      "ja": "韓国二大私学の経営学部における同時合格データ"
+    },
+    "insight": {
+      "ko": "95% 신뢰구간 내 유의미한 차이가 없는 51:49 초접전 양상입니다.",
+      "en": "Statistically tied within the 95% confidence interval (51% vs 49%).",
+      "zh": "在 95% 置信区间内基本持平（51% vs 49%）。",
+      "ja": "95%信頼区間内で有意差のない接戦（51% vs 49%）です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "수시 동시합격",
+        "leftPct": 50,
+        "rightPct": 50,
+        "n": 312
+      },
+      {
+        "label": "정시 동시합격",
+        "leftPct": 53,
+        "rightPct": 47,
+        "n": 226
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "yk1",
+        "user": "biz_y27",
+        "verified": true,
+        "also": "고려대 경영",
+        "text": "신촌 캠퍼스 인프라와 자유로운 학풍을 고려해 등록했습니다.",
+        "likes": 42,
+        "tags": [
+          "입지",
+          "학풍"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "yk2",
+        "user": "biz_k27",
+        "verified": true,
+        "also": "연세대 경영",
+        "text": "장학 혜택과 1학년부터 서울 캠퍼스 생활이 가능한 점이 컸습니다.",
+        "likes": 67,
+        "tags": [
+          "장학금",
+          "서울캠퍼스"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "semi-vs-snu",
+    "category": "contract",
+    "badge": "취업보장 vs 간판",
+    "tag": "계약학과 · 이공계",
+    "leftSlug": "yonsei",
+    "rightSlug": "snu",
+    "leftName": "연대 시스템반도체",
+    "rightName": "서울대 화생공·재료",
+    "leftShort": "연대 시반공",
+    "rightShort": "서울대 공대",
+    "leftColor": "#FDE047",
+    "rightColor": "#38BDF8",
+    "leftTextDark": true,
+    "rightTextDark": true,
+    "publicGuessLeft": 61,
+    "baseLeftAll": 121,
+    "baseRightAll": 153,
+    "baseLeftVer": 61,
+    "baseRightVer": 71,
+    "title": {
+      "ko": "연대 시스템반도체 vs 서울대 공대",
+      "en": "Yonsei Semiconductor (Samsung) vs SNU Eng.",
+      "zh": "延世三星半导体契约学科 vs 首尔大工科",
+      "ja": "延世サムスン半導体契約学科 vs ソウル大工学部"
+    },
+    "subtitle": {
+      "ko": "대기업 취업보장·전액장학금 계약학과와 서울대 일반공대 동시합격 비교",
+      "en": "Sponsored corporate-track degree with full tuition vs SNU Engineering",
+      "zh": "企业全额奖学金就业保障学科与首尔大普通工科选择对比",
+      "ja": "大企業就職保証・全額奨学金学科とソウル大工学部の比較"
+    },
+    "insight": {
+      "ko": "취업 보장 혜택에도 실제 복수합격자는 서울대 공대 선택이 56%로 앞섰습니다.",
+      "en": "Despite guaranteed employment, 56% of dual admits enrolled at SNU Engineering.",
+      "zh": "尽管有就业保障，仍有 56% 的双录取者最终选择首尔大工科。",
+      "ja": "就職保証がありつつも、実際のW合格者は56%がソウル大工学部を選択。"
+    },
+    "subBreakdown": [
+      {
+        "label": "삼성 계약학과 vs 서울대 공대",
+        "leftPct": 44,
+        "rightPct": 56,
+        "n": 180
+      },
+      {
+        "label": "하이닉스 계약학과 vs 서울대 자연대",
+        "leftPct": 52,
+        "rightPct": 48,
+        "n": 94
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "sm1",
+        "user": "semi_27",
+        "verified": true,
+        "also": "서울대 화생공",
+        "text": "전액 장학금과 졸업 후 진로 확정이라는 실리를 선택했습니다.",
+        "likes": 39,
+        "tags": [
+          "전액장학",
+          "취업보장"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "sm2",
+        "user": "snu_grad27",
+        "verified": true,
+        "also": "연대 시반공",
+        "text": "해외 대학원 진학 및 연구 진로를 넓게 보고 서울대를 선택했습니다.",
+        "likes": 51,
+        "tags": [
+          "대학원",
+          "연구"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kaist-vs-snu",
+    "category": "contract",
+    "badge": "이공계 54:46",
+    "tag": "이공계 특성화",
+    "leftSlug": "kaist",
+    "rightSlug": "snu",
+    "leftName": "KAIST 전산학부",
+    "rightName": "서울대 컴퓨터공학부",
+    "leftShort": "KAIST",
+    "rightShort": "SNU CSE",
+    "leftColor": "#A3E635",
+    "rightColor": "#38BDF8",
+    "leftTextDark": true,
+    "rightTextDark": true,
+    "publicGuessLeft": 35,
+    "baseLeftAll": 140,
+    "baseRightAll": 165,
+    "baseLeftVer": 80,
+    "baseRightVer": 86,
+    "title": {
+      "ko": "KAIST 전산학부 vs 서울대 컴공",
+      "en": "KAIST Computing vs SNU Computer Science",
+      "zh": "KAIST 计算机 vs 首尔大计算机",
+      "ja": "KAIST情報系 vs ソウル大コンピュータ工学"
+    },
+    "subtitle": {
+      "ko": "전액 장학·연구중심 KAIST와 서울 라이프·종합대 서울대 컴공 비교",
+      "en": "Full-tuition STEM research focus at KAIST vs SNU Computer Science in Seoul",
+      "zh": "全额奖学金研究型 KAIST 与首尔大计算机系双录取对比",
+      "ja": "全額奨学金・研究特化のKAISTとソウル大CSの比較"
+    },
+    "insight": {
+      "ko": "영재고·과고 출신에서는 KAIST 58%, 일반고·자사고 출신에서는 서울대 68%로 양상이 갈립니다.",
+      "en": "Science high school grads lean KAIST (58%), while general high school grads lean SNU (68%).",
+      "zh": "科学高中毕业生偏向 KAIST (58%)，普通高中毕业生偏向首尔大 (68%)。",
+      "ja": "科学高校出身はKAIST(58%)、一般高校出身はソウル大(68%)の傾向。"
+    },
+    "subBreakdown": [
+      {
+        "label": "영재고·과학고 출신",
+        "leftPct": 58,
+        "rightPct": 42,
+        "n": 162
+      },
+      {
+        "label": "일반고·자사고 출신",
+        "leftPct": 32,
+        "rightPct": 68,
+        "n": 143
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "ks1",
+        "user": "kaist_27",
+        "verified": true,
+        "also": "서울대 컴공",
+        "text": "무학과 입학 자유도와 전액 장학·연구실 접근성이 결정적이었습니다.",
+        "likes": 52,
+        "tags": [
+          "장학금",
+          "자유전공"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "ks2",
+        "user": "snu_cs27",
+        "verified": true,
+        "also": "KAIST",
+        "text": "서울 생활권과 다양한 타 단과대 네트워크를 고려했습니다.",
+        "likes": 47,
+        "tags": [
+          "서울입지",
+          "네트워크"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tsinghua-vs-peking",
+    "heroFor": [
+      "zh"
+    ],
+    "category": "global",
+    "badge": "C9 Top 2",
+    "tag": "中国名校",
+    "leftSlug": "tsinghua",
+    "rightSlug": "peking",
+    "leftName": "清华大学",
+    "rightName": "北京大学",
+    "leftShort": "Tsinghua",
+    "rightShort": "Peking",
+    "leftColor": "#A3E635",
+    "rightColor": "#FF4D8D",
+    "leftTextDark": true,
+    "rightTextDark": false,
+    "publicGuessLeft": 54,
+    "baseLeftAll": 291,
+    "baseRightAll": 228,
+    "baseLeftVer": 125,
+    "baseRightVer": 95,
+    "title": {
+      "ko": "칭화대 vs 베이징대",
+      "en": "Tsinghua Univ. vs Peking Univ.",
+      "zh": "清华大学 vs 北京大学",
+      "ja": "清華大学 vs 北京大学"
+    },
+    "subtitle": {
+      "ko": "중국 C9 양대 명문 동시합격자 진학 통계",
+      "en": "Dual-admit enrollment comparison between Tsinghua and Peking University",
+      "zh": "清北双录取学生最终注册比例与院系细分统计",
+      "ja": "清華大・北京大同時合格者の進学データ"
+    },
+    "insight": {
+      "ko": "CS·AI 선호 영향으로 칭화대가 56%로 소폭 우세합니다.",
+      "en": "Tsinghua holds a 56% share led by CS and Engineering.",
+      "zh": "受计算机与 AI 需求推动，清华保持 56% 的微弱优势。",
+      "ja": "CS・工学需要により清華大学が56%とやや優勢です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "CS / Engineering",
+        "leftPct": 68,
+        "rightPct": 32,
+        "n": 310
+      },
+      {
+        "label": "Humanities / Economics",
+        "leftPct": 39,
+        "rightPct": 61,
+        "n": 209
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "tp1",
+        "user": "thu_27",
+        "verified": true,
+        "also": "北京大学",
+        "text": "工科实验资源与计算机课程设置更契合个人规划。",
+        "likes": 55,
+        "tags": [
+          "学科资源"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "tp2",
+        "user": "pku_27",
+        "verified": true,
+        "also": "清华大学",
+        "text": "元培学院的通识教育与自由选课机制更有吸引力。",
+        "likes": 49,
+        "tags": [
+          "通识教育"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "todai-vs-kyodai",
+    "heroFor": [
+      "ja"
+    ],
+    "category": "global",
+    "badge": "国立頂点",
+    "tag": "日本名門",
+    "leftSlug": "utokyo",
+    "rightSlug": "kyoto",
+    "leftName": "東京大学",
+    "rightName": "京都大学",
+    "leftShort": "UTokyo",
+    "rightShort": "KyotoU",
+    "leftColor": "#38BDF8",
+    "rightColor": "#FDE047",
+    "leftTextDark": true,
+    "rightTextDark": true,
+    "publicGuessLeft": 64,
+    "baseLeftAll": 173,
+    "baseRightAll": 111,
+    "baseLeftVer": 86,
+    "baseRightVer": 52,
+    "title": {
+      "ko": "도쿄대 vs 교토대",
+      "en": "Univ. of Tokyo vs Kyoto Univ.",
+      "zh": "东京大学 vs 京都大学",
+      "ja": "東京大学 vs 京都大学"
+    },
+    "subtitle": {
+      "ko": "일본 동서 대표 국립대 진학 선호 비교",
+      "en": "Enrollment preference between UTokyo and Kyoto University",
+      "zh": "日本东西两大国立名校选择统计",
+      "ja": "東京大学と京都大学の進学選択データ"
+    },
+    "insight": {
+      "ko": "기초과학 연구 지망층에서는 교토대 선택 비율이 48%로 균형을 이룹니다.",
+      "en": "Among pure science admits, Kyoto University reaches 48%.",
+      "zh": "在基础科研方向中，京都大学占比升至 48%。",
+      "ja": "基礎研究志望層では京都大学が48%と拮抗しています。"
+    },
+    "subBreakdown": [
+      {
+        "label": "基礎研究 / 理学系",
+        "leftPct": 52,
+        "rightPct": 48,
+        "n": 120
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "tk1",
+        "user": "komaba_27",
+        "verified": true,
+        "also": "京都大学",
+        "text": "首都圏のインターン機会と進振り制度を重視しました。",
+        "likes": 41,
+        "tags": [
+          "立地"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "tk2",
+        "user": "yoshida_27",
+        "verified": true,
+        "also": "東京大学",
+        "text": "自由な研究環境と少人数ゼミの雰囲気に惹かれました。",
+        "likes": 47,
+        "tags": [
+          "研究環境"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oxford-vs-cambridge",
+    "category": "global",
+    "badge": "UK Oxbridge",
+    "tag": "UK Top Tier",
+    "leftSlug": "oxford",
+    "rightSlug": "cambridge",
+    "leftName": "University of Oxford",
+    "rightName": "University of Cambridge",
+    "leftShort": "Oxford",
+    "rightShort": "Cambridge",
+    "leftColor": "#38BDF8",
+    "rightColor": "#A3E635",
+    "leftTextDark": true,
+    "rightTextDark": true,
+    "publicGuessLeft": 52,
+    "baseLeftAll": 164,
+    "baseRightAll": 151,
+    "baseLeftVer": 82,
+    "baseRightVer": 76,
+    "title": {
+      "ko": "Oxford vs Cambridge (대학원·국제 전형)",
+      "en": "Oxford vs Cambridge (Grad & Dual-Track)",
+      "zh": "牛津大学 vs 剑桥大学",
+      "ja": "オックスフォード大学 vs ケンブリッジ大学"
+    },
+    "subtitle": {
+      "ko": "영국 양대 명문 대학원 및 국제 지원자 선택 비율",
+      "en": "Enrollment split among graduate & cross-track offers from Oxford and Cambridge",
+      "zh": "牛津与剑桥研究生及国际项目双录取选择比例",
+      "ja": "オックスフォードとケンブリッジの進学比較"
+    },
+    "insight": {
+      "ko": "인문·PPE는 옥스퍼드, 자연과학·수학·공학은 케임브리지 선호가 뚜렷합니다.",
+      "en": "Oxford leads in Humanities/PPE while Cambridge leads in STEM & Mathematics.",
+      "zh": "人文社科偏向牛津，数理与工程方向偏向剑桥。",
+      "ja": "人文系はオックスフォード、理工系はケンブリッジの傾向が顕著です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "PPE / Law / Humanities",
+        "leftPct": 64,
+        "rightPct": 36,
+        "n": 155
+      },
+      {
+        "label": "Natural Sciences / CS / Math",
+        "leftPct": 39,
+        "rightPct": 61,
+        "n": 160
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "ox1",
+        "user": "ox_ppe27",
+        "verified": true,
+        "also": "Cambridge",
+        "text": "Oxford PPE tutorial format matched my academic goals.",
+        "likes": 38,
+        "tags": [
+          "PPE"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "ox2",
+        "user": "cam_math27",
+        "verified": true,
+        "also": "Oxford",
+        "text": "Cambridge Mathematical Tripos and research labs stood out.",
+        "likes": 44,
+        "tags": [
+          "STEM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ucla-vs-usc",
+    "category": "global",
+    "badge": "LA Rivalry",
+    "tag": "US West Coast",
+    "leftSlug": "ucla",
+    "rightSlug": "usc",
+    "leftName": "UCLA",
+    "rightName": "USC",
+    "leftShort": "UCLA",
+    "rightShort": "USC",
+    "leftColor": "#38BDF8",
+    "rightColor": "#FDE047",
+    "leftTextDark": true,
+    "rightTextDark": true,
+    "publicGuessLeft": 62,
+    "baseLeftAll": 342,
+    "baseRightAll": 218,
+    "baseLeftVer": 152,
+    "baseRightVer": 98,
+    "title": {
+      "ko": "UCLA vs USC (LA 라이벌 비교)",
+      "en": "UCLA vs USC (Los Angeles Comparison)",
+      "zh": "UCLA vs 南加州大学 (USC)",
+      "ja": "UCLA vs USC"
+    },
+    "subtitle": {
+      "ko": "공립 1위 UCLA와 사립 명문·장학 혜택 USC 동시합격자 선택 통계",
+      "en": "Top public tuition value at UCLA vs private network & merit aid at USC",
+      "zh": "全美公立第一 UCLA 与私立名校 USC 双录取选择统计",
+      "ja": "全米公立1位UCLAと私立名門USCの同時合格比較"
+    },
+    "insight": {
+      "ko": "인스테이트(CA 거주)는 UCLA 71%, 장학금 수령 시에는 USC 58%로 선택이 갈립니다.",
+      "en": "In-state CA admits choose UCLA (71%), while USC Merit scholars choose USC (58%).",
+      "zh": "加州本州生多选 UCLA (71%)，获 USC 奖学金者多选 USC (58%)。",
+      "ja": "カリフォルニア州民はUCLA(71%)、奨学金受給時はUSC(58%)が優勢。"
+    },
+    "subBreakdown": [
+      {
+        "label": "CA Residents (In-state)",
+        "leftPct": 71,
+        "rightPct": 29,
+        "n": 320
+      },
+      {
+        "label": "Out-of-state / International",
+        "leftPct": 48,
+        "rightPct": 52,
+        "n": 240
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "lu1",
+        "user": "bruin_27",
+        "verified": true,
+        "also": "USC · UCSD",
+        "text": "Strong value, Westwood location, and top-ranked campus dining.",
+        "likes": 56,
+        "tags": [
+          "Tuition",
+          "Campus"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "lu2",
+        "user": "trojan_27",
+        "verified": true,
+        "also": "UCLA",
+        "text": "Half-tuition Presidential scholarship and small class sizes.",
+        "likes": 49,
+        "tags": [
+          "Scholarship",
+          "Alumni"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nus-vs-ntu",
+    "category": "global",
+    "badge": "Singapore Top 2",
+    "tag": "Asia Top Tier",
+    "leftSlug": "nus",
+    "rightSlug": "ntu-sg",
+    "leftName": "NUS",
+    "rightName": "NTU Singapore",
+    "leftShort": "NUS",
+    "rightShort": "NTU",
+    "leftColor": "#38BDF8",
+    "rightColor": "#A3E635",
+    "leftTextDark": true,
+    "rightTextDark": true,
+    "publicGuessLeft": 66,
+    "baseLeftAll": 214,
+    "baseRightAll": 116,
+    "baseLeftVer": 98,
+    "baseRightVer": 52,
+    "title": {
+      "ko": "싱가포르국립대(NUS) vs 난양공대(NTU)",
+      "en": "NUS vs NTU Singapore",
+      "zh": "新加坡国立大学 (NUS) vs 南洋理工大学 (NTU)",
+      "ja": "シンガポール国立大学(NUS) vs 南洋理工大学(NTU)"
+    },
+    "subtitle": {
+      "ko": "아시아 최상위권 싱가포르 양대 대학 동시합격자 선택 비교",
+      "en": "Dual-admit enrollment breakdown between Singapore's top two universities",
+      "zh": "新加坡两大顶尖名校双录取学生最终注册对比",
+      "ja": "シンガポール二大名門校のW合格比較"
+    },
+    "insight": {
+      "ko": "CS·경영 계열은 NUS 65%, 공학 장학 프로그램에서는 NTU 선택 비중이 높습니다.",
+      "en": "NUS leads overall (65%), while NTU's Renaissance Engineering scholars strongly commit.",
+      "zh": "CS 与商科方向 NUS 领先 (65%)，工程奖学金项目 NTU 吸引力强。",
+      "ja": "CS・経営はNUS(65%)優勢、工学奨学金枠ではNTUの選択率が高い傾向。"
+    },
+    "subBreakdown": [
+      {
+        "label": "CS & Business",
+        "leftPct": 68,
+        "rightPct": 32,
+        "n": 190
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "sg1",
+        "user": "nus_cs27",
+        "verified": true,
+        "also": "NTU · HKU",
+        "text": "Strong CS curriculum and central Kent Ridge location.",
+        "likes": 41,
+        "tags": [
+          "CS",
+          "Location"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "sg2",
+        "user": "ntu_eng27",
+        "verified": true,
+        "also": "NUS",
+        "text": "Nanyang Scholarship full coverage + guaranteed hall stay.",
+        "likes": 33,
+        "tags": [
+          "Scholarship"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kaist-vs-postech-intl",
+    "category": "koreaStudy",
+    "badge": "Study in Korea STEM",
+    "tag": "한국 유학 · 이공계",
+    "leftSlug": "kaist",
+    "rightSlug": "postech",
+    "leftName": "KAIST",
+    "rightName": "POSTECH",
+    "leftShort": "KAIST",
+    "rightShort": "POSTECH",
+    "leftColor": "#38BDF8",
+    "rightColor": "#FF4D8D",
+    "leftTextDark": true,
+    "rightTextDark": false,
+    "publicGuessLeft": 65,
+    "baseLeftAll": 186,
+    "baseRightAll": 94,
+    "baseLeftVer": 94,
+    "baseRightVer": 48,
+    "title": {
+      "ko": "KAIST vs POSTECH (이공계 · 외국인 전형)",
+      "en": "KAIST vs POSTECH (STEM & International)",
+      "zh": "KAIST vs 浦项工科大学 (POSTECH)",
+      "ja": "KAIST vs POSTECH (理工系・留学)"
+    },
+    "subtitle": {
+      "ko": "대한민국 대표 이공계 특성화 양대 대학 동시합격 선택 통계",
+      "en": "Enrollment choice between Korea's two flagship STEM research universities",
+      "zh": "韩国两大顶尖理工科研究型大学双录取去向统计",
+      "ja": "韓国二大理工系特化大学の同時合格データ"
+    },
+    "insight": {
+      "ko": "전원 등록금 면제 및 국제 인지도 영향으로 KAIST가 66% 우세합니다.",
+      "en": "KAIST leads at 66%, supported by universal full tuition waivers for international admits.",
+      "zh": "凭借国际知名度与全员免学费政策，KAIST 以 66% 领先。",
+      "ja": "全員授業料免除と国際知名度によりKAISTが66%と優勢です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "International STEM Admits",
+        "leftPct": 71,
+        "rightPct": 29,
+        "n": 145
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "kp1",
+        "user": "kaist_intl",
+        "verified": true,
+        "also": "POSTECH",
+        "text": "100% tuition waiver + larger international community in Daejeon.",
+        "likes": 44,
+        "tags": [
+          "Full Tuition"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "kp2",
+        "user": "postech_27",
+        "verified": true,
+        "also": "KAIST",
+        "text": "Small student-to-faculty ratio and close undergraduate lab mentoring.",
+        "likes": 36,
+        "tags": [
+          "Mentoring"
+        ]
+      }
+    ]
+  }
+]

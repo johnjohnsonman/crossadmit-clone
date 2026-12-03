@@ -40,7 +40,7 @@ async function mergeAndSaveData(
   );
 
   // 최신순으로 정렬
-  uniqueRecords.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  uniqueRecords.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
   // 저장
   fs.writeFileSync(latestPath, JSON.stringify(uniqueRecords, null, 2));

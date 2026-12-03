@@ -1,63 +1,62 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useApp } from "./AppContext";
+import LiveDecisionTicker from "./LiveDecisionTicker";
 
 export default function Footer() {
+  const { t } = useApp();
+  const pathname = usePathname();
+  const showBottomTicker = pathname !== "/admissions";
+
   return (
-    <footer className="bg-sage-800 text-sage-200 py-6 md:py-12 mt-10 md:mt-20">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
-          <div>
-            <h3 className="text-sm md:text-lg font-serif text-white mb-2 md:mb-4">크로스어드밋</h3>
-            <ul className="space-y-1 md:space-y-2 text-xs md:text-sm">
-              <li>
-                <Link href="/about" className="hover:text-tea-300 transition-colors">
-                  ABOUT US
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-tea-300 transition-colors">
-                  CONTACT
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-sm md:text-lg font-serif text-white mb-2 md:mb-4">법적 고지</h3>
-            <ul className="space-y-1 md:space-y-2 text-xs md:text-sm">
-              <li>
-                <Link href="/privacy" className="hover:text-tea-300 transition-colors">
-                  개인정보처리방침
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="hover:text-tea-300 transition-colors">
-                  이용약관
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-sm md:text-lg font-serif text-white mb-2 md:mb-4">연락처</h3>
-            <ul className="space-y-1 md:space-y-2 text-xs md:text-sm">
-              <li>사업자등록번호: 662-27-00450</li>
-              <li>고객센터: 카카오톡 '크로스어드밋'</li>
-              <li>이메일: hello@chairpark.com</li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-sm md:text-lg font-serif text-white mb-2 md:mb-4">소셜</h3>
-            <div className="flex space-x-4">
-              <a href="#" className="text-xs md:text-sm hover:text-tea-300 transition-colors">
-                카카오톡
-              </a>
+    <div className="mt-16">
+      {/* Global Bottom Reverse-Direction Ticker */}
+      {showBottomTicker && <LiveDecisionTicker variant="bottom" />}
+
+      <footer className="bg-[#111111] text-white border-t-[3px] border-[#111111]">
+        <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
+          <div className="space-y-2.5 md:col-span-2">
+            <div className="flex items-center gap-2">
+              <span className="bg-[#FDE047] text-[#111111] px-2.5 py-1 text-sm font-black">
+                CROSSADMIT
+              </span>
+              <span className="bg-[#A3E635] text-[#111111] px-2 py-0.5 font-black">
+                DATASET
+              </span>
             </div>
+            <p className="text-stone-300 font-medium leading-relaxed max-w-md">
+              전 세계 144개 주요 대학(한국 72개교 포함)의 복수합격 선택 통계, 실측 합격 데이터셋, 세계 대학 지도 및 캠퍼스 라운지 아카이브입니다.
+            </p>
+            <p className="text-stone-500">
+              © 2026–2027 CrossAdmit. Statistical transparency for university applicants worldwide.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <div className="font-black text-[#FDE047] uppercase">Platform</div>
+            <ul className="space-y-1.5 text-stone-300 font-semibold">
+              <li><Link href="/" className="hover:text-[#FDE047]">대학 비교 (VS)</Link></li>
+              <li><Link href="/admissions" className="hover:text-[#FDE047]">합격 데이터셋 (Raw Data)</Link></li>
+              <li><Link href="/map" className="hover:text-[#FDE047]">{t.nav.map}</Link></li>
+              <li><Link href="/lounge" className="hover:text-[#FDE047]">{t.nav.lounge}</Link></li>
+              <li><Link href="/study-in-korea" className="hover:text-[#FDE047]">Study in Korea (72 KR Unis)</Link></li>
+            </ul>
+          </div>
+
+          <div className="space-y-2">
+            <div className="font-black text-[#A3E635] uppercase">Contribute</div>
+            <ul className="space-y-1.5 text-stone-300 font-semibold">
+              <li><Link href="/crossadmit/register" className="hover:text-[#A3E635]">{t.nav.register}</Link></li>
+              <li><Link href="/verify" className="hover:text-[#A3E635]">학교 이메일(.ac.kr / .edu) 인증</Link></li>
+              <li><Link href="/card" className="hover:text-[#A3E635]">{t.nav.card}</Link></li>
+              <li><Link href="/univ/snu" className="hover:text-[#A3E635]">서울대학교 라운지</Link></li>
+              <li><Link href="/univ/stanford" className="hover:text-[#A3E635]">Stanford Lounge</Link></li>
+            </ul>
           </div>
         </div>
-        <div className="border-t border-sage-700 mt-4 md:mt-8 pt-4 md:pt-8 text-center text-xs md:text-sm">
-          <p>Copyright ⓒ CrossAdmit.com All right reserved</p>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }
-
-

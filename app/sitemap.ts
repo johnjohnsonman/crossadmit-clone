@@ -1,170 +1,106 @@
 import { MetadataRoute } from "next";
-import fs from "fs";
-import path from "path";
+import {
+  getUniversities,
+  getCuratedMatchups,
+  buildAllComparisons,
+} from "@/lib/dataStore";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://crossadmit.com"; // 실제 도메인으로 변경 필요
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = "https://crossadmit.com";
+  const now = new Date();
 
-  // 정적 페이지 (다국어 버전 포함)
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1,
-      alternates: {
-        languages: {
-          ko: baseUrl,
-          en: `${baseUrl}/en`,
-          "zh-CN": `${baseUrl}/zh`,
-          "zh-TW": `${baseUrl}/zh-tw`,
-          es: `${baseUrl}/es`,
-          ja: `${baseUrl}/ja`,
-        },
-      },
-    },
-    {
-      url: `${baseUrl}/crossadmit`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1,
-      alternates: {
-        languages: {
-          ko: `${baseUrl}/crossadmit`,
-          en: `${baseUrl}/en/crossadmit`,
-          "zh-CN": `${baseUrl}/zh/crossadmit`,
-          "zh-TW": `${baseUrl}/zh-tw/crossadmit`,
-          es: `${baseUrl}/es/crossadmit`,
-          ja: `${baseUrl}/ja/crossadmit`,
-        },
-      },
-    },
-    {
-      url: `${baseUrl}/crossadmit/register`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/forum`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/admissions`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
+    { url: `${baseUrl}/en`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${baseUrl}/map`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/study-in-korea`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${baseUrl}/lounge`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/crossadmit`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/crossadmit/register`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/verify`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/card`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/raw`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${baseUrl}/admissions`, lastModified: now, changeFrequency: "daily", priority: 0.85 },
   ];
 
-  // 동적 페이지 - 크로스어드밋 비교
-  const crossAdmitPages: MetadataRoute.Sitemap = [];
-  try {
-    const dataDir = path.join(process.cwd(), "data");
-    const crossAdmitPath = path.join(dataDir, "crossadmit.json");
-    
-    if (fs.existsSync(crossAdmitPath)) {
-      const data = fs.readFileSync(crossAdmitPath, "utf-8");
-      const submissions = JSON.parse(data);
-      
-      // 통계 계산하여 비교 페이지 생성
-      const comparisons = new Set<string>();
-      submissions.forEach((sub: any) => {
-        const { admittedUniversities } = sub;
-        for (let i = 0; i < admittedUniversities.length; i++) {
-          for (let j = i + 1; j < admittedUniversities.length; j++) {
-            const key = [admittedUniversities[i], admittedUniversities[j]]
-              .sort()
-              .join("-vs-")
-              .toLowerCase()
-              .replace(/\s+/g, "-")
-              .replace(/[()]/g, "");
-            comparisons.add(key);
-          }
-        }
-      });
+  const universities = getUniversities();
+  const uniRoutes: MetadataRoute.Sitemap = universities.map((u) => ({
+    url: `${baseUrl}/univ/${u.slug}`,
+    lastModified: now,
+    changeFrequency: "daily",
+    priority: 0.8,
+  }));
 
-      comparisons.forEach((id) => {
-        crossAdmitPages.push({
-          url: `${baseUrl}/crossadmit/${id}`,
-          lastModified: new Date(),
-          changeFrequency: "weekly",
-          priority: 0.8,
-        });
-      });
-    }
-  } catch (error) {
-    console.error("Error generating crossadmit sitemap:", error);
+  const matchRoutes: MetadataRoute.Sitemap = getCuratedMatchups().map((m) => ({
+    url: `${baseUrl}/crossadmit/${m.id}`,
+    lastModified: now,
+    changeFrequency: "daily",
+    priority: 0.85,
+  }));
+
+  // Build top real /vs/[slug1]-vs-[slug2] SEO pair pages (up to 300 high-value pairs)
+  const seenPairs = new Set<string>();
+  const vsPairs: Array<{ slug1: string; slug2: string; priority: number }> = [];
+
+  const addPair = (a?: string, b?: string, priority = 0.78) => {
+    if (!a || !b || a === b) return;
+    const key = [a, b].sort().join("__");
+    if (seenPairs.has(key)) return;
+    seenPairs.add(key);
+    vsPairs.push({ slug1: a, slug2: b, priority });
+  };
+
+  // 1. All comparisons with real/curated cross-admit records sorted by sample size
+  const comparisons = buildAllComparisons(false)
+    .filter((c) => c.slug1 && c.slug2 && c.slug1 !== c.slug2)
+    .sort((a, b) => b.totalAdmitted - a.totalAdmitted);
+
+  for (const c of comparisons) {
+    addPair(c.slug1, c.slug2, c.isCurated ? 0.9 : 0.82);
+    if (vsPairs.length >= 260) break;
   }
 
-  // 동적 페이지 - 합격 DB
-  const admissionPages: MetadataRoute.Sitemap = [];
-  try {
-    const dataDir = path.join(process.cwd(), "data");
-    const admissionsPath = path.join(dataDir, "all-admissions.json");
-    
-    if (fs.existsSync(admissionsPath)) {
-      const data = fs.readFileSync(admissionsPath, "utf-8");
-      const records = JSON.parse(data);
-      
-      records.slice(0, 1000).forEach((record: any) => {
-        admissionPages.push({
-          url: `${baseUrl}/admissions/${record.id}`,
-          lastModified: new Date(record.createdAt),
-          changeFrequency: "monthly",
-          priority: 0.7,
-        });
-      });
-    }
-  } catch (error) {
-    console.error("Error generating admissions sitemap:", error);
-  }
-
-  // 동적 페이지 - 포럼
-  const forumPages: MetadataRoute.Sitemap = [];
-  const universities = [
-    "seoul-national",
-    "yonsei",
-    "korea",
-    "sungkunkwan",
-    "chungang",
-    "hanyang",
-    "stanford",
-    "harvard",
-    "mit",
-    "berkeley",
-    "ucla",
-    "columbia",
+  // 2. High-intent regional & Study in Korea marquee pairs
+  const marqueePairs: Array<[string, string]> = [
+    ["snu", "yonsei"],
+    ["snu", "korea"],
+    ["yonsei", "korea"],
+    ["snu", "kaist"],
+    ["kaist", "postech"],
+    ["skku", "hanyang"],
+    ["sogang", "skku"],
+    ["cau", "khu"],
+    ["harvard", "stanford"],
+    ["harvard", "mit"],
+    ["mit", "stanford"],
+    ["harvard", "yale"],
+    ["harvard", "princeton"],
+    ["stanford", "uc-berkeley"],
+    ["uc-berkeley", "ucla"],
+    ["columbia", "upenn"],
+    ["oxford", "cambridge"],
+    ["imperial", "ucl"],
+    ["todai", "kyodai"],
+    ["tsinghua", "peking"],
+    ["nus", "ntu"],
+    ["utoronto", "waterloo"],
+    ["eth-zurich", "epfl"],
+    ["unimelb", "usyd"],
   ];
 
-  universities.forEach((uni) => {
-    forumPages.push({
-      url: `${baseUrl}/forum/${uni}`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.8,
-    });
-    forumPages.push({
-      url: `${baseUrl}/forum/${uni}/gallery`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.7,
-    });
-    forumPages.push({
-      url: `${baseUrl}/forum/${uni}/news`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.8,
-    });
-    forumPages.push({
-      url: `${baseUrl}/forum/${uni}/free`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.8,
-    });
-  });
+  const validSlugs = new Set(universities.map((u) => u.slug));
+  for (const [a, b] of marqueePairs) {
+    if (validSlugs.has(a) && validSlugs.has(b)) {
+      addPair(a, b, 0.88);
+    }
+  }
 
-  return [...staticPages, ...crossAdmitPages, ...admissionPages, ...forumPages];
+  const vsRoutes: MetadataRoute.Sitemap = vsPairs.slice(0, 300).map((p) => ({
+    url: `${baseUrl}/vs/${p.slug1}-vs-${p.slug2}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: p.priority,
+  }));
+
+  return [...staticRoutes, ...matchRoutes, ...uniRoutes, ...vsRoutes];
 }

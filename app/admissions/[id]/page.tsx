@@ -1,375 +1,695 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { AdmissionRecord } from "@/lib/types";
-import fs from "fs";
-import path from "path";
+import {
+  ArrowLeft,
+  Award,
+  BarChart3,
+  Building2,
+  CheckCircle2,
+  Database,
+  FilePlus2,
+  GraduationCap,
+  Share2,
+  Sparkles,
+  Trophy,
+} from "lucide-react";
+import {
+  getAdmissionRecords,
+  getCrossAdmitSubmissions,
+  getUniversities,
+} from "@/lib/dataStore";
+import type { AdmissionRecord, CrossAdmitSubmission, UniversityProfile } from "@/lib/types";
 import AdmissionComments from "@/components/admission/AdmissionComments";
-import PopularAdmissions from "@/components/admission/PopularAdmissions";
-import PopularForum from "@/components/admission/PopularForum";
-import PopularCrossAdmit from "@/components/admission/PopularCrossAdmit";
 import LikeButton from "@/components/admission/LikeButton";
 import StructuredData from "@/components/StructuredData";
+import UniversityEmblem from "@/components/UniversityEmblem";
 
 interface PageProps {
-  params: Promise<{
-    id: string;
-  }> | {
-    id: string;
-  };
+  params: Promise<{ id: string }> | { id: string };
 }
 
-function loadAdmissionData(): AdmissionRecord[] {
-  const defaultData: AdmissionRecord[] = [
-    {
-      id: "1",
-      university: "서울대학교",
-      universityEn: "Seoul National University",
-      major: "경제학과",
-      year: 2024,
-      admissionType: "정시",
-      status: "합격",
-      createdAt: new Date(),
-      source: "generated",
-      username: "dav1234",
-      testScores: {
-        type: "Test optional",
-      },
-      gpa: {
-        unweighted: "4.0/4.0",
-        weighted: "4.4/4.4",
-        ap: ["Calc AB", "Physics 1"],
-        dualEnrollment: "14",
-      },
-      specialSkills: ["Website design", "3D CAD modeling", "National Latin exam"],
-      review: "happy to get accepted",
-      likes: 3,
-      comments: [
-        {
-          id: "comment-1",
-          author: "익명",
-          content: "congrats much!",
-          createdAt: new Date(),
-          isAnonymous: true,
-        },
-      ],
-    },
-    {
-      id: "2",
-      university: "연세대학교(서울캠)",
-      universityEn: "Yonsei University",
-      major: "경제학과",
-      year: 2024,
-      admissionType: "수시",
-      status: "등록",
-      createdAt: new Date(),
-      source: "generated",
-      username: "student2024",
-      testScores: {
-        type: "SAT",
-        score: "1500",
-      },
-      gpa: {
-        unweighted: "3.8/4.0",
-        weighted: "4.2/4.4",
-      },
-      specialSkills: ["Debate", "Volunteer work"],
-      review: "연세대학교는 제가 꿈꾸던 대학이었습니다. 좋은 환경에서 공부할 수 있어 기쁩니다.",
-      likes: 5,
-      comments: [],
-    },
-  ];
+interface ResolvedOfferSchool {
+  name: string;
+  enName?: string;
+  shortName: string;
+  slug?: string;
+  color: string;
+  logoUrl?: string;
+  country?: string;
+  city?: string;
+  countryCode?: string;
+  isEnrolled: boolean;
+}
 
-  try {
-    const dataDir = path.join(process.cwd(), "data");
-    const latestPath = path.join(dataDir, "all-admissions.json");
-    
-    if (fs.existsSync(latestPath)) {
-      const data = fs.readFileSync(latestPath, "utf-8");
-      const records: AdmissionRecord[] = JSON.parse(data);
-      const processedRecords = records.map((record) => ({
-        ...record,
-        createdAt: new Date(record.createdAt),
-        comments: record.comments?.map((c) => ({
-          ...c,
-          createdAt: new Date(c.createdAt),
-        })),
-      }));
-      
-      // 기본 데이터와 병합 (기본 데이터가 우선)
-      const merged = [...defaultData];
-      processedRecords.forEach((record) => {
-        if (!merged.find((r) => r.id === record.id)) {
-          merged.push(record);
-        }
-      });
-      return merged;
-    }
-  } catch (error) {
-    console.error("Error loading admission data:", error);
+function buildUniLookup(unis: UniversityProfile[]) {
+  const bySlug = new Map<string, UniversityProfile>();
+  const byName = new Map<string, UniversityProfile>();
+  for (const u of unis) {
+    bySlug.set(u.slug.toLowerCase(), u);
+    byName.set(u.name.ko.toLowerCase(), u);
+    byName.set(u.name.en.toLowerCase(), u);
+    byName.set(u.shortName.toLowerCase(), u);
   }
-  
-  return defaultData;
+  const find = (key?: string) => {
+    if (!key) return undefined;
+    const k = key.trim().toLowerCase();
+    return bySlug.get(k) || byName.get(k);
+  };
+  return { bySlug, byName, find };
+}
+
+function findLinkedCrossAdmit(
+  admId: string,
+  subs: CrossAdmitSubmission[]
+): CrossAdmitSubmission | undefined {
+  const candidates: string[] = [];
+  if (admId.startsWith("pub-adm-")) candidates.push(`pub-${admId.slice(8)}`);
+  if (admId.startsWith("kr-orbi-adm-")) candidates.push(`kr-orbi-${admId.slice(12)}`);
+  if (admId.startsWith("legacy-adm-")) candidates.push(`legacy-ca-${admId.slice(11)}`);
+  if (admId.startsWith("pub-kr-adm-")) candidates.push(`pub-kr-${admId.slice(11)}`);
+  candidates.push(admId);
+  return subs.find((s) => candidates.includes(s.id));
+}
+
+function formatTestScore(type?: string, score?: string): string {
+  const t = (type || "").trim();
+  const s = (score || "").trim();
+  if (!t && !s) return "";
+  if (!s) return t;
+  if (!t) return s;
+  if (s.toLowerCase().startsWith(t.toLowerCase())) return s;
+  return `${t} ${s}`;
 }
 
 export default async function AdmissionDetailPage({ params }: PageProps) {
   const resolvedParams = await Promise.resolve(params);
-  const records = loadAdmissionData();
-  const record = records.find((r) => r.id === resolvedParams.id);
+  const allRecords = getAdmissionRecords();
+  const record = allRecords.find((r) => r.id === resolvedParams.id);
 
   if (!record) {
     notFound();
   }
 
-  // 기본값 설정
+  const allUnis = getUniversities();
+  const { find: findUni } = buildUniLookup(allUnis);
+  const allCrossSubs = getCrossAdmitSubmissions();
+  const linkedCross = findLinkedCrossAdmit(record.id, allCrossSubs);
+
+  const primaryUni =
+    findUni(record.universitySlug) ||
+    findUni(record.university) ||
+    findUni(record.universityEn) ||
+    findUni(linkedCross?.registeredSlug);
+
+  // Merge enrolled + all co-admitted schools (deduplicated, with official logos)
+  const offerSchools: ResolvedOfferSchool[] = [];
+  const seenKeys = new Set<string>();
+
+  const primaryKey = (primaryUni?.slug || record.university).toLowerCase();
+  seenKeys.add(primaryKey);
+  offerSchools.push({
+    name: primaryUni?.name.ko || record.university,
+    enName: primaryUni?.name.en || record.universityEn,
+    shortName: primaryUni?.shortName || record.university.slice(0, 8),
+    slug: primaryUni?.slug || record.universitySlug,
+    color: primaryUni?.color || "#18181B",
+    logoUrl: primaryUni?.logoUrl,
+    country: primaryUni?.country,
+    city: primaryUni?.city,
+    countryCode: primaryUni?.countryCode,
+    isEnrolled: true,
+  });
+
+  const pushCoAdmit = (nameOrSlug?: string, explicitSlug?: string) => {
+    const u = findUni(explicitSlug) || findUni(nameOrSlug);
+    const displayName = u?.name.ko || (nameOrSlug || "").trim();
+    if (!displayName) return;
+    const key = (u?.slug || displayName).toLowerCase();
+    if (seenKeys.has(key)) return;
+    seenKeys.add(key);
+    offerSchools.push({
+      name: displayName,
+      enName: u?.name.en,
+      shortName: u?.shortName || displayName.slice(0, 8),
+      slug: u?.slug,
+      color: u?.color || "#334155",
+      logoUrl: u?.logoUrl,
+      country: u?.country,
+      city: u?.city,
+      countryCode: u?.countryCode,
+      isEnrolled: false,
+    });
+  };
+
+  for (const name of record.alsoAdmitted || []) {
+    pushCoAdmit(name);
+  }
+  if (linkedCross) {
+    const names = linkedCross.admittedUniversities || [];
+    const slugs = linkedCross.admittedSlugs || [];
+    for (let i = 0; i < Math.max(names.length, slugs.length); i++) {
+      pushCoAdmit(names[i], slugs[i]);
+    }
+  }
+
+  const coAdmittedSchools = offerSchools.filter((s) => !s.isEnrolled);
+  const totalOfferCount = offerSchools.length;
+
   const username = record.username || "익명";
   const testScores = record.testScores;
+  const formattedTestScore = formatTestScore(testScores?.type, testScores?.score);
   const gpa = record.gpa;
-  const specialSkills = record.specialSkills || [];
-  const review = record.review || "";
+  const rawSpecialSkills = record.specialSkills || [];
+  const scholarshipEntry =
+    linkedCross?.specs?.scholarship ||
+    rawSpecialSkills
+      .find((sk) => /(?:grant|scholarship|full ride|full tuition|aid|gks|장학|\$\d)/i.test(sk))
+      ?.replace(/^🏆\s*/, "");
+  const activities = rawSpecialSkills.filter(
+    (sk) => sk.replace(/^🏆\s*/, "") !== scholarshipEntry
+  );
+  const review = record.review || linkedCross?.review || "";
   const likes = record.likes || 0;
   const comments = record.comments || [];
 
-  // 구조화된 데이터 생성 (다국어 지원)
+  // Related real admissions (same school or co-admitted overlap, deduplicated, with logos)
+  const relatedRecords: Array<{ rec: AdmissionRecord; uni?: UniversityProfile; offers: number }> = [];
+  const seenRelated = new Set<string>([record.id]);
+  for (const r of allRecords) {
+    if (seenRelated.has(r.id)) continue;
+    const sameSchool =
+      (primaryUni?.slug && r.universitySlug === primaryUni.slug) ||
+      r.university === record.university;
+    if (!sameSchool) continue;
+    seenRelated.add(r.id);
+    const u = findUni(r.universitySlug) || findUni(r.university);
+    relatedRecords.push({
+      rec: r,
+      uni: u,
+      offers: 1 + (r.alsoAdmitted?.length || 0),
+    });
+    if (relatedRecords.length >= 6) break;
+  }
+
+  const parsedDate = record.createdAt ? new Date(record.createdAt) : null;
+  const safePublishedIso =
+    parsedDate && !Number.isNaN(parsedDate.getTime())
+      ? parsedDate.toISOString()
+      : `${record.year || 2025}-01-01T00:00:00.000Z`;
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: `${record.university} ${record.major} 합격 정보 | ${record.university} ${record.major} Admission Information`,
-    alternateHeadline: `${record.university} ${record.major} 录取信息`,
-    description: `${record.university} ${record.major} ${record.year}년도 ${record.admissionType} 합격자 정보 | ${record.university} ${record.major} ${record.year} ${record.admissionType} admission information | ${record.university} ${record.major} ${record.year}年${record.admissionType}录取信息`,
-    inLanguage: ["ko", "en", "zh-CN", "zh-TW", "es", "ja"],
-    author: {
-      "@type": "Person",
-      name: username,
-    },
-    datePublished: record.createdAt.toISOString(),
-    dateModified: record.createdAt.toISOString(),
+    headline: `${offerSchools[0].name} ${record.major} ${totalOfferCount >= 2 ? `${totalOfferCount}관왕 복수합격` : "합격"} 기록`,
+    description: `${offerSchools[0].name} ${record.major} (${record.year}학년도 ${record.admissionType})${
+      coAdmittedSchools.length > 0
+        ? ` · 동시합격: ${coAdmittedSchools.map((s) => s.name).join(", ")}`
+        : ""
+    }`,
+    author: { "@type": "Person", name: username },
+    datePublished: safePublishedIso,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://crossadmit.com/admissions/${record.id}`,
     },
     about: {
       "@type": "EducationalOrganization",
-      name: record.university,
-      alternateName: record.universityEn,
+      name: offerSchools[0].name,
+      alternateName: offerSchools[0].enName,
     },
-    keywords: [
-      `${record.university} admission`,
-      `${record.major} admission`,
-      "study in Korea",
-      "Korean university",
-      "留学韩国",
-      "大学录取",
-    ],
   };
 
   return (
-    <main className="min-h-screen bg-[#f5f3f0]">
+    <main className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
       <StructuredData data={structuredData} />
-      <div className="container mx-auto px-4 py-8">
-        {/* 브레드크럼 */}
-        <div className="mb-6 text-sm text-gray-600">
-          <Link href="/admissions" className="hover:text-blue-600">합격DB</Link>
-          <span className="mx-2">/</span>
-          <span>{username}'s 합격DB</span>
+
+      {/* Top Navigation & Breadcrumb */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-stone-500">
+          <Link
+            href="/raw"
+            className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-3 py-1.5 text-xs font-black text-[#111111]"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>전체 로우 데이터</span>
+          </Link>
+          {primaryUni?.slug && (
+            <Link
+              href={`/raw?left=${encodeURIComponent(primaryUni.slug)}`}
+              className="hover:text-[#111111] hover:underline"
+            >
+              {primaryUni.name.ko} 합격 기록 모음
+            </Link>
+          )}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* 메인 콘텐츠 */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* 기본 정보 카드 */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
-              {/* 상단 헤더 */}
-              <div className="border-b border-gray-200 pb-6 mb-6">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-start gap-4 flex-1">
-                    {/* 대학 로고 */}
-                    <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-xl flex-shrink-0">
-                      {record.university.charAt(0)}
-                    </div>
-                    
-                    {/* 기본 정보 */}
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <h1 className="text-2xl font-bold text-gray-900">
-                          {record.university}
-                        </h1>
+        <div className="flex flex-wrap items-center gap-2">
+          {linkedCross && (
+            <Link
+              href={`/card/${encodeURIComponent(linkedCross.id)}`}
+              className="nb-btn bg-[#FDE047] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+            >
+              <Share2 className="w-3.5 h-3.5" />
+              <span>입시 기록 카드 저장</span>
+            </Link>
+          )}
+          <Link
+            href="/crossadmit/register"
+            className="nb-btn bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+          >
+            <FilePlus2 className="w-3.5 h-3.5" />
+            <span>내 합격 기록하기</span>
+          </Link>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* MAIN CONTENT (8 cols) */}
+        <div className="lg:col-span-8 space-y-6">
+          {/* 1. PROUD OFFER SHOWCASE & ENROLLED HERO */}
+          <section className="nb-box bg-white overflow-hidden">
+            {/* Dark Status Ribbon */}
+            <div className="bg-[#18181B] text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {totalOfferCount >= 2 ? (
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#FDE047] text-[#111111] px-2.5 py-0.5 text-xs font-black">
+                    <Trophy className="w-3.5 h-3.5" />
+                    <span>{totalOfferCount}관왕 복수합격</span>
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#A3E635] text-[#111111] px-2.5 py-0.5 text-xs font-black">
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    <span>합격 기록</span>
+                  </span>
+                )}
+                <span className="rounded bg-white/15 px-2 py-0.5 text-xs font-bold tabular">
+                  {record.year}학년도
+                </span>
+                <span className="rounded bg-white/15 px-2 py-0.5 text-xs font-bold">
+                  {record.admissionType || "일반전형"}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <LikeButton admissionId={record.id} initialLikes={likes} />
+              </div>
+            </div>
+
+            {/* Primary Enrolled University Hero */}
+            <div className="p-6 sm:p-8 border-b border-stone-200">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+                <UniversityEmblem
+                  shortName={offerSchools[0].shortName}
+                  color={offerSchools[0].color}
+                  logoUrl={offerSchools[0].logoUrl}
+                  countryCode={offerSchools[0].countryCode}
+                  size="xl"
+                />
+
+                <div className="flex-1 min-w-0 space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#18181B] text-[#FDE047] px-2.5 py-0.5 text-[11px] font-black">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>{record.status === "등록" ? "최종 등록 대학" : "합격 대학"}</span>
+                    </span>
+                    {scholarshipEntry && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#A3E635] border border-[#18181B] text-[#111111] px-2.5 py-0.5 text-[11px] font-black">
+                        <Award className="w-3.5 h-3.5" />
+                        <span>{scholarshipEntry}</span>
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
+                      {offerSchools[0].name}
+                    </h1>
+                    {offerSchools[0].enName && (
+                      <p className="text-sm font-semibold text-stone-500 mt-0.5">
+                        {offerSchools[0].enName}
+                        {offerSchools[0].city && offerSchools[0].country
+                          ? ` · ${offerSchools[0].city}, ${offerSchools[0].country}`
+                          : ""}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-xs sm:text-sm">
+                    <span className="rounded-lg bg-stone-100 border border-stone-200 px-2.5 py-1 font-black text-[#111111]">
+                      전공: {record.major}
+                    </span>
+                    <span className="text-xs font-bold text-stone-400">
+                      작성자: {username}
+                    </span>
+                    {offerSchools[0].slug && (
+                      <Link
+                        href={`/univ/${encodeURIComponent(offerSchools[0].slug)}`}
+                        className="inline-flex items-center gap-1 text-xs font-black text-stone-600 hover:text-[#111111] hover:underline ml-auto"
+                      >
+                        <Building2 className="w-3.5 h-3.5" />
+                        <span>대학 라운지 →</span>
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* 2. ALL ADMITTED SCHOOLS TROPHY LOGO WALL (동시 합격 학교 로고 쫙 보기!) */}
+            <div className="p-6 sm:p-8 bg-[#FAFAF9] border-b border-stone-200 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-amber-500" />
+                  <h2 className="text-base sm:text-lg font-black text-[#111111]">
+                    {totalOfferCount >= 2
+                      ? `동시 합격한 전체 대학 (${totalOfferCount}개교)`
+                      : "합격 대학"}
+                  </h2>
+                </div>
+                {totalOfferCount >= 2 && (
+                  <span className="text-xs font-bold text-stone-500">
+                    다른 합격 대학 카드를 누르면 최종 선택 대학과의 VS 통계로 바로 이동합니다
+                  </span>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {offerSchools.map((school) => {
+                  const vsHref =
+                    !school.isEnrolled && offerSchools[0].slug && school.slug
+                      ? `/vs/${encodeURIComponent(offerSchools[0].slug)}-vs-${encodeURIComponent(
+                          school.slug
+                        )}`
+                      : school.slug
+                      ? `/univ/${encodeURIComponent(school.slug)}`
+                      : null;
+
+                  const cardBody = (
+                    <div
+                      className={`h-full rounded-2xl p-4 flex flex-col items-center text-center gap-2.5 transition ${
+                        school.isEnrolled
+                          ? "bg-white border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B]"
+                          : "bg-white border border-stone-200 hover:border-[#18181B] hover:shadow-[2px_2px_0px_#18181B]"
+                      }`}
+                    >
+                      <div className="w-full flex items-center justify-between">
                         <span
-                          className={`px-3 py-1 text-sm font-medium rounded-full ${
-                            record.status === "합격"
-                              ? "bg-green-100 text-green-800"
-                              : "bg-blue-100 text-blue-800"
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
+                            school.isEnrolled
+                              ? "bg-[#18181B] text-[#FDE047]"
+                              : "bg-emerald-50 text-emerald-800 border border-emerald-200"
                           }`}
                         >
-                          {record.status}
+                          {school.isEnrolled ? "✓ 최종 선택" : "동시 합격"}
                         </span>
+                        {school.countryCode && (
+                          <span className="text-[10px] font-mono font-bold text-stone-400">
+                            {school.countryCode}
+                          </span>
+                        )}
                       </div>
-                      <p className="text-base text-gray-600 mb-3">{record.universityEn}</p>
-                      <div className="flex items-center gap-4 text-sm text-gray-600 mb-2">
-                        <span>{record.year}년도</span>
-                        <span>·</span>
-                        <span>{record.admissionType}</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="text-sm font-medium text-gray-800">{username}</span>
-                        <span className="text-sm font-semibold text-gray-900">{record.major}</span>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* 좋아요/댓글 */}
-                  <div className="flex items-center gap-4 text-sm text-gray-600">
-                    <LikeButton admissionId={record.id} initialLikes={likes} />
-                    <span className="flex items-center gap-1">
-                      <span>👎</span>
-                      <span>0</span>
-                    </span>
-                  </div>
-                </div>
-                
-                {/* 등록 버튼 */}
-                <div className="mt-4">
-                  <button className="px-6 py-2 bg-yellow-500 hover:bg-yellow-600 text-white font-medium rounded-md transition-colors">
-                    {record.status === "등록" ? "등록" : "합격"}
-                  </button>
-                </div>
-              </div>
 
-              <div className="space-y-6">
-                {/* 테스트 스코어 */}
-                {testScores && (
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">테스트 스코어</h3>
-                    <p className="text-gray-900 text-base">
-                      {testScores.type}
-                      {testScores.score && ` ${testScores.score}`}
-                    </p>
-                  </div>
-                )}
+                      <UniversityEmblem
+                        shortName={school.shortName}
+                        color={school.color}
+                        logoUrl={school.logoUrl}
+                        countryCode={school.countryCode}
+                        size="lg"
+                      />
 
-                {/* 내신 */}
-                {(gpa?.unweighted || gpa?.weighted || gpa?.ap || gpa?.dualEnrollment) && (
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">내신</h3>
-                    <div className="space-y-2 text-gray-900 text-base">
-                      {gpa.unweighted && (
-                        <p>{gpa.unweighted}</p>
-                      )}
-                      {gpa.weighted && (
-                        <p>{gpa.weighted}</p>
-                      )}
-                      {gpa.ap && gpa.ap.length > 0 && (
-                        <div>
-                          <p className="mb-1">AP</p>
-                          <div className="flex flex-wrap gap-2">
-                            {gpa.ap.map((ap, index) => (
-                              <span
-                                key={index}
-                                className="px-2 py-1 bg-gray-100 text-gray-700 rounded text-sm"
-                              >
-                                {ap}
-                              </span>
-                            ))}
+                      <div className="space-y-0.5 min-w-0 w-full">
+                        <div className="text-sm font-black text-[#111111] leading-snug line-clamp-2">
+                          {school.name}
+                        </div>
+                        {school.enName && (
+                          <div className="text-[11px] font-semibold text-stone-400 truncate">
+                            {school.enName}
                           </div>
+                        )}
+                      </div>
+
+                      {!school.isEnrolled && offerSchools[0].slug && school.slug && (
+                        <div className="mt-auto pt-1 text-[11px] font-black text-stone-600 group-hover:text-[#111111]">
+                          {offerSchools[0].shortName} vs {school.shortName} →
                         </div>
                       )}
-                      {gpa.dualEnrollment && (
-                        <p>{gpa.dualEnrollment} dual enrollment credit</p>
-                      )}
                     </div>
-                  </div>
-                )}
+                  );
 
-                {/* 특기 */}
-                {specialSkills.length > 0 && (
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">특기</h3>
-                    <p className="text-gray-900 text-base">
-                      {specialSkills.join("; ")}
-                    </p>
-                  </div>
-                )}
-
-                {/* 후기 및 학교 선택 이유 */}
-                {review && (
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-700 mb-2">
-                      후기 및 학교 선택 이유
-                    </h3>
-                    <p className="text-gray-900 text-base leading-relaxed whitespace-pre-line">{review}</p>
-                  </div>
-                )}
+                  return vsHref ? (
+                    <Link key={school.name} href={vsHref} className="group block h-full">
+                      {cardBody}
+                    </Link>
+                  ) : (
+                    <div key={school.name} className="h-full">
+                      {cardBody}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* 댓글 섹션 */}
-            <AdmissionComments admissionId={record.id} comments={comments} />
+            {/* 3. SPECS, SCORES, ACTIVITIES & REVIEW */}
+            <div className="p-6 sm:p-8 space-y-6">
+              {/* Structured Spec Cards */}
+              {(formattedTestScore ||
+                gpa?.unweighted ||
+                gpa?.weighted ||
+                (gpa?.ap && gpa.ap.length > 0) ||
+                gpa?.dualEnrollment ||
+                scholarshipEntry) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {formattedTestScore && (
+                    <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-4 space-y-1">
+                      <div className="text-[11px] font-mono font-black text-stone-500">
+                        TEST SCORE / 시험 성적
+                      </div>
+                      <div className="text-base font-black text-[#111111]">
+                        {formattedTestScore}
+                      </div>
+                    </div>
+                  )}
 
-          </div>
+                  {(gpa?.unweighted || gpa?.weighted || gpa?.dualEnrollment) && (
+                    <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-4 space-y-1">
+                      <div className="text-[11px] font-mono font-black text-stone-500">
+                        GPA / 내신
+                      </div>
+                      <div className="text-base font-black text-[#111111] space-y-0.5">
+                        {gpa?.unweighted && <div>{gpa.unweighted}</div>}
+                        {gpa?.weighted && (
+                          <div className="text-xs font-bold text-stone-600">
+                            Weighted: {gpa.weighted}
+                          </div>
+                        )}
+                        {gpa?.dualEnrollment && (
+                          <div className="text-xs font-bold text-stone-600">
+                            Dual Enrollment: {gpa.dualEnrollment}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
 
-          {/* 사이드바 - 고정 */}
-          <div className="lg:col-span-1">
-            <div className="sticky top-6 space-y-6">
-              <PopularAdmissions />
-              <PopularForum />
-              <PopularCrossAdmit />
+                  {gpa?.ap && gpa.ap.length > 0 && (
+                    <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-4 space-y-2">
+                      <div className="text-[11px] font-mono font-black text-stone-500">
+                        AP / IB / 심화 과목
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {gpa.ap.map((ap, i) => (
+                          <span
+                            key={i}
+                            className="rounded-md bg-white border border-stone-200 px-2 py-0.5 text-xs font-bold text-stone-800"
+                          >
+                            {ap}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {scholarshipEntry && (
+                    <div className="rounded-xl border border-lime-300 bg-lime-50 p-4 space-y-1">
+                      <div className="text-[11px] font-mono font-black text-lime-800">
+                        SCHOLARSHIP / 장학 · 재정보조
+                      </div>
+                      <div className="text-base font-black text-lime-950">
+                        {scholarshipEntry}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Extracurriculars / Activities */}
+              {activities.length > 0 && (
+                <div className="space-y-2">
+                  <h3 className="text-xs font-mono font-black text-stone-500">
+                    EXTRACURRICULARS & HIGHLIGHTS / 주요 활동 · 특기
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {activities.map((item, i) => (
+                      <span
+                        key={i}
+                        className="rounded-lg bg-stone-100 border border-stone-200 px-3 py-1.5 text-xs sm:text-sm font-semibold text-stone-800 leading-snug"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Full Review & Reason for Choosing */}
+              {review && (
+                <div className="space-y-2">
+                  <h3 className="text-xs font-mono font-black text-stone-500">
+                    SELECTION REASON & REVIEW / 후기 및 학교 선택 이유
+                  </h3>
+                  <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-5 text-sm sm:text-base font-medium text-stone-800 leading-relaxed whitespace-pre-line">
+                    {review}
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
+          </section>
+
+          {/* Comments */}
+          <AdmissionComments admissionId={record.id} comments={comments} />
         </div>
+
+        {/* SIDEBAR (4 cols) */}
+        <aside className="lg:col-span-4 space-y-5">
+          {/* 1. Direct VS Matchup Shortcuts from this student's co-admits */}
+          {coAdmittedSchools.length > 0 && offerSchools[0].slug && (
+            <section className="nb-box bg-white overflow-hidden">
+              <div className="bg-[#18181B] text-[#FDE047] px-4 py-3 flex items-center gap-2 text-xs font-black">
+                <BarChart3 className="w-4 h-4" />
+                <span>이 합격자의 동시합격 VS 통계</span>
+              </div>
+              <div className="divide-y divide-stone-100">
+                {coAdmittedSchools
+                  .filter((s) => Boolean(s.slug))
+                  .map((other) => (
+                    <div key={other.slug} className="p-3.5 space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <UniversityEmblem
+                            shortName={offerSchools[0].shortName}
+                            color={offerSchools[0].color}
+                            logoUrl={offerSchools[0].logoUrl}
+                            size="sm"
+                          />
+                          <span className="text-[10px] font-black text-stone-400">vs</span>
+                          <UniversityEmblem
+                            shortName={other.shortName}
+                            color={other.color}
+                            logoUrl={other.logoUrl}
+                            size="sm"
+                          />
+                          <span className="text-xs font-black text-[#111111] truncate ml-1">
+                            {offerSchools[0].shortName} vs {other.shortName}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <Link
+                          href={`/vs/${encodeURIComponent(
+                            offerSchools[0].slug!
+                          )}-vs-${encodeURIComponent(other.slug!)}`}
+                          className="flex-1 text-center rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] py-1.5 text-[11px] font-black text-[#111111]"
+                        >
+                          VS 통계 보기
+                        </Link>
+                        <Link
+                          href={`/raw?left=${encodeURIComponent(
+                            offerSchools[0].slug!
+                          )}&right=${encodeURIComponent(other.slug!)}`}
+                          className="flex-1 text-center rounded-lg border border-stone-300 bg-white hover:bg-stone-100 py-1.5 text-[11px] font-bold text-stone-700"
+                        >
+                          로우 데이터 쫙 보기
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            </section>
+          )}
+
+          {/* 2. Same-University Real Admissions */}
+          {relatedRecords.length > 0 && (
+            <section className="nb-box bg-white overflow-hidden">
+              <div className="px-4 py-3 bg-[#FAFAF9] border-b border-stone-200 flex items-center justify-between">
+                <h2 className="text-xs font-black text-[#111111] flex items-center gap-1.5">
+                  <Database className="w-3.5 h-3.5" />
+                  <span>{offerSchools[0].shortName} 다른 실제 합격 기록</span>
+                </h2>
+                {offerSchools[0].slug && (
+                  <Link
+                    href={`/raw?left=${encodeURIComponent(offerSchools[0].slug)}`}
+                    className="text-[11px] font-black text-stone-500 hover:text-[#111111]"
+                  >
+                    전체 →
+                  </Link>
+                )}
+              </div>
+              <div className="divide-y divide-stone-100">
+                {relatedRecords.map(({ rec, uni, offers }) => (
+                  <Link
+                    key={rec.id}
+                    href={`/admissions/${encodeURIComponent(rec.id)}`}
+                    className="flex items-start gap-2.5 p-3.5 hover:bg-stone-50 transition"
+                  >
+                    <UniversityEmblem
+                      shortName={uni?.shortName || rec.university.slice(0, 6)}
+                      color={uni?.color || "#18181B"}
+                      logoUrl={uni?.logoUrl}
+                      size="sm"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-xs font-black text-[#111111] truncate">
+                          {rec.major}
+                        </span>
+                        <span className="text-[10px] font-black tabular text-stone-500 shrink-0">
+                          {rec.year}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1 mt-1">
+                        {offers >= 2 && (
+                          <span className="rounded bg-[#FDE047] border border-[#18181B] px-1.5 py-0.2 text-[10px] font-black text-[#111111]">
+                            {offers}관왕
+                          </span>
+                        )}
+                        <span className="rounded bg-stone-100 px-1.5 py-0.2 text-[10px] font-bold text-stone-600">
+                          {rec.admissionType || "일반"}
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 3. Contribute CTA */}
+          <section className="nb-box bg-[#18181B] text-white p-5 space-y-3">
+            <div className="text-sm font-black text-[#FDE047]">
+              나도 복수합격 로고 트로피 보드 만들기
+            </div>
+            <p className="text-xs text-stone-300 leading-relaxed">
+              합격한 대학들과 최종 등록 대학을 익명으로 남기면 모든 대학 로고가 모인 나만의 합격 기록 페이지와 통계 카드가 자동 생성됩니다.
+            </p>
+            <Link
+              href="/crossadmit/register"
+              className="block text-center rounded-xl bg-[#A3E635] text-[#111111] py-2.5 text-xs font-black"
+            >
+              내 합격 기록 남기기 →
+            </Link>
+          </section>
+        </aside>
       </div>
     </main>
-  );
-}
-
-// 관련 합격자 추천 컴포넌트
-function RelatedAdmissions({ 
-  currentRecord, 
-  allRecords 
-}: { 
-  currentRecord: AdmissionRecord; 
-  allRecords: AdmissionRecord[] 
-}) {
-  // 같은 대학 또는 같은 전공의 다른 합격자 찾기
-  const related = allRecords
-    .filter(
-      (r) =>
-        r.id !== currentRecord.id &&
-        (r.university === currentRecord.university || r.major === currentRecord.major)
-    )
-    .slice(0, 5);
-
-  if (related.length === 0) return null;
-
-  return (
-    <div className="bg-white rounded-lg shadow-sm border border-sage-200 p-6">
-      <h2 className="text-xl font-serif text-sage-800 mb-4">관련 합격자</h2>
-      <div className="space-y-3">
-        {related.map((r) => (
-          <Link
-            key={r.id}
-            href={`/admissions/${r.id}`}
-            className="block p-3 border border-sage-200 rounded-lg hover:border-tea-300 hover:bg-tea-50 transition-colors"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="font-medium text-sage-800">{r.university}</p>
-                <p className="text-sm text-sage-600">{r.major}</p>
-              </div>
-              <div className="text-right">
-                <span
-                  className={`px-2 py-1 text-xs font-medium rounded-full ${
-                    r.status === "합격"
-                      ? "bg-tea-100 text-tea-800"
-                      : "bg-sage-100 text-sage-800"
-                  }`}
-                >
-                  {r.status}
-                </span>
-                <p className="text-xs text-sage-500 mt-1">{r.year}년</p>
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </div>
   );
 }

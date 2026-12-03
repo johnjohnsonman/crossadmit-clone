@@ -3,6 +3,29 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import SchoolRawDbPanel from "@/components/SchoolRawDbPanel";
+
+const LEGACY_TO_SLUG: Record<string, string> = {
+  "seoul-national": "snu",
+  yonsei: "yonsei",
+  korea: "korea",
+  sungkunkwan: "skku",
+  chungang: "cau",
+  hanyang: "hanyang",
+  "seoul-city": "uos",
+  konkuk: "konkuk",
+  hongik: "hongik",
+  kyunghee: "khu",
+  ewha: "ewha",
+  dongguk: "dongguk",
+  pusan: "pnu",
+  stanford: "stanford",
+  harvard: "harvard",
+  mit: "mit",
+  berkeley: "uc-berkeley",
+  ucla: "ucla",
+  columbia: "columbia",
+};
 
 const UNIVERSITY_INFO: Record<string, { name: string; nameEn: string }> = {
   "seoul-national": { name: "서울대학교", nameEn: "Seoul National University" },
@@ -117,7 +140,15 @@ export default function FreeBoardPage() {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 space-y-6">
+        <SchoolRawDbPanel
+          schoolSlug={LEGACY_TO_SLUG[universityId] || universityId}
+          schoolName={university.name}
+          schoolShortName={university.name.replace(/대학교.*$/, "대")}
+          schoolColor="#18181B"
+          initialRows={8}
+        />
+
         {/* 정렬 옵션 */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
           <div className="flex items-center gap-4">

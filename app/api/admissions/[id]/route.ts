@@ -1,42 +1,21 @@
 import { NextResponse } from "next/server";
 import { AdmissionRecord, Comment } from "@/lib/types";
-import fs from "fs";
-import path from "path";
+import { getAdmissionRecords, saveAdmissionRecords } from "@/lib/dataStore";
 
 function loadAdmissionData(): AdmissionRecord[] {
-  try {
-    const dataDir = path.join(process.cwd(), "data");
-    const latestPath = path.join(dataDir, "all-admissions.json");
-    
-    if (fs.existsSync(latestPath)) {
-      const data = fs.readFileSync(latestPath, "utf-8");
-      const records: AdmissionRecord[] = JSON.parse(data);
-      return records.map((record) => ({
-        ...record,
-        createdAt: new Date(record.createdAt),
-        comments: record.comments?.map((c) => ({
-          ...c,
-          createdAt: new Date(c.createdAt),
-        })) || [],
-      }));
-    }
-  } catch (error) {
-    console.error("Error loading admission data:", error);
-  }
-  return [];
+  return getAdmissionRecords().map((record) => ({
+    ...record,
+    createdAt: new Date(record.createdAt),
+    comments:
+      record.comments?.map((c) => ({
+        ...c,
+        createdAt: new Date(c.createdAt),
+      })) || [],
+  }));
 }
 
 function saveAdmissionData(records: AdmissionRecord[]): void {
-  try {
-    const dataDir = path.join(process.cwd(), "data");
-    if (!fs.existsSync(dataDir)) {
-      fs.mkdirSync(dataDir, { recursive: true });
-    }
-    const latestPath = path.join(dataDir, "all-admissions.json");
-    fs.writeFileSync(latestPath, JSON.stringify(records, null, 2));
-  } catch (error) {
-    console.error("Error saving admission data:", error);
-  }
+  saveAdmissionRecords(records);
 }
 
 export async function GET(

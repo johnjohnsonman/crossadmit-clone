@@ -1,0 +1,125 @@
+"use client";
+
+import React, { createContext, useContext, useState, useEffect } from "react";
+import type { Lang } from "@/lib/types";
+import { I18N, type UIStrings } from "@/lib/i18n";
+
+export interface VerifiedUniversitySession {
+  slug: string | null;
+  name: string;
+  shortName: string;
+  domain: string;
+  token: string;
+  verifiedAt: string;
+}
+
+interface AppContextValue {
+  lang: Lang;
+  setLang: (lang: Lang) => void;
+  verifiedOnly: boolean;
+  setVerifiedOnly: (v: boolean) => void;
+  toggleVerifiedOnly: () => void;
+  verifiedUniversity: VerifiedUniversitySession | null;
+  setVerifiedUniversity: (session: VerifiedUniversitySession) => void;
+  clearVerifiedUniversity: () => void;
+  t: UIStrings;
+}
+
+const AppContext = createContext<AppContextValue | null>(null);
+
+export function AppProvider({
+  children,
+  initialLang = "ko",
+}: {
+  children: React.ReactNode;
+  initialLang?: Lang;
+}) {
+  const [lang, setLangState] = useState<Lang>(initialLang);
+  const [verifiedOnly, setVerifiedOnly] = useState<boolean>(false);
+  const [verifiedUniversity, setVerifiedUniversityState] =
+    useState<VerifiedUniversitySession | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("crossadmit_lang") as Lang | null;
+      if (saved && ["ko", "en", "zh", "ja"].includes(saved) && initialLang === "ko") {
+        setLangState(saved);
+      }
+      const savedVerify = window.localStorage.getItem("crossadmit_verified_uni");
+      if (savedVerify) {
+        const parsed = JSON.parse(savedVerify) as VerifiedUniversitySession;
+        if (parsed && parsed.domain && parsed.token) {
+          setVerifiedUniversityState(parsed);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [initialLang]);
+
+  const setLang = (next: Lang) => {
+    setLangState(next);
+    try {
+      window.localStorage.setItem("crossadmit_lang", next);
+      document.documentElement.lang = next;
+    } catch {
+      // ignore
+    }
+  };
+
+  const setVerifiedUniversity = (session: VerifiedUniversitySession) => {
+    setVerifiedUniversityState(session);
+    try {
+      window.localStorage.setItem("crossadmit_verified_uni", JSON.stringify(session));
+    } catch {
+      // ignore
+    }
+  };
+
+  const clearVerifiedUniversity = () => {
+    setVerifiedUniversityState(null);
+    try {
+      window.localStorage.removeItem("crossadmit_verified_uni");
+    } catch {
+      // ignore
+    }
+  };
+
+  const toggleVerifiedOnly = () => setVerifiedOnly((v) => !v);
+
+  return (
+    <AppContext.Provider
+      value={{
+        lang,
+        setLang,
+        verifiedOnly,
+        setVerifiedOnly,
+        toggleVerifiedOnly,
+        verifiedUniversity,
+        setVerifiedUniversity,
+        clearVerifiedUniversity,
+        t: I18N[lang],
+      }}
+    >
+      {children}
+    </AppContext.Provider>
+  );
+}
+
+export function useApp() {
+  const ctx = useContext(AppContext);
+  if (!ctx) {
+    return {
+      lang: "ko" as Lang,
+      setLang: () => {},
+      verifiedOnly: false,
+      setVerifiedOnly: () => {},
+      toggleVerifiedOnly: () => {},
+      verifiedUniversity: null,
+      setVerifiedUniversity: () => {},
+      clearVerifiedUniversity: () => {},
+      t: I18N.ko,
+    };
+  }
+  return ctx;
+}

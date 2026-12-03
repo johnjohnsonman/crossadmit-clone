@@ -1,550 +1,605 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ALL_KOREAN_UNIVERSITIES } from "@/lib/koreanUniversities";
-import { UNIQUE_MAJORS } from "@/lib/majors";
+import { Search, CheckCircle2, ArrowRight, ArrowLeft } from "lucide-react";
+import { useApp } from "@/components/AppContext";
+import { pickText } from "@/lib/i18n";
+import type { UniversityMajor, WorldRegion } from "@/lib/types";
 
-// 외국 대학 목록
-const FOREIGN_UNIVERSITIES = [
-  // 미국 대학
-  "Stanford University",
-  "Harvard University",
-  "MIT",
-  "UC Berkeley",
-  "UCLA",
-  "University of Southern California",
-  "Columbia University",
-  "Yale University",
-  "Princeton University",
-  "New York University",
-  "University of Pennsylvania",
-  "Cornell University",
-  "University of Chicago",
-  "Duke University",
-  "Northwestern University",
-  "Johns Hopkins University",
-  "Carnegie Mellon University",
-  "University of Michigan",
-  "University of Virginia",
-  "University of North Carolina",
-  "University of California, San Diego",
-  "University of California, Davis",
-  "University of California, Irvine",
-  "University of Washington",
-  "University of Texas at Austin",
-  "University of Wisconsin-Madison",
-  "Boston University",
-  "University of Illinois",
-  "Purdue University",
-  "Penn State University",
-  "Ohio State University",
-  "University of Georgia",
-  "University of Florida",
-  "University of Maryland",
-  "Rutgers University",
-  "University of California, Santa Barbara",
-  "University of California, Santa Cruz",
-  "University of California, Riverside",
-  "Indiana University",
-  "University of Minnesota",
-  "Michigan State University",
-  "Arizona State University",
-  "University of Arizona",
-  "University of Colorado",
-  "University of Utah",
-  "University of Oregon",
-  "Oregon State University",
-  "University of California, Merced",
-  "University of California, San Francisco",
-  
-  // 영국 대학
-  "University of Oxford",
-  "University of Cambridge",
-  "Imperial College London",
-  "London School of Economics",
-  "University College London",
-  "King's College London",
-  "University of Edinburgh",
-  "University of Manchester",
-  "University of Bristol",
-  "University of Warwick",
-  
-  // 캐나다 대학
-  "University of Toronto",
-  "University of British Columbia",
-  "McGill University",
-  "University of Alberta",
-  "McMaster University",
-  "University of Waterloo",
-  "Western University",
-  "Queen's University",
-  "University of Calgary",
-  "Simon Fraser University",
-  
-  // 호주 대학
-  "University of Melbourne",
-  "Australian National University",
-  "University of Sydney",
-  "University of New South Wales",
-  "University of Queensland",
-  "Monash University",
-  "University of Western Australia",
-  "University of Adelaide",
-  
-  // 일본 대학
-  "도쿄대학교",
-  "교토대학교",
-  "오사카대학교",
-  "도호쿠대학교",
-  "나고야대학교",
-  "큐슈대학교",
-  "홋카이도대학교",
-  "와세다대학교",
-  "게이오대학교",
-  
-  // 중국 대학
-  "베이징대학교",
-  "칭화대학교",
-  "푸단대학교",
-  "상하이교통대학교",
-  "저장대학교",
-  "난징대학교",
-  "중국과학기술대학교",
-  "시안교통대학교",
-  "하얼빈공업대학교",
-  
-  // 기타 아시아 대학
-  "싱가포르국립대학교",
-  "난양공과대학교",
-  "홍콩대학교",
-  "홍콩중문대학교",
-  "홍콩과기대학교",
-  "국립타이완대학교",
-  "국립청화대학교",
-  "국립성공대학교",
-];
+interface RegisterUni {
+  slug: string;
+  name: { ko: string; en: string; zh: string; ja: string };
+  shortName: string;
+  country: string;
+  region: WorldRegion;
+  city: string;
+  color: string;
+  majors: UniversityMajor[];
+}
 
-const UNIVERSITIES = [
-  ...ALL_KOREAN_UNIVERSITIES,
-  ...FOREIGN_UNIVERSITIES,
-];
+function RegisterFlowInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { lang, verifiedUniversity, t } = useApp();
 
-export default function RegisterPage() {
-  const [admittedUniversities, setAdmittedUniversities] = useState<string[]>([]);
-  const [admittedMajors, setAdmittedMajors] = useState<Record<string, string>>({}); // 학교별 학과
-  const [registeredUniversity, setRegisteredUniversity] = useState<string>("");
-  const [registeredMajor, setRegisteredMajor] = useState<string>(""); // 등록한 학과
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [searchTerm, setSearchTerm] = useState<string>("");
-  const [majorSearchTerm, setMajorSearchTerm] = useState<string>("");
-  const [selectedUniversityForMajor, setSelectedUniversityForMajor] = useState<string>(""); // 학과 선택 중인 대학
+  const [universities, setUniversities] = useState<RegisterUni[]>([]);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [regionFilter, setRegionFilter] = useState<string>("ALL");
+  const [search, setSearch] = useState<string>("");
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(["snu", "yonsei"]);
+  const [selectedMajors, setSelectedMajors] = useState<Record<string, string>>({
+    snu: "컴퓨터공학부",
+    yonsei: "경영학과",
+  });
+  const [enrolledSlug, setEnrolledSlug] = useState<string>("snu");
+  const [reasonTags, setReasonTags] = useState<string[]>([]);
+  const [quote, setQuote] = useState<string>("");
+  const [verified, setVerified] = useState<boolean>(true);
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string>("");
 
-  const handleAddUniversity = (university: string) => {
-    if (!admittedUniversities.includes(university) && admittedUniversities.length < 10) {
-      setAdmittedUniversities([...admittedUniversities, university]);
-    }
-  };
+  useEffect(() => {
+    const load = async () => {
+      const res = await fetch("/api/universities?compact=true");
+      const data = await res.json();
+      if (data.success && Array.isArray(data.universities)) {
+        const list: RegisterUni[] = data.universities;
+        setUniversities(list);
 
-  const handleRemoveUniversity = (university: string) => {
-    setAdmittedUniversities(admittedUniversities.filter((u) => u !== university));
-    const newMajors = { ...admittedMajors };
-    delete newMajors[university];
-    setAdmittedMajors(newMajors);
-    if (registeredUniversity === university) {
-      setRegisteredUniversity("");
-      setRegisteredMajor("");
-    }
-    if (selectedUniversityForMajor === university) {
-      setSelectedUniversityForMajor("");
-    }
-  };
+        const leftParam = searchParams.get("left");
+        const rightParam = searchParams.get("right");
+        if (leftParam && rightParam) {
+          const l = list.find((u) => u.slug === leftParam);
+          const r = list.find((u) => u.slug === rightParam);
+          if (l && r) {
+            setSelectedSlugs([l.slug, r.slug]);
+            setSelectedMajors({
+              [l.slug]: l.majors[0]?.name || "전공",
+              [r.slug]: r.majors[0]?.name || "전공",
+            });
+            setEnrolledSlug(l.slug);
+            setStep(2);
+          }
+        }
+      }
+    };
+    load();
+  }, [searchParams]);
 
-  const handleSetMajor = (university: string, major: string) => {
-    setAdmittedMajors({
-      ...admittedMajors,
-      [university]: major,
+  const uniMap = useMemo(() => new Map(universities.map((u) => [u.slug, u])), [universities]);
+
+  const selectedList = useMemo(
+    () => selectedSlugs.map((s) => uniMap.get(s)).filter(Boolean) as RegisterUni[],
+    [selectedSlugs, uniMap]
+  );
+
+  const filteredCatalog = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return universities.filter((u) => {
+      if (regionFilter !== "ALL" && u.region !== regionFilter) return false;
+      if (!q) return true;
+      return (
+        u.name.ko.toLowerCase().includes(q) ||
+        u.name.en.toLowerCase().includes(q) ||
+        u.name.zh.toLowerCase().includes(q) ||
+        u.name.ja.toLowerCase().includes(q) ||
+        u.shortName.toLowerCase().includes(q) ||
+        u.country.toLowerCase().includes(q)
+      );
     });
-    setSelectedUniversityForMajor("");
-    setMajorSearchTerm("");
-  };
+  }, [universities, regionFilter, search]);
 
-  const handleRemoveMajor = (university: string) => {
-    const newMajors = { ...admittedMajors };
-    delete newMajors[university];
-    setAdmittedMajors(newMajors);
-    if (registeredUniversity === university && registeredMajor === admittedMajors[university]) {
-      setRegisteredMajor("");
+  const toggleUniversity = (u: RegisterUni) => {
+    setErrorMsg("");
+    if (selectedSlugs.includes(u.slug)) {
+      const next = selectedSlugs.filter((s) => s !== u.slug);
+      setSelectedSlugs(next);
+      if (enrolledSlug === u.slug) {
+        setEnrolledSlug(next[0] || "");
+      }
+    } else {
+      if (selectedSlugs.length >= 6) {
+        setErrorMsg("최대 6개 대학까지 선택할 수 있습니다.");
+        return;
+      }
+      setSelectedSlugs([...selectedSlugs, u.slug]);
+      if (!selectedMajors[u.slug]) {
+        setSelectedMajors((prev) => ({
+          ...prev,
+          [u.slug]: u.majors[0]?.name || "전공",
+        }));
+      }
+      if (!enrolledSlug) setEnrolledSlug(u.slug);
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (admittedUniversities.length < 2) {
-      alert("최소 2개 이상의 대학에 합격해야 합니다.");
+  const applyPreset = (slugs: string[], enrolled: string, majors: Record<string, string>) => {
+    setSelectedSlugs(slugs);
+    setEnrolledSlug(enrolled);
+    setSelectedMajors(majors);
+    setErrorMsg("");
+  };
+
+  const toggleReason = (chip: string) => {
+    setReasonTags((prev) =>
+      prev.includes(chip) ? prev.filter((c) => c !== chip) : prev.length < 3 ? [...prev, chip] : prev
+    );
+  };
+
+  const handleSubmit = async () => {
+    if (selectedList.length < 2) {
+      setErrorMsg("최소 2개 이상의 합격 대학을 선택해 주세요.");
+      setStep(1);
       return;
     }
-
-    if (!registeredUniversity) {
-      alert("등록한 대학을 선택해주세요.");
-      return;
-    }
-
-    setIsSubmitting(true);
+    const enrolledUni = uniMap.get(enrolledSlug) || selectedList[0];
+    setSubmitting(true);
+    setErrorMsg("");
 
     try {
-      const response = await fetch("/api/crossadmit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          admittedUniversities,
-          registeredUniversity,
-          admittedMajors: admittedMajors,
-          registeredMajor: registeredMajor,
-        }),
+      const admittedUniversities = selectedList.map((u) => u.name.ko);
+      const admittedMajors: Record<string, string> = {};
+      selectedList.forEach((u) => {
+        admittedMajors[u.name.ko] = selectedMajors[u.slug] || u.majors[0]?.name || "전공";
       });
 
-      if (response.ok) {
-        setIsSuccess(true);
-        setTimeout(() => {
-          window.location.href = "/crossadmit";
-        }, 2000);
+      const res = await fetch("/api/crossadmit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          admittedUniversities,
+          registeredUniversity: enrolledUni.name.ko,
+          admittedSlugs: selectedList.map((u) => u.slug),
+          registeredSlug: enrolledUni.slug,
+          admittedMajors,
+          registeredMajor: admittedMajors[enrolledUni.name.ko],
+          reasonTags,
+          quote: quote.trim() || `${enrolledUni.name.ko} 전공 커리큘럼과 진로 방향을 고려해 최종 등록했습니다.`,
+          verified,
+          year: 2027,
+        }),
+      });
+      const json = await res.json();
+      if (json.success && json.id) {
+        router.push(`/card/${encodeURIComponent(json.id)}?new=1`);
       } else {
-        alert("등록에 실패했습니다. 다시 시도해주세요.");
+        setErrorMsg(json.error || "저장에 실패했습니다. 다시 시도해 주세요.");
       }
-    } catch (error) {
-      console.error("Error submitting:", error);
-      alert("등록에 실패했습니다. 다시 시도해주세요.");
+    } catch {
+      setErrorMsg("네트워크 오류가 발생했습니다. 다시 시도해 주세요.");
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
   };
 
-  if (isSuccess) {
-    return (
-      <main className="min-h-screen bg-[#f5f3f0] flex items-center justify-center">
-        <div className="bg-white rounded-lg shadow-lg border border-gray-200 p-12 text-center max-w-md">
-          <div className="text-6xl mb-4">✅</div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">등록 완료!</h2>
-          <p className="text-gray-600 mb-6">
-            크로스어드밋 통계에 반영되었습니다.
-          </p>
-          <p className="text-sm text-gray-500">잠시 후 메인 페이지로 이동합니다...</p>
-        </div>
-      </main>
-    );
-  }
-
   return (
-    <main className="min-h-screen bg-[#f5f3f0]">
-      <div className="container mx-auto px-4 py-6 md:py-12">
-        <div className="max-w-2xl mx-auto">
-          {/* 헤더 */}
-          <div className="mb-6 md:mb-8">
-            <Link
-              href="/crossadmit"
-              className="text-blue-600 hover:text-blue-700 text-xs md:text-sm mb-3 md:mb-4 inline-block"
-            >
-              ← 크로스어드밋으로 돌아가기
-            </Link>
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
-              내 학교 등록 인증하기
-            </h1>
-            <p className="text-sm md:text-base text-gray-600">
-              어디 어디 합격했고 어디 등록했는지 간단하게 등록하세요
-            </p>
-          </div>
+    <main className="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+      {/* Header Banner */}
+      <div className="nb-box bg-[#FDE047] p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span className="bg-[#111111] text-[#A3E635] px-2 py-0.5 text-xs font-black">
+            {t.contribBadge}
+          </span>
+          <h1 className="text-2xl font-black mt-1">복수합격 선택 기록하기</h1>
+          <p className="text-xs font-bold text-[#111111]/80 mt-0.5">
+            약 15초 만에 2027 입시 통계에 기여하고 깔끔한 개인 입시 기록 카드를 받으세요.
+          </p>
+        </div>
 
-          <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 md:p-8">
-            {/* 합격한 대학들 */}
-            <div className="mb-6 md:mb-8">
-              <label className="block text-base md:text-lg font-semibold text-gray-900 mb-3 md:mb-4">
-                1. 합격한 대학을 모두 선택하세요 (최소 2개)
-              </label>
-              
-              {/* 선택된 대학들 */}
-              {admittedUniversities.length > 0 && (
-                <div className="mb-4 p-3 md:p-4 bg-blue-50 rounded-lg border border-blue-200">
-                  <div className="flex flex-wrap gap-2">
-                    {admittedUniversities.map((uni) => (
-                      <span
-                        key={uni}
-                        className="inline-flex items-center gap-1.5 md:gap-2 px-2.5 md:px-4 py-1.5 md:py-2 bg-blue-600 text-white rounded-full text-xs md:text-sm font-medium break-all"
-                      >
-                        <span className="max-w-[200px] md:max-w-none truncate">{uni}</span>
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveUniversity(uni)}
-                          className="hover:bg-blue-700 rounded-full p-0.5 flex-shrink-0"
-                          aria-label="제거"
-                        >
-                          ×
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* 대학 검색 및 선택 */}
-              <div className="space-y-2">
-                <input
-                  type="text"
-                  placeholder="대학명 검색..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-3 md:px-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 bg-white text-sm md:text-base"
-                />
-                <select
-                  onChange={(e) => {
-                    if (e.target.value) {
-                      handleAddUniversity(e.target.value);
-                      e.target.value = "";
-                      setSearchTerm("");
-                    }
-                  }}
-                  className="w-full px-3 md:px-4 py-2.5 md:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 bg-white text-sm md:text-base"
-                  size={searchTerm ? (typeof window !== 'undefined' && window.innerWidth < 768 ? 6 : 8) : 1}
-                >
-                  <option value="">대학 선택하기...</option>
-                  {UNIVERSITIES
-                    .filter((u) => !admittedUniversities.includes(u))
-                    .filter((u) => 
-                      searchTerm === "" || 
-                      u.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                      u.includes(searchTerm)
-                    )
-                    .map((uni) => (
-                      <option key={uni} value={uni}>
-                        {uni}
-                      </option>
-                    ))}
-                </select>
-                {searchTerm && (
-                  <p className="text-xs text-gray-500">
-                    {UNIVERSITIES.filter((u) => 
-                      !admittedUniversities.includes(u) &&
-                      (u.toLowerCase().includes(searchTerm.toLowerCase()) || u.includes(searchTerm))
-                    ).length}개 대학이 검색되었습니다
-                  </p>
-                )}
-              </div>
-              <p className="text-sm text-gray-500 mt-2">
-                {admittedUniversities.length}개 선택됨
-              </p>
-            </div>
-
-            {/* 합격한 대학별 학과 선택 (선택사항) */}
-            {admittedUniversities.length > 0 && (
-              <div className="mb-6 md:mb-8">
-                <label className="block text-base md:text-lg font-semibold text-gray-900 mb-3 md:mb-4">
-                  2. 합격한 대학별 학과 선택 (선택사항)
-                </label>
-                <div className="space-y-3 md:space-y-4">
-                  {admittedUniversities.map((uni) => (
-                    <div key={uni} className="bg-gray-50 rounded-lg p-3 md:p-4 border border-gray-200">
-                      <div className="flex items-center justify-between mb-2 md:mb-3 flex-wrap gap-2">
-                        <span className="font-medium text-gray-900 text-sm md:text-base break-words flex-1 min-w-0">{uni}</span>
-                        {admittedMajors[uni] && (
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveMajor(uni)}
-                            className="text-xs text-red-600 hover:text-red-700 flex-shrink-0"
-                          >
-                            학과 제거
-                          </button>
-                        )}
-                      </div>
-                      {admittedMajors[uni] ? (
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="px-2.5 md:px-3 py-1 md:py-1.5 bg-blue-100 text-blue-800 rounded-full text-xs md:text-sm font-medium break-all">
-                            {admittedMajors[uni]}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedUniversityForMajor(uni)}
-                            className="text-xs text-blue-600 hover:text-blue-700 flex-shrink-0"
-                          >
-                            변경
-                          </button>
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedUniversityForMajor(uni)}
-                          className="w-full px-3 md:px-4 py-2 border border-gray-300 rounded-lg text-xs md:text-sm text-gray-600 hover:bg-gray-100 transition-colors"
-                        >
-                          + 학과 선택하기
-                        </button>
-                      )}
-                      {selectedUniversityForMajor === uni && (
-                        <div className="mt-3 space-y-2">
-                          <input
-                            type="text"
-                            placeholder="학과명 검색..."
-                            value={majorSearchTerm}
-                            onChange={(e) => setMajorSearchTerm(e.target.value)}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 bg-white text-sm"
-                            onClick={(e) => e.stopPropagation()}
-                          />
-                          <select
-                            onChange={(e) => {
-                              if (e.target.value) {
-                                handleSetMajor(uni, e.target.value);
-                                e.target.value = "";
-                              }
-                            }}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 bg-white text-sm"
-                            size={majorSearchTerm ? 6 : 1}
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <option value="">학과 선택하기...</option>
-                            {UNIQUE_MAJORS
-                              .filter((m) => 
-                                majorSearchTerm === "" || 
-                                m.toLowerCase().includes(majorSearchTerm.toLowerCase()) ||
-                                m.includes(majorSearchTerm)
-                              )
-                              .map((major) => (
-                                <option key={major} value={major}>
-                                  {major}
-                                </option>
-                              ))}
-                          </select>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedUniversityForMajor("");
-                              setMajorSearchTerm("");
-                            }}
-                            className="text-xs text-gray-500 hover:text-gray-700"
-                          >
-                            취소
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* 등록한 대학 */}
-            <div className="mb-6 md:mb-8">
-              <label className="block text-base md:text-lg font-semibold text-gray-900 mb-3 md:mb-4">
-                3. 실제로 등록한 대학을 선택하세요
-              </label>
-              
-              {admittedUniversities.length === 0 ? (
-                <p className="text-gray-500 text-sm mb-4">
-                  먼저 합격한 대학을 선택해주세요
-                </p>
-              ) : (
-                <div className="space-y-2">
-                  {admittedUniversities.map((uni) => (
-                    <div key={uni} className="space-y-2">
-                      <label
-                        className={`flex items-start md:items-center p-3 md:p-4 border-2 rounded-lg cursor-pointer transition-all ${
-                          registeredUniversity === uni
-                            ? "border-yellow-500 bg-yellow-50"
-                            : "border-gray-200 hover:border-gray-300"
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="registeredUniversity"
-                          value={uni}
-                          checked={registeredUniversity === uni}
-                          onChange={(e) => {
-                            setRegisteredUniversity(e.target.value);
-                            // 등록한 대학의 학과가 있으면 자동 선택
-                            if (admittedMajors[uni]) {
-                              setRegisteredMajor(admittedMajors[uni]);
-                            } else {
-                              setRegisteredMajor("");
-                            }
-                          }}
-                          className="mt-1 md:mt-0 mr-2 md:mr-3 w-4 h-4 md:w-5 md:h-5 text-yellow-500 focus:ring-yellow-500 flex-shrink-0"
-                        />
-                        <div className="flex-1 min-w-0">
-                          <span className="text-base md:text-lg font-medium text-gray-900 break-words">{uni}</span>
-                          {admittedMajors[uni] && (
-                            <span className="ml-1 md:ml-2 text-xs md:text-sm text-gray-600 block md:inline">({admittedMajors[uni]})</span>
-                          )}
-                        </div>
-                        {registeredUniversity === uni && (
-                          <span className="ml-2 text-yellow-600 font-semibold text-sm md:text-base flex-shrink-0">✓ 선택됨</span>
-                        )}
-                      </label>
-                      {registeredUniversity === uni && admittedMajors[uni] && (
-                        <div className="ml-6 md:ml-12 mb-2">
-                          <label className="block text-xs md:text-sm font-medium text-gray-700 mb-1">
-                            등록한 학과 (선택사항)
-                          </label>
-                          <select
-                            value={registeredMajor}
-                            onChange={(e) => setRegisteredMajor(e.target.value)}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 text-gray-900 bg-white text-xs md:text-sm"
-                          >
-                            <option value="">학과 선택 안함</option>
-                            <option value={admittedMajors[uni]}>{admittedMajors[uni]}</option>
-                            {UNIQUE_MAJORS
-                              .filter((m) => m !== admittedMajors[uni])
-                              .map((major) => (
-                                <option key={major} value={major}>
-                                  {major}
-                                </option>
-                              ))}
-                          </select>
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* 제출 버튼 */}
-            <div className="flex items-center justify-between pt-6 border-t border-gray-200">
-              <div className="text-sm text-gray-500">
-                {admittedUniversities.length >= 2 && registeredUniversity ? (
-                  <span className="text-green-600 font-medium">✓ 등록 가능</span>
-                ) : (
-                  <span>최소 2개 이상 합격하고 등록 대학을 선택해주세요</span>
-                )}
-              </div>
-              <button
-                type="submit"
-                disabled={
-                  isSubmitting ||
-                  admittedUniversities.length < 2 ||
-                  !registeredUniversity
+        <div className="flex gap-1.5">
+          {([1, 2, 3] as const).map((n) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => {
+                if (n > 1 && selectedSlugs.length < 2) {
+                  setErrorMsg("최소 2개 대학을 선택해 주세요.");
+                  return;
                 }
-                className={`px-8 py-3 rounded-lg font-semibold text-lg transition-colors ${
-                  isSubmitting ||
-                  admittedUniversities.length < 2 ||
-                  !registeredUniversity
-                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                    : "bg-yellow-500 hover:bg-yellow-600 text-white shadow-md"
-                }`}
-              >
-                {isSubmitting ? "등록 중..." : "등록하기"}
-              </button>
-            </div>
-          </form>
-
-          {/* 안내 */}
-          <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <p className="text-sm text-blue-800">
-              💡 <strong>팁:</strong> 여러 대학에 합격한 경우 모두 선택하면 더 정확한 통계에 기여할 수 있습니다.
-            </p>
-          </div>
+                setStep(n);
+              }}
+              className={`nb-btn px-3 py-1.5 text-xs font-black cursor-pointer ${
+                step === n ? "bg-[#111111] text-[#FDE047]" : "bg-white text-[#111111]"
+              }`}
+            >
+              STEP {n}
+            </button>
+          ))}
         </div>
       </div>
+
+      {/* Quick Presets */}
+      <div className="flex flex-wrap items-center gap-2 text-xs font-black">
+        <span className="text-stone-600">빠른 예시 선택:</span>
+        <button
+          type="button"
+          onClick={() =>
+            applyPreset(["snu", "knu", "kaist"], "snu", {
+              snu: "컴퓨터공학부",
+              knu: "의예과",
+              kaist: "전산학부",
+            })
+          }
+          className="nb-btn bg-white px-2.5 py-1 cursor-pointer"
+        >
+          서울대·의예·KAIST
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            applyPreset(["yonsei", "korea", "skku"], "yonsei", {
+              yonsei: "경영학과",
+              korea: "경영학과",
+              skku: "경영학과",
+            })
+          }
+          className="nb-btn bg-white px-2.5 py-1 cursor-pointer"
+        >
+          연세대·고려대·성균관대
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            applyPreset(["stanford", "harvard", "mit"], "stanford", {
+              stanford: "Computer Science",
+              harvard: "Economics",
+              mit: "EECS",
+            })
+          }
+          className="nb-btn bg-white px-2.5 py-1 cursor-pointer"
+        >
+          Stanford · Harvard · MIT
+        </button>
+      </div>
+
+      {errorMsg && (
+        <div className="nb-box-sm bg-[#FF4D8D] text-white px-4 py-2.5 text-xs font-black">
+          {errorMsg}
+        </div>
+      )}
+
+      {/* STEP 1: Select 2-6 Admitted Universities & Majors */}
+      {step === 1 && (
+        <section className="nb-box bg-white p-5 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-black">STEP 1. 합격한 대학과 학과를 선택해 주세요 (2~6개)</h2>
+              <p className="text-xs font-semibold text-stone-500">
+                전 세계 108개 수록 대학 중에서 검색해 담을 수 있습니다.
+              </p>
+            </div>
+            <span className="bg-[#A3E635] border-2 border-[#111111] px-3 py-1 text-xs font-black tabular">
+              선택됨 {selectedList.length} / 6
+            </span>
+          </div>
+
+          {/* Selected Slots with Major Selectors */}
+          <div className="bg-[#FFFBEB] border-[2.5px] border-dashed border-[#111111] p-4 space-y-2.5">
+            <div className="text-xs font-black">내 합격 대학 목록 ({selectedList.length})</div>
+            {selectedList.length === 0 ? (
+              <p className="text-xs text-stone-500 font-semibold">아래에서 2개 이상 대학을 선택해 주세요.</p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {selectedList.map((u) => (
+                  <div
+                    key={u.slug}
+                    className="bg-white border-2 border-[#111111] p-2.5 flex flex-col gap-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-black truncate">{pickText(u.name, lang)}</span>
+                      <button
+                        type="button"
+                        onClick={() => toggleUniversity(u)}
+                        className="bg-[#111111] text-white w-5 h-5 text-[11px] font-black cursor-pointer shrink-0"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                    <select
+                      value={selectedMajors[u.slug] || u.majors[0]?.name || ""}
+                      onChange={(e) =>
+                        setSelectedMajors((prev) => ({ ...prev, [u.slug]: e.target.value }))
+                      }
+                      className="border border-[#111111] bg-[#FFFBEB] px-2 py-1 text-xs font-bold"
+                    >
+                      {u.majors.map((m) => (
+                        <option key={m.name} value={m.name}>
+                          {lang === "ko" ? m.name : m.nameEn}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Search & Region Filter */}
+          <div className="space-y-3">
+            <div className="flex flex-col sm:flex-row gap-2">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-500" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="대학명, 약칭, 국가 검색 (예: 서울대, Stanford, Oxford, 도쿄대)..."
+                  className="w-full border-[2.5px] border-[#111111] bg-[#FFFBEB] pl-9 pr-3 py-2 text-xs font-bold"
+                />
+              </div>
+              <select
+                value={regionFilter}
+                onChange={(e) => setRegionFilter(e.target.value)}
+                className="border-[2.5px] border-[#111111] bg-white px-3 py-2 text-xs font-black"
+              >
+                <option value="ALL">전 세계 (108)</option>
+                <option value="KR">🇰🇷 한국</option>
+                <option value="US">🇺🇸 미국</option>
+                <option value="UK">🇬🇧 영국</option>
+                <option value="JP">🇯🇵 일본</option>
+                <option value="CN">🇨🇳 중국</option>
+                <option value="ASIA">🇸🇬🇭🇰 아시아</option>
+                <option value="CA">🇨🇦 캐나다</option>
+                <option value="AU">🇦🇺 호주</option>
+                <option value="EU">🇪🇺 유럽</option>
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-72 overflow-y-auto pr-1">
+              {filteredCatalog.map((u) => {
+                const added = selectedSlugs.includes(u.slug);
+                return (
+                  <button
+                    key={u.slug}
+                    type="button"
+                    onClick={() => toggleUniversity(u)}
+                    className={`border-2 border-[#111111] p-2.5 text-left transition cursor-pointer ${
+                      added ? "bg-[#FDE047] shadow-[3px_3px_0_#111]" : "bg-white hover:bg-stone-100"
+                    }`}
+                  >
+                    <div className="flex justify-between text-[11px] font-black">
+                      <span>{u.region}</span>
+                      <span>{added ? "✓ 선택됨" : "+ 추가"}</span>
+                    </div>
+                    <div className="text-xs font-black mt-0.5 truncate">{pickText(u.name, lang)}</div>
+                    <div className="text-[11px] font-semibold text-stone-500 truncate">{u.city}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => {
+                if (selectedList.length < 2) {
+                  setErrorMsg("최소 2개 이상의 합격 대학을 선택해 주세요.");
+                  return;
+                }
+                if (!selectedSlugs.includes(enrolledSlug)) {
+                  setEnrolledSlug(selectedSlugs[0]);
+                }
+                setStep(2);
+              }}
+              className="nb-btn bg-[#111111] text-[#FDE047] px-6 py-3 text-sm font-black inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>다음: 최종 등록 대학 선택</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </section>
+      )}
+
+      {/* STEP 2: Pick Enrolled University */}
+      {step === 2 && (
+        <section className="nb-box bg-white p-5 space-y-5">
+          <div>
+            <h2 className="text-lg font-black">STEP 2. 최종 등록한 대학 1곳을 선택해 주세요</h2>
+            <p className="text-xs font-semibold text-stone-600 mt-0.5">
+              선택하지 않은 나머지 대학은 &apos;동시 합격(미등록)&apos;으로 차분하게 함께 통계에 반영됩니다.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {selectedList.map((u) => {
+              const isPicked = u.slug === enrolledSlug;
+              return (
+                <button
+                  key={u.slug}
+                  type="button"
+                  onClick={() => setEnrolledSlug(u.slug)}
+                  className={`border-[3px] border-[#111111] p-4 text-left transition cursor-pointer ${
+                    isPicked
+                      ? "bg-[#A3E635] shadow-[5px_5px_0_#111]"
+                      : "bg-stone-100 opacity-85 hover:opacity-100"
+                  }`}
+                >
+                  <div className="flex items-center justify-between text-xs font-black">
+                    <span>
+                      {u.shortName} · {u.country}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 border border-[#111111] ${
+                        isPicked ? "bg-[#111111] text-[#FDE047]" : "bg-white text-stone-600"
+                      }`}
+                    >
+                      {isPicked ? t.enrolledLabel : t.admittedShort}
+                    </span>
+                  </div>
+                  <div className="text-lg font-black mt-2">{pickText(u.name, lang)}</div>
+                  <div className="text-xs font-bold text-stone-700 mt-0.5">
+                    {selectedMajors[u.slug] || u.majors[0]?.name}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex justify-between pt-2">
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="nb-btn bg-white px-4 py-2.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>대학 다시 고르기</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setStep(3)}
+              className="nb-btn bg-[#111111] text-[#FDE047] px-6 py-3 text-sm font-black inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>다음: 선택 사유 입력</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </section>
+      )}
+
+      {/* STEP 3: Optional Calm Reason & Verification */}
+      {step === 3 && (
+        <section className="nb-box bg-white p-5 space-y-5">
+          <div>
+            <h2 className="text-lg font-black">STEP 3. 후배들을 위한 간단한 선택 사유 (선택사항)</h2>
+            <p className="text-xs font-semibold text-stone-600 mt-0.5">
+              기록 완료 즉시 3종 스킨의 &apos;2027 입시 기록 카드&apos;가 생성됩니다.
+            </p>
+          </div>
+
+          <div className="bg-[#FFFBEB] border-2 border-[#111111] p-4 flex flex-wrap justify-between gap-3">
+            <div>
+              <div className="text-xs font-black text-blue-700">{t.enrolledLabel}</div>
+              <div className="text-lg font-black">
+                {uniMap.get(enrolledSlug) ? pickText(uniMap.get(enrolledSlug)!.name, lang) : ""} (
+                {selectedMajors[enrolledSlug] || ""})
+              </div>
+            </div>
+            <div className="text-xs font-bold text-stone-600">
+              {t.alsoAdmittedHeader}:{" "}
+              {selectedList
+                .filter((u) => u.slug !== enrolledSlug)
+                .map((u) => pickText(u.name, lang))
+                .join(" · ")}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <div className="text-xs font-black">선택 사유 키워드 (최대 3개)</div>
+            <div className="flex flex-wrap gap-2">
+              {t.reasonChips.map((chip) => {
+                const active = reasonTags.includes(chip);
+                return (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => toggleReason(chip)}
+                    className={`nb-btn px-3 py-1.5 text-xs font-black cursor-pointer ${
+                      active ? "bg-[#FDE047]" : "bg-white"
+                    }`}
+                  >
+                    {chip}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-black block">간단한 선택 이유 (기록 카드 하단에 표시)</label>
+            <input
+              type="text"
+              value={quote}
+              onChange={(e) => setQuote(e.target.value)}
+              placeholder="예: 전공 커리큘럼과 연구 환경, 장학 조건을 종합해 최종 등록을 결정했습니다."
+              className="w-full border-[2.5px] border-[#111111] px-3.5 py-2.5 text-sm font-semibold bg-[#FFFBEB]"
+            />
+          </div>
+
+          <div className="border-2 border-[#111111] bg-[#FEF9C3] p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+              <div>
+                <div className="text-xs font-black">
+                  합격 인증 배지 (2-Tier 신뢰도 필터)
+                  {verifiedUniversity && (
+                    <span className="ml-2 bg-[#A3E635] border border-[#111111] px-1.5 py-0.5 text-[10px]">
+                      @{verifiedUniversity.domain} 인증됨
+                    </span>
+                  )}
+                </div>
+                <div className="text-xs font-semibold text-stone-700">
+                  {verifiedUniversity
+                    ? `${verifiedUniversity.name} 공식 이메일 인증이 완료되어 인증 표본 통계에 자동 반영됩니다.`
+                    : "대학 웹메일(.ac.kr / .edu) 인증 시 인증 통계(Verified Only)에 우선 반영됩니다."}
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              {!verifiedUniversity && (
+                <Link
+                  href="/verify"
+                  className="nb-btn bg-white px-3 py-2 text-xs font-black"
+                >
+                  학교 이메일 인증 →
+                </Link>
+              )}
+              <button
+                type="button"
+                onClick={() => setVerified((v) => !v)}
+                className={`nb-btn px-3.5 py-2 text-xs font-black cursor-pointer ${
+                  verified ? "bg-[#A3E635]" : "bg-white"
+                }`}
+              >
+                {verified ? "✓ 인증 배지 적용" : "일반 기록(미인증)"}
+              </button>
+            </div>
+          </div>
+
+          <div className="flex justify-between pt-2">
+            <button
+              type="button"
+              onClick={() => setStep(2)}
+              className="nb-btn bg-white px-4 py-2.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>이전</span>
+            </button>
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={handleSubmit}
+              className="nb-btn bg-[#111111] text-[#FDE047] px-6 py-3 text-sm font-black cursor-pointer"
+            >
+              {submitting ? "기록 저장 중..." : "기록 완료 및 입시 기록 카드 보기 →"}
+            </button>
+          </div>
+        </section>
+      )}
+
+      <div className="text-center text-xs font-bold text-stone-500">
+        이미 저장된 샘플 카드를 먼저 보시려면{" "}
+        <Link href="/card" className="underline text-[#111111]">
+          입시 기록 카드 스튜디오
+        </Link>
+        로 이동하세요.
+      </div>
     </main>
+  );
+}
+
+export default function CrossAdmitRegisterPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="max-w-4xl mx-auto px-4 py-12">
+          <div className="nb-box bg-white p-8 text-center text-sm font-black">로딩 중...</div>
+        </main>
+      }
+    >
+      <RegisterFlowInner />
+    </Suspense>
   );
 }

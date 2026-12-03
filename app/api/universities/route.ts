@@ -1,0 +1,86 @@
+import { NextResponse } from "next/server";
+import { getUniversities, getTrackGroupConfigs } from "@/lib/dataStore";
+
+export async function GET(request: Request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const region = searchParams.get("region");
+    const q = (searchParams.get("q") || "").trim().toLowerCase();
+    const studyInKorea = searchParams.get("studyInKorea") === "true";
+    const englishTrack = searchParams.get("englishTrack") === "true";
+    const hasMedical = searchParams.get("hasMedical") === "true";
+    const compact = searchParams.get("compact") === "true";
+    const includeTracks = searchParams.get("includeTracks") === "true";
+
+    let list = includeTracks
+      ? [...getTrackGroupConfigs().map((t) => t.profile), ...getUniversities()]
+      : getUniversities();
+
+    if (region && region !== "ALL") {
+      list = list.filter((u) => u.region === region);
+    }
+    if (studyInKorea) {
+      list = list.filter((u) => Boolean(u.studyInKorea));
+    }
+    if (englishTrack) {
+      list = list.filter((u) => Boolean(u.studyInKorea?.englishTrack));
+    }
+    if (hasMedical) {
+      list = list.filter((u) => u.hasMedical);
+    }
+    if (q) {
+      list = list.filter(
+        (u) =>
+          u.name.ko.toLowerCase().includes(q) ||
+          u.name.en.toLowerCase().includes(q) ||
+          u.name.zh.toLowerCase().includes(q) ||
+          u.name.ja.toLowerCase().includes(q) ||
+          u.shortName.toLowerCase().includes(q) ||
+          u.city.toLowerCase().includes(q) ||
+          u.country.toLowerCase().includes(q) ||
+          u.majors.some((m) => m.name.toLowerCase().includes(q) || m.nameEn.toLowerCase().includes(q))
+      );
+    }
+
+    const payload = compact
+      ? list.map((u) => ({
+          slug: u.slug,
+          name: u.name,
+          shortName: u.shortName,
+          country: u.country,
+          countryCode: u.countryCode,
+          region: u.region,
+          city: u.city,
+          lat: u.lat,
+          lng: u.lng,
+          color: u.color,
+          type: u.type,
+          hasMedical: u.hasMedical,
+          studyInKorea: u.studyInKorea,
+          yieldRate: u.yieldRate,
+          members: u.members,
+          logoUrl: u.logoUrl,
+          coverPhotoUrl: u.coverPhotoUrl,
+          coverGradient: u.coverGradient,
+          majors: u.majors,
+          topNotice: u.notices[0] || null,
+          counts: {
+            notices: u.notices.length,
+            news: u.news.length,
+            gallery: u.gallery.length,
+            youtube: u.youtube.length,
+            free: u.freePosts.length,
+          },
+        }))
+      : list;
+
+    return NextResponse.json({
+      success: true,
+      total: payload.length,
+      universities: payload,
+    });
+  } catch (error) {
+    console.error("[API /universities] Error:", error);
+    return NextResponse.json({ success: false, error: "Failed to load universities" }, { status: 500 });
+  }
+}

@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import CrossAdmitHomeClient from "@/components/CrossAdmitHomeClient";
 
-export default function HomeEN() {
-  redirect("/en/crossadmit");
+export default function EnglishHomePage() {
+  return <CrossAdmitHomeClient />;
 }

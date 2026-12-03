@@ -1,277 +1,951 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { AdmissionRecord } from "@/lib/types";
-import PopularAdmissions from "@/components/admission/PopularAdmissions";
-import PopularForum from "@/components/admission/PopularForum";
-import PopularCrossAdmit from "@/components/admission/PopularCrossAdmit";
+import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
+import {
+  Search,
+  FilePlus2,
+  Building2,
+  Map as MapIcon,
+  Table2,
+  RotateCcw,
+  Download,
+  Navigation,
+  ChevronDown,
+  ChevronRight,
+  Database,
+  Award,
+  ArrowUpDown,
+} from "lucide-react";
+import type {
+  LiveWireRecord,
+  LiveWireSchoolFacet,
+  ProgramTrack,
+  TestCategory,
+} from "@/app/api/livewire/route";
+import LiveDecisionTicker, { type TickerItem } from "@/components/LiveDecisionTicker";
+import { COUNTRY_VIEWS } from "@/components/LiveWireChairpediaMap";
 
-export default function AdmissionsPage() {
-  const [records, setRecords] = useState<AdmissionRecord[]>([]);
+const UniversityOfferMap = dynamic(
+  () => import("@/components/LiveWireChairpediaMap"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="nb-box bg-white h-[420px] lg:h-[640px] flex items-center justify-center text-sm font-black">
+        분포 지도를 불러오는 중입니다...
+      </div>
+    ),
+  }
+);
+
+const PAGE_SIZE = 50;
+const REGION_ORDER = ["ALL", "KR", "US", "UK", "CA", "ASIA", "JP", "CN", "EU"] as const;
+
+const TRACK_LABELS: Record<ProgramTrack | "ALL", string> = {
+  ALL: "전체 과정",
+  undergrad: "해외 학부",
+  kr: "국내 수시·정시",
+  mba: "MBA",
+  grad: "대학원 (MS/PhD)",
+  law: "로스쿨 (JD)",
+  transfer: "편입 (Transfer)",
+};
+
+const TEST_LABELS: Record<TestCategory | "ALL", string> = {
+  ALL: "전체 시험",
+  "SAT/ACT": "SAT / ACT",
+  "GMAT/GRE": "GMAT / GRE",
+  LSAT: "LSAT",
+  KR: "수능 / 내신 / TOPIK",
+  "IB/AP": "IB / AP / A-Level",
+  OTHER: "기타",
+};
+
+interface SummaryStats {
+  total: number;
+  multi2Plus: number;
+  multi3Plus: number;
+  multi4Plus: number;
+  withSpecs: number;
+  withReview: number;
+  withScholarship: number;
+}
+
+function escapeCsvCell(v: string | number | undefined): string {
+  const s = String(v ?? "").replace(/\r?\n/g, " ");
+  if (s.includes(",") || s.includes('"')) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
+function AdmissionsDatasetInner() {
+  const searchParams = useSearchParams();
+
+  const [records, setRecords] = useState<LiveWireRecord[]>([]);
+  const [schoolFacets, setSchoolFacets] = useState<LiveWireSchoolFacet[]>([]);
+  const [regionCounts, setRegionCounts] = useState<Record<string, number>>({});
+  const [summary, setSummary] = useState<SummaryStats | null>(null);
   const [loading, setLoading] = useState(true);
-  const [filters, setFilters] = useState({
-    university: "",
-    major: "",
-    year: "",
-    status: "",
-  });
+
+  // Filters
+  const [query, setQuery] = useState("");
+  const [regionFilter, setRegionFilter] = useState<string>(
+    (searchParams.get("region") || "ALL").toUpperCase()
+  );
+  const [schoolSlug, setSchoolSlug] = useState<string>(searchParams.get("school") || "ALL");
+  const [offerFilter, setOfferFilter] = useState<"ALL" | "2+" | "3+" | "4+" | "1">(
+    (searchParams.get("offers") as "ALL" | "2+" | "3+" | "4+" | "1") || "ALL"
+  );
+  const [trackFilter, setTrackFilter] = useState<ProgramTrack | "ALL">("ALL");
+  const [yearFilter, setYearFilter] = useState<string>("ALL");
+  const [testFilter, setTestFilter] = useState<TestCategory | "ALL">("ALL");
+  const [specsOnly, setSpecsOnly] = useState(false);
+  const [reviewOnly, setReviewOnly] = useState(false);
+  const [scholarshipOnly, setScholarshipOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<"rich" | "offers" | "year">("rich");
+
+  // Layout: Clean Raw Dataset Table by default, or Split Table + Map!
+  const [showMap, setShowMap] = useState<boolean>(
+    searchParams.get("view") === "map"
+  );
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [expandedRowId, setExpandedRowId] = useState<string | null>(null);
+  const [focusedRecord, setFocusedRecord] = useState<LiveWireRecord | null>(null);
 
   useEffect(() => {
-    fetchRecords();
+    const load = async () => {
+      try {
+        const res = await fetch("/api/livewire");
+        const json = await res.json();
+        if (json.success) {
+          setRecords(json.records || []);
+          setSchoolFacets(json.schoolFacets || []);
+          setRegionCounts(json.regionCounts || {});
+          setSummary(json.summary || null);
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+    load();
   }, []);
 
-  const fetchRecords = async () => {
-    try {
-      const response = await fetch("/api/admissions");
-      const data = await response.json();
-      setRecords(data);
-    } catch (error) {
-      console.error("Failed to fetch records:", error);
-    } finally {
-      setLoading(false);
-    }
+  const resetFilters = () => {
+    setQuery("");
+    setRegionFilter("ALL");
+    setSchoolSlug("ALL");
+    setOfferFilter("ALL");
+    setTrackFilter("ALL");
+    setYearFilter("ALL");
+    setTestFilter("ALL");
+    setSpecsOnly(false);
+    setReviewOnly(false);
+    setScholarshipOnly(false);
+    setSortBy("rich");
+    setFocusedRecord(null);
+    setVisibleCount(PAGE_SIZE);
   };
 
-  const filteredRecords = records.filter((record) => {
-    if (filters.university && !record.university.includes(filters.university)) {
-      return false;
-    }
-    if (filters.major && !record.major.includes(filters.major)) {
-      return false;
-    }
-    if (filters.year && record.year !== parseInt(filters.year)) {
-      return false;
-    }
-    if (filters.status && record.status !== filters.status) {
-      return false;
-    }
-    return true;
-  });
+  const regionFilteredFacets = useMemo(() => {
+    if (regionFilter === "ALL") return schoolFacets;
+    return schoolFacets.filter((f) => f.region === regionFilter);
+  }, [schoolFacets, regionFilter]);
 
-  if (loading) {
-    return (
-      <main className="min-h-screen bg-[#f5f3f0]">
-        <div className="container mx-auto px-4 py-12">
-          <div className="text-center">
-            <p className="text-gray-600">데이터를 불러오는 중...</p>
-          </div>
-        </div>
-      </main>
-    );
-  }
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = records.filter((r) => {
+      if (regionFilter !== "ALL") {
+        const inRegion =
+          r.registeredRegion === regionFilter ||
+          (r.regions && r.regions.includes(regionFilter as LiveWireRecord["registeredRegion"]));
+        if (!inRegion) return false;
+      }
+      if (offerFilter === "2+" && r.offerCount < 2) return false;
+      if (offerFilter === "3+" && r.offerCount < 3) return false;
+      if (offerFilter === "4+" && r.offerCount < 4) return false;
+      if (offerFilter === "1" && r.offerCount !== 1) return false;
+
+      if (schoolSlug !== "ALL") {
+        const isReg = r.registeredSlug === schoolSlug;
+        const isAlso = r.alsoAdmitted.some((a) => a.slug === schoolSlug);
+        if (!isReg && !isAlso) return false;
+      }
+      if (trackFilter !== "ALL" && r.programTrack !== trackFilter) return false;
+      if (yearFilter === "2022-") {
+        if (r.year > 2022) return false;
+      } else if (yearFilter !== "ALL" && String(r.year) !== yearFilter) {
+        return false;
+      }
+      if (testFilter !== "ALL" && r.testCategory !== testFilter) return false;
+      if (specsOnly && !r.gpa && !r.testScore) return false;
+      if (reviewOnly && !r.review) return false;
+      if (scholarshipOnly && !r.scholarship) return false;
+
+      if (q) {
+        const hay = [
+          r.registeredUniversity,
+          r.registeredShort,
+          r.registeredCountry,
+          r.major,
+          r.admissionType,
+          r.gpa || "",
+          r.testScore || "",
+          r.scholarship || "",
+          r.review || "",
+          ...r.alsoAdmitted.map((a) => `${a.name} ${a.shortName}`),
+          ...(r.extracurriculars || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sortBy === "offers") {
+      return [...list].sort((a, b) => b.offerCount - a.offerCount || b.year - a.year);
+    }
+    if (sortBy === "year") {
+      return [...list].sort((a, b) => b.year - a.year || b.offerCount - a.offerCount);
+    }
+    return list;
+  }, [
+    records,
+    regionFilter,
+    offerFilter,
+    schoolSlug,
+    trackFilter,
+    yearFilter,
+    testFilter,
+    specsOnly,
+    reviewOnly,
+    scholarshipOnly,
+    query,
+    sortBy,
+  ]);
+
+  const dynamicBottomTickerItems = useMemo<TickerItem[]>(() => {
+    const source = filtered.filter((r) => r.offerCount >= 2).slice(0, 20);
+    if (source.length < 4) return [];
+    return source.map((r) => {
+      const otherSlug = r.alsoAdmitted.find((a) => a.slug)?.slug;
+      return {
+        id: `dyn-${r.id}`,
+        href:
+          r.registeredSlug && otherSlug
+            ? `/vs/${r.registeredSlug}-vs-${otherSlug}`
+            : r.detailHref,
+        offerCount: r.offerCount,
+        registeredShort: r.registeredShort,
+        registeredName: r.registeredUniversity,
+        registeredColor: r.registeredColor,
+        major: r.major,
+        alsoShorts: r.alsoAdmitted.slice(0, 3).map((a) => a.shortName),
+        specBadge: [r.gpa ? `GPA ${r.gpa}` : "", r.testScore || ""].filter(Boolean).join(" · "),
+        scholarship: r.scholarship,
+        reviewSnippet: r.review ? r.review.slice(0, 68) : undefined,
+        year: r.year,
+      };
+    });
+  }, [filtered]);
+
+  const handleExportCsv = () => {
+    const header = [
+      "year",
+      "region",
+      "offer_count",
+      "enrolled_university",
+      "major",
+      "also_admitted",
+      "admission_type",
+      "gpa",
+      "test_score",
+      "scholarship",
+      "review",
+    ];
+    const rows = filtered.map((r) => [
+      r.year,
+      r.registeredRegion,
+      r.offerCount,
+      r.registeredUniversity,
+      r.major,
+      r.alsoAdmitted.map((a) => a.name).join(" | "),
+      r.admissionType,
+      r.gpa || "",
+      r.testScore || "",
+      r.scholarship || "",
+      r.review || "",
+    ]);
+    const csv =
+      "\uFEFF" +
+      [header, ...rows].map((row) => row.map(escapeCsvCell).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `crossadmit-dataset-${regionFilter.toLowerCase()}-${filtered.length}rows.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const visibleRecords = filtered.slice(0, visibleCount);
+  const hasActiveFilter =
+    query !== "" ||
+    regionFilter !== "ALL" ||
+    schoolSlug !== "ALL" ||
+    offerFilter !== "ALL" ||
+    trackFilter !== "ALL" ||
+    yearFilter !== "ALL" ||
+    testFilter !== "ALL" ||
+    specsOnly ||
+    reviewOnly ||
+    scholarshipOnly;
+
+  const handleSelectRegion = (reg: string) => {
+    setRegionFilter(reg);
+    setSchoolSlug("ALL");
+    setFocusedRecord(null);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleLocateRecordOnMap = (r: LiveWireRecord, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setShowMap(true);
+    setFocusedRecord(focusedRecord?.id === r.id ? null : r);
+  };
 
   return (
-    <main className="min-h-screen bg-[#f5f3f0]">
-      <div className="bg-white border-b border-gray-200">
-        <div className="container mx-auto px-4 py-6">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">합격DB</h1>
-          <p className="text-gray-600">대학 합격자 정보를 확인하세요</p>
-        </div>
-      </div>
+    <div className="space-y-0">
+      <main
+        className={`${
+          showMap ? "max-w-[1460px]" : "max-w-7xl"
+        } mx-auto px-4 py-5 sm:py-6 space-y-4`}
+      >
+        {/* 1. Crisp Dataset Header Strip */}
+        <section className="nb-box bg-white p-4 sm:p-5 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono font-bold">
+                <span className="bg-[#111111] text-[#FDE047] px-2 py-0.5 inline-flex items-center gap-1">
+                  <Database className="w-3 h-3" />
+                  <span>OPEN ADMISSION DATASET</span>
+                </span>
+                <span className="text-stone-600">
+                  rows: <strong>{(summary?.total || records.length).toLocaleString()}</strong> ·
+                  multi-offer: <strong>{(summary?.multi2Plus || 0).toLocaleString()}</strong> ·
+                  specs: <strong>{(summary?.withSpecs || 0).toLocaleString()}</strong> ·
+                  reviews: <strong>{(summary?.withReview || 0).toLocaleString()}</strong>
+                </span>
+              </div>
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight">
+                글로벌 복수합격 로우 데이터셋
+              </h1>
+            </div>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* 메인 콘텐츠 */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* 필터 섹션 */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    대학교
-                  </label>
-                  <input
-                    type="text"
-                    value={filters.university}
-                    onChange={(e) =>
-                      setFilters({ ...filters, university: e.target.value })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder:text-gray-400"
-                    placeholder="대학교 검색"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    전공
-                  </label>
-                  <input
-                    type="text"
-                    value={filters.major}
-                    onChange={(e) =>
-                      setFilters({ ...filters, major: e.target.value })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder:text-gray-400"
-                    placeholder="전공 검색"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    연도
-                  </label>
-                  <input
-                    type="number"
-                    value={filters.year}
-                    onChange={(e) =>
-                      setFilters({ ...filters, year: e.target.value })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder:text-gray-400"
-                    placeholder="연도"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    상태
-                  </label>
-                  <select
-                    value={filters.status}
-                    onChange={(e) =>
-                      setFilters({ ...filters, status: e.target.value })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 bg-white"
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Clean 2-Mode Toggle: Raw Table vs Table + Map */}
+              <div className="flex border-2 border-[#111111] bg-white overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setShowMap(false)}
+                  className={`px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer ${
+                    !showMap ? "bg-[#111111] text-[#FDE047]" : "bg-white text-[#111111]"
+                  }`}
+                >
+                  <Table2 className="w-3.5 h-3.5" />
+                  <span>데이터 표</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowMap(true)}
+                  className={`px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer border-l-2 border-[#111111] ${
+                    showMap ? "bg-[#111111] text-[#FDE047]" : "bg-white text-[#111111]"
+                  }`}
+                >
+                  <MapIcon className="w-3.5 h-3.5" />
+                  <span>지도 + 표</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleExportCsv}
+                className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+                title="현재 필터링된 데이터셋을 CSV 파일로 내려받기"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>CSV ({filtered.length.toLocaleString()})</span>
+              </button>
+
+              <Link
+                href="/crossadmit/register"
+                className="nb-btn bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+              >
+                <FilePlus2 className="w-3.5 h-3.5" />
+                <span>기록 추가</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Row 1: Country Filter Pills + Offer Count Filter Pills */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t-2 border-stone-200">
+            <div className="flex flex-wrap items-center gap-1">
+              {REGION_ORDER.map((reg) => {
+                const info = COUNTRY_VIEWS[reg];
+                const cnt = regionCounts[reg] ?? 0;
+                const active = regionFilter === reg;
+                return (
+                  <button
+                    key={reg}
+                    type="button"
+                    onClick={() => handleSelectRegion(reg)}
+                    className={`border-2 border-[#111111] px-2 py-1 text-[11px] font-black cursor-pointer inline-flex items-center gap-1 transition ${
+                      active ? "bg-[#111111] text-[#FDE047]" : "bg-[#FFFBEB] hover:bg-[#FEF9C3]"
+                    }`}
                   >
-                    <option value="">전체</option>
-                    <option value="합격">합격</option>
-                    <option value="등록">등록</option>
+                    <span>
+                      {info.flag} {info.label}
+                    </span>
+                    <span className="font-mono text-[10px] opacity-80">{cnt}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1">
+              {[
+                { key: "ALL" as const, label: "전체" },
+                { key: "2+" as const, label: "2개교+" },
+                { key: "3+" as const, label: "3개교+" },
+                { key: "4+" as const, label: "4개교+" },
+              ].map((o) => {
+                const active = offerFilter === o.key;
+                return (
+                  <button
+                    key={o.key}
+                    type="button"
+                    onClick={() => {
+                      setOfferFilter(o.key);
+                      setVisibleCount(PAGE_SIZE);
+                    }}
+                    className={`border-2 border-[#111111] px-2.5 py-1 text-[11px] font-black cursor-pointer ${
+                      active ? "bg-[#FDE047] text-[#111111]" : "bg-white text-stone-700"
+                    }`}
+                  >
+                    {o.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Row 2: Compact Inline Query & Facet Controls */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-500" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                placeholder="대학, 학과, SAT/GPA/GMAT/수능, 장학금, 후기 키워드 필터..."
+                className="w-full border-2 border-[#111111] bg-[#FFFBEB] pl-8 pr-2.5 py-1.5 text-xs font-bold focus:outline-none focus:bg-[#FEF9C3]"
+              />
+            </div>
+
+            <select
+              value={schoolSlug}
+              onChange={(e) => {
+                setSchoolSlug(e.target.value);
+                setFocusedRecord(null);
+                setVisibleCount(PAGE_SIZE);
+              }}
+              className="border-2 border-[#111111] bg-white px-2 py-1.5 text-xs font-bold max-w-[200px]"
+            >
+              <option value="ALL">대학 전체 ({regionFilteredFacets.length})</option>
+              {regionFilteredFacets.map((sf) => (
+                <option key={sf.slug} value={sf.slug}>
+                  {sf.name} ({sf.count})
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={trackFilter}
+              onChange={(e) => {
+                setTrackFilter(e.target.value as ProgramTrack | "ALL");
+                setVisibleCount(PAGE_SIZE);
+              }}
+              className="border-2 border-[#111111] bg-white px-2 py-1.5 text-xs font-bold"
+            >
+              {(Object.keys(TRACK_LABELS) as Array<ProgramTrack | "ALL">).map((k) => (
+                <option key={k} value={k}>
+                  {TRACK_LABELS[k]}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={testFilter}
+              onChange={(e) => {
+                setTestFilter(e.target.value as TestCategory | "ALL");
+                setVisibleCount(PAGE_SIZE);
+              }}
+              className="border-2 border-[#111111] bg-white px-2 py-1.5 text-xs font-bold"
+            >
+              {(Object.keys(TEST_LABELS) as Array<TestCategory | "ALL">).map((k) => (
+                <option key={k} value={k}>
+                  {TEST_LABELS[k]}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={yearFilter}
+              onChange={(e) => {
+                setYearFilter(e.target.value);
+                setVisibleCount(PAGE_SIZE);
+              }}
+              className="border-2 border-[#111111] bg-white px-2 py-1.5 text-xs font-bold"
+            >
+              <option value="ALL">전체 연도</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022-">2022 이전</option>
+            </select>
+
+            <button
+              type="button"
+              onClick={() => setSpecsOnly((v) => !v)}
+              className={`border-2 border-[#111111] px-2 py-1.5 text-[11px] font-black cursor-pointer ${
+                specsOnly ? "bg-[#38BDF8]" : "bg-white"
+              }`}
+            >
+              스펙
+            </button>
+            <button
+              type="button"
+              onClick={() => setReviewOnly((v) => !v)}
+              className={`border-2 border-[#111111] px-2 py-1.5 text-[11px] font-black cursor-pointer ${
+                reviewOnly ? "bg-[#A3E635]" : "bg-white"
+              }`}
+            >
+              후기
+            </button>
+            <button
+              type="button"
+              onClick={() => setScholarshipOnly((v) => !v)}
+              className={`border-2 border-[#111111] px-2 py-1.5 text-[11px] font-black cursor-pointer ${
+                scholarshipOnly ? "bg-[#FDE047]" : "bg-white"
+              }`}
+            >
+              장학
+            </button>
+
+            {hasActiveFilter && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="text-xs font-black text-rose-700 hover:underline inline-flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>초기화</span>
+              </button>
+            )}
+          </div>
+        </section>
+
+        {/* 2. RAW DATASET TABLE (+ Optional Split Map) */}
+        <div
+          className={
+            showMap
+              ? "grid grid-cols-1 lg:grid-cols-12 gap-4 items-start"
+              : "space-y-4"
+          }
+        >
+          {/* Optional Right Map Panel */}
+          {showMap && (
+            <div className="lg:col-span-5 lg:order-2 lg:sticky lg:top-24">
+              <UniversityOfferMap
+                filteredRecords={filtered}
+                schoolFacets={schoolFacets}
+                regionFilter={regionFilter}
+                selectedSchoolSlug={schoolSlug}
+                focusedRecord={focusedRecord}
+                onSelectSchool={(slug) => {
+                  setSchoolSlug(slug);
+                  setFocusedRecord(null);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                onClearFocusedRecord={() => setFocusedRecord(null)}
+                onSelectRegion={handleSelectRegion}
+              />
+            </div>
+          )}
+
+          {/* Raw Dataset Table Panel */}
+          <div className={showMap ? "lg:col-span-7 lg:order-1" : "w-full"}>
+            <div className="nb-box bg-white overflow-hidden">
+              {/* Table Meta Bar */}
+              <div className="px-3.5 py-2 bg-[#111111] text-white flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                <span>
+                  SHOWING <strong>{visibleRecords.length}</strong> /{" "}
+                  <strong>{filtered.length.toLocaleString()}</strong> ROWS (행 클릭 시 원문 후기·활동 펼침)
+                </span>
+                <div className="flex items-center gap-2">
+                  <ArrowUpDown className="w-3 h-3 text-[#FDE047]" />
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as "rich" | "offers" | "year")}
+                    className="bg-[#111111] text-[#FDE047] font-bold text-[11px] border border-white/30 px-1.5 py-0.5 focus:outline-none"
+                  >
+                    <option value="rich">정렬: 데이터 완성도순</option>
+                    <option value="offers">정렬: 동시합격 개수순</option>
+                    <option value="year">정렬: 최신 연도순</option>
                   </select>
                 </div>
               </div>
-            </div>
 
-            {/* 게시글 목록 */}
-            <div className="space-y-4">
-              {filteredRecords.length === 0 ? (
-                <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-12 text-center">
-                  <p className="text-gray-500">데이터가 없습니다.</p>
+              {loading ? (
+                <div className="p-12 text-center text-sm font-black">
+                  데이터셋을 불러오는 중입니다...
+                </div>
+              ) : filtered.length === 0 ? (
+                <div className="p-10 text-center space-y-3">
+                  <div className="text-sm font-black">조건에 일치하는 행이 없습니다.</div>
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="nb-btn bg-[#FDE047] px-4 py-1.5 text-xs font-black cursor-pointer"
+                  >
+                    필터 초기화
+                  </button>
                 </div>
               ) : (
-                filteredRecords.map((record) => (
-                  <Link
-                    key={record.id}
-                    href={`/admissions/${record.id}`}
-                    className="block bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md hover:border-blue-300 transition-all"
-                  >
-                    <div className="flex items-start gap-6">
-                      {/* 대학 정보 */}
-                      <div className="flex-shrink-0">
-                        <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
-                          {record.university.charAt(0)}
-                        </div>
-                      </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-[13px] border-collapse">
+                    <thead>
+                      <tr className="bg-stone-100 border-b-2 border-[#18181B] text-xs font-black text-stone-700 whitespace-nowrap">
+                        <th className="w-8 px-2.5 py-3 text-center">#</th>
+                        <th className="px-3 py-3 text-left">연도</th>
+                        <th className="px-3 py-3 text-left">국가</th>
+                        <th className="px-3 py-3 text-left">최종 등록 (Enrolled)</th>
+                        <th className="px-3 py-3 text-left">동시 합격 (Also Admitted)</th>
+                        <th className="px-3 py-3 text-left">전형</th>
+                        <th className="px-3 py-3 text-left">스펙 (GPA · 시험 · 장학)</th>
+                        {!showMap && <th className="px-3 py-3 text-left">후기 요약</th>}
+                        <th className="px-3 py-3 text-right">지도</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-stone-200">
+                      {visibleRecords.map((r) => {
+                        const isExpanded = expandedRowId === r.id;
+                        const isFocused = focusedRecord?.id === r.id;
+                        const firstOtherSlug = r.alsoAdmitted.find((a) => a.slug)?.slug;
+                        const vsHref =
+                          r.registeredSlug && firstOtherSlug
+                            ? `/vs/${r.registeredSlug}-vs-${firstOtherSlug}`
+                            : null;
+                        const specParts = [
+                          r.gpa ? `GPA ${r.gpa}` : "",
+                          r.testScore || "",
+                          r.apIb || "",
+                          r.scholarship ? `🏆 ${r.scholarship}` : "",
+                        ].filter(Boolean);
 
-                      {/* 메인 정보 */}
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between mb-3">
-                          <div>
-                            <div className="flex items-center gap-2 mb-1">
-                              <h3 className="text-lg font-bold text-gray-900">
-                                {record.university}
-                              </h3>
-                              <span
-                                className={`px-2 py-1 text-xs font-medium rounded-full ${
-                                  record.status === "합격"
-                                    ? "bg-green-100 text-green-800"
-                                    : "bg-blue-100 text-blue-800"
-                                }`}
-                              >
-                                {record.status}
-                              </span>
-                            </div>
-                            <p className="text-sm text-gray-600 mb-1">
-                              {record.universityEn}
-                            </p>
-                            <p className="text-sm font-medium text-gray-800">
-                              {record.major}
-                            </p>
-                          </div>
-                          <div className="text-right text-sm text-gray-500">
-                            <div>{record.year}년도</div>
-                            <div>{record.admissionType}</div>
-                          </div>
-                        </div>
+                        return (
+                          <React.Fragment key={r.id}>
+                            <tr
+                              onClick={() => setExpandedRowId(isExpanded ? null : r.id)}
+                              className={`cursor-pointer transition ${
+                                isFocused
+                                  ? "bg-[#FEF9C3]"
+                                  : isExpanded
+                                    ? "bg-[#FFFBEB]"
+                                    : "hover:bg-[#FFFBEB]"
+                              }`}
+                            >
+                              <td className="px-2 py-2.5 text-center text-stone-400">
+                                {isExpanded ? (
+                                  <ChevronDown className="w-3.5 h-3.5 inline text-[#111111]" />
+                                ) : (
+                                  <ChevronRight className="w-3.5 h-3.5 inline" />
+                                )}
+                              </td>
 
-                        {/* 정량적 스펙 */}
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-gray-100">
-                          {/* 테스트 스코어 */}
-                          <div>
-                            <div className="text-xs text-gray-500 mb-1">테스트 스코어</div>
-                            <div className="text-sm font-medium text-gray-900">
-                              {record.testScores ? (
-                                <>
-                                  {record.testScores.type}
-                                  {record.testScores.score && ` ${record.testScores.score}`}
-                                </>
-                              ) : (
-                                <span className="text-gray-400">-</span>
-                              )}
-                            </div>
-                          </div>
+                              <td className="px-2.5 py-2.5 font-mono font-bold tabular whitespace-nowrap">
+                                {r.year}
+                              </td>
 
-                          {/* 내신 */}
-                          <div>
-                            <div className="text-xs text-gray-500 mb-1">내신</div>
-                            <div className="text-sm font-medium text-gray-900">
-                              {record.gpa ? (
-                                <>
-                                  {record.gpa.unweighted || record.gpa.weighted || "-"}
-                                </>
-                              ) : (
-                                <span className="text-gray-400">-</span>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* 특기 */}
-                          <div>
-                            <div className="text-xs text-gray-500 mb-1">특기</div>
-                            <div className="text-sm font-medium text-gray-900">
-                              {record.specialSkills && record.specialSkills.length > 0 ? (
-                                <span className="line-clamp-1">
-                                  {record.specialSkills[0]}
-                                  {record.specialSkills.length > 1 && ` 외 ${record.specialSkills.length - 1}개`}
+                              <td className="px-2.5 py-2.5 whitespace-nowrap font-bold">
+                                <span title={r.registeredCountry}>
+                                  {COUNTRY_VIEWS[r.registeredRegion]?.flag || "🌐"}{" "}
+                                  <span className="font-mono text-[10.5px]">
+                                    {r.registeredRegion}
+                                  </span>
                                 </span>
-                              ) : (
-                                <span className="text-gray-400">-</span>
+                              </td>
+
+                              <td className="px-2.5 py-2.5 whitespace-nowrap">
+                                <div className="flex items-center gap-2">
+                                  {r.registeredLogoUrl ? (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img
+                                      src={r.registeredLogoUrl}
+                                      alt={r.registeredShort}
+                                      className="w-6 h-6 object-contain bg-white border border-[#111111] p-0.5 shrink-0"
+                                      loading="lazy"
+                                    />
+                                  ) : (
+                                    <span
+                                      className="w-2.5 h-2.5 rounded-full shrink-0 border border-[#111111]/40"
+                                      style={{ backgroundColor: r.registeredColor }}
+                                    />
+                                  )}
+                                  <div className="min-w-0">
+                                    <div className="font-black text-[#111111] leading-tight">
+                                      {r.registeredUniversity}
+                                    </div>
+                                    <div className="text-[10.5px] font-semibold text-stone-500 truncate max-w-[180px]">
+                                      {r.major}
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+
+                              <td className="px-2.5 py-2.5">
+                                {r.alsoAdmitted.length > 0 ? (
+                                  <div className="flex flex-wrap items-center gap-1 max-w-[240px]">
+                                    <span
+                                      className={`font-mono text-[10px] font-black px-1 py-0.5 border border-[#111111] ${
+                                        r.offerCount >= 4
+                                          ? "bg-[#FDE047]"
+                                          : r.offerCount >= 3
+                                            ? "bg-[#A3E635]"
+                                            : "bg-[#38BDF8]/50"
+                                      }`}
+                                    >
+                                      {r.offerCount}
+                                    </span>
+                                    {r.alsoAdmitted.slice(0, 3).map((a, idx) =>
+                                      r.registeredSlug && a.slug ? (
+                                        <Link
+                                          key={idx}
+                                          href={`/vs/${r.registeredSlug}-vs-${a.slug}`}
+                                          onClick={(e) => e.stopPropagation()}
+                                          className="bg-stone-100 hover:bg-[#FDE047] border border-[#111111]/40 px-1.5 py-0.5 text-[10.5px] font-bold whitespace-nowrap"
+                                          title={`${r.registeredUniversity} vs ${a.name} 비교`}
+                                        >
+                                          {a.shortName}
+                                        </Link>
+                                      ) : (
+                                        <span
+                                          key={idx}
+                                          className="bg-stone-100 border border-stone-300 px-1.5 py-0.5 text-[10.5px] font-bold whitespace-nowrap"
+                                        >
+                                          {a.shortName}
+                                        </span>
+                                      )
+                                    )}
+                                    {r.alsoAdmitted.length > 3 && (
+                                      <span className="text-[10px] font-mono text-stone-500">
+                                        +{r.alsoAdmitted.length - 3}
+                                      </span>
+                                    )}
+                                  </div>
+                                ) : (
+                                  <span className="text-stone-400 font-mono text-[11px]">단일</span>
+                                )}
+                              </td>
+
+                              <td className="px-2.5 py-2.5 whitespace-nowrap text-[11px] font-semibold text-stone-600">
+                                {r.admissionType}
+                              </td>
+
+                              <td className="px-2.5 py-2.5 font-mono text-[11px] font-semibold text-stone-800 whitespace-nowrap max-w-[240px] truncate">
+                                {specParts.length > 0 ? specParts.slice(0, 2).join(" · ") : "—"}
+                              </td>
+
+                              {!showMap && (
+                                <td className="px-2.5 py-2.5 text-[11px] text-stone-600 max-w-[240px] truncate">
+                                  {r.review || "—"}
+                                </td>
                               )}
-                            </div>
-                          </div>
 
-                          {/* 사용자 정보 */}
-                          <div>
-                            <div className="text-xs text-gray-500 mb-1">작성자</div>
-                            <div className="text-sm font-medium text-gray-900">
-                              {record.username || "익명"}
-                            </div>
-                          </div>
-                        </div>
+                              <td className="px-2.5 py-2.5 text-right whitespace-nowrap">
+                                {r.registeredLat && r.registeredLng ? (
+                                  <button
+                                    type="button"
+                                    onClick={(e) => handleLocateRecordOnMap(r, e)}
+                                    className={`border border-[#111111] px-1.5 py-0.5 text-[10px] font-black cursor-pointer inline-flex items-center gap-0.5 ${
+                                      isFocused
+                                        ? "bg-[#111111] text-[#FDE047]"
+                                        : "bg-[#FFFBEB] hover:bg-[#A3E635]"
+                                    }`}
+                                    title="지도에서 이 기록 위치·경로 보기"
+                                  >
+                                    <Navigation className="w-2.5 h-2.5" />
+                                    <span>지도</span>
+                                  </button>
+                                ) : (
+                                  <span className="text-stone-300">—</span>
+                                )}
+                              </td>
+                            </tr>
 
-                        {/* 하단 정보 */}
-                        <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
-                          <div className="flex items-center gap-4 text-xs text-gray-500">
-                            <span>👍 {record.likes || 0}</span>
-                            <span>💬 {record.comments?.length || 0}</span>
-                            <span>👁 {Math.floor(Math.random() * 1000) + 100}</span>
-                          </div>
-                          <div className="text-xs text-gray-400">
-                            {new Date(record.createdAt).toLocaleDateString('ko-KR')}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                ))
+                            {/* Expandable Raw Record Inspector Row */}
+                            {isExpanded && (
+                              <tr className="bg-[#FFFBEB] border-b-2 border-[#111111]">
+                                <td colSpan={showMap ? 8 : 9} className="p-4 space-y-3">
+                                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                    <div className="bg-white border border-[#111111] p-2.5 space-y-1">
+                                      <div className="text-[10px] font-mono font-bold text-stone-500">
+                                        ENROLLED & ALSO ADMITTED ({r.offerCount})
+                                      </div>
+                                      <div className="font-black">
+                                        ✓ {r.registeredUniversity} ({r.major})
+                                      </div>
+                                      {r.alsoAdmitted.length > 0 && (
+                                        <div className="flex flex-wrap gap-1 pt-1">
+                                          {r.alsoAdmitted.map((a, idx) =>
+                                            r.registeredSlug && a.slug ? (
+                                              <Link
+                                                key={idx}
+                                                href={`/vs/${r.registeredSlug}-vs-${a.slug}`}
+                                                className="bg-[#FEF9C3] hover:bg-[#FDE047] border border-[#111111] px-1.5 py-0.5 text-[10.5px] font-bold"
+                                              >
+                                                {a.name} VS
+                                              </Link>
+                                            ) : (
+                                              <span
+                                                key={idx}
+                                                className="bg-stone-100 border border-stone-300 px-1.5 py-0.5 text-[10.5px] font-bold"
+                                              >
+                                                {a.name}
+                                              </span>
+                                            )
+                                          )}
+                                        </div>
+                                      )}
+                                    </div>
+
+                                    <div className="bg-white border border-[#111111] p-2.5 space-y-1">
+                                      <div className="text-[10px] font-mono font-bold text-stone-500">
+                                        SPECS & EXTRACURRICULARS
+                                      </div>
+                                      <div className="font-mono text-[11px] font-bold">
+                                        {specParts.length > 0 ? specParts.join(" · ") : "스펙 미기재"}
+                                      </div>
+                                      {r.extracurriculars && r.extracurriculars.length > 0 && (
+                                        <ul className="space-y-0.5 pt-1 text-[11px] text-stone-700">
+                                          {r.extracurriculars.map((ec, i) => (
+                                            <li key={i} className="flex items-start gap-1">
+                                              <Award className="w-3 h-3 shrink-0 mt-0.5 text-stone-500" />
+                                              <span>{ec}</span>
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      )}
+                                    </div>
+
+                                    <div className="bg-white border border-[#111111] p-2.5 space-y-1">
+                                      <div className="text-[10px] font-mono font-bold text-stone-500">
+                                        APPLICANT REVIEW ({r.sourceLabel})
+                                      </div>
+                                      <p className="text-xs font-semibold text-stone-800 leading-relaxed">
+                                        {r.review ? `“${r.review}”` : "등록된 후기가 없습니다."}
+                                      </p>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black">
+                                    <div className="flex flex-wrap gap-2">
+                                      <Link
+                                        href={r.detailHref}
+                                        className="nb-btn bg-[#111111] text-[#FDE047] px-3 py-1 text-[11px]"
+                                      >
+                                        상세 페이지 열기 →
+                                      </Link>
+                                      {vsHref && (
+                                        <Link
+                                          href={vsHref}
+                                          className="nb-btn bg-[#FDE047] px-3 py-1 text-[11px]"
+                                        >
+                                          VS 비교 분석
+                                        </Link>
+                                      )}
+                                      {r.registeredSlug && (
+                                        <Link
+                                          href={`/univ/${r.registeredSlug}`}
+                                          className="nb-btn bg-white px-3 py-1 text-[11px] inline-flex items-center gap-1"
+                                        >
+                                          <Building2 className="w-3 h-3" />
+                                          <span>{r.registeredShort} 라운지</span>
+                                        </Link>
+                                      )}
+                                    </div>
+                                    <span className="font-mono text-[10px] text-stone-500">
+                                      ID: {r.id}
+                                    </span>
+                                  </div>
+                                </td>
+                              </tr>
+                            )}
+                          </React.Fragment>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {/* Pagination Load More Footer */}
+              {visibleCount < filtered.length && (
+                <div className="p-3 bg-[#FFFBEB] border-t-2 border-[#111111] text-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                    className="nb-btn bg-[#111111] text-[#FDE047] px-5 py-2 text-xs font-black cursor-pointer"
+                  >
+                    +50행 더 불러오기 ({visibleCount.toLocaleString()} /{" "}
+                    {filtered.length.toLocaleString()})
+                  </button>
+                </div>
               )}
             </div>
           </div>
-
-          {/* 사이드바 */}
-          <div className="space-y-6">
-            <PopularAdmissions />
-            <PopularForum />
-            <PopularCrossAdmit />
-          </div>
         </div>
-      </div>
-    </main>
+      </main>
+
+      {/* Bottom Reverse-Direction Ticker synced with current filter */}
+      {dynamicBottomTickerItems.length >= 4 && (
+        <div className="mt-8">
+          <LiveDecisionTicker variant="bottom" items={dynamicBottomTickerItems} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function AdmissionsDatabasePage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="max-w-7xl mx-auto px-4 py-12">
+          <div className="nb-box bg-white p-10 text-center text-sm font-black">
+            데이터셋을 불러오는 중입니다...
+          </div>
+        </main>
+      }
+    >
+      <AdmissionsDatasetInner />
+    </Suspense>
   );
 }

@@ -1,0 +1,666 @@
+import fs from "fs";
+import os from "os";
+import path from "path";
+import type {
+  UniversityProfile,
+  CuratedMatchup,
+  CrossAdmitSubmission,
+  AdmissionRecord,
+} from "./types";
+
+const DATA_DIR = path.join(process.cwd(), "data");
+const TMP_DATA_DIR = path.join(os.tmpdir(), "crossadmit-data");
+const IS_VERCEL = process.env.VERCEL === "1";
+
+function readJson<T>(filename: string, fallback: T): T {
+  try {
+    if (IS_VERCEL) {
+      const tmpPath = path.join(TMP_DATA_DIR, filename);
+      if (fs.existsSync(tmpPath)) {
+        return JSON.parse(fs.readFileSync(tmpPath, "utf-8")) as T;
+      }
+    }
+    const filePath = path.join(DATA_DIR, filename);
+    if (!fs.existsSync(filePath)) return fallback;
+    return JSON.parse(fs.readFileSync(filePath, "utf-8")) as T;
+  } catch (err) {
+    console.error(`[dataStore] Failed to read ${filename}:`, err);
+    return fallback;
+  }
+}
+
+function writeJson<T>(filename: string, data: T): void {
+  const payload = JSON.stringify(data, null, 2);
+  if (IS_VERCEL) {
+    try {
+      if (!fs.existsSync(TMP_DATA_DIR)) {
+        fs.mkdirSync(TMP_DATA_DIR, { recursive: true });
+      }
+      fs.writeFileSync(path.join(TMP_DATA_DIR, filename), payload, "utf-8");
+    } catch (err) {
+      console.error(`[dataStore] Failed to write tmp ${filename}:`, err);
+    }
+    return;
+  }
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    const filePath = path.join(DATA_DIR, filename);
+    fs.writeFileSync(filePath, payload, "utf-8");
+  } catch (err) {
+    try {
+      if (!fs.existsSync(TMP_DATA_DIR)) {
+        fs.mkdirSync(TMP_DATA_DIR, { recursive: true });
+      }
+      fs.writeFileSync(path.join(TMP_DATA_DIR, filename), payload, "utf-8");
+    } catch {
+      console.error(`[dataStore] Failed to write ${filename}:`, err);
+    }
+  }
+}
+
+export function getUniversities(): UniversityProfile[] {
+  return readJson<UniversityProfile[]>("universities.json", []);
+}
+
+export function saveUniversities(list: UniversityProfile[]): void {
+  writeJson("universities.json", list);
+}
+
+export interface TrackGroupMeta {
+  slug: string;
+  regex: RegExp;
+  rawQuery: string;
+  aliases: string[];
+  profile: UniversityProfile;
+}
+
+const TRACK_GROUP_CONFIGS: TrackGroupMeta[] = [
+  {
+    slug: "med",
+    regex: /의예|의대|의학과|의과대/,
+    rawQuery: "의예",
+    aliases: ["med", "medical", "의대", "의예과", "전국 의대", "의대 (의예과)"],
+    profile: {
+      slug: "med",
+      name: {
+        ko: "의대 (전국 의예과)",
+        en: "Korean Medical Schools (Pre-Med)",
+        zh: "韩国全国医学院",
+        ja: "韓国全国医学部",
+      },
+      shortName: "의대",
+      country: "South Korea",
+      countryCode: "KR",
+      region: "KR",
+      city: "전국 40개 의과대학",
+      lat: 37.5665,
+      lng: 126.978,
+      type: "통합",
+      color: "#059669",
+      coverGradient: "linear-gradient(135deg, #065f46 0%, #059669 100%)",
+      hasMedical: true,
+      yieldRate: 88,
+      members: 4200,
+      website: "https://www.kamc.kr",
+      description: {
+        ko: "전국 40개 의과대학(의예과) 전체 동시합격 표본을 통합 집계한 메디컬 트랙 비교 그룹입니다.",
+        en: "Aggregated cross-admit cohort across all 40 Korean medical schools.",
+        zh: "汇总韩国40所医学院的跨录取选择统计。",
+        ja: "韓国40医学部の同時合格データを統合集計したグループです。",
+      },
+      majors: [{ name: "의예과", nameEn: "Pre-Medicine", track: "medical" }],
+      notices: [],
+      freePosts: [],
+      news: [],
+      gallery: [],
+      youtube: [],
+      lifeQA: [],
+      careerPosts: [],
+    },
+  },
+  {
+    slug: "dent",
+    regex: /치예|치대|치의예|치의학/,
+    rawQuery: "치의",
+    aliases: ["dent", "dental", "치대", "치의예과", "전국 치대", "치대 (치의예과)"],
+    profile: {
+      slug: "dent",
+      name: {
+        ko: "치대 (전국 치의예과)",
+        en: "Korean Dental Schools",
+        zh: "韩国全国牙医学院",
+        ja: "韓国全国歯学部",
+      },
+      shortName: "치대",
+      country: "South Korea",
+      countryCode: "KR",
+      region: "KR",
+      city: "전국 11개 치과대학",
+      lat: 37.5665,
+      lng: 126.978,
+      type: "통합",
+      color: "#7C3AED",
+      coverGradient: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%)",
+      hasMedical: true,
+      yieldRate: 84,
+      members: 1450,
+      website: "https://www.kda.or.kr",
+      description: {
+        ko: "전국 11개 치과대학(치의예과) 동시합격 표본을 통합 집계한 메디컬 트랙 비교 그룹입니다.",
+        en: "Aggregated cross-admit cohort across all 11 Korean dental schools.",
+        zh: "汇总韩国11所牙医学院的跨录取选择统计。",
+        ja: "韓国11歯学部の同時合格データを統合集計したグループです。",
+      },
+      majors: [{ name: "치의예과", nameEn: "Pre-Dentistry", track: "medical" }],
+      notices: [],
+      freePosts: [],
+      news: [],
+      gallery: [],
+      youtube: [],
+      lifeQA: [],
+      careerPosts: [],
+    },
+  },
+  {
+    slug: "pharm",
+    regex: /약대|약학과|약학대/,
+    rawQuery: "약학",
+    aliases: ["pharm", "pharmacy", "약대", "약학과", "전국 약대", "약대 (약학과)"],
+    profile: {
+      slug: "pharm",
+      name: {
+        ko: "약대 (전국 약학과)",
+        en: "Korean Pharmacy Schools",
+        zh: "韩国全国药学院",
+        ja: "韓国全国薬学部",
+      },
+      shortName: "약대",
+      country: "South Korea",
+      countryCode: "KR",
+      region: "KR",
+      city: "전국 37개 약학대학",
+      lat: 37.5665,
+      lng: 126.978,
+      type: "통합",
+      color: "#0284C7",
+      coverGradient: "linear-gradient(135deg, #075985 0%, #0284c7 100%)",
+      hasMedical: true,
+      yieldRate: 78,
+      members: 2300,
+      website: "https://www.kpanet.or.kr",
+      description: {
+        ko: "전국 37개 약학대학(약학과) 동시합격 표본을 통합 집계한 메디컬 트랙 비교 그룹입니다.",
+        en: "Aggregated cross-admit cohort across all 37 Korean pharmacy schools.",
+        zh: "汇总韩国37所药学院的跨录取选择统计。",
+        ja: "韓国37薬学部の同時合格データを統合集計したグループです。",
+      },
+      majors: [{ name: "약학과", nameEn: "Pharmacy", track: "medical" }],
+      notices: [],
+      freePosts: [],
+      news: [],
+      gallery: [],
+      youtube: [],
+      lifeQA: [],
+      careerPosts: [],
+    },
+  },
+  {
+    slug: "oriental",
+    regex: /한의예|한의대|한의학/,
+    rawQuery: "한의",
+    aliases: ["oriental", "hanui", "한의대", "한의예과", "전국 한의대", "한의대 (한의예과)"],
+    profile: {
+      slug: "oriental",
+      name: {
+        ko: "한의대 (전국 한의예과)",
+        en: "Korean Oriental Medicine Schools",
+        zh: "韩国全国韩医学院",
+        ja: "韓国全国韓医学部",
+      },
+      shortName: "한의대",
+      country: "South Korea",
+      countryCode: "KR",
+      region: "KR",
+      city: "전국 12개 한의과대학",
+      lat: 37.5665,
+      lng: 126.978,
+      type: "통합",
+      color: "#B45309",
+      coverGradient: "linear-gradient(135deg, #78350f 0%, #b45309 100%)",
+      hasMedical: true,
+      yieldRate: 81,
+      members: 1680,
+      website: "https://www.akom.org",
+      description: {
+        ko: "전국 12개 한의과대학(한의예과) 동시합격 표본을 통합 집계한 메디컬 트랙 비교 그룹입니다.",
+        en: "Aggregated cross-admit cohort across all 12 Korean Oriental Medicine schools.",
+        zh: "汇总韩国12所韩医学院的跨录取选择统计。",
+        ja: "韓国12韓医学部の同時合格データを統合集計したグループです。",
+      },
+      majors: [{ name: "한의예과", nameEn: "Korean Medicine", track: "medical" }],
+      notices: [],
+      freePosts: [],
+      news: [],
+      gallery: [],
+      youtube: [],
+      lifeQA: [],
+      careerPosts: [],
+    },
+  },
+  {
+    slug: "vet",
+    regex: /수의예|수의대|수의학/,
+    rawQuery: "수의",
+    aliases: ["vet", "veterinary", "수의대", "수의예과", "전국 수의대", "수의대 (수의예과)"],
+    profile: {
+      slug: "vet",
+      name: {
+        ko: "수의대 (전국 수의예과)",
+        en: "Korean Veterinary Schools",
+        zh: "韩国全国兽医学院",
+        ja: "韓国全国獣医学部",
+      },
+      shortName: "수의대",
+      country: "South Korea",
+      countryCode: "KR",
+      region: "KR",
+      city: "전국 10개 수의과대학",
+      lat: 37.5665,
+      lng: 126.978,
+      type: "통합",
+      color: "#0D9488",
+      coverGradient: "linear-gradient(135deg, #115e59 0%, #0d9488 100%)",
+      hasMedical: true,
+      yieldRate: 74,
+      members: 1120,
+      website: "https://www.kvma.or.kr",
+      description: {
+        ko: "전국 10개 수의과대학(수의예과) 동시합격 표본을 통합 집계한 메디컬 트랙 비교 그룹입니다.",
+        en: "Aggregated cross-admit cohort across all 10 Korean veterinary schools.",
+        zh: "汇总韩国10所兽医学院的跨录取选择统计。",
+        ja: "韓国10獣医学部の同時合格データを統合集計したグループです。",
+      },
+      majors: [{ name: "수의예과", nameEn: "Veterinary Medicine", track: "medical" }],
+      notices: [],
+      freePosts: [],
+      news: [],
+      gallery: [],
+      youtube: [],
+      lifeQA: [],
+      careerPosts: [],
+    },
+  },
+];
+
+export function getTrackGroupConfigs(): TrackGroupMeta[] {
+  return TRACK_GROUP_CONFIGS;
+}
+
+export function isTrackGroupSlug(slug?: string): boolean {
+  if (!slug) return false;
+  const k = slug.trim().toLowerCase();
+  return TRACK_GROUP_CONFIGS.some((t) => t.slug === k);
+}
+
+export function getTrackGroupBySlugOrName(slugOrName: string): TrackGroupMeta | undefined {
+  const q = decodeURIComponent(slugOrName).trim().toLowerCase();
+  return TRACK_GROUP_CONFIGS.find(
+    (t) => t.slug === q || t.aliases.some((a) => a.toLowerCase() === q)
+  );
+}
+
+export function getUniversityOrTrackBySlugOrName(slugOrName: string): UniversityProfile | undefined {
+  const track = getTrackGroupBySlugOrName(slugOrName);
+  if (track) return track.profile;
+  return getUniversityBySlugOrName(slugOrName);
+}
+
+export function submissionMatchesEntity(
+  s: CrossAdmitSubmission,
+  entity: UniversityProfile
+): boolean {
+  const track = getTrackGroupBySlugOrName(entity.slug);
+  if (track) {
+    const hay = `${s.registeredMajor || ""} ${s.review || ""} ${s.quote || ""} ${(
+      s.admittedUniversities || []
+    ).join(" ")}`;
+    return track.regex.test(hay);
+  }
+  return Boolean(
+    (s.admittedSlugs && s.admittedSlugs.includes(entity.slug)) ||
+      s.admittedUniversities.includes(entity.name.ko)
+  );
+}
+
+export function resolveSubmissionChoiceSide(
+  s: CrossAdmitSubmission,
+  leftEntity: UniversityProfile,
+  rightEntity: UniversityProfile
+): "LEFT" | "RIGHT" | "OTHER" {
+  const leftTrack = getTrackGroupBySlugOrName(leftEntity.slug);
+  const rightTrack = getTrackGroupBySlugOrName(rightEntity.slug);
+
+  if (leftTrack && !rightTrack) {
+    const enrolledRightUni =
+      s.registeredSlug === rightEntity.slug || s.registeredUniversity === rightEntity.name.ko;
+    const enrolledInTrackMajor = leftTrack.regex.test(s.registeredMajor || "");
+    if (enrolledRightUni && !enrolledInTrackMajor) return "RIGHT";
+    if (enrolledInTrackMajor) return "LEFT";
+    // If enrolled in another school (not rightEntity), and this record matched the track, treat as track choice
+    if (!enrolledRightUni) return "LEFT";
+    return "RIGHT";
+  }
+
+  if (rightTrack && !leftTrack) {
+    const enrolledLeftUni =
+      s.registeredSlug === leftEntity.slug || s.registeredUniversity === leftEntity.name.ko;
+    const enrolledInTrackMajor = rightTrack.regex.test(s.registeredMajor || "");
+    if (enrolledLeftUni && !enrolledInTrackMajor) return "LEFT";
+    if (enrolledInTrackMajor) return "RIGHT";
+    if (!enrolledLeftUni) return "RIGHT";
+    return "LEFT";
+  }
+
+  if (s.registeredSlug === leftEntity.slug || s.registeredUniversity === leftEntity.name.ko) {
+    return "LEFT";
+  }
+  if (s.registeredSlug === rightEntity.slug || s.registeredUniversity === rightEntity.name.ko) {
+    return "RIGHT";
+  }
+  return "OTHER";
+}
+
+export function getUniversityBySlugOrName(slugOrName: string): UniversityProfile | undefined {
+  const list = getUniversities();
+  const q = decodeURIComponent(slugOrName).trim().toLowerCase();
+
+  // Direct slug match
+  const bySlug = list.find((u) => u.slug.toLowerCase() === q);
+  if (bySlug) return bySlug;
+
+  // Legacy forum slug aliases
+  const legacyMap: Record<string, string> = {
+    "seoul-national": "snu",
+    sungkunkwan: "skku",
+    chungang: "cau",
+    "seoul-city": "uos",
+    kyunghee: "khu",
+    pusan: "pnu",
+    berkeley: "uc-berkeley",
+  };
+  if (legacyMap[q]) {
+    const aliased = list.find((u) => u.slug === legacyMap[q]);
+    if (aliased) return aliased;
+  }
+
+  // Name match (ko / en / zh / ja / shortName)
+  return list.find(
+    (u) =>
+      u.name.ko.toLowerCase() === q ||
+      u.name.en.toLowerCase() === q ||
+      u.shortName.toLowerCase() === q ||
+      u.name.ko.toLowerCase().includes(q) ||
+      u.name.en.toLowerCase().includes(q)
+  );
+}
+
+export function getCuratedMatchups(): CuratedMatchup[] {
+  return readJson<CuratedMatchup[]>("curated-matchups.json", []);
+}
+
+export function saveCuratedMatchups(list: CuratedMatchup[]): void {
+  writeJson("curated-matchups.json", list);
+}
+
+export function getCrossAdmitSubmissions(): CrossAdmitSubmission[] {
+  return readJson<CrossAdmitSubmission[]>("crossadmit.json", []);
+}
+
+export function saveCrossAdmitSubmissions(list: CrossAdmitSubmission[]): void {
+  writeJson("crossadmit.json", list);
+}
+
+export function getAdmissionRecords(): AdmissionRecord[] {
+  return readJson<AdmissionRecord[]>("all-admissions.json", []);
+}
+
+export function saveAdmissionRecords(list: AdmissionRecord[]): void {
+  writeJson("all-admissions.json", list);
+}
+
+export interface ComputedComparison {
+  id: string;
+  isCurated: boolean;
+  heroFor?: string[];
+  category: "medical" | "global" | "koreaStudy" | "rival" | "contract";
+  badge: string;
+  tag: string;
+  university1: string;
+  university2: string;
+  slug1?: string;
+  slug2?: string;
+  short1: string;
+  short2: string;
+  color1: string;
+  color2: string;
+  textDark1?: boolean;
+  textDark2?: boolean;
+  publicGuess1: number;
+  title: { ko: string; en: string; zh: string; ja: string };
+  subtitle: { ko: string; en: string; zh: string; ja: string };
+  insight: { ko: string; en: string; zh: string; ja: string };
+  totalAdmitted: number;
+  choseUniversity1: number;
+  choseUniversity2: number;
+  percentage1: number;
+  percentage2: number;
+  confidenceInterval1: { min: number; max: number };
+  confidenceInterval2: { min: number; max: number };
+  ciMargin: string;
+  subBreakdown?: Array<{ label: string; leftPct: number; rightPct: number; n: number }>;
+  reasonsLeft?: CuratedMatchup["reasonsLeft"];
+  reasonsRight?: CuratedMatchup["reasonsRight"];
+  majorStats?: {
+    university1: Array<{ major: string; total: number; chose: number; percentage: number }>;
+    university2: Array<{ major: string; total: number; chose: number; percentage: number }>;
+  };
+}
+
+function calcCI(pct: number, total: number): { min: number; max: number; margin: number } {
+  if (total <= 0) return { min: 0, max: 100, margin: 0 };
+  const margin = Math.round(1.96 * Math.sqrt((pct * (100 - pct)) / total) * 10) / 10;
+  return {
+    min: Math.max(0, Math.round((pct - margin) * 10) / 10),
+    max: Math.min(100, Math.round((pct + margin) * 10) / 10),
+    margin,
+  };
+}
+
+export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComparison[] {
+  const curated = getCuratedMatchups();
+  const allSubmissions = getCrossAdmitSubmissions();
+  const submissions = verifiedOnly ? allSubmissions.filter((s) => s.verified) : allSubmissions;
+  const universities = getUniversities();
+  const uniByName = new Map<string, UniversityProfile>();
+  const uniBySlug = new Map<string, UniversityProfile>();
+  universities.forEach((u) => {
+    uniByName.set(u.name.ko, u);
+    uniByName.set(u.name.en, u);
+    uniBySlug.set(u.slug, u);
+  });
+
+  const results: ComputedComparison[] = [];
+  const usedPairs = new Set<string>();
+
+  // 1. Curated flagship matchups enriched with live submissions
+  for (const m of curated) {
+    const leftUni = getTrackGroupBySlugOrName(m.leftSlug)?.profile || uniBySlug.get(m.leftSlug);
+    const rightUni = getTrackGroupBySlugOrName(m.rightSlug)?.profile || uniBySlug.get(m.rightSlug);
+    const leftNames = new Set([m.leftName, leftUni?.name.ko, leftUni?.name.en].filter(Boolean));
+    const rightNames = new Set([m.rightName, rightUni?.name.ko, rightUni?.name.en].filter(Boolean));
+
+    let extraLeft = 0;
+    let extraRight = 0;
+    for (const s of submissions) {
+      const hasLeft = leftUni
+        ? submissionMatchesEntity(s, leftUni)
+        : (s.admittedSlugs && s.admittedSlugs.includes(m.leftSlug)) ||
+          s.admittedUniversities.some((n) => leftNames.has(n));
+      const hasRight = rightUni
+        ? submissionMatchesEntity(s, rightUni)
+        : (s.admittedSlugs && s.admittedSlugs.includes(m.rightSlug)) ||
+          s.admittedUniversities.some((n) => rightNames.has(n));
+      if (hasLeft && hasRight) {
+        if (leftUni && rightUni) {
+          const side = resolveSubmissionChoiceSide(s, leftUni, rightUni);
+          if (side === "LEFT") extraLeft++;
+          else if (side === "RIGHT") extraRight++;
+        } else if (s.registeredSlug === m.leftSlug || leftNames.has(s.registeredUniversity)) {
+          extraLeft++;
+        } else if (s.registeredSlug === m.rightSlug || rightNames.has(s.registeredUniversity)) {
+          extraRight++;
+        }
+      }
+    }
+
+    const chose1 = (verifiedOnly ? m.baseLeftVer : m.baseLeftAll) + extraLeft;
+    const chose2 = (verifiedOnly ? m.baseRightVer : m.baseRightAll) + extraRight;
+    const total = chose1 + chose2;
+    const pct1 = total > 0 ? Math.round((chose1 / total) * 100) : 50;
+    const pct2 = 100 - pct1;
+    const ci1 = calcCI(pct1, total);
+    const ci2 = calcCI(pct2, total);
+
+    const pairKey = [m.leftSlug, m.rightSlug].sort().join("::");
+    usedPairs.add(pairKey);
+
+    results.push({
+      id: m.id,
+      isCurated: true,
+      heroFor: m.heroFor,
+      category: m.category,
+      badge: m.badge,
+      tag: m.tag,
+      university1: m.leftName,
+      university2: m.rightName,
+      slug1: m.leftSlug,
+      slug2: m.rightSlug,
+      short1: m.leftShort,
+      short2: m.rightShort,
+      color1: m.leftColor,
+      color2: m.rightColor,
+      textDark1: m.leftTextDark,
+      textDark2: m.rightTextDark,
+      publicGuess1: m.publicGuessLeft,
+      title: m.title,
+      subtitle: m.subtitle,
+      insight: m.insight,
+      totalAdmitted: total,
+      choseUniversity1: chose1,
+      choseUniversity2: chose2,
+      percentage1: pct1,
+      percentage2: pct2,
+      confidenceInterval1: { min: ci1.min, max: ci1.max },
+      confidenceInterval2: { min: ci2.min, max: ci2.max },
+      ciMargin: `±${ci1.margin}%`,
+      subBreakdown: m.subBreakdown,
+      reasonsLeft: m.reasonsLeft,
+      reasonsRight: m.reasonsRight,
+    });
+  }
+
+  // 2. Dynamic comparisons derived from user submissions not already in curated list
+  const pairStats = new Map<
+    string,
+    { u1: string; u2: string; slug1?: string; slug2?: string; chose1: number; chose2: number; total: number }
+  >();
+
+  for (const s of submissions) {
+    const unis = s.admittedUniversities;
+    for (let i = 0; i < unis.length; i++) {
+      for (let j = i + 1; j < unis.length; j++) {
+        const [u1, u2] = [unis[i], unis[j]].sort();
+        const prof1 = uniByName.get(u1);
+        const prof2 = uniByName.get(u2);
+        const slugPair = [prof1?.slug || u1, prof2?.slug || u2].sort().join("::");
+        if (usedPairs.has(slugPair)) continue;
+
+        const key = `${u1} vs ${u2}`;
+        const existing = pairStats.get(key) || {
+          u1,
+          u2,
+          slug1: prof1?.slug,
+          slug2: prof2?.slug,
+          chose1: 0,
+          chose2: 0,
+          total: 0,
+        };
+        existing.total++;
+        if (s.registeredUniversity === u1) existing.chose1++;
+        else if (s.registeredUniversity === u2) existing.chose2++;
+        pairStats.set(key, existing);
+      }
+    }
+  }
+
+  for (const [key, st] of pairStats.entries()) {
+    const decisive = st.chose1 + st.chose2;
+    if (decisive < 2) continue;
+    const pct1 = Math.round((st.chose1 / decisive) * 100);
+    const pct2 = 100 - pct1;
+    const ci1 = calcCI(pct1, decisive);
+    const ci2 = calcCI(pct2, decisive);
+    const p1 = st.slug1 ? uniBySlug.get(st.slug1) : undefined;
+    const p2 = st.slug2 ? uniBySlug.get(st.slug2) : undefined;
+    const isGlobal = p1?.region !== "KR" || p2?.region !== "KR";
+
+    results.push({
+      id: encodeURIComponent(key.toLowerCase().replace(/\s+/g, "-").replace(/[()]/g, "")),
+      isCurated: false,
+      category: isGlobal ? "global" : "rival",
+      badge: `표본 ${decisive}명`,
+      tag: isGlobal ? "글로벌 비교" : "국내 비교",
+      university1: st.u1,
+      university2: st.u2,
+      slug1: st.slug1,
+      slug2: st.slug2,
+      short1: p1?.shortName || st.u1.slice(0, 6),
+      short2: p2?.shortName || st.u2.slice(0, 6),
+      color1: "#38BDF8",
+      color2: "#A3E635",
+      textDark1: true,
+      textDark2: true,
+      publicGuess1: 50,
+      title: {
+        ko: `${st.u1} vs ${st.u2}`,
+        en: `${p1?.name.en || st.u1} vs ${p2?.name.en || st.u2}`,
+        zh: `${p1?.name.zh || st.u1} vs ${p2?.name.zh || st.u2}`,
+        ja: `${p1?.name.ja || st.u1} vs ${p2?.name.ja || st.u2}`,
+      },
+      subtitle: {
+        ko: `두 대학 동시합격자 ${decisive}명의 실제 최종 등록 통계`,
+        en: `Actual enrollment split across ${decisive} dual-admitted students`,
+        zh: `${decisive} 名双录取学生的实际最终入读比例`,
+        ja: `同時合格者 ${decisive} 名の実際の最終進学統計`,
+      },
+      insight: {
+        ko: `현재 집계된 복수합격 기록 기준 ${pct1 >= pct2 ? st.u1 : st.u2} 선택 비율이 ${Math.max(pct1, pct2)}%입니다.`,
+        en: `Based on recorded dual admits, ${pct1 >= pct2 ? p1?.name.en || st.u1 : p2?.name.en || st.u2} leads at ${Math.max(pct1, pct2)}%.`,
+        zh: `根据当前记录，${pct1 >= pct2 ? p1?.name.zh || st.u1 : p2?.name.zh || st.u2} 占比 ${Math.max(pct1, pct2)}%。`,
+        ja: `現在の集計では ${pct1 >= pct2 ? p1?.name.ja || st.u1 : p2?.name.ja || st.u2} が ${Math.max(pct1, pct2)}% です。`,
+      },
+      totalAdmitted: decisive,
+      choseUniversity1: st.chose1,
+      choseUniversity2: st.chose2,
+      percentage1: pct1,
+      percentage2: pct2,
+      confidenceInterval1: { min: ci1.min, max: ci1.max },
+      confidenceInterval2: { min: ci2.min, max: ci2.max },
+      ciMargin: `±${ci1.margin}%`,
+    });
+  }
+
+  return results;
+}

@@ -1,715 +1,421 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import StructuredData from "@/components/StructuredData";
-
-interface MajorStat {
-  major: string;
-  total: number;
-  chose: number;
-  percentage: number;
-}
-
-interface CrossAdmitRecord {
-  id: string;
-  university1: string;
-  university2: string;
-  totalAdmitted: number;
-  choseUniversity1: number;
-  choseUniversity2: number;
-  percentage1: number;
-  percentage2: number;
-  confidenceInterval1: { min: number; max: number };
-  confidenceInterval2: { min: number; max: number };
-  majorStats?: {
-    university1: MajorStat[];
-    university2: MajorStat[];
-    majorMatches?: Array<{
-      major1: string;
-      major2: string;
-      total: number;
-      chose1: number;
-      chose2: number;
-      percentage1: number;
-      percentage2: number;
-    }>;
-  };
-}
-
-interface SubmissionRecord {
-  id: string;
-  admittedUniversities: string[];
-  registeredUniversity: string;
-  admittedMajors: Record<string, string>;
-  registeredMajor: string;
-  createdAt: string;
-}
-
-function getSimilarUniversities(university: string): string[] {
-  const similarMap: Record<string, string[]> = {
-    "University of California, Los Angeles": [
-      "University of California, Berkeley",
-      "University of California, San Diego",
-      "Stanford University",
-      "Harvard University",
-      "University of California, Irvine",
-      "Yale University",
-      "University of Michigan - Ann Arbor",
-      "University of California, Santa Barbara",
-      "New York University",
-    ],
-    "University of Southern California": [
-      "University of California, Berkeley",
-      "Stanford University",
-      "University of California, San Diego",
-      "Harvard University",
-      "New York University",
-      "University of California, Irvine",
-      "University of California, Santa Barbara",
-      "University of Michigan - Ann Arbor",
-      "Yale University",
-    ],
-    "서울대학교": [
-      "연세대학교(서울캠)",
-      "고려대학교(서울캠)",
-      "성균관대학교",
-      "한양대학교",
-      "중앙대학교",
-    ],
-    "연세대학교(서울캠)": [
-      "서울대학교",
-      "고려대학교(서울캠)",
-      "성균관대학교",
-      "한양대학교",
-      "중앙대학교",
-    ],
-    "고려대학교(서울캠)": [
-      "서울대학교",
-      "연세대학교(서울캠)",
-      "성균관대학교",
-      "한양대학교",
-      "중앙대학교",
-    ],
-    "Stanford University": [
-      "Harvard University",
-      "MIT",
-      "UC Berkeley",
-      "Yale University",
-      "Princeton University",
-    ],
-    "UC Berkeley": [
-      "Stanford University",
-      "UCLA",
-      "UC San Diego",
-      "University of Michigan - Ann Arbor",
-      "University of Virginia",
-    ],
-    "Harvard University": [
-      "Stanford University",
-      "MIT",
-      "Yale University",
-      "Princeton University",
-      "Columbia University",
-    ],
-    "MIT": [
-      "Stanford University",
-      "Harvard University",
-      "UC Berkeley",
-      "Caltech",
-      "Carnegie Mellon University",
-    ],
-  };
-
-  return similarMap[university] || [];
-}
+import { ArrowLeft, ThumbsUp, CheckCircle2, Building2, FilePlus2 } from "lucide-react";
+import { useApp } from "@/components/AppContext";
+import { pickText } from "@/lib/i18n";
+import type { ComputedComparison } from "@/lib/dataStore";
+import type { CrossAdmitSubmission } from "@/lib/types";
 
 export default function CrossAdmitDetailPage() {
   const params = useParams();
-  const comparisonId = (params.id as string) || "";
-  const [comparison, setComparison] = useState<CrossAdmitRecord | null>(null);
-  const [submissions, setSubmissions] = useState<SubmissionRecord[]>([]);
+  const id = String(params.id || "");
+  const { lang, verifiedOnly, t } = useApp();
+
+  const [comparison, setComparison] = useState<ComputedComparison | null>(null);
+  const [submissions, setSubmissions] = useState<CrossAdmitSubmission[]>([]);
   const [loading, setLoading] = useState(true);
+  const [commentSide, setCommentSide] = useState<"left" | "right">("left");
+  const [commentText, setCommentText] = useState("");
+  const [submittingComment, setSubmittingComment] = useState(false);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // comparisonId로 직접 조회
-        const response = await fetch(`/api/crossadmit?id=${encodeURIComponent(comparisonId)}`);
-        const data = await response.json();
-        
-        if (data.success && data.comparison) {
-          const found = data.comparison;
-          setComparison({
-            id: found.id,
-            university1: found.university1,
-            university2: found.university2,
-            totalAdmitted: found.totalAdmitted,
-            choseUniversity1: found.choseUniversity1,
-            choseUniversity2: found.choseUniversity2,
-            percentage1: found.percentage1,
-            percentage2: found.percentage2,
-            confidenceInterval1: found.confidenceInterval1,
-            confidenceInterval2: found.confidenceInterval2,
-            majorStats: found.majorStats,
-          });
+  const loadComparison = async () => {
+    try {
+      const res = await fetch(
+        `/api/crossadmit?id=${encodeURIComponent(id)}&verified=${verifiedOnly ? "true" : "false"}`
+      );
+      const data = await res.json();
+      if (data.success && data.comparison) {
+        const comp: ComputedComparison = data.comparison;
+        setComparison(comp);
 
-          // 개별 제출 데이터 가져오기
-          const submissionsResponse = await fetch(
-            `/api/crossadmit?university1=${encodeURIComponent(found.university1)}&university2=${encodeURIComponent(found.university2)}`
-          );
-          const submissionsData = await submissionsResponse.json();
-          if (submissionsData.success && submissionsData.submissions) {
-            setSubmissions(submissionsData.submissions);
-          }
-        } else {
-          // comparisonId로 찾지 못하면 전체 목록에서 검색
-          const allResponse = await fetch("/api/crossadmit");
-          const allData = await allResponse.json();
-          
-          if (allData.success && allData.comparisons) {
-            const found = allData.comparisons.find((c: any) => c.id === comparisonId);
-            if (found) {
-              setComparison({
-                id: found.id,
-                university1: found.university1,
-                university2: found.university2,
-                totalAdmitted: found.totalAdmitted,
-                choseUniversity1: found.choseUniversity1,
-                choseUniversity2: found.choseUniversity2,
-                percentage1: found.percentage1,
-                percentage2: found.percentage2,
-                confidenceInterval1: found.confidenceInterval1,
-                confidenceInterval2: found.confidenceInterval2,
-                majorStats: found.majorStats,
-              });
-
-              // 개별 제출 데이터 가져오기
-              const submissionsResponse = await fetch(
-                `/api/crossadmit?university1=${encodeURIComponent(found.university1)}&university2=${encodeURIComponent(found.university2)}`
-              );
-              const submissionsData = await submissionsResponse.json();
-              if (submissionsData.success && submissionsData.submissions) {
-                setSubmissions(submissionsData.submissions);
-              }
-            }
-          }
+        const subRes = await fetch(
+          `/api/crossadmit?university1=${encodeURIComponent(comp.slug1 || comp.university1)}&university2=${encodeURIComponent(comp.slug2 || comp.university2)}&verified=${verifiedOnly ? "true" : "false"}`
+        );
+        const subJson = await subRes.json();
+        if (subJson.success) {
+          setSubmissions(subJson.submissions || []);
         }
-      } catch (error) {
-        console.error("Error fetching comparison:", error);
-      } finally {
-        setLoading(false);
+      } else {
+        setComparison(null);
       }
-    };
-
-    if (comparisonId) {
-      fetchData();
-    } else {
+    } catch (err) {
+      console.error("[Detail] Error:", err);
+    } finally {
       setLoading(false);
     }
-  }, [comparisonId]);
+  };
+
+  useEffect(() => {
+    loadComparison();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, verifiedOnly]);
+
+  const handleLikeReason = async (side: "left" | "right", commentId: string) => {
+    if (!comparison?.isCurated) return;
+    await fetch(`/api/crossadmit/${encodeURIComponent(comparison.id)}/comment`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "like", side, commentId }),
+    });
+    loadComparison();
+  };
+
+  const handleSubmitReason = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!comparison || !commentText.trim()) return;
+    setSubmittingComment(true);
+    try {
+      if (comparison.isCurated) {
+        const res = await fetch(`/api/crossadmit/${encodeURIComponent(comparison.id)}/comment`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            side: commentSide,
+            text: commentText.trim(),
+            user: "class27_admit",
+            verified: true,
+          }),
+        });
+        if (res.ok) {
+          setCommentText("");
+          await loadComparison();
+        }
+      }
+    } finally {
+      setSubmittingComment(false);
+    }
+  };
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#f5f3f0] flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-gray-600">로딩 중...</p>
+      <main className="max-w-5xl mx-auto px-4 py-12">
+        <div className="nb-box bg-white p-10 text-center text-sm font-black">
+          선택 통계를 불러오는 중입니다...
         </div>
       </main>
     );
   }
 
-  // comparisonId에서 대학명 추출 시도
-  const parseUniversityNames = (id: string): { uni1: string; uni2: string } | null => {
-    try {
-      const decoded = decodeURIComponent(id);
-      const parts = decoded.split("-vs-");
-      if (parts.length === 2) {
-        // 괄호 복원 시도 (서울캠 -> (서울캠))
-        let uni1 = parts[0];
-        let uni2 = parts[1];
-        
-        // 일반적인 패턴 복원
-        uni1 = uni1.replace(/(서울캠|서울캠퍼스)/, "($1)");
-        uni2 = uni2.replace(/(서울캠|서울캠퍼스)/, "($1)");
-        uni1 = uni1.replace(/(안산캠|안산캠퍼스)/, "($1)");
-        uni2 = uni2.replace(/(안산캠|안산캠퍼스)/, "($1)");
-        uni1 = uni1.replace(/(수원캠|수원캠퍼스)/, "($1)");
-        uni2 = uni2.replace(/(수원캠|수원캠퍼스)/, "($1)");
-        
-        return { uni1, uni2 };
-      }
-    } catch (e) {
-      // 파싱 실패
-    }
-    return null;
-  };
-
-  // 데이터가 없을 때 URL에서 대학명 추출
-  const parsedNames = !comparison && comparisonId ? parseUniversityNames(comparisonId) : null;
-  
-  if (!comparison && !parsedNames) {
+  if (!comparison) {
     return (
-      <main className="min-h-screen bg-[#f5f3f0] flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">비교를 찾을 수 없습니다</h1>
-          <Link href="/crossadmit" className="text-blue-600 hover:underline">
-            크로스어드밋으로 돌아가기
+      <main className="max-w-5xl mx-auto px-4 py-12">
+        <div className="nb-box bg-white p-10 text-center space-y-4">
+          <h1 className="text-xl font-black">해당 비교 데이터를 찾을 수 없습니다.</h1>
+          <Link href="/" className="nb-btn inline-block bg-[#FDE047] px-4 py-2 text-xs font-black">
+            ← {t.nav.home}
           </Link>
         </div>
       </main>
     );
   }
 
-  // 파싱된 대학명으로 기본 비교 데이터 생성
-  const displayComparison = comparison || (parsedNames ? {
-    id: comparisonId,
-    university1: parsedNames.uni1,
-    university2: parsedNames.uni2,
-    totalAdmitted: 0,
-    choseUniversity1: 0,
-    choseUniversity2: 0,
-    percentage1: 0,
-    percentage2: 0,
-    confidenceInterval1: { min: 0, max: 0 },
-    confidenceInterval2: { min: 0, max: 0 },
-    majorStats: undefined,
-  } : null);
-
-  if (!displayComparison) {
-    return (
-      <main className="min-h-screen bg-[#f5f3f0] flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">비교를 찾을 수 없습니다</h1>
-          <Link href="/crossadmit" className="text-blue-600 hover:underline">
-            크로스어드밋으로 돌아가기
-          </Link>
-        </div>
-      </main>
-    );
-  }
-
-  const isSignificant = Math.abs(displayComparison.percentage1 - displayComparison.percentage2) > 5;
-
-  // 구조화된 데이터 생성 (다국어 지원)
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "StatisticalPopulation",
-    name: `${displayComparison.university1} vs ${displayComparison.university2}`,
-    alternateName: [
-      `${displayComparison.university1} vs ${displayComparison.university2}`,
-      `${displayComparison.university1} 对比 ${displayComparison.university2}`,
-    ],
-    description: `두 대학에 동시에 합격한 학생들의 선택 통계 | Admission statistics for students accepted to both universities | 同时被两所大学录取的学生的选择统计`,
-    inLanguage: ["ko", "en", "zh-CN", "zh-TW", "es", "ja"],
-    statistic: [
-      {
-        "@type": "StatisticalVariable",
-        name: displayComparison.university1,
-        value: displayComparison.percentage1,
-        unitCode: "P1",
-      },
-      {
-        "@type": "StatisticalVariable",
-        name: displayComparison.university2,
-        value: displayComparison.percentage2,
-        unitCode: "P1",
-      },
-    ],
-    populationType: "대학 합격자 | University Admitted Students | 大学录取学生",
-    size: displayComparison.totalAdmitted,
-    about: {
-      "@type": "Thing",
-      name: "Study in Korea | 留学韩国 | Estudiar en Corea",
-      description: "Korean university admission information for international students",
-    },
-  };
+  const registerHref =
+    comparison.slug1 && comparison.slug2
+      ? `/crossadmit/register?left=${encodeURIComponent(comparison.slug1)}&right=${encodeURIComponent(comparison.slug2)}`
+      : "/crossadmit/register";
 
   return (
-    <>
-      <StructuredData data={structuredData} />
-      <main className="min-h-screen bg-[#f5f3f0]">
-        <div className="container mx-auto px-4 py-8">
+    <main className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+      {/* Top Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
-          href="/crossadmit"
-          className="text-blue-600 hover:text-blue-700 text-sm mb-6 inline-block"
+          href="/"
+          className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5"
         >
-          ← 크로스어드밋으로 돌아가기
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>{t.nav.home}</span>
         </Link>
-
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-            <div className="grid grid-cols-2 divide-x divide-gray-200">
-              {/* 왼쪽 */}
-                     <div className="p-12 text-center">
-                <div className={`text-7xl font-bold mb-4 ${
-                  displayComparison.percentage1 > displayComparison.percentage2
-                    ? "text-green-600"
-                    : "text-gray-400"
-                }`}>
-                  {displayComparison.percentage1}%
-                </div>
-                <div className="text-base text-gray-500 mb-2">choose</div>
-                <div className="text-2xl font-bold text-blue-600 mb-6">
-                  {displayComparison.university1}
-                </div>
-                {displayComparison.totalAdmitted > 0 && (
-                  <>
-                    <div className="text-sm text-gray-500 mb-8">
-                      95% confidence interval: {displayComparison.confidenceInterval1.min}% to {displayComparison.confidenceInterval1.max}%
-                    </div>
-                    <div className="text-lg font-semibold text-gray-700 mb-2">
-                      {displayComparison.choseUniversity1.toLocaleString()}명 선택
-                    </div>
-                  </>
-                )}
-                {displayComparison.totalAdmitted === 0 && (
-                  <div className="text-sm text-gray-500 mb-8">
-                    아직 데이터가 없습니다
-                  </div>
-                )}
-              </div>
-
-              {/* 오른쪽 */}
-              <div className="p-12 text-center">
-                <div className={`text-7xl font-bold mb-4 ${
-                  displayComparison.percentage2 > displayComparison.percentage1
-                    ? "text-red-600"
-                    : "text-gray-400"
-                }`}>
-                  {displayComparison.percentage2}%
-                </div>
-                <div className="text-base text-gray-500 mb-2">choose</div>
-                <div className="text-2xl font-bold text-blue-600 mb-6">
-                  {displayComparison.university2}
-                </div>
-                {displayComparison.totalAdmitted > 0 && (
-                  <>
-                    <div className="text-sm text-gray-500 mb-8">
-                      95% confidence interval: {displayComparison.confidenceInterval2.min}% to {displayComparison.confidenceInterval2.max}%
-                    </div>
-                    <div className="text-lg font-semibold text-gray-700 mb-2">
-                      {displayComparison.choseUniversity2.toLocaleString()}명 선택
-                    </div>
-                  </>
-                )}
-                {displayComparison.totalAdmitted === 0 && (
-                  <div className="text-sm text-gray-500 mb-8">
-                    아직 데이터가 없습니다
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="bg-gray-50 px-12 py-6 border-t border-gray-200">
-              <div className="text-center">
-                {displayComparison.totalAdmitted > 0 ? (
-                  <>
-                    <p className="text-gray-700 mb-2">
-                      총 <span className="font-bold">{displayComparison.totalAdmitted.toLocaleString()}</span>명이 두 대학에 동시에 합격했습니다
-                    </p>
-                    {isSignificant && (
-                      <p className="text-sm text-green-600 font-medium">
-                        ✓ 통계적으로 유의미한 차이가 있습니다 (95% 신뢰구간)
-                      </p>
-                    )}
-                  </>
-                ) : (
-                  <p className="text-gray-700 mb-2">
-                    아직 이 비교에 대한 데이터가 없습니다. 첫 번째로 등록해보세요!
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* 학과별 상세 통계 */}
-          {displayComparison.majorStats && (
-            <>
-              {/* 학과 매칭 통계 - 어떤 학과끼리 붙었는지 */}
-              {displayComparison.majorStats.majorMatches && displayComparison.majorStats.majorMatches.length > 0 && (
-                <div className="mt-8 bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-                  <div className="bg-gradient-to-r from-blue-50 to-green-50 px-4 md:px-6 py-3 md:py-4 border-b border-gray-200">
-                    <h2 className="text-lg md:text-xl font-bold text-gray-900">학과별 비교 통계</h2>
-                    <p className="text-xs md:text-sm text-gray-600 mt-1">어떤 학과끼리 붙었고 어디에 등록했는지 확인하세요</p>
-                  </div>
-                  
-                  <div className="p-4 md:p-6">
-                    <div className="space-y-3 md:space-y-4">
-                      {displayComparison.majorStats.majorMatches.map((match, idx) => (
-                        <div
-                          key={idx}
-                          className="bg-gradient-to-r from-blue-50 to-green-50 rounded-lg border-2 border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
-                        >
-                          <div className="p-3 md:p-4">
-                            {/* 학과 매칭 헤더 */}
-                            <div className="flex items-center justify-between mb-3 md:mb-4">
-                              <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
-                                <div className="bg-blue-100 text-blue-700 px-2 md:px-3 py-1 md:py-1.5 rounded-md text-xs md:text-sm font-semibold truncate">
-                                  {displayComparison.university1}
-                                </div>
-                                <span className="text-gray-400 font-medium text-xs md:text-sm">vs</span>
-                                <div className="bg-green-100 text-green-700 px-2 md:px-3 py-1 md:py-1.5 rounded-md text-xs md:text-sm font-semibold truncate">
-                                  {displayComparison.university2}
-                                </div>
-                              </div>
-                              <div className="text-xs md:text-sm text-gray-500 ml-2 whitespace-nowrap">
-                                총 {match.total}명
-                              </div>
-                            </div>
-
-                            {/* 학과명 */}
-                            <div className="flex items-center gap-2 md:gap-3 mb-3 md:mb-4">
-                              <div className="flex-1 bg-white px-3 md:px-4 py-2 rounded-md border border-blue-200">
-                                <div className="text-xs text-gray-500 mb-1">학과</div>
-                                <div className="text-sm md:text-base font-semibold text-blue-700">{match.major1}</div>
-                              </div>
-                              <div className="text-gray-400 font-medium text-sm md:text-base">vs</div>
-                              <div className="flex-1 bg-white px-3 md:px-4 py-2 rounded-md border border-green-200">
-                                <div className="text-xs text-gray-500 mb-1">학과</div>
-                                <div className="text-sm md:text-base font-semibold text-green-700">{match.major2}</div>
-                              </div>
-                            </div>
-
-                            {/* 선택 통계 */}
-                            <div className="grid grid-cols-2 gap-3 md:gap-4">
-                              <div className="bg-white rounded-md p-3 md:p-4 border-2 border-blue-300">
-                                <div className="text-xs text-gray-500 mb-1 md:mb-2">등록 선택</div>
-                                <div className={`text-xl md:text-3xl font-bold mb-1 ${
-                                  match.percentage1 >= 50 ? "text-blue-600" : "text-gray-400"
-                                }`}>
-                                  {match.percentage1}%
-                                </div>
-                                <div className="text-xs md:text-sm text-gray-600">
-                                  {match.chose1}명 / {match.total}명
-                                </div>
-                              </div>
-                              <div className="bg-white rounded-md p-3 md:p-4 border-2 border-green-300">
-                                <div className="text-xs text-gray-500 mb-1 md:mb-2">등록 선택</div>
-                                <div className={`text-xl md:text-3xl font-bold mb-1 ${
-                                  match.percentage2 >= 50 ? "text-green-600" : "text-gray-400"
-                                }`}>
-                                  {match.percentage2}%
-                                </div>
-                                <div className="text-xs md:text-sm text-gray-600">
-                                  {match.chose2}명 / {match.total}명
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* 각 대학별 학과 통계 */}
-              {(displayComparison.majorStats.university1.length > 0 || displayComparison.majorStats.university2.length > 0) && (
-                <div className="mt-6 md:mt-8 bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-                  <div className="bg-gray-50 px-4 md:px-6 py-3 md:py-4 border-b border-gray-200">
-                    <h2 className="text-lg md:text-xl font-bold text-gray-900">각 학교별 학과 통계</h2>
-                    <p className="text-xs md:text-sm text-gray-600 mt-1">각 학교의 학과별 선택 통계를 확인하세요</p>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
-                    {/* 왼쪽: 첫 번째 대학의 학과별 통계 */}
-                    <div className="p-4 md:p-6">
-                      <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-3 md:mb-4">
-                        {displayComparison.university1}
-                      </h3>
-                      {displayComparison.majorStats.university1.length > 0 ? (
-                        <div className="space-y-2 md:space-y-3">
-                          {displayComparison.majorStats.university1.map((majorStat, idx) => (
-                            <div
-                              key={idx}
-                              className="flex items-center justify-between p-2 md:p-3 bg-gray-50 rounded-lg border border-gray-200"
-                            >
-                              <div className="flex-1 min-w-0">
-                                <div className="font-medium text-gray-900 text-sm md:text-base truncate">{majorStat.major}</div>
-                                <div className="text-xs text-gray-500 mt-1">
-                                  {majorStat.total}명 합격 · {majorStat.chose}명 선택
-                                </div>
-                              </div>
-                              <div className="text-right ml-3 md:ml-4">
-                                <div className={`text-base md:text-lg font-bold ${
-                                  majorStat.percentage >= 50 ? "text-green-600" : "text-gray-600"
-                                }`}>
-                                  {majorStat.percentage}%
-                                </div>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="text-xs md:text-sm text-gray-500">학과별 데이터가 없습니다</p>
-                      )}
-                    </div>
-
-                    {/* 오른쪽: 두 번째 대학의 학과별 통계 */}
-                    <div className="p-4 md:p-6">
-                      <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-3 md:mb-4">
-                        {displayComparison.university2}
-                      </h3>
-                      {displayComparison.majorStats.university2.length > 0 ? (
-                        <div className="space-y-2 md:space-y-3">
-                          {displayComparison.majorStats.university2.map((majorStat, idx) => (
-                            <div
-                              key={idx}
-                              className="flex items-center justify-between p-2 md:p-3 bg-gray-50 rounded-lg border border-gray-200"
-                            >
-                              <div className="flex-1 min-w-0">
-                                <div className="font-medium text-gray-900 text-sm md:text-base truncate">{majorStat.major}</div>
-                                <div className="text-xs text-gray-500 mt-1">
-                                  {majorStat.total}명 합격 · {majorStat.chose}명 선택
-                                </div>
-                              </div>
-                              <div className="text-right ml-3 md:ml-4">
-                                <div className={`text-base md:text-lg font-bold ${
-                                  majorStat.percentage >= 50 ? "text-red-600" : "text-gray-600"
-                                }`}>
-                                  {majorStat.percentage}%
-                                </div>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="text-xs md:text-sm text-gray-500">학과별 데이터가 없습니다</p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-
-          {/* 유사한 대학 비교 */}
-          <div className="mt-8 grid grid-cols-2 gap-6">
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">
-                {displayComparison.university1}와 유사한 대학으로 교체:
-              </h3>
-              <ul className="space-y-2">
-                {getSimilarUniversities(displayComparison.university1).map((uni, idx) => (
-                  <li key={idx}>
-                    <Link
-                      href={`/crossadmit?search=${encodeURIComponent(uni)}`}
-                      className="text-blue-600 hover:text-blue-700 text-sm"
-                    >
-                      {uni}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">
-                {displayComparison.university2}와 유사한 대학으로 교체:
-              </h3>
-              <ul className="space-y-2">
-                {getSimilarUniversities(displayComparison.university2).map((uni, idx) => (
-                  <li key={idx}>
-                    <Link
-                      href={`/crossadmit?search=${encodeURIComponent(uni)}`}
-                      className="text-blue-600 hover:text-blue-700 text-sm"
-                    >
-                      {uni}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* 개별 제출 데이터 게시판 */}
-          {submissions.length > 0 && (
-            <div className="mt-6 md:mt-8 bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-              <div className="bg-gray-50 px-4 md:px-6 py-3 md:py-4 border-b border-gray-200">
-                <h2 className="text-lg md:text-xl font-bold text-gray-900">제출 데이터</h2>
-                <p className="text-xs md:text-sm text-gray-600 mt-1">각 학생의 합격 및 등록 정보를 확인하세요</p>
-              </div>
-              
-              <div className="divide-y divide-gray-200">
-                {submissions.map((submission, idx) => {
-                  const uni1Major = submission.admittedMajors?.[displayComparison.university1] || "";
-                  const uni2Major = submission.admittedMajors?.[displayComparison.university2] || "";
-                  const registeredMajor = submission.registeredMajor || "";
-                  const isRegistered1 = submission.registeredUniversity === displayComparison.university1;
-                  const isRegistered2 = submission.registeredUniversity === displayComparison.university2;
-                  const date = new Date(submission.createdAt);
-                  const formattedDate = `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
-
-                  return (
-                    <div key={submission.id} className="p-3 md:p-4 hover:bg-gray-50 transition-colors">
-                      <div className="flex items-center gap-3 md:gap-4 flex-wrap">
-                        {/* 왼쪽 대학 */}
-                        <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
-                          <span className={`text-sm md:text-base font-bold ${
-                            isRegistered1 ? "text-green-600" : "text-gray-400"
-                          }`}>
-                            {isRegistered1 ? "100%" : "0%"}
-                          </span>
-                          <span className="text-sm md:text-base font-medium text-gray-900 truncate">
-                            {displayComparison.university1}
-                            {uni1Major && <span className="text-gray-500 ml-1">({uni1Major})</span>}
-                          </span>
-                        </div>
-
-                        {/* VS */}
-                        <span className="text-xs md:text-sm text-gray-500 font-medium">vs</span>
-
-                        {/* 오른쪽 대학 */}
-                        <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
-                          <span className="text-sm md:text-base font-medium text-gray-900 truncate">
-                            {displayComparison.university2}
-                            {uni2Major && <span className="text-gray-500 ml-1">({uni2Major})</span>}
-                          </span>
-                          <span className={`text-sm md:text-base font-bold ${
-                            isRegistered2 ? "text-red-600" : "text-gray-400"
-                          }`}>
-                            {isRegistered2 ? "100%" : "0%"}
-                          </span>
-                          <span className="text-xs md:text-sm text-gray-500">(1명)</span>
-                        </div>
-
-                        {/* 등록 정보 (모바일에서만 표시) */}
-                        <div className="w-full md:hidden pt-2 border-t border-gray-200">
-                          <div className="text-xs text-gray-500">
-                            등록: <span className="font-medium text-gray-700">{submission.registeredUniversity}</span>
-                            {registeredMajor && <span className="text-gray-500"> ({registeredMajor})</span>}
-                          </div>
-                          <div className="text-xs text-gray-400 mt-1">{formattedDate}</div>
-                        </div>
-
-                        {/* 등록 정보 (데스크톱에서만 표시) */}
-                        <div className="hidden md:flex items-center gap-3 text-xs text-gray-500">
-                          <span>등록: <span className="font-medium text-gray-700">{submission.registeredUniversity}</span></span>
-                          {registeredMajor && <span>({registeredMajor})</span>}
-                          <span>{formattedDate}</span>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* 등록 버튼 */}
-          <div className="mt-6 md:mt-8 text-center">
+        <div className="flex flex-wrap gap-2">
+          {comparison.slug1 && (
             <Link
-              href="/crossadmit/register"
-              className="inline-block px-6 md:px-8 py-2 md:py-3 text-sm md:text-base bg-yellow-500 hover:bg-yellow-600 text-white font-semibold rounded-lg shadow-md transition-colors"
+              href={`/univ/${comparison.slug1}`}
+              className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
             >
-              내 학교 등록 인증하기 →
+              <Building2 className="w-3.5 h-3.5" />
+              <span>{comparison.short1} 라운지</span>
             </Link>
+          )}
+          {comparison.slug2 && (
+            <Link
+              href={`/univ/${comparison.slug2}`}
+              className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+            >
+              <Building2 className="w-3.5 h-3.5" />
+              <span>{comparison.short2} 라운지</span>
+            </Link>
+          )}
+        </div>
+      </div>
+
+      {/* Main Scoreboard */}
+      <section className="nb-box bg-[#FDE047] p-5 sm:p-7 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black">
+          <div className="flex items-center gap-2">
+            <span className="bg-[#111111] text-white px-2.5 py-1">{comparison.tag}</span>
+            <span className="bg-white border-2 border-[#111111] px-2.5 py-0.5">{comparison.badge}</span>
+          </div>
+          <span className="bg-white border-2 border-[#111111] px-2.5 py-1 tabular">
+            표본 n={comparison.totalAdmitted.toLocaleString()} · 95% CI {comparison.ciMargin}
+            {verifiedOnly ? ` (${t.verifiedOn})` : ""}
+          </span>
+        </div>
+
+        <div>
+          <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
+            {pickText(comparison.title, lang)}
+          </h1>
+          <p className="text-sm font-bold text-[#111111]/80 mt-1">
+            {pickText(comparison.subtitle, lang)}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
+          <div className="md:col-span-5 nb-box-sm bg-white p-4">
+            <div className="text-xs font-black text-stone-500">{comparison.short1}</div>
+            <div className="text-xl font-black mt-0.5">{comparison.university1}</div>
+            <div className="text-4xl font-black mt-2 tabular">{comparison.percentage1}%</div>
+            <div className="text-xs font-bold text-stone-500 mt-1 tabular">
+              95% 신뢰구간 {comparison.confidenceInterval1.min}%–{comparison.confidenceInterval1.max}% · 일반 예측 {comparison.publicGuess1}%
+            </div>
+          </div>
+
+          <div className="md:col-span-1 flex justify-center">
+            <div className="w-12 h-12 bg-[#111111] text-[#FDE047] border-2 border-[#111111] flex items-center justify-center font-black text-base">
+              VS
+            </div>
+          </div>
+
+          <div className="md:col-span-5 nb-box-sm bg-white p-4 md:text-right">
+            <div className="text-xs font-black text-stone-500">{comparison.short2}</div>
+            <div className="text-xl font-black mt-0.5">{comparison.university2}</div>
+            <div className="text-4xl font-black mt-2 tabular">{comparison.percentage2}%</div>
+            <div className="text-xs font-bold text-stone-500 mt-1 tabular">
+              95% 신뢰구간 {comparison.confidenceInterval2.min}%–{comparison.confidenceInterval2.max}% · 일반 예측 {100 - comparison.publicGuess1}%
+            </div>
           </div>
         </div>
+
+        <div className="h-8 border-[3px] border-[#111111] bg-white flex text-sm font-black tabular overflow-hidden">
+          <div
+            className="flex items-center pl-3"
+            style={{
+              width: `${comparison.percentage1}%`,
+              backgroundColor: comparison.color1,
+              color: comparison.textDark1 ? "#111111" : "#FFFFFF",
+            }}
+          >
+            {comparison.short1} {comparison.percentage1}%
+          </div>
+          <div
+            className="flex items-center justify-end pr-3"
+            style={{
+              width: `${comparison.percentage2}%`,
+              backgroundColor: comparison.color2,
+              color: comparison.textDark2 ? "#111111" : "#FFFFFF",
+            }}
+          >
+            {comparison.percentage2}% {comparison.short2}
+          </div>
         </div>
-      </main>
-    </>
+
+        <div className="bg-[#111111] text-white px-4 py-3 text-xs font-bold flex flex-wrap justify-between items-center gap-3">
+          <span>{pickText(comparison.insight, lang)}</span>
+          <Link
+            href={registerHref}
+            className="bg-[#A3E635] text-[#111111] px-3 py-1.5 border-2 border-white font-black inline-flex items-center gap-1.5"
+          >
+            <FilePlus2 className="w-3.5 h-3.5" />
+            <span>이 조합으로 내 선택 기록하기 →</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* Sub-breakdown by Major/Track */}
+      {comparison.subBreakdown && comparison.subBreakdown.length > 0 && (
+        <section className="nb-box bg-white p-5 space-y-3">
+          <h2 className="text-base font-black">세부 학과 · 전형별 선택 비율</h2>
+          <div className="space-y-3">
+            {comparison.subBreakdown.map((sub, i) => (
+              <div key={i} className="space-y-1">
+                <div className="flex justify-between text-xs font-black tabular">
+                  <span>
+                    {sub.label} <span className="text-stone-400 font-bold">(n={sub.n})</span>
+                  </span>
+                  <span>
+                    {sub.leftPct}% : {sub.rightPct}%
+                  </span>
+                </div>
+                <div className="h-4 border-2 border-[#111111] flex overflow-hidden">
+                  <div style={{ width: `${sub.leftPct}%`, backgroundColor: comparison.color1 }} />
+                  <div style={{ width: `${sub.rightPct}%`, backgroundColor: comparison.color2 }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Selection Reasons Archive (Two Columns) */}
+      {(comparison.reasonsLeft || comparison.reasonsRight) && (
+        <section className="space-y-4">
+          <h2 className="text-lg font-black">선택 사유 아카이브</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="nb-box bg-white p-4 space-y-3">
+              <div
+                className="px-3 py-2 border-2 border-[#111111] font-black text-sm flex justify-between"
+                style={{
+                  backgroundColor: comparison.color1,
+                  color: comparison.textDark1 ? "#111111" : "#FFFFFF",
+                }}
+              >
+                <span>{comparison.university1} 선택 사유</span>
+                <span>{comparison.reasonsLeft?.length || 0}건</span>
+              </div>
+              <div className="space-y-3">
+                {(comparison.reasonsLeft || []).map((c) => (
+                  <div key={c.id} className="bg-[#FFFBEB] border-2 border-[#111111] p-3 space-y-2">
+                    <div className="flex justify-between items-center text-xs">
+                      <span className="font-black inline-flex items-center gap-1">
+                        @{c.user}
+                        {c.verified && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />}
+                      </span>
+                      <span className="text-stone-500 font-bold">동시합격: {c.also}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-semibold leading-relaxed">{c.text}</p>
+                    <div className="flex items-center justify-between pt-1">
+                      <div className="flex flex-wrap gap-1">
+                        {c.tags.map((tg) => (
+                          <span
+                            key={tg}
+                            className="text-[11px] font-black bg-white border border-[#111111] px-1.5 py-0.5"
+                          >
+                            {tg}
+                          </span>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleLikeReason("left", c.id)}
+                        className="nb-btn bg-white px-2.5 py-0.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer tabular"
+                      >
+                        <ThumbsUp className="w-3 h-3" />
+                        <span>{c.likes}</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="nb-box bg-white p-4 space-y-3">
+              <div
+                className="px-3 py-2 border-2 border-[#111111] font-black text-sm flex justify-between"
+                style={{
+                  backgroundColor: comparison.color2,
+                  color: comparison.textDark2 ? "#111111" : "#FFFFFF",
+                }}
+              >
+                <span>{comparison.university2} 선택 사유</span>
+                <span>{comparison.reasonsRight?.length || 0}건</span>
+              </div>
+              <div className="space-y-3">
+                {(comparison.reasonsRight || []).map((c) => (
+                  <div key={c.id} className="bg-[#FFFBEB] border-2 border-[#111111] p-3 space-y-2">
+                    <div className="flex justify-between items-center text-xs">
+                      <span className="font-black inline-flex items-center gap-1">
+                        @{c.user}
+                        {c.verified && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />}
+                      </span>
+                      <span className="text-stone-500 font-bold">동시합격: {c.also}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-semibold leading-relaxed">{c.text}</p>
+                    <div className="flex items-center justify-between pt-1">
+                      <div className="flex flex-wrap gap-1">
+                        {c.tags.map((tg) => (
+                          <span
+                            key={tg}
+                            className="text-[11px] font-black bg-white border border-[#111111] px-1.5 py-0.5"
+                          >
+                            {tg}
+                          </span>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleLikeReason("right", c.id)}
+                        className="nb-btn bg-white px-2.5 py-0.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer tabular"
+                      >
+                        <ThumbsUp className="w-3 h-3" />
+                        <span>{c.likes}</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {comparison.isCurated && (
+            <form onSubmit={handleSubmitReason} className="nb-box bg-[#FEF9C3] p-4 flex flex-col sm:flex-row gap-2.5">
+              <select
+                value={commentSide}
+                onChange={(e) => setCommentSide(e.target.value as "left" | "right")}
+                className="border-2 border-[#111111] bg-white px-3 py-2 text-xs font-black"
+              >
+                <option value="left">{comparison.university1} 선택 사유</option>
+                <option value="right">{comparison.university2} 선택 사유</option>
+              </select>
+              <input
+                type="text"
+                value={commentText}
+                onChange={(e) => setCommentText(e.target.value)}
+                placeholder="후배들을 위해 최종 선택 이유를 차분하게 남겨주세요..."
+                className="flex-1 border-2 border-[#111111] bg-white px-3 py-2 text-xs font-bold"
+              />
+              <button
+                type="submit"
+                disabled={submittingComment}
+                className="nb-btn bg-[#111111] text-[#FDE047] px-4 py-2 text-xs font-black cursor-pointer"
+              >
+                {submittingComment ? "등록 중..." : "사유 기록하기"}
+              </button>
+            </form>
+          )}
+        </section>
+      )}
+
+      {/* Recent Individual Records for This Pair */}
+      {submissions.length > 0 && (
+        <section className="nb-box bg-white p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-black">최근 개별 복수합격 기록 ({submissions.length}건)</h2>
+            <span className="text-xs font-bold text-stone-500">클릭 시 입시 기록 카드 보기</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {submissions.slice(0, 6).map((s) => (
+              <Link
+                key={s.id}
+                href={`/card/${s.id}`}
+                className="nb-box-sm bg-[#FFFBEB] p-3.5 hover:bg-[#FEF9C3] transition space-y-1.5"
+              >
+                <div className="flex items-center justify-between text-xs font-black">
+                  <span className="bg-[#A3E635] border border-[#111111] px-2 py-0.5">
+                    등록: {s.registeredUniversity} {s.registeredMajor ? `(${s.registeredMajor})` : ""}
+                  </span>
+                  {s.verified && <span className="text-emerald-700">✓ 인증</span>}
+                </div>
+                <div className="text-xs font-bold text-stone-600">
+                  동시 합격: {s.admittedUniversities.filter((u) => u !== s.registeredUniversity).join(" · ")}
+                </div>
+                {s.quote && <p className="text-xs text-stone-700 line-clamp-1">“{s.quote}”</p>}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
   );
 }

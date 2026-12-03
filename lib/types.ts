@@ -1,27 +1,255 @@
+export type Lang = "ko" | "en" | "zh" | "ja";
+
+export type LocalizedText = Record<Lang, string>;
+
+export type MajorTrack =
+  | "medical"
+  | "stem"
+  | "business"
+  | "contract"
+  | "humanities"
+  | "intl"
+  | "arts"
+  | "law";
+
+export type WorldRegion =
+  | "KR"
+  | "US"
+  | "UK"
+  | "JP"
+  | "CN"
+  | "ASIA"
+  | "CA"
+  | "AU"
+  | "EU";
+
+export interface UniversityMajor {
+  name: string;
+  nameEn: string;
+  track: MajorTrack;
+}
+
+export interface UniversityNotice {
+  id: string;
+  dday: string;
+  urgent: boolean;
+  tag: string;
+  source: string;
+  sourceUrl: string;
+  date: string;
+  title: LocalizedText;
+  summary: LocalizedText;
+}
+
+export interface UniversityNewsItem {
+  id: string;
+  source: string;
+  sourceUrl: string;
+  date: string;
+  tag: string;
+  title: LocalizedText;
+}
+
+export interface UniversityPhoto {
+  id: string;
+  title: string;
+  author: string;
+  imageUrl?: string;
+  fallbackGradient: string;
+  icon: string;
+  likes: number;
+  createdAt: string;
+}
+
+export interface UniversityVideo {
+  id: string;
+  title: string;
+  channel: string;
+  duration: string;
+  views: string;
+  tag: string;
+  youtubeId?: string;
+  searchQuery: string;
+  bg: string;
+}
+
+export interface LoungePost {
+  id: string;
+  user: string;
+  badge: string;
+  title: string;
+  content?: string;
+  tag: string;
+  likes: number;
+  comments: number;
+  createdAt: string;
+}
+
+export interface LifeQAItem {
+  id: string;
+  q: string;
+  a: string;
+  tag: string;
+  user: string;
+  likes: number;
+  createdAt: string;
+}
+
+export interface StudyInKoreaInfo {
+  englishTrack: boolean;
+  gksAvailable: boolean;
+  tuitionSummary: string;
+  topikRequirement: string;
+  deadlineLabel: string;
+}
+
+export interface UniversityProfile {
+  slug: string;
+  name: LocalizedText;
+  shortName: string;
+  country: string;
+  countryCode: string;
+  region: WorldRegion;
+  city: string;
+  lat: number;
+  lng: number;
+  color: string;
+  type: "국립" | "사립" | "해외" | "통합";
+  website: string;
+  rssUrl?: string;
+  hasMedical: boolean;
+  studyInKorea?: StudyInKoreaInfo;
+  majors: UniversityMajor[];
+  yieldRate: number;
+  officialStats?: {
+    acceptanceRate?: number;
+    officialYieldRate?: number;
+    applied?: number;
+    admitted?: number;
+    enrolled?: number;
+    year?: number;
+    source?: string;
+  };
+  members: number;
+  logoUrl?: string;
+  coverPhotoUrl?: string;
+  coverGradient: string;
+  description: LocalizedText;
+  notices: UniversityNotice[];
+  news: UniversityNewsItem[];
+  gallery: UniversityPhoto[];
+  youtube: UniversityVideo[];
+  freePosts: LoungePost[];
+  lifeQA: LifeQAItem[];
+  careerPosts: LoungePost[];
+}
+
+export interface CrossAdmitSpecs {
+  gpa?: string;
+  testScore?: string;
+  apIb?: string;
+  extracurriculars?: string[];
+  scholarship?: string;
+  demographics?: string;
+}
+
+export interface CrossAdmitSubmission {
+  id: string;
+  admittedUniversities: string[];
+  registeredUniversity: string;
+  admittedSlugs?: string[];
+  registeredSlug?: string;
+  admittedMajors: Record<string, string>;
+  registeredMajor: string;
+  majorTracks?: Record<string, MajorTrack>;
+  reasonTags?: string[];
+  quote?: string;
+  review?: string;
+  specs?: CrossAdmitSpecs;
+  admissionType?: string;
+  subreddit?: string;
+  verified?: boolean;
+  year?: number;
+  source?: "direct" | "public-archive" | "seed";
+  sourceHash?: string;
+  createdAt: string;
+}
+
+export interface CuratedMatchup {
+  id: string;
+  heroFor?: Lang[];
+  category: "medical" | "global" | "koreaStudy" | "rival" | "contract";
+  badge: string;
+  tag: string;
+  leftSlug: string;
+  rightSlug: string;
+  leftName: string;
+  rightName: string;
+  leftShort: string;
+  rightShort: string;
+  leftColor: string;
+  rightColor: string;
+  leftTextDark?: boolean;
+  rightTextDark?: boolean;
+  publicGuessLeft: number;
+  baseLeftAll: number;
+  baseRightAll: number;
+  baseLeftVer: number;
+  baseRightVer: number;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  insight: LocalizedText;
+  subBreakdown: Array<{
+    label: string;
+    leftPct: number;
+    rightPct: number;
+    n: number;
+  }>;
+  reasonsLeft: Array<{
+    id: string;
+    user: string;
+    verified: boolean;
+    also: string;
+    text: string;
+    likes: number;
+    tags: string[];
+  }>;
+  reasonsRight: Array<{
+    id: string;
+    user: string;
+    verified: boolean;
+    also: string;
+    text: string;
+    likes: number;
+    tags: string[];
+  }>;
+}
+
 export interface AdmissionRecord {
   id: string;
   university: string;
   universityEn: string;
+  universitySlug?: string;
   major: string;
   year: number;
   admissionType: string;
   status: "합격" | "등록";
-  createdAt: Date;
-  source: "web" | "generated";
-  // 상세 정보
+  createdAt: Date | string;
+  source: "web" | "generated" | "verified";
   username?: string;
+  alsoAdmitted?: string[];
   testScores?: {
-    type: string; // "Test optional", "SAT", "ACT" 등
+    type: string;
     score?: string;
   };
   gpa?: {
-    unweighted?: string; // "4.0/4.0"
-    weighted?: string; // "4.4/4.4"
+    unweighted?: string;
+    weighted?: string;
     ap?: string[];
     dualEnrollment?: string;
   };
   specialSkills?: string[];
-  review?: string; // 후기 및 학교 선택 이유
+  review?: string;
   likes?: number;
   comments?: Comment[];
 }
@@ -30,7 +258,7 @@ export interface Comment {
   id: string;
   author: string;
   content: string;
-  createdAt: Date;
+  createdAt: Date | string;
   isAnonymous?: boolean;
 }
 
