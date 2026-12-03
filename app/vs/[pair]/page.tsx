@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import VsDetailClient from "@/components/VsDetailClient";
 import { getUniversityOrTrackBySlugOrName } from "@/lib/dataStore";
 
+const BASE_URL = "https://www.crossadmit.com";
+
 function parsePairSlug(pair: string): [string, string] {
   const decoded = decodeURIComponent(pair);
   const idx = decoded.indexOf("-vs-");
@@ -22,28 +24,42 @@ export async function generateMetadata({
   const right = getUniversityOrTrackBySlugOrName(rSlug);
 
   if (!left || !right) {
-    return { title: "대학 비교 | CrossAdmit" };
+    return { title: "University Cross-Admit Comparison | CrossAdmit" };
   }
 
-  const title = `${left.name.ko} vs ${right.name.ko} (${left.name.en} vs ${right.name.en}) | CrossAdmit`;
-  const description = `${left.name.ko}와 ${right.name.ko} 동시합격자 선택 통계, 일반 정보(설립·공식 합격률·Yield·의대·영어트랙·등록금·학과), 최신 공지사항을 한눈에 비교하세요.`;
-  const ogUrl = `/api/og/vs?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(right.slug)}`;
+  const bothKr = left.region === "KR" && right.region === "KR";
+  const canonicalUrl = `${BASE_URL}/vs/${encodeURIComponent(left.slug)}-vs-${encodeURIComponent(right.slug)}`;
+  const ogUrl = `${BASE_URL}/api/og/vs?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(right.slug)}`;
+
+  const title = bothKr
+    ? `${left.name.ko} vs ${right.name.ko} 동시합격 선택률 · 스펙 · 공식 공시 비교 | CrossAdmit`
+    : `${left.name.en} vs ${right.name.en} Cross-Admit Preference & Admissions Stats | CrossAdmit`;
+
+  const description = bothKr
+    ? `${left.name.ko}와 ${right.name.ko}에 동시 합격한 학생들의 실제 Cross-Admit 선택 비율, 합격자 스펙·선택 사유, 교육부 대학알리미 공식 경쟁률·수시/정시 비율을 비교하세요.`
+    : `Compare real Cross-Admit revealed preference between ${left.name.en} and ${right.name.en}: where dual-admitted students actually enroll, decision drivers, official admissions stats, and real applicant reviews.`;
 
   return {
     title,
     description,
+    alternates: { canonical: canonicalUrl },
     keywords: [
-      `${left.name.ko} vs ${right.name.ko}`,
       `${left.name.en} vs ${right.name.en}`,
+      `${left.name.en} vs ${right.name.en} cross admit`,
       `${left.shortName} vs ${right.shortName}`,
+      `${left.name.ko} vs ${right.name.ko}`,
+      `${left.name.ko} ${right.name.ko} 동시합격`,
       "cross-admit",
+      "revealed preference",
+      "university comparison",
       "복수합격",
-      "대학 비교",
-      "admission yield",
+      "대학 선호도",
     ],
     openGraph: {
       title,
       description,
+      url: canonicalUrl,
+      siteName: "CrossAdmit",
       type: "website",
       images: [
         {
@@ -70,5 +86,60 @@ export default async function VsPairPage({
 }) {
   const { pair } = await params;
   const [leftSlug, rightSlug] = parsePairSlug(pair);
-  return <VsDetailClient leftSlug={leftSlug} rightSlug={rightSlug} />;
+  const left = getUniversityOrTrackBySlugOrName(leftSlug);
+  const right = getUniversityOrTrackBySlugOrName(rightSlug);
+
+  const jsonLd =
+    left && right
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "CrossAdmit", item: BASE_URL },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: `${left.name.en} vs ${right.name.en}`,
+                  item: `${BASE_URL}/vs/${left.slug}-vs-${right.slug}`,
+                },
+              ],
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: `What is Cross-Admit between ${left.name.en} and ${right.name.en}?`,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: `Cross-Admit measures revealed university preference: when an applicant is admitted to both ${left.name.en} and ${right.name.en}, it tracks the percentage who choose to enroll at each university along with their real decision reasons and specs.`,
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: `${left.name.ko}와 ${right.name.ko}에 동시 합격하면 어디를 더 많이 선택하나요?`,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: `CrossAdmit에서 ${left.name.ko}와 ${right.name.ko} 동시합격자의 실제 등록 선택률, 핵심 선택 요인(장학금·전공·캠퍼스·진로), 공식 입시 통계를 무료로 확인할 수 있습니다.`,
+                  },
+                },
+              ],
+            },
+          ],
+        }
+      : null;
+
+  return (
+    <>
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
+      <VsDetailClient leftSlug={leftSlug} rightSlug={rightSlug} />
+    </>
+  );
 }

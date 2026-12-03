@@ -341,10 +341,11 @@ function UniversityLoungeDetailInner() {
       {/* TAB 1: 합격 DB · VS (Full-Width Clean View!) */}
       {activeTab === "db" && (
         <div className="space-y-5">
-          {/* Official Government Disclosure Stats Card (대학알리미 2026 / U.S. IPEDS) */}
+          {/* Official Government / Public Disclosure Stats Card (대학알리미 2026 / U.S. IPEDS / Global Official Registry) */}
           {university.officialStats &&
             (university.officialStats.competitionRate != null ||
-              university.officialStats.acceptanceRate != null) && (
+              university.officialStats.acceptanceRate != null ||
+              university.officialStats.totalStudents != null) && (
               <section className="nb-box bg-white p-4 sm:p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -354,11 +355,13 @@ function UniversityLoungeDetailInner() {
                     <h2 className="text-sm sm:text-base font-black text-[#111111]">
                       {university.officialStats.competitionRate != null
                         ? `${displayName} 공식 입시 현황 (교육부 대학알리미 ${university.officialStats.year ?? 2026} 공시)`
-                        : `${displayName} Official Admissions Stats (U.S. IPEDS ${university.officialStats.year ?? ""})`}
+                        : university.officialStats.acceptanceRate != null
+                        ? `${displayName} Official Admissions Stats (${university.region === "US" ? "U.S. IPEDS" : "Official Disclosure"} ${university.officialStats.year ?? ""})`
+                        : `${displayName} Official University Profile (${university.country} ${university.officialStats.year ?? ""})`}
                     </h2>
                   </div>
                   <span className="text-[11px] font-semibold text-stone-500">
-                    출처: {university.officialStats.source || "정부 공공데이터 공식 공시"}
+                    출처: {university.officialStats.source || "정부·공공데이터 공식 공시"}
                   </span>
                 </div>
 
@@ -476,6 +479,36 @@ function UniversityLoungeDetailInner() {
                           </div>
                         </div>
                       )}
+                    {university.officialStats.totalStudents != null && (
+                      <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                        <div className="text-[11px] font-bold text-stone-500">Total Enrollment (재학생)</div>
+                        <div className="text-lg font-black tabular text-[#111111] mt-0.5">
+                          {university.officialStats.totalStudents.toLocaleString()}
+                        </div>
+                      </div>
+                    )}
+                    {university.officialStats.acceptanceRate == null && (
+                      <>
+                        <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                          <div className="text-[11px] font-bold text-stone-500">Cross-Admit Yield</div>
+                          <div className="text-lg font-black tabular text-[#111111] mt-0.5">
+                            {university.yieldRate}%
+                          </div>
+                        </div>
+                        <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                          <div className="text-[11px] font-bold text-stone-500">Institution Type</div>
+                          <div className="text-sm sm:text-base font-black text-[#111111] mt-0.5">
+                            {university.type}
+                          </div>
+                        </div>
+                        <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                          <div className="text-[11px] font-bold text-stone-500">Location</div>
+                          <div className="text-sm sm:text-base font-black text-[#111111] mt-0.5 truncate">
+                            {university.city}, {university.country}
+                          </div>
+                        </div>
+                      </>
+                    )}
                   </div>
                 )}
               </section>

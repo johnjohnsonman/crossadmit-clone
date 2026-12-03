@@ -1,48 +1,27 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://crossadmit.com"; // 실제 도메인으로 변경 필요
+  const baseUrl = "https://www.crossadmit.com";
 
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/api/",
-          "/admin/",
-          "/_next/",
-          "/private/",
-        ],
+        disallow: ["/api/", "/admin/", "/_next/", "/private/"],
       },
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: [
-          "/api/",
-          "/admin/",
-          "/private/",
-        ],
+        disallow: ["/api/", "/admin/", "/private/"],
       },
       {
-        userAgent: "Baiduspider",
+        userAgent: "Yeti",
         allow: "/",
-        disallow: [
-          "/api/",
-          "/admin/",
-          "/private/",
-        ],
-      },
-      {
-        userAgent: "Yandex",
-        allow: "/",
-        disallow: [
-          "/api/",
-          "/admin/",
-          "/private/",
-        ],
+        disallow: ["/api/", "/admin/", "/private/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }

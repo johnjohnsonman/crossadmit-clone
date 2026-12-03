@@ -179,6 +179,15 @@ export async function GET(request: Request) {
       if (id.startsWith("m5-") && admIds.has(`m5-adm-${id.slice(3)}`)) {
         return `/admissions/m5-adm-${id.slice(3)}`;
       }
+      if (id.startsWith("g7-") && admIds.has(`g7-adm-${id.slice(3)}`)) {
+        return `/admissions/g7-adm-${id.slice(3)}`;
+      }
+      if (id.startsWith("g8-") && admIds.has(`g8-adm-${id.slice(3)}`)) {
+        return `/admissions/g8-adm-${id.slice(3)}`;
+      }
+      if (id.startsWith("g9-") && admIds.has(`g9-adm-${id.slice(3)}`)) {
+        return `/admissions/g9-adm-${id.slice(3)}`;
+      }
       return `/card/${id}`;
     };
 

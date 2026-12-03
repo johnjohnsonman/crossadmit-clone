@@ -460,6 +460,12 @@ export default function VsDetailClient({
             <span>{exportingPng ? "PNG 생성 중..." : "PNG 저장"}</span>
           </button>
           <Link
+            href={`/tier?tab=shorts&left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(right.slug)}`}
+            className="nb-btn bg-[#18181B] text-[#FDE047] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+          >
+            <span>🎬 틱톡·쇼츠·페북 카드 만들기</span>
+          </Link>
+          <Link
             href={`/univ/${left.slug}`}
             className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
           >

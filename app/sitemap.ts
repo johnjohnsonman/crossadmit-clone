@@ -66,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const c of comparisons) {
     addPair(c.slug1, c.slug2, c.isCurated ? 0.92 : 0.84);
-    if (vsPairs.length >= 450) break;
+    if (vsPairs.length >= 1500) break;
   }
 
   // 2. High-search-volume global marquee pairs across all 12 regions
@@ -193,15 +193,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     byRegion.set(u.region, arr);
   }
   for (const [, list] of byRegion.entries()) {
-    const sorted = [...list].sort((a, b) => b.yieldRate - a.yieldRate).slice(0, 16);
+    const sorted = [...list].sort((a, b) => b.yieldRate - a.yieldRate).slice(0, 28);
     for (let i = 0; i < sorted.length; i++) {
-      for (let j = i + 1; j < Math.min(sorted.length, i + 4); j++) {
+      for (let j = i + 1; j < Math.min(sorted.length, i + 6); j++) {
         addPair(sorted[i].slug, sorted[j].slug, 0.76);
       }
     }
   }
 
-  const vsRoutes: MetadataRoute.Sitemap = vsPairs.slice(0, 1200).map((p) => ({
+  // 4. Cross-continental high-search-volume pairs (e.g. Global Top 20 vs Global Top 20)
+  const globalTop = [...universities]
+    .sort((a, b) => b.yieldRate - a.yieldRate)
+    .slice(0, 25);
+  for (let i = 0; i < globalTop.length; i++) {
+    for (let j = i + 1; j < Math.min(globalTop.length, i + 8); j++) {
+      addPair(globalTop[i].slug, globalTop[j].slug, 0.8);
+    }
+  }
+
+  const vsRoutes: MetadataRoute.Sitemap = vsPairs.slice(0, 2100).map((p) => ({
     url: `${baseUrl}/vs/${p.slug1}-vs-${p.slug2}`,
     lastModified: now,
     changeFrequency: "weekly",

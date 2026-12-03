@@ -228,6 +228,24 @@ function buildUnifiedRecords(
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
       }
+    } else if (s.id.startsWith("g7-")) {
+      const candidate = `g7-adm-${s.id.slice(3)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
+    } else if (s.id.startsWith("g8-")) {
+      const candidate = `g8-adm-${s.id.slice(3)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
+    } else if (s.id.startsWith("g9-")) {
+      const candidate = `g9-adm-${s.id.slice(3)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
     }
 
     const alsoList: LiveWireSchoolBadge[] = [];

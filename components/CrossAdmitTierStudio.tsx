@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { toPng } from "html-to-image";
 import {
   Trophy,
@@ -88,7 +89,14 @@ function estimateWinProb(a: TierUni, b: TierUni): number {
 
 export default function CrossAdmitTierStudio() {
   const { lang } = useApp();
-  const [tab, setTab] = useState<StudioTab>("tier");
+  const searchParams = useSearchParams();
+  const qTab = searchParams.get("tab");
+  const qLeft = searchParams.get("left");
+  const qRight = searchParams.get("right");
+
+  const [tab, setTab] = useState<StudioTab>(
+    qTab === "shorts" || qTab === "bracket" || qTab === "tier" ? qTab : "tier"
+  );
   const [universities, setUniversities] = useState<TierUni[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -111,8 +119,8 @@ export default function CrossAdmitTierStudio() {
   // Tab 3: Shorts / TikTok / FB / IG Card Studio state
   const [shortsTemplate, setShortsTemplate] = useState<ShortsTemplate>("vs916");
   const [cardLang, setCardLang] = useState<"ko" | "en">("ko");
-  const [leftSlug, setLeftSlug] = useState<string>("harvard");
-  const [rightSlug, setRightSlug] = useState<string>("stanford");
+  const [leftSlug, setLeftSlug] = useState<string>(qLeft || "harvard");
+  const [rightSlug, setRightSlug] = useState<string>(qRight || "stanford");
   const [hideResultQuiz, setHideResultQuiz] = useState<boolean>(false);
   const [vsCardStats, setVsCardStats] = useState<{
     leftPct: number;
