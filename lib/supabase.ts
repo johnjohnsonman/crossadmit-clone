@@ -291,6 +291,7 @@ export async function checkSupabaseHealth() {
   ] as const;
 
   const counts: Record<string, number | string> = {};
+  const schemaCheck: Record<string, string> = {};
   let ready = true;
 
   for (const tbl of tableNames) {
@@ -305,9 +306,23 @@ export async function checkSupabaseHealth() {
     }
   }
 
+  const probes: Array<[typeof tableNames[number], string]> = [
+    ["universities", "slug,region,country,country_code,name_ko,name_en,short_name,yield_rate,has_medical,official_stats,profile"],
+    ["crossadmit_submissions", "id,registered_slug,registered_university,admitted_slugs,admitted_universities,year,admission_type,verified,source,review,reason_tags,specs,payload"],
+    ["admissions_records", "id,university_slug,university,university_en,major,year,admission_type,status,source,also_admitted,review,likes,payload"],
+    ["university_posts", "id,university_slug,board,author,title,content,tag,likes,payload"],
+  ];
+
+  for (const [tbl, cols] of probes) {
+    const { error } = await sb.from(tbl).select(cols).limit(1);
+    schemaCheck[tbl] = error ? `MISMATCH: ${error.message}` : "OK";
+    if (error) ready = false;
+  }
+
   return {
     configured: true,
     ready,
     tables: counts,
+    schemaCheck,
   };
 }
