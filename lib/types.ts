@@ -21,7 +21,10 @@ export type WorldRegion =
   | "ASIA"
   | "CA"
   | "AU"
-  | "EU";
+  | "EU"
+  | "IN"
+  | "LATAM"
+  | "MEA";
 
 export interface UniversityMajor {
   name: string;

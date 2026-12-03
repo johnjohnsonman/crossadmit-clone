@@ -41,7 +41,7 @@ const UniversityOfferMap = dynamic(
 );
 
 const PAGE_SIZE = 50;
-const REGION_ORDER = ["ALL", "KR", "US", "UK", "CA", "ASIA", "JP", "CN", "EU"] as const;
+const REGION_ORDER = ["ALL", "KR", "US", "UK", "EU", "CA", "JP", "CN", "IN", "LATAM", "ASIA", "AU", "MEA"] as const;
 
 const TRACK_LABELS: Record<ProgramTrack | "ALL", string> = {
   ALL: "전체 과정",

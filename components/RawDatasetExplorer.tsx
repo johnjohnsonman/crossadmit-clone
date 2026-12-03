@@ -51,10 +51,15 @@ const REGION_TABS: Array<{ key: string; label: string }> = [
   { key: "KR", label: "한국" },
   { key: "US", label: "미국" },
   { key: "UK", label: "영국" },
+  { key: "EU", label: "유럽" },
   { key: "CA", label: "캐나다" },
-  { key: "ASIA", label: "아시아" },
   { key: "JP", label: "일본" },
   { key: "CN", label: "중국" },
+  { key: "IN", label: "인도" },
+  { key: "LATAM", label: "중남미" },
+  { key: "ASIA", label: "아시아" },
+  { key: "AU", label: "호주·NZ" },
+  { key: "MEA", label: "중동·아프리카" },
 ];
 
 const POPULAR_SINGLE_SCHOOLS: Array<{ slug: string; label: string }> = [

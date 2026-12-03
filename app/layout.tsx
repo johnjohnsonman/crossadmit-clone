@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | CrossAdmit",
   },
   description:
-    "두 대학에 동시 합격했을 때 실제 최종 등록 통계를 확인하세요. 전 세계 108개 명문대 세계 지도, 해외대 커뮤니티 라운지, 한국 유학(Study in Korea) 공지·장학금 정보를 제공합니다.",
+    "두 대학에 동시 합격했을 때 실제 최종 등록 통계를 확인하세요. 전 세계 48개국 410개 대학 비교, 인터랙티브 세계 대학 지도, 대학별 라운지 및 Study in Korea 정보를 제공합니다.",
   keywords: [
     "크로스어드밋",
     "대학 선택 통계",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: "CrossAdmit Global DB",
     title: "CrossAdmit Global DB | 대학 선택 통계 및 글로벌 캠퍼스 라운지",
     description:
-      "전 세계 108개 대학의 복수합격 선택 통계, 인터랙티브 세계 대학 지도, 대학별 8개 게시판 라운지를 확인하세요.",
+      "전 세계 48개국 410개 대학의 복수합격 선택 통계, 인터랙티브 세계 대학 지도, 대학별 라운지를 확인하세요.",
     images: [{ url: "/api/og/card", width: 1200, height: 630, alt: "CrossAdmit Global DB" }],
   },
   robots: {

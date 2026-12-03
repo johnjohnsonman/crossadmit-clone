@@ -267,7 +267,7 @@ function RegisterFlowInner() {
             <div>
               <h2 className="text-lg font-black">STEP 1. 합격한 대학과 학과를 선택해 주세요 (2~6개)</h2>
               <p className="text-xs font-semibold text-stone-500">
-                전 세계 108개 수록 대학 중에서 검색해 담을 수 있습니다.
+                전 세계 48개국 410개 수록 대학 중에서 검색해 담을 수 있습니다.
               </p>
             </div>
             <span className="bg-[#A3E635] border-2 border-[#111111] px-3 py-1 text-xs font-black tabular">
@@ -334,16 +334,19 @@ function RegisterFlowInner() {
                 onChange={(e) => setRegionFilter(e.target.value)}
                 className="border-[2.5px] border-[#111111] bg-white px-3 py-2 text-xs font-black"
               >
-                <option value="ALL">전 세계 (108)</option>
+                <option value="ALL">전 세계 (400+)</option>
                 <option value="KR">🇰🇷 한국</option>
                 <option value="US">🇺🇸 미국</option>
                 <option value="UK">🇬🇧 영국</option>
+                <option value="EU">🇪🇺 유럽</option>
                 <option value="JP">🇯🇵 일본</option>
                 <option value="CN">🇨🇳 중국</option>
-                <option value="ASIA">🇸🇬🇭🇰 아시아</option>
+                <option value="IN">🇮🇳 인도</option>
+                <option value="LATAM">🌎 중남미</option>
+                <option value="ASIA">🌏 동남아·홍콩·대만</option>
                 <option value="CA">🇨🇦 캐나다</option>
-                <option value="AU">🇦🇺 호주</option>
-                <option value="EU">🇪🇺 유럽</option>
+                <option value="AU">🇦🇺 호주·NZ</option>
+                <option value="MEA">🌍 중동·아프리카</option>
               </select>
             </div>
 

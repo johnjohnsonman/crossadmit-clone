@@ -1027,7 +1027,7 @@ export default function VsDetailClient({
         <div className="px-5 py-4 bg-[#111111] text-[#FDE047] flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base sm:text-lg font-black">두 대학 일반 정보 한눈에 비교</h2>
           <span className="text-xs font-bold text-stone-300">
-            전 세계 144개 대학 DB 기반 자동 비교표
+            전 세계 48개국 410개 대학 DB 기반 자동 비교표
           </span>
         </div>
 

@@ -30,12 +30,15 @@ const REGIONS = [
   { id: "KR", label: "🇰🇷 한국" },
   { id: "US", label: "🇺🇸 미국" },
   { id: "UK", label: "🇬🇧 영국" },
+  { id: "EU", label: "🇪🇺 유럽" },
   { id: "JP", label: "🇯🇵 일본" },
   { id: "CN", label: "🇨🇳 중국" },
-  { id: "ASIA", label: "🇸🇬🇭🇰 아시아" },
+  { id: "IN", label: "🇮🇳 인도" },
+  { id: "LATAM", label: "🌎 중남미" },
+  { id: "ASIA", label: "🌏 동남아·홍콩·대만" },
   { id: "CA", label: "🇨🇦 캐나다" },
-  { id: "AU", label: "🇦🇺 호주" },
-  { id: "EU", label: "🇪🇺 유럽" },
+  { id: "AU", label: "🇦🇺 호주·NZ" },
+  { id: "MEA", label: "🌍 중동·아프리카" },
 ];
 
 export default function LoungeDirectoryPage() {

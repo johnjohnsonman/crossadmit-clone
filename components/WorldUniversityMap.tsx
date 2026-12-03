@@ -33,16 +33,19 @@ const REGION_VIEWS: Record<
   string,
   { label: string; center: [number, number]; zoom: number }
 > = {
-  ALL: { label: "🌍 전 세계", center: [120, 32], zoom: 1.7 },
+  ALL: { label: "🌍 전 세계", center: [20, 22], zoom: 1.4 },
   KR: { label: "🇰🇷 한국", center: [127.6, 36.5], zoom: 6.4 },
   US: { label: "🇺🇸 미국", center: [-96, 38.5], zoom: 3.4 },
   UK: { label: "🇬🇧 영국", center: [-1.8, 53.0], zoom: 5.2 },
+  EU: { label: "🇪🇺 유럽", center: [10.0, 49.5], zoom: 3.9 },
   JP: { label: "🇯🇵 일본", center: [138.2, 36.2], zoom: 5.2 },
-  CN: { label: "🇨🇳 중국", center: [117.0, 34.5], zoom: 4.3 },
-  ASIA: { label: "🇸🇬🇭🇰 아시아", center: [112.0, 14.0], zoom: 3.5 },
+  CN: { label: "🇨🇳 중국", center: [113.0, 34.0], zoom: 4.0 },
+  IN: { label: "🇮🇳 인도", center: [79.0, 21.5], zoom: 4.3 },
+  LATAM: { label: "🌎 중남미", center: [-68.0, -10.0], zoom: 2.5 },
+  ASIA: { label: "🌏 동남아·홍콩·대만", center: [110.0, 12.0], zoom: 3.5 },
   CA: { label: "🇨🇦 캐나다", center: [-96.0, 48.0], zoom: 3.2 },
-  AU: { label: "🇦🇺 호주", center: [144.0, -33.5], zoom: 4.2 },
-  EU: { label: "🇪🇺 유럽", center: [8.0, 47.5], zoom: 4.8 },
+  AU: { label: "🇦🇺 호주·NZ", center: [145.0, -32.0], zoom: 3.5 },
+  MEA: { label: "🌍 중동·아프리카", center: [36.0, 12.0], zoom: 2.6 },
 };
 
 const OSM_FALLBACK_STYLE: maplibregl.StyleSpecification = {

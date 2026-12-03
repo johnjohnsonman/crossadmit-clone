@@ -42,9 +42,12 @@ const REGION_FLAG: Record<string, string> = {
   CA: "🇨🇦",
   JP: "🇯🇵",
   CN: "🇨🇳",
-  ASIA: "🇸🇬",
+  ASIA: "🌏",
   EU: "🇪🇺",
   AU: "🇦🇺",
+  IN: "🇮🇳",
+  LATAM: "🌎",
+  MEA: "🌍",
 };
 
 export default function CrossAdmitHomeClient() {
@@ -411,7 +414,7 @@ export default function CrossAdmitHomeClient() {
               <span>글로벌 대학 지도</span>
             </div>
             <p className="text-[11px] font-semibold text-stone-600">
-              한국 72개교 포함 전 세계 144개 대학 위치·통계 탐색
+              한국 72개교 포함 전 세계 48개국 410개 대학 위치·통계 탐색
             </p>
           </div>
           <ArrowRight className="w-4 h-4 shrink-0" />
@@ -424,7 +427,7 @@ export default function CrossAdmitHomeClient() {
           <div className="space-y-0.5">
             <div className="text-xs font-black inline-flex items-center gap-1.5">
               <Building2 className="w-4 h-4" />
-              <span>대학별 라운지 (144개교)</span>
+              <span>대학별 라운지 (410개교)</span>
             </div>
             <p className="text-[11px] font-semibold text-stone-600">
               공지·뉴스·유튜브·합격 DB·생활 Q&A 8개 게시판
