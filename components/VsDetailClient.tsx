@@ -298,6 +298,51 @@ export default function VsDetailClient({
   const totalPairCount = data.totalPairSubmissionsCount ?? pairSubmissions.length;
   const leftWins = stats.leftPct >= stats.rightPct;
 
+  const formatOfficialRate = (u: UniversityProfile) => {
+    const s = u.officialStats;
+    if (s?.competitionRate != null) {
+      const fill = s.fillRate != null ? ` · 충원율 ${s.fillRate}%` : "";
+      const yr = s.year ? ` (대학알리미 ${s.year})` : "";
+      return `경쟁률 ${s.competitionRate}:1${fill}${yr}`;
+    }
+    if (s?.acceptanceRate != null) {
+      const yld = s.officialYieldRate != null ? ` · Yield ${s.officialYieldRate}%` : "";
+      const yr = s.year ? ` (IPEDS ${s.year})` : "";
+      return `합격률 ${s.acceptanceRate}%${yld}${yr}`;
+    }
+    return "대학 입학처 공시 기준";
+  };
+
+  const formatApplicantCounts = (u: UniversityProfile) => {
+    const s = u.officialStats;
+    if (s?.applied && s?.enrolled) {
+      if (s.admitted) {
+        return `${s.applied.toLocaleString()}명 지원 · ${s.admitted.toLocaleString()}명 합격 · ${s.enrolled.toLocaleString()}명 등록`;
+      }
+      return `${s.applied.toLocaleString()}명 지원 · ${s.enrolled.toLocaleString()}명 입학`;
+    }
+    return "대학 입학처 공시 기준";
+  };
+
+  const formatAdmissionMix = (u: UniversityProfile) => {
+    const s = u.officialStats;
+    if (s?.susiRatio != null || s?.jeongsiRatio != null) {
+      const main = [
+        s.susiRatio != null ? `수시 ${s.susiRatio}%` : null,
+        s.jeongsiRatio != null ? `정시 ${s.jeongsiRatio}%` : null,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      const subParts = [
+        s.hakjongRatio != null ? `학종 ${s.hakjongRatio}%` : null,
+        s.gyogwaRatio != null ? `교과 ${s.gyogwaRatio}%` : null,
+        s.suneungRatio != null ? `수능 ${s.suneungRatio}%` : null,
+      ].filter(Boolean);
+      return subParts.length > 0 ? `${main} (${subParts.join(" · ")})` : main;
+    }
+    return u.region === "KR" ? "대학 입학처 모집요강 기준" : "해외 입학사정관제 (Holistic / Early·Regular)";
+  };
+
   const specRows: Array<{ label: string; leftVal: string; rightVal: string }> = [
     {
       label: "국가 / 도시",
@@ -319,14 +364,37 @@ export default function VsDetailClient({
         : `${right.yieldRate}%`,
     },
     {
-      label: "공식 합격률 / 지원·합격·등록 인원",
-      leftVal: left.officialStats?.acceptanceRate
-        ? `${left.officialStats.acceptanceRate}% (${left.officialStats.enrolled?.toLocaleString()}명 등록 / ${left.officialStats.admitted?.toLocaleString()}명 합격)`
-        : "대학 입학처 공시 기준",
-      rightVal: right.officialStats?.acceptanceRate
-        ? `${right.officialStats.acceptanceRate}% (${right.officialStats.enrolled?.toLocaleString()}명 등록 / ${right.officialStats.admitted?.toLocaleString()}명 합격)`
-        : "대학 입학처 공시 기준",
+      label: "공식 경쟁률 / 합격률",
+      leftVal: formatOfficialRate(left),
+      rightVal: formatOfficialRate(right),
     },
+    {
+      label: "공식 지원 · 입학(등록) 인원",
+      leftVal: formatApplicantCounts(left),
+      rightVal: formatApplicantCounts(right),
+    },
+    ...(left.officialStats?.susiRatio != null || right.officialStats?.susiRatio != null
+      ? [
+          {
+            label: "수시 · 정시 / 전형별 선발 비율",
+            leftVal: formatAdmissionMix(left),
+            rightVal: formatAdmissionMix(right),
+          },
+        ]
+      : []),
+    ...(left.officialStats?.totalStudents || right.officialStats?.totalStudents
+      ? [
+          {
+            label: "재학생 규모 (공시)",
+            leftVal: left.officialStats?.totalStudents
+              ? `${left.officialStats.totalStudents.toLocaleString()}명`
+              : "-",
+            rightVal: right.officialStats?.totalStudents
+              ? `${right.officialStats.totalStudents.toLocaleString()}명`
+              : "-",
+          },
+        ]
+      : []),
     {
       label: "의과대학 (Medical)",
       leftVal: left.hasMedical ? "보유 (Medical School)" : "미보유",

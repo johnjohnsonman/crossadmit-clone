@@ -279,6 +279,146 @@ function UniversityLoungeDetailInner() {
       {/* TAB 1: 합격 DB · VS (Full-Width Clean View!) */}
       {activeTab === "db" && (
         <div className="space-y-5">
+          {/* Official Government Disclosure Stats Card (대학알리미 2026 / U.S. IPEDS) */}
+          {university.officialStats &&
+            (university.officialStats.competitionRate != null ||
+              university.officialStats.acceptanceRate != null) && (
+              <section className="nb-box bg-white p-4 sm:p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-md bg-[#18181B] text-[#FDE047] px-2 py-0.5 text-[11px] font-black">
+                      OFFICIAL DATA
+                    </span>
+                    <h2 className="text-sm sm:text-base font-black text-[#111111]">
+                      {university.officialStats.competitionRate != null
+                        ? `${displayName} 공식 입시 현황 (교육부 대학알리미 ${university.officialStats.year ?? 2026} 공시)`
+                        : `${displayName} Official Admissions Stats (U.S. IPEDS ${university.officialStats.year ?? ""})`}
+                    </h2>
+                  </div>
+                  <span className="text-[11px] font-semibold text-stone-500">
+                    출처: {university.officialStats.source || "정부 공공데이터 공식 공시"}
+                  </span>
+                </div>
+
+                {university.officialStats.competitionRate != null ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                    <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                      <div className="text-[11px] font-bold text-stone-500">신입생 평균 경쟁률</div>
+                      <div className="text-lg font-black tabular text-[#111111] mt-0.5">
+                        {university.officialStats.competitionRate}:1
+                      </div>
+                      {university.officialStats.fillRate != null && (
+                        <div className="text-[11px] font-bold text-emerald-700 mt-0.5">
+                          정원내 충원율 {university.officialStats.fillRate}%
+                        </div>
+                      )}
+                    </div>
+
+                    {university.officialStats.applied != null &&
+                      university.officialStats.enrolled != null && (
+                        <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                          <div className="text-[11px] font-bold text-stone-500">신입생 지원 / 입학</div>
+                          <div className="text-base sm:text-lg font-black tabular text-[#111111] mt-0.5">
+                            {university.officialStats.applied.toLocaleString()}명
+                          </div>
+                          <div className="text-[11px] font-bold text-stone-600 mt-0.5">
+                            최종 입학 {university.officialStats.enrolled.toLocaleString()}명
+                          </div>
+                        </div>
+                      )}
+
+                    {university.officialStats.susiRatio != null &&
+                      university.officialStats.jeongsiRatio != null && (
+                        <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                          <div className="text-[11px] font-bold text-stone-500">수시 / 정시 비중</div>
+                          <div className="text-base sm:text-lg font-black tabular text-[#111111] mt-0.5">
+                            {university.officialStats.susiRatio}% / {university.officialStats.jeongsiRatio}%
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-stone-200 overflow-hidden flex mt-1.5">
+                            <div
+                              style={{ width: `${university.officialStats.susiRatio}%` }}
+                              className="bg-[#18181B]"
+                            />
+                            <div
+                              style={{ width: `${university.officialStats.jeongsiRatio}%` }}
+                              className="bg-amber-400"
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                    {(university.officialStats.hakjongRatio != null ||
+                      university.officialStats.gyogwaRatio != null ||
+                      university.officialStats.suneungRatio != null) && (
+                      <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                        <div className="text-[11px] font-bold text-stone-500">주요 전형별 비율</div>
+                        <div className="text-xs font-black text-[#111111] mt-1 space-y-0.5 tabular">
+                          {university.officialStats.hakjongRatio != null && (
+                            <div>학종 {university.officialStats.hakjongRatio}%</div>
+                          )}
+                          {university.officialStats.gyogwaRatio != null && (
+                            <div>교과 {university.officialStats.gyogwaRatio}%</div>
+                          )}
+                          {university.officialStats.suneungRatio != null && (
+                            <div>수능 {university.officialStats.suneungRatio}%</div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {university.officialStats.totalStudents != null && (
+                      <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                        <div className="text-[11px] font-bold text-stone-500">전체 재학생 수</div>
+                        <div className="text-lg font-black tabular text-[#111111] mt-0.5">
+                          {university.officialStats.totalStudents.toLocaleString()}명
+                        </div>
+                        <div className="text-[11px] font-semibold text-stone-500 mt-0.5">
+                          {university.type} · {university.city}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {university.officialStats.acceptanceRate != null && (
+                      <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                        <div className="text-[11px] font-bold text-stone-500">Official Acceptance Rate</div>
+                        <div className="text-lg font-black tabular text-[#111111] mt-0.5">
+                          {university.officialStats.acceptanceRate}%
+                        </div>
+                      </div>
+                    )}
+                    {university.officialStats.officialYieldRate != null && (
+                      <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                        <div className="text-[11px] font-bold text-stone-500">Official Yield Rate</div>
+                        <div className="text-lg font-black tabular text-[#111111] mt-0.5">
+                          {university.officialStats.officialYieldRate}%
+                        </div>
+                      </div>
+                    )}
+                    {university.officialStats.applied != null && (
+                      <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                        <div className="text-[11px] font-bold text-stone-500">Total Applicants</div>
+                        <div className="text-lg font-black tabular text-[#111111] mt-0.5">
+                          {university.officialStats.applied.toLocaleString()}
+                        </div>
+                      </div>
+                    )}
+                    {university.officialStats.admitted != null &&
+                      university.officialStats.enrolled != null && (
+                        <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                          <div className="text-[11px] font-bold text-stone-500">Admitted / Enrolled</div>
+                          <div className="text-base sm:text-lg font-black tabular text-[#111111] mt-0.5">
+                            {university.officialStats.admitted.toLocaleString()} /{" "}
+                            {university.officialStats.enrolled.toLocaleString()}
+                          </div>
+                        </div>
+                      )}
+                  </div>
+                )}
+              </section>
+            )}
+
           <SchoolRawDbPanel
             schoolSlug={university.slug}
             schoolName={displayName}

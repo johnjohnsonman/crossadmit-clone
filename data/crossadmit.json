@@ -1,5 +1,1188 @@
 [
   {
+    "id": "pub-c95ab7f949c327bd",
+    "admittedUniversities": [
+      "컬럼비아 대학교",
+      "브리티시컬럼비아 대학교 (UBC)",
+      "맥길 대학교"
+    ],
+    "registeredUniversity": "맥길 대학교",
+    "admittedSlugs": [
+      "columbia",
+      "ubc",
+      "mcgill"
+    ],
+    "registeredSlug": "mcgill",
+    "admittedMajors": {
+      "컬럼비아 대학교": "of computational chemistry, and th",
+      "브리티시컬럼비아 대학교 (UBC)": "of computational chemistry, and th",
+      "맥길 대학교": "of computational chemistry, and th"
+    },
+    "registeredMajor": "of computational chemistry, and th",
+    "reasonTags": [
+      "장학·학비",
+      "전공·연구",
+      "명성·네트워크"
+    ],
+    "quote": "2024 공개 입시 아카이브(r/CanadaUniversities) 복수합격 선택 기록",
+    "admissionType": "RD / Regular",
+    "subreddit": "r/CanadaUniversities",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "c95ab7f949c327bd",
+    "createdAt": "2024-02-17T15:19:39.000Z"
+  },
+  {
+    "id": "pub-a3698e22cd456497",
+    "admittedUniversities": [
+      "브리티시컬럼비아 대학교 (UBC)",
+      "워털루 대학교"
+    ],
+    "registeredUniversity": "브리티시컬럼비아 대학교 (UBC)",
+    "admittedSlugs": [
+      "ubc",
+      "waterloo"
+    ],
+    "registeredSlug": "ubc",
+    "admittedMajors": {
+      "브리티시컬럼비아 대학교 (UBC)": "hustle and bustle.",
+      "워털루 대학교": "hustle and bustle."
+    },
+    "registeredMajor": "hustle and bustle.",
+    "reasonTags": [
+      "공개 아카이브 실측"
+    ],
+    "quote": "It's that time of the year again, and I remember choosing my university all too well due to how extremely stressed I was about it. So I thought that I'd share my thoughts on my decision to go to UBC engineering over Wate",
+    "review": "It's that time of the year again, and I remember choosing my university all too well due to how extremely stressed I was about it. So I thought that I'd share my thoughts on my decision to go to UBC engineering over Waterloo mechatronics that I made last April. DM me if you have any more questions!",
+    "admissionType": "RD / Regular",
+    "subreddit": "r/CanadaUniversities",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "sourceHash": "a3698e22cd456497",
+    "createdAt": "2025-02-17T04:27:16.000Z"
+  },
+  {
+    "id": "pub-6ed14a2fbc3dd3be",
+    "admittedUniversities": [
+      "예일 대학교",
+      "라이스 대학교"
+    ],
+    "registeredUniversity": "라이스 대학교",
+    "admittedSlugs": [
+      "yale",
+      "rice"
+    ],
+    "registeredSlug": "rice",
+    "admittedMajors": {
+      "예일 대학교": "used them beautifully despite no f",
+      "라이스 대학교": "used them beautifully despite no f"
+    },
+    "registeredMajor": "used them beautifully despite no f",
+    "reasonTags": [
+      "전공·연구"
+    ],
+    "quote": "Before ChatGPT, tricolons were certainly common rhetorical devices in college admissions essays. I observed that some good writers would use them without even being conscious of it (a student of mine who got into Yale’s ",
+    "review": "Before ChatGPT, tricolons were certainly common rhetorical devices in college admissions essays. I observed that some good writers would use them without even being conscious of it (a student of mine who got into Yale’s Eli Whitney non-traditional undergraduate program used them beautifully despite no formal writing education). But ChatGPT loves them. In par",
+    "admissionType": "Transfer",
+    "subreddit": "r/TransferToTop25",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "sourceHash": "6ed14a2fbc3dd3be",
+    "createdAt": "2025-02-28T14:40:59.000Z"
+  },
+  {
+    "id": "pub-467428a3924b1976",
+    "admittedUniversities": [
+      "MIT",
+      "예일 대학교",
+      "컬럼비아 대학교",
+      "코넬 대학교",
+      "브라운 대학교",
+      "칼텍 (Caltech)",
+      "시카고 대학교",
+      "서던캘리포니아 대학교 (USC)",
+      "카네기멜론 대학교 (CMU)",
+      "듀크 대학교",
+      "노스웨스턴 대학교",
+      "뉴욕 대학교 (NYU)"
+    ],
+    "registeredUniversity": "노스웨스턴 대학교",
+    "admittedSlugs": [
+      "mit",
+      "yale",
+      "columbia",
+      "cornell",
+      "brown",
+      "caltech",
+      "uchicago",
+      "usc",
+      "cmu",
+      "duke",
+      "northwestern",
+      "nyu"
+    ],
+    "registeredSlug": "northwestern",
+    "admittedMajors": {
+      "MIT": "Computer Science / Computer Engine",
+      "예일 대학교": "Computer Science / Computer Engine",
+      "컬럼비아 대학교": "Computer Science / Computer Engine",
+      "코넬 대학교": "Computer Science / Computer Engine",
+      "브라운 대학교": "Computer Science / Computer Engine",
+      "칼텍 (Caltech)": "Computer Science / Computer Engine",
+      "시카고 대학교": "Computer Science / Computer Engine",
+      "서던캘리포니아 대학교 (USC)": "Computer Science / Computer Engine",
+      "카네기멜론 대학교 (CMU)": "Computer Science / Computer Engine",
+      "듀크 대학교": "Computer Science / Computer Engine",
+      "노스웨스턴 대학교": "Computer Science / Computer Engine",
+      "뉴욕 대학교 (NYU)": "Computer Science / Computer Engine"
+    },
+    "registeredMajor": "Computer Science / Computer Engine",
+    "reasonTags": [
+      "공개 아카이브 실측"
+    ],
+    "quote": "Linked to a website with my web development/graphic design/animation portfolio, largely freelance work. Not going to stand on my soapbox and tell everyone I know the college admissions formula because I got accepted to e",
+    "review": "Linked to a website with my web development/graphic design/animation portfolio, largely freelance work. Not going to stand on my soapbox and tell everyone I know the college admissions formula because I got accepted to exactly one school but I will say Do nottt let people drag you into doing ECs you don't want to do omfg. I disobeyed my parents like eighty times and refused to ",
+    "specs": {
+      "apIb": "16 APs",
+      "extracurriculars": [
+        "CS systems/HCI research internship, 2nd author on paper, accepted to top",
+        "Founded biggest-ever hackathon in my city (11, 12)",
+        "Independent systems software research, doubled as my science fair projec",
+        "CS club president (10, 11, 12)"
+      ]
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "467428a3924b1976",
+    "createdAt": "2024-01-01T05:13:57.000Z"
+  },
+  {
+    "id": "pub-0a43087715f47ceb",
+    "admittedUniversities": [
+      "펜실베이니아 대학교 (UPenn)",
+      "스탠포드 대학교"
+    ],
+    "registeredUniversity": "스탠포드 대학교",
+    "admittedSlugs": [
+      "upenn",
+      "stanford"
+    ],
+    "registeredSlug": "stanford",
+    "admittedMajors": {
+      "펜실베이니아 대학교 (UPenn)": "I think I",
+      "스탠포드 대학교": "I think I"
+    },
+    "registeredMajor": "I think I",
+    "reasonTags": [
+      "장학·학비",
+      "취업·커리어"
+    ],
+    "quote": "I swear that I was not going to even try to do Questbridge because I saw the other people applying and some of them had internships with world banks, created corporations, led their teams to be national champions, etc an",
+    "review": "I swear that I was not going to even try to do Questbridge because I saw the other people applying and some of them had internships with world banks, created corporations, led their teams to be national champions, etc and I just did volunteering and worked a shitty job and some other things but I am extremely glad I did because now I will leave this stupid state 😭😭😭. Honestl",
+    "specs": {
+      "testScore": "SAT 1410 · ACT 31",
+      "apIb": "10 APs",
+      "scholarship": "Full Ride",
+      "extracurriculars": [
+        "Intern at Circles Salt Lake for 9 months: Just spent time with the kids,",
+        "Concurrent volunteer in children’s program at Circles and chair of commu",
+        "NHS member since 10th grade: We meet like 3 times per year my school is ",
+        "Work at Subway (hell): Worked since I was 15 until almost 18 there. Wrot"
+      ]
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "0a43087715f47ceb",
+    "createdAt": "2024-01-05T05:49:33.000Z"
+  },
+  {
+    "id": "pub-f4b0cee3831614df",
+    "admittedUniversities": [
+      "스탠포드 대학교",
+      "프린스턴 대학교",
+      "컬럼비아 대학교",
+      "펜실베이니아 대학교 (UPenn)",
+      "코넬 대학교",
+      "다트머스 대학교",
+      "듀크 대학교",
+      "워싱턴 대학교 (UW)"
+    ],
+    "registeredUniversity": "펜실베이니아 대학교 (UPenn)",
+    "admittedSlugs": [
+      "stanford",
+      "princeton",
+      "columbia",
+      "upenn",
+      "cornell",
+      "dartmouth",
+      "duke",
+      "uw"
+    ],
+    "registeredSlug": "upenn",
+    "admittedMajors": {
+      "스탠포드 대학교": "Economics/Finance",
+      "프린스턴 대학교": "Economics/Finance",
+      "컬럼비아 대학교": "Economics/Finance",
+      "펜실베이니아 대학교 (UPenn)": "Economics/Finance",
+      "코넬 대학교": "Economics/Finance",
+      "다트머스 대학교": "Economics/Finance",
+      "듀크 대학교": "Economics/Finance",
+      "워싱턴 대학교 (UW)": "Economics/Finance"
+    },
+    "registeredMajor": "Economics/Finance",
+    "reasonTags": [
+      "장학·학비"
+    ],
+    "quote": "The college application process was definitely a wild journey, but I learned a lot from it and am grateful for the schools I got accepted into. As a first-generation immigrant with parents who attended college outside of",
+    "review": "The college application process was definitely a wild journey, but I learned a lot from it and am grateful for the schools I got accepted into. As a first-generation immigrant with parents who attended college outside of the states, it was really difficult navigating the common app, FAFSA, recommendation, and general college admissions space. Moving forward, my goal is to help ",
+    "specs": {
+      "apIb": "23 APs",
+      "scholarship": "$20,000 Aid/Grant"
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "f4b0cee3831614df",
+    "createdAt": "2024-01-09T23:42:53.000Z"
+  },
+  {
+    "id": "pub-f07c127335f05d96",
+    "admittedUniversities": [
+      "노스웨스턴 대학교",
+      "뉴욕 대학교 (NYU)"
+    ],
+    "registeredUniversity": "노스웨스턴 대학교",
+    "admittedSlugs": [
+      "northwestern",
+      "nyu"
+    ],
+    "registeredSlug": "northwestern",
+    "admittedMajors": {
+      "노스웨스턴 대학교": "2023-2025: Management Information ",
+      "뉴욕 대학교 (NYU)": "2023-2025: Management Information "
+    },
+    "registeredMajor": "2023-2025: Management Information ",
+    "reasonTags": [
+      "장학·학비"
+    ],
+    "quote": "\\ Income Bracket: 40K (Low Income, I have the Max Pell Grant Allowance (My FAFSA SAI was -1500 haha). Thankfully, I use the GI Bill to fund my education (Full-Ride Scholarship)",
+    "review": "\\ Income Bracket: 40K (Low Income, I have the Max Pell Grant Allowance (My FAFSA SAI was -1500 haha). Thankfully, I use the GI Bill to fund my education (Full-Ride Scholarship)",
+    "specs": {
+      "gpa": "2.420",
+      "testScore": "Test-Optional",
+      "scholarship": "Full Ride",
+      "extracurriculars": [
+        "2019 Presidents List (Southern New Hampshire University)",
+        "2023 Multicultural Business Scholar of the Year (University of Arizona)",
+        "2025 Deans List (Arizona State University)",
+        "Aerial Achievement Medal (US Air Force)"
+      ]
+    },
+    "admissionType": "RD / Regular",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "f07c127335f05d96",
+    "createdAt": "2026-01-15T21:34:57.000Z"
+  },
+  {
+    "id": "pub-7664154a359fe726",
+    "admittedUniversities": [
+      "프린스턴 대학교",
+      "UCLA",
+      "서던캘리포니아 대학교 (USC)",
+      "뉴욕 대학교 (NYU)",
+      "UC 샌디에이고"
+    ],
+    "registeredUniversity": "UCLA",
+    "admittedSlugs": [
+      "princeton",
+      "ucla",
+      "usc",
+      "nyu",
+      "ucsd"
+    ],
+    "registeredSlug": "ucla",
+    "admittedMajors": {
+      "프린스턴 대학교": "Political Science, History",
+      "UCLA": "Political Science, History",
+      "서던캘리포니아 대학교 (USC)": "Political Science, History",
+      "뉴욕 대학교 (NYU)": "Political Science, History",
+      "UC 샌디에이고": "Political Science, History"
+    },
+    "registeredMajor": "Political Science, History",
+    "reasonTags": [
+      "장학·학비"
+    ],
+    "quote": "From last year. Some more info about my school: I come from a pretty different school (basically a normal public school in Japan except it's private) where it's near impossible to have a perfect GPA (80% of our grades ar",
+    "review": "From last year. Some more info about my school: I come from a pretty different school (basically a normal public school in Japan except it's private) where it's near impossible to have a perfect GPA (80% of our grades are decided by tests, and the average of most classes is around 60\\ 80%) and the fact that those tests are catered to students who are going to take entrance exam",
+    "specs": {
+      "testScore": "ACT 34",
+      "scholarship": "Full Ride"
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "7664154a359fe726",
+    "createdAt": "2024-01-14T13:55:06.000Z"
+  },
+  {
+    "id": "pub-1b0ad1fa8de9638b",
+    "admittedUniversities": [
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)",
+      "옥스퍼드 대학교",
+      "임페리얼 칼리지 런던"
+    ],
+    "registeredUniversity": "조지아 공과대학교",
+    "admittedSlugs": [
+      "gatech",
+      "uiuc",
+      "oxford",
+      "imperial"
+    ],
+    "registeredSlug": "gatech",
+    "admittedMajors": {
+      "조지아 공과대학교": "Math, CS",
+      "일리노이 대학교 (UIUC)": "Math, CS",
+      "옥스퍼드 대학교": "Math, CS",
+      "임페리얼 칼리지 런던": "Math, CS"
+    },
+    "registeredMajor": "Math, CS",
+    "reasonTags": [
+      "전공·연구"
+    ],
+    "quote": "\\ 2 Research project at local Univ, huge time commitment",
+    "review": "\\ 2 Research project at local Univ, huge time commitment",
+    "specs": {
+      "testScore": "ACT 35 · TOEFL 118"
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "1b0ad1fa8de9638b",
+    "createdAt": "2024-01-21T19:46:44.000Z"
+  },
+  {
+    "id": "pub-fb427f44e771dd83",
+    "admittedUniversities": [
+      "코넬 대학교",
+      "미시간 대학교",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)"
+    ],
+    "registeredUniversity": "코넬 대학교",
+    "admittedSlugs": [
+      "cornell",
+      "umich",
+      "gatech",
+      "uiuc"
+    ],
+    "registeredSlug": "cornell",
+    "admittedMajors": {
+      "코넬 대학교": "Electrical & Computer Engineering",
+      "미시간 대학교": "Electrical & Computer Engineering",
+      "조지아 공과대학교": "Electrical & Computer Engineering",
+      "일리노이 대학교 (UIUC)": "Electrical & Computer Engineering"
+    },
+    "registeredMajor": "Electrical & Computer Engineering",
+    "reasonTags": [
+      "전공·연구",
+      "취업·커리어"
+    ],
+    "quote": "lots of very meh extracurriculars like matsci research, some of ur avg leadership roles, an internship, volunteering/tutoring, instagram acc, etc. u get the gist (u probably don't but 💀)",
+    "review": "lots of very meh extracurriculars like matsci research, some of ur avg leadership roles, an internship, volunteering/tutoring, instagram acc, etc. u get the gist (u probably don't but 💀)",
+    "specs": {
+      "testScore": "SAT 1550",
+      "apIb": "10 APs"
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "fb427f44e771dd83",
+    "createdAt": "2026-01-25T15:02:06.000Z"
+  },
+  {
+    "id": "pub-360945b430d90784",
+    "admittedUniversities": [
+      "하버드 대학교",
+      "MIT",
+      "미시간 대학교"
+    ],
+    "registeredUniversity": "하버드 대학교",
+    "admittedSlugs": [
+      "harvard",
+      "mit",
+      "umich"
+    ],
+    "registeredSlug": "harvard",
+    "admittedMajors": {
+      "하버드 대학교": "Econ + Finance",
+      "MIT": "Econ + Finance",
+      "미시간 대학교": "Econ + Finance"
+    },
+    "registeredMajor": "Econ + Finance",
+    "reasonTags": [
+      "공개 아카이브 실측"
+    ],
+    "quote": "1. Founder of a niche interest non-profit, raised mutliple thousands, 21 chapterds and partnered with big organizations and even features in big news articles and interviews. Lowk I am still applying to Yale and Princeto",
+    "review": "1. Founder of a niche interest non-profit, raised mutliple thousands, 21 chapterds and partnered with big organizations and even features in big news articles and interviews. Lowk I am still applying to Yale and Princeton so if you wanna start an iniative in ur area lmk lol Ill mentor.",
+    "specs": {
+      "testScore": "ACT 35",
+      "extracurriculars": [
+        "Founder of a niche interest non-profit, raised mutliple thousands, 21 ch",
+        "Officer same niche interest podcast, featured on some articles impacted ",
+        "Founder startup same niche interest and partnered with like 10 big colle",
+        "Research at an Ivy (not harvard) not published even though probably goin"
+      ]
+    },
+    "admissionType": "EA / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "360945b430d90784",
+    "createdAt": "2026-01-27T00:02:56.000Z"
+  },
+  {
+    "id": "pub-0d2d6dc5b1a74db4",
+    "admittedUniversities": [
+      "서던캘리포니아 대학교 (USC)",
+      "듀크 대학교"
+    ],
+    "registeredUniversity": "듀크 대학교",
+    "admittedSlugs": [
+      "usc",
+      "duke"
+    ],
+    "registeredSlug": "duke",
+    "admittedMajors": {
+      "서던캘리포니아 대학교 (USC)": "Computer Science",
+      "듀크 대학교": "Computer Science"
+    },
+    "registeredMajor": "Computer Science",
+    "reasonTags": [
+      "캠퍼스·입지"
+    ],
+    "quote": "i left my ea apps after duke bc they were taking a really really long time w/ aid durham city here i come (here i come, here i come, here i come...)",
+    "review": "i left my ea apps after duke bc they were taking a really really long time w/ aid durham city here i come (here i come, here i come, here i come...)",
+    "specs": {
+      "testScore": "SAT 1520",
+      "extracurriculars": [
+        "Internship at usc about linguistics",
+        "Internship at upenn wharton about business",
+        "Internship at umd about cryptography",
+        "Internship at startup about antibiotics"
+      ]
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "0d2d6dc5b1a74db4",
+    "createdAt": "2026-01-31T00:53:20.000Z"
+  },
+  {
+    "id": "pub-1d014cc9e37751c8",
+    "admittedUniversities": [
+      "일리노이 대학교 (UIUC)",
+      "퍼듀 대학교"
+    ],
+    "registeredUniversity": "일리노이 대학교 (UIUC)",
+    "admittedSlugs": [
+      "uiuc",
+      "purdue"
+    ],
+    "registeredSlug": "uiuc",
+    "admittedMajors": {
+      "일리노이 대학교 (UIUC)": "CS, CS & Math",
+      "퍼듀 대학교": "CS, CS & Math"
+    },
+    "registeredMajor": "CS, CS & Math",
+    "reasonTags": [
+      "공개 아카이브 실측"
+    ],
+    "quote": "Probably going to commit to UIUC but I anticipate I'll probably get into berkeley due to bay area feeder advantage (and i applied L&S, not CS) so I'd have to compare the two and consider the misery of keeping my grades u",
+    "review": "Probably going to commit to UIUC but I anticipate I'll probably get into berkeley due to bay area feeder advantage (and i applied L&S, not CS) so I'd have to compare the two and consider the misery of keeping my grades up for internal transferring into CS if i'm interested.",
+    "specs": {
+      "gpa": "3.75 UW",
+      "extracurriculars": [
+        "Debate - captain, mentorship lead: went to a few dozen tournaments, help",
+        "cs club - small club, built a few projects like a club catalog for stude",
+        "robotics - dropped this senior year. frc worlds. kind of bummed so i jus",
+        "mock trial"
+      ]
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "1d014cc9e37751c8",
+    "createdAt": "2026-01-31T05:12:12.000Z"
+  },
+  {
+    "id": "pub-bbe47d9b3ec28150",
+    "admittedUniversities": [
+      "펜실베이니아 대학교 (UPenn)",
+      "하버드 대학교"
+    ],
+    "registeredUniversity": "하버드 대학교",
+    "admittedSlugs": [
+      "upenn",
+      "harvard"
+    ],
+    "registeredSlug": "harvard",
+    "admittedMajors": {
+      "펜실베이니아 대학교 (UPenn)": "Economics",
+      "하버드 대학교": "Economics"
+    },
+    "registeredMajor": "Economics",
+    "reasonTags": [
+      "전공·연구"
+    ],
+    "quote": "2026 공개 입시 아카이브(r/collegeresults) 복수합격 선택 기록",
+    "specs": {
+      "apIb": "12 APs"
+    },
+    "admissionType": "EA / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "bbe47d9b3ec28150",
+    "createdAt": "2026-01-31T13:35:20.000Z"
+  },
+  {
+    "id": "pub-2024e6aeb7af869a",
+    "admittedUniversities": [
+      "펜실베이니아 대학교 (UPenn)",
+      "퍼듀 대학교"
+    ],
+    "registeredUniversity": "퍼듀 대학교",
+    "admittedSlugs": [
+      "upenn",
+      "purdue"
+    ],
+    "registeredSlug": "purdue",
+    "admittedMajors": {
+      "펜실베이니아 대학교 (UPenn)": "Engineering",
+      "퍼듀 대학교": "Engineering"
+    },
+    "registeredMajor": "Engineering",
+    "reasonTags": [
+      "장학·학비",
+      "전공·연구",
+      "취업·커리어"
+    ],
+    "quote": "GPA 3.69 UW · SAT 1550 · $200k Aid/Grant",
+    "specs": {
+      "gpa": "3.69 UW",
+      "testScore": "SAT 1550",
+      "apIb": "9 APs",
+      "scholarship": "$200k Aid/Grant"
+    },
+    "admissionType": "RD / Regular",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "2024e6aeb7af869a",
+    "createdAt": "2026-01-31T21:45:07.000Z"
+  },
+  {
+    "id": "pub-0eda6fc330f768ad",
+    "admittedUniversities": [
+      "펜실베이니아 대학교 (UPenn)",
+      "일리노이 대학교 (UIUC)"
+    ],
+    "registeredUniversity": "일리노이 대학교 (UIUC)",
+    "admittedSlugs": [
+      "upenn",
+      "uiuc"
+    ],
+    "registeredSlug": "uiuc",
+    "admittedMajors": {
+      "펜실베이니아 대학교 (UPenn)": "Computer Engineering",
+      "일리노이 대학교 (UIUC)": "Computer Engineering"
+    },
+    "registeredMajor": "Computer Engineering",
+    "reasonTags": [
+      "전공·연구"
+    ],
+    "quote": "UIUC was a massive deal for me, as with my stats and the competitiveness of my school, I didn't think I'd get in for something as competitive as Computer Engineering, but here I am! Most of the schools I applied to were ",
+    "review": "UIUC was a massive deal for me, as with my stats and the competitiveness of my school, I didn't think I'd get in for something as competitive as Computer Engineering, but here I am! Most of the schools I applied to were Regular Decision (16/23 in total), but I'm probably gonna end up going to UIUC just because its in-state and their CE program is so fucking good. Back when I he",
+    "specs": {
+      "testScore": "SAT 1510",
+      "apIb": "10 APs"
+    },
+    "admissionType": "RD / Regular",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "0eda6fc330f768ad",
+    "createdAt": "2024-01-29T01:50:34.000Z"
+  },
+  {
+    "id": "pub-21fc226511b2e6ce",
+    "admittedUniversities": [
+      "시카고 대학교",
+      "서던캘리포니아 대학교 (USC)",
+      "미시간 대학교",
+      "스탠포드 대학교"
+    ],
+    "registeredUniversity": "스탠포드 대학교",
+    "admittedSlugs": [
+      "uchicago",
+      "usc",
+      "umich",
+      "stanford"
+    ],
+    "registeredSlug": "stanford",
+    "admittedMajors": {
+      "시카고 대학교": "Finance/Econ. Probably will double",
+      "서던캘리포니아 대학교 (USC)": "Finance/Econ. Probably will double",
+      "미시간 대학교": "Finance/Econ. Probably will double",
+      "스탠포드 대학교": "Finance/Econ. Probably will double"
+    },
+    "registeredMajor": "Finance/Econ. Probably will double",
+    "reasonTags": [
+      "공개 아카이브 실측"
+    ],
+    "quote": "As you can see I loved applying this season and happy I got denied so I didn’t max out FAFSA. My GPA dropped in the muck from a 4.0 during my sophomore year due to my mom having a brain hemorrhage. I nearly failed the en",
+    "review": "As you can see I loved applying this season and happy I got denied so I didn’t max out FAFSA. My GPA dropped in the muck from a 4.0 during my sophomore year due to my mom having a brain hemorrhage. I nearly failed the entire year and was involuntarily committed in the psych ward for a month. I did credit recovery during that summer and got 4.0s/4.81w junior and this last semest",
+    "specs": {
+      "testScore": "ACT 34",
+      "apIb": "6 APs",
+      "extracurriculars": [
+        "All Star Cheer (14 yrs, captain of 3 of my teams, 3 days a week/2.5 hour",
+        "Varsity Soccer (3 yrs, academic all state, 1st team all region, 2 hours ",
+        "Junior Symphony Orchestra (7 yrs, hour once a week, concertmaster and ha",
+        "DECA (4 yrs, did it because I was encouraged to after mentioning I was i"
+      ]
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "21fc226511b2e6ce",
+    "createdAt": "2024-01-29T03:37:56.000Z"
+  },
+  {
+    "id": "pub-8d6ac20e7648efe3",
+    "admittedUniversities": [
+      "일리노이 대학교 (UIUC)",
+      "퍼듀 대학교"
+    ],
+    "registeredUniversity": "퍼듀 대학교",
+    "admittedSlugs": [
+      "uiuc",
+      "purdue"
+    ],
+    "registeredSlug": "purdue",
+    "admittedMajors": {
+      "일리노이 대학교 (UIUC)": "needs reassurance about college de",
+      "퍼듀 대학교": "needs reassurance about college de"
+    },
+    "registeredMajor": "needs reassurance about college de",
+    "reasonTags": [
+      "전공·연구",
+      "캠퍼스·입지"
+    ],
+    "quote": "2024 공개 입시 아카이브(r/collegeresults) 복수합격 선택 기록",
+    "specs": {
+      "apIb": "7 APs",
+      "extracurriculars": [
+        "Club where I introduce non-freshmen to the school",
+        "Hoosier Boys State",
+        "Cashier at a local grocery store",
+        "Club where I introduce new freshmen to the school"
+      ]
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "8d6ac20e7648efe3",
+    "createdAt": "2024-02-02T22:59:09.000Z"
+  },
+  {
+    "id": "pub-908144be7aca81b8",
+    "admittedUniversities": [
+      "UC 버클리",
+      "UCLA",
+      "카네기멜론 대학교 (CMU)",
+      "노스웨스턴 대학교",
+      "존스홉킨스 대학교",
+      "UC 샌디에이고",
+      "일리노이 대학교 (UIUC)"
+    ],
+    "registeredUniversity": "카네기멜론 대학교 (CMU)",
+    "admittedSlugs": [
+      "uc-berkeley",
+      "ucla",
+      "cmu",
+      "northwestern",
+      "jhu",
+      "ucsd",
+      "uiuc"
+    ],
+    "registeredSlug": "cmu",
+    "admittedMajors": {
+      "UC 버클리": "Data Science or Information Scienc",
+      "UCLA": "Data Science or Information Scienc",
+      "카네기멜론 대학교 (CMU)": "Data Science or Information Scienc",
+      "노스웨스턴 대학교": "Data Science or Information Scienc",
+      "존스홉킨스 대학교": "Data Science or Information Scienc",
+      "UC 샌디에이고": "Data Science or Information Scienc",
+      "일리노이 대학교 (UIUC)": "Data Science or Information Scienc"
+    },
+    "registeredMajor": "Data Science or Information Scienc",
+    "reasonTags": [
+      "전공·연구"
+    ],
+    "quote": "Extracurriculars: 1. Robotics: Pit programmer, treasurer and media lead. I mentor incoming students, run the website/social medias, funds etc. wrote over 2000+ lines of code",
+    "review": "Extracurriculars: 1. Robotics: Pit programmer, treasurer and media lead. I mentor incoming students, run the website/social medias, funds etc. wrote over 2000+ lines of code",
+    "specs": {
+      "testScore": "Test-Optional",
+      "apIb": "8 APs",
+      "extracurriculars": [
+        "Robotics: Pit programmer, treasurer and media lead. I mentor incoming st",
+        "Research at local uni: machine learning, identified over 750+ issues in ",
+        "Database Developer: interned at small company to create a database for m",
+        "Science Olympiad: Treasuer and State Advisor organize events and communi"
+      ]
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "908144be7aca81b8",
+    "createdAt": "2024-02-03T01:15:14.000Z"
+  },
+  {
+    "id": "pub-18e6f1e5adaa057a",
+    "admittedUniversities": [
+      "조지아 공과대학교",
+      "스탠포드 대학교"
+    ],
+    "registeredUniversity": "스탠포드 대학교",
+    "admittedSlugs": [
+      "gatech",
+      "stanford"
+    ],
+    "registeredSlug": "stanford",
+    "admittedMajors": {
+      "조지아 공과대학교": "Public Policy Analysis or Politica",
+      "스탠포드 대학교": "Public Policy Analysis or Politica"
+    },
+    "registeredMajor": "Public Policy Analysis or Politica",
+    "reasonTags": [
+      "장학·학비",
+      "전공·연구"
+    ],
+    "quote": "I don’t think anything in my app is too crazy, but I tried to represent all aspects of myself (especially my interdisciplinary interests) in my essays. I decided to apply to GT like 3 hours before the EA deadline (I’ve n",
+    "review": "I don’t think anything in my app is too crazy, but I tried to represent all aspects of myself (especially my interdisciplinary interests) in my essays. I decided to apply to GT like 3 hours before the EA deadline (I’ve never had to do research for a school that fast) so I don’t know why they let me in, but I’m grateful. The Morehead-Cain nom also felt like it came out of nowher",
+    "specs": {
+      "gpa": "4.91 UW",
+      "scholarship": "Full Ride",
+      "extracurriculars": [
+        "Speech and Debate/Book Club - had a leadership position, a ton of region",
+        "School Ambassadors - 9-12, VP + other previous leadership role, planned ",
+        "Ambassador for global literacy nonprofit/ fellow for human rights nonpro",
+        "Intern for a different literacy nonprofit - did social media work and gr"
+      ]
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "18e6f1e5adaa057a",
+    "createdAt": "2026-02-02T03:38:52.000Z"
+  },
+  {
+    "id": "pub-e6024e879be94264",
+    "admittedUniversities": [
+      "MIT",
+      "조지아 공과대학교"
+    ],
+    "registeredUniversity": "MIT",
+    "admittedSlugs": [
+      "mit",
+      "gatech"
+    ],
+    "registeredSlug": "mit",
+    "admittedMajors": {
+      "MIT": "General / Undecided",
+      "조지아 공과대학교": "General / Undecided"
+    },
+    "registeredMajor": "General / Undecided",
+    "reasonTags": [
+      "취업·커리어"
+    ],
+    "quote": "2026 공개 입시 아카이브(r/collegeresults) 복수합격 선택 기록",
+    "admissionType": "EA / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "e6024e879be94264",
+    "createdAt": "2026-02-03T03:27:48.000Z"
+  },
+  {
+    "id": "pub-27530b96aba527d2",
+    "admittedUniversities": [
+      "펜실베이니아 대학교 (UPenn)",
+      "일리노이 대학교 (UIUC)"
+    ],
+    "registeredUniversity": "일리노이 대학교 (UIUC)",
+    "admittedSlugs": [
+      "upenn",
+      "uiuc"
+    ],
+    "registeredSlug": "uiuc",
+    "admittedMajors": {
+      "펜실베이니아 대학교 (UPenn)": "Economics",
+      "일리노이 대학교 (UIUC)": "Economics"
+    },
+    "registeredMajor": "Economics",
+    "reasonTags": [
+      "전공·연구",
+      "취업·커리어"
+    ],
+    "quote": "GPA 4.46/4.0 · ACT 35",
+    "specs": {
+      "gpa": "4.46/4.0",
+      "testScore": "ACT 35"
+    },
+    "admissionType": "EA / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "27530b96aba527d2",
+    "createdAt": "2024-02-03T20:53:31.000Z"
+  },
+  {
+    "id": "pub-b001b3a0a9b2b247",
+    "admittedUniversities": [
+      "일리노이 대학교 (UIUC)",
+      "퍼듀 대학교"
+    ],
+    "registeredUniversity": "일리노이 대학교 (UIUC)",
+    "admittedSlugs": [
+      "uiuc",
+      "purdue"
+    ],
+    "registeredSlug": "uiuc",
+    "admittedMajors": {
+      "일리노이 대학교 (UIUC)": "Computer Science",
+      "퍼듀 대학교": "Computer Science"
+    },
+    "registeredMajor": "Computer Science",
+    "reasonTags": [
+      "취업·커리어",
+      "캠퍼스·입지"
+    ],
+    "quote": "I’m kinda disappointed with the results. I don’t want to sound like I’m ungrateful or anything because I’m really not, but idk, maybe I expected more? A lot of stuff went wrong IMO with me getting second choice with UIUC",
+    "review": "I’m kinda disappointed with the results. I don’t want to sound like I’m ungrateful or anything because I’m really not, but idk, maybe I expected more? A lot of stuff went wrong IMO with me getting second choice with UIUC, rejected from GTech(i was really hoping for this one), and getting the oakland campus for Northeastern. I can’t help but think that this isn’t setting a good ",
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "b001b3a0a9b2b247",
+    "createdAt": "2024-02-04T00:08:10.000Z"
+  },
+  {
+    "id": "pub-6c37c38ce617fe4d",
+    "admittedUniversities": [
+      "일리노이 대학교 (UIUC)",
+      "퍼듀 대학교",
+      "케임브리지 대학교"
+    ],
+    "registeredUniversity": "케임브리지 대학교",
+    "admittedSlugs": [
+      "uiuc",
+      "purdue",
+      "cambridge"
+    ],
+    "registeredSlug": "cambridge",
+    "admittedMajors": {
+      "일리노이 대학교 (UIUC)": "Computer Engineering/Electrical an",
+      "퍼듀 대학교": "Computer Engineering/Electrical an",
+      "케임브리지 대학교": "Computer Engineering/Electrical an"
+    },
+    "registeredMajor": "Computer Engineering/Electrical an",
+    "reasonTags": [
+      "캠퍼스·입지"
+    ],
+    "quote": "I'm glad I got deferred from CMU - tbh after having more time to think, it wasn't a great fit for me and it wasn't a smart decision to apply ED. Super excited to go to Cambridge as the course and culture are a great fit ",
+    "review": "I'm glad I got deferred from CMU - tbh after having more time to think, it wasn't a great fit for me and it wasn't a smart decision to apply ED. Super excited to go to Cambridge as the course and culture are a great fit for me and it offers unique advantages that universities in the US do not have. I did apply to a few RD schools but I'll be withdrawing those apps soon.",
+    "specs": {
+      "testScore": "ACT 36",
+      "apIb": "IB Diploma"
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "6c37c38ce617fe4d",
+    "createdAt": "2024-02-04T17:19:02.000Z"
+  },
+  {
+    "id": "pub-0fe47973c8dade02",
+    "admittedUniversities": [
+      "UC 버클리",
+      "스탠포드 대학교"
+    ],
+    "registeredUniversity": "스탠포드 대학교",
+    "admittedSlugs": [
+      "uc-berkeley",
+      "stanford"
+    ],
+    "registeredSlug": "stanford",
+    "admittedMajors": {
+      "UC 버클리": "kinda clickbate title, but i serio",
+      "스탠포드 대학교": "kinda clickbate title, but i serio"
+    },
+    "registeredMajor": "kinda clickbate title, but i serio",
+    "reasonTags": [
+      "공개 아카이브 실측"
+    ],
+    "quote": "OMG? I honestly didn’t think I was only going to get in…..but yeah I’m just? WOAH LIKE this would’ve never happened if I did successfully attempt before any of this..like that’s just been a thought I had since I got acce",
+    "review": "OMG? I honestly didn’t think I was only going to get in…..but yeah I’m just? WOAH LIKE this would’ve never happened if I did successfully attempt before any of this..like that’s just been a thought I had since I got accepted! I will be committing if Stanford ultimately rejects me :D",
+    "specs": {
+      "testScore": "Test-Optional",
+      "extracurriculars": [
+        "Part-time job since sophomore year that I use to help pay family essenti",
+        "Berkeley National Laboratory Student Intern (worked with genome metadata",
+        "UCSB Summer Research Academies (received a scholarship to attend and did",
+        "Peers (this is a student run program at my school who helps mediate conf"
+      ]
+    },
+    "admissionType": "RD / Regular",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "0fe47973c8dade02",
+    "createdAt": "2024-02-17T06:09:44.000Z"
+  },
+  {
+    "id": "pub-856f9a5382629528",
+    "admittedUniversities": [
+      "컬럼비아 대학교",
+      "보스턴 대학교"
+    ],
+    "registeredUniversity": "보스턴 대학교",
+    "admittedSlugs": [
+      "columbia",
+      "bu"
+    ],
+    "registeredSlug": "bu",
+    "admittedMajors": {
+      "컬럼비아 대학교": "Political Science, Pre-Law",
+      "보스턴 대학교": "Political Science, Pre-Law"
+    },
+    "registeredMajor": "Political Science, Pre-Law",
+    "reasonTags": [
+      "캠퍼스·입지"
+    ],
+    "quote": "I think the biggest factor in all this was my location. Specifically, my school has a lot of unmotivated students that generally don't try; even top ranked kids don't shoot too far and land somewhere local/easy to get in",
+    "review": "I think the biggest factor in all this was my location. Specifically, my school has a lot of unmotivated students that generally don't try; even top ranked kids don't shoot too far and land somewhere local/easy to get into with Texas' automatic acceptance law (think A&M, amazing school that is also rural and doesn't require getting out of comfort zone).",
+    "specs": {
+      "testScore": "Test-Optional",
+      "extracurriculars": [
+        "Yearbook since freshman year, Editor during Junior & Senior year",
+        "Speech & Debate; didn't advance to any state competitions but won multip",
+        "UIL (University Interscholastic League) Academics Vice President",
+        "Student World Affairs Council Vice-president ; participated in Model UN"
+      ]
+    },
+    "admissionType": "ED / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "856f9a5382629528",
+    "createdAt": "2024-02-18T07:25:45.000Z"
+  },
+  {
+    "id": "pub-a2b59de4acae2a0b",
+    "admittedUniversities": [
+      "시카고 대학교",
+      "미시간 대학교",
+      "조지아 공과대학교"
+    ],
+    "registeredUniversity": "시카고 대학교",
+    "admittedSlugs": [
+      "uchicago",
+      "umich",
+      "gatech"
+    ],
+    "registeredSlug": "uchicago",
+    "admittedMajors": {
+      "시카고 대학교": "Physics",
+      "미시간 대학교": "Physics",
+      "조지아 공과대학교": "Physics"
+    },
+    "registeredMajor": "Physics",
+    "reasonTags": [
+      "전공·연구",
+      "취업·커리어"
+    ],
+    "quote": "Princeton summer research internship (MechE) - coauthor on publication Science Fair Project (engineering) Research Assistant at T100 state school (ChemE) - coauthor on patent Math Club Founder + President Science Olympia",
+    "review": "Princeton summer research internship (MechE) - coauthor on publication Science Fair Project (engineering) Research Assistant at T100 state school (ChemE) - coauthor on patent Math Club Founder + President Science Olympiad Captain Club Soccer Captain Varsity Soccer Gymming Hobby Volunteer reading tutor with local nonprofit Weeklong STEM summer camp",
+    "specs": {
+      "gpa": "4.0 UW",
+      "testScore": "SAT 1560",
+      "apIb": "9 APs",
+      "extracurriculars": [
+        "New York Times Student Editorial Contest Finalist (top 152 out of 12,500",
+        "Science Olympiad National Tournament event placements (ranging from 5th-",
+        "3rd in category at regional science fair",
+        "National Merit Semifinalist"
+      ]
+    },
+    "admissionType": "EA / RD",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "sourceHash": "a2b59de4acae2a0b",
+    "createdAt": "2024-02-29T01:32:19.000Z"
+  },
+  {
+    "id": "pub-35702a738ae6b56b",
+    "admittedUniversities": [
+      "코넬 대학교",
+      "뉴욕 대학교 (NYU)"
+    ],
+    "registeredUniversity": "코넬 대학교",
+    "admittedSlugs": [
+      "cornell",
+      "nyu"
+    ],
+    "registeredSlug": "cornell",
+    "admittedMajors": {
+      "코넬 대학교": "CS, Stats",
+      "뉴욕 대학교 (NYU)": "CS, Stats"
+    },
+    "registeredMajor": "CS, Stats",
+    "reasonTags": [
+      "장학·학비",
+      "전공·연구"
+    ],
+    "quote": "\\ 3. I did student research with local professors",
+    "review": "\\ 3. I did student research with local professors",
+    "specs": {
+      "testScore": "SAT 1500",
+      "apIb": "5 APs",
+      "scholarship": "Full Ride"
+    },
+    "admissionType": "RD / Regular",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "35702a738ae6b56b",
+    "createdAt": "2026-12-02T05:11:07.000Z"
+  },
+  {
+    "id": "pub-719811a748f0214a",
+    "admittedUniversities": [
+      "예일 대학교",
+      "다트머스 대학교",
+      "버지니아 대학교"
+    ],
+    "registeredUniversity": "버지니아 대학교",
+    "admittedSlugs": [
+      "yale",
+      "dartmouth",
+      "uva"
+    ],
+    "registeredSlug": "uva",
+    "admittedMajors": {
+      "예일 대학교": "MBA",
+      "다트머스 대학교": "MBA",
+      "버지니아 대학교": "MBA"
+    },
+    "registeredMajor": "MBA",
+    "reasonTags": [
+      "명성·네트워크"
+    ],
+    "quote": "Help Me Decide: Darden vs Tuck vs Yale SOM (Full GI Bill + Yellow Ribbon, Consulting or General Management) Looking for advice from current students, alumni, recruiters, and anyone who has gone through a similar decision",
+    "review": "Help Me Decide: Darden vs Tuck vs Yale SOM (Full GI Bill + Yellow Ribbon, Consulting or General Management) Looking for advice from current students, alumni, recruiters, and anyone who has gone through a similar decision.",
+    "admissionType": "MBA",
+    "subreddit": "r/MBA",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "719811a748f0214a",
+    "createdAt": "2026-06-18T13:13:38.000Z"
+  },
+  {
+    "id": "pub-28654c18f681c848",
+    "admittedUniversities": [
+      "케임브리지 대학교",
+      "예일 대학교",
+      "UC 버클리",
+      "듀크 대학교"
+    ],
+    "registeredUniversity": "케임브리지 대학교",
+    "admittedSlugs": [
+      "cambridge",
+      "yale",
+      "uc-berkeley",
+      "duke"
+    ],
+    "registeredSlug": "cambridge",
+    "admittedMajors": {
+      "케임브리지 대학교": "MBA",
+      "예일 대학교": "MBA",
+      "UC 버클리": "MBA",
+      "듀크 대학교": "MBA"
+    },
+    "registeredMajor": "MBA",
+    "reasonTags": [
+      "취업·커리어"
+    ],
+    "quote": "2026 공개 입시 아카이브(r/MBA) 복수합격 선택 기록",
+    "admissionType": "MBA",
+    "subreddit": "r/MBA",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "28654c18f681c848",
+    "createdAt": "2026-06-22T07:04:32.000Z"
+  },
+  {
     "id": "pub-kr-527b6bcd498dc909",
     "admittedUniversities": [
       "성균관대학교",
@@ -195,12 +1378,12 @@
     },
     "registeredMajor": "경제학부",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
-    "quote": "2학년 중반까지 놀다가 (일반고 7등급) 2학년 후반부터 정시 공부했습니다. 늦더라도 정신차리면 할 수 있습니다! 아 그리고 모의고사와 수능은 딴판입니다. 성적 잘나온다고 놓지 마시고 수능장 빌런 조심하세요 국어 2>1>4 윤사 1>2>4 됐습니다",
-    "review": "2학년 중반까지 놀다가 (일반고 7등급) 2학년 후반부터 정시 공부했습니다. 늦더라도 정신차리면 할 수 있습니다! 아 그리고 모의고사와 수능은 딴판입니다. 성적 잘나온다고 놓지 마시고 수능장 빌런 조심하세요 국어 2>1>4 윤사 1>2>4 됐습니다",
+    "quote": "2학년 중반까지 놀다가 (일반고 7등급) 2학년 후반부터 정시 공부했습니다. 늦더라도 정신차리면 할 수 있습니다! 아 그리고 모의고사와 수능은 딴판입니다. 성적 잘나온다고 놓지 마시고 수능장 빌런 조심하세요 국어 2 1 4 윤사 1 2 4 됐습니다",
+    "review": "2학년 중반까지 놀다가 (일반고 7등급) 2학년 후반부터 정시 공부했습니다. 늦더라도 정신차리면 할 수 있습니다! 아 그리고 모의고사와 수능은 딴판입니다. 성적 잘나온다고 놓지 마시고 수능장 빌런 조심하세요 국어 2 1 4 윤사 1 2 4 됐습니다",
     "specs": {
-      "testScore": "42214 확통 생윤윤사 부산대 5칸 부경대 8칸 홍익대 4칸"
+      "testScore": "42214\n확통 생윤윤사\n\n부산대 5칸\n부경대 8칸\n홍익대 4칸"
     },
     "admissionType": "일반",
     "verified": true,
@@ -230,12 +1413,12 @@
     },
     "registeredMajor": "국제통상학과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
-    "quote": "최종 지원시 진학사 칸수 및 배치표 의견은? 동국국통6칸 외대노어5칸 홍익경영5칸 ​ 이번에 안맞았다는 경험담이 많이 들렸는데, 저의 경우 운이좋게 거의 다 맞았습니다 외대의 경우 소수과이므로 탈락을 어느정도 예상하고 썼기 때문에 괜찮았습니다 ​저는 현역이였을 때 정말 정신이 나가있었기 때문에 안되면 재수하지 이 마인드로 살다가 재수했습니다... 여러분은 ",
+    "quote": "최종 지원시 진학사 칸수 및 배치표 의견은? 동국국통6칸 외대노어5칸 홍익경영5칸 ​ 이번에 안맞았다는 경험담이 많이 들렸는데, 저의 경우 운이좋게 거의 다 맞았습니다 외대의 경우 소수과이므로 탈락을 어느정도 예상하고 썼기 때문에 괜찮았습니다 ​저는 현역이였을 때 정말 정신이 나가있었기 때문에 안되면 재수하지 이 마인드로 살다가 재수했습니다... 여러분은 이러지마세요 물론 수시로 한양대 에리",
     "review": "최종 지원시 진학사 칸수 및 배치표 의견은? 동국국통6칸 외대노어5칸 홍익경영5칸 ​ 이번에 안맞았다는 경험담이 많이 들렸는데, 저의 경우 운이좋게 거의 다 맞았습니다 외대의 경우 소수과이므로 탈락을 어느정도 예상하고 썼기 때문에 괜찮았습니다 ​저는 현역이였을 때 정말 정신이 나가있었기 때문에 안되면 재수하지 이 마인드로 살다가 재수했습니다... 여러분은 이러지마세요 물론 수시로 한양대 에리카를 붙긴했었지만 만족이 안돼서 한번 더 했습니다 ​ 국어의 경우 매일 아침에 풀던 것처럼 풀자는 마음으로 봤습니다. 저의 경우 문학 화작 비문학 순으로 풀었는데 난이도 체감을 제대로 못했기 때문에 멘탈이 안터질 수 있었습니다..ㅎㅎ ​ 수학의 경우 ",
     "specs": {
-      "testScore": "작년>현재 국어 3등급(백분위77) -> 2등급 (백분위93) 수학 3등급 (백분위80) -> 4등급 (백분위75)​ 영어"
+      "testScore": "작년>현재\n\n국어 3등급(백분위77)  ->   2등급 (백분위93)\n수학 3등급 (백분위80) ->  4등"
     },
     "admissionType": "일반",
     "verified": true,
@@ -265,12 +1448,12 @@
     },
     "registeredMajor": "토목공학과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
-    "quote": "1학년때부터 내신보다 모의고사를 월등히 잘하는 아이입니다. 2.2학기때 부터 내신놓고 정시 몰입했구요.. 그러나 해보니 하루의 결과로 모든걸 결정짓는 정시는 정말 쉬운건 아닌것 같아요..ㅜㅜ 기다리다 기다리고 목빠질뻔 했네요. 되도록 수시 꼭 붙잡고 가세요 ​ 그리고 이과기준 수학의 중요성을 다시한번 느낀 입시였습니다.. 수능 점수로 문과로 보면 고대도 가",
+    "quote": "1학년때부터 내신보다 모의고사를 월등히 잘하는 아이입니다. 2.2학기때 부터 내신놓고 정시 몰입했구요.. 그러나 해보니 하루의 결과로 모든걸 결정짓는 정시는 정말 쉬운건 아닌것 같아요..ㅜㅜ 기다리다 기다리고 목빠질뻔 했네요. 되도록 수시 꼭 붙잡고 가세요 ​ 그리고 이과기준 수학의 중요성을 다시한번 느낀 입시였습니다.. 수능 점수로 문과로 보면 고대도 가능한 점수였지만 처음부터 교차는 생각",
     "review": "1학년때부터 내신보다 모의고사를 월등히 잘하는 아이입니다. 2.2학기때 부터 내신놓고 정시 몰입했구요.. 그러나 해보니 하루의 결과로 모든걸 결정짓는 정시는 정말 쉬운건 아닌것 같아요..ㅜㅜ 기다리다 기다리고 목빠질뻔 했네요. 되도록 수시 꼭 붙잡고 가세요 ​ 그리고 이과기준 수학의 중요성을 다시한번 느낀 입시였습니다.. 수능 점수로 문과로 보면 고대도 가능한 점수였지만 처음부터 교차는 생각을 1도 안했습니다. 저희아이는 수학에서 2등급 이지만 낮은 2등급이라 서성한도 1칸이 나왔습니다..ㅜㅜㅜㅜ 수학에서 한두문제만 더 맞췄다면 어땠을까? 엄청 아쉬운부분이고,ㅜㅜㅜㅜㅜ 반수 고민도 많이 했었습니다.. 저희아이의 최종목표는 성대였지만,추합",
     "specs": {
-      "testScore": "12131 성균관대 건설환경 공학부 1칸--불합 시립대 토목공학 6칸--최초합(등록) 건대 에너지공학과5칸--전화추합"
+      "testScore": "12131\n성균관대 건설환경 공학부 1칸--불합\n\n시립대 토목공학 6칸--최초합(등록)\n\n건대 에너지공학과5"
     },
     "admissionType": "일반",
     "verified": true,
@@ -297,12 +1480,12 @@
     },
     "registeredMajor": "사범대학",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
-    "quote": "현역때 인가경 정시성적을 받아들고 대학에 진학하였는데 코로나 때문에 전부 비대면이기도 하고, 대학교 자체가 홀로 구석져 있어 줄곧 꿈꿔왔던 대학생 라이프와는 너무 딴판이었던지라 6월부터 학고반수를 시작하게 되었고 최종적으로 홍익대학교 사범대에 합격하게 되었네요. 5달이라는 시간이 너무나 괴롭고 외롭고 지쳤지만, 난 되는 놈이야라는 순진한 신념 하나만을 마음",
+    "quote": "현역때 인가경 정시성적을 받아들고 대학에 진학하였는데 코로나 때문에 전부 비대면이기도 하고, 대학교 자체가 홀로 구석져 있어 줄곧 꿈꿔왔던 대학생 라이프와는 너무 딴판이었던지라 6월부터 학고반수를 시작하게 되었고 최종적으로 홍익대학교 사범대에 합격하게 되었네요. 5달이라는 시간이 너무나 괴롭고 외롭고 지쳤지만, 난 되는 놈이야라는 순진한 신념 하나만을 마음 한켠에 꼭 쥔 채로 포기하지 않고 ",
     "review": "현역때 인가경 정시성적을 받아들고 대학에 진학하였는데 코로나 때문에 전부 비대면이기도 하고, 대학교 자체가 홀로 구석져 있어 줄곧 꿈꿔왔던 대학생 라이프와는 너무 딴판이었던지라 6월부터 학고반수를 시작하게 되었고 최종적으로 홍익대학교 사범대에 합격하게 되었네요. 5달이라는 시간이 너무나 괴롭고 외롭고 지쳤지만, 난 되는 놈이야라는 순진한 신념 하나만을 마음 한켠에 꼭 쥔 채로 포기하지 않고 달렸습니다. 하늘이 이 노고를 수용해준 것에 대해 감사함을 느끼네요. 대학에 대한 미련이 싹 씻겨나간 것 같아 너무나 행복한데 어떻게 표현할지 모르겠습니다. 그런데 글을 길게 쓸 재량이 없어 끝내야겠네요. 읽어주셔서 감사합니다. 행복한 삶을 사시길 기",
     "specs": {
-      "testScore": "등급 33311 백분위 87 84 99 96 문과수능 응시 외국어 독일 5칸 외국어 이란 6칸 홍익 사범 6칸"
+      "testScore": "등급 33311\n백분위 87 84 99 96 문과수능 응시\n\n외국어 독일 5칸\n외국어 이란 6칸\n홍익 사범 "
     },
     "admissionType": "일반",
     "verified": true,
@@ -329,9 +1512,9 @@
     },
     "registeredMajor": "경제학과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
-    "quote": "최종 지원시 진학사 칸수 및 배치표는 연세대 경제 8칸, 서울대 경제 7칸 작년에 수시로 1차 합격은 한 적이 있어도 최종합격은 해본 적이 없어서 \"축하합니다. 최종합격하셨습니다.\" 이 멘트가 그렇게도 보고 싶었는데 이번에 1지망 학교의 1지망 학과에 지원해서 최종합격 문구를 보게 되니 좋네요 재수하면서 수시 한 장도 안 쓰고 정시에 올인했는데, 수능 4일",
+    "quote": "최종 지원시 진학사 칸수 및 배치표는 연세대 경제 8칸, 서울대 경제 7칸 작년에 수시로 1차 합격은 한 적이 있어도 최종합격은 해본 적이 없어서 \"축하합니다. 최종합격하셨습니다.\" 이 멘트가 그렇게도 보고 싶었는데 이번에 1지망 학교의 1지망 학과에 지원해서 최종합격 문구를 보게 되니 좋네요 재수하면서 수시 한 장도 안 쓰고 정시에 올인했는데, 수능 4일 전에 몸살 감기에 걸렸을 때까지만 ",
     "review": "최종 지원시 진학사 칸수 및 배치표는 연세대 경제 8칸, 서울대 경제 7칸 작년에 수시로 1차 합격은 한 적이 있어도 최종합격은 해본 적이 없어서 \"축하합니다. 최종합격하셨습니다.\" 이 멘트가 그렇게도 보고 싶었는데 이번에 1지망 학교의 1지망 학과에 지원해서 최종합격 문구를 보게 되니 좋네요 재수하면서 수시 한 장도 안 쓰고 정시에 올인했는데, 수능 4일 전에 몸살 감기에 걸렸을 때까지만 해도 이번 해는 망한 줄 알았어요. 수능 2,3일 전에 아예 공부를 못하고 수능 당일 마저도 고열과 콧물에 시달려서 정말 포기한 심정으로 갔는데 수능에서 최고 성적을 받았네요..(오히려 좀 마음을 비운 게 도움이 되지 않았나 싶어요) 1월 중순 쯤 재",
     "specs": {
       "testScore": "(원점수) 국 95, 수 100, 영 100, 탐1 50, 탐2 47"
@@ -364,9 +1547,9 @@
     },
     "registeredMajor": "지리교육과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
-    "quote": "가군 고려대 지리교육 4칸 최초합격 나군 서강대학교 지식융합미디어학과 5칸(예비번호 41번) 다군 건국대학교 스마트운행체공학과 7칸 (결과는 안나왔지만 7칸 + 21명 모집에 점공 11/199(313명지원)인걸로 최초합 예상) 1번과 같음 다만 추가할점 1.고대 지교같은경우 진학사 실제 지원 대학에 지원한 사람중 14/25였음. 여기서 진학사는 사람들이 더",
+    "quote": "가군 고려대 지리교육 4칸 최초합격 나군 서강대학교 지식융합미디어학과 5칸(예비번호 41번) 다군 건국대학교 스마트운행체공학과 7칸 (결과는 안나왔지만 7칸 + 21명 모집에 점공 11/199(313명지원)인걸로 최초합 예상) 1번과 같음 다만 추가할점 1.고대 지교같은경우 진학사 실제 지원 대학에 지원한 사람중 14/25였음. 여기서 진학사는 사람들이 더 들어올것으로 예상하고 추가합격이 안",
     "review": "가군 고려대 지리교육 4칸 최초합격 나군 서강대학교 지식융합미디어학과 5칸(예비번호 41번) 다군 건국대학교 스마트운행체공학과 7칸 (결과는 안나왔지만 7칸 + 21명 모집에 점공 11/199(313명지원)인걸로 최초합 예상) 1번과 같음 다만 추가할점 1.고대 지교같은경우 진학사 실제 지원 대학에 지원한 사람중 14/25였음. 여기서 진학사는 사람들이 더 들어올것으로 예상하고 추가합격이 안돌것으로 봐서 (실제로 저희과는 추합이 3년동안 평균적으로 1.3명이 돌았습니다.) 11등까지 합격권으로 잡고 12,13,14등은 4칸 15등은 2칸을 줬습니다. (한등수만 밀렸더라면 2칸이여서 안썼을듯...) 정시이월이 결정되기전에 지리교육의 모집인",
     "admissionType": "일반",
     "verified": true,
@@ -396,7 +1579,7 @@
     },
     "registeredMajor": "e-비즈니스학과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
     "quote": "경남 지역 국립대 경영학부에서 반수 했습니다. 좀 더 나은 학교 인지도와 교수 강의질을 기대하고 학교 옮겨봅니다.",
     "review": "경남 지역 국립대 경영학부에서 반수 했습니다. 좀 더 나은 학교 인지도와 교수 강의질을 기대하고 학교 옮겨봅니다.",
@@ -436,12 +1619,12 @@
     },
     "registeredMajor": "영어교육과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
-    "quote": "정시는 수능을 쳤다고 끝난게 아니라, 원서 접수도 하나의 영역이라고 생각해야 합니다. 매년 예측할 수 없는 변수도 있기 때문에 안정적으로 쓰는 카드도 있어야한다고 생각합니다. 그치만 너무 안정적으로 쓴다면 아쉬움이 남을 수도 있으니 적정~안정 카드 1개는 마련해두는 것을 추천합니다. 저는 9모까지만해도 인서울하지 못할 성적을 지니고 있었습니다. 하지만 정시",
-    "review": "정시는 수능을 쳤다고 끝난게 아니라, 원서 접수도 하나의 영역이라고 생각해야 합니다. 매년 예측할 수 없는 변수도 있기 때문에 안정적으로 쓰는 카드도 있어야한다고 생각합니다. 그치만 너무 안정적으로 쓴다면 아쉬움이 남을 수도 있으니 적정~안정 카드 1개는 마련해두는 것을 추천합니다. 저는 9모까지만해도 인서울하지 못할 성적을 지니고 있었습니다. 하지만 정시전형은 장기간의 게임이라고 생각했고, 그렇게 제 인생 역대 최고의 성적을 수능으로 마무리할 수 있었습니다. 오늘 2021/11/18 수능이 끝나면서 여러가지 복잡한 생각도 들고, 작년 제 모습이 생각나면서 울컥하기도 하더라고요. 우선, 오늘 수능을 보신 수험생분들 모두 결과와 관계없이 ",
+    "quote": "정시는 수능을 쳤다고 끝난게 아니라, 원서 접수도 하나의 영역이라고 생각해야 합니다. 매년 예측할 수 없는 변수도 있기 때문에 안정적으로 쓰는 카드도 있어야한다고 생각합니다. 그치만 너무 안정적으로 쓴다면 아쉬움이 남을 수도 있으니 적정 안정 카드 1개는 마련해두는 것을 추천합니다. 저는 9모까지만해도 인서울하지 못할 성적을 지니고 있었습니다. 하지만 정시전형은 장기간의 게임이라고 생각했고,",
+    "review": "정시는 수능을 쳤다고 끝난게 아니라, 원서 접수도 하나의 영역이라고 생각해야 합니다. 매년 예측할 수 없는 변수도 있기 때문에 안정적으로 쓰는 카드도 있어야한다고 생각합니다. 그치만 너무 안정적으로 쓴다면 아쉬움이 남을 수도 있으니 적정 안정 카드 1개는 마련해두는 것을 추천합니다. 저는 9모까지만해도 인서울하지 못할 성적을 지니고 있었습니다. 하지만 정시전형은 장기간의 게임이라고 생각했고, 그렇게 제 인생 역대 최고의 성적을 수능으로 마무리할 수 있었습니다. 오늘 2021/11/18 수능이 끝나면서 여러가지 복잡한 생각도 들고, 작년 제 모습이 생각나면서 울컥하기도 하더라고요. 우선, 오늘 수능을 보신 수험생분들 모두 결과와 관계없이 ",
     "specs": {
-      "testScore": "21113 최종 지원시 진학사 칸수 및 배치표 의견은 이대 영어교육과 5칸 중대 영어교육과 6칸 (전체 3등) 외대 경영학"
+      "testScore": "21113\n\n최종 지원시 진학사 칸수 및 배치표 의견은 \n이대 영어교육과 5칸\n중대 영어교육과 6칸 (전체 "
     },
     "admissionType": "일반",
     "verified": true,
@@ -468,12 +1651,12 @@
     },
     "registeredMajor": "국어교육과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
-    "quote": "최종 지원시 진학사 칸수 및 배치표는 오래전이라 기억이 잘 나지는 않지만, 교원대는 상향이였고 공주교대는 적정~안정, 상명대는 하향이였습니당. (저는 재수생이어서 무조건 안정을 추구하기도 했고 교대를 너무 가고 싶어서 고민 끝에 정시 원서 3장을 이런 식으로 썼습니다!) 저는 현역때 수능성적이 43223이였는데요 결국 원하는 대학에 실패하여 쌩재수를 선택했",
-    "review": "최종 지원시 진학사 칸수 및 배치표는 오래전이라 기억이 잘 나지는 않지만, 교원대는 상향이였고 공주교대는 적정~안정, 상명대는 하향이였습니당. (저는 재수생이어서 무조건 안정을 추구하기도 했고 교대를 너무 가고 싶어서 고민 끝에 정시 원서 3장을 이런 식으로 썼습니다!) 저는 현역때 수능성적이 43223이였는데요 결국 원하는 대학에 실패하여 쌩재수를 선택했습니다. ㅠㅠ 심하게 뒷북이긴 하지만 수능이 백일도 안남은 이 시점에서 수험생 분들께 힘이 되었으면 하는 마음에 한번 합격 수기를 올려봅니당,, 늦지 않았으니까 끝까지 힘내셨으면 좋겠어요!!! 저도 엄청 멘탈 약하고 잘 흔들리는데 그래도 마지막 백일 남았을때 바짝해서 현역 때에 비해 성",
+    "quote": "최종 지원시 진학사 칸수 및 배치표는 오래전이라 기억이 잘 나지는 않지만, 교원대는 상향이였고 공주교대는 적정 안정, 상명대는 하향이였습니당. (저는 재수생이어서 무조건 안정을 추구하기도 했고 교대를 너무 가고 싶어서 고민 끝에 정시 원서 3장을 이런 식으로 썼습니다!) 저는 현역때 수능성적이 43223이였는데요 결국 원하는 대학에 실패하여 쌩재수를 선택했습니다. ㅠㅠ 심하게 뒷북이긴 하지만",
+    "review": "최종 지원시 진학사 칸수 및 배치표는 오래전이라 기억이 잘 나지는 않지만, 교원대는 상향이였고 공주교대는 적정 안정, 상명대는 하향이였습니당. (저는 재수생이어서 무조건 안정을 추구하기도 했고 교대를 너무 가고 싶어서 고민 끝에 정시 원서 3장을 이런 식으로 썼습니다!) 저는 현역때 수능성적이 43223이였는데요 결국 원하는 대학에 실패하여 쌩재수를 선택했습니다. ㅠㅠ 심하게 뒷북이긴 하지만 수능이 백일도 안남은 이 시점에서 수험생 분들께 힘이 되었으면 하는 마음에 한번 합격 수기를 올려봅니당,, 늦지 않았으니까 끝까지 힘내셨으면 좋겠어요!!! 저도 엄청 멘탈 약하고 잘 흔들리는데 그래도 마지막 백일 남았을때 바짝해서 현역 때에 비해 성",
     "specs": {
-      "testScore": "국/수/영/정법/사문-2/1/1/2/2 평백 92"
+      "testScore": "국/수/영/정법/사문-2/1/1/2/2\n평백 92"
     },
     "admissionType": "나군 정시",
     "verified": true,
@@ -500,10 +1683,10 @@
     },
     "registeredMajor": "ELLT학과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
-    "quote": "한국외국어대학교 ELLT 학과 ->가->추가합격 한국외국어대학교 미디어커뮤니케이션학부 ->나->추가합격 홍익대학교 서울캠퍼스 자율전공 (인문) -> 다 -> 최초합격 최종 지원시 진학사 칸수 및 배치표 의견은? ELLT 5칸 미컴 4칸 홍자전 8칸이었습니다. 저는 정시 3합이라는 최악의 원서질을 했지만 사실 3떨보다는 낫기에 후회는 없습니다... : ) 여",
-    "review": "한국외국어대학교 ELLT 학과 ->가->추가합격 한국외국어대학교 미디어커뮤니케이션학부 ->나->추가합격 홍익대학교 서울캠퍼스 자율전공 (인문) -> 다 -> 최초합격 최종 지원시 진학사 칸수 및 배치표 의견은? ELLT 5칸 미컴 4칸 홍자전 8칸이었습니다. 저는 정시 3합이라는 최악의 원서질을 했지만 사실 3떨보다는 낫기에 후회는 없습니다... : ) 여러분은 소신과 안정을 적절히 섞으셔서 좋은 결과 있길 바래요!! 정시는 한 문제로 급간이 바뀌기도 하는 전형입니다. 그리고 흔히 말하는 원서 영역은 정말이지 운이 너무 너무 중요하기도 합니다. 어디가 미달일지 어디가 폭발일지는 아무도 알 수 없는 거니까요. 그러니 어디를 못갔다고 너무 ",
+    "quote": "한국외국어대학교 ELLT 학과 - 가- 추가합격 한국외국어대학교 미디어커뮤니케이션학부 - 나- 추가합격 홍익대학교 서울캠퍼스 자율전공 (인문) - 다 - 최초합격 최종 지원시 진학사 칸수 및 배치표 의견은? ELLT 5칸 미컴 4칸 홍자전 8칸이었습니다. 저는 정시 3합이라는 최악의 원서질을 했지만 사실 3떨보다는 낫기에 후회는 없습니다... : ) 여러분은 소신과 안정을 적절히 섞으셔서 좋",
+    "review": "한국외국어대학교 ELLT 학과 - 가- 추가합격 한국외국어대학교 미디어커뮤니케이션학부 - 나- 추가합격 홍익대학교 서울캠퍼스 자율전공 (인문) - 다 - 최초합격 최종 지원시 진학사 칸수 및 배치표 의견은? ELLT 5칸 미컴 4칸 홍자전 8칸이었습니다. 저는 정시 3합이라는 최악의 원서질을 했지만 사실 3떨보다는 낫기에 후회는 없습니다... : ) 여러분은 소신과 안정을 적절히 섞으셔서 좋은 결과 있길 바래요!! 정시는 한 문제로 급간이 바뀌기도 하는 전형입니다. 그리고 흔히 말하는 원서 영역은 정말이지 운이 너무 너무 중요하기도 합니다. 어디가 미달일지 어디가 폭발일지는 아무도 알 수 없는 거니까요. 그러니 어디를 못갔다고 너무 자책",
     "specs": {
       "testScore": "수능점수-> 221111 (국/수/영/한국사/동아시아사/세계사)"
     },
@@ -572,13 +1755,13 @@
     },
     "registeredMajor": "사회복지학과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
-    "quote": "저는 내신 등급이 그렇게 좋은 편은 아니였기 때문에 수시와 정시를 같이 준비하였고, 수능 최저 등급을 충족하여 가장 상향으로 쓴 부산대학교 수시 교과전형에서 추합이라는 결과를 얻을 수 있었습니다. 내신이 조금 부족하다고 해도 너무 낙담하시지 마시고, 자신감을 가지셨으면 좋겠습니다. 최저 등급을 맞출 수 있다면 학교 선택의 폭이 넓어지기 때문에, 자신에게 적",
+    "quote": "저는 내신 등급이 그렇게 좋은 편은 아니였기 때문에 수시와 정시를 같이 준비하였고, 수능 최저 등급을 충족하여 가장 상향으로 쓴 부산대학교 수시 교과전형에서 추합이라는 결과를 얻을 수 있었습니다. 내신이 조금 부족하다고 해도 너무 낙담하시지 마시고, 자신감을 가지셨으면 좋겠습니다. 최저 등급을 맞출 수 있다면 학교 선택의 폭이 넓어지기 때문에, 자신에게 적합한 전형을 잘 찾아서 지원한다면 입",
     "review": "저는 내신 등급이 그렇게 좋은 편은 아니였기 때문에 수시와 정시를 같이 준비하였고, 수능 최저 등급을 충족하여 가장 상향으로 쓴 부산대학교 수시 교과전형에서 추합이라는 결과를 얻을 수 있었습니다. 내신이 조금 부족하다고 해도 너무 낙담하시지 마시고, 자신감을 가지셨으면 좋겠습니다. 최저 등급을 맞출 수 있다면 학교 선택의 폭이 넓어지기 때문에, 자신에게 적합한 전형을 잘 찾아서 지원한다면 입시에서 좋은 결과를 얻으실 수 있을 것이라 생각합니다.",
     "specs": {
       "testScore": "3 / 3 / 1 / 1 / 2 (최저 3합 7 충족)",
-      "gpa": "1학년 4.0 2학년 3점대 후반 3학년 2점대 후반 ~ 3점대 초",
+      "gpa": "1학년 4.0\n\n2학년 3점대 후반\n\n3학년 2점대 후반 ~ 3점대 초",
       "extracurriculars": [
         "생기부 22장",
         "자율",
@@ -624,12 +1807,12 @@
     ],
     "quote": "2021 복수합격 실측 기록",
     "specs": {
-      "gpa": "2.8/국3(버렸었음), 수2(열었음), 영어3(?), 정법2(열었음),",
+      "gpa": "2.8/국3(버렸었음), \n수2(열었음), \n영어3(?), \n정법2(열었",
       "extracurriculars": [
-        "생기부23장 3년간 학생회 (1",
+        "생기부23장",
+        "3년간 학생회 (1",
         "2학년 반장",
-        "전교부회장) 과학관련 수상 다수 (과학창의경시대회 화학",
-        "생물 부분 우수상"
+        "전교부회장)"
       ]
     },
     "admissionType": "농어촌",
@@ -660,13 +1843,13 @@
     },
     "registeredMajor": "Computer Science",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
-    "quote": "Experience URA KAIST HCI 연구실 여름인턴 URA 서울대학교 HCI 연구실 1년 Purdue University IITP 캡스톤 프로그램 외국계 대기업 software engineer intern 6개월 Google Code Jam to I/O for Women 2020 winner (상위 등수 안에 들면 Google IO 초청권을 주는데",
+    "quote": "Experience URA KAIST HCI 연구실 여름인턴 URA 서울대학교 HCI 연구실 1년 Purdue University IITP 캡스톤 프로그램 외국계 대기업 software engineer intern 6개월 Google Code Jam to I/O for Women 2020 winner (상위 등수 안에 들면 Google IO 초청권을 주는데 편의상 winner라고 줄이겠습니다",
     "review": "Experience URA KAIST HCI 연구실 여름인턴 URA 서울대학교 HCI 연구실 1년 Purdue University IITP 캡스톤 프로그램 외국계 대기업 software engineer intern 6개월 Google Code Jam to I/O for Women 2020 winner (상위 등수 안에 들면 Google IO 초청권을 주는데 편의상 winner라고 줄이겠습니다) 추천서 학부 지도교수님, 학부 수업 때 수업 들었던 교수님, Purdue University 때 함께 프로젝트했던 박사분 총 3분 SOP/Resume 저는 hci 방면으로 연구 경력들과 개별 사이드 프로젝트들을 해왔고 이를 살려 computatio",
     "specs": {
-      "testScore": "TOEFL 106 29/30/23/24 GRE 150V/166Q/3.0AW",
-      "gpa": "SNU BS., Economics, Information Science "
+      "testScore": "TOEFL 106 29/30/23/24\nGRE 150V/166Q/3.0AW",
+      "gpa": "SNU\nBS., Economics, Information Science "
     },
     "admissionType": "regular",
     "verified": true,
@@ -779,15 +1962,18 @@
     },
     "registeredMajor": "Business",
     "reasonTags": [
-      "국내·레거시 실측"
+      "취업·커리어"
     ],
-    "quote": "Interviews: Princeton: awesome, 9/10 Dartmouth: challenging (long story lol), 6/10 Penn: best interview, 10/10 Stanford: kinda awkward, 5/10 Essays: > Personal Statement (8/10) Very personal. I think ",
-    "review": "Interviews: Princeton: awesome, 9/10 Dartmouth: challenging (long story lol), 6/10 Penn: best interview, 10/10 Stanford: kinda awkward, 5/10 Essays: > Personal Statement (8/10) Very personal. I think it did a very good job of telling who I was, what I come from, and what my outlook on life is. > Supps I think my supps were overall pretty strong, although it ",
+    "quote": "Interviews: Princeton: awesome, 9/10 Dartmouth: challenging (long story lol), 6/10 Penn: best interview, 10/10 Stanford: kinda awkward, 5/10 Essays: Personal Statement (8/10) Very personal. I think it did a very good job",
+    "review": "Interviews: Princeton: awesome, 9/10 Dartmouth: challenging (long story lol), 6/10 Penn: best interview, 10/10 Stanford: kinda awkward, 5/10 Essays: Personal Statement (8/10) Very personal. I think it did a very good job of telling who I was, what I come from, and what my outlook on life is. Supps I think my supps were overall pretty strong, although it did ",
     "specs": {
       "testScore": "SAT: did not submit score",
-      "gpa": "GPA (UW/W): 3.9 Rank (or percentile): to",
+      "gpa": "GPA (UW/W): 3.9\nRank (or percentile): to",
       "extracurriculars": [
-        "student gov int science fair int debate conference MUN newspaper non-profit soccer tutor scholarship to attend int conference"
+        "student gov",
+        "int science fair",
+        "int debate conference",
+        "MUN"
       ]
     },
     "admissionType": "일반",
@@ -856,7 +2042,7 @@
     },
     "registeredMajor": "산업경영공학과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
     "quote": "내신따기 힘든 지방 일반고였는데 열심히 했고 의지를 가지고 했습니다",
     "review": "내신따기 힘든 지방 일반고였는데 열심히 했고 의지를 가지고 했습니다",
@@ -954,7 +2140,7 @@
     ],
     "quote": "추가합격예비번호",
     "specs": {
-      "testScore": "수능 원점수(등급): 국어 76(3) 수학 92(1) 영어 (3) 한지 47 (2) 사문 38(3) 한국사 (2)"
+      "testScore": "수능 원점수(등급): 국어 76(3) 수학 92(1) 영어 (3) 한지 47 (2) 사문 38(3) 한국사 "
     },
     "admissionType": "정시",
     "verified": true,
@@ -1022,8 +2208,10 @@
       "testScore": "35 ACT",
       "gpa": "3.97unweighted /4.37weighted (12 total c",
       "extracurriculars": [
-        "4 National Awards & 1 International Award 4 years of band (insane amounts of leadership + numerous state awards) 4 years of varsity",
-        "state level soccer research at an ivy league school interned at a cs company where our team won previously mentioned c"
+        "4 National Awards & 1 International Award",
+        "4 years of band (insane amounts of leadership + numerous state awards)",
+        "4 years of varsity",
+        "state level soccer"
       ]
     },
     "admissionType": "일반",
@@ -1058,11 +2246,11 @@
     ],
     "quote": "2020 복수합격 실측 기록",
     "specs": {
-      "testScore": "SAT 1580 Subjects: Math II 800, Literature 750, World History 770, B",
+      "testScore": "SAT 1580\nSubjects:\nMath II 800, Literature 750, World Histor",
       "gpa": "GPA: 4.0",
       "extracurriculars": [
         "AP Courses",
-        "Exams: World History",
+        "Exams:  World History",
         "Calc AB",
         "Calc BC"
       ]
@@ -1095,7 +2283,7 @@
     },
     "registeredMajor": "환경생태공학부",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
     "quote": "중앙대학교 소프트웨어학과 합격 비결을 알려 드립니다.",
     "review": "중앙대학교 소프트웨어학과 합격 비결을 알려 드립니다.",
@@ -1162,7 +2350,7 @@
     },
     "registeredMajor": "수의학과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
     "quote": "졸업 후 현재 동물병원 운영중",
     "review": "졸업 후 현재 동물병원 운영중",
@@ -1231,7 +2419,7 @@
     },
     "registeredMajor": "간호학과",
     "reasonTags": [
-      "국내·레거시 실측"
+      "공개 아카이브 실측"
     ],
     "quote": "논술 시험을 미리봤는데 아직 최저를 못맞춰서 잘 모르겠습니다ㅠ워낙 최저가 높은 학교라 허수들도 많아서 경쟁률 가장 적은 학과를 택했습니다..!",
     "review": "논술 시험을 미리봤는데 아직 최저를 못맞춰서 잘 모르겠습니다ㅠ워낙 최저가 높은 학교라 허수들도 많아서 경쟁률 가장 적은 학과를 택했습니다..!",
@@ -32054,7 +33242,7 @@
     "sourceHash": "legacy-1886",
     "createdAt": "2025-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "수능 41211 생2지2 생2(-1)지2(-0)수학 (94점)"
+      "testScore": "수능 41211\n생2지2 생2(-1)지2(-0)수학 (94점)"
     },
     "review": "연구쪽에 특화된 학교이면서 공부분위기가 좋음",
     "admissionType": "정시"
@@ -32086,7 +33274,7 @@
     "sourceHash": "legacy-1879",
     "createdAt": "2022-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "학교내신은.. 저희 동네나 그중에서도 저희 학교가 워낙 내신경쟁이 치열하기로 유명해서 내신은 일찍 포기하고"
+      "testScore": "학교내신은.. 저희 동네나 그중에서도 저희 학교가 워낙 내신경쟁이 치열하기로 유명해서 내신은 일찍 포기하고\n"
     },
     "review": "학원은 제가 고등학교 1학년때 입시를 통해 특성화고등학교를 다녔어서 거기 미술선생님께 디자인 입시를 추천받아 여름방학 특강때 디자인입시를 해보고, 2학년이 됐을때 원래 살던곳으로 전학와서 본격적인 입시는 2학년이 되기전 겨울특강때 시작했습니다. 고1 2때 학원에서 연합평가를 보면 잘하면 A+이 나오기도 했지만 점점 A0 A-로 떨어지면서 약간 조바심이 났어요 고3때 시험 주제가 저랑 잘 맞았거나, 운이 좋으면 A+가 몇번 나오기도 했으나.. B권대를 받은적도 굉장히 많아서.. 실기력이 엄청나게 우수하고 매번 눈에 띄는 좋은그림을 그릴정도로 안정적이지 않았던것 같습니다 ​ 제 실기에서 장점은 현역치고 나쁘지 표현능력과 손이 빠르고 최대한 ",
     "admissionType": "일반"
@@ -32920,7 +34108,7 @@
     "sourceHash": "legacy-1807",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "gpa": "총 내신 3.18 수학, 영어 1~3학년 전부 4,5등급 그 대신 사회",
+      "gpa": "총 내신 3.18\n수학, 영어 1~3학년 전부 4,5등급\n그 대신 사회 ",
       "extracurriculars": [
         "생기부 꽉 채운 19장",
         "상장 17개",
@@ -33053,7 +34241,7 @@
     "sourceHash": "legacy-1804",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "gpa": "-서울교대 제외 모두 1.6 언저리로 나왔어요 1.64...? 서울교대는",
+      "gpa": "-서울교대 제외 모두 1.6 언저리로 나왔어요 1.64...?\n서울교대는",
       "extracurriculars": [
         "-수상 28개 (경시대회 5개",
         "영어 에세이 3년 내내 수상 등)",
@@ -33593,7 +34781,7 @@
     "sourceHash": "legacy-1781",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "수능 국어 91 백분위 98 / 수학-나형 92 백분위 96 / 영어 97 1등급 / 한국사 50 1등급 /",
+      "testScore": "수능\n국어 91 백분위 98 / 수학-나형 92 백분위 96 / 영어 97 1등급 / 한국사 50 1등급 /",
       "gpa": "전과목 1.5 / 주요과목 1.3 / 영어, 국어 전부 1등급",
       "extracurriculars": [
         "경영 동아리 부장",
@@ -33639,7 +34827,7 @@
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "SAT I: 1510 (760 RW, 750 M) super score. Highest w/ out supe",
-      "gpa": "GPA (UW/W): 4.0/4.81 # of Honors/AP: 19",
+      "gpa": "GPA (UW/W): 4.0/4.81\n# of Honors/AP: 19 ",
       "extracurriculars": [
         "Worship leader",
         "screenwriter",
@@ -33701,7 +34889,7 @@
     "sourceHash": "legacy-1779",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1500 didn't submit ACT: 35 (36E, 33M, 36R, 36S) AP/IB",
+      "testScore": "SAT I: 1500 didn't submit\nACT: 35 (36E, 33M, 36R, 36S)\nAP/IB",
       "gpa": "GPA (UW/W): 3.9/4.9 my school calculates",
       "extracurriculars": [
         "njrotc",
@@ -33799,8 +34987,8 @@
     "sourceHash": "legacy-1777",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "ACT: 35 Composite (35E, 34M, 36R, 33S) APs : CSP (5), Calc B",
-      "gpa": "GPA (UW/W): 98.6 UW Percentile: Top 5% #",
+      "testScore": "ACT: 35 Composite (35E, 34M, 36R, 33S)\nAPs : CSP (5), Calc B",
+      "gpa": "GPA (UW/W): 98.6 UW\nPercentile: Top 5%\n#",
       "extracurriculars": [
         "Principal Cellist",
         "Pianist",
@@ -33841,7 +35029,7 @@
     "sourceHash": "legacy-1774",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "수능 100%, 백분위 기준 국어 100 수나 96 영어 1 생윤 74 경제 86"
+      "testScore": "수능 100%, 백분위 기준\n국어 100\n수나 96\n영어 1\n생윤 74\n경제 86"
     },
     "review": "탐구는 항상 1이었는데 수능에서 뒤통수 맞았습니다. 대학원 진학이 목적이라 성대를 선택했습니다.",
     "admissionType": "정시"
@@ -33873,7 +35061,7 @@
     "sourceHash": "legacy-1767",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "gpa": "1학년 1학기~3학년 1학기 평균 3.2 학생부종합전형을 준비하지 않아",
+      "gpa": "1학년 1학기~3학년 1학기 평균 3.2\n학생부종합전형을 준비하지 않아 ",
       "extracurriculars": [
         "각종 교내 대회(토론",
         "발표",
@@ -33993,7 +35181,7 @@
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "SAT I: 1510 (760 RW, 750 M), super score. Highest w/ out sup",
-      "gpa": "GPA (UW/W): 4.0/4.81 # of Honors/AP/etc.",
+      "gpa": "GPA (UW/W): 4.0/4.81\n# of Honors/AP/etc.",
       "extracurriculars": [
         "Children's Ministry Worship leader",
         "screenwriter",
@@ -34038,7 +35226,7 @@
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "3.8등급",
-      "gpa": "국영수과 1.6등급"
+      "gpa": "국영수과\n1.6등급"
     },
     "review": "진로가 많이 바뀌었는데 그걸 다양한 경험으로 잘 포장했습니다. 다양한 활동을 많이 하세요 !",
     "admissionType": "고교연계"
@@ -34140,7 +35328,7 @@
     "sourceHash": "legacy-1757",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "국어/수학(가)/영어/과학/ 1.25",
+      "testScore": "국어/수학(가)/영어/과학/\n\n1.25",
       "gpa": "1.53"
     },
     "review": "고3내내 충실히 학교생활에 참여한 것이 가장 큰 도움이 되었습니다. 성실하고 매사에 최선을 다하려고 노력했고 내신에 힘을 쏟았기 때문에 좋은 결과가 있었던 것 같습니다. 멘탈 관리는 선배들과 통화를 하면서 하였습니다. 가끔씩 친구들과 노래방가고 수다 떨었습니다.",
@@ -34248,7 +35436,7 @@
     "sourceHash": "legacy-1754",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SATI:1550 (760RW, 790M) SATII:MathII (800), Chemistry (790)",
+      "testScore": "SATI:1550 (760RW, 790M) \nSATII:MathII (800), Chemistry (790)",
       "gpa": "GPA: 4.98/5.0 (Unweighted)",
       "extracurriculars": [
         "Top 100 Idea",
@@ -34290,8 +35478,8 @@
     "sourceHash": "legacy-1753",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1550 (750RW, 800M) AP/IB: 5s: AP Human Geography, AP",
-      "gpa": "GPA (UW/W): 5.331 on a 5.0W Rank (percen",
+      "testScore": "SAT I: 1550 (750RW, 800M)\nAP/IB: 5s: AP Human Geography, AP ",
+      "gpa": "GPA (UW/W): 5.331 on a 5.0W\nRank (percen",
       "extracurriculars": [
         "Orchestra Violinist & Officer",
         "Karate Black Belt",
@@ -34366,8 +35554,8 @@
     "sourceHash": "legacy-1750",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1590 (790RW, 800M) SAT II: Math II (800), Literature",
-      "gpa": "GPA (UW/W): 4.0 UW Rank (or percentile):",
+      "testScore": "SAT I: 1590 (790RW, 800M)\nSAT II: Math II (800), Literature ",
+      "gpa": "GPA (UW/W): 4.0 UW\nRank (or percentile):",
       "extracurriculars": [
         "Research @ University",
         "Research @ Ecology Research Organization",
@@ -34410,7 +35598,7 @@
     "sourceHash": "legacy-1749",
     "createdAt": "2019-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1480 (780 ERW, 700 Math) AP: APUSH (5), AP Lang (5), ta",
+      "testScore": "SAT: 1480 (780 ERW, 700 Math)\nAP: APUSH (5), AP Lang (5), ta",
       "gpa": "GPA (UW/W): 94.23 UW (school did not wei",
       "extracurriculars": [
         "Nationally-ranked figure skater",
@@ -34455,7 +35643,7 @@
     "sourceHash": "legacy-1748",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "ACT: Composite: 33 English: 35 Math: 29 Reading: 35 Science:",
+      "testScore": "ACT:\nComposite: 33\nEnglish: 35\nMath: 29\nReading: 35\nScience:",
       "gpa": "UW: 3.95 (two B's freshman year, two B's",
       "extracurriculars": [
         "piano 11 years",
@@ -34506,8 +35694,8 @@
     "sourceHash": "legacy-1747",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "ACT: 34 (first try) AP: 5 on Lang, Spanish 1 and 2, Calc AB,",
-      "gpa": "GPA (UW/W): 4.8/ 4.0 Junior and Senior/",
+      "testScore": "ACT: 34 (first try)\nAP: 5 on Lang, Spanish 1 and 2, Calc AB,",
+      "gpa": "GPA (UW/W): 4.8/ 4.0 Junior and Senior/ ",
       "extracurriculars": [
         "Marine Science Org Volunteer",
         "Speech and Debate Captain",
@@ -34593,7 +35781,7 @@
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "AP Human Geo (5); APUSH (5); AP Spanish (5); AP World (5); A",
-      "gpa": "GPA (UW/W): 3.98 UW, 4.6 W Rank (or per",
+      "gpa": "GPA (UW/W): 3.98 UW, 4.6 W\n\nRank (or per",
       "extracurriculars": [
         "Student Body Pres",
         "Class VP",
@@ -34636,8 +35824,8 @@
     "sourceHash": "legacy-1735",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1570 (770RW, 800M) ACT: 36 (36E, 36M, 36R, 36S) IB: I",
-      "gpa": "GPA (UW/W): 4.0UW/4.5W Rank (or percenti",
+      "testScore": "SAT I: 1570 (770RW, 800M)\nACT: 36 (36E, 36M, 36R, 36S)\nIB: I",
+      "gpa": "GPA (UW/W): 4.0UW/4.5W\nRank (or percenti",
       "extracurriculars": [
         "Theatre Board Secretary",
         "National Honor Society Secretary",
@@ -34691,8 +35879,8 @@
     "sourceHash": "legacy-1728",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1540 (760RW, 780M) SAT II: U.S. History: 700 (didn't",
-      "gpa": "GPA (UW/W): 3.95 (UW) /4.75 (W) # of AP",
+      "testScore": "SAT I: 1540 (760RW, 780M)\nSAT II: U.S. History: 700 (didn't ",
+      "gpa": "GPA (UW/W): 3.95 (UW) /4.75 (W)\n# of AP ",
       "extracurriculars": [
         "NIST Research Internship",
         "Game Design Club Founder",
@@ -34799,7 +35987,7 @@
     "sourceHash": "legacy-1720",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "평균백분위 90 국/수/영한국사/생윤/사문 221232",
+      "testScore": "평균백분위 90 국/수/영한국사/생윤/사문\n221232",
       "extracurriculars": [
         "서울지역 평준화 일반고"
       ]
@@ -34838,8 +36026,8 @@
     "sourceHash": "legacy-1712",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 760M, 740R (1500 SS) AP/IB: WHAP (5), APES (5), APUSH (",
-      "gpa": "GPA (UW/W): 3.9717 / 4.2022 Rank: 1 / ar",
+      "testScore": "SAT: 760M, 740R (1500 SS)\nAP/IB: WHAP (5), APES (5), APUSH (",
+      "gpa": "GPA (UW/W): 3.9717 / 4.2022\nRank: 1 / ar",
       "extracurriculars": [
         "marching band",
         "grocery store manager",
@@ -34891,8 +36079,8 @@
     "sourceHash": "legacy-1711",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1400 (700RW, 700M) AP: Chemistry (3), US Gov (3), Mac",
-      "gpa": "GPA: 4.27 weighted # of APs: 9",
+      "testScore": "SAT I: 1400 (700RW, 700M)\nAP: Chemistry (3), US Gov (3), Mac",
+      "gpa": "GPA: 4.27 weighted\n# of APs: 9",
       "extracurriculars": [
         "Sports",
         "MUN",
@@ -34968,7 +36156,7 @@
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "ACT: 33 (36E, 32M, 32R, 32S)",
-      "gpa": "GPA (UW/W): 4.0/4.2 Rank: 2/35 # of Hono",
+      "gpa": "GPA (UW/W): 4.0/4.2\nRank: 2/35\n# of Hono",
       "extracurriculars": [
         "FBLA",
         "Statewide Tech Fair",
@@ -35028,7 +36216,7 @@
     "sourceHash": "legacy-1705",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1590 (800 math, 790 EBRW) SAT subjects: 800 Math II, 80",
+      "testScore": "SAT: 1590 (800 math, 790 EBRW)\nSAT subjects: 800 Math II, 80",
       "gpa": "GPA: 4.63 for EA, 4.65 for RD (3.96 UW f",
       "extracurriculars": [
         "Climate awareness org Founder",
@@ -35077,8 +36265,8 @@
     "sourceHash": "legacy-1704",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1450 (680 RW, 770 M) AP: Calculus AB (5), Physics 1 (3)",
-      "gpa": "GPA (UW/W): 3.6 UW / 4.7 W Rank (or perc",
+      "testScore": "SAT: 1450 (680 RW, 770 M)\nAP: Calculus AB (5), Physics 1 (3)",
+      "gpa": "GPA (UW/W): 3.6 UW / 4.7 W\nRank (or perc",
       "extracurriculars": [
         "STEM-related org leadership",
         "community service group leadership",
@@ -35127,7 +36315,7 @@
     "sourceHash": "legacy-1700",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "ACT: 33 (35E/28M/34R/35S), 11 on essay SAT: 1490 (790R/700M)",
+      "testScore": "ACT: 33 (35E/28M/34R/35S), 11 on essay\nSAT: 1490 (790R/700M)",
       "gpa": "GPA: 4.7(W), school doesn't do UW Taking",
       "extracurriculars": [
         "Spanish tutoring club officer",
@@ -35175,8 +36363,8 @@
     "sourceHash": "legacy-1698",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "1500 — I only got this through sheer willpower, as that was",
-      "gpa": "GPA: 3.93 UW, 4.23 W, 4.36 UC GPA APs: 1",
+      "testScore": "1500 — I only got this through sheer willpower, as that was ",
+      "gpa": "GPA: 3.93 UW, 4.23 W, 4.36 UC GPA\nAPs: 1",
       "extracurriculars": [
         "social justice project coordinator",
         "varsity debate",
@@ -35216,7 +36404,7 @@
     "sourceHash": "legacy-1697",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "1590 SAT, 1500 PSAT SAT IIs - 800 Math 2, 800 Latin, 770 Bio",
+      "testScore": "1590 SAT, 1500 PSAT\nSAT IIs - 800 Math 2, 800 Latin, 770 Bio",
       "gpa": "97.12% UW GPA",
       "extracurriculars": [
         "Neuro research at Johns Hopkins",
@@ -35293,7 +36481,7 @@
     "sourceHash": "legacy-1695",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "국 수 영 국사 한지 세지 원점수 86 100 90 45 47 50 백분위 94 100 1 1"
+      "testScore": "국 수 영 국사 한지 세지\n원점수 86 100 90 45 47 50\n백분위 94 100 1     1    "
     },
     "admissionType": "정시"
   },
@@ -35327,7 +36515,7 @@
     "sourceHash": "legacy-1694",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "수능 수(가)화1생1 선택 111113/ 수능 원점수/국어 93/수학 가 92/영어 90/한국사 기억안남/화",
+      "testScore": "수능 수(가)화1생1 선택\n111113/\n수능 원점수/국어 93/수학 가 92/영어 90/한국사 기억안남/화",
       "gpa": "1-1: 1.8 /1-2: 1.8 / 2-1: 1.6 / 2-2: 1.7",
       "extracurriculars": [
         "생기부 장수는 잘 기억이 안나는데 19 아님 20이었습니다(교무실 기준)"
@@ -35525,7 +36713,7 @@
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "최저맞출정도",
-      "gpa": "국영수과 기준 (2.0-2.0-2.0-1.09-1.47)",
+      "gpa": "국영수과 기준\n(2.0-2.0-2.0-1.09-1.47)",
       "extracurriculars": [
         "생기부 교무실 기준 19장",
         "봉사 약 170시간",
@@ -35842,7 +37030,7 @@
     "sourceHash": "legacy-1665",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "원점수(백분위) 국어 98(100) 수학 100(100) 영어 97(1) 윤사48(92) 동사47(92)"
+      "testScore": "원점수(백분위) 국어 98(100) 수학 100(100) 영어 97(1) 윤사48(92)  동사47(92)"
     },
     "review": "아랍어 원점수가 0점, 9등급이라 연대, 중앙대 환산 점수는 높지만 서울대 환산점수는 굉장히 낮았습니다.",
     "admissionType": "정시"
@@ -35874,7 +37062,7 @@
     "sourceHash": "legacy-1663",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "한국사/국어/수학나/영어/한국지리/세계지리 백분위 -/76/100/-/96/93 등급 1/3/1/2/1/1"
+      "testScore": "한국사/국어/수학나/영어/한국지리/세계지리\n백분위 -/76/100/-/96/93\n등급 1/3/1/2/1/1"
     },
     "review": "문과에서 저 국어점수로 건대 붙은 수험생 저 밖에 없을듯 합니다",
     "admissionType": "정시"
@@ -35909,7 +37097,7 @@
     "sourceHash": "legacy-1661",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "한국사/국어/수학나/영어/동아시아사/사회문화 백분위 -/93/96/-/98/95 등급 1/2/1/1/1/1"
+      "testScore": "한국사/국어/수학나/영어/동아시아사/사회문화\n백분위 -/93/96/-/98/95\n등급 1/2/1/1/1/1"
     },
     "review": "저는 재수하면서, '이번이 마지막이야'라는 마음으로 계속 공부했어요. 하루에 모든 과목 볼 수 있도록 플래너도 꼼꼼하게 계획하고, 못지키면 무조건 그 다음날에 다 할려고 최대한으로 노력했어요. 그렇다고 막 몰아붙이기 보다는 일요일은 종종 휴식도 하면서 스스로 페이스 조절하면서 공부했어요. 스스로에게 맞는 공부계획 세우면서 하는게 정말 중요하다고 말해드리고 싶네요!",
     "admissionType": "정시"
@@ -35943,7 +37131,7 @@
     "sourceHash": "legacy-1660",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "한국사/국어/수학나/영어/탐구1,2 백분위 -/99/96/-/91/77 등급 1/1/1/1/2/3"
+      "testScore": "한국사/국어/수학나/영어/탐구1,2\n백분위 -/99/96/-/91/77\n등급 1/1/1/1/2/3"
     },
     "admissionType": "정시"
   },
@@ -36073,8 +37261,8 @@
     "sourceHash": "legacy-1657",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "GPA (UW/W): 4.0 UW (97 W/108 W in my school's scale) Rank: n",
-      "gpa": "SAT I: not reported ACT: 36 (36E, 35M, 3",
+      "testScore": "GPA (UW/W): 4.0 UW (97 W/108 W in my school's scale)\nRank: n",
+      "gpa": "SAT I: not reported\nACT: 36 (36E, 35M, 3",
       "extracurriculars": [
         "Dancer",
         "Webmaster",
@@ -36122,7 +37310,7 @@
     "sourceHash": "legacy-1656",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1540 (780RW, 760M) SAT II: US History (790), World Hi",
+      "testScore": "SAT I: 1540 (780RW, 760M)\nSAT II: US History (790), World Hi",
       "gpa": "GPA (UW/W): 3.91 UW/4.86 W, dropped to 3",
       "extracurriculars": [
         "prominent youth orchestra",
@@ -36222,7 +37410,7 @@
     "sourceHash": "legacy-1654",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "국/수/영/생윤/사문/아랍어) - 원점수 : 91 / 92 / 95 / 48 / 45 / 21"
+      "testScore": "국/수/영/생윤/사문/아랍어) \n- 원점수   :  91 / 92 / 95 / 48 / 45 / 21   \n"
     },
     "admissionType": "정시"
   },
@@ -36252,7 +37440,7 @@
     "sourceHash": "legacy-1653",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "국/수/영/생윤/사문/일본어/ 원점수: 93/88/89/48/50/40 표준점수:133/138/절평/64"
+      "testScore": "국/수/영/생윤/사문/일본어/ \n원점수:  93/88/89/48/50/40\n표준점수:133/138/절평/64"
     },
     "admissionType": "정시"
   },
@@ -36342,8 +37530,8 @@
     "sourceHash": "legacy-1651",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: Took the SAT once and got 1590 SAT II: 800 Bio, 800 Che",
-      "gpa": "School Rank: 1/~450 my school calculate",
+      "testScore": "SAT: Took the SAT once and got 1590\nSAT II: 800 Bio, 800 Che",
+      "gpa": "School Rank: 1/~450\n\nmy school calculate",
       "extracurriculars": [
         "created programs with principle",
         "multiple school boards",
@@ -36398,8 +37586,8 @@
     "sourceHash": "legacy-1649",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "AP classes/scores: 13 AP or college-level classes, 5 honors",
-      "gpa": "GPA: 93/100 (I think this comes to 3.78",
+      "testScore": "AP classes/scores: 13 AP or college-level classes, 5 honors ",
+      "gpa": "GPA: 93/100 (I think this comes to 3.78 ",
       "extracurriculars": [
         "Speech and Debate; school magazine; computational legal research; diversity & inclusion work; international service initiatives; political volunteer work; art gallery shows; music national awards; independent tech project with Google; varsity sports;"
       ]
@@ -36448,14 +37636,14 @@
       "장학·학비",
       "취업·커리어"
     ],
-    "quote": "GPA IB Classes: HL physics (6), chemistry (7 · IB Predicted: 44/45, (41/42) SAT: 1470, 760EBRW/710M",
+    "quote": "I hope my stats are helpful!! I found this site crazy useful when I applied so I'd love to return the favour. Best of luck! For Georgia Tech I got deferred, then waitlisted, then accepted! For University of Waterloo, I r",
     "verified": true,
     "year": 2020,
     "source": "direct",
     "sourceHash": "legacy-1648",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "IB Predicted: 44/45, (41/42) SAT: 1470, 760EBRW/710M",
+      "testScore": "IB Predicted: 44/45, (41/42)\nSAT: 1470, 760EBRW/710M",
       "gpa": "IB Classes: HL physics (6), chemistry (7",
       "extracurriculars": [
         "violin: DipABRSM",
@@ -36464,7 +37652,8 @@
         "school debate team founder and coach"
       ]
     },
-    "admissionType": "Regular Decision"
+    "admissionType": "Regular Decision",
+    "review": "I hope my stats are helpful!! I found this site crazy useful when I applied so I'd love to return the favour. Best of luck! For Georgia Tech I got deferred, then waitlisted, then accepted! For University of Waterloo, I received a 4k entrance scholarship For University of Washington, I accepted directly to the college of engineering with a purple and gold sch"
   },
   {
     "id": "legacy-ca-1647",
@@ -36504,7 +37693,7 @@
     "sourceHash": "legacy-1647",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1490 (760RW, 730M) 21/24 Writing ACT: 34 (36E, 31M, 3",
+      "testScore": "SAT I: 1490 (760RW, 730M) 21/24 Writing\nACT: 34 (36E, 31M, 3",
       "gpa": "GPA (UW/W): 3.94/4.46 (4.71 UCW, 4.29 UC",
       "extracurriculars": [
         "Internships w",
@@ -36555,7 +37744,7 @@
     "sourceHash": "legacy-1646",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT/ACT:1550 (M790/R760), took twice SAT II: Math 2/US Histo",
+      "testScore": "SAT/ACT:1550 (M790/R760), took twice\nSAT II: Math 2/US Histo",
       "gpa": "GPA: 4.0 UW in 9th grade in a noncompeti",
       "extracurriculars": [
         "art competitions",
@@ -36598,8 +37787,8 @@
     "sourceHash": "legacy-1645",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1300 (didn't report) ACT: 30 (28E, 33M, 31R, 29S) IELTS",
-      "gpa": "IB predicted: 39 HL: Economics, Physics,",
+      "testScore": "SAT: 1300 (didn't report)\nACT: 30 (28E, 33M, 31R, 29S)\nIELTS",
+      "gpa": "IB predicted: 39\nHL: Economics, Physics,",
       "extracurriculars": [
         "Filmed Short Documentary",
         "Graphic Design for music festival",
@@ -36654,7 +37843,7 @@
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "SAT: 1580 (780RW, 800M) ; 1510 (800 RW, 710 M) ; 1600 supers",
-      "gpa": "GPA (UW/W): 4.5 W # of Honors/AP: 3 APs,",
+      "gpa": "GPA (UW/W): 4.5 W\n# of Honors/AP: 3 APs,",
       "extracurriculars": [
         "School Magazine Co-editor",
         "Key Club Webmaster & Secretary",
@@ -36709,7 +37898,7 @@
     "sourceHash": "legacy-1643",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT/ACT: 1530 (730 r+w, 800m) SAT II: math 2 (800), bio m (7",
+      "testScore": "SAT/ACT: 1530 (730 r+w, 800m)\nSAT II: math 2 (800), bio m (7",
       "gpa": "GPA/Rank (or percentile): 3.93 uw gpa, 4",
       "extracurriculars": [
         "president of 2 community service clubs",
@@ -36808,8 +37997,8 @@
     "sourceHash": "legacy-1640",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1560 didnt report ACT: 36 reported SAT II: Math 2- 80",
-      "gpa": "GPA (UW/W): 4.0/4.6 Class Rank: 24/685 #",
+      "testScore": "SAT I: 1560 didnt report\nACT: 36 reported\nSAT II: Math 2- 80",
+      "gpa": "GPA (UW/W): 4.0/4.6\nClass Rank: 24/685\n#",
       "extracurriculars": [
         "Founder of Ted-ed Club",
         "Co-founder of non-profit",
@@ -36847,7 +38036,7 @@
     "sourceHash": "legacy-1639",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "국어 96(1) 수학100(1) 영어 100(1) 한국사 47(1) 생윤 50(1) 사문 45(1) 아랍어"
+      "testScore": "국어 96(1) 수학100(1) 영어 100(1)  한국사 47(1) 생윤 50(1) 사문 45(1) 아랍어"
     },
     "review": "수능은 체력전입니다. 벼락치기가 가능한 내신과는 달리 수능은 끝까지 꾸준히 열심히하는 것이 중요합니다.",
     "admissionType": "정시"
@@ -36924,7 +38113,7 @@
     "sourceHash": "legacy-1637",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "gpa": "국영수사과 1.66/ 국영수사 1.53/ 전과목1.8",
+      "gpa": "국영수사과  1.66/ 국영수사 1.53/ 전과목1.8",
       "extracurriculars": [
         "소논문대회",
         "토론대회 등 수상25개 수상",
@@ -36962,8 +38151,8 @@
     "sourceHash": "legacy-1636",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1450 - 770M, 680 R&W ACT: Highest composite sent was a",
-      "gpa": "GPA/Rank: 4.0 UW, 4.575 W, 3/195 # of Ho",
+      "testScore": "SAT: 1450 - 770M, 680 R&W\nACT: Highest composite sent was a ",
+      "gpa": "GPA/Rank: 4.0 UW, 4.575 W, 3/195\n# of Ho",
       "extracurriculars": [
         "ASB President",
         "Science Olympiad",
@@ -37005,8 +38194,8 @@
     "sourceHash": "legacy-1635",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1520 (770 ERW, 750 M) SAT Subject: 710 Math 2, 720 US H",
-      "gpa": "GPA/Rank: 3.99; school doesn’t rank Hono",
+      "testScore": "SAT: 1520 (770 ERW, 750 M)\nSAT Subject: 710 Math 2, 720 US H",
+      "gpa": "GPA/Rank: 3.99; school doesn’t rank\nHono",
       "extracurriculars": [
         "Youth Orchestra",
         "NYSMMA All-State",
@@ -37163,7 +38352,7 @@
     "sourceHash": "legacy-1629",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1470 ((670RW (330R, 340W)), 800M) (**NOT REPORTED**)",
+      "testScore": "SAT I: 1470 ((670RW (330R, 340W)), 800M) (**NOT REPORTED**)\n",
       "gpa": "GPA (UW/W): (3.92UW/4.83W) (Up until end",
       "extracurriculars": [
         "Karate black belt",
@@ -37214,8 +38403,8 @@
     "sourceHash": "legacy-1628",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1510 (740RW, 770M) --> 1 try SAT Subject: 800 math 2",
-      "gpa": "GPA (UW/W): 3.3 UW, 3.9 W Rank (or perce",
+      "testScore": "SAT I: 1510 (740RW, 770M) --> 1 try\nSAT Subject: 800 math 2\n",
+      "gpa": "GPA (UW/W): 3.3 UW, 3.9 W\nRank (or perce",
       "extracurriculars": [
         "Varsity cross country",
         "Varsity track",
@@ -37505,7 +38694,7 @@
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "수능은 사실 합격에 영향을 주진않았지만, 국어는 2등급커트라인 수학도 2등급커트라인, 영어는 1등급 물리 화",
-      "gpa": "내신은 1.62정도로 예체능계열을 제외하면 1.5정도였습니다. 탐구과목",
+      "gpa": "내신은 1.62정도로 예체능계열을 제외하면 1.5정도였습니다. 탐구과목 ",
       "extracurriculars": [
         "과학중점고등학교였기에 과학실험에 대해 많은 지원을 받을 수 있었고 특히 친환경 자동차",
         "에너지에 관심이 많았기에 태양광발전이나 스털링기관 만들기",
@@ -37576,7 +38765,7 @@
     "sourceHash": "legacy-1615",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "백분위 국어 99 수학 96 영어 2 생명1 97 지구과학1 94",
+      "testScore": "백분위\n국어 99\n수학 96\n영어 2\n생명1 97\n지구과학1 94",
       "gpa": "3학년 1학기까지 1.8",
       "extracurriculars": [
         "PPT 제작",
@@ -37624,8 +38813,8 @@
     "sourceHash": "legacy-1614",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT 1600 ACT 35 SAT II Math II 800 Chemistry 790 Chinese 800",
-      "gpa": "GPA 4.6/4.0 Valedictorian 13 APs (All A",
+      "testScore": "SAT 1600\nACT 35\nSAT II Math II 800 Chemistry 790 Chinese 800",
+      "gpa": "GPA 4.6/4.0 Valedictorian \n13 APs (All A",
       "extracurriculars": [
         "2 years lab internship",
         "Research assistant",
@@ -37713,8 +38902,8 @@
     "sourceHash": "legacy-1612",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1560 (760RW, 800M) --> 1 try SAT Subjects: Math 2 800",
-      "gpa": "GPA (UW/W): 4.0 UW, 4.7 W # of Honors/AP",
+      "testScore": "SAT I: 1560 (760RW, 800M) --> 1 try\nSAT Subjects: Math 2 800",
+      "gpa": "GPA (UW/W): 4.0 UW, 4.7 W\n# of Honors/AP",
       "extracurriculars": [
         "Choir",
         "president",
@@ -37753,7 +38942,7 @@
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "명지대 최초합 상태라 수능 응시X",
-      "gpa": "총 2.15 /// 1-1: 2.21/ 1-2: 2.28/ 2-1: 2",
+      "gpa": "총 2.15 ///  1-1: 2.21/ 1-2: 2.28/ 2-1: 2",
       "extracurriculars": [
         "3년 개근",
         "수상 27개",
@@ -37921,8 +39110,8 @@
     "sourceHash": "legacy-1604",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "ACT: 34 (35E, 31M, 36R, 35S) AP: AP Human Geo (5), AP Lang (",
-      "gpa": "GPA: 3.96/4.00 (uw) 4.6/5.00 (w) Rank (o",
+      "testScore": "ACT: 34 (35E, 31M, 36R, 35S)\nAP: AP Human Geo (5), AP Lang (",
+      "gpa": "GPA: 3.96/4.00 (uw) 4.6/5.00 (w)\nRank (o",
       "extracurriculars": [
         "Double legacy at Purdue",
         "Midwestern",
@@ -38255,7 +39444,7 @@
     "sourceHash": "legacy-1595",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1560 (760, 800) AP: all 5’s",
+      "testScore": "SAT: 1560 (760, 800)\nAP: all 5’s",
       "gpa": "GPA: 4.72/4.00 (weighted) 4.0/4.0 (unwei",
       "extracurriculars": [
         "Debate team Cap",
@@ -38309,7 +39498,7 @@
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "ACT: 28",
-      "gpa": "GPA: 4.0 unweighted 12 honors",
+      "gpa": "GPA: 4.0 unweighted\n12 honors",
       "extracurriculars": [
         "Fencing",
         "MMA",
@@ -38349,7 +39538,7 @@
     "sourceHash": "legacy-1593",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "국어 83(2) 수학 92 (1) 영어 77 (3) 생윤 48 (2) 사문 39 (3)"
+      "testScore": "국어 83(2) 수학 92 (1) 영어 77 (3)  생윤 48 (2) 사문 39 (3)"
     },
     "admissionType": "정시 농어촌"
   },
@@ -38537,8 +39726,8 @@
     "sourceHash": "legacy-1577",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1560 (760RW, 800M) SAT Subjects: Math II (750), Bio M",
-      "gpa": "GPA: 4.0 unweighted / 4.76 weighted Rank",
+      "testScore": "SAT I: 1560 (760RW, 800M)\nSAT Subjects: Math II (750), Bio M",
+      "gpa": "GPA: 4.0 unweighted / 4.76 weighted\nRank",
       "extracurriculars": [
         "Competitive Club Swim",
         "High School Swim",
@@ -38607,8 +39796,8 @@
     "sourceHash": "legacy-1576",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1570 (770RW, 800M) SAT II: Math 2 (800), Chem (800),",
-      "gpa": "GPA (UW/W): 3.95/4.33 APs: AP Bio, AP Ch",
+      "testScore": "SAT I: 1570 (770RW, 800M)\nSAT II: Math 2 (800), Chem (800), ",
+      "gpa": "GPA (UW/W): 3.95/4.33\nAPs: AP Bio, AP Ch",
       "extracurriculars": [
         "Chinese orchestra",
         "Stanford Neuro Research",
@@ -39072,7 +40261,7 @@
     "sourceHash": "legacy-1557",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "수능 국수영동사사문 등급 12243/ 표준점수 139 128 - 57 59/ 백분위 100 92 - 69"
+      "testScore": "수능 국수영동사사문 등급 12243/ 표준점수 139 128  - 57 59/ 백분위 100 92 - 69 "
     },
     "admissionType": "정시"
   },
@@ -39152,8 +40341,8 @@
     "sourceHash": "legacy-1555",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1580 (780RW, 800M), 1530 SAT Subjects: Math 2 (800), Bi",
-      "gpa": "GPA (UW/W): 4.0/4.96 Rank: 1/300 # of AP",
+      "testScore": "SAT: 1580 (780RW, 800M), 1530\nSAT Subjects: Math 2 (800), Bi",
+      "gpa": "GPA (UW/W): 4.0/4.96\nRank: 1/300\n# of AP",
       "extracurriculars": [
         "Track and Field 4-year varsity",
         "two-year captain",
@@ -39202,8 +40391,8 @@
     "sourceHash": "legacy-1554",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT : 1590 (800RW, 790M) Subjects : 800 (Math II), 800 (Chem",
-      "gpa": "GPA : 4.75 weighted Rank : Top 5% 14 AP",
+      "testScore": "SAT : 1590 (800RW, 790M)\nSubjects : 800 (Math II), 800 (Chem",
+      "gpa": "GPA : 4.75 weighted\nRank : Top 5%\n14 AP ",
       "extracurriculars": [
         "Summer bio lab research-2 pending publications",
         "Leadership in three honor societies",
@@ -39261,7 +40450,7 @@
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "SAT: 1600 (800 Reading, 800 Math) (I was bewildered that thi",
-      "gpa": "GPA: 4.0 23 AP classes/tests",
+      "gpa": "GPA: 4.0\n23 AP classes/tests",
       "extracurriculars": [
         "Science Bowl Pres",
         "Founded Trivia Club",
@@ -39318,8 +40507,8 @@
     "sourceHash": "legacy-1551",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1570 (770RW, 800M) SAT Sub: Physics (800), Math II (800",
-      "gpa": "GPA (weighted scale out of 100): 111.62",
+      "testScore": "SAT: 1570 (770RW, 800M)\nSAT Sub: Physics (800), Math II (800",
+      "gpa": "GPA (weighted scale out of 100): 111.62\n",
       "extracurriculars": [
         "Robotics Team's Outreach Lead",
         "Advocacy Group's Dir. of Gov't Affairs",
@@ -39369,7 +40558,7 @@
     "sourceHash": "legacy-1550",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1540 (740RW, 800M) SAT Subjects: Math II (800), Chem (8",
+      "testScore": "SAT: 1540 (740RW, 800M)\nSAT Subjects: Math II (800), Chem (8",
       "gpa": "GPA: 4.0 unweighted, 4.7 weighted",
       "extracurriculars": [
         "Robotics Team: won some regional competitions",
@@ -39444,7 +40633,7 @@
     "sourceHash": "legacy-1548",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1470 (700 RW, 770 M) 720 Math II, 730 Chem ACT: 31-- di",
+      "testScore": "SAT: 1470 (700 RW, 770 M)\n720 Math II, 730 Chem\nACT: 31-- di",
       "gpa": "GPA (UW/W): 3.85/4.6",
       "extracurriculars": [
         "Founder",
@@ -39490,7 +40679,7 @@
     "sourceHash": "legacy-1547",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1600 on second try, first try 1550 (750 RW, 800 M) Subj",
+      "testScore": "SAT: 1600 on second try, first try 1550 (750 RW, 800 M)\nSubj",
       "gpa": "GPA (UW/W): 4.0/4.91",
       "extracurriculars": [
         "President of FBLA Club",
@@ -39621,8 +40810,8 @@
     "sourceHash": "legacy-1543",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1480 (720 RW, 760 M) Subjects: Math II 740, Chem 720 AP",
-      "gpa": "GPA: 3.64/4.2 W/UW Class Percentile: top",
+      "testScore": "SAT: 1480 (720 RW, 760 M)\nSubjects: Math II 740, Chem 720\nAP",
+      "gpa": "GPA: 3.64/4.2 W/UW\nClass Percentile: top",
       "extracurriculars": [
         "President of Black Student Association",
         "Varsity Football 4 years",
@@ -39738,8 +40927,8 @@
     "sourceHash": "legacy-1538",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1510 (770RW, 750M) Subjects: Math 2 (750), Bio (730), L",
-      "gpa": "GPA: 3.98UW / 4.7W Percentile: top 5% 11",
+      "testScore": "SAT: 1510 (770RW, 750M)\nSubjects: Math 2 (750), Bio (730), L",
+      "gpa": "GPA: 3.98UW / 4.7W\nPercentile: top 5%\n11",
       "extracurriculars": [
         "Statewide leadership Worked on campaign",
         "executive on yearbook co-chair of non-profit",
@@ -39895,8 +41084,8 @@
     "sourceHash": "legacy-1533",
     "createdAt": "2019-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT : 1590 (790RW, 800M) ACT: 35 (35E, 35M, 36R, 33S) SAT Su",
-      "gpa": "GPA: 3.9 unweighted, 4.2 weighted Rank:",
+      "testScore": "SAT : 1590 (790RW, 800M)\nACT: 35 (35E, 35M, 36R, 33S)\nSAT Su",
+      "gpa": "GPA: 3.9 unweighted, 4.2 weighted\nRank: ",
       "extracurriculars": [
         "Junior Classical League President",
         "Orchestra Concertmaster",
@@ -40355,7 +41544,7 @@
     "sourceHash": "legacy-1516",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "133.4(57.5/75.9) 토익 925",
+      "testScore": "133.4(57.5/75.9)\n토익 925",
       "gpa": "2.96/4.30 (86.6)",
       "extracurriculars": [
         "법학개론 A받은 것 제외하면 법학정성 전무.",
@@ -40416,8 +41605,8 @@
     "sourceHash": "legacy-1515",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1490 (710 EBRW, 780 Math), 8/7/8 Essay ACT: 32 (32E, 30",
-      "gpa": "GPA: 4.0 unweighted Rank: 1/429 (Valedic",
+      "testScore": "SAT: 1490 (710 EBRW, 780 Math), 8/7/8 Essay\nACT: 32 (32E, 30",
+      "gpa": "GPA: 4.0 unweighted\nRank: 1/429 (Valedic",
       "extracurriculars": [
         "Internship at Research Laboratory",
         "Debate",
@@ -40462,8 +41651,8 @@
     "sourceHash": "legacy-1514",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1440 (670 R&W, 770M) (decided not to send) ACT: 33 (33",
-      "gpa": "GPA: 5.7/6.0 (3.8/4.0) Rank: top 10% of",
+      "testScore": "SAT: 1440 (670 R&W, 770M) (decided not to send)\nACT: 33 (33 ",
+      "gpa": "GPA: 5.7/6.0 (3.8/4.0)\nRank: top 10% of ",
       "extracurriculars": [
         "Kumon Teacher",
         "Local badminton club",
@@ -40518,8 +41707,8 @@
     "sourceHash": "legacy-1513",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1530 SAT Subjects: 800 Literature, 800 US History, 800",
-      "gpa": "GPA: 3.3/3.8 10 APs",
+      "testScore": "SAT: 1530\nSAT Subjects: \n800 Literature, 800 US History, 800",
+      "gpa": "GPA: 3.3/3.8\n10 APs",
       "extracurriculars": [
         "Wrote 3 novels",
         "1 being published by 'big five' publishing house",
@@ -40593,8 +41782,8 @@
     "sourceHash": "legacy-1512",
     "createdAt": "2018-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "ACT: 35 SAT Subjects: 800 Math 2 700 chemistry (didn't submi",
-      "gpa": "GPA: 3.99/4.6 all 5's on AP tests but fo",
+      "testScore": "ACT: 35\nSAT Subjects: 800 Math 2\n700 chemistry (didn't submi",
+      "gpa": "GPA: 3.99/4.6\nall 5's on AP tests but fo",
       "extracurriculars": [
         "Research: 2 summers of research and internship and 1 publication.",
         "Music: Won many individual and group state-level awards",
@@ -40760,8 +41949,8 @@
     "sourceHash": "legacy-1506",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1490 (제출 X) SAT 2 (Chem, phy, math2): 800. 800. 800",
-      "gpa": "IB: 42/45 GPA: 3.90",
+      "testScore": "SAT: 1490 (제출 X) \nSAT 2 (Chem, phy, math2): 800. 800. 800",
+      "gpa": "IB: 42/45\nGPA: 3.90",
       "extracurriculars": [
         "에세이는 진행한 프로젝트랑 그게 왜 CS과 그리고 버클리랑 연관이 있는지 씀."
       ]
@@ -40874,8 +42063,8 @@
     "sourceHash": "legacy-1503",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "ACT: 35 SAT Math II: 800 SAT US History: 800 SAT World Histo",
-      "gpa": "GPA: 4.0 uw, 4.63 w Class Rank: 1",
+      "testScore": "ACT: 35\nSAT Math II: 800\nSAT US History: 800\nSAT World Histo",
+      "gpa": "GPA: 4.0 uw, 4.63 w\nClass Rank: 1",
       "extracurriculars": [
         "debate",
         "research (presented at conference",
@@ -40928,7 +42117,7 @@
     "sourceHash": "legacy-1502",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1400 (740 RW, 660 M) AP: CSP (5), CS A (5) Gov (3) and",
+      "testScore": "SAT: 1400 (740 RW, 660 M)\nAP: CSP (5), CS A (5) Gov (3) and ",
       "gpa": "GPA: 3.65 unweighted / 3.92 weighted (ou",
       "extracurriculars": [
         "founded computer club: gave away PCs to disadvantaged kids",
@@ -40980,8 +42169,8 @@
     "sourceHash": "legacy-1501",
     "createdAt": "2018-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I: 1590 (790RW, 800M) SAT II: Math 2 (800), Physics (800",
-      "gpa": "GPA: 3.95 UW / 4.7 W 12 APs, 6 Dual Enro",
+      "testScore": "SAT I: 1590 (790RW, 800M)\nSAT II: Math 2 (800), Physics (800",
+      "gpa": "GPA: 3.95 UW / 4.7 W\n12 APs, 6 Dual Enro",
       "extracurriculars": [
         "Math research published in IF journal",
         "Pure math youtube channel",
@@ -41028,7 +42217,7 @@
     "sourceHash": "legacy-1500",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1550 (780 M, 770 RW) ACT: 35 (36 E, 35 M, 36 R, 33 S) S",
+      "testScore": "SAT: 1550 (780 M, 770 RW)\nACT: 35 (36 E, 35 M, 36 R, 33 S)\nS",
       "gpa": "GPA: 3.865 Unweighted",
       "extracurriculars": [
         "National Merit Finalist (PSAT 223)",
@@ -41096,7 +42285,7 @@
     "sourceHash": "legacy-1498",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "수능 백분위 국어88 수학86 영어(2) 한국사 (1) 생윤98 세지 93 아랍어 51"
+      "testScore": "수능 백분위 국어88 수학86  영어(2) 한국사 (1) 생윤98 세지 93 아랍어 51"
     },
     "admissionType": "정시"
   },
@@ -41687,8 +42876,8 @@
     "sourceHash": "legacy-1480",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "ACT: 35 SAT: 1550 Chinese w/ Listening: 800 Math II: 790 US",
-      "gpa": "GPA: 4.0 unweighted Class rank: 1/236",
+      "testScore": "ACT: 35\nSAT: 1550\nChinese w/ Listening: 800\nMath II: 790\nUS ",
+      "gpa": "GPA: 4.0 unweighted\nClass rank: 1/236",
       "extracurriculars": [
         "AP Bio",
         "AP Calc BC",
@@ -41751,7 +42940,7 @@
     "sourceHash": "legacy-1479",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1480 (690 EBRW+790 M) Math 2: 760 Math 1: 720 Molecu",
+      "testScore": "SAT: 1480 (690 EBRW+790 M) \nMath 2: 760 \nMath 1: 720 \nMolecu",
       "gpa": "GPA = 4.7 / 4.0",
       "extracurriculars": [
         "STEM"
@@ -41800,7 +42989,7 @@
     "sourceHash": "legacy-1478",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1490, Math 770, English 720, Essay 22/24 AP Lit, Calc B",
+      "testScore": "SAT: 1490, Math 770, English 720, Essay 22/24\nAP Lit, Calc B",
       "gpa": "Unweighted 4.0, Weighted 4.47",
       "extracurriculars": [
         "Strive 4 Strength Co-President",
@@ -41844,7 +43033,7 @@
     "sourceHash": "legacy-1477",
     "createdAt": "2019-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1570 IB Predicted: 45/45 IELTS: 8.5/9 AP Calc BC: 5",
+      "testScore": "SAT: 1570\nIB Predicted: 45/45\nIELTS: 8.5/9\nAP Calc BC: 5",
       "extracurriculars": [
         "IB Courses:",
         "Eng A Lit HL",
@@ -42228,7 +43417,7 @@
     "sourceHash": "legacy-1464",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "원점수/백분위/표준점수- 국어86/94/129 수학 100/100/137 영어1 한국사1 생윤 50/98/"
+      "testScore": "원점수/백분위/표준점수- 국어86/94/129 수학 100/100/137 영어1 한국사1  생윤 50/98/"
     },
     "admissionType": "정시"
   },
@@ -42713,7 +43902,7 @@
     "sourceHash": "legacy-1450",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "수능백분위 95/96/2/97/99"
+      "testScore": "수능백분위  95/96/2/97/99"
     },
     "admissionType": "일반"
   },
@@ -42843,7 +44032,7 @@
     "sourceHash": "legacy-1446",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "수능점수(등급) 국어 92(1) 수학96(1) 영어97(1) 한국지리 48(2) 세계지리 50(1) 아랍어"
+      "testScore": "수능점수(등급) 국어 92(1) 수학96(1) 영어97(1) 한국지리 48(2) 세계지리 50(1) 아랍어 "
     },
     "admissionType": "정시"
   },
@@ -43096,7 +44285,7 @@
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
       "testScore": "능 국수영물1지1 32222",
-      "gpa": "주요과목 1.6 전과목 1.8 고대식 계산 시 1.9 / 수",
+      "gpa": "주요과목 1.6  전과목 1.8 고대식 계산 시 1.9 / 수",
       "extracurriculars": [
         "생기부 18장",
         "수학경시대회 입상(금상4개",
@@ -43134,7 +44323,7 @@
     "sourceHash": "legacy-1437",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "115 / 토익 960",
+      "testScore": "115  / 토익 960",
       "gpa": "3.71/4.50 (92.10)",
       "extracurriculars": [
         "법학 무정성",
@@ -43357,7 +44546,7 @@
     "sourceHash": "legacy-1432",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1580 ACT: 36 PSAT: 1510 AP Physics (5) Chem (5) History",
+      "testScore": "SAT: 1580\nACT: 36\nPSAT: 1510\nAP Physics (5) Chem (5) History",
       "gpa": "4.0 Unweighted",
       "extracurriculars": [
         "Piano prodigy",
@@ -43401,8 +44590,8 @@
     "sourceHash": "legacy-1429",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "Standardized Testing SAT I: 1560 (760RW, 800M) SAT I",
-      "gpa": "GPA (UW/W): 4.0 UW, 5.962/6 W Rank (or p",
+      "testScore": "Standardized Testing\n    SAT I: 1560 (760RW, 800M)\n    SAT I",
+      "gpa": "GPA (UW/W): 4.0 UW, 5.962/6 W\nRank (or p",
       "extracurriculars": [
         "# of Honors",
         "AP",
@@ -43788,8 +44977,8 @@
     "sourceHash": "legacy-1406",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT 1570 (770 Reading, 800 Math) 750 Math II, 780 US History",
-      "gpa": "Unweighted GPA: 3.98 Weighted GPA: 5.07",
+      "testScore": "SAT 1570 (770 Reading, 800 Math)\n750 Math II, 780 US History",
+      "gpa": "Unweighted GPA: 3.98 \nWeighted GPA: 5.07",
       "extracurriculars": [
         "Awards: NMSC Semifinalist",
         "US Presidential Scholars Program",
@@ -44065,7 +45254,7 @@
     "sourceHash": "legacy-1392",
     "createdAt": "2019-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT 1550 (R/W 750, Math 800, Essay 21/24) Subject Tests: Bio",
+      "testScore": "SAT 1550 (R/W 750, Math 800, Essay 21/24)\nSubject Tests: Bio",
       "gpa": "Weighted GPA: 4.6443",
       "extracurriculars": [
         "Varsity Field Hockey Team Captain",
@@ -44116,8 +45305,8 @@
     "sourceHash": "legacy-1391",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 790 Reading / Writing, 750 Math Subject: 710 US History",
-      "gpa": "4.87 weighted 3.92 unweighted",
+      "testScore": "SAT: 790 Reading / Writing, 750 Math\nSubject: 710 US History",
+      "gpa": "4.87 weighted\n3.92 unweighted",
       "extracurriculars": [
         "2 dual enrollments"
       ]
@@ -44203,7 +45392,7 @@
     "sourceHash": "legacy-1388",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1550 (Math 800, English 750, Essay 21/24) Subject Tests"
+      "testScore": "SAT: 1550 (Math 800, English 750, Essay 21/24)\nSubject Tests"
     },
     "admissionType": "일반"
   },
@@ -44249,7 +45438,7 @@
     "sourceHash": "legacy-1387",
     "createdAt": "2019-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT: 1230 ACT: 28",
+      "testScore": "SAT: 1230\nACT: 28",
       "gpa": "GPA: 3.7",
       "extracurriculars": [
         "I took AP classes that were beneficial to my major: AP Language",
@@ -44528,7 +45717,7 @@
     "sourceHash": "legacy-1342",
     "createdAt": "2019-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "국어 1 수학 2 영어 1 한국사 1 물리1 1 지구과학1 1",
+      "testScore": "국어 1\n수학 2\n영어 1\n한국사 1\n물리1 1\n지구과학1 1",
       "gpa": "전과목 1.69",
       "extracurriculars": [
         "생활기록부 28장",
@@ -44567,8 +45756,8 @@
     "sourceHash": "legacy-1332",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "국어 82 수학 92 영어 94 한국사 44 사회문화 47 생활과 윤리 47",
-      "gpa": "1.2 / 1.3 1.9 / 1.4 1.5 / 1.0 합 1.44",
+      "testScore": "국어 82\n수학 92\n영어 94\n한국사 44\n사회문화 47\n생활과 윤리 47",
+      "gpa": "1.2 / 1.3\n1.9 / 1.4\n1.5 / 1.0\n합 1.44",
       "extracurriculars": [
         "세특을 무조건 학과와 관련되게",
         "자세히 쓰는것..",
@@ -45023,7 +46212,7 @@
     "sourceHash": "legacy-1244",
     "createdAt": "2020-02-15T00:00:00.000Z",
     "specs": {
-      "gpa": "전남대는 1.8 제주대는 1.99"
+      "gpa": "전남대는 1.8\n제주대는 1.99"
     },
     "admissionType": "학생부 종합전형 (지역인재)"
   },
@@ -45447,7 +46636,7 @@
     "sourceHash": "legacy-1205",
     "createdAt": "2018-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "18수능 국수영한지1물1-111113 17수능 국수영한지1화2-114114",
+      "testScore": "18수능 국수영한지1물1-111113\n\n17수능 국수영한지1화2-114114",
       "gpa": "2.8",
       "extracurriculars": [
         "수학",
@@ -46099,8 +47288,8 @@
     "sourceHash": "legacy-1140",
     "createdAt": "2021-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "GMAT: 760 토플: 119",
-      "gpa": "학부: 건축학과 GPA: 3.64/4.0"
+      "testScore": "GMAT: 760\n토플: 119",
+      "gpa": "학부: 건축학과 \nGPA: 3.64/4.0"
     },
     "review": "Round 2 지원. Online으로 video 인터뷰 진행하였음. 현재 금융에서 MBA 이후 Tech로 진로변경 희망함. 버클리 Haas는 Tech/VC 허브인 Bay Area에 위치한 몇 안되는 탑스쿨 중 하나. Big Tech들이 몰려있는 샌프란과 매우 근접(대중교통으로 30분)하고 실리콘밸리/팔로알토도 가까워 tech 리크루팅을 하기에 가장 용이. 그외 해당 지역의 좋은 날씨를 포함하여 생활여건이 가장 좋다고 봄.Round 2 지원. 강남역 인근 코워킹 스페이스에서 alumni 인터뷰 진행하였음. Round 2 지원. 삼성동 파크하얏트에서 Admissions officer와 1:1 인터뷰 진행하였음. Round 2 지원. 2학년 ",
     "admissionType": "Round 2"
@@ -46843,7 +48032,7 @@
     "sourceHash": "legacy-1065",
     "createdAt": "2005-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT Verbal 700 SAT Math 800 SAT Writing 680",
+      "testScore": "SAT Verbal 700\nSAT Math 800\nSAT Writing 680",
       "gpa": "Top 7%",
       "extracurriculars": [
         "Class government",
@@ -47196,7 +48385,7 @@
     "sourceHash": "legacy-24",
     "createdAt": "2003-02-15T00:00:00.000Z",
     "specs": {
-      "testScore": "SAT I Math 800 SAT I Critical Reading 730 SAT II Math 2C 800",
+      "testScore": "SAT I Math 800\nSAT I Critical Reading 730\nSAT II Math 2C 800",
       "gpa": "High School GPA 3.92 unweighted"
     },
     "review": "2 Personal Statement Essays that are used for all of the UC Universities. The application itself was pretty straightforward and simple. Honestly, I wasn't really considering going to Berkeley. It was actually a last minute decision when I found out I had received a scholarship. 버클리가 켐퍼스 방문 후 아주 좋다고 생각했어요.I was very close to enrolling at USC since it was clos",

@@ -124,6 +124,14 @@ export interface UniversityProfile {
   officialStats?: {
     acceptanceRate?: number;
     officialYieldRate?: number;
+    competitionRate?: number;
+    fillRate?: number;
+    susiRatio?: number;
+    jeongsiRatio?: number;
+    hakjongRatio?: number;
+    gyogwaRatio?: number;
+    suneungRatio?: number;
+    totalStudents?: number;
     applied?: number;
     admitted?: number;
     enrolled?: number;

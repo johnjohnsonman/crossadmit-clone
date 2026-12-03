@@ -1,5 +1,1024 @@
 [
   {
+    "id": "pub-adm-c95ab7f949c327bd",
+    "university": "맥길 대학교",
+    "universityEn": "McGill University",
+    "universitySlug": "mcgill",
+    "major": "of computational chemistry, and th",
+    "year": 2024,
+    "admissionType": "RD / Regular",
+    "status": "등록",
+    "createdAt": "2024-02-17T15:19:39.000Z",
+    "source": "web",
+    "username": "archive_c95ab7",
+    "alsoAdmitted": [
+      "컬럼비아 대학교",
+      "브리티시컬럼비아 대학교 (UBC)"
+    ],
+    "specialSkills": [],
+    "review": "2024 공개 입시 아카이브(r/CanadaUniversities) 복수합격 선택 기록",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-a3698e22cd456497",
+    "university": "브리티시컬럼비아 대학교 (UBC)",
+    "universityEn": "University of British Columbia",
+    "universitySlug": "ubc",
+    "major": "hustle and bustle.",
+    "year": 2025,
+    "admissionType": "RD / Regular",
+    "status": "등록",
+    "createdAt": "2025-02-17T04:27:16.000Z",
+    "source": "web",
+    "username": "archive_a3698e",
+    "alsoAdmitted": [
+      "워털루 대학교"
+    ],
+    "specialSkills": [],
+    "review": "It's that time of the year again, and I remember choosing my university all too well due to how extremely stressed I was about it. So I thought that I'd share my thoughts on my decision to go to UBC engineering over Waterloo mechatronics that I made last April. DM me if you have any more questions!",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-s-add08b8d530c54e5",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "there is no guarantee that I'll be",
+    "year": 2024,
+    "admissionType": "Transfer",
+    "status": "합격",
+    "createdAt": "2024-02-17T06:56:06.000Z",
+    "source": "web",
+    "username": "archive_add08b",
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1570"
+    },
+    "specialSkills": [],
+    "review": "Dilemma -- UChicago TED? Or Not? I'm seriously torn between TED'ing to UChicago or not. Can anyone give me some advice?",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-s-c2df779401510b0a",
+    "university": "미시간 대학교",
+    "universityEn": "University of Michigan",
+    "universitySlug": "umich",
+    "major": "CS and astrophysics",
+    "year": 2024,
+    "admissionType": "Transfer",
+    "status": "합격",
+    "createdAt": "2024-02-18T17:25:11.000Z",
+    "source": "web",
+    "username": "archive_c2df77",
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1500"
+    },
+    "gpa": {
+      "unweighted": "3.9"
+    },
+    "specialSkills": [
+      "🏆 $33,000 Aid/Grant"
+    ],
+    "review": "Generated $40,000 revenue for nonprofit and provided aid during COVID-20 (HS)",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-s-0796920ded44f7a3",
+    "university": "카네기멜론 대학교 (CMU)",
+    "universityEn": "Carnegie Mellon University",
+    "universitySlug": "cmu",
+    "major": "General / Undecided",
+    "year": 2024,
+    "admissionType": "Transfer",
+    "status": "합격",
+    "createdAt": "2024-11-12T04:06:51.000Z",
+    "source": "web",
+    "username": "archive_079692",
+    "gpa": {
+      "unweighted": "4.2 UW / 4.2 W"
+    },
+    "specialSkills": [],
+    "review": "Transfer Help Hi, I'm currently at a fairly prestigious school (public ivy, t-25 i think, etc.), but it really isn't what I'm looking for. For context, I was admitted to NYU and Carnegie Mellon (and am hoping to transfer in), but I'm really worried and stressed about the transfer process and could use any advice you have to offer. Some stats of mine: 3.85 gp",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-6ed14a2fbc3dd3be",
+    "university": "라이스 대학교",
+    "universityEn": "Rice University",
+    "universitySlug": "rice",
+    "major": "used them beautifully despite no f",
+    "year": 2025,
+    "admissionType": "Transfer",
+    "status": "등록",
+    "createdAt": "2025-02-28T14:40:59.000Z",
+    "source": "web",
+    "username": "archive_6ed14a",
+    "alsoAdmitted": [
+      "예일 대학교"
+    ],
+    "specialSkills": [],
+    "review": "Before ChatGPT, tricolons were certainly common rhetorical devices in college admissions essays. I observed that some good writers would use them without even being conscious of it (a student of mine who got into Yale’s Eli Whitney non-traditional undergraduate program used them beautifully despite no formal writing education). But ChatGPT loves them. In par",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-s-03bd7c3c6d5d87ba",
+    "university": "뉴욕 대학교 (NYU)",
+    "universityEn": "New York University",
+    "universitySlug": "nyu",
+    "major": "curriculum and specifically refere",
+    "year": 2025,
+    "admissionType": "Transfer",
+    "status": "합격",
+    "createdAt": "2025-11-23T04:11:57.000Z",
+    "source": "web",
+    "username": "archive_03bd7c",
+    "gpa": {
+      "unweighted": "3.92"
+    },
+    "specialSkills": [],
+    "review": "Food service job 6 months CNA School and License BLS provider Research volunteer for company related to people working in healthcare 9 months",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-467428a3924b1976",
+    "university": "노스웨스턴 대학교",
+    "universityEn": "Northwestern University",
+    "universitySlug": "northwestern",
+    "major": "Computer Science / Computer Engine",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2024-01-01T05:13:57.000Z",
+    "source": "web",
+    "username": "archive_467428",
+    "alsoAdmitted": [
+      "MIT",
+      "예일 대학교",
+      "컬럼비아 대학교",
+      "코넬 대학교",
+      "브라운 대학교",
+      "칼텍 (Caltech)",
+      "시카고 대학교",
+      "서던캘리포니아 대학교 (USC)",
+      "카네기멜론 대학교 (CMU)",
+      "듀크 대학교",
+      "뉴욕 대학교 (NYU)"
+    ],
+    "gpa": {
+      "ap": [
+        "16 APs"
+      ]
+    },
+    "specialSkills": [
+      "CS systems/HCI research internship, 2nd author on paper, accepted to top",
+      "Founded biggest-ever hackathon in my city (11, 12)",
+      "Independent systems software research, doubled as my science fair projec",
+      "CS club president (10, 11, 12)"
+    ],
+    "review": "Linked to a website with my web development/graphic design/animation portfolio, largely freelance work. Not going to stand on my soapbox and tell everyone I know the college admissions formula because I got accepted to exactly one school but I will say Do nottt let people drag you into doing ECs you don't want to do omfg. I disobeyed my parents like eighty times and refused to ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-0a43087715f47ceb",
+    "university": "스탠포드 대학교",
+    "universityEn": "Stanford University",
+    "universitySlug": "stanford",
+    "major": "I think I",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2024-01-05T05:49:33.000Z",
+    "source": "web",
+    "username": "archive_0a4308",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1410 · ACT 31"
+    },
+    "gpa": {
+      "ap": [
+        "10 APs"
+      ]
+    },
+    "specialSkills": [
+      "🏆 Full Ride",
+      "Intern at Circles Salt Lake for 9 months: Just spent time with the kids,",
+      "Concurrent volunteer in children’s program at Circles and chair of commu",
+      "NHS member since 10th grade: We meet like 3 times per year my school is ",
+      "Work at Subway (hell): Worked since I was 15 until almost 18 there. Wrot"
+    ],
+    "review": "I swear that I was not going to even try to do Questbridge because I saw the other people applying and some of them had internships with world banks, created corporations, led their teams to be national champions, etc and I just did volunteering and worked a shitty job and some other things but I am extremely glad I did because now I will leave this stupid state 😭😭😭. Honestl",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-f4b0cee3831614df",
+    "university": "펜실베이니아 대학교 (UPenn)",
+    "universityEn": "University of Pennsylvania",
+    "universitySlug": "upenn",
+    "major": "Economics/Finance",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2024-01-09T23:42:53.000Z",
+    "source": "web",
+    "username": "archive_f4b0ce",
+    "alsoAdmitted": [
+      "스탠포드 대학교",
+      "프린스턴 대학교",
+      "컬럼비아 대학교",
+      "코넬 대학교",
+      "다트머스 대학교",
+      "듀크 대학교",
+      "워싱턴 대학교 (UW)"
+    ],
+    "gpa": {
+      "ap": [
+        "23 APs"
+      ]
+    },
+    "specialSkills": [
+      "🏆 $20,000 Aid/Grant"
+    ],
+    "review": "The college application process was definitely a wild journey, but I learned a lot from it and am grateful for the schools I got accepted into. As a first-generation immigrant with parents who attended college outside of the states, it was really difficult navigating the common app, FAFSA, recommendation, and general college admissions space. Moving forward, my goal is to help ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-f07c127335f05d96",
+    "university": "노스웨스턴 대학교",
+    "universityEn": "Northwestern University",
+    "universitySlug": "northwestern",
+    "major": "2023-2025: Management Information ",
+    "year": 2026,
+    "admissionType": "RD / Regular",
+    "status": "등록",
+    "createdAt": "2026-01-15T21:34:57.000Z",
+    "source": "web",
+    "username": "archive_f07c12",
+    "alsoAdmitted": [
+      "뉴욕 대학교 (NYU)"
+    ],
+    "testScores": {
+      "type": "Test-Optional",
+      "score": "Test-Optional"
+    },
+    "gpa": {
+      "unweighted": "2.420"
+    },
+    "specialSkills": [
+      "🏆 Full Ride",
+      "2019 Presidents List (Southern New Hampshire University)",
+      "2023 Multicultural Business Scholar of the Year (University of Arizona)",
+      "2025 Deans List (Arizona State University)",
+      "Aerial Achievement Medal (US Air Force)"
+    ],
+    "review": "\\ Income Bracket: 40K (Low Income, I have the Max Pell Grant Allowance (My FAFSA SAI was -1500 haha). Thankfully, I use the GI Bill to fund my education (Full-Ride Scholarship)",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-7664154a359fe726",
+    "university": "UCLA",
+    "universityEn": "UCLA",
+    "universitySlug": "ucla",
+    "major": "Political Science, History",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2024-01-14T13:55:06.000Z",
+    "source": "web",
+    "username": "archive_766415",
+    "alsoAdmitted": [
+      "프린스턴 대학교",
+      "서던캘리포니아 대학교 (USC)",
+      "뉴욕 대학교 (NYU)",
+      "UC 샌디에이고"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "specialSkills": [
+      "🏆 Full Ride"
+    ],
+    "review": "From last year. Some more info about my school: I come from a pretty different school (basically a normal public school in Japan except it's private) where it's near impossible to have a perfect GPA (80% of our grades are decided by tests, and the average of most classes is around 60\\ 80%) and the fact that those tests are catered to students who are going to take entrance exam",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-1b0ad1fa8de9638b",
+    "university": "조지아 공과대학교",
+    "universityEn": "Georgia Tech",
+    "universitySlug": "gatech",
+    "major": "Math, CS",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2024-01-21T19:46:44.000Z",
+    "source": "web",
+    "username": "archive_1b0ad1",
+    "alsoAdmitted": [
+      "일리노이 대학교 (UIUC)",
+      "옥스퍼드 대학교",
+      "임페리얼 칼리지 런던"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35 · TOEFL 118"
+    },
+    "specialSkills": [],
+    "review": "\\ 2 Research project at local Univ, huge time commitment",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-fb427f44e771dd83",
+    "university": "코넬 대학교",
+    "universityEn": "Cornell University",
+    "universitySlug": "cornell",
+    "major": "Electrical & Computer Engineering",
+    "year": 2026,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2026-01-25T15:02:06.000Z",
+    "source": "web",
+    "username": "archive_fb427f",
+    "alsoAdmitted": [
+      "미시간 대학교",
+      "조지아 공과대학교",
+      "일리노이 대학교 (UIUC)"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1550"
+    },
+    "gpa": {
+      "ap": [
+        "10 APs"
+      ]
+    },
+    "specialSkills": [],
+    "review": "lots of very meh extracurriculars like matsci research, some of ur avg leadership roles, an internship, volunteering/tutoring, instagram acc, etc. u get the gist (u probably don't but 💀)",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-360945b430d90784",
+    "university": "하버드 대학교",
+    "universityEn": "Harvard University",
+    "universitySlug": "harvard",
+    "major": "Econ + Finance",
+    "year": 2026,
+    "admissionType": "EA / RD",
+    "status": "등록",
+    "createdAt": "2026-01-27T00:02:56.000Z",
+    "source": "web",
+    "username": "archive_360945",
+    "alsoAdmitted": [
+      "MIT",
+      "미시간 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "specialSkills": [
+      "Founder of a niche interest non-profit, raised mutliple thousands, 21 ch",
+      "Officer same niche interest podcast, featured on some articles impacted ",
+      "Founder startup same niche interest and partnered with like 10 big colle",
+      "Research at an Ivy (not harvard) not published even though probably goin"
+    ],
+    "review": "1. Founder of a niche interest non-profit, raised mutliple thousands, 21 chapterds and partnered with big organizations and even features in big news articles and interviews. Lowk I am still applying to Yale and Princeton so if you wanna start an iniative in ur area lmk lol Ill mentor.",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-0d2d6dc5b1a74db4",
+    "university": "듀크 대학교",
+    "universityEn": "Duke University",
+    "universitySlug": "duke",
+    "major": "Computer Science",
+    "year": 2026,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2026-01-31T00:53:20.000Z",
+    "source": "web",
+    "username": "archive_0d2d6d",
+    "alsoAdmitted": [
+      "서던캘리포니아 대학교 (USC)"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1520"
+    },
+    "specialSkills": [
+      "Internship at usc about linguistics",
+      "Internship at upenn wharton about business",
+      "Internship at umd about cryptography",
+      "Internship at startup about antibiotics"
+    ],
+    "review": "i left my ea apps after duke bc they were taking a really really long time w/ aid durham city here i come (here i come, here i come, here i come...)",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-1d014cc9e37751c8",
+    "university": "일리노이 대학교 (UIUC)",
+    "universityEn": "UIUC",
+    "universitySlug": "uiuc",
+    "major": "CS, CS & Math",
+    "year": 2026,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2026-01-31T05:12:12.000Z",
+    "source": "web",
+    "username": "archive_1d014c",
+    "alsoAdmitted": [
+      "퍼듀 대학교"
+    ],
+    "gpa": {
+      "unweighted": "3.75 UW"
+    },
+    "specialSkills": [
+      "Debate - captain, mentorship lead: went to a few dozen tournaments, help",
+      "cs club - small club, built a few projects like a club catalog for stude",
+      "robotics - dropped this senior year. frc worlds. kind of bummed so i jus",
+      "mock trial"
+    ],
+    "review": "Probably going to commit to UIUC but I anticipate I'll probably get into berkeley due to bay area feeder advantage (and i applied L&S, not CS) so I'd have to compare the two and consider the misery of keeping my grades up for internal transferring into CS if i'm interested.",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-bbe47d9b3ec28150",
+    "university": "하버드 대학교",
+    "universityEn": "Harvard University",
+    "universitySlug": "harvard",
+    "major": "Economics",
+    "year": 2026,
+    "admissionType": "EA / RD",
+    "status": "등록",
+    "createdAt": "2026-01-31T13:35:20.000Z",
+    "source": "web",
+    "username": "archive_bbe47d",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)"
+    ],
+    "gpa": {
+      "ap": [
+        "12 APs"
+      ]
+    },
+    "specialSkills": [],
+    "review": "2026 공개 입시 아카이브(r/collegeresults) 복수합격 선택 기록",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-2024e6aeb7af869a",
+    "university": "퍼듀 대학교",
+    "universityEn": "Purdue University",
+    "universitySlug": "purdue",
+    "major": "Engineering",
+    "year": 2026,
+    "admissionType": "RD / Regular",
+    "status": "등록",
+    "createdAt": "2026-01-31T21:45:07.000Z",
+    "source": "web",
+    "username": "archive_2024e6",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1550"
+    },
+    "gpa": {
+      "unweighted": "3.69 UW",
+      "ap": [
+        "9 APs"
+      ]
+    },
+    "specialSkills": [
+      "🏆 $200k Aid/Grant"
+    ],
+    "review": "GPA 3.69 UW · SAT 1550 · $200k Aid/Grant",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-0eda6fc330f768ad",
+    "university": "일리노이 대학교 (UIUC)",
+    "universityEn": "UIUC",
+    "universitySlug": "uiuc",
+    "major": "Computer Engineering",
+    "year": 2024,
+    "admissionType": "RD / Regular",
+    "status": "등록",
+    "createdAt": "2024-01-29T01:50:34.000Z",
+    "source": "web",
+    "username": "archive_0eda6f",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1510"
+    },
+    "gpa": {
+      "ap": [
+        "10 APs"
+      ]
+    },
+    "specialSkills": [],
+    "review": "UIUC was a massive deal for me, as with my stats and the competitiveness of my school, I didn't think I'd get in for something as competitive as Computer Engineering, but here I am! Most of the schools I applied to were Regular Decision (16/23 in total), but I'm probably gonna end up going to UIUC just because its in-state and their CE program is so fucking good. Back when I he",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-21fc226511b2e6ce",
+    "university": "스탠포드 대학교",
+    "universityEn": "Stanford University",
+    "universitySlug": "stanford",
+    "major": "Finance/Econ. Probably will double",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2024-01-29T03:37:56.000Z",
+    "source": "web",
+    "username": "archive_21fc22",
+    "alsoAdmitted": [
+      "시카고 대학교",
+      "서던캘리포니아 대학교 (USC)",
+      "미시간 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 34"
+    },
+    "gpa": {
+      "ap": [
+        "6 APs"
+      ]
+    },
+    "specialSkills": [
+      "All Star Cheer (14 yrs, captain of 3 of my teams, 3 days a week/2.5 hour",
+      "Varsity Soccer (3 yrs, academic all state, 1st team all region, 2 hours ",
+      "Junior Symphony Orchestra (7 yrs, hour once a week, concertmaster and ha",
+      "DECA (4 yrs, did it because I was encouraged to after mentioning I was i"
+    ],
+    "review": "As you can see I loved applying this season and happy I got denied so I didn’t max out FAFSA. My GPA dropped in the muck from a 4.0 during my sophomore year due to my mom having a brain hemorrhage. I nearly failed the entire year and was involuntarily committed in the psych ward for a month. I did credit recovery during that summer and got 4.0s/4.81w junior and this last semest",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-8d6ac20e7648efe3",
+    "university": "퍼듀 대학교",
+    "universityEn": "Purdue University",
+    "universitySlug": "purdue",
+    "major": "needs reassurance about college de",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2024-02-02T22:59:09.000Z",
+    "source": "web",
+    "username": "archive_8d6ac2",
+    "alsoAdmitted": [
+      "일리노이 대학교 (UIUC)"
+    ],
+    "gpa": {
+      "ap": [
+        "7 APs"
+      ]
+    },
+    "specialSkills": [
+      "Club where I introduce non-freshmen to the school",
+      "Hoosier Boys State",
+      "Cashier at a local grocery store",
+      "Club where I introduce new freshmen to the school"
+    ],
+    "review": "2024 공개 입시 아카이브(r/collegeresults) 복수합격 선택 기록",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-908144be7aca81b8",
+    "university": "카네기멜론 대학교 (CMU)",
+    "universityEn": "Carnegie Mellon University",
+    "universitySlug": "cmu",
+    "major": "Data Science or Information Scienc",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2024-02-03T01:15:14.000Z",
+    "source": "web",
+    "username": "archive_908144",
+    "alsoAdmitted": [
+      "UC 버클리",
+      "UCLA",
+      "노스웨스턴 대학교",
+      "존스홉킨스 대학교",
+      "UC 샌디에이고",
+      "일리노이 대학교 (UIUC)"
+    ],
+    "testScores": {
+      "type": "Test-Optional",
+      "score": "Test-Optional"
+    },
+    "gpa": {
+      "ap": [
+        "8 APs"
+      ]
+    },
+    "specialSkills": [
+      "Robotics: Pit programmer, treasurer and media lead. I mentor incoming st",
+      "Research at local uni: machine learning, identified over 750+ issues in ",
+      "Database Developer: interned at small company to create a database for m",
+      "Science Olympiad: Treasuer and State Advisor organize events and communi"
+    ],
+    "review": "Extracurriculars: 1. Robotics: Pit programmer, treasurer and media lead. I mentor incoming students, run the website/social medias, funds etc. wrote over 2000+ lines of code",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-18e6f1e5adaa057a",
+    "university": "스탠포드 대학교",
+    "universityEn": "Stanford University",
+    "universitySlug": "stanford",
+    "major": "Public Policy Analysis or Politica",
+    "year": 2026,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2026-02-02T03:38:52.000Z",
+    "source": "web",
+    "username": "archive_18e6f1",
+    "alsoAdmitted": [
+      "조지아 공과대학교"
+    ],
+    "gpa": {
+      "unweighted": "4.91 UW"
+    },
+    "specialSkills": [
+      "🏆 Full Ride",
+      "Speech and Debate/Book Club - had a leadership position, a ton of region",
+      "School Ambassadors - 9-12, VP + other previous leadership role, planned ",
+      "Ambassador for global literacy nonprofit/ fellow for human rights nonpro",
+      "Intern for a different literacy nonprofit - did social media work and gr"
+    ],
+    "review": "I don’t think anything in my app is too crazy, but I tried to represent all aspects of myself (especially my interdisciplinary interests) in my essays. I decided to apply to GT like 3 hours before the EA deadline (I’ve never had to do research for a school that fast) so I don’t know why they let me in, but I’m grateful. The Morehead-Cain nom also felt like it came out of nowher",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-e6024e879be94264",
+    "university": "MIT",
+    "universityEn": "MIT",
+    "universitySlug": "mit",
+    "major": "General / Undecided",
+    "year": 2026,
+    "admissionType": "EA / RD",
+    "status": "등록",
+    "createdAt": "2026-02-03T03:27:48.000Z",
+    "source": "web",
+    "username": "archive_e6024e",
+    "alsoAdmitted": [
+      "조지아 공과대학교"
+    ],
+    "specialSkills": [],
+    "review": "2026 공개 입시 아카이브(r/collegeresults) 복수합격 선택 기록",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-27530b96aba527d2",
+    "university": "일리노이 대학교 (UIUC)",
+    "universityEn": "UIUC",
+    "universitySlug": "uiuc",
+    "major": "Economics",
+    "year": 2024,
+    "admissionType": "EA / RD",
+    "status": "등록",
+    "createdAt": "2024-02-03T20:53:31.000Z",
+    "source": "web",
+    "username": "archive_27530b",
+    "alsoAdmitted": [
+      "펜실베이니아 대학교 (UPenn)"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 35"
+    },
+    "gpa": {
+      "unweighted": "4.46/4.0"
+    },
+    "specialSkills": [],
+    "review": "GPA 4.46/4.0 · ACT 35",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-b001b3a0a9b2b247",
+    "university": "일리노이 대학교 (UIUC)",
+    "universityEn": "UIUC",
+    "universitySlug": "uiuc",
+    "major": "Computer Science",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2024-02-04T00:08:10.000Z",
+    "source": "web",
+    "username": "archive_b001b3",
+    "alsoAdmitted": [
+      "퍼듀 대학교"
+    ],
+    "specialSkills": [],
+    "review": "I’m kinda disappointed with the results. I don’t want to sound like I’m ungrateful or anything because I’m really not, but idk, maybe I expected more? A lot of stuff went wrong IMO with me getting second choice with UIUC, rejected from GTech(i was really hoping for this one), and getting the oakland campus for Northeastern. I can’t help but think that this isn’t setting a good ",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-6c37c38ce617fe4d",
+    "university": "케임브리지 대학교",
+    "universityEn": "University of Cambridge",
+    "universitySlug": "cambridge",
+    "major": "Computer Engineering/Electrical an",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2024-02-04T17:19:02.000Z",
+    "source": "web",
+    "username": "archive_6c37c3",
+    "alsoAdmitted": [
+      "일리노이 대학교 (UIUC)",
+      "퍼듀 대학교"
+    ],
+    "testScores": {
+      "type": "ACT",
+      "score": "ACT 36"
+    },
+    "gpa": {
+      "ap": [
+        "IB Diploma"
+      ]
+    },
+    "specialSkills": [],
+    "review": "I'm glad I got deferred from CMU - tbh after having more time to think, it wasn't a great fit for me and it wasn't a smart decision to apply ED. Super excited to go to Cambridge as the course and culture are a great fit for me and it offers unique advantages that universities in the US do not have. I did apply to a few RD schools but I'll be withdrawing those apps soon.",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-s-2fe4fe19172df235",
+    "university": "퍼듀 대학교",
+    "universityEn": "Purdue University",
+    "universitySlug": "purdue",
+    "major": "Computer Science",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "합격",
+    "createdAt": "2024-02-10T05:38:31.000Z",
+    "source": "web",
+    "username": "archive_2fe4fe",
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1510"
+    },
+    "specialSkills": [],
+    "review": "Coursework: School does not offer honor programs, AP classes, or anything actually (lmao). Everyone studies the same things. Non feeder school.",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-s-d661d4f192d3f085",
+    "university": "UC 버클리",
+    "universityEn": "UC Berkeley",
+    "universitySlug": "uc-berkeley",
+    "major": "CS",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "합격",
+    "createdAt": "2024-02-10T08:52:44.000Z",
+    "source": "web",
+    "username": "archive_d661d4",
+    "testScores": {
+      "type": "Test-Optional",
+      "score": "Test-Optional"
+    },
+    "gpa": {
+      "unweighted": "4.76"
+    },
+    "specialSkills": [
+      "🏆 $70k Aid/Grant",
+      "Coding Club, President - Mentor 25 students regarding programming projec",
+      "MESA Club, Vice-president - Competitions in the fields of math, engineer",
+      "Event organizer of fundraiser that raised $4k+",
+      "Pre-college data science summer program at a local private university (n"
+    ],
+    "review": "My high school did not offer any Physics or Computer Science IB classes. If given the opportunity, I would have definitely taken them as they align with my aspirations in life.",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-s-547bea3ecc9827b4",
+    "university": "프린스턴 대학교",
+    "universityEn": "Princeton University",
+    "universitySlug": "princeton",
+    "major": "Comparative Literature",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "합격",
+    "createdAt": "2024-02-15T23:45:08.000Z",
+    "source": "web",
+    "username": "archive_547bea",
+    "testScores": {
+      "type": "Test-Optional",
+      "score": "Test-Optional"
+    },
+    "specialSkills": [],
+    "review": "Income Bracket: Full Scholarship + Room & Board",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-0fe47973c8dade02",
+    "university": "스탠포드 대학교",
+    "universityEn": "Stanford University",
+    "universitySlug": "stanford",
+    "major": "kinda clickbate title, but i serio",
+    "year": 2024,
+    "admissionType": "RD / Regular",
+    "status": "등록",
+    "createdAt": "2024-02-17T06:09:44.000Z",
+    "source": "web",
+    "username": "archive_0fe479",
+    "alsoAdmitted": [
+      "UC 버클리"
+    ],
+    "testScores": {
+      "type": "Test-Optional",
+      "score": "Test-Optional"
+    },
+    "specialSkills": [
+      "Part-time job since sophomore year that I use to help pay family essenti",
+      "Berkeley National Laboratory Student Intern (worked with genome metadata",
+      "UCSB Summer Research Academies (received a scholarship to attend and did",
+      "Peers (this is a student run program at my school who helps mediate conf"
+    ],
+    "review": "OMG? I honestly didn’t think I was only going to get in…..but yeah I’m just? WOAH LIKE this would’ve never happened if I did successfully attempt before any of this..like that’s just been a thought I had since I got accepted! I will be committing if Stanford ultimately rejects me :D",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-856f9a5382629528",
+    "university": "보스턴 대학교",
+    "universityEn": "Boston University",
+    "universitySlug": "bu",
+    "major": "Political Science, Pre-Law",
+    "year": 2024,
+    "admissionType": "ED / RD",
+    "status": "등록",
+    "createdAt": "2024-02-18T07:25:45.000Z",
+    "source": "web",
+    "username": "archive_856f9a",
+    "alsoAdmitted": [
+      "컬럼비아 대학교"
+    ],
+    "testScores": {
+      "type": "Test-Optional",
+      "score": "Test-Optional"
+    },
+    "specialSkills": [
+      "Yearbook since freshman year, Editor during Junior & Senior year",
+      "Speech & Debate; didn't advance to any state competitions but won multip",
+      "UIL (University Interscholastic League) Academics Vice President",
+      "Student World Affairs Council Vice-president ; participated in Model UN"
+    ],
+    "review": "I think the biggest factor in all this was my location. Specifically, my school has a lot of unmotivated students that generally don't try; even top ranked kids don't shoot too far and land somewhere local/easy to get into with Texas' automatic acceptance law (think A&M, amazing school that is also rural and doesn't require getting out of comfort zone).",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-a2b59de4acae2a0b",
+    "university": "시카고 대학교",
+    "universityEn": "University of Chicago",
+    "universitySlug": "uchicago",
+    "major": "Physics",
+    "year": 2024,
+    "admissionType": "EA / RD",
+    "status": "등록",
+    "createdAt": "2024-02-29T01:32:19.000Z",
+    "source": "web",
+    "username": "archive_a2b59d",
+    "alsoAdmitted": [
+      "미시간 대학교",
+      "조지아 공과대학교"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1560"
+    },
+    "gpa": {
+      "unweighted": "4.0 UW",
+      "ap": [
+        "9 APs"
+      ]
+    },
+    "specialSkills": [
+      "New York Times Student Editorial Contest Finalist (top 152 out of 12,500",
+      "Science Olympiad National Tournament event placements (ranging from 5th-",
+      "3rd in category at regional science fair",
+      "National Merit Semifinalist"
+    ],
+    "review": "Princeton summer research internship (MechE) - coauthor on publication Science Fair Project (engineering) Research Assistant at T100 state school (ChemE) - coauthor on patent Math Club Founder + President Science Olympiad Captain Club Soccer Captain Varsity Soccer Gymming Hobby Volunteer reading tutor with local nonprofit Weeklong STEM summer camp",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-35702a738ae6b56b",
+    "university": "코넬 대학교",
+    "universityEn": "Cornell University",
+    "universitySlug": "cornell",
+    "major": "CS, Stats",
+    "year": 2026,
+    "admissionType": "RD / Regular",
+    "status": "등록",
+    "createdAt": "2026-12-02T05:11:07.000Z",
+    "source": "web",
+    "username": "archive_35702a",
+    "alsoAdmitted": [
+      "뉴욕 대학교 (NYU)"
+    ],
+    "testScores": {
+      "type": "SAT",
+      "score": "SAT 1500"
+    },
+    "gpa": {
+      "ap": [
+        "5 APs"
+      ]
+    },
+    "specialSkills": [
+      "🏆 Full Ride"
+    ],
+    "review": "\\ 3. I did student research with local professors",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-719811a748f0214a",
+    "university": "버지니아 대학교",
+    "universityEn": "University of Virginia",
+    "universitySlug": "uva",
+    "major": "MBA",
+    "year": 2026,
+    "admissionType": "MBA",
+    "status": "등록",
+    "createdAt": "2026-06-18T13:13:38.000Z",
+    "source": "web",
+    "username": "archive_719811",
+    "alsoAdmitted": [
+      "예일 대학교",
+      "다트머스 대학교"
+    ],
+    "specialSkills": [],
+    "review": "Help Me Decide: Darden vs Tuck vs Yale SOM (Full GI Bill + Yellow Ribbon, Consulting or General Management) Looking for advice from current students, alumni, recruiters, and anyone who has gone through a similar decision.",
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "id": "pub-adm-28654c18f681c848",
+    "university": "케임브리지 대학교",
+    "universityEn": "University of Cambridge",
+    "universitySlug": "cambridge",
+    "major": "MBA",
+    "year": 2026,
+    "admissionType": "MBA",
+    "status": "등록",
+    "createdAt": "2026-06-22T07:04:32.000Z",
+    "source": "web",
+    "username": "archive_28654c",
+    "alsoAdmitted": [
+      "예일 대학교",
+      "UC 버클리",
+      "듀크 대학교"
+    ],
+    "specialSkills": [],
+    "review": "2026 공개 입시 아카이브(r/MBA) 복수합격 선택 기록",
+    "likes": 0,
+    "comments": []
+  },
+  {
     "id": "pub-kr-adm-527b6bcd498dc909",
     "university": "성균관대학교",
     "universityEn": "Sungkyunkwan University",

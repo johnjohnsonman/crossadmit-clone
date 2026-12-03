@@ -755,8 +755,9 @@ async function main() {
     : [];
 
   const springDeep = process.argv.includes("--spring-deep");
+  const wave2 = process.argv.includes("--wave2");
   const mega = process.argv.includes("--mega");
-  const backfill = springDeep || mega || process.argv.includes("--backfill");
+  const backfill = springDeep || wave2 || mega || process.argv.includes("--backfill");
   const refresh = process.argv.includes("--refresh");
 
   const baseCa = refresh ? existingCa.filter((e) => e.source !== "public-archive") : existingCa;
@@ -772,7 +773,18 @@ async function main() {
   const rawPosts: RawPost[] = [];
 
   // Time windows covering 2019–2026
-  const windows: Array<{ label: string; after: number; before: number }> = springDeep
+  const windows: Array<{ label: string; after: number; before: number }> = wave2
+    ? [
+        { label: "2026 H2", after: Date.UTC(2026, 5, 1) / 1000, before: Date.UTC(2026, 11, 31) / 1000 },
+        { label: "2026 Winter ED/EA", after: Date.UTC(2025, 11, 1) / 1000, before: Date.UTC(2026, 2, 1) / 1000 },
+        { label: "2025 H2", after: Date.UTC(2025, 5, 1) / 1000, before: Date.UTC(2025, 11, 1) / 1000 },
+        { label: "2025 Winter ED/EA", after: Date.UTC(2024, 11, 1) / 1000, before: Date.UTC(2025, 2, 1) / 1000 },
+        { label: "2024 H2", after: Date.UTC(2024, 5, 1) / 1000, before: Date.UTC(2024, 11, 1) / 1000 },
+        { label: "2024 Winter ED/EA", after: Date.UTC(2023, 11, 1) / 1000, before: Date.UTC(2024, 2, 1) / 1000 },
+        { label: "2023 H2", after: Date.UTC(2023, 5, 1) / 1000, before: Date.UTC(2023, 11, 1) / 1000 },
+        { label: "2022 H2", after: Date.UTC(2022, 5, 1) / 1000, before: Date.UTC(2022, 11, 31) / 1000 },
+      ]
+    : springDeep
     ? [
         { label: "2026 Spring Peak", after: Date.UTC(2026, 2, 1) / 1000, before: Date.UTC(2026, 5, 30) / 1000 },
         { label: "2025 Spring Peak", after: Date.UTC(2025, 2, 1) / 1000, before: Date.UTC(2025, 5, 30) / 1000 },
@@ -804,7 +816,25 @@ async function main() {
         ]
       : [{ label: "Latest", after: Date.UTC(2025, 6, 1) / 1000, before: Date.UTC(2026, 11, 31) / 1000 }];
 
-  const subreddits = springDeep
+  const subreddits = wave2
+    ? [
+        { name: "collegeresults", pagesPerWindow: 6, maxWindows: 8 },
+        { name: "TransferToTop25", pagesPerWindow: 4, maxWindows: 7 },
+        { name: "CollegeTransfer", pagesPerWindow: 3, maxWindows: 6 },
+        { name: "TransferStudents", pagesPerWindow: 3, maxWindows: 6 },
+        { name: "gradadmissions", pagesPerWindow: 4, maxWindows: 7 },
+        { name: "UniUK", pagesPerWindow: 4, maxWindows: 7 },
+        { name: "6thForm", pagesPerWindow: 4, maxWindows: 7 },
+        { name: "CanadaUniversities", pagesPerWindow: 4, maxWindows: 7 },
+        { name: "OntarioUniversities", pagesPerWindow: 4, maxWindows: 7 },
+        { name: "SGExams", pagesPerWindow: 3, maxWindows: 6 },
+        { name: "StudyInKorea", pagesPerWindow: 4, maxWindows: 8 },
+        { name: "ApplyingToCollege", pagesPerWindow: 4, maxWindows: 6 },
+        { name: "MBA", pagesPerWindow: 4, maxWindows: 7 },
+        { name: "lawschooladmissions", pagesPerWindow: 4, maxWindows: 7 },
+        { name: "premed", pagesPerWindow: 3, maxWindows: 6 },
+      ]
+    : springDeep
     ? [
         { name: "collegeresults", pagesPerWindow: 12, maxWindows: 7 },
         { name: "TransferToTop25", pagesPerWindow: 6, maxWindows: 6 },

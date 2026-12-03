@@ -450,7 +450,23 @@
       }
     ],
     "logoUrl": "/logos/snu.png",
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/SeoulNatlUnivMainGateAtNight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/SeoulNatlUnivMainGateAtNight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "officialStats": {
+      "year": 2026,
+      "applied": 24637,
+      "admitted": 3779,
+      "enrolled": 3779,
+      "acceptanceRate": 15.3,
+      "competitionRate": 6.5,
+      "fillRate": 99.7,
+      "susiRatio": 57.7,
+      "jeongsiRatio": 42.3,
+      "hakjongRatio": 53.35,
+      "gyogwaRatio": 15.14,
+      "suneungRatio": 13.49,
+      "totalStudents": 17279,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "yonsei",
@@ -912,7 +928,23 @@
       }
     ],
     "logoUrl": "/logos/yonsei.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Yonsei-university-main-building.jpg/960px-Yonsei-university-main-building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Yonsei-university-main-building.jpg/960px-Yonsei-university-main-building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 45445,
+      "admitted": 4487,
+      "enrolled": 4492,
+      "acceptanceRate": 9.9,
+      "competitionRate": 10.9,
+      "fillRate": 99.8,
+      "susiRatio": 53.1,
+      "jeongsiRatio": 46.9,
+      "hakjongRatio": 61.34,
+      "gyogwaRatio": 8.87,
+      "suneungRatio": 10.3,
+      "totalStudents": 21005,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "korea",
@@ -1374,7 +1406,23 @@
       }
     ],
     "logoUrl": "/logos/korea.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Korean_art-Donggwoldo-Changdeokgung_and_Changgyeonggung-Dong-A_University-01.jpg/960px-Korean_art-Donggwoldo-Changdeokgung_and_Changgyeonggung-Dong-A_University-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Korean_art-Donggwoldo-Changdeokgung_and_Changgyeonggung-Dong-A_University-01.jpg/960px-Korean_art-Donggwoldo-Changdeokgung_and_Changgyeonggung-Dong-A_University-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 66752,
+      "admitted": 5360,
+      "enrolled": 5331,
+      "acceptanceRate": 8,
+      "competitionRate": 14.6,
+      "fillRate": 99.6,
+      "susiRatio": 55.8,
+      "jeongsiRatio": 44.2,
+      "hakjongRatio": 64.91,
+      "gyogwaRatio": 7.91,
+      "suneungRatio": 11.48,
+      "totalStudents": 21772,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "kaist",
@@ -1782,7 +1830,23 @@
       }
     ],
     "logoUrl": "/logos/kaist.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Gungdong_Fire_house_%EA%B6%81%EB%8F%99119%EC%95%88%EC%A0%84%EC%84%BC%ED%84%B0.jpg/960px-Gungdong_Fire_house_%EA%B6%81%EB%8F%99119%EC%95%88%EC%A0%84%EC%84%BC%ED%84%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Gungdong_Fire_house_%EA%B6%81%EB%8F%99119%EC%95%88%EC%A0%84%EC%84%BC%ED%84%B0.jpg/960px-Gungdong_Fire_house_%EA%B6%81%EB%8F%99119%EC%95%88%EC%A0%84%EC%84%BC%ED%84%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 8498,
+      "admitted": 975,
+      "enrolled": 850,
+      "acceptanceRate": 10,
+      "competitionRate": 10.5,
+      "fillRate": 99.9,
+      "susiRatio": 98.6,
+      "jeongsiRatio": 1.4,
+      "hakjongRatio": 20,
+      "gyogwaRatio": 52.82,
+      "suneungRatio": 7.06,
+      "totalStudents": 4008,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "postech",
@@ -2151,7 +2215,23 @@
       }
     ],
     "logoUrl": "/logos/postech.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/POSTECH_plaza.jpg/960px-POSTECH_plaza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/POSTECH_plaza.jpg/960px-POSTECH_plaza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 3553,
+      "admitted": 366,
+      "enrolled": 366,
+      "acceptanceRate": 10.3,
+      "competitionRate": 9.4,
+      "fillRate": 100,
+      "susiRatio": 100,
+      "jeongsiRatio": 0,
+      "hakjongRatio": 41.53,
+      "gyogwaRatio": 36.07,
+      "suneungRatio": 12.02,
+      "totalStudents": 1477,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "skku",
@@ -2543,7 +2623,23 @@
       }
     ],
     "logoUrl": "/logos/skku.png",
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Sungkyunkwan_campus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Sungkyunkwan_campus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "officialStats": {
+      "year": 2026,
+      "applied": 92539,
+      "admitted": 4772,
+      "enrolled": 4740,
+      "acceptanceRate": 5.1,
+      "competitionRate": 22.8,
+      "fillRate": 99.4,
+      "susiRatio": 57.5,
+      "jeongsiRatio": 42.5,
+      "hakjongRatio": 54.01,
+      "gyogwaRatio": 13.99,
+      "suneungRatio": 11.67,
+      "totalStudents": 19612,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "sogang",
@@ -2925,7 +3021,23 @@
       }
     ],
     "logoUrl": "/logos/sogang.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Administration_Building_at_Sogang_University%2C_Seoul.jpg/960px-Administration_Building_at_Sogang_University%2C_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Administration_Building_at_Sogang_University%2C_Seoul.jpg/960px-Administration_Building_at_Sogang_University%2C_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 38073,
+      "admitted": 2157,
+      "enrolled": 2128,
+      "acceptanceRate": 5.6,
+      "competitionRate": 21.2,
+      "fillRate": 98.5,
+      "susiRatio": 59.6,
+      "jeongsiRatio": 40.4,
+      "hakjongRatio": 57.71,
+      "gyogwaRatio": 10.9,
+      "suneungRatio": 10.48,
+      "totalStudents": 8429,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "hanyang",
@@ -3312,7 +3424,23 @@
       }
     ],
     "logoUrl": "/logos/hanyang.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Building_Pillars_at_Hanyang_Campus_%28ERICA%29.jpg/960px-Building_Pillars_at_Hanyang_Campus_%28ERICA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Building_Pillars_at_Hanyang_Campus_%28ERICA%29.jpg/960px-Building_Pillars_at_Hanyang_Campus_%28ERICA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 72363,
+      "admitted": 3823,
+      "enrolled": 3789,
+      "acceptanceRate": 5.2,
+      "competitionRate": 21.7,
+      "fillRate": 99.1,
+      "susiRatio": 54.4,
+      "jeongsiRatio": 45.6,
+      "hakjongRatio": 55.23,
+      "gyogwaRatio": 11.59,
+      "suneungRatio": 13.2,
+      "totalStudents": 16432,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "catholic-med",
@@ -3595,7 +3723,23 @@
       }
     ],
     "logoUrl": "/logos/catholic-med.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%84%9C%EC%9A%B8%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90.jpg/960px-%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%84%9C%EC%9A%B8%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%84%9C%EC%9A%B8%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90.jpg/960px-%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%84%9C%EC%9A%B8%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 25270,
+      "admitted": 1933,
+      "enrolled": 1903,
+      "acceptanceRate": 7.5,
+      "competitionRate": 14.7,
+      "fillRate": 100,
+      "susiRatio": 66.1,
+      "jeongsiRatio": 33.9,
+      "hakjongRatio": 77.19,
+      "gyogwaRatio": 6.36,
+      "suneungRatio": 3.26,
+      "totalStudents": 7843,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "ulsan-med",
@@ -3902,7 +4046,23 @@
         "createdAt": "2026-11-26"
       }
     ],
-    "logoUrl": "/logos/ulsan-med.jpg"
+    "logoUrl": "/logos/ulsan-med.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 13736,
+      "admitted": 2585,
+      "enrolled": 2516,
+      "acceptanceRate": 18.3,
+      "competitionRate": 5.5,
+      "fillRate": 99.9,
+      "susiRatio": 83,
+      "jeongsiRatio": 17,
+      "hakjongRatio": 90.86,
+      "gyogwaRatio": 1.47,
+      "suneungRatio": 0.99,
+      "totalStudents": 10606,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "cau",
@@ -4289,7 +4449,23 @@
       }
     ],
     "logoUrl": "/logos/cau.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Chung-ang_Univ.Ansung_main_building.jpg/960px-Chung-ang_Univ.Ansung_main_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Chung-ang_Univ.Ansung_main_building.jpg/960px-Chung-ang_Univ.Ansung_main_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 79680,
+      "admitted": 4217,
+      "enrolled": 4200,
+      "acceptanceRate": 5.3,
+      "competitionRate": 22.2,
+      "fillRate": 99.5,
+      "susiRatio": 55.1,
+      "jeongsiRatio": 44.9,
+      "hakjongRatio": 65.17,
+      "gyogwaRatio": 7.84,
+      "suneungRatio": 7.86,
+      "totalStudents": 18637,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "khu",
@@ -4681,7 +4857,23 @@
       }
     ],
     "logoUrl": "/logos/khu.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Kyung_Hee_Univ._Administration_Building%28Seoul_Campus%29.JPG/960px-Kyung_Hee_Univ._Administration_Building%28Seoul_Campus%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Kyung_Hee_Univ._Administration_Building%28Seoul_Campus%29.JPG/960px-Kyung_Hee_Univ._Administration_Building%28Seoul_Campus%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 81400,
+      "admitted": 6053,
+      "enrolled": 6055,
+      "acceptanceRate": 7.4,
+      "competitionRate": 15.6,
+      "fillRate": 100,
+      "susiRatio": 53.9,
+      "jeongsiRatio": 46.1,
+      "hakjongRatio": 67.63,
+      "gyogwaRatio": 7.98,
+      "suneungRatio": 5.55,
+      "totalStudents": 25573,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "hufs",
@@ -5035,7 +5227,23 @@
         "createdAt": "2026-11-26"
       }
     ],
-    "logoUrl": "/logos/hufs.jpg"
+    "logoUrl": "/logos/hufs.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 54996,
+      "admitted": 4022,
+      "enrolled": 4009,
+      "acceptanceRate": 7.3,
+      "competitionRate": 15.1,
+      "fillRate": 99.9,
+      "susiRatio": 57.1,
+      "jeongsiRatio": 42.9,
+      "hakjongRatio": 68.74,
+      "gyogwaRatio": 13.9,
+      "suneungRatio": 6.2,
+      "totalStudents": 17101,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "uos",
@@ -5339,7 +5547,23 @@
       }
     ],
     "logoUrl": "/logos/uos.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90_%EC%9D%8C%EC%95%85%EA%B4%80.jpg/960px-%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90_%EC%9D%8C%EC%95%85%EA%B4%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90_%EC%9D%8C%EC%95%85%EA%B4%80.jpg/960px-%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%EB%8C%80%ED%95%99%EA%B5%90_%EC%9D%8C%EC%95%85%EA%B4%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 27016,
+      "admitted": 1964,
+      "enrolled": 1956,
+      "acceptanceRate": 7.2,
+      "competitionRate": 14.5,
+      "fillRate": 100,
+      "susiRatio": 52.8,
+      "jeongsiRatio": 47.2,
+      "hakjongRatio": 79.75,
+      "gyogwaRatio": 7.62,
+      "suneungRatio": 5.11,
+      "totalStudents": 8949,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "ewha",
@@ -5700,7 +5924,23 @@
       }
     ],
     "logoUrl": "/logos/ewha.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ewhauni.jpg/960px-Ewhauni.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ewhauni.jpg/960px-Ewhauni.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 40393,
+      "admitted": 3746,
+      "enrolled": 3723,
+      "acceptanceRate": 9.2,
+      "competitionRate": 11.6,
+      "fillRate": 99.5,
+      "susiRatio": 60.6,
+      "jeongsiRatio": 39.4,
+      "hakjongRatio": 67.28,
+      "gyogwaRatio": 16.92,
+      "suneungRatio": 4.83,
+      "totalStudents": 16452,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "konkuk",
@@ -6152,7 +6392,23 @@
       }
     ],
     "logoUrl": "/logos/konkuk.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Buildings_near_konkuk_university_01.JPG/960px-Buildings_near_konkuk_university_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Buildings_near_konkuk_university_01.JPG/960px-Buildings_near_konkuk_university_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 68728,
+      "admitted": 3919,
+      "enrolled": 3915,
+      "acceptanceRate": 5.7,
+      "competitionRate": 21.1,
+      "fillRate": 100,
+      "susiRatio": 57.8,
+      "jeongsiRatio": 42.2,
+      "hakjongRatio": 68.91,
+      "gyogwaRatio": 4.91,
+      "suneungRatio": 6.39,
+      "totalStudents": 15960,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "dongguk",
@@ -6513,7 +6769,23 @@
       }
     ],
     "logoUrl": "/logos/dongguk.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Dongguk_University_at_Night.jpg/960px-Dongguk_University_at_Night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Dongguk_University_at_Night.jpg/960px-Dongguk_University_at_Night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 58129,
+      "admitted": 3480,
+      "enrolled": 3475,
+      "acceptanceRate": 6,
+      "competitionRate": 18.7,
+      "fillRate": 100,
+      "susiRatio": 57.9,
+      "jeongsiRatio": 42.1,
+      "hakjongRatio": 75.94,
+      "gyogwaRatio": 4.92,
+      "suneungRatio": 4.78,
+      "totalStudents": 13841,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "hongik",
@@ -6791,7 +7063,23 @@
       }
     ],
     "logoUrl": "/logos/hongik.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Hongik_University_2012.JPG/500px-Hongik_University_2012.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Hongik_University_2012.JPG/500px-Hongik_University_2012.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 46241,
+      "admitted": 2879,
+      "enrolled": 2875,
+      "acceptanceRate": 6.2,
+      "competitionRate": 18.1,
+      "fillRate": 99.8,
+      "susiRatio": 60,
+      "jeongsiRatio": 40,
+      "hakjongRatio": 69.6,
+      "gyogwaRatio": 8.84,
+      "suneungRatio": 6.06,
+      "totalStudents": 12368,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "knu",
@@ -7113,7 +7401,23 @@
       }
     ],
     "logoUrl": "/logos/knu.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Main_Library_in_Kyungpook_National_University.jpg/960px-Main_Library_in_Kyungpook_National_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Main_Library_in_Kyungpook_National_University.jpg/960px-Main_Library_in_Kyungpook_National_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 72801,
+      "admitted": 5693,
+      "enrolled": 5684,
+      "acceptanceRate": 7.8,
+      "competitionRate": 13.2,
+      "fillRate": 99.9,
+      "susiRatio": 79,
+      "jeongsiRatio": 21,
+      "hakjongRatio": 87.08,
+      "gyogwaRatio": 2.78,
+      "suneungRatio": 2.13,
+      "totalStudents": 22562,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "pnu",
@@ -7448,7 +7752,23 @@
       }
     ],
     "logoUrl": "/logos/pnu.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/PNU_building.jpg/960px-PNU_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/PNU_building.jpg/960px-PNU_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 45013,
+      "admitted": 5174,
+      "enrolled": 5121,
+      "acceptanceRate": 11.4,
+      "competitionRate": 9,
+      "fillRate": 99.8,
+      "susiRatio": 65.6,
+      "jeongsiRatio": 34.4,
+      "hakjongRatio": 86.99,
+      "gyogwaRatio": 3.96,
+      "suneungRatio": 2.94,
+      "totalStudents": 19900,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "yu",
@@ -7770,7 +8090,23 @@
       }
     ],
     "logoUrl": "/logos/yu.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Daiso_Yeongdae-byeongwon-yeok_branch_20161009_132836.jpg/960px-Daiso_Yeongdae-byeongwon-yeok_branch_20161009_132836.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Daiso_Yeongdae-byeongwon-yeok_branch_20161009_132836.jpg/960px-Daiso_Yeongdae-byeongwon-yeok_branch_20161009_132836.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 33571,
+      "admitted": 5004,
+      "enrolled": 5003,
+      "acceptanceRate": 14.9,
+      "competitionRate": 6.9,
+      "fillRate": 100,
+      "susiRatio": 82.2,
+      "jeongsiRatio": 17.8,
+      "hakjongRatio": 85.48,
+      "gyogwaRatio": 1.7,
+      "suneungRatio": 0.8,
+      "totalStudents": 20623,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "unist",
@@ -8074,7 +8410,23 @@
       }
     ],
     "logoUrl": "/logos/unist.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/UNIST_center_square.jpg/960px-UNIST_center_square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/UNIST_center_square.jpg/960px-UNIST_center_square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 11595,
+      "admitted": 480,
+      "enrolled": 492,
+      "acceptanceRate": 4.2,
+      "competitionRate": 19.9,
+      "fillRate": 103,
+      "susiRatio": 96.9,
+      "jeongsiRatio": 3.1,
+      "hakjongRatio": 53.88,
+      "gyogwaRatio": 20.41,
+      "suneungRatio": 16.73,
+      "totalStudents": 1893,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "gist",
@@ -8378,7 +8730,23 @@
       }
     ],
     "logoUrl": "/logos/gist.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Architect_and_engineer_%281927%29_%2814784109235%29.jpg/960px-Architect_and_engineer_%281927%29_%2814784109235%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Architect_and_engineer_%281927%29_%2814784109235%29.jpg/960px-Architect_and_engineer_%281927%29_%2814784109235%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 4317,
+      "admitted": 230,
+      "enrolled": 289,
+      "acceptanceRate": 6.7,
+      "competitionRate": 19.5,
+      "fillRate": 126.5,
+      "susiRatio": 93.4,
+      "jeongsiRatio": 6.6,
+      "hakjongRatio": 56.4,
+      "gyogwaRatio": 24.57,
+      "suneungRatio": 13.15,
+      "totalStudents": 920,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "dgist",
@@ -8656,7 +9024,23 @@
       }
     ],
     "logoUrl": "/logos/dgist.png",
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/DGIST_buildings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/DGIST_buildings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "officialStats": {
+      "year": 2026,
+      "applied": 7476,
+      "admitted": 245,
+      "enrolled": 279,
+      "acceptanceRate": 3.7,
+      "competitionRate": 33.1,
+      "fillRate": 125,
+      "susiRatio": 97.5,
+      "jeongsiRatio": 2.5,
+      "hakjongRatio": 67.74,
+      "gyogwaRatio": 20.79,
+      "suneungRatio": 4.3,
+      "totalStudents": 921,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "ajou",
@@ -8976,7 +9360,23 @@
         "createdAt": "2026-11-26"
       }
     ],
-    "logoUrl": "/logos/ajou.jpg"
+    "logoUrl": "/logos/ajou.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 38070,
+      "admitted": 2365,
+      "enrolled": 2542,
+      "acceptanceRate": 6.7,
+      "competitionRate": 17.2,
+      "fillRate": 99.7,
+      "susiRatio": 66.4,
+      "jeongsiRatio": 33.6,
+      "hakjongRatio": 75.6,
+      "gyogwaRatio": 4.3,
+      "suneungRatio": 5.49,
+      "totalStudents": 10194,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "inha",
@@ -9311,7 +9711,23 @@
       }
     ],
     "logoUrl": "/logos/inha.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/IUT20.jpg/960px-IUT20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/IUT20.jpg/960px-IUT20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 48642,
+      "admitted": 4129,
+      "enrolled": 4121,
+      "acceptanceRate": 8.5,
+      "competitionRate": 12.8,
+      "fillRate": 100,
+      "susiRatio": 64.5,
+      "jeongsiRatio": 35.5,
+      "hakjongRatio": 80.83,
+      "gyogwaRatio": 4.15,
+      "suneungRatio": 3.57,
+      "totalStudents": 17830,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "jnu",
@@ -9646,7 +10062,23 @@
       }
     ],
     "logoUrl": "/logos/jnu.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/CNU_University_Library_annex_white.JPG/960px-CNU_University_Library_annex_white.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/CNU_University_Library_annex_white.JPG/960px-CNU_University_Library_annex_white.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 27798,
+      "admitted": 3890,
+      "enrolled": 3872,
+      "acceptanceRate": 13.9,
+      "competitionRate": 7.3,
+      "fillRate": 100,
+      "susiRatio": 76.3,
+      "jeongsiRatio": 23.7,
+      "hakjongRatio": 83.87,
+      "gyogwaRatio": 2.1,
+      "suneungRatio": 0.64,
+      "totalStudents": 16391,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "cnu-daejeon",
@@ -9942,7 +10374,23 @@
       }
     ],
     "logoUrl": "/logos/cnu-daejeon.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Chungnam_National_University_Law_School_Building_N12.jpg/960px-Chungnam_National_University_Law_School_Building_N12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Chungnam_National_University_Law_School_Building_N12.jpg/960px-Chungnam_National_University_Law_School_Building_N12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 39140,
+      "admitted": 4253,
+      "enrolled": 4116,
+      "acceptanceRate": 10.5,
+      "competitionRate": 9.8,
+      "fillRate": 99.9,
+      "susiRatio": 77.7,
+      "jeongsiRatio": 22.3,
+      "hakjongRatio": 85.09,
+      "gyogwaRatio": 2.29,
+      "suneungRatio": 2.17,
+      "totalStudents": 17696,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "jbnu",
@@ -10277,7 +10725,23 @@
       }
     ],
     "logoUrl": "/logos/jbnu.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/%EC%9D%B5%EC%82%B0_%EA%B5%AC_%EC%9D%B4%EB%A6%AC%EB%86%8D%EB%A6%BC%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_%EB%B3%B8%EA%B4%80.jpg/960px-%EC%9D%B5%EC%82%B0_%EA%B5%AC_%EC%9D%B4%EB%A6%AC%EB%86%8D%EB%A6%BC%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_%EB%B3%B8%EA%B4%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/%EC%9D%B5%EC%82%B0_%EA%B5%AC_%EC%9D%B4%EB%A6%AC%EB%86%8D%EB%A6%BC%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_%EB%B3%B8%EA%B4%80.jpg/960px-%EC%9D%B5%EC%82%B0_%EA%B5%AC_%EC%9D%B4%EB%A6%AC%EB%86%8D%EB%A6%BC%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_%EB%B3%B8%EA%B4%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 34532,
+      "admitted": 4868,
+      "enrolled": 4621,
+      "acceptanceRate": 13.4,
+      "competitionRate": 7.8,
+      "fillRate": 99.9,
+      "susiRatio": 71.9,
+      "jeongsiRatio": 28.1,
+      "hakjongRatio": 83.11,
+      "gyogwaRatio": 1.47,
+      "suneungRatio": 1.95,
+      "totalStudents": 17841,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "hallym",
@@ -10560,7 +11024,23 @@
       }
     ],
     "logoUrl": "/logos/hallym.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90.jpg/960px-%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90.jpg/960px-%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 11705,
+      "admitted": 2083,
+      "enrolled": 2049,
+      "acceptanceRate": 17.5,
+      "competitionRate": 5.8,
+      "fillRate": 100,
+      "susiRatio": 79,
+      "jeongsiRatio": 21,
+      "hakjongRatio": 84.09,
+      "gyogwaRatio": 1.17,
+      "suneungRatio": 2.2,
+      "totalStudents": 7575,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "sookmyung",
@@ -10916,7 +11396,23 @@
       }
     ],
     "logoUrl": "/logos/sookmyung.png",
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/College_of_Science_Building_at_SMU.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/College_of_Science_Building_at_SMU.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "officialStats": {
+      "year": 2026,
+      "applied": 28593,
+      "admitted": 2666,
+      "enrolled": 2664,
+      "acceptanceRate": 9.3,
+      "competitionRate": 12,
+      "fillRate": 99.9,
+      "susiRatio": 52.3,
+      "jeongsiRatio": 47.7,
+      "hakjongRatio": 65.32,
+      "gyogwaRatio": 10.32,
+      "suneungRatio": 5.26,
+      "totalStudents": 10134,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "kookmin",
@@ -11194,7 +11690,23 @@
       }
     ],
     "logoUrl": "/logos/kookmin.jpg",
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Kmusc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Kmusc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "officialStats": {
+      "year": 2026,
+      "applied": 63510,
+      "admitted": 3498,
+      "enrolled": 3499,
+      "acceptanceRate": 5.5,
+      "competitionRate": 20.3,
+      "fillRate": 99.8,
+      "susiRatio": 62.1,
+      "jeongsiRatio": 37.9,
+      "hakjongRatio": 73.52,
+      "gyogwaRatio": 6.02,
+      "suneungRatio": 5.59,
+      "totalStudents": 14502,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "soongsil",
@@ -11509,7 +12021,23 @@
         "createdAt": "2026-11-26"
       }
     ],
-    "logoUrl": "/logos/soongsil.jpg"
+    "logoUrl": "/logos/soongsil.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 45140,
+      "admitted": 3233,
+      "enrolled": 3224,
+      "acceptanceRate": 7.1,
+      "competitionRate": 15.3,
+      "fillRate": 99.9,
+      "susiRatio": 54.7,
+      "jeongsiRatio": 45.3,
+      "hakjongRatio": 76.65,
+      "gyogwaRatio": 3.84,
+      "suneungRatio": 5.74,
+      "totalStudents": 14738,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "sejong",
@@ -11811,7 +12339,23 @@
         "createdAt": "2026-11-26"
       }
     ],
-    "logoUrl": "/logos/sejong.jpg"
+    "logoUrl": "/logos/sejong.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 43680,
+      "admitted": 3360,
+      "enrolled": 3333,
+      "acceptanceRate": 7.6,
+      "competitionRate": 15.9,
+      "fillRate": 100,
+      "susiRatio": 58.8,
+      "jeongsiRatio": 41.2,
+      "hakjongRatio": 72.34,
+      "gyogwaRatio": 3.66,
+      "suneungRatio": 4.83,
+      "totalStudents": 13171,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "dankook",
@@ -12120,7 +12664,23 @@
       }
     ],
     "logoUrl": "/logos/dankook.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/2_dankook_t.JPG/960px-2_dankook_t.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/2_dankook_t.JPG/960px-2_dankook_t.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 35493,
+      "admitted": 2712,
+      "enrolled": 2667,
+      "acceptanceRate": 7.5,
+      "competitionRate": 14.5,
+      "fillRate": 99.7,
+      "susiRatio": 65.3,
+      "jeongsiRatio": 34.7,
+      "hakjongRatio": 78.11,
+      "gyogwaRatio": 5.7,
+      "suneungRatio": 2.96,
+      "totalStudents": 11372,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "sch",
@@ -12455,7 +13015,23 @@
       }
     ],
     "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/West_door_of_soonchunhyang.JPG/330px-West_door_of_soonchunhyang.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "logoUrl": "/logos/sch.jpg"
+    "logoUrl": "/logos/sch.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 24326,
+      "admitted": 2980,
+      "enrolled": 2789,
+      "acceptanceRate": 11.5,
+      "competitionRate": 9.2,
+      "fillRate": 100.3,
+      "susiRatio": 74.9,
+      "jeongsiRatio": 25.1,
+      "hakjongRatio": 79.61,
+      "gyogwaRatio": 1.36,
+      "suneungRatio": 1.89,
+      "totalStudents": 11080,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "stanford",
@@ -34140,7 +34716,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/dongduk.jpg"
+    "logoUrl": "/logos/dongduk.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 17898,
+      "admitted": 1784,
+      "enrolled": 1681,
+      "acceptanceRate": 9.4,
+      "competitionRate": 10.9,
+      "fillRate": 99.9,
+      "susiRatio": 65.2,
+      "jeongsiRatio": 34.8,
+      "hakjongRatio": 78.76,
+      "gyogwaRatio": 8.03,
+      "suneungRatio": 3.09,
+      "totalStudents": 6392,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "seoultech",
@@ -34283,7 +34875,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/seoultech.jpg"
+    "logoUrl": "/logos/seoultech.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 33851,
+      "admitted": 2783,
+      "enrolled": 2773,
+      "acceptanceRate": 8.2,
+      "competitionRate": 13.7,
+      "fillRate": 99.8,
+      "susiRatio": 65.3,
+      "jeongsiRatio": 34.7,
+      "hakjongRatio": 69.24,
+      "gyogwaRatio": 6.89,
+      "suneungRatio": 5.84,
+      "totalStudents": 10444,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "sungshin",
@@ -34464,7 +35072,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/sungshin.png"
+    "logoUrl": "/logos/sungshin.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 24259,
+      "admitted": 2500,
+      "enrolled": 2472,
+      "acceptanceRate": 10.2,
+      "competitionRate": 11,
+      "fillRate": 99.8,
+      "susiRatio": 67,
+      "jeongsiRatio": 33,
+      "hakjongRatio": 70.91,
+      "gyogwaRatio": 9.06,
+      "suneungRatio": 2.99,
+      "totalStudents": 9404,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "gachon",
@@ -34647,7 +35271,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/gachon.jpg"
+    "logoUrl": "/logos/gachon.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 105801,
+      "admitted": 5404,
+      "enrolled": 5317,
+      "acceptanceRate": 5,
+      "competitionRate": 24.8,
+      "fillRate": 99.9,
+      "susiRatio": 69,
+      "jeongsiRatio": 31,
+      "hakjongRatio": 69.27,
+      "gyogwaRatio": 2.46,
+      "suneungRatio": 4.72,
+      "totalStudents": 22520,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "kwangwoon",
@@ -34828,7 +35468,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/kwangwoon.png"
+    "logoUrl": "/logos/kwangwoon.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 26991,
+      "admitted": 2088,
+      "enrolled": 2078,
+      "acceptanceRate": 7.7,
+      "competitionRate": 14.1,
+      "fillRate": 100,
+      "susiRatio": 55.3,
+      "jeongsiRatio": 44.7,
+      "hakjongRatio": 77.19,
+      "gyogwaRatio": 2.89,
+      "suneungRatio": 6.3,
+      "totalStudents": 8414,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "myongji",
@@ -34969,7 +35625,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/myongji.jpg"
+    "logoUrl": "/logos/myongji.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 15355,
+      "admitted": 1362,
+      "enrolled": 1354,
+      "acceptanceRate": 8.8,
+      "competitionRate": 11.5,
+      "fillRate": 99.8,
+      "susiRatio": 65.3,
+      "jeongsiRatio": 34.7,
+      "hakjongRatio": 87.37,
+      "gyogwaRatio": 1.48,
+      "suneungRatio": 2.66,
+      "totalStudents": 5741,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "sangmyung",
@@ -35112,7 +35784,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/sangmyung.jpg"
+    "logoUrl": "/logos/sangmyung.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 22034,
+      "admitted": 1562,
+      "enrolled": 1501,
+      "acceptanceRate": 6.8,
+      "competitionRate": 16.1,
+      "fillRate": 100,
+      "susiRatio": 59,
+      "jeongsiRatio": 41,
+      "hakjongRatio": 79.41,
+      "gyogwaRatio": 4.8,
+      "suneungRatio": 3.53,
+      "totalStudents": 6267,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "swu",
@@ -35255,7 +35943,23 @@
       }
     ],
     "logoUrl": "/logos/swu.jpg",
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/SWU_bahrom_education_buildings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/SWU_bahrom_education_buildings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "officialStats": {
+      "year": 2026,
+      "applied": 24587,
+      "admitted": 1959,
+      "enrolled": 1937,
+      "acceptanceRate": 7.9,
+      "competitionRate": 14.7,
+      "fillRate": 99.9,
+      "susiRatio": 58.9,
+      "jeongsiRatio": 41.1,
+      "hakjongRatio": 74.14,
+      "gyogwaRatio": 4.85,
+      "suneungRatio": 2.89,
+      "totalStudents": 7692,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "duksung",
@@ -35396,7 +36100,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/duksung.png"
+    "logoUrl": "/logos/duksung.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 19952,
+      "admitted": 1423,
+      "enrolled": 1330,
+      "acceptanceRate": 6.7,
+      "competitionRate": 15.8,
+      "fillRate": 99.8,
+      "susiRatio": 60.1,
+      "jeongsiRatio": 39.9,
+      "hakjongRatio": 84.29,
+      "gyogwaRatio": 3.68,
+      "suneungRatio": 3.46,
+      "totalStudents": 5566,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "cbnu",
@@ -35577,7 +36297,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/cbnu.jpg"
+    "logoUrl": "/logos/cbnu.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 38641,
+      "admitted": 3382,
+      "enrolled": 3371,
+      "acceptanceRate": 8.7,
+      "competitionRate": 12.2,
+      "fillRate": 100.9,
+      "susiRatio": 76.3,
+      "jeongsiRatio": 23.7,
+      "hakjongRatio": 76.17,
+      "gyogwaRatio": 0.95,
+      "suneungRatio": 1.54,
+      "totalStudents": 13228,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "kangwon",
@@ -35758,7 +36494,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/kangwon.png"
+    "logoUrl": "/logos/kangwon.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 30252,
+      "admitted": 3485,
+      "enrolled": 3475,
+      "acceptanceRate": 11.5,
+      "competitionRate": 9.2,
+      "fillRate": 100,
+      "susiRatio": 78.6,
+      "jeongsiRatio": 21.4,
+      "hakjongRatio": 86.52,
+      "gyogwaRatio": 1.07,
+      "suneungRatio": 1.96,
+      "totalStudents": 14157,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "jejunu",
@@ -35941,7 +36693,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/jejunu.jpg"
+    "logoUrl": "/logos/jejunu.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 17090,
+      "admitted": 2500,
+      "enrolled": 2360,
+      "acceptanceRate": 13.8,
+      "competitionRate": 7.6,
+      "fillRate": 99.7,
+      "susiRatio": 66.6,
+      "jeongsiRatio": 33.4,
+      "hakjongRatio": 85.13,
+      "gyogwaRatio": 1.36,
+      "suneungRatio": 1.19,
+      "totalStudents": 9306,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "gnu",
@@ -36124,7 +36892,23 @@
       }
     ],
     "logoUrl": "/logos/gnu.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/GNU-library.JPG/960px-GNU-library.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/GNU-library.JPG/960px-GNU-library.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 36944,
+      "admitted": 4766,
+      "enrolled": 4652,
+      "acceptanceRate": 12.6,
+      "competitionRate": 8.1,
+      "fillRate": 99.9,
+      "susiRatio": 76.9,
+      "jeongsiRatio": 23.1,
+      "hakjongRatio": 89.89,
+      "gyogwaRatio": 1.68,
+      "suneungRatio": 0.88,
+      "totalStudents": 16424,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "wku",
@@ -36267,7 +37051,23 @@
       }
     ],
     "logoUrl": "/logos/wku.jpg",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/WKU_Colonnade.JPG/960px-WKU_Colonnade.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/WKU_Colonnade.JPG/960px-WKU_Colonnade.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 24479,
+      "admitted": 4393,
+      "enrolled": 4355,
+      "acceptanceRate": 17.8,
+      "competitionRate": 5.9,
+      "fillRate": 99.6,
+      "susiRatio": 85.3,
+      "jeongsiRatio": 14.7,
+      "hakjongRatio": 81.76,
+      "gyogwaRatio": 1.38,
+      "suneungRatio": 1.08,
+      "totalStudents": 12360,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "inje",
@@ -36410,7 +37210,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/inje.jpg"
+    "logoUrl": "/logos/inje.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 8832,
+      "admitted": 1897,
+      "enrolled": 1894,
+      "acceptanceRate": 21.4,
+      "competitionRate": 4.9,
+      "fillRate": 100,
+      "susiRatio": 78,
+      "jeongsiRatio": 22,
+      "hakjongRatio": 78.42,
+      "gyogwaRatio": 1.48,
+      "suneungRatio": 1.48,
+      "totalStudents": 6844,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "kyonggi",
@@ -36551,7 +37367,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/kyonggi.png"
+    "logoUrl": "/logos/kyonggi.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 36212,
+      "admitted": 2879,
+      "enrolled": 2815,
+      "acceptanceRate": 7.8,
+      "competitionRate": 13.4,
+      "fillRate": 99.9,
+      "susiRatio": 67.2,
+      "jeongsiRatio": 32.8,
+      "hakjongRatio": 86.15,
+      "gyogwaRatio": 1.78,
+      "suneungRatio": 1.74,
+      "totalStudents": 11891,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "cku",
@@ -36689,7 +37521,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/cku.png"
+    "logoUrl": "/logos/cku.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 9924,
+      "admitted": 1852,
+      "enrolled": 1812,
+      "acceptanceRate": 18.3,
+      "competitionRate": 5.5,
+      "fillRate": 99.1,
+      "susiRatio": 69.7,
+      "jeongsiRatio": 30.3,
+      "hakjongRatio": 80.3,
+      "gyogwaRatio": 1.6,
+      "suneungRatio": 1.66,
+      "totalStudents": 5229,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "inu",
@@ -36872,7 +37720,23 @@
       }
     ],
     "logoUrl": "/logos/inu.png",
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Incheon_National_University_Jemulpo_Campus_Main_Building.jpg/960px-Incheon_National_University_Jemulpo_Campus_Main_Building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Incheon_National_University_Jemulpo_Campus_Main_Building.jpg/960px-Incheon_National_University_Jemulpo_Campus_Main_Building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "officialStats": {
+      "year": 2026,
+      "applied": 29058,
+      "admitted": 2809,
+      "enrolled": 2741,
+      "acceptanceRate": 9.4,
+      "competitionRate": 11,
+      "fillRate": 99.8,
+      "susiRatio": 65.9,
+      "jeongsiRatio": 34.1,
+      "hakjongRatio": 88.54,
+      "gyogwaRatio": 2.55,
+      "suneungRatio": 1.68,
+      "totalStudents": 11247,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "kau",
@@ -37053,7 +37917,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/kau.png"
+    "logoUrl": "/logos/kau.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 12404,
+      "admitted": 930,
+      "enrolled": 956,
+      "acceptanceRate": 7.7,
+      "competitionRate": 14.3,
+      "fillRate": 100.7,
+      "susiRatio": 68.5,
+      "jeongsiRatio": 31.5,
+      "hakjongRatio": 81.17,
+      "gyogwaRatio": 1.36,
+      "suneungRatio": 3.87,
+      "totalStudents": 4255,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "snue",
@@ -37179,7 +38059,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/snue.jpg"
+    "logoUrl": "/logos/snue.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 1800,
+      "admitted": 355,
+      "enrolled": 349,
+      "acceptanceRate": 19.4,
+      "competitionRate": 5.1,
+      "fillRate": 99,
+      "susiRatio": 21.9,
+      "jeongsiRatio": 78.1,
+      "hakjongRatio": 76.79,
+      "gyogwaRatio": 4.01,
+      "suneungRatio": 11.17,
+      "totalStudents": 1285,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "knue",
@@ -37315,7 +38211,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/knue.jpg"
+    "logoUrl": "/logos/knue.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 3824,
+      "admitted": 591,
+      "enrolled": 575,
+      "acceptanceRate": 15,
+      "competitionRate": 6.7,
+      "fillRate": 99.6,
+      "susiRatio": 64.2,
+      "jeongsiRatio": 35.8,
+      "hakjongRatio": 88.7,
+      "gyogwaRatio": 3.48,
+      "suneungRatio": 1.91,
+      "totalStudents": 2342,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "ginue",
@@ -37441,7 +38353,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/ginue.jpg"
+    "logoUrl": "/logos/ginue.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 3524,
+      "admitted": 584,
+      "enrolled": 580,
+      "acceptanceRate": 16.5,
+      "competitionRate": 6.3,
+      "fillRate": 99.6,
+      "susiRatio": 68.7,
+      "jeongsiRatio": 31.3,
+      "hakjongRatio": 91.9,
+      "gyogwaRatio": 1.72,
+      "suneungRatio": 3.1,
+      "totalStudents": 1132,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "handong",
@@ -37582,7 +38510,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/handong.png"
+    "logoUrl": "/logos/handong.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 4174,
+      "admitted": 819,
+      "enrolled": 810,
+      "acceptanceRate": 19.4,
+      "competitionRate": 5.3,
+      "fillRate": 100,
+      "susiRatio": 91.2,
+      "jeongsiRatio": 8.8,
+      "hakjongRatio": 54.57,
+      "gyogwaRatio": 7.16,
+      "suneungRatio": 7.41,
+      "totalStudents": 3876,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "pknu",
@@ -37720,7 +38664,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/pknu.jpg"
+    "logoUrl": "/logos/pknu.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 32601,
+      "admitted": 3763,
+      "enrolled": 3711,
+      "acceptanceRate": 11.4,
+      "competitionRate": 9.3,
+      "fillRate": 99.9,
+      "susiRatio": 77,
+      "jeongsiRatio": 23,
+      "hakjongRatio": 84.34,
+      "gyogwaRatio": 2.32,
+      "suneungRatio": 0.73,
+      "totalStudents": 15131,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "donga",
@@ -37863,7 +38823,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/donga.png"
+    "logoUrl": "/logos/donga.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 30074,
+      "admitted": 4798,
+      "enrolled": 4679,
+      "acceptanceRate": 15.6,
+      "competitionRate": 6.9,
+      "fillRate": 99.9,
+      "susiRatio": 86.5,
+      "jeongsiRatio": 13.5,
+      "hakjongRatio": 85.53,
+      "gyogwaRatio": 2.16,
+      "suneungRatio": 0.54,
+      "totalStudents": 17634,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "kmu",
@@ -38004,7 +38980,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/kmu.png"
+    "logoUrl": "/logos/kmu.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 41640,
+      "admitted": 5420,
+      "enrolled": 5308,
+      "acceptanceRate": 12.7,
+      "competitionRate": 8.5,
+      "fillRate": 100,
+      "susiRatio": 87.2,
+      "jeongsiRatio": 12.8,
+      "hakjongRatio": 75.31,
+      "gyogwaRatio": 2.77,
+      "suneungRatio": 0.96,
+      "totalStudents": 20491,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "chosun",
@@ -38145,7 +39137,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/chosun.png"
+    "logoUrl": "/logos/chosun.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 27371,
+      "admitted": 4738,
+      "enrolled": 4590,
+      "acceptanceRate": 16.8,
+      "competitionRate": 6,
+      "fillRate": 99.8,
+      "susiRatio": 94.5,
+      "jeongsiRatio": 5.5,
+      "hakjongRatio": 86.84,
+      "gyogwaRatio": 1.31,
+      "suneungRatio": 0.65,
+      "totalStudents": 17911,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "sangji",
@@ -38281,7 +39289,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/sangji.jpg"
+    "logoUrl": "/logos/sangji.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 12562,
+      "admitted": 1793,
+      "enrolled": 1715,
+      "acceptanceRate": 13.7,
+      "competitionRate": 7.7,
+      "fillRate": 99.3,
+      "susiRatio": 80.1,
+      "jeongsiRatio": 19.9,
+      "hakjongRatio": 80,
+      "gyogwaRatio": 1.4,
+      "suneungRatio": 1.4,
+      "totalStudents": 5722,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "konyang",
@@ -38419,7 +39443,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/konyang.jpg"
+    "logoUrl": "/logos/konyang.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 4805,
+      "admitted": 798,
+      "enrolled": 753,
+      "acceptanceRate": 15.7,
+      "competitionRate": 7.1,
+      "fillRate": 99.2,
+      "susiRatio": 77.1,
+      "jeongsiRatio": 22.9,
+      "hakjongRatio": 72.38,
+      "gyogwaRatio": 0.93,
+      "suneungRatio": 1.86,
+      "totalStudents": 2531,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "eulji",
@@ -38555,7 +39595,22 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/eulji.jpg"
+    "logoUrl": "/logos/eulji.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 635,
+      "admitted": 49,
+      "enrolled": 49,
+      "acceptanceRate": 7.7,
+      "competitionRate": 12.6,
+      "fillRate": 100,
+      "susiRatio": 76.1,
+      "jeongsiRatio": 23.9,
+      "hakjongRatio": 81.63,
+      "suneungRatio": 6.12,
+      "totalStudents": 357,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "kosin",
@@ -38688,7 +39743,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/kosin.png"
+    "logoUrl": "/logos/kosin.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 5988,
+      "admitted": 793,
+      "enrolled": 783,
+      "acceptanceRate": 13.1,
+      "competitionRate": 7.8,
+      "fillRate": 100,
+      "susiRatio": 79.6,
+      "jeongsiRatio": 20.4,
+      "hakjongRatio": 79.31,
+      "gyogwaRatio": 1.53,
+      "suneungRatio": 0.89,
+      "totalStudents": 3263,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "koreatech",
@@ -38824,7 +39895,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/koreatech.jpg"
+    "logoUrl": "/logos/koreatech.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 9743,
+      "admitted": 1036,
+      "enrolled": 1082,
+      "acceptanceRate": 11.1,
+      "competitionRate": 10.6,
+      "fillRate": 100.1,
+      "susiRatio": 83.9,
+      "jeongsiRatio": 16.1,
+      "hakjongRatio": 79.51,
+      "gyogwaRatio": 3.51,
+      "suneungRatio": 2.94,
+      "totalStudents": 4157,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "karts",
@@ -38967,7 +40054,22 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/karts.jpg"
+    "logoUrl": "/logos/karts.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 14838,
+      "admitted": 605,
+      "enrolled": 576,
+      "acceptanceRate": 3.9,
+      "competitionRate": 26.1,
+      "fillRate": 97.1,
+      "susiRatio": 0,
+      "jeongsiRatio": 100,
+      "hakjongRatio": 35.75,
+      "gyogwaRatio": 40.35,
+      "totalStudents": 2787,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "cha",
@@ -39108,7 +40210,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/cha.png"
+    "logoUrl": "/logos/cha.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 4246,
+      "admitted": 653,
+      "enrolled": 647,
+      "acceptanceRate": 15.2,
+      "competitionRate": 6.8,
+      "fillRate": 99.8,
+      "susiRatio": 69.6,
+      "jeongsiRatio": 30.4,
+      "hakjongRatio": 82.69,
+      "gyogwaRatio": 1.08,
+      "suneungRatio": 3.71,
+      "totalStudents": 2154,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "hansung",
@@ -39246,7 +40364,23 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/hansung.jpg"
+    "logoUrl": "/logos/hansung.jpg",
+    "officialStats": {
+      "year": 2026,
+      "applied": 16642,
+      "admitted": 1783,
+      "enrolled": 1737,
+      "acceptanceRate": 10.4,
+      "competitionRate": 10.1,
+      "fillRate": 99.8,
+      "susiRatio": 65.9,
+      "jeongsiRatio": 34.1,
+      "hakjongRatio": 79.1,
+      "gyogwaRatio": 3.22,
+      "suneungRatio": 3.8,
+      "totalStudents": 7011,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   },
   {
     "slug": "skuniv",
@@ -39382,6 +40516,22 @@
         "createdAt": "2026-11-21"
       }
     ],
-    "logoUrl": "/logos/skuniv.png"
+    "logoUrl": "/logos/skuniv.png",
+    "officialStats": {
+      "year": 2026,
+      "applied": 29576,
+      "admitted": 1870,
+      "enrolled": 1745,
+      "acceptanceRate": 5.9,
+      "competitionRate": 21.5,
+      "fillRate": 99.6,
+      "susiRatio": 80.2,
+      "jeongsiRatio": 19.8,
+      "hakjongRatio": 71.98,
+      "gyogwaRatio": 3.44,
+      "suneungRatio": 1.09,
+      "totalStudents": 6864,
+      "source": "대학알리미 공식 공시 (2026)"
+    }
   }
 ]
