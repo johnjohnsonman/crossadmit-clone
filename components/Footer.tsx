@@ -38,21 +38,23 @@ export default function Footer() {
             <div className="font-black text-[#FDE047] uppercase">Platform</div>
             <ul className="space-y-1.5 text-stone-300 font-semibold">
               <li><Link href="/" className="hover:text-[#FDE047]">대학 비교 (VS)</Link></li>
-              <li><Link href="/admissions" className="hover:text-[#FDE047]">합격 데이터셋 (Raw Data)</Link></li>
+              <li><Link href="/rankings" className="hover:text-[#FDE047]">글로벌 Cross-Admit 랭킹</Link></li>
+              <li><Link href="/raw" className="hover:text-[#FDE047]">실제 합격 데이터셋 (Raw DB)</Link></li>
+              <li><Link href="/tier" className="hover:text-[#FDE047]">티어표 · 16강 월드컵 · 숏폼 카드</Link></li>
               <li><Link href="/map" className="hover:text-[#FDE047]">{t.nav.map}</Link></li>
               <li><Link href="/lounge" className="hover:text-[#FDE047]">{t.nav.lounge}</Link></li>
-              <li><Link href="/study-in-korea" className="hover:text-[#FDE047]">Study in Korea (72 KR Unis)</Link></li>
             </ul>
           </div>
 
           <div className="space-y-2">
-            <div className="font-black text-[#A3E635] uppercase">Contribute</div>
+            <div className="font-black text-[#A3E635] uppercase">Trending & Global</div>
             <ul className="space-y-1.5 text-stone-300 font-semibold">
+              <li><Link href="/vs/harvard-vs-stanford" className="hover:text-[#A3E635]">Harvard vs Stanford Cross-Admit</Link></li>
+              <li><Link href="/vs/ucla-vs-uc-berkeley" className="hover:text-[#A3E635]">UCLA vs UC Berkeley Cross-Admit</Link></li>
+              <li><Link href="/vs/yonsei-vs-korea" className="hover:text-[#A3E635]">연세대 vs 고려대 동시합격</Link></li>
+              <li><Link href="/vs/snu-vs-kaist" className="hover:text-[#A3E635]">서울대 vs KAIST 동시합격</Link></li>
+              <li><Link href="/en" className="hover:text-[#A3E635]">English Global Home (/en)</Link></li>
               <li><Link href="/crossadmit/register" className="hover:text-[#A3E635]">{t.nav.register}</Link></li>
-              <li><Link href="/verify" className="hover:text-[#A3E635]">학교 이메일(.ac.kr / .edu) 인증</Link></li>
-              <li><Link href="/card" className="hover:text-[#A3E635]">{t.nav.card}</Link></li>
-              <li><Link href="/univ/snu" className="hover:text-[#A3E635]">서울대학교 라운지</Link></li>
-              <li><Link href="/univ/stanford" className="hover:text-[#A3E635]">Stanford Lounge</Link></li>
             </ul>
           </div>
         </div>

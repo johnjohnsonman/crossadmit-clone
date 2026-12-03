@@ -6,36 +6,45 @@ import StructuredData from "@/components/StructuredData";
 import { AppProvider } from "@/components/AppContext";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://crossadmit.com"),
+  metadataBase: new URL("https://www.crossadmit.com"),
   title: {
-    default: "CrossAdmit Global DB | 대학 선택 통계 · 세계 대학 지도 · 캠퍼스 라운지",
+    default: "CrossAdmit | 전 세계 410개 대학 동시합격 선호도(Cross-Admit) · 랭킹 · 합격 DB",
     template: "%s | CrossAdmit",
   },
   description:
-    "두 대학에 동시 합격했을 때 실제 최종 등록 통계를 확인하세요. 전 세계 48개국 410개 대학 비교, 인터랙티브 세계 대학 지도, 대학별 라운지 및 Study in Korea 정보를 제공합니다.",
+    "두 대학에 동시 합격했을 때 학생들이 실제로 어느 대학에 등록하는지(Cross-Admit Revealed Preference)를 확인하세요. 전 세계 48개국 410개 대학 비교, 글로벌 선호도 랭킹, 실제 합격 DB, 대학별 라운지를 제공합니다.",
+  alternates: {
+    canonical: "https://www.crossadmit.com",
+    languages: {
+      "ko-KR": "https://www.crossadmit.com",
+      "en-US": "https://www.crossadmit.com/en",
+    },
+  },
   keywords: [
     "크로스어드밋",
+    "CrossAdmit",
+    "Cross-Admit",
+    "revealed preference university rankings",
     "대학 선택 통계",
+    "동시합격 선호도",
     "세계 대학 지도",
     "서울대 연세대 비교",
-    "메디컬 vs 서울대",
-    "CrossAdmit",
+    "연세대 고려대 동시합격",
+    "Harvard vs Stanford cross admit",
+    "UCLA vs UC Berkeley",
     "Study in Korea",
-    "GKS Scholarship",
-    "Harvard vs Stanford",
     "交叉录取",
-    "留学韩国",
     "韓国留学",
   ],
   openGraph: {
     type: "website",
     locale: "ko_KR",
     alternateLocale: ["en_US", "zh_CN", "ja_JP"],
-    url: "https://crossadmit.com",
+    url: "https://www.crossadmit.com",
     siteName: "CrossAdmit Global DB",
-    title: "CrossAdmit Global DB | 대학 선택 통계 및 글로벌 캠퍼스 라운지",
+    title: "CrossAdmit | Global Revealed Preference University Rankings & Admissions DB",
     description:
-      "전 세계 48개국 410개 대학의 복수합격 선택 통계, 인터랙티브 세계 대학 지도, 대학별 라운지를 확인하세요.",
+      "Compare real Cross-Admit enrollment preference across 410 global universities in 48 countries — where dual-admitted students actually enroll.",
     images: [{ url: "/api/og/card", width: 1200, height: 630, alt: "CrossAdmit Global DB" }],
   },
   robots: {
@@ -52,9 +61,15 @@ export default function RootLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "CrossAdmit Global DB",
-    url: "https://crossadmit.com",
+    name: "CrossAdmit",
+    alternateName: "CrossAdmit Global DB",
+    url: "https://www.crossadmit.com",
     inLanguage: ["ko", "en", "zh-CN", "ja"],
+    potentialAction: {
+      "@type": "SearchAction",
+      target: "https://www.crossadmit.com/raw?q={search_term_string}",
+      "query-input": "required name=search_term_string",
+    },
   };
 
   return (

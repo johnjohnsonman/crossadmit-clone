@@ -13,6 +13,7 @@ import {
   Database,
   ShieldCheck,
   Trophy,
+  Award,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import LiveDecisionTicker from "./LiveDecisionTicker";
@@ -36,6 +37,12 @@ export default function Navbar() {
       label: lang === "ko" ? "로우 데이터" : "Raw Dataset",
       icon: Database,
       match: (p: string) => p.startsWith("/raw") || p.startsWith("/admissions"),
+    },
+    {
+      href: "/rankings",
+      label: lang === "ko" ? "글로벌 랭킹" : "Rankings",
+      icon: Award,
+      match: (p: string) => p.startsWith("/rankings"),
     },
     {
       href: "/tier",

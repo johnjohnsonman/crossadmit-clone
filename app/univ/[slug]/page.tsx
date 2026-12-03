@@ -68,6 +68,7 @@ function UniversityLoungeDetailInner() {
   const [liveYoutube, setLiveYoutube] = useState<UniversityVideo[] | null>(null);
   const [youtubeLoading, setYoutubeLoading] = useState(false);
   const [activeVideo, setActiveVideo] = useState<UniversityVideo | null>(null);
+  const [coverImgErr, setCoverImgErr] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -237,8 +238,32 @@ function UniversityLoungeDetailInner() {
 
       {/* Sleek, Clean University Header + Attached Single Tab Bar */}
       <section className="nb-box bg-white overflow-hidden">
-        {/* Accent top stripe in university brand color */}
-        <div className="h-2 w-full" style={{ backgroundColor: university.color }} />
+        {/* Real Campus Photo Hero Strip (Wikimedia Commons) with Brand Color Fallback */}
+        {university.coverPhotoUrl && !coverImgErr ? (
+          <div className="relative h-36 sm:h-48 w-full overflow-hidden border-b-2 border-[#18181B] bg-stone-900">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={university.coverPhotoUrl}
+              alt={`${university.name.en} campus`}
+              onError={() => setCoverImgErr(true)}
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+            <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-xs font-bold text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-black/60 backdrop-blur-sm border border-white/20 px-2.5 py-1">
+                <MapPin className="w-3.5 h-3.5 text-[#FDE047]" />
+                <span>
+                  {university.city}, {university.country}
+                </span>
+              </span>
+              <span className="hidden sm:inline-flex rounded-md bg-[#FDE047] text-[#111111] px-2 py-0.5 text-[11px] font-black">
+                Cross-Admit Yield {university.yieldRate}%
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className="h-2 w-full" style={{ backgroundColor: university.color }} />
+        )}
 
         <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-start sm:items-center gap-4 min-w-0">

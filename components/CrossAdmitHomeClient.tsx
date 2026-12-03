@@ -8,7 +8,8 @@ import {
   ArrowRight,
   Database,
   Building2,
-  GraduationCap,
+  Award,
+  Trophy,
   ShieldCheck,
 } from "lucide-react";
 import { useApp } from "./AppContext";
@@ -55,7 +56,7 @@ export default function CrossAdmitHomeClient() {
   const [comparisons, setComparisons] = useState<ComputedComparison[]>([]);
   const [universities, setUniversities] = useState<CompactUniversity[]>([]);
   const [recentRaw, setRecentRaw] = useState<LiveWireRecord[]>([]);
-  const [totalRawCount, setTotalRawCount] = useState<number>(1779);
+  const [totalRawCount, setTotalRawCount] = useState<number>(10041);
   const [category, setCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showAllVs, setShowAllVs] = useState<boolean>(false);
@@ -77,7 +78,7 @@ export default function CrossAdmitHomeClient() {
         if (caJson.success) setComparisons(caJson.comparisons || []);
         if (uniJson.success) setUniversities(uniJson.universities || []);
         if (rawJson.success) {
-          setTotalRawCount(rawJson.summary?.total || 1779);
+          setTotalRawCount(rawJson.summary?.total || rawJson.stats?.ALL || 10041);
           const multi = (rawJson.records || []).filter((r: LiveWireRecord) => r.offerCount >= 2);
           // Show a balanced mix of KR & Global raw dataset rows
           const kr = multi.filter((r: LiveWireRecord) => r.registeredRegion === "KR").slice(0, 4);
@@ -402,8 +403,40 @@ export default function CrossAdmitHomeClient() {
         </div>
       </section>
 
-      {/* 4. Minimal 3-Card Utility Strip (Map / Lounges / Study in Korea) */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* 4. Minimal 4-Card Utility Strip (Rankings / Tier Studio / Map / Lounges) */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <Link
+          href="/rankings"
+          className="nb-box-sm bg-[#FDE047] hover:bg-[#FEF08A] p-4 flex items-center justify-between gap-3 transition"
+        >
+          <div className="space-y-0.5">
+            <div className="text-xs font-black inline-flex items-center gap-1.5">
+              <Award className="w-4 h-4" />
+              <span>글로벌 Cross-Admit 랭킹</span>
+            </div>
+            <p className="text-[11px] font-bold text-[#111111]/75">
+              410개 대학 실측 선호도·직접 맞대결 승률 순위표
+            </p>
+          </div>
+          <ArrowRight className="w-4 h-4 shrink-0" />
+        </Link>
+
+        <Link
+          href="/tier"
+          className="nb-box-sm bg-white hover:bg-[#FEF9C3] p-4 flex items-center justify-between gap-3 transition"
+        >
+          <div className="space-y-0.5">
+            <div className="text-xs font-black inline-flex items-center gap-1.5">
+              <Trophy className="w-4 h-4" />
+              <span>티어표 · 16강 월드컵</span>
+            </div>
+            <p className="text-[11px] font-semibold text-stone-600">
+              S~D 티어표·틱톡/쇼츠/인스타 카드 30초 제작
+            </p>
+          </div>
+          <ArrowRight className="w-4 h-4 shrink-0" />
+        </Link>
+
         <Link
           href="/map"
           className="nb-box-sm bg-white hover:bg-[#FEF9C3] p-4 flex items-center justify-between gap-3 transition"
@@ -414,7 +447,7 @@ export default function CrossAdmitHomeClient() {
               <span>글로벌 대학 지도</span>
             </div>
             <p className="text-[11px] font-semibold text-stone-600">
-              한국 72개교 포함 전 세계 48개국 410개 대학 위치·통계 탐색
+              전 세계 48개국 410개 대학 캠퍼스·통계 탐색
             </p>
           </div>
           <ArrowRight className="w-4 h-4 shrink-0" />
@@ -430,23 +463,7 @@ export default function CrossAdmitHomeClient() {
               <span>대학별 라운지 (410개교)</span>
             </div>
             <p className="text-[11px] font-semibold text-stone-600">
-              공지·뉴스·유튜브·합격 DB·생활 Q&A 8개 게시판
-            </p>
-          </div>
-          <ArrowRight className="w-4 h-4 shrink-0" />
-        </Link>
-
-        <Link
-          href="/study-in-korea"
-          className="nb-box-sm bg-white hover:bg-[#FEF9C3] p-4 flex items-center justify-between gap-3 transition"
-        >
-          <div className="space-y-0.5">
-            <div className="text-xs font-black inline-flex items-center gap-1.5">
-              <GraduationCap className="w-4 h-4" />
-              <span>Study in Korea (72개교)</span>
-            </div>
-            <p className="text-[11px] font-semibold text-stone-600">
-              영어트랙·GKS 장학금·TOPIK 요건·외국인 전형 비교
+              로그인 없는 자유게시판·캠퍼스 유튜브·합격 DB
             </p>
           </div>
           <ArrowRight className="w-4 h-4 shrink-0" />

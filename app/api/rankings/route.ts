@@ -1,0 +1,251 @@
+import { NextResponse } from "next/server";
+import {
+  getUniversities,
+  getCrossAdmitSubmissions,
+  getAdmissionRecords,
+} from "@/lib/dataStore";
+import type { WorldRegion } from "@/lib/types";
+
+export interface RankedUniversityRow {
+  slug: string;
+  name: { ko: string; en: string; zh: string; ja: string };
+  shortName: string;
+  region: WorldRegion;
+  country: string;
+  countryCode: string;
+  city: string;
+  color: string;
+  logoUrl?: string;
+  coverPhotoUrl?: string;
+  yieldRate: number;
+  caWins: number;
+  caLosses: number;
+  caTotal: number;
+  caWinRate: number | null;
+  admissionsCount: number;
+  preferenceScore: number;
+  officialStats?: {
+    year?: number;
+    competitionRate?: number;
+    acceptanceRate?: number;
+    officialYieldRate?: number;
+    totalStudents?: number;
+    source?: string;
+  };
+  topRival?: {
+    slug: string;
+    nameEn: string;
+    nameKo: string;
+    region: WorldRegion;
+    total: number;
+    winPct: number;
+  };
+}
+
+export async function GET(request: Request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const region = (searchParams.get("region") || "ALL").toUpperCase();
+    const sort = (searchParams.get("sort") || "preference").toLowerCase();
+    const q = (searchParams.get("q") || "").trim().toLowerCase();
+
+    const universities = getUniversities();
+    const subs = getCrossAdmitSubmissions();
+    const admissions = getAdmissionRecords();
+
+    const uniBySlug = new Map(universities.map((u) => [u.slug, u]));
+    const uniByName = new Map<string, string>();
+    for (const u of universities) {
+      uniByName.set(u.name.ko.toLowerCase(), u.slug);
+      uniByName.set(u.name.en.toLowerCase(), u.slug);
+      uniByName.set(u.shortName.toLowerCase(), u.slug);
+    }
+
+    const resolveSlug = (slug?: string, name?: string): string | null => {
+      if (slug && uniBySlug.has(slug)) return slug;
+      if (name) {
+        const s = uniByName.get(name.trim().toLowerCase());
+        if (s) return s;
+      }
+      return null;
+    };
+
+    const winsMap = new Map<string, number>();
+    const lossesMap = new Map<string, number>();
+    const rivalMap = new Map<string, Map<string, { wins: number; total: number }>>();
+
+    for (const s of subs) {
+      const regSlug = resolveSlug(s.registeredSlug, s.registeredUniversity);
+      if (!regSlug) continue;
+      const admittedSet = new Set<string>();
+      const rawSlugs = s.admittedSlugs || [];
+      const rawNames = s.admittedUniversities || [];
+      const len = Math.max(rawSlugs.length, rawNames.length);
+      for (let i = 0; i < len; i++) {
+        const sl = resolveSlug(rawSlugs[i], rawNames[i]);
+        if (sl) admittedSet.add(sl);
+      }
+      if (admittedSet.size < 2 || !admittedSet.has(regSlug)) continue;
+
+      for (const other of admittedSet) {
+        if (other === regSlug) continue;
+        winsMap.set(regSlug, (winsMap.get(regSlug) || 0) + 1);
+        lossesMap.set(other, (lossesMap.get(other) || 0) + 1);
+
+        if (!rivalMap.has(regSlug)) rivalMap.set(regSlug, new Map());
+        const r1 = rivalMap.get(regSlug)!.get(other) || { wins: 0, total: 0 };
+        r1.wins++;
+        r1.total++;
+        rivalMap.get(regSlug)!.set(other, r1);
+
+        if (!rivalMap.has(other)) rivalMap.set(other, new Map());
+        const r2 = rivalMap.get(other)!.get(regSlug) || { wins: 0, total: 0 };
+        r2.total++;
+        rivalMap.get(other)!.set(regSlug, r2);
+      }
+    }
+
+    const admCountMap = new Map<string, number>();
+    for (const a of admissions) {
+      const sl = resolveSlug(a.universitySlug, a.university);
+      if (sl) admCountMap.set(sl, (admCountMap.get(sl) || 0) + 1);
+    }
+
+    const regionCounts: Record<string, number> = { ALL: universities.length };
+    for (const u of universities) {
+      regionCounts[u.region] = (regionCounts[u.region] || 0) + 1;
+    }
+
+    let rows: RankedUniversityRow[] = universities.map((u) => {
+      const caWins = winsMap.get(u.slug) || 0;
+      const caLosses = lossesMap.get(u.slug) || 0;
+      const caTotal = caWins + caLosses;
+      const caWinRate = caTotal > 0 ? Math.round((caWins / caTotal) * 100) : null;
+      const admissionsCount = admCountMap.get(u.slug) || 0;
+
+      // Bayesian-blended Revealed Preference Score (prior = university.yieldRate, weight = 12)
+      const blended =
+        caTotal > 0
+          ? (u.yieldRate * 12 + (caWins / caTotal) * 100 * caTotal) / (12 + caTotal)
+          : u.yieldRate;
+      const preferenceScore = Math.round(blended * 10) / 10;
+
+      // Top rival with most H2H comparisons
+      let topRival: RankedUniversityRow["topRival"];
+      const rMap = rivalMap.get(u.slug);
+      if (rMap && rMap.size > 0) {
+        let bestSlug = "";
+        let bestTotal = 0;
+        let bestWins = 0;
+        for (const [oSlug, st] of rMap.entries()) {
+          if (st.total > bestTotal) {
+            bestTotal = st.total;
+            bestWins = st.wins;
+            bestSlug = oSlug;
+          }
+        }
+        const rivalUni = uniBySlug.get(bestSlug);
+        if (rivalUni && bestTotal > 0) {
+          topRival = {
+            slug: rivalUni.slug,
+            nameEn: rivalUni.name.en,
+            nameKo: rivalUni.name.ko,
+            region: rivalUni.region,
+            total: bestTotal,
+            winPct: Math.round((bestWins / bestTotal) * 100),
+          };
+        }
+      }
+
+      return {
+        slug: u.slug,
+        name: u.name,
+        shortName: u.shortName,
+        region: u.region,
+        country: u.country,
+        countryCode: u.countryCode,
+        city: u.city,
+        color: u.color,
+        logoUrl: u.logoUrl,
+        coverPhotoUrl: u.coverPhotoUrl,
+        yieldRate: u.yieldRate,
+        caWins,
+        caLosses,
+        caTotal,
+        caWinRate,
+        admissionsCount,
+        preferenceScore,
+        officialStats: u.officialStats
+          ? {
+              year: u.officialStats.year,
+              competitionRate: u.officialStats.competitionRate,
+              acceptanceRate: u.officialStats.acceptanceRate,
+              officialYieldRate: u.officialStats.officialYieldRate,
+              totalStudents: u.officialStats.totalStudents,
+              source: u.officialStats.source,
+            }
+          : undefined,
+        topRival,
+      };
+    });
+
+    if (region !== "ALL") {
+      rows = rows.filter((r) => r.region === region);
+    }
+
+    if (q) {
+      rows = rows.filter(
+        (r) =>
+          r.name.ko.toLowerCase().includes(q) ||
+          r.name.en.toLowerCase().includes(q) ||
+          r.shortName.toLowerCase().includes(q) ||
+          r.city.toLowerCase().includes(q) ||
+          r.country.toLowerCase().includes(q)
+      );
+    }
+
+    rows.sort((a, b) => {
+      if (sort === "winrate") {
+        const aQual = a.caTotal >= 5 ? 1 : 0;
+        const bQual = b.caTotal >= 5 ? 1 : 0;
+        if (bQual !== aQual) return bQual - aQual;
+        const aWr = a.caWinRate ?? -1;
+        const bWr = b.caWinRate ?? -1;
+        if (bWr !== aWr) return bWr - aWr;
+        return b.caTotal - a.caTotal;
+      }
+      if (sort === "samples") {
+        const aVol = a.admissionsCount + a.caTotal;
+        const bVol = b.admissionsCount + b.caTotal;
+        if (bVol !== aVol) return bVol - aVol;
+        return b.preferenceScore - a.preferenceScore;
+      }
+      if (sort === "selectivity") {
+        // Prefer schools with official acceptanceRate (lower is more selective) or competitionRate (higher is more selective)
+        const scoreSel = (r: RankedUniversityRow) => {
+          if (r.officialStats?.acceptanceRate != null) return 200 - r.officialStats.acceptanceRate;
+          if (r.officialStats?.competitionRate != null) return 100 + Math.min(95, r.officialStats.competitionRate * 2.5);
+          return r.yieldRate * 0.5;
+        };
+        return scoreSel(b) - scoreSel(a);
+      }
+      // Default: Cross-Admit Revealed Preference Score
+      if (b.preferenceScore !== a.preferenceScore) return b.preferenceScore - a.preferenceScore;
+      if (b.caTotal !== a.caTotal) return b.caTotal - a.caTotal;
+      return b.admissionsCount - a.admissionsCount;
+    });
+
+    return NextResponse.json({
+      success: true,
+      totalUniversities: universities.length,
+      totalCrossAdmitRecords: subs.length,
+      totalAdmissionsRecords: admissions.length,
+      regionCounts,
+      filteredCount: rows.length,
+      rankings: rows,
+    });
+  } catch (err) {
+    console.error("[GET /api/rankings]", err);
+    return NextResponse.json({ success: false, error: "Failed to build rankings" }, { status: 500 });
+  }
+}

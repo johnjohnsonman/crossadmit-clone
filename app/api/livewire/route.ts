@@ -246,6 +246,18 @@ function buildUnifiedRecords(
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
       }
+    } else if (s.id.startsWith("g10-")) {
+      const candidate = `g10-adm-${s.id.slice(4)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
+    } else if (s.id.startsWith("g11-")) {
+      const candidate = `g11-adm-${s.id.slice(4)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
     }
 
     const alsoList: LiveWireSchoolBadge[] = [];

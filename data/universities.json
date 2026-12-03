@@ -30619,7 +30619,13 @@
         "createdAt": "2026-11-26"
       }
     ],
-    "logoUrl": "/logos/cuhk.jpg"
+    "logoUrl": "/logos/cuhk.jpg",
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/2023%E5%B9%B48%E6%9C%88-%E4%B8%AD%E5%A4%A7%E8%88%AA%E6%8B%8D.jpg/960px-2023%E5%B9%B48%E6%9C%88-%E4%B8%AD%E5%A4%A7%E8%88%AA%E6%8B%8D.jpg",
+    "officialStats": {
+      "year": 2023,
+      "totalStudents": 19861,
+      "source": "Wikidata / Official Higher-Ed Registry"
+    }
   },
   {
     "slug": "ntu-tw",
@@ -37630,7 +37636,8 @@
       "suneungRatio": 1.74,
       "totalStudents": 11891,
       "source": "대학알리미 공식 공시 (2026)"
-    }
+    },
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/%EA%B2%BD%EA%B8%B0%EB%8C%80%ED%95%99%EA%B5%90_%EC%95%BC%EA%B2%BD.jpg/960px-%EA%B2%BD%EA%B8%B0%EB%8C%80%ED%95%99%EA%B5%90_%EC%95%BC%EA%B2%BD.jpg"
   },
   {
     "slug": "cku",
@@ -38180,7 +38187,8 @@
       "suneungRatio": 3.87,
       "totalStudents": 4255,
       "source": "대학알리미 공식 공시 (2026)"
-    }
+    },
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/KAU_60th_anniversary.jpg/960px-KAU_60th_anniversary.jpg"
   },
   {
     "slug": "snue",
@@ -38322,7 +38330,8 @@
       "suneungRatio": 11.17,
       "totalStudents": 1285,
       "source": "대학알리미 공식 공시 (2026)"
-    }
+    },
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Seoul_National_University_of_Education_Station_20241102_001.jpg/960px-Seoul_National_University_of_Education_Station_20241102_001.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "slug": "knue",
@@ -38474,7 +38483,8 @@
       "suneungRatio": 1.91,
       "totalStudents": 2342,
       "source": "대학알리미 공식 공시 (2026)"
-    }
+    },
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Ban_Ki-moon_February_2016.jpg/960px-Ban_Ki-moon_February_2016.jpg"
   },
   {
     "slug": "ginue",
@@ -40787,7 +40797,8 @@
       "suneungRatio": 1.09,
       "totalStudents": 6864,
       "source": "대학알리미 공식 공시 (2026)"
-    }
+    },
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Seokyeong_University.JPG/960px-Seokyeong_University.JPG"
   },
   {
     "slug": "vanderbilt",
@@ -41975,7 +41986,8 @@
       "year": 2023,
       "source": "U.S. Dept. of Education IPEDS (2023)",
       "totalStudents": 36303
-    }
+    },
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/The_University_of_California_Irvine.svg/960px-The_University_of_California_Irvine.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "slug": "ucsb",
@@ -46052,7 +46064,8 @@
       "year": 2023,
       "source": "U.S. Dept. of Education IPEDS (2023)",
       "totalStudents": 50411
-    }
+    },
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rutgers_University_seal.svg/960px-Rutgers_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "slug": "stony-brook",
@@ -46220,7 +46233,8 @@
       "year": 2023,
       "source": "U.S. Dept. of Education IPEDS (2023)",
       "totalStudents": 26928
-    }
+    },
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/04272013UniversityHospitalStonyBrook.jpg/960px-04272013UniversityHospitalStonyBrook.jpg"
   },
   {
     "slug": "umass-amherst",
@@ -64197,7 +64211,8 @@
         "comments": 0,
         "createdAt": "2026"
       }
-    ]
+    ],
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Bocconi-entrance-vel.jpg/960px-Bocconi-entrance-vel.jpg"
   },
   {
     "slug": "bologna",
@@ -69933,7 +69948,8 @@
         "comments": 0,
         "createdAt": "2026"
       }
-    ]
+    ],
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Dept_of_Electrical_Engineering_IIT-BHU.jpg/960px-Dept_of_Electrical_Engineering_IIT-BHU.jpg"
   },
   {
     "slug": "iisc",
@@ -73659,7 +73675,8 @@
       "officialYieldRate": 74,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    }
+    },
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Borregos_Salvajes_ITESM_CEM.jpg/960px-Borregos_Salvajes_ITESM_CEM.jpg"
   },
   {
     "slug": "ipn-mx",
@@ -73817,7 +73834,8 @@
         "comments": 0,
         "createdAt": "2026"
       }
-    ]
+    ],
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Centro_Cultural_Jaime_Torres_Bodet_(el_queso).jpg/960px-Centro_Cultural_Jaime_Torres_Bodet_(el_queso).jpg"
   },
   {
     "slug": "uam-mx",
@@ -76571,7 +76589,13 @@
         "comments": 0,
         "createdAt": "2026"
       }
-    ]
+    ],
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Borden-sm.jpg/960px-Borden-sm.jpg",
+    "officialStats": {
+      "year": 2023,
+      "totalStudents": 13500,
+      "source": "Wikidata / Official Higher-Ed Registry"
+    }
   },
   {
     "slug": "western-ca",
@@ -76729,7 +76753,13 @@
         "comments": 0,
         "createdAt": "2026"
       }
-    ]
+    ],
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Mike_Leavitt.jpg/960px-Mike_Leavitt.jpg",
+    "officialStats": {
+      "year": 2021,
+      "totalStudents": 129575,
+      "source": "Wikidata / Official Higher-Ed Registry"
+    }
   },
   {
     "slug": "umontreal",

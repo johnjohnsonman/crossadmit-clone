@@ -188,6 +188,12 @@ export async function GET(request: Request) {
       if (id.startsWith("g9-") && admIds.has(`g9-adm-${id.slice(3)}`)) {
         return `/admissions/g9-adm-${id.slice(3)}`;
       }
+      if (id.startsWith("g10-") && admIds.has(`g10-adm-${id.slice(4)}`)) {
+        return `/admissions/g10-adm-${id.slice(4)}`;
+      }
+      if (id.startsWith("g11-") && admIds.has(`g11-adm-${id.slice(4)}`)) {
+        return `/admissions/g11-adm-${id.slice(4)}`;
+      }
       return `/card/${id}`;
     };
 
