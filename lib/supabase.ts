@@ -61,67 +61,101 @@ export function invalidateSupabaseCaches() {
   liveAdmCache = null;
 }
 
+function cleanPgString(s?: string | null): string | null {
+  if (s == null) return null;
+  const noNull = String(s).replace(/\u0000/g, "");
+  return typeof noNull.toWellFormed === "function"
+    ? noNull.toWellFormed()
+    : noNull.replace(/[\uD800-\uDFFF]/g, "");
+}
+
+function cleanPgJson<T>(val: T): T {
+  const raw = JSON.stringify(val);
+  if (!raw) return val;
+  const safe = raw
+    .replace(/\\u0000/g, "")
+    .replace(/\\u[dD][89a-fA-F][0-9a-fA-F]{2}/g, (match, offset, str) => {
+      // Keep valid surrogate pairs, drop lone surrogates
+      const code = parseInt(match.slice(2), 16);
+      if (code >= 0xd800 && code <= 0xdbff) {
+        const next = str.slice(offset + 6, offset + 12);
+        if (/^\\u[dD][c-fC-F][0-9a-fA-F]{2}$/.test(next)) return match;
+        return "";
+      }
+      if (code >= 0xdc00 && code <= 0xdfff) {
+        const prev = str.slice(Math.max(0, offset - 6), offset);
+        if (/^\\u[dD][89abAB][0-9a-fA-F]{2}$/.test(prev)) return match;
+        return "";
+      }
+      return match;
+    });
+  return JSON.parse(safe) as T;
+}
+
 export function toUniversityRow(u: UniversityProfile) {
+  const cleanU = cleanPgJson(u);
   return {
-    slug: u.slug,
-    region: u.region,
-    country: u.country,
-    country_code: u.countryCode,
-    name_ko: u.name.ko,
-    name_en: u.name.en,
-    short_name: u.shortName,
-    yield_rate: u.yieldRate,
-    has_medical: Boolean(u.hasMedical),
-    official_stats: u.officialStats ?? null,
-    profile: u,
+    slug: cleanU.slug,
+    region: cleanU.region,
+    country: cleanU.country,
+    country_code: cleanU.countryCode,
+    name_ko: cleanU.name.ko,
+    name_en: cleanU.name.en,
+    short_name: cleanU.shortName,
+    yield_rate: cleanU.yieldRate,
+    has_medical: Boolean(cleanU.hasMedical),
+    official_stats: cleanU.officialStats ?? null,
+    profile: cleanU,
     updated_at: new Date().toISOString(),
   };
 }
 
 export function toCrossAdmitRow(s: CrossAdmitSubmission) {
-  const created = s.createdAt ? new Date(s.createdAt) : new Date();
+  const cleanS = cleanPgJson(s);
+  const created = cleanS.createdAt ? new Date(cleanS.createdAt) : new Date();
   const safeIso = Number.isNaN(created.getTime())
     ? new Date().toISOString()
     : created.toISOString();
   return {
-    id: s.id,
-    registered_slug: s.registeredSlug ?? null,
-    registered_university: s.registeredUniversity,
-    registered_major: s.registeredMajor ?? null,
-    admitted_slugs: s.admittedSlugs ?? [],
-    admitted_universities: s.admittedUniversities ?? [],
-    year: s.year ?? null,
-    admission_type: s.admissionType ?? null,
-    verified: Boolean(s.verified),
-    source: s.source ?? "direct",
-    review: s.review ?? s.quote ?? null,
-    reason_tags: s.reasonTags ?? [],
-    specs: s.specs ?? null,
+    id: cleanS.id,
+    registered_slug: cleanS.registeredSlug ?? null,
+    registered_university: cleanPgString(cleanS.registeredUniversity) || "",
+    registered_major: cleanPgString(cleanS.registeredMajor),
+    admitted_slugs: cleanS.admittedSlugs ?? [],
+    admitted_universities: (cleanS.admittedUniversities ?? []).map((x) => cleanPgString(x) || ""),
+    year: cleanS.year ?? null,
+    admission_type: cleanPgString(cleanS.admissionType),
+    verified: Boolean(cleanS.verified),
+    source: cleanS.source ?? "direct",
+    review: cleanPgString(cleanS.review ?? cleanS.quote),
+    reason_tags: cleanS.reasonTags ?? [],
+    specs: cleanS.specs ?? null,
     created_at: safeIso,
-    payload: s,
+    payload: cleanS,
   };
 }
 
 export function toAdmissionRow(a: AdmissionRecord) {
-  const created = a.createdAt ? new Date(a.createdAt) : new Date();
+  const cleanA = cleanPgJson(a);
+  const created = cleanA.createdAt ? new Date(cleanA.createdAt) : new Date();
   const safeIso = Number.isNaN(created.getTime())
     ? new Date().toISOString()
     : created.toISOString();
   return {
-    id: a.id,
-    university_slug: a.universitySlug ?? null,
-    university: a.university,
-    university_en: a.universityEn ?? null,
-    major: a.major ?? null,
-    year: a.year ?? null,
-    admission_type: a.admissionType ?? null,
-    status: a.status ?? "합격",
-    source: a.source ?? "web",
-    also_admitted: a.alsoAdmitted ?? [],
-    review: a.review ?? null,
-    likes: a.likes ?? 0,
+    id: cleanA.id,
+    university_slug: cleanA.universitySlug ?? null,
+    university: cleanPgString(cleanA.university) || "",
+    university_en: cleanPgString(cleanA.universityEn),
+    major: cleanPgString(cleanA.major),
+    year: cleanA.year ?? null,
+    admission_type: cleanPgString(cleanA.admissionType),
+    status: cleanA.status ?? "합격",
+    source: cleanA.source ?? "web",
+    also_admitted: (cleanA.alsoAdmitted ?? []).map((x) => cleanPgString(x) || ""),
+    review: cleanPgString(cleanA.review),
+    likes: cleanA.likes ?? 0,
     created_at: safeIso,
-    payload: a,
+    payload: cleanA,
   };
 }
 
