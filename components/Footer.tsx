@@ -38,6 +38,14 @@ export default function Footer() {
               >
                 <span>▶ YouTube @crossadmit</span>
               </a>
+              <a
+                href="https://www.instagram.com/crossadmit"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] hover:opacity-90 text-white px-2.5 py-1 text-[11px] font-black transition"
+              >
+                <span>◎ Instagram @crossadmit</span>
+              </a>
             </div>
             <p className="text-stone-500">
               © 2026–2027 CrossAdmit. Statistical transparency for university applicants worldwide.
