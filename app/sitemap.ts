@@ -67,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const c of comparisons) {
     addPair(c.slug1, c.slug2, c.isCurated ? 0.92 : 0.84);
-    if (vsPairs.length >= 1500) break;
+    if (vsPairs.length >= 2600) break;
   }
 
   // 2. High-search-volume global marquee pairs across all 12 regions
@@ -186,7 +186,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     addPair(a, b, 0.88);
   }
 
-  // 3. Auto-generate regional peer comparisons across ALL 12 regions (top 14 per region paired with nearest yield peers)
+  // 3. Auto-generate regional peer comparisons across ALL 12 regions (top 40 per region paired with nearest yield peers)
   const byRegion = new Map<string, typeof universities>();
   for (const u of universities) {
     const arr = byRegion.get(u.region) || [];
@@ -194,25 +194,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     byRegion.set(u.region, arr);
   }
   for (const [, list] of byRegion.entries()) {
-    const sorted = [...list].sort((a, b) => b.yieldRate - a.yieldRate).slice(0, 28);
+    const sorted = [...list].sort((a, b) => b.yieldRate - a.yieldRate).slice(0, 42);
     for (let i = 0; i < sorted.length; i++) {
-      for (let j = i + 1; j < Math.min(sorted.length, i + 6); j++) {
+      for (let j = i + 1; j < Math.min(sorted.length, i + 7); j++) {
         addPair(sorted[i].slug, sorted[j].slug, 0.76);
       }
     }
   }
 
-  // 4. Cross-continental high-search-volume pairs (e.g. Global Top 20 vs Global Top 20)
+  // 4. Cross-continental high-search-volume pairs (Global Top 35 vs Global Top 35)
   const globalTop = [...universities]
     .sort((a, b) => b.yieldRate - a.yieldRate)
-    .slice(0, 25);
+    .slice(0, 35);
   for (let i = 0; i < globalTop.length; i++) {
-    for (let j = i + 1; j < Math.min(globalTop.length, i + 8); j++) {
+    for (let j = i + 1; j < Math.min(globalTop.length, i + 10); j++) {
       addPair(globalTop[i].slug, globalTop[j].slug, 0.8);
     }
   }
 
-  const vsRoutes: MetadataRoute.Sitemap = vsPairs.slice(0, 2100).map((p) => ({
+  const vsRoutes: MetadataRoute.Sitemap = vsPairs.slice(0, 3800).map((p) => ({
     url: `${baseUrl}/vs/${p.slug1}-vs-${p.slug2}`,
     lastModified: now,
     changeFrequency: "weekly",

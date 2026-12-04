@@ -235,15 +235,25 @@ export async function GET(request: Request) {
       return b.admissionsCount - a.admissionsCount;
     });
 
-    return NextResponse.json({
-      success: true,
-      totalUniversities: universities.length,
-      totalCrossAdmitRecords: subs.length,
-      totalAdmissionsRecords: admissions.length,
-      regionCounts,
-      filteredCount: rows.length,
-      rankings: rows,
-    });
+    const totalCountries = new Set(universities.map((u) => u.countryCode || u.country)).size;
+
+    return NextResponse.json(
+      {
+        success: true,
+        totalUniversities: universities.length,
+        totalCountries,
+        totalCrossAdmitRecords: subs.length,
+        totalAdmissionsRecords: admissions.length,
+        regionCounts,
+        filteredCount: rows.length,
+        rankings: rows,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        },
+      }
+    );
   } catch (err) {
     console.error("[GET /api/rankings]", err);
     return NextResponse.json({ success: false, error: "Failed to build rankings" }, { status: 500 });

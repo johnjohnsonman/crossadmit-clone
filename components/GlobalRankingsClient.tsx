@@ -51,7 +51,8 @@ export default function GlobalRankingsClient() {
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState<RankedUniversityRow[]>([]);
   const [meta, setMeta] = useState({
-    totalUniversities: 410,
+    totalUniversities: 806,
+    totalCountries: 120,
     totalCrossAdmitRecords: 0,
     totalAdmissionsRecords: 0,
     regionCounts: {} as Record<string, number>,
@@ -69,7 +70,8 @@ export default function GlobalRankingsClient() {
         if (!active || !data.success) return;
         setRows(data.rankings || []);
         setMeta({
-          totalUniversities: data.totalUniversities || 410,
+          totalUniversities: data.totalUniversities || 806,
+          totalCountries: data.totalCountries || 120,
           totalCrossAdmitRecords: data.totalCrossAdmitRecords || 0,
           totalAdmissionsRecords: data.totalAdmissionsRecords || 0,
           regionCounts: data.regionCounts || {},
@@ -100,7 +102,7 @@ export default function GlobalRankingsClient() {
                 REVEALED PREFERENCE LEADERBOARD
               </span>
               <span className="rounded-md bg-white/10 text-stone-200 border border-white/20 px-2.5 py-0.5 text-[11px] font-bold">
-                {meta.totalUniversities} Universities · 48 Countries
+                {meta.totalUniversities} Universities · {meta.totalCountries} Countries
               </span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight">

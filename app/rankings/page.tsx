@@ -7,7 +7,7 @@ const BASE_URL = "https://www.crossadmit.com";
 export const metadata: Metadata = {
   title: "2026 Global Cross-Admit University Rankings | Revealed Preference Leaderboard",
   description:
-    "Compare 410 global universities across 48 countries by real Cross-Admit Revealed Preference — where dual-admitted students actually enroll, head-to-head win rates, and official government admissions disclosures.",
+    "Compare 806 global universities across 120 countries by real Cross-Admit Revealed Preference — where dual-admitted students actually enroll, head-to-head win rates, and official government admissions disclosures.",
   alternates: { canonical: `${BASE_URL}/rankings` },
   keywords: [
     "cross admit rankings",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "2026 Global Cross-Admit University Rankings | CrossAdmit",
     description:
-      "Where dual-admitted students actually enroll across 410 global universities in 48 countries.",
+      "Where dual-admitted students actually enroll across 806 global universities in 120 countries.",
     url: `${BASE_URL}/rankings`,
     siteName: "CrossAdmit",
     type: "website",
@@ -29,7 +29,8 @@ export const metadata: Metadata = {
 };
 
 export default function RankingsPage() {
-  const top20 = [...getUniversities()]
+  const allUnis = getUniversities();
+  const top20 = [...allUnis]
     .sort((a, b) => b.yieldRate - a.yieldRate)
     .slice(0, 20);
 
@@ -38,7 +39,7 @@ export default function RankingsPage() {
     "@type": "ItemList",
     name: "2026 Global Cross-Admit Revealed Preference University Rankings",
     url: `${BASE_URL}/rankings`,
-    numberOfItems: 410,
+    numberOfItems: allUnis.length,
     itemListElement: top20.map((u, idx) => ({
       "@type": "ListItem",
       position: idx + 1,

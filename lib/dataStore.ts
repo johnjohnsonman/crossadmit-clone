@@ -12,17 +12,26 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const TMP_DATA_DIR = path.join(os.tmpdir(), "crossadmit-data");
 const IS_VERCEL = process.env.VERCEL === "1";
 
+const JSON_MEM_CACHE = new Map<string, { mtimeMs: number; value: unknown }>();
+
 function readJson<T>(filename: string, fallback: T): T {
   try {
+    let targetPath = path.join(DATA_DIR, filename);
     if (IS_VERCEL) {
       const tmpPath = path.join(TMP_DATA_DIR, filename);
       if (fs.existsSync(tmpPath)) {
-        return JSON.parse(fs.readFileSync(tmpPath, "utf-8")) as T;
+        targetPath = tmpPath;
       }
     }
-    const filePath = path.join(DATA_DIR, filename);
-    if (!fs.existsSync(filePath)) return fallback;
-    return JSON.parse(fs.readFileSync(filePath, "utf-8")) as T;
+    if (!fs.existsSync(targetPath)) return fallback;
+    const mtimeMs = fs.statSync(targetPath).mtimeMs;
+    const cached = JSON_MEM_CACHE.get(targetPath);
+    if (cached && cached.mtimeMs === mtimeMs) {
+      return (Array.isArray(cached.value) ? [...cached.value] : cached.value) as T;
+    }
+    const parsed = JSON.parse(fs.readFileSync(targetPath, "utf-8")) as T;
+    JSON_MEM_CACHE.set(targetPath, { mtimeMs, value: parsed });
+    return (Array.isArray(parsed) ? [...parsed] : parsed) as T;
   } catch (err) {
     console.error(`[dataStore] Failed to read ${filename}:`, err);
     return fallback;
@@ -31,6 +40,8 @@ function readJson<T>(filename: string, fallback: T): T {
 
 function writeJson<T>(filename: string, data: T): void {
   const payload = JSON.stringify(data, null, 2);
+  JSON_MEM_CACHE.delete(path.join(DATA_DIR, filename));
+  JSON_MEM_CACHE.delete(path.join(TMP_DATA_DIR, filename));
   if (IS_VERCEL) {
     try {
       if (!fs.existsSync(TMP_DATA_DIR)) {

@@ -73,12 +73,19 @@ export async function POST(request: Request) {
 
       const uRows = sliceRows(
         getUniversities().map((u) => {
-          const cachedYt = existingYtMap.get(u.slug);
-          const merged =
-            cachedYt && !(u.youtube || []).some((v) => Boolean(v.youtubeId))
-              ? { ...u, youtube: cachedYt as typeof u.youtube }
-              : u;
-          return toUniversityRow(merged);
+          const cachedYt = (existingYtMap.get(u.slug) || []) as Array<{ youtubeId?: string }>;
+          const localYt = (u.youtube || []).filter((v) => Boolean(v.youtubeId));
+          if (cachedYt.length > 0) {
+            const seen = new Set<string>();
+            const mergedYt = [...cachedYt, ...localYt].filter((v) => {
+              const id = v?.youtubeId;
+              if (!id || seen.has(id)) return false;
+              seen.add(id);
+              return true;
+            });
+            return toUniversityRow({ ...u, youtube: mergedYt.slice(0, 10) as typeof u.youtube });
+          }
+          return toUniversityRow(u);
         })
       );
       for (let i = 0; i < uRows.length; i += batchSize) {

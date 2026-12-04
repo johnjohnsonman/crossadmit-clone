@@ -1227,5 +1227,2030 @@
         ]
       }
     ]
+  },
+  {
+    "id": "ucla-vs-uc-berkeley",
+    "category": "global",
+    "badge": "US Public Ivy #1",
+    "tag": "미국 UC 빅매치",
+    "leftSlug": "ucla",
+    "rightSlug": "uc-berkeley",
+    "leftName": "UCLA",
+    "rightName": "UC 버클리",
+    "leftShort": "UCLA",
+    "rightShort": "UCB",
+    "leftColor": "#2774AE",
+    "rightColor": "#003262",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 48,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "UCLA vs UC 버클리",
+      "en": "UCLA vs UC Berkeley",
+      "zh": "UCLA vs 加州大学伯克利分校",
+      "ja": "UCLA vs UCバークレー"
+    },
+    "subtitle": {
+      "ko": "캘리포니아 공립 최강 라이벌 — 동시합격 학생들의 실제 최종 등록 선택",
+      "en": "California's #1 public university rivalry — where dual-admits actually enroll",
+      "zh": "加州公立双雄对决 — 双录取学生的真实最终选择",
+      "ja": "カリフォルニア公立最高峰対決 — W合格者の実際の進学選択"
+    },
+    "insight": {
+      "ko": "CS·공학 연구 중심이면 버클리, 캠퍼스 라이프·기숙사·LA 커리어 및 의학 트랙에서는 UCLA 선호가 강하게 나타납니다.",
+      "en": "UC Berkeley draws EECS and research-focused admits, while UCLA wins strongly on campus life, dining, pre-med, and LA industry access.",
+      "zh": "计算机与科研方向更偏好伯克利，而校园生活、医学预科与洛杉矶资源让 UCLA 备受欢迎。",
+      "ja": "CS・研究志向はバークレー、キャンパスライフやプレメッドではUCLAが強く選ばれています。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 50,
+        "rightPct": 50,
+        "n": 44
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 57,
+        "rightPct": 43,
+        "n": 34
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 53,
+        "rightPct": 47,
+        "n": 20
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "ucla-vs-uc-berkeley-l1",
+        "user": "admit_ucla_1",
+        "verified": true,
+        "also": "UCB",
+        "text": "Top-ranked campus dining, Westwood lifestyle, and strong pre-med & entertainment access in LA.",
+        "likes": 28,
+        "tags": [
+          "Campus Life",
+          "Location"
+        ]
+      },
+      {
+        "id": "ucla-vs-uc-berkeley-l2",
+        "user": "admit_ucla_2",
+        "verified": false,
+        "also": "UCB",
+        "text": "Collaborative undergraduate culture and balanced academics without grade deflation pressure.",
+        "likes": 21,
+        "tags": [
+          "Culture",
+          "Well-being"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "ucla-vs-uc-berkeley-r1",
+        "user": "admit_uc-b_1",
+        "verified": true,
+        "also": "UCLA",
+        "text": "Unmatched EECS, Haas Business, and direct Silicon Valley recruiting pipeline.",
+        "likes": 26,
+        "tags": [
+          "CS / Tech",
+          "Silicon Valley"
+        ]
+      },
+      {
+        "id": "ucla-vs-uc-berkeley-r2",
+        "user": "admit_uc-b_2",
+        "verified": false,
+        "also": "UCLA",
+        "text": "Global research prestige and proximity to San Francisco startup ecosystem.",
+        "likes": 20,
+        "tags": [
+          "Research",
+          "Startups"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mit-vs-stanford",
+    "category": "global",
+    "badge": "STEM & Startup Titans",
+    "tag": "글로벌 테크 최강전",
+    "leftSlug": "mit",
+    "rightSlug": "stanford",
+    "leftName": "MIT",
+    "rightName": "스탠포드 대학교",
+    "leftShort": "MIT",
+    "rightShort": "Stanford",
+    "leftColor": "#750014",
+    "rightColor": "#8C1515",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 46,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "MIT vs 스탠퍼드",
+      "en": "MIT vs Stanford",
+      "zh": "麻省理工学院 vs 斯坦福大学",
+      "ja": "MIT vs スタンフォード大学"
+    },
+    "subtitle": {
+      "ko": "세계 최고 공학·AI·창업 명문 동시합격자의 실제 진학 비율",
+      "en": "The ultimate STEM & entrepreneurship cross-admit showdown",
+      "zh": "全球顶尖理工与创业名校双录取真实去向",
+      "ja": "世界最高峰の理工・起業名門W合格者の実際の進路"
+    },
+    "insight": {
+      "ko": "순수 공학·이론·딥테크 연구는 MIT, 실리콘밸리 창업·날씨·학제간 융합 경험은 스탠퍼드 선호가 두드러집니다.",
+      "en": "MIT leads among hardcore engineering & theoretical STEM admits; Stanford wins broadly on Silicon Valley access, interdisciplinary breadth, and California climate.",
+      "zh": "硬核理工与基础科研偏爱 MIT，硅谷创业生态与跨学科广度则让斯坦福占据优势。",
+      "ja": "純粋工学・研究はMIT、シリコンバレー起業環境と気候ではスタンフォードが優位です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 19,
+        "rightPct": 81,
+        "n": 24
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 26,
+        "rightPct": 74,
+        "n": 19
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 22,
+        "rightPct": 78,
+        "n": 11
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "mit-vs-stanford-l1",
+        "user": "admit_mit_1",
+        "verified": true,
+        "also": "Stanford",
+        "text": "Unrivaled technical rigor, UROP undergraduate research from freshman year, and Kendall Square biotech/AI hub.",
+        "likes": 28,
+        "tags": [
+          "Research",
+          "STEM Rigor"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "mit-vs-stanford-r1",
+        "user": "admit_stan_1",
+        "verified": true,
+        "also": "MIT",
+        "text": "Direct Silicon Valley VC network, interdisciplinary flexibility across CS and humanities, and year-round sunshine.",
+        "likes": 26,
+        "tags": [
+          "Startups",
+          "Campus Life"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harvard-vs-yale",
+    "category": "global",
+    "badge": "Ivy Crown",
+    "tag": "아이비리그 전통 라이벌",
+    "leftSlug": "harvard",
+    "rightSlug": "yale",
+    "leftName": "하버드 대학교",
+    "rightName": "예일 대학교",
+    "leftShort": "Harvard",
+    "rightShort": "Yale",
+    "leftColor": "#A51C30",
+    "rightColor": "#00356B",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 68,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "하버드 vs 예일",
+      "en": "Harvard vs Yale",
+      "zh": "哈佛大学 vs 耶鲁大学",
+      "ja": "ハーバード vs イェール"
+    },
+    "subtitle": {
+      "ko": "미국 최고 전통 라이벌 'The Game' — 동시합격자의 실제 등록 데이터",
+      "en": "America's oldest collegiate rivalry — real dual-admit enrollment split",
+      "zh": "美国历史最悠久的常春藤宿敌对决真实数据",
+      "ja": "米国最古のアイビー対決 — 同時合格者の進学データ"
+    },
+    "insight": {
+      "ko": "글로벌 브랜드 파워와 보스턴 입지에서는 하버드가 앞서지만, 학부 중심 레지덴셜 칼리지 문화에 끌려 예일을 택하는 학생도 꾸준합니다.",
+      "en": "Harvard leads on global brand and Boston/Cambridge access, while Yale wins admits prioritizing undergraduate focus and residential college community.",
+      "zh": "哈佛凭借全球声誉与波士顿区位领先，耶鲁则以本科住宿学院文化吸引大批学生。",
+      "ja": "世界的ブランドとボストン立地でハーバードが先行、学部重視の寮文化でイェールを選ぶ層も根強いです。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 63,
+        "rightPct": 37,
+        "n": 25
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 70,
+        "rightPct": 30,
+        "n": 20
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 66,
+        "rightPct": 34,
+        "n": 11
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "harvard-vs-yale-l1",
+        "user": "admit_harv_1",
+        "verified": true,
+        "also": "Yale",
+        "text": "Global alumni reach, Boston ecosystem, and unmatched strength in economics, government, and pre-law/med.",
+        "likes": 28,
+        "tags": [
+          "Brand",
+          "Network"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "harvard-vs-yale-r1",
+        "user": "admit_yale_1",
+        "verified": true,
+        "also": "Harvard",
+        "text": "Tight-knit residential college system, undergraduate-first faculty mentorship, and strong arts & humanities.",
+        "likes": 26,
+        "tags": [
+          "Community",
+          "Undergrad Focus"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harvard-vs-mit",
+    "category": "global",
+    "badge": "Cambridge Showdown",
+    "tag": "케임브리지 더비",
+    "leftSlug": "harvard",
+    "rightSlug": "mit",
+    "leftName": "하버드 대학교",
+    "rightName": "MIT",
+    "leftShort": "Harvard",
+    "rightShort": "MIT",
+    "leftColor": "#A51C30",
+    "rightColor": "#750014",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 52,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "하버드 vs MIT",
+      "en": "Harvard vs MIT",
+      "zh": "哈佛大学 vs 麻省理工学院",
+      "ja": "ハーバード vs MIT"
+    },
+    "subtitle": {
+      "ko": "같은 케임브리지에 위치한 두 거인의 동시합격 선택 데이터",
+      "en": "Two miles apart in Cambridge — how dual-admits choose between Harvard and MIT",
+      "zh": "同处剑桥市的两大世界名校双录取真实去向",
+      "ja": "同じケンブリッジにある二大名門のW合格進学比較"
+    },
+    "insight": {
+      "ko": "CS·공학·물리 전공은 MIT, 경제·법학·의학·인문 융합 트랙은 하버드로 전공에 따라 선택이 선명하게 갈립니다.",
+      "en": "Choice splits sharply by major: CS, engineering, and quantitative STEM lean MIT, while economics, policy, and liberal arts lean Harvard.",
+      "zh": "按专业分化极为明显：理工与计算机倾向 MIT，经济、政策与人文社科倾向哈佛。",
+      "ja": "専攻による分岐が明確で、CS・工学はMIT、経済・法学・リベラルアーツはハーバードが優勢です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 38,
+        "rightPct": 62,
+        "n": 8
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 45,
+        "rightPct": 55,
+        "n": 6
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 41,
+        "rightPct": 59,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "harvard-vs-mit-l1",
+        "user": "admit_harv_1",
+        "verified": true,
+        "also": "MIT",
+        "text": "Broad liberal arts foundation plus cross-registration at MIT whenever needed.",
+        "likes": 28,
+        "tags": [
+          "Breadth",
+          "Cross-Reg"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "harvard-vs-mit-r1",
+        "user": "admit_mit_1",
+        "verified": true,
+        "also": "Harvard",
+        "text": "Pure builder & maker culture surrounded by the world's top engineers and quantitative thinkers.",
+        "likes": 26,
+        "tags": [
+          "Builder Culture",
+          "STEM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "columbia-vs-upenn",
+    "category": "global",
+    "badge": "Ivy Finance & NYC",
+    "tag": "아이비 경영·금융",
+    "leftSlug": "columbia",
+    "rightSlug": "upenn",
+    "leftName": "컬럼비아 대학교",
+    "rightName": "펜실베이니아 대학교 (UPenn)",
+    "leftShort": "Columbia",
+    "rightShort": "UPenn",
+    "leftColor": "#1D4ED8",
+    "rightColor": "#011F5B",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 44,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "컬럼비아 vs 펜실베이니아대 (UPenn)",
+      "en": "Columbia vs UPenn",
+      "zh": "哥伦比亚大学 vs 宾夕法尼亚大学",
+      "ja": "コロンビア vs ペンシルベニア大学"
+    },
+    "subtitle": {
+      "ko": "뉴욕 맨해튼 코어 커리큘럼 vs 와튼 스쿨 실용 커리어 대결",
+      "en": "Manhattan Core Curriculum vs Wharton & pre-professional Ivy powerhouse",
+      "zh": "纽约曼哈顿核心课程 vs 沃顿商学院务实路线",
+      "ja": "ニューヨーク立地・コア教育 vs ウォートン実学キャリア対決"
+    },
+    "insight": {
+      "ko": "월스트리트·컨설팅·경영학(Wharton) 지망생은 UPenn 선호가 높고, 뉴욕 생활·인문·저널리즘·공학은 컬럼비아가 강세입니다.",
+      "en": "UPenn (especially Wharton and dual-degree programs) dominates pre-professional finance & business, while Columbia wins admits seeking NYC immersion and the Core.",
+      "zh": "商科与金融方向沃顿优势明显，而向往纽约都市资源与通识教育的学生更青睐哥大。",
+      "ja": "金融・経営（ウォートン）はUPenn、ニューヨークでの生活とリベラルアーツはコロンビアが人気です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 51,
+        "rightPct": 49,
+        "n": 11
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 58,
+        "rightPct": 42,
+        "n": 8
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 54,
+        "rightPct": 46,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "columbia-vs-upenn-l1",
+        "user": "admit_colu_1",
+        "verified": true,
+        "also": "UPenn",
+        "text": "Living in Manhattan with direct access to finance, media, tech, and the iconic Core Curriculum.",
+        "likes": 28,
+        "tags": [
+          "NYC",
+          "Core Curriculum"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "columbia-vs-upenn-r1",
+        "user": "admit_upen_1",
+        "verified": true,
+        "also": "Columbia",
+        "text": "Wharton undergraduate business, interdisciplinary M&T/Huntsman tracks, and tight campus community.",
+        "likes": 26,
+        "tags": [
+          "Wharton",
+          "Career"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "duke-vs-northwestern",
+    "category": "global",
+    "badge": "Top 10 Private Rival",
+    "tag": "미국 T10 사립 빅매치",
+    "leftSlug": "duke",
+    "rightSlug": "northwestern",
+    "leftName": "듀크 대학교",
+    "rightName": "노스웨스턴 대학교",
+    "leftShort": "Duke",
+    "rightShort": "Northwestern",
+    "leftColor": "#003087",
+    "rightColor": "#4E2A84",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 54,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "듀크대 vs 노스웨스턴대",
+      "en": "Duke vs Northwestern",
+      "zh": "杜克大学 vs 西北大学",
+      "ja": "デューク vs ノースウェスタン"
+    },
+    "subtitle": {
+      "ko": "미국 최상위 사립 연구중심대학 동시합격자의 실제 선택",
+      "en": "Two Top-10 private powerhouses with Big-Time athletics — where dual-admits go",
+      "zh": "美国前十顶尖私立研究型大学双录取真实选择",
+      "ja": "米国トップ10私立研究大学W合格者のリアルな選択"
+    },
+    "insight": {
+      "ko": "금융·의학·남부 따뜻한 캠퍼스 분위기는 듀크, 시카고 대도시 접근성·언론(Medill)·경제·공학 융합은 노스웨스턴이 강세입니다.",
+      "en": "Duke wins on campus spirit, finance/pre-med pipelines, and warmer weather; Northwestern stands out for Chicago proximity, Medill journalism, and quarter-system flexibility.",
+      "zh": "杜克以金融、医学预科和校园氛围见长，西北大学凭借芝加哥区位、传媒与跨学科优势吸引学生。",
+      "ja": "金融・医学・温暖な気候はデューク、シカゴ近接とジャーナリズム・柔軟な履修はノースウェスタンが強みです。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 84,
+        "rightPct": 16,
+        "n": 8
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 85,
+        "rightPct": 15,
+        "n": 6
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 87,
+        "rightPct": 13,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "duke-vs-northwestern-l1",
+        "user": "admit_duke_1",
+        "verified": true,
+        "also": "Northwestern",
+        "text": "Vibrant campus culture, elite finance/consulting placement, and milder North Carolina weather.",
+        "likes": 28,
+        "tags": [
+          "Campus Spirit",
+          "Finance"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "duke-vs-northwestern-r1",
+        "user": "admit_nort_1",
+        "verified": true,
+        "also": "Duke",
+        "text": "Chicago metro access, quarter system allowing double majors, and powerhouse economics & engineering.",
+        "likes": 26,
+        "tags": [
+          "Chicago",
+          "Interdisciplinary"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cmu-vs-uc-berkeley",
+    "category": "global",
+    "badge": "CS & AI #1 Battle",
+    "tag": "컴퓨터공학 최강전",
+    "leftSlug": "cmu",
+    "rightSlug": "uc-berkeley",
+    "leftName": "카네기멜론 대학교 (CMU)",
+    "rightName": "UC 버클리",
+    "leftShort": "CMU",
+    "rightShort": "UCB",
+    "leftColor": "#C41230",
+    "rightColor": "#003262",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 49,
+    "baseLeftAll": 6,
+    "baseRightAll": 6,
+    "baseLeftVer": 2,
+    "baseRightVer": 2,
+    "title": {
+      "ko": "카네기멜론 (CMU) vs UC 버클리",
+      "en": "CMU vs UC Berkeley",
+      "zh": "卡内基梅隆大学 vs UC伯克利",
+      "ja": "CMU vs UCバークレー"
+    },
+    "subtitle": {
+      "ko": "세계 CS·AI 랭킹 공동 최상위 두 학교 동시합격자의 실제 선택",
+      "en": "World #1 Computer Science & AI showdown — CMU SCS vs Berkeley EECS",
+      "zh": "全球计算机与人工智能并列第一的双雄对决",
+      "ja": "世界トップCS・AI対決 — CMU SCS vs バークレーEECS"
+    },
+    "insight": {
+      "ko": "소규모 정예 CS 커리큘럼과 로보틱스·AI 집중 환경은 CMU, 캘리포니아 공립 학비 메리트와 실리콘밸리 직결 네트워크는 버클리가 우세합니다.",
+      "en": "CMU SCS attracts admits wanting small-cohort CS rigor and robotics/AI focus; Berkeley EECS wins on in-state value, Bay Area startup density, and broad campus life.",
+      "zh": "小班硬核计算机与机器人方向偏好 CMU，加州性价比与硅谷直通车则是伯克利的王牌。",
+      "ja": "少人数精鋭CS教育とロボティクスはCMU、州内学費とシリコンバレー直結はバークレーが選ばれます。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 32,
+        "rightPct": 68,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 39,
+        "rightPct": 61,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 35,
+        "rightPct": 65,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "cmu-vs-uc-berkeley-l1",
+        "user": "admit_cmu_1",
+        "verified": true,
+        "also": "UCB",
+        "text": "Dedicated School of Computer Science with intimate classes, AI/robotics labs, and top quant/tech recruiting.",
+        "likes": 28,
+        "tags": [
+          "CS Rigor",
+          "Small Classes"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "cmu-vs-uc-berkeley-r1",
+        "user": "admit_uc-b_1",
+        "verified": true,
+        "also": "CMU",
+        "text": "Bay Area startup ecosystem, world-changing AI research labs (BAIR), and strong California value.",
+        "likes": 26,
+        "tags": [
+          "Silicon Valley",
+          "Value"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gatech-vs-uiuc",
+    "category": "global",
+    "badge": "Public Engineering Titans",
+    "tag": "미국 공립 공대 빅매치",
+    "leftSlug": "gatech",
+    "rightSlug": "uiuc",
+    "leftName": "조지아 공과대학교",
+    "rightName": "일리노이 대학교 (UIUC)",
+    "leftShort": "GaTech",
+    "rightShort": "UIUC",
+    "leftColor": "#B3A369",
+    "rightColor": "#E84A27",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 53,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "조지아텍 vs UIUC",
+      "en": "Georgia Tech vs UIUC",
+      "zh": "佐治亚理工 vs 伊利诺伊香槟 (UIUC)",
+      "ja": "ジョージア工科 vs UIUC"
+    },
+    "subtitle": {
+      "ko": "미국 공립 공학·컴퓨터공학 최강 라이벌 동시합격 선택 데이터",
+      "en": "Top public engineering & CS rivals — Atlanta tech hub vs Urbana-Champaign powerhouse",
+      "zh": "美国公立工科与计算机顶尖宿敌双录取数据",
+      "ja": "米国公立工学・CSトップ対決のW合格データ"
+    },
+    "insight": {
+      "ko": "애틀랜타 대도시 입지·따뜻한 기후·산학 Co-op 프로그램은 조지아텍, 순수 CS 연구 깊이와 중서부 빅텐 캠퍼스는 UIUC가 강점입니다.",
+      "en": "Georgia Tech wins on Atlanta urban access, milder climate, and co-op pipelines; UIUC excels in pure CS systems research and classic Big Ten campus life.",
+      "zh": "亚特兰大都市区位与带薪实习偏向佐治亚理工，纯 CS 科研深度与大十联盟氛围偏向 UIUC。",
+      "ja": "アトランタ立地・温暖な気候・Co-opはジョージア工科、CS研究の深みはUIUCが評価されています。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 70,
+        "rightPct": 30,
+        "n": 8
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 77,
+        "rightPct": 23,
+        "n": 6
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 73,
+        "rightPct": 27,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "gatech-vs-uiuc-l1",
+        "user": "admit_gate_1",
+        "verified": true,
+        "also": "UIUC",
+        "text": "Midtown Atlanta location, top-5 engineering across every discipline, and strong co-op & internship culture.",
+        "likes": 28,
+        "tags": [
+          "Location",
+          "Co-op"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "gatech-vs-uiuc-r1",
+        "user": "admit_uiuc_1",
+        "verified": true,
+        "also": "GaTech",
+        "text": "Legendary Grainger Engineering & CS alumni network powering Silicon Valley and Wall Street quant firms.",
+        "likes": 26,
+        "tags": [
+          "CS Network",
+          "Research"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "umich-vs-ut-austin",
+    "category": "global",
+    "badge": "Public Flagship Clash",
+    "tag": "미국 주립대 플래그십",
+    "leftSlug": "umich",
+    "rightSlug": "ut-austin",
+    "leftName": "미시간 대학교",
+    "rightName": "텍사스 대학교 오스틴",
+    "leftShort": "UMich",
+    "rightShort": "UT Austin",
+    "leftColor": "#00274C",
+    "rightColor": "#BF5700",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 55,
+    "baseLeftAll": 10,
+    "baseRightAll": 9,
+    "baseLeftVer": 4,
+    "baseRightVer": 4,
+    "title": {
+      "ko": "미시간대 (UMich) vs UT 오스틴",
+      "en": "UMich vs UT Austin",
+      "zh": "密歇根大学 vs 得州大学奥斯汀分校",
+      "ja": "ミシガン大学 vs UTオースティン"
+    },
+    "subtitle": {
+      "ko": "로스 경영대·앤아버 vs 맥콤스·오스틴 테크 허브 동시합격 비교",
+      "en": "Ann Arbor's Ross & Engineering vs Austin's booming tech hub & McCombs",
+      "zh": "安娜堡罗斯商学院 vs 奥斯汀科技中心双录取对比",
+      "ja": "アナーバーのロス経営・工学 vs オースティン新興テック拠点"
+    },
+    "insight": {
+      "ko": "전통적 동문 파워·월스트리트(Ross)·광범위한 학문 최상위권은 미시간대, 텍사스 주내 학비·오스틴 테크 붐·날씨는 UT 오스틴이 강세입니다.",
+      "en": "UMich commands elite national prestige across Ross, engineering, and alumni reach; UT Austin wins strongly on Texas tuition value, Turing/BHP honors, and Austin's tech growth.",
+      "zh": "密歇根在全美声誉与商工综合实力领先，UT奥斯汀凭借州内学费、科技就业与气候大受欢迎。",
+      "ja": "全米ブランドと卒業生網はミシガン、オースティンのテック成長と学費コスパはUTが強力です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 52,
+        "rightPct": 48,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 59,
+        "rightPct": 41,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 55,
+        "rightPct": 45,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "umich-vs-ut-austin-l1",
+        "user": "admit_umic_1",
+        "verified": true,
+        "also": "UT Austin",
+        "text": "Top-5 business (Ross) and engineering combined with one of the strongest global alumni networks.",
+        "likes": 28,
+        "tags": [
+          "Alumni",
+          "Ross Business"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "umich-vs-ut-austin-r1",
+        "user": "admit_ut-a_1",
+        "verified": true,
+        "also": "UMich",
+        "text": "Booming Austin tech ecosystem, elite CS & McCombs business, and unbeatable value for Texas residents.",
+        "likes": 26,
+        "tags": [
+          "Austin Tech",
+          "Value"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "williams-vs-amherst",
+    "category": "global",
+    "badge": "LAC #1 vs #2",
+    "tag": "리버럴 아츠 최강전",
+    "leftSlug": "williams",
+    "rightSlug": "amherst",
+    "leftName": "윌리엄스 칼리지",
+    "rightName": "애머스트 칼리지",
+    "leftShort": "Williams",
+    "rightShort": "Amherst",
+    "leftColor": "#500082",
+    "rightColor": "#3F1F69",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 54,
+    "baseLeftAll": 11,
+    "baseRightAll": 9,
+    "baseLeftVer": 4,
+    "baseRightVer": 4,
+    "title": {
+      "ko": "윌리엄스 칼리지 vs 애머스트 칼리지",
+      "en": "Williams vs Amherst",
+      "zh": "威廉姆斯学院 vs 阿默斯特学院",
+      "ja": "ウィリアムズ vs アマースト"
+    },
+    "subtitle": {
+      "ko": "미국 리버럴 아츠 칼리지(LAC) 1·2위 라이벌의 실제 등록 선택",
+      "en": "The Little Three crown — #1 vs #2 U.S. Liberal Arts College cross-admit split",
+      "zh": "美国文理学院第一与第二的巅峰对决",
+      "ja": "全米リベラルアーツ1位・2位のW合格進学対決"
+    },
+    "insight": {
+      "ko": "옥스브리지식 튜토리얼 수업과 월스트리트 동문 네트워크는 윌리엄스, 완전 자유 커리큘럼(Open Curriculum)과 5개 대학 컨소시엄은 애머스트가 매력 포인트입니다.",
+      "en": "Williams stands out for its Oxford-style tutorials and tight alumni network; Amherst wins admits wanting an Open Curriculum and the Five College Consortium.",
+      "zh": "威廉姆斯以牛津式导师制和强大校友网著称，阿默斯特则以开放课程和五校联盟备受青睐。",
+      "ja": "オックスフォード式チュートリアルはウィリアムズ、自由履修と5大学連合はアマーストが強みです。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 52,
+        "rightPct": 48,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 59,
+        "rightPct": 41,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 55,
+        "rightPct": 45,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "williams-vs-amherst-l1",
+        "user": "admit_will_1",
+        "verified": true,
+        "also": "Amherst",
+        "text": "Oxford-style 2-student tutorials, Winter Study, and legendary alumni loyalty in finance & academia.",
+        "likes": 28,
+        "tags": [
+          "Tutorials",
+          "Alumni"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "williams-vs-amherst-r1",
+        "user": "admit_amhe_1",
+        "verified": true,
+        "also": "Williams",
+        "text": "Completely Open Curriculum, Five College Consortium access, and a lively college town.",
+        "likes": 26,
+        "tags": [
+          "Open Curriculum",
+          "Location"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "imperial-vs-ucl",
+    "category": "global",
+    "badge": "London STEM & Global",
+    "tag": "영국 런던 더비",
+    "leftSlug": "imperial",
+    "rightSlug": "ucl",
+    "leftName": "임페리얼 칼리지 런던",
+    "rightName": "유니버시티 칼리지 런던 (UCL)",
+    "leftShort": "Imperial",
+    "rightShort": "UCL",
+    "leftColor": "#003E74",
+    "rightColor": "#500778",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 64,
+    "baseLeftAll": 12,
+    "baseRightAll": 7,
+    "baseLeftVer": 5,
+    "baseRightVer": 3,
+    "title": {
+      "ko": "임페리얼 칼리지 vs UCL",
+      "en": "Imperial vs UCL",
+      "zh": "帝国理工学院 vs 伦敦大学学院",
+      "ja": "インペリアル vs UCL"
+    },
+    "subtitle": {
+      "ko": "영국 런던 G5 최상위 두 명문의 동시합격 학생 실제 선택",
+      "en": "London G5 titans — pure STEM & quant powerhouse vs comprehensive global giant",
+      "zh": "英国伦敦 G5 名校双录取学生真实选择",
+      "ja": "ロンドンG5名門対決 — 理系特化 vs 総合名門のW合格データ"
+    },
+    "insight": {
+      "ko": "공학·CS·퀀트 금융·자연과학에서는 임페리얼이 압도적 선호를 보이며, 인문·건축·법학·다학제 균형 및 캠퍼스 분위기는 UCL이 선택받습니다.",
+      "en": "Imperial dominates among engineering, computing, and quant finance offers; UCL shines for multidisciplinary breadth, architecture, law, and balanced London student life.",
+      "zh": "工程、计算机与量化金融方向帝国理工优势明显，跨学科广度与校园氛围则偏向 UCL。",
+      "ja": "工学・CS・金融はインペリアルが優勢、学際性とバランスの良い学生生活はUCLが支持されます。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 62,
+        "rightPct": 38,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 69,
+        "rightPct": 31,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 65,
+        "rightPct": 35,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "imperial-vs-ucl-l1",
+        "user": "admit_impe_1",
+        "verified": true,
+        "also": "UCL",
+        "text": "Europe's premier pure STEM & quantitative recruiting target in South Kensington.",
+        "likes": 28,
+        "tags": [
+          "STEM",
+          "Quant / Tech"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "imperial-vs-ucl-r1",
+        "user": "admit_ucl_1",
+        "verified": true,
+        "also": "Imperial",
+        "text": "World-class multidisciplinary faculty in Bloomsbury with vibrant societies and balanced workload.",
+        "likes": 26,
+        "tags": [
+          "Multidisciplinary",
+          "Student Life"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lse-vs-oxford",
+    "category": "global",
+    "badge": "UK Econ & Oxbridge",
+    "tag": "영국 경제·금융 vs 옥스브리지",
+    "leftSlug": "lse",
+    "rightSlug": "oxford",
+    "leftName": "런던정경대 (LSE)",
+    "rightName": "옥스퍼드 대학교",
+    "leftShort": "LSE",
+    "rightShort": "Oxford",
+    "leftColor": "#E4002B",
+    "rightColor": "#002147",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 28,
+    "baseLeftAll": 5,
+    "baseRightAll": 13,
+    "baseLeftVer": 2,
+    "baseRightVer": 5,
+    "title": {
+      "ko": "LSE vs 옥스퍼드 대학교",
+      "en": "LSE vs Oxford",
+      "zh": "伦敦政经学院 vs 牛津大学",
+      "ja": "LSE vs オックスフォード大学"
+    },
+    "subtitle": {
+      "ko": "영국 경제·금융 최강 LSE vs 천년 명문 옥스퍼드 동시합격 선택",
+      "en": "London finance & economics specialist vs Oxford's historic collegiate prestige",
+      "zh": "伦敦金融经济专精 vs 牛津百年学院制声誉",
+      "ja": "ロンドン経済・金融特化 vs オックスフォード伝統対決"
+    },
+    "insight": {
+      "ko": "전반적인 글로벌 위상과 튜토리얼 교육으로 옥스퍼드 선택이 우세하지만, 런던 시티 투자은행(IB) 직결 커리어와 순수 경제학에서는 LSE를 택하는 사례도 많습니다.",
+      "en": "Oxford wins the majority on global prestige and tutorial teaching, while LSE pulls strong admits targeting pure Economics and immediate City of London IB networking.",
+      "zh": "综合声誉与导师制让牛津占优，但专注纯经济学与伦敦金融城投行实习的学生常选 LSE。",
+      "ja": "総合ブランドとチュートリアルでオックスフォードが優勢ですが、ロンドン金融直結でLSEを選ぶ層もいます。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 22,
+        "rightPct": 78,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 29,
+        "rightPct": 71,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 25,
+        "rightPct": 75,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "lse-vs-oxford-l1",
+        "user": "admit_lse_1",
+        "verified": true,
+        "also": "Oxford",
+        "text": "Unmatched pure Economics focus right next to the City of London investment banking recruiters.",
+        "likes": 28,
+        "tags": [
+          "Finance / IB",
+          "London"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "lse-vs-oxford-r1",
+        "user": "admit_oxfo_1",
+        "verified": true,
+        "also": "LSE",
+        "text": "Global #1 brand, intimate collegiate tutorials, and iconic PPE / Economics & Management degree.",
+        "likes": 26,
+        "tags": [
+          "Prestige",
+          "Tutorials"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "utoronto-vs-waterloo",
+    "category": "global",
+    "badge": "Canada #1 Battle",
+    "tag": "캐나다 CS·공학 빅매치",
+    "leftSlug": "utoronto",
+    "rightSlug": "waterloo",
+    "leftName": "토론토 대학교",
+    "rightName": "워털루 대학교",
+    "leftShort": "UofT",
+    "rightShort": "Waterloo",
+    "leftColor": "#002A5C",
+    "rightColor": "#D97706",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 42,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "토론토대 (UofT) vs 워털루대",
+      "en": "U of Toronto vs Waterloo",
+      "zh": "多伦多大学 vs 滑铁卢大学",
+      "ja": "トロント大学 vs ウォータールー大学"
+    },
+    "subtitle": {
+      "ko": "캐나다 연구 1위 토론토대 vs 북미 최강 Co-op 워털루대 동시합격 선택",
+      "en": "Canada's global research #1 vs North America's #1 tech Co-op powerhouse",
+      "zh": "加拿大科研第一 vs 北美最强带薪实习名校对决",
+      "ja": "カナダ研究1位 vs 北米最強Co-op名門のW合格比較"
+    },
+    "insight": {
+      "ko": "컴퓨터공학·소프트웨어공학에서는 실리콘밸리 직결 Co-op 덕분에 워털루 선택률이 높고, 대학원 진학·글로벌 인지도·토론토 도심 생활은 토론토대가 강세입니다.",
+      "en": "Waterloo wins decisively in CS and Software Engineering thanks to its 6-term tech Co-op program; U of T leads for research, grad school prep, and downtown Toronto life.",
+      "zh": "计算机与软件工程凭借硅谷 Co-op 实习优势滑铁卢领先，科研深造与国际知名度则偏向多大。",
+      "ja": "CS・ソフトウェア工学は北米最強Co-opでウォータールー優位、研究・大学院志向はトロント大学が強いです。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 20,
+        "rightPct": 80,
+        "n": 8
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 27,
+        "rightPct": 73,
+        "n": 6
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 23,
+        "rightPct": 77,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "utoronto-vs-waterloo-l1",
+        "user": "admit_utor_1",
+        "verified": true,
+        "also": "Waterloo",
+        "text": "Global Top-25 research reputation, AI pioneers (Vector Institute), and vibrant downtown Toronto campus.",
+        "likes": 28,
+        "tags": [
+          "Research",
+          "Global Brand"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "utoronto-vs-waterloo-r1",
+        "user": "admit_wate_1",
+        "verified": true,
+        "also": "UofT",
+        "text": "Six paid Co-op work terms giving direct pipelines to Silicon Valley Big Tech & quant firms before graduation.",
+        "likes": 26,
+        "tags": [
+          "Co-op",
+          "Big Tech"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ubc-vs-mcgill",
+    "category": "global",
+    "badge": "West vs East Canada",
+    "tag": "캐나다 동서 라이벌",
+    "leftSlug": "ubc",
+    "rightSlug": "mcgill",
+    "leftName": "브리티시컬럼비아 대학교 (UBC)",
+    "rightName": "맥길 대학교",
+    "leftShort": "UBC",
+    "rightShort": "McGill",
+    "leftColor": "#002145",
+    "rightColor": "#ED1B2F",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 49,
+    "baseLeftAll": 7,
+    "baseRightAll": 7,
+    "baseLeftVer": 3,
+    "baseRightVer": 3,
+    "title": {
+      "ko": "UBC vs 맥길 대학교",
+      "en": "UBC vs McGill",
+      "zh": "英属哥伦比亚大学 vs 麦吉尔大学",
+      "ja": "UBC vs マギル大学"
+    },
+    "subtitle": {
+      "ko": "밴쿠버 자연·태평양 허브 vs 몬트리올 유럽풍 명문 동시합격 비교",
+      "en": "Vancouver's Pacific campus vs Montreal's international research classic",
+      "zh": "温哥华太平洋名校 vs 蒙特利尔国际化名校对决",
+      "ja": "バンクーバーの自然立地 vs モントリオールの国際名門"
+    },
+    "insight": {
+      "ko": "서부 테크·아시아 접근성·온화한 기후는 UBC, 합리적인 생활비·유럽풍 몬트리올 문화·의학/법학 명성은 맥길이 강점을 보입니다.",
+      "en": "UBC wins on Vancouver's natural beauty, mild weather, and West Coast tech ties; McGill shines for Montreal's student culture, affordability, and international prestige.",
+      "zh": "温哥华气候与西海岸科技联系吸引学生去 UBC，蒙特利尔学生文化与性价比则是麦吉尔的优势。",
+      "ja": "温暖な気候と西海岸立地はUBC、モントリオールの学生文化と国際的名声はマギルが支持されます。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 37,
+        "rightPct": 63,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 44,
+        "rightPct": 56,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 40,
+        "rightPct": 60,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "ubc-vs-mcgill-l1",
+        "user": "admit_ubc_1",
+        "verified": true,
+        "also": "McGill",
+        "text": "Stunning coastal campus, mild Pacific Northwest climate, and strong Asia-Pacific & Seattle tech connections.",
+        "likes": 28,
+        "tags": [
+          "Vancouver",
+          "Campus"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "ubc-vs-mcgill-r1",
+        "user": "admit_mcgi_1",
+        "verified": true,
+        "also": "UBC",
+        "text": "Iconic Montreal student city, lower living costs, and high global recognition across North America and Europe.",
+        "likes": 26,
+        "tags": [
+          "Montreal",
+          "Prestige"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unimelb-vs-usyd",
+    "category": "global",
+    "badge": "Australia Go8 #1",
+    "tag": "호주 최강 라이벌",
+    "leftSlug": "unimelb",
+    "rightSlug": "usyd",
+    "leftName": "멜버른 대학교",
+    "rightName": "시드니 대학교",
+    "leftShort": "UniMelb",
+    "rightShort": "USYD",
+    "leftColor": "#094183",
+    "rightColor": "#E64626",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 53,
+    "baseLeftAll": 11,
+    "baseRightAll": 9,
+    "baseLeftVer": 4,
+    "baseRightVer": 4,
+    "title": {
+      "ko": "멜버른 대학교 vs 시드니 대학교",
+      "en": "Melbourne vs Sydney",
+      "zh": "墨尔本大学 vs 悉尼大学",
+      "ja": "メルボルン大学 vs シドニー大学"
+    },
+    "subtitle": {
+      "ko": "호주 Group of Eight 1·2위 라이벌 동시합격자의 실제 선택",
+      "en": "Australia's premier university rivalry — Melbourne Model vs USYD professional degrees",
+      "zh": "澳洲八大榜首双雄双录取真实选择",
+      "ja": "オーストラリアGo8頂上対決のW合格データ"
+    },
+    "insight": {
+      "ko": "세계 랭킹·대학원 중심 멜버른 모델은 멜버른대, 학부 직결 전문학위·시드니 금융/컨설팅 취업 시장은 시드니대가 강점입니다.",
+      "en": "UniMelb leads on global research rankings and graduate pathways; USYD attracts students wanting direct undergraduate professional degrees and Sydney's corporate job market.",
+      "zh": "墨尔本大学以全球排名与研究生路线见长，悉尼大学则以本科直通专业与悉尼金融就业占优。",
+      "ja": "世界ランキングと研究力はメルボルン大学、学部専門学位とシドニー就職市場はシドニー大学が強みです。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 52,
+        "rightPct": 48,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 59,
+        "rightPct": 41,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 55,
+        "rightPct": 45,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "unimelb-vs-usyd-l1",
+        "user": "admit_unim_1",
+        "verified": true,
+        "also": "USYD",
+        "text": "Australia's #1 ranked research university with strong global grad school recognition and Melbourne culture.",
+        "likes": 28,
+        "tags": [
+          "Rankings",
+          "Research"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "unimelb-vs-usyd-r1",
+        "user": "admit_usyd_1",
+        "verified": true,
+        "also": "UniMelb",
+        "text": "Direct undergraduate law/engineering/commerce pathways in Australia's financial capital.",
+        "likes": 26,
+        "tags": [
+          "Sydney Jobs",
+          "Direct Degrees"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eth-zurich-vs-epfl",
+    "category": "global",
+    "badge": "Swiss STEM Titans",
+    "tag": "유럽 공대 최강전",
+    "leftSlug": "eth-zurich",
+    "rightSlug": "epfl",
+    "leftName": "취리히 연방공과대학 (ETH)",
+    "rightName": "로잔 연방공과대학 (EPFL)",
+    "leftShort": "ETH Zurich",
+    "rightShort": "EPFL",
+    "leftColor": "#1F407A",
+    "rightColor": "#DC2626",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 66,
+    "baseLeftAll": 13,
+    "baseRightAll": 7,
+    "baseLeftVer": 5,
+    "baseRightVer": 3,
+    "title": {
+      "ko": "ETH 취리히 vs EPFL 로잔",
+      "en": "ETH Zurich vs EPFL",
+      "zh": "苏黎世联邦理工 vs 洛桑联邦理工",
+      "ja": "ETHチューリッヒ vs EPFL"
+    },
+    "subtitle": {
+      "ko": "유럽 대륙 최강 스위스 연방공대 양대 산맥 동시합격 선택",
+      "en": "Continental Europe's #1 and #2 STEM powerhouses — Zurich vs Lake Geneva",
+      "zh": "欧洲大陆最强两大瑞士联邦理工双录取对比",
+      "ja": "欧州大陸最強スイス連邦工科大2トップのW合格比較"
+    },
+    "insight": {
+      "ko": "글로벌 톱10 인지도·Google 취리히 등 테크 취업과 기초과학은 ETH 취리히, 영어/프랑스어 친화 국제 캠퍼스와 바이오/AI 연구실은 EPFL이 호평받습니다.",
+      "en": "ETH Zurich dominates global top-10 prestige and Zurich Big Tech recruiting (Google/Apple/ETH Spin-offs); EPFL stands out for modern Lake Geneva campus life and international openness.",
+      "zh": "全球前十声誉与苏黎世谷歌等科技就业让 ETH 领先，日内瓦湖现代校园与国际化氛围是 EPFL 的亮点。",
+      "ja": "世界トップ10の名声とチューリッヒの大手テック就職はETH、国際的な雰囲気とレマン湖キャンパスはEPFLが人気です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 62,
+        "rightPct": 38,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 69,
+        "rightPct": 31,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 65,
+        "rightPct": 35,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "eth-zurich-vs-epfl-l1",
+        "user": "admit_eth-_1",
+        "verified": true,
+        "also": "EPFL",
+        "text": "Continental Europe's undisputed #1 STEM brand with ultra-low tuition and Google Zurich next door.",
+        "likes": 28,
+        "tags": [
+          "Europe #1",
+          "Low Tuition"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "eth-zurich-vs-epfl-r1",
+        "user": "admit_epfl_1",
+        "verified": true,
+        "also": "ETH Zurich",
+        "text": "Modern lakeside campus, agile AI & life-science labs, and vibrant Francophone/international student life.",
+        "likes": 26,
+        "tags": [
+          "Campus",
+          "International"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tum-vs-rwth-aachen",
+    "category": "global",
+    "badge": "German TU9 Battle",
+    "tag": "독일 공대 빅매치",
+    "leftSlug": "tum",
+    "rightSlug": "rwth-aachen",
+    "leftName": "뮌헨 공과대학교 (TUM)",
+    "rightName": "아헨 공과대학교 (RWTH)",
+    "leftShort": "TUM",
+    "rightShort": "RWTH Aachen",
+    "leftColor": "#0065BD",
+    "rightColor": "#00549F",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 62,
+    "baseLeftAll": 12,
+    "baseRightAll": 8,
+    "baseLeftVer": 5,
+    "baseRightVer": 3,
+    "title": {
+      "ko": "뮌헨공대 (TUM) vs 아헨공대 (RWTH)",
+      "en": "TU Munich vs RWTH Aachen",
+      "zh": "慕尼黑工业大学 vs 亚琛工业大学",
+      "ja": "ミュンヘン工科大 vs アーヘン工科大"
+    },
+    "subtitle": {
+      "ko": "독일 공학 최강 TU9 라이벌 동시합격자의 실제 선택",
+      "en": "Germany's top two engineering universities — Munich tech hub vs Aachen industrial giant",
+      "zh": "德国 TU9 顶尖工科双雄双录取真实选择",
+      "ja": "ドイツTU9工学トップ2のW合格データ"
+    },
+    "insight": {
+      "ko": "AI·CS·스타트업·글로벌 랭킹과 뮌헨 대기업(BMW/Siemens/Apple) 생태계는 TUM, 전통 기계·자동차 공학과 낮은 생활비는 RWTH 아헨이 강세입니다.",
+      "en": "TUM leads for CS, AI, entrepreneurship, and Munich's corporate ecosystem; RWTH Aachen wins on traditional mechanical engineering heritage and affordable student living costs.",
+      "zh": "计算机、人工智能与慕尼黑产业生态倾向 TUM，传统机械工程实力与低生活费倾向亚琛工大。",
+      "ja": "AI・CSとミュンヘン産業圏はTUM、伝統的な機械工学と低い生活費はアーヘン工科大が支持されます。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 57,
+        "rightPct": 43,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 64,
+        "rightPct": 36,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 60,
+        "rightPct": 40,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "tum-vs-rwth-aachen-l1",
+        "user": "admit_tum_1",
+        "verified": true,
+        "also": "RWTH Aachen",
+        "text": "Germany's #1 international ranking, booming Munich startup scene, and top corporate R&D labs.",
+        "likes": 28,
+        "tags": [
+          "Munich Hub",
+          "CS / AI"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "tum-vs-rwth-aachen-r1",
+        "user": "admit_rwth_1",
+        "verified": true,
+        "also": "TUM",
+        "text": "Unmatched mechanical & industrial engineering reputation with very affordable housing and zero tuition.",
+        "likes": 26,
+        "tags": [
+          "Engineering",
+          "Affordability"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "iit-bombay-vs-iit-delhi",
+    "category": "global",
+    "badge": "India JEE Toppers",
+    "tag": "인도 IIT 최강전",
+    "leftSlug": "iit-bombay",
+    "rightSlug": "iit-delhi",
+    "leftName": "인도공과대학교 봄베이 (IIT Bombay)",
+    "rightName": "인도공과대학교 델리 (IIT Delhi)",
+    "leftShort": "IIT Bombay",
+    "rightShort": "IIT Delhi",
+    "leftColor": "#003B73",
+    "rightColor": "#B31B1B",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 65,
+    "baseLeftAll": 13,
+    "baseRightAll": 7,
+    "baseLeftVer": 5,
+    "baseRightVer": 3,
+    "title": {
+      "ko": "IIT 봄베이 vs IIT 델리",
+      "en": "IIT Bombay vs IIT Delhi",
+      "zh": "印度理工孟买 vs 印度理工德里",
+      "ja": "IITボンベイ vs IITデリー"
+    },
+    "subtitle": {
+      "ko": "인도 JEE Advanced 최상위권의 영원한 라이벌 선택 데이터",
+      "en": "India's #1 vs #2 engineering dream — Powai campus vs Delhi startup ecosystem",
+      "zh": "印度 JEE 顶尖学霸的终极双雄选择",
+      "ja": "インドJEE最上位層のIIT頂上対決"
+    },
+    "insight": {
+      "ko": "JEE 최상위 랭커들의 1지망 CSE와 뭄바이 금융·캠퍼스 문화는 IIT 봄베이, 델리 NCR 스타트업 창업 생태계와 정책/컨설팅 접근성은 IIT 델리가 강세입니다.",
+      "en": "IIT Bombay remains the #1 preference for JEE top-100 CSE admits and campus culture; IIT Delhi shines for NCR startup founders, consulting, and proximity to North India.",
+      "zh": "JEE 前百名首选计算机与校园文化偏向孟买，德里首都圈创业生态与咨询就业偏向德里。",
+      "ja": "JEE最上位のCS志望はボンベイ、デリー首都圏のスタートアップ環境はデリーが強く選ばれます。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 62,
+        "rightPct": 38,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 69,
+        "rightPct": 31,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 65,
+        "rightPct": 35,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "iit-bombay-vs-iit-delhi-l1",
+        "user": "admit_iit-_1",
+        "verified": true,
+        "also": "IIT Delhi",
+        "text": "First choice of JEE top rankers, legendary Mood Indigo culture, and Mumbai quant/finance recruiting.",
+        "likes": 28,
+        "tags": [
+          "Top Rankers",
+          "Culture"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "iit-bombay-vs-iit-delhi-r1",
+        "user": "admit_iit-_1",
+        "verified": true,
+        "also": "IIT Bombay",
+        "text": "India's largest unicorn-founder alumni base right inside South Delhi's vibrant startup corridor.",
+        "likes": 26,
+        "tags": [
+          "Startups",
+          "Delhi NCR"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hku-vs-hkust",
+    "category": "global",
+    "badge": "Hong Kong Global Hub",
+    "tag": "홍콩 명문 빅매치",
+    "leftSlug": "hku",
+    "rightSlug": "hkust",
+    "leftName": "홍콩대학교 (HKU)",
+    "rightName": "홍콩과기대학교 (HKUST)",
+    "leftShort": "HKU",
+    "rightShort": "HKUST",
+    "leftColor": "#00695C",
+    "rightColor": "#003366",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 61,
+    "baseLeftAll": 12,
+    "baseRightAll": 8,
+    "baseLeftVer": 5,
+    "baseRightVer": 3,
+    "title": {
+      "ko": "홍콩대학교 (HKU) vs 홍콩과기대 (HKUST)",
+      "en": "HKU vs HKUST",
+      "zh": "香港大学 vs 香港科技大学",
+      "ja": "香港大学 vs 香港科技大学"
+    },
+    "subtitle": {
+      "ko": "아시아 글로벌 금융·테크 허브 홍콩 최강 라이벌 동시합격 선택",
+      "en": "Hong Kong's historic flagship vs Clear Water Bay's STEM & business powerhouse",
+      "zh": "香港百年旗舰名校 vs 清水湾理工商科强校对决",
+      "ja": "香港最古の総合名門 vs 理工・ビジネスの雄"
+    },
+    "insight": {
+      "ko": "법학·의학·글로벌 종합 명성과 홍콩섬 도심 입지는 HKU, 금융공학·CS·AI·경영학의 실용적 커리어 집중은 HKUST가 높은 선호를 보입니다.",
+      "en": "HKU leads on comprehensive prestige, law/medicine, and central Hong Kong Island access; HKUST excels in quantitative finance, CS/AI, and business school focus.",
+      "zh": "综合声誉、法医传统与港岛区位选港大，量化金融、计算机与商科专精则选港科大。",
+      "ja": "総合力・法学・医学と香港島立地はHKU、CS・金融・ビジネス特化はHKUSTが人気です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 57,
+        "rightPct": 43,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 64,
+        "rightPct": 36,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 60,
+        "rightPct": 40,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "hku-vs-hkust-l1",
+        "user": "admit_hku_1",
+        "verified": true,
+        "also": "HKUST",
+        "text": "Hong Kong's oldest and highest-ranked comprehensive university right on Hong Kong Island.",
+        "likes": 28,
+        "tags": [
+          "Prestige",
+          "Location"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "hku-vs-hkust-r1",
+        "user": "admit_hkus_1",
+        "verified": true,
+        "also": "HKU",
+        "text": "Laser-focused STEM & global business school with stunning Clear Water Bay ocean views.",
+        "likes": 26,
+        "tags": [
+          "STEM / Business",
+          "Campus"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "waseda-vs-keio",
+    "category": "global",
+    "badge": "Japan Sokei Derby",
+    "tag": "일본 사립 최강전 (소케이)",
+    "leftSlug": "waseda",
+    "rightSlug": "keio",
+    "leftName": "와세다대학교",
+    "rightName": "게이오대학교",
+    "leftShort": "Waseda",
+    "rightShort": "Keio",
+    "leftColor": "#8E1728",
+    "rightColor": "#003366",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 47,
+    "baseLeftAll": 9,
+    "baseRightAll": 11,
+    "baseLeftVer": 4,
+    "baseRightVer": 4,
+    "title": {
+      "ko": "와세다 대학교 vs 게이오 대학교",
+      "en": "Waseda vs Keio",
+      "zh": "早稻田大学 vs 庆应义塾大学",
+      "ja": "早稲田大学 vs 慶應義塾大学"
+    },
+    "subtitle": {
+      "ko": "일본 사립 양대 산맥 '소케이(早慶)' 동시합격자의 실제 진학 비율",
+      "en": "Japan's iconic 'Sokei' private university rivalry — where dual-admits enroll",
+      "zh": "日本私立双雄「早庆」双录取真实去向",
+      "ja": "日本私立最高峰「早慶」W合格者のリアルな選択データ"
+    },
+    "insight": {
+      "ko": "경영·경제·금융·대기업 OB 네트워크(미타카이)와 의학부는 게이오, 언론·정치·공학·자유로운 국제 학풍은 와세다가 강하게 선택됩니다.",
+      "en": "Keio leads in economics, finance, medicine, and corporate alumni networks (Mita-kai); Waseda wins on international programs, journalism, engineering, and vibrant Shinjuku campus energy.",
+      "zh": "经济、金融、医学与校友网偏向庆应，国际项目、传媒、理工与自由学风偏向早稻田。",
+      "ja": "経済・金融・医学と三田会ネットワークは慶應、国際性・政治・理工と自由な校風は早稲田が強みです。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 42,
+        "rightPct": 58,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 49,
+        "rightPct": 51,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 45,
+        "rightPct": 55,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "waseda-vs-keio-l1",
+        "user": "admit_wase_1",
+        "verified": true,
+        "also": "Keio",
+        "text": "Vibrant international student community, global English tracks (SILS), and strong journalism & engineering.",
+        "likes": 28,
+        "tags": [
+          "International",
+          "Culture"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "waseda-vs-keio-r1",
+        "user": "admit_keio_1",
+        "verified": true,
+        "also": "Waseda",
+        "text": "Unrivaled Japanese corporate & finance alumni network (Mita-kai) plus prestigious medical & law faculties.",
+        "likes": 26,
+        "tags": [
+          "Alumni Network",
+          "Career"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skku-vs-hanyang",
+    "category": "rival",
+    "badge": "서성한 빅매치",
+    "tag": "한국 주요대 라이벌",
+    "leftSlug": "skku",
+    "rightSlug": "hanyang",
+    "leftName": "성균관대학교",
+    "rightName": "한양대학교",
+    "leftShort": "SKKU",
+    "rightShort": "Hanyang",
+    "leftColor": "#15803D",
+    "rightColor": "#1E40AF",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 57,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "성균관대 vs 한양대",
+      "en": "SKKU vs Hanyang",
+      "zh": "成均馆大学 vs 汉阳大学",
+      "ja": "成均館大学 vs 漢陽大学"
+    },
+    "subtitle": {
+      "ko": "삼성 재단·글로벌 경영/반도체 vs 실용 공학·다이아몬드7 동시합격 선택",
+      "en": "Samsung-backed SKKU vs Seoul's premier practical engineering hub Hanyang",
+      "zh": "三星背景成均馆大学 vs 韩国工科强校汉阳大学对决",
+      "ja": "サムスン系・成均館大学 vs 実学工学の名門・漢陽大学"
+    },
+    "insight": {
+      "ko": "인문·상경·의약학 및 삼성 연계 계약학과(반도체시스템 등)에서는 성균관대가 우세하고, 서울 도심 캠퍼스 단일 입지와 전통 공대/다이아몬드 학과에서는 한양대 선호가 높습니다.",
+      "en": "SKKU leads in business, humanities, medicine, and Samsung contract tracks; Hanyang attracts engineering admits preferring a unified central Seoul campus and strong alumni in industry.",
+      "zh": "商科、医学与三星签约专业偏向成均馆，首尔单校区与传统工科实力偏向汉阳大学。",
+      "ja": "経営・医学・サムスン契約学科は成均館、ソウル中心部の単一キャンパスと工学は漢陽が人気です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 68,
+        "rightPct": 32,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 75,
+        "rightPct": 25,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 71,
+        "rightPct": 29,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "skku-vs-hanyang-l1",
+        "user": "admit_skku_1",
+        "verified": true,
+        "also": "Hanyang",
+        "text": "삼성 재단 지원의 반도체·소프트웨어·글로벌경영 트랙과 높은 글로벌 대학 랭킹.",
+        "likes": 28,
+        "tags": [
+          "삼성/계약학과",
+          "글로벌 랭킹"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "skku-vs-hanyang-r1",
+        "user": "admit_hany_1",
+        "verified": true,
+        "also": "SKKU",
+        "text": "서울 왕십리 단일 캠퍼스의 압도적 입지와 전통 있는 실용 공대 및 산업계 동문 파워.",
+        "likes": 26,
+        "tags": [
+          "서울 입지",
+          "공대 전통"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sogang-vs-skku",
+    "category": "rival",
+    "badge": "서성한 상경·학풍",
+    "tag": "한국 주요대 라이벌",
+    "leftSlug": "sogang",
+    "rightSlug": "skku",
+    "leftName": "서강대학교",
+    "rightName": "성균관대학교",
+    "leftShort": "Sogang",
+    "rightShort": "SKKU",
+    "leftColor": "#991B1B",
+    "rightColor": "#15803D",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 43,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "서강대 vs 성균관대",
+      "en": "Sogang vs SKKU",
+      "zh": "西江大学 vs 成均馆大学",
+      "ja": "西江大学 vs 成均館大学"
+    },
+    "subtitle": {
+      "ko": "소수정예 자유 복수전공 서강대 vs 종합 연구·글로벌 성균관대 선택",
+      "en": "Boutique double-major powerhouse Sogang vs comprehensive research giant SKKU",
+      "zh": "精品双学位西江大学 vs 综合研究强校成均馆大学",
+      "ja": "少数精鋭・複数専攻の西江大学 vs 総合研究の成均館大学"
+    },
+    "insight": {
+      "ko": "자유로운 다전공 제도와 신촌 입지·금융권 진출에서는 서강대 지지층이 탄탄하며, 종합대 규모·장학금·자연과학/공학 인프라에서는 성균관대 선택이 많습니다.",
+      "en": "Sogang excels in unrestricted double-majoring, Sinchon location, and finance placement; SKKU wins on scale, STEM/medical breadth, and international rankings.",
+      "zh": "自由双学位与新村区位选西江，综合规模、奖学金与理工医疗实力选成均馆。",
+      "ja": "自由な複数専攻と新村立地は西江、総合力と理系・奨学金は成均館が選ばれます。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 15,
+        "rightPct": 85,
+        "n": 8
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 18,
+        "rightPct": 82,
+        "n": 6
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 14,
+        "rightPct": 86,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "sogang-vs-skku-l1",
+        "user": "admit_soga_1",
+        "verified": true,
+        "also": "SKKU",
+        "text": "학점·전공 제한 없는 자유 복수전공 시스템과 신촌 도심 입지, 높은 취업률.",
+        "likes": 28,
+        "tags": [
+          "복수전공",
+          "취업률"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "sogang-vs-skku-r1",
+        "user": "admit_skku_1",
+        "verified": true,
+        "also": "Sogang",
+        "text": "탄탄한 종합대 인프라, 의약학·공학 강점, 글로벌 랭킹 및 장학 지원.",
+        "likes": 26,
+        "tags": [
+          "종합 인프라",
+          "장학/랭킹"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "usp-vs-unicamp",
+    "category": "global",
+    "badge": "LATAM #1 Battle",
+    "tag": "남미 최강 라이벌",
+    "leftSlug": "usp",
+    "rightSlug": "unicamp",
+    "leftName": "상파울루 대학교 (USP)",
+    "rightName": "캄피나스 주립대학교 (UNICAMP)",
+    "leftShort": "USP",
+    "rightShort": "UNICAMP",
+    "leftColor": "#005DAA",
+    "rightColor": "#CC0000",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 58,
+    "baseLeftAll": 12,
+    "baseRightAll": 8,
+    "baseLeftVer": 5,
+    "baseRightVer": 3,
+    "title": {
+      "ko": "상파울루대 (USP) vs 캄피나스대 (Unicamp)",
+      "en": "USP vs Unicamp",
+      "zh": "圣保罗大学 vs 坎皮纳斯州立大学",
+      "ja": "サンパウロ大学 vs カンピーナス州立大学"
+    },
+    "subtitle": {
+      "ko": "라틴아메리카 최고 연구대학 브라질 양대 산맥 동시합격 선택",
+      "en": "Latin America's #1 and #2 research titans — São Paulo vs Campinas",
+      "zh": "拉丁美洲前两名顶尖研究型大学对决",
+      "ja": "中南米トップ2研究大学のW合格比較"
+    },
+    "insight": {
+      "ko": "남미 1위 종합 명성과 상파울루 금융·비즈니스 허브는 USP, 컴퓨터공학·스타트업 테크 클러스터와 쾌적한 캠퍼스 도시는 Unicamp가 강점입니다.",
+      "en": "USP leads on Latin America's #1 comprehensive reputation and São Paulo job access; Unicamp is prized for CS/engineering innovation and a dedicated university-town vibe.",
+      "zh": "综合声誉与圣保罗就业中心偏向 USP，计算机创新与大学城氛围偏向 Unicamp。",
+      "ja": "中南米1位の総合力とサンパウロ就職はUSP、CS・工学イノベーションはUnicampが人気です。"
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM · CS · Engineering",
+        "leftPct": 57,
+        "rightPct": 43,
+        "n": 9
+      },
+      {
+        "label": "Business · Econ · Finance",
+        "leftPct": 64,
+        "rightPct": 36,
+        "n": 7
+      },
+      {
+        "label": "Humanities · Pre-Med · Law",
+        "leftPct": 60,
+        "rightPct": 40,
+        "n": 5
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "usp-vs-unicamp-l1",
+        "user": "admit_usp_1",
+        "verified": true,
+        "also": "UNICAMP",
+        "text": "Latin America's #1 university with tuition-free excellence right in São Paulo's economic capital.",
+        "likes": 28,
+        "tags": [
+          "LATAM #1",
+          "São Paulo"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "usp-vs-unicamp-r1",
+        "user": "admit_unic_1",
+        "verified": true,
+        "also": "USP",
+        "text": "Brazil's highest patent & tech startup output per capita in a cohesive university town.",
+        "likes": 26,
+        "tags": [
+          "Tech / CS",
+          "Campus Town"
+        ]
+      }
+    ]
   }
 ]

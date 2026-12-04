@@ -29,7 +29,7 @@ export const CREATIVE_QUEUE: QueueItem[] = [
   { id: "yonsei-vs-korea-swiss-debate-ko", format: "swiss-debate", pair: "yonsei-vs-korea", lang: "ko", igMode: "carousel" },
   { id: "upsets-top5-en", format: "upsets-countdown", lang: "en", igMode: "carousel" },
 
-  // Queued Daily Rotation Library (Next 8 diverse posts across global regions & formats!)
+  // Queued Daily Rotation Library (Next 20 diverse posts across ALL global regions & all 5 visual formats!)
   { id: "global-tiers-en", format: "data-tiers", lang: "en", igMode: "carousel" },
   { id: "harvard-vs-yale-campus-editorial-en", format: "campus-editorial", pair: "harvard-vs-yale", lang: "en", igMode: "reel" },
   { id: "snu-vs-kaist-student-receipts-ko", format: "student-receipts", pair: "snu-vs-kaist", lang: "ko", igMode: "carousel" },
@@ -38,6 +38,19 @@ export const CREATIVE_QUEUE: QueueItem[] = [
   { id: "nus-vs-ntu-sg-swiss-debate-en", format: "swiss-debate", pair: "nus-vs-ntu-sg", lang: "en", igMode: "carousel" },
   { id: "nyu-vs-upenn-student-receipts-en", format: "student-receipts", pair: "nyu-vs-upenn", lang: "en", igMode: "reel" },
   { id: "skku-vs-hanyang-campus-editorial-ko", format: "campus-editorial", pair: "skku-vs-hanyang", lang: "ko", igMode: "carousel" },
+  // Wave 2 Expanded High-Sample Global Rotation (+12 viral real-data matchups, EVERY item has real n>=11!)
+  { id: "harvard-vs-princeton-swiss-debate-en", format: "swiss-debate", pair: "harvard-vs-princeton", lang: "en", igMode: "carousel" },
+  { id: "snu-vs-yonsei-campus-editorial-ko", format: "campus-editorial", pair: "snu-vs-yonsei", lang: "ko", igMode: "reel" },
+  { id: "columbia-vs-upenn-student-receipts-en", format: "student-receipts", pair: "columbia-vs-upenn", lang: "en", igMode: "carousel" },
+  { id: "stanford-vs-yale-campus-editorial-en", format: "campus-editorial", pair: "stanford-vs-yale", lang: "en", igMode: "reel" },
+  { id: "oxford-vs-cambridge-campus-editorial-en", format: "campus-editorial", pair: "oxford-vs-cambridge", lang: "en", igMode: "reel" },
+  { id: "uc-berkeley-vs-usc-swiss-debate-en", format: "swiss-debate", pair: "uc-berkeley-vs-usc", lang: "en", igMode: "carousel" },
+  { id: "duke-vs-northwestern-campus-editorial-en", format: "campus-editorial", pair: "duke-vs-northwestern", lang: "en", igMode: "reel" },
+  { id: "gatech-vs-uiuc-swiss-debate-en", format: "swiss-debate", pair: "gatech-vs-uiuc", lang: "en", igMode: "carousel" },
+  { id: "harvard-vs-upenn-student-receipts-en", format: "student-receipts", pair: "harvard-vs-upenn", lang: "en", igMode: "carousel" },
+  { id: "princeton-vs-stanford-campus-editorial-en", format: "campus-editorial", pair: "princeton-vs-stanford", lang: "en", igMode: "reel" },
+  { id: "sogang-vs-skku-student-receipts-ko", format: "student-receipts", pair: "sogang-vs-skku", lang: "ko", igMode: "carousel" },
+  { id: "duke-vs-stanford-student-receipts-en", format: "student-receipts", pair: "duke-vs-stanford", lang: "en", igMode: "carousel" },
 ];
 
 interface PublishedRecord {

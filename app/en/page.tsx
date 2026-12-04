@@ -4,7 +4,7 @@ import CrossAdmitHomeClient from "@/components/CrossAdmitHomeClient";
 export const metadata: Metadata = {
   title: "CrossAdmit | Global Revealed Preference University Comparison & Rankings",
   description:
-    "Discover where dual-admitted students actually enroll across 410 universities in 48 countries. Compare Harvard vs Stanford, UCLA vs UC Berkeley, Oxford vs Cambridge, and explore live admissions records.",
+    "Discover where dual-admitted students actually enroll across 806 universities in 120 countries. Compare Harvard vs Stanford, UCLA vs UC Berkeley, Oxford vs Cambridge, and explore live admissions records.",
   alternates: {
     canonical: "https://www.crossadmit.com/en",
     languages: {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "CrossAdmit | Global Revealed Preference University Comparison",
     description:
-      "Compare real Cross-Admit enrollment preference across 410 global universities in 48 countries.",
+      "Compare real Cross-Admit enrollment preference across 806 global universities in 120 countries.",
     url: "https://www.crossadmit.com/en",
     siteName: "CrossAdmit",
     locale: "en_US",

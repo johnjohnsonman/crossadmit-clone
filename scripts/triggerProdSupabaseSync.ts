@@ -1,0 +1,75 @@
+import fs from "fs";
+import path from "path";
+
+/**
+ * Triggers chunked lossless sync on https://www.crossadmit.com/api/admin/sync-supabase
+ * using SYNC_ADMIN_KEY from .env.local (never prints secrets).
+ */
+
+function loadSecret(): string {
+  const envPath = path.join(process.cwd(), ".env.local");
+  if (fs.existsSync(envPath)) {
+    for (const line of fs.readFileSync(envPath, "utf-8").split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#") || !trimmed.includes("=")) continue;
+      const eq = trimmed.indexOf("=");
+      const k = trimmed.slice(0, eq).trim();
+      const v = trimmed.slice(eq + 1).trim().replace(/^"|"$/g, "");
+      if ((k === "SYNC_ADMIN_KEY" || k === "ADMIN_SECRET") && v && v !== "[SENSITIVE]") {
+        return v;
+      }
+    }
+  }
+  return process.env.SYNC_ADMIN_KEY || process.env.ADMIN_SECRET || "";
+}
+
+async function syncTarget(secret: string, target: string, total: number, chunkSize: number) {
+  let synced = 0;
+  for (let offset = 0; offset < total; offset += chunkSize) {
+    const res = await fetch("https://www.crossadmit.com/api/admin/sync-supabase", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-secret": secret,
+      },
+      body: JSON.stringify({ target, offset, limit: chunkSize }),
+      signal: AbortSignal.timeout(55000),
+    });
+    const json = (await res.json()) as { success?: boolean; synced?: Record<string, number>; error?: string };
+    if (!res.ok || !json.success) {
+      throw new Error(`Sync failed for ${target} offset=${offset}: ${json.error || res.status}`);
+    }
+    const n = Object.values(json.synced || {})[0] || 0;
+    synced += n;
+    console.log(`[Prod Sync] ${target}: ${synced}/${total} (chunk offset=${offset})`);
+  }
+  return synced;
+}
+
+async function main() {
+  const secret = loadSecret();
+  if (!secret) {
+    console.error("Missing SYNC_ADMIN_KEY in .env.local");
+    process.exit(1);
+  }
+
+  const dataDir = path.join(process.cwd(), "data");
+  const uCount = JSON.parse(fs.readFileSync(path.join(dataDir, "universities.json"), "utf-8")).length;
+  const caCount = JSON.parse(fs.readFileSync(path.join(dataDir, "crossadmit.json"), "utf-8")).length;
+  const admCount = JSON.parse(fs.readFileSync(path.join(dataDir, "all-admissions.json"), "utf-8")).length;
+
+  console.log(`Starting chunked Supabase prod sync: unis=${uCount}, ca=${caCount}, adm=${admCount}`);
+
+  await syncTarget(secret, "universities", uCount, 450);
+  await syncTarget(secret, "crossadmit", caCount, 1200);
+  await syncTarget(secret, "admissions", admCount, 2000);
+
+  const healthRes = await fetch("https://www.crossadmit.com/api/admin/sync-supabase");
+  const health = await healthRes.json();
+  console.log(JSON.stringify({ status: "ok", health }, null, 2));
+}
+
+main().catch((err) => {
+  console.error("[triggerProdSupabaseSync] Fatal:", err);
+  process.exit(1);
+});
