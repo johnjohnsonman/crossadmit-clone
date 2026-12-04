@@ -76,7 +76,7 @@ async function main() {
 
   const meta = JSON.parse(fs.readFileSync(path.resolve(fileArg), "utf-8")) as {
     mp4Path: string;
-    youtube: { title: string; description: string; tags: string[] };
+    youtube: { title: string; description: string; tags: string[]; pinnedComment?: string };
   };
   const mp4Buf = fs.readFileSync(meta.mp4Path);
 
@@ -151,6 +151,33 @@ async function main() {
     throw new Error(`YouTube binary upload failed (${putRes.status}): ${JSON.stringify(putJson)}`);
   }
 
+  // Step 3 (Optional): Auto-post top engagement comment with exact VS link if youtube.force-ssl scope is granted
+  let commentPosted = false;
+  if (meta.youtube.pinnedComment) {
+    try {
+      const cRes = await fetch("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json; charset=UTF-8",
+        },
+        body: JSON.stringify({
+          snippet: {
+            videoId: putJson.id,
+            topLevelComment: {
+              snippet: {
+                textOriginal: meta.youtube.pinnedComment,
+              },
+            },
+          },
+        }),
+      });
+      commentPosted = cRes.ok;
+    } catch {
+      commentPosted = false;
+    }
+  }
+
   console.log(
     JSON.stringify(
       {
@@ -160,6 +187,7 @@ async function main() {
         videoId: putJson.id,
         url: `https://www.youtube.com/shorts/${putJson.id}`,
         privacy,
+        commentPosted,
       },
       null,
       2

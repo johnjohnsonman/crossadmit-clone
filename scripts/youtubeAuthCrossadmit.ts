@@ -47,6 +47,8 @@ async function main() {
   const scopes = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/youtube",
+    "https://www.googleapis.com/auth/youtube.force-ssl",
   ].join(" ");
 
   const authUrl =
@@ -125,9 +127,22 @@ async function main() {
       console.log(`Title:      ${ch?.snippet?.title || "Unknown"}`);
       console.log(`Handle:     ${ch?.snippet?.customUrl || "N/A"}`);
       console.log(`Channel ID: ${ch?.id || "N/A"}`);
-      console.log("\nAdd these lines to your `.env.local` (NEVER commit `.env.local`):");
-      console.log(`YOUTUBE_CROSSADMIT_REFRESH_TOKEN=${tokenJson.refresh_token || "(already issued earlier - re-run with revoked access if blank)"}`);
-      console.log(`YOUTUBE_CROSSADMIT_CHANNEL_ID=${ch?.id || ""}`);
+
+      // Auto-save refresh token & channel ID directly into .env.local without printing secrets
+      const envPath = path.join(process.cwd(), ".env.local");
+      let envContent = fs.existsSync(envPath) ? fs.readFileSync(envPath, "utf-8") : "";
+      const upsertEnv = (key: string, val: string) => {
+        const rx = new RegExp(`^${key}=.*$`, "m");
+        if (rx.test(envContent)) {
+          envContent = envContent.replace(rx, `${key}=${val}`);
+        } else {
+          envContent = `${envContent.replace(/\s*$/, "")}\n${key}=${val}\n`;
+        }
+      };
+      if (tokenJson.refresh_token) upsertEnv("YOUTUBE_CROSSADMIT_REFRESH_TOKEN", tokenJson.refresh_token);
+      if (ch?.id) upsertEnv("YOUTUBE_CROSSADMIT_CHANNEL_ID", ch.id);
+      fs.writeFileSync(envPath, envContent, "utf-8");
+      console.log(`Saved to .env.local -> hasRefreshToken=${Boolean(tokenJson.refresh_token)}, channelId=${ch?.id || "N/A"}`);
 
       server.close();
       process.exit(0);

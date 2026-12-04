@@ -397,6 +397,13 @@ async function renderPair(
   const isKo = lang === "ko";
   const pairUrl = `https://www.crossadmit.com/vs/${data.left.slug}-vs-${data.right.slug}`;
 
+  const utmYt = `utm_source=youtube&utm_medium=shorts&utm_campaign=${data.left.slug}-vs-${data.right.slug}`;
+  const utmIg = `utm_source=instagram&utm_medium=social&utm_campaign=${data.left.slug}-vs-${data.right.slug}`;
+  const leftUrl = `https://www.crossadmit.com/univ/${data.left.slug}?${utmYt}`;
+  const rightUrl = `https://www.crossadmit.com/univ/${data.right.slug}?${utmYt}`;
+  const tierUrl = `https://www.crossadmit.com/tier?tab=shorts&left=${data.left.slug}&right=${data.right.slug}&${utmYt}`;
+  const rankingsUrl = `https://www.crossadmit.com/rankings?${utmYt}`;
+
   const metadata = {
     pair: `${data.left.slug}-vs-${data.right.slug}`,
     lang,
@@ -409,21 +416,45 @@ async function renderPair(
       pctRight: data.pctRight,
       total: data.total,
     },
+    links: {
+      vs: `${pairUrl}?${utmYt}`,
+      leftUniv: leftUrl,
+      rightUniv: rightUrl,
+      tierStudio: tierUrl,
+      rankings: rankingsUrl,
+      igBio: `${pairUrl}?${utmIg}`,
+    },
     youtube: {
       title: isKo
         ? `${lName} vs ${rName} 둘 다 붙으면 진짜 어디 갈까? (${data.winnerPct}% vs ${data.loserPct}%) #Shorts`
         : `${lName} vs ${rName}: ${data.winnerPct}% of Dual-Admits Pick THIS School #Shorts`,
       description: isKo
-        ? `${lName}와 ${rName} 동시합격(Cross-Admit) 실측 선호도 결과: ${wName} ${data.winnerPct}% 승! (표본 n=${data.total})\n\n미국·해외에서 대학 진짜 선호도를 재는 지표 Cross-Admit.\n전체 스펙·선택 사유·공식 입시 공시 비교 👉 ${pairUrl}?utm_source=youtube&utm_medium=shorts\n\n#crossadmit #크로스어드밋 #대학비교 #동시합격 #입시 #shorts`
-        : `Rankings can be gamed. Cross-Admit can't.\nWhen students get accepted to BOTH ${lName} and ${rName}, ${data.winnerPct}% choose ${wName} (n=${data.total} real dual-admits).\n\nExplore full applicant specs, decision reasons & official stats 👉 ${pairUrl}?utm_source=youtube&utm_medium=shorts\n\n#crossadmit #collegeadmissions #university #collegeresults #shorts`,
+        ? `${lName}와 ${rName}에 동시에 합격(Cross-Admit)한 학생들의 실제 선택 결과: ${wName} ${data.winnerPct}% 승! (실측 표본 n=${data.total})\n\n` +
+          `미국·해외 입시에서 대학의 진짜 선호도를 재는 지표 'Cross-Admit(복수합격 시 실제 등록률)'.\n\n` +
+          `📊 이 조합 상세 비교 (스펙 · 선택 사유 · 공식 공시):\n${pairUrl}?${utmYt}\n\n` +
+          `🏛️ ${lName} 합격 DB · 라운지:\n${leftUrl}\n` +
+          `🏛️ ${rName} 합격 DB · 라운지:\n${rightUrl}\n\n` +
+          `🏆 전 세계 대학 Cross-Admit 선호도 랭킹:\n${rankingsUrl}\n` +
+          `🎬 나만의 대학 티어표 · VS 카드 만들기:\n${tierUrl}\n\n` +
+          `#crossadmit #크로스어드밋 #대학비교 #동시합격 #입시 #shorts`
+        : `Rankings can be gamed. Cross-Admit can't.\nWhen students get accepted to BOTH ${lName} and ${rName}, ${data.winnerPct}% choose ${wName} (n=${data.total} real dual-admits).\n\n` +
+          `📊 Full ${lName} vs ${rName} Cross-Admit Breakdown (Specs, Reasons & Official Stats):\n${pairUrl}?${utmYt}\n\n` +
+          `🏛️ ${lName} Admissions DB & Lounge:\n${leftUrl}\n` +
+          `🏛️ ${rName} Admissions DB & Lounge:\n${rightUrl}\n\n` +
+          `🏆 Global Cross-Admit Preference Rankings:\n${rankingsUrl}\n` +
+          `🎬 Make Your Own University Tier List & VS Card:\n${tierUrl}\n\n` +
+          `#crossadmit #collegeadmissions #university #collegeresults #revealedpreference #shorts`,
+      pinnedComment: isKo
+        ? `⚔️ ${lName} (${data.pctLeft}%) vs ${rName} (${data.pctRight}%) — 둘 다 합격증을 쥐고 있다면 당신은 어디로 가실 건가요? 댓글로 이유 한 줄 남겨주세요!\n\n📊 전체 합격자 스펙 & 선택 사유 보기 👉 crossadmit.com/vs/${data.left.slug}-vs-${data.right.slug}`
+        : `⚔️ ${lName} (${data.pctLeft}%) vs ${rName} (${data.pctRight}%) — If BOTH offers hit your inbox today, which one are you picking? Drop your reason below!\n\n📊 Full dual-admit specs & reviews 👉 crossadmit.com/vs/${data.left.slug}-vs-${data.right.slug}`,
       tags: isKo
         ? ["crossadmit", "크로스어드밋", lName, rName, "동시합격", "대학비교", "입시", "shorts"]
         : ["crossadmit", lName, rName, "college admissions", "university comparison", "revealed preference", "shorts"],
     },
     instagram: {
       caption: isKo
-        ? `${lName} vs ${rName}, 둘 다 붙으면 진짜 어디 갈까? ⚔️\n\nCross-Admit 실측 결과: ${wName} ${data.winnerPct}% 승! (n=${data.total})\n당신이라면 어디를 고르시겠어요? 댓글로 이유 한 줄 남겨주세요 👇\n\n🔗 전체 비교는 프로필 링크 crossadmit.com\n\n#crossadmit #크로스어드밋 #대학비교 #동시합격 #입시 #수험생`
-        : `Accepted to BOTH ${lName} & ${rName} — who actually wins? ⚔️\n\nReal Cross-Admit preference: ${wName} leads ${data.winnerPct}% to ${data.loserPct}% (n=${data.total}).\nRankings can be gamed. Cross-Admit can't.\n\nWhich offer are YOU taking? Comment below 👇\n🔗 Full breakdown via link in bio (crossadmit.com)\n\n#crossadmit #collegeadmissions #collegeresults #university #studyabroad`,
+        ? `${lName} vs ${rName}, 둘 다 붙으면 진짜 어디 갈까? ⚔️\n\nCross-Admit 실측 결과: ${wName} ${data.winnerPct}% 승! (n=${data.total})\n당신이라면 어디를 고르시겠어요? 댓글로 이유 한 줄 남겨주세요 👇\n\n🔗 전체 비교는 프로필 링크 crossadmit.com/vs/${data.left.slug}-vs-${data.right.slug}\n\n#crossadmit #크로스어드밋 #대학비교 #동시합격 #입시 #수험생`
+        : `Accepted to BOTH ${lName} & ${rName} — who actually wins? ⚔️\n\nReal Cross-Admit preference: ${wName} leads ${data.winnerPct}% to ${data.loserPct}% (n=${data.total}).\nRankings can be gamed. Cross-Admit can't.\n\nWhich offer are YOU taking? Comment below 👇\n🔗 Full breakdown: crossadmit.com/vs/${data.left.slug}-vs-${data.right.slug} (link in bio)\n\n#crossadmit #collegeadmissions #collegeresults #university #studyabroad`,
     },
   };
 
