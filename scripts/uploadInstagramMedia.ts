@@ -70,7 +70,7 @@ async function uploadPublicMedia(
     return data.publicUrl;
   }
 
-  // Path 2: Secure Production Admin Media Stager via SYNC_ADMIN_KEY
+  // Path 2: Secure Production Admin Signed Upload URL (supports 50MB+ Reels directly to Supabase Storage!)
   const adminSecret = env.SYNC_ADMIN_KEY || env.ADMIN_SECRET || "";
   if (!adminSecret || adminSecret.includes("[SENSITIVE]")) {
     throw new Error("Missing valid Supabase credentials or SYNC_ADMIN_KEY in .env.local");
@@ -84,12 +84,26 @@ async function uploadPublicMedia(
     body: JSON.stringify({
       filename: path.basename(localPath),
       contentType,
-      base64: buf.toString("base64"),
+      signedUpload: true,
     }),
   });
-  const j = (await r.json()) as { success?: boolean; publicUrl?: string; error?: string };
-  if (!r.ok || !j.success || !j.publicUrl) {
-    throw new Error(`Admin media staging failed (${r.status}): ${JSON.stringify(j)}`);
+  const j = (await r.json()) as {
+    success?: boolean;
+    signedUrl?: string;
+    publicUrl?: string;
+    error?: string;
+  };
+  if (!r.ok || !j.success || !j.signedUrl || !j.publicUrl) {
+    throw new Error(`Admin signed upload init failed (${r.status}): ${JSON.stringify(j)}`);
+  }
+
+  const putRes = await fetch(j.signedUrl, {
+    method: "PUT",
+    headers: { "Content-Type": contentType },
+    body: buf,
+  });
+  if (!putRes.ok) {
+    throw new Error(`Direct Supabase signed PUT failed (${putRes.status}): ${await putRes.text()}`);
   }
   return j.publicUrl;
 }

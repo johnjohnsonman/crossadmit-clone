@@ -25,14 +25,14 @@ export async function POST(request: Request) {
       filename?: string;
       contentType?: string;
       base64?: string;
+      signedUpload?: boolean;
     };
-    if (!body.filename || !body.base64) {
-      return NextResponse.json({ success: false, error: "Missing filename or base64" }, { status: 400 });
+    if (!body.filename) {
+      return NextResponse.json({ success: false, error: "Missing filename" }, { status: 400 });
     }
 
     const safeName = body.filename.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 96);
     const contentType = body.contentType || "application/octet-stream";
-    const buf = Buffer.from(body.base64, "base64");
 
     const { data: buckets } = await sb.storage.listBuckets();
     if (!buckets?.some((b) => b.name === BUCKET_NAME)) {
@@ -43,6 +43,30 @@ export async function POST(request: Request) {
     }
 
     const key = `${Date.now()}-${safeName}`;
+
+    // Mode 1: Signed direct upload URL (supports 50MB+ Reels MP4s without Vercel 4.5MB body cap!)
+    if (body.signedUpload || !body.base64) {
+      const { data: signed, error: signErr } = await sb.storage
+        .from(BUCKET_NAME)
+        .createSignedUploadUrl(key);
+      if (signErr || !signed?.signedUrl) {
+        return NextResponse.json(
+          { success: false, error: signErr?.message || "Failed to sign upload URL" },
+          { status: 500 }
+        );
+      }
+      const { data: pub } = sb.storage.from(BUCKET_NAME).getPublicUrl(key);
+      return NextResponse.json({
+        success: true,
+        signedUrl: signed.signedUrl,
+        token: signed.token,
+        publicUrl: pub.publicUrl,
+        key,
+      });
+    }
+
+    // Mode 2: Small inline base64 upload
+    const buf = Buffer.from(body.base64, "base64");
     const { error: upErr } = await sb.storage.from(BUCKET_NAME).upload(key, buf, {
       contentType,
       upsert: true,
