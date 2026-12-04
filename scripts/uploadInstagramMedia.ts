@@ -31,40 +31,67 @@ function loadEnvLocal(): Record<string, string> {
     if (!trimmed || trimmed.startsWith("#")) continue;
     const eq = trimmed.indexOf("=");
     if (eq <= 0) continue;
-    out[trimmed.slice(0, eq).trim()] = trimmed.slice(eq + 1).trim().replace(/^["']|["']$/g, "");
+    out[trimmed.slice(0, eq).trim()] = trimmed
+      .slice(eq + 1)
+      .trim()
+      .replace(/^["']|["']$/g, "")
+      .replace(/\\r|\\n/g, "")
+      .trim();
   }
   return out;
 }
 
-async function uploadToSupabasePublic(
-  supabaseUrl: string,
-  serviceRoleKey: string,
+async function uploadPublicMedia(
+  env: Record<string, string | undefined>,
   localPath: string,
   contentType: string
 ): Promise<string> {
-  const sb = createClient(supabaseUrl, serviceRoleKey, {
-    auth: { persistSession: false },
-  });
+  const sbUrl = env.NEXT_PUBLIC_SUPABASE_URL || "";
+  const sbKey = env.SUPABASE_SERVICE_ROLE_KEY || "";
+  const buf = fs.readFileSync(localPath);
 
-  // Ensure public bucket exists
-  const { data: buckets } = await sb.storage.listBuckets();
-  if (!buckets?.some((b) => b.name === BUCKET_NAME)) {
-    const { error } = await sb.storage.createBucket(BUCKET_NAME, { public: true });
-    if (error && !/already exists/i.test(error.message)) {
-      throw new Error(`Failed to create Supabase bucket ${BUCKET_NAME}: ${error.message}`);
+  // Path 1: Direct Supabase Storage if local env has valid URL & service role key
+  if (/^https?:\/\//i.test(sbUrl) && sbKey && !sbKey.includes("[SENSITIVE]")) {
+    const sb = createClient(sbUrl, sbKey, { auth: { persistSession: false } });
+    const { data: buckets } = await sb.storage.listBuckets();
+    if (!buckets?.some((b) => b.name === BUCKET_NAME)) {
+      const { error } = await sb.storage.createBucket(BUCKET_NAME, { public: true });
+      if (error && !/already exists/i.test(error.message)) {
+        throw new Error(`Failed to create Supabase bucket ${BUCKET_NAME}: ${error.message}`);
+      }
     }
+    const key = `${Date.now()}-${path.basename(localPath)}`;
+    const { error: upErr } = await sb.storage.from(BUCKET_NAME).upload(key, buf, {
+      contentType,
+      upsert: true,
+    });
+    if (upErr) throw new Error(`Supabase Storage upload failed: ${upErr.message}`);
+    const { data } = sb.storage.from(BUCKET_NAME).getPublicUrl(key);
+    return data.publicUrl;
   }
 
-  const key = `${Date.now()}-${path.basename(localPath)}`;
-  const buf = fs.readFileSync(localPath);
-  const { error: upErr } = await sb.storage.from(BUCKET_NAME).upload(key, buf, {
-    contentType,
-    upsert: true,
+  // Path 2: Secure Production Admin Media Stager via SYNC_ADMIN_KEY
+  const adminSecret = env.SYNC_ADMIN_KEY || env.ADMIN_SECRET || "";
+  if (!adminSecret || adminSecret.includes("[SENSITIVE]")) {
+    throw new Error("Missing valid Supabase credentials or SYNC_ADMIN_KEY in .env.local");
+  }
+  const r = await fetch("https://www.crossadmit.com/api/admin/stage-social-media", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-admin-secret": adminSecret,
+    },
+    body: JSON.stringify({
+      filename: path.basename(localPath),
+      contentType,
+      base64: buf.toString("base64"),
+    }),
   });
-  if (upErr) throw new Error(`Supabase Storage upload failed: ${upErr.message}`);
-
-  const { data } = sb.storage.from(BUCKET_NAME).getPublicUrl(key);
-  return data.publicUrl;
+  const j = (await r.json()) as { success?: boolean; publicUrl?: string; error?: string };
+  if (!r.ok || !j.success || !j.publicUrl) {
+    throw new Error(`Admin media staging failed (${r.status}): ${JSON.stringify(j)}`);
+  }
+  return j.publicUrl;
 }
 
 async function waitContainerReady(containerId: string, token: string): Promise<void> {
@@ -96,17 +123,11 @@ async function main() {
 
   const igUserId = env.INSTAGRAM_CROSSADMIT_USER_ID;
   const igToken = env.INSTAGRAM_CROSSADMIT_ACCESS_TOKEN;
-  const sbUrl = env.NEXT_PUBLIC_SUPABASE_URL;
-  const sbKey = env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!igUserId || !igToken) {
     console.error(
       "Missing INSTAGRAM_CROSSADMIT_USER_ID or INSTAGRAM_CROSSADMIT_ACCESS_TOKEN in .env.local."
     );
-    process.exit(1);
-  }
-  if (!sbUrl || !sbKey) {
-    console.error("Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in .env.local.");
     process.exit(1);
   }
 
@@ -134,8 +155,8 @@ async function main() {
   let creationId = "";
 
   if (mode === "reel") {
-    console.log("Uploading MP4 to Supabase Storage for Meta fetch...");
-    const videoUrl = await uploadToSupabasePublic(sbUrl, sbKey, meta.mp4Path, "video/mp4");
+    console.log("Staging MP4 for Meta fetch...");
+    const videoUrl = await uploadPublicMedia(env, meta.mp4Path, "video/mp4");
     const cRes = await fetch(`${GRAPH_BASE}/${igUserId}/media`, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -155,10 +176,10 @@ async function main() {
     console.log(`Waiting for Instagram Reel container ${creationId} to process...`);
     await waitContainerReady(creationId, igToken);
   } else {
-    console.log("Uploading 3 carousel slides to Supabase Storage...");
+    console.log("Staging 3 carousel slides for Meta fetch...");
     const childIds: string[] = [];
     for (const slidePath of meta.slidePaths) {
-      const imgUrl = await uploadToSupabasePublic(sbUrl, sbKey, slidePath, "image/jpeg");
+      const imgUrl = await uploadPublicMedia(env, slidePath, "image/jpeg");
       const cr = await fetch(`${GRAPH_BASE}/${igUserId}/media`, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
