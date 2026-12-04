@@ -29,6 +29,16 @@ export default function Footer() {
             <p className="text-stone-300 font-medium leading-relaxed max-w-md">
               전 세계 48개국 410개 주요 대학(한국 72개교 포함)의 복수합격 선택 통계, 실측 합격 데이터셋, 세계 대학 지도 및 캠퍼스 라운지 아카이브입니다.
             </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <a
+                href="https://www.youtube.com/@crossadmit"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#FF0000] hover:bg-red-600 text-white px-2.5 py-1 text-[11px] font-black transition"
+              >
+                <span>▶ YouTube @crossadmit</span>
+              </a>
+            </div>
             <p className="text-stone-500">
               © 2026–2027 CrossAdmit. Statistical transparency for university applicants worldwide.
             </p>

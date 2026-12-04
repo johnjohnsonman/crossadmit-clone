@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StructuredData from "@/components/StructuredData";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { AppProvider } from "@/components/AppContext";
 
 export const metadata: Metadata = {
@@ -84,6 +85,7 @@ export default function RootLayout({
         <StructuredData data={websiteSchema} />
       </head>
       <body className="antialiased min-h-screen flex flex-col">
+        <GoogleAnalytics />
         <AppProvider>
           <Navbar />
           <div className="flex-1">{children}</div>
