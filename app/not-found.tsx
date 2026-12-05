@@ -1,43 +1,46 @@
+"use client";
+
 import Link from "next/link";
+import { useApp } from "@/components/AppContext";
 
 export default function NotFound() {
+  const { t } = useApp();
   return (
     <main className="max-w-3xl mx-auto px-4 py-16 text-center space-y-6">
       <div className="nb-box bg-white p-8 sm:p-10 space-y-5">
         <div className="inline-flex items-center gap-2 rounded-md bg-[#FDE047] border-2 border-[#111111] px-3 py-1 text-xs font-black text-[#111111]">
-          CROSSADMIT GLOBAL DB · 120 COUNTRIES · 806 UNIVERSITIES
+          CROSSADMIT GLOBAL DB · 120 COUNTRIES · 1,037 UNIVERSITIES
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-[#111111]">
-          페이지 주소가 새롭게 개편되었습니다
+          {t.common.notFoundTitle}
         </h1>
         <p className="text-sm sm:text-base text-stone-600 font-medium leading-relaxed">
-          요청하신 구버전 페이지는 CrossAdmit v2 개편으로 이동되었거나 삭제되었습니다.
-          아래 주요 메뉴에서 전 세계 806개 대학 동시합격 데이터와 랭킹을 바로 확인하실 수 있습니다.
+          {t.common.notFoundDesc}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href="/"
             className="nb-btn bg-[#111111] text-[#FDE047] px-5 py-2.5 text-sm font-black"
           >
-            🏠 CrossAdmit 홈 (VS 비교)
+            🏠 {t.nav.home}
           </Link>
           <Link
             href="/rankings"
             className="nb-btn bg-[#FDE047] text-[#111111] px-5 py-2.5 text-sm font-black"
           >
-            🏆 글로벌 806개 대학 랭킹
+            🏆 {t.nav.rankings}
           </Link>
           <Link
             href="/raw"
             className="nb-btn bg-white text-[#111111] px-5 py-2.5 text-sm font-black"
           >
-            📊 실제 합격 DB (11,473건)
+            📊 {t.nav.raw}
           </Link>
           <Link
             href="/lounge"
             className="nb-btn bg-white text-[#111111] px-5 py-2.5 text-sm font-black"
           >
-            🏛️ 대학별 라운지
+            🏛️ {t.nav.lounge}
           </Link>
         </div>
       </div>

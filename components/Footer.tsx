@@ -6,9 +6,38 @@ import { useApp } from "./AppContext";
 import LiveDecisionTicker from "./LiveDecisionTicker";
 
 export default function Footer() {
-  const { t } = useApp();
+  const { lang, t } = useApp();
   const pathname = usePathname();
   const showBottomTicker = pathname !== "/admissions";
+
+  const trendingLinks =
+    lang === "zh"
+      ? [
+          { href: "/vs/tsinghua-vs-peking", label: "清华大学 vs 北京大学 双录取" },
+          { href: "/vs/harvard-vs-stanford", label: "哈佛大学 vs 斯坦福大学" },
+          { href: "/vs/utokyo-vs-kyoto", label: "东京大学 vs 京都大学" },
+          { href: "/vs/snu-vs-kaist", label: "首尔大学 vs KAIST" },
+        ]
+      : lang === "ja"
+      ? [
+          { href: "/vs/utokyo-vs-kyoto", label: "東京大学 vs 京都大学 W合格" },
+          { href: "/vs/waseda-vs-keio", label: "早稲田大学 vs 慶應義塾大学" },
+          { href: "/vs/harvard-vs-stanford", label: "ハーバード vs スタンフォード" },
+          { href: "/vs/snu-vs-kaist", label: "ソウル大学 vs KAIST" },
+        ]
+      : lang === "ko"
+      ? [
+          { href: "/vs/harvard-vs-stanford", label: "Harvard vs Stanford Cross-Admit" },
+          { href: "/vs/ucla-vs-uc-berkeley", label: "UCLA vs UC Berkeley Cross-Admit" },
+          { href: "/vs/yonsei-vs-korea", label: "연세대 vs 고려대 동시합격" },
+          { href: "/vs/snu-vs-kaist", label: "서울대 vs KAIST 동시합격" },
+        ]
+      : [
+          { href: "/vs/harvard-vs-stanford", label: "Harvard vs Stanford Cross-Admit" },
+          { href: "/vs/ucla-vs-uc-berkeley", label: "UCLA vs UC Berkeley Cross-Admit" },
+          { href: "/vs/utokyo-vs-kyoto", label: "UTokyo vs Kyoto Cross-Admit" },
+          { href: "/vs/tsinghua-vs-peking", label: "Tsinghua vs Peking Cross-Admit" },
+        ];
 
   return (
     <div className="mt-16">
@@ -27,7 +56,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-stone-300 font-medium leading-relaxed max-w-md">
-              전 세계 120개국 806개 주요 대학(한국 81개교 포함)의 복수합격 선택 통계, 실측 합격 데이터셋, 세계 대학 지도 및 캠퍼스 라운지 아카이브입니다.
+              {t.footer.desc}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <a
@@ -53,25 +82,26 @@ export default function Footer() {
           </div>
 
           <div className="space-y-2">
-            <div className="font-black text-[#FDE047] uppercase">Platform</div>
+            <div className="font-black text-[#FDE047] uppercase">{t.footer.platformTitle}</div>
             <ul className="space-y-1.5 text-stone-300 font-semibold">
-              <li><Link href="/" className="hover:text-[#FDE047]">대학 비교 (VS)</Link></li>
-              <li><Link href="/rankings" className="hover:text-[#FDE047]">글로벌 Cross-Admit 랭킹</Link></li>
-              <li><Link href="/raw" className="hover:text-[#FDE047]">실제 합격 데이터셋 (Raw DB)</Link></li>
-              <li><Link href="/tier" className="hover:text-[#FDE047]">티어표 · 16강 월드컵 · 숏폼 카드</Link></li>
+              <li><Link href="/" className="hover:text-[#FDE047]">{t.footer.linkVs}</Link></li>
+              <li><Link href="/rankings" className="hover:text-[#FDE047]">{t.footer.linkRankings}</Link></li>
+              <li><Link href="/raw" className="hover:text-[#FDE047]">{t.footer.linkRaw}</Link></li>
+              <li><Link href="/tier" className="hover:text-[#FDE047]">{t.footer.linkTier}</Link></li>
               <li><Link href="/map" className="hover:text-[#FDE047]">{t.nav.map}</Link></li>
               <li><Link href="/lounge" className="hover:text-[#FDE047]">{t.nav.lounge}</Link></li>
             </ul>
           </div>
 
           <div className="space-y-2">
-            <div className="font-black text-[#A3E635] uppercase">Trending & Global</div>
+            <div className="font-black text-[#A3E635] uppercase">{t.footer.trendingTitle}</div>
             <ul className="space-y-1.5 text-stone-300 font-semibold">
-              <li><Link href="/vs/harvard-vs-stanford" className="hover:text-[#A3E635]">Harvard vs Stanford Cross-Admit</Link></li>
-              <li><Link href="/vs/ucla-vs-uc-berkeley" className="hover:text-[#A3E635]">UCLA vs UC Berkeley Cross-Admit</Link></li>
-              <li><Link href="/vs/yonsei-vs-korea" className="hover:text-[#A3E635]">연세대 vs 고려대 동시합격</Link></li>
-              <li><Link href="/vs/snu-vs-kaist" className="hover:text-[#A3E635]">서울대 vs KAIST 동시합격</Link></li>
-              <li><Link href="/en" className="hover:text-[#A3E635]">English Global Home (/en)</Link></li>
+              {trendingLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-[#A3E635]">{item.label}</Link>
+                </li>
+              ))}
+              <li><Link href="/en" className="hover:text-[#A3E635]">{t.footer.linkGlobalEn}</Link></li>
               <li><Link href="/crossadmit/register" className="hover:text-[#A3E635]">{t.nav.register}</Link></li>
             </ul>
           </div>

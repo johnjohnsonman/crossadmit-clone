@@ -17,48 +17,47 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import LiveDecisionTicker from "./LiveDecisionTicker";
-import { I18N } from "@/lib/i18n";
-import type { Lang } from "@/lib/types";
+import LanguageDropdown from "./LanguageDropdown";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { lang, setLang, verifiedUniversity, t } = useApp();
+  const { verifiedUniversity, t } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
     {
       href: "/",
-      label: lang === "ko" ? "대학 비교 (VS)" : t.nav.home,
+      label: t.nav.home,
       icon: BarChart3,
       match: (p: string) => p === "/" || p === "/crossadmit" || p === "/en" || p.startsWith("/vs"),
     },
     {
       href: "/raw",
-      label: lang === "ko" ? "로우 데이터" : "Raw Dataset",
+      label: t.nav.raw,
       icon: Database,
       match: (p: string) => p.startsWith("/raw") || p.startsWith("/admissions"),
     },
     {
       href: "/rankings",
-      label: lang === "ko" ? "글로벌 랭킹" : "Rankings",
+      label: t.nav.rankings,
       icon: Award,
       match: (p: string) => p.startsWith("/rankings"),
     },
     {
       href: "/tier",
-      label: lang === "ko" ? "티어표·월드컵" : "Tiers & Bracket",
+      label: t.nav.tier,
       icon: Trophy,
       match: (p: string) => p.startsWith("/tier"),
     },
     {
       href: "/map",
-      label: lang === "ko" ? "대학 지도" : t.nav.map,
+      label: t.nav.map,
       icon: Map,
       match: (p: string) => p.startsWith("/map"),
     },
     {
       href: "/lounge",
-      label: lang === "ko" ? "대학 라운지" : t.nav.lounge,
+      label: t.nav.lounge,
       icon: Building2,
       match: (p: string) =>
         p.startsWith("/lounge") ||
@@ -83,7 +82,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Focused 4-Item Desktop Navigation */}
+          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -92,7 +91,7 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-lg px-3.5 py-2 text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition ${
+                  className={`rounded-lg px-3 py-2 text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition ${
                     active
                       ? "bg-[#18181B] text-[#FDE047] font-black"
                       : "text-stone-700 hover:bg-stone-100 hover:text-[#111111]"
@@ -105,7 +104,7 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Controls: Primary CTA + Language Switcher + Mobile Menu */}
+          {/* Right Controls: Primary CTA + Scalable Language Dropdown + Mobile Menu */}
           <div className="flex items-center gap-2 shrink-0">
             {verifiedUniversity && (
               <Link
@@ -123,33 +122,10 @@ export default function Navbar() {
               className="hidden sm:inline-flex nb-btn bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap"
             >
               <FilePlus2 className="w-3.5 h-3.5" />
-              <span>{lang === "ko" ? "기록하기" : t.nav.register}</span>
+              <span>{t.nav.registerShort}</span>
             </Link>
 
-            <div
-              className="flex items-center border-2 border-[#111111] bg-white overflow-hidden"
-              role="group"
-              aria-label="Language switcher"
-            >
-              {(["ko", "en", "zh", "ja"] as Lang[]).map((code) => {
-                const active = lang === code;
-                return (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => setLang(code)}
-                    className={`px-1.5 sm:px-2 py-1 text-[11px] font-black cursor-pointer transition ${
-                      active
-                        ? "bg-[#111111] text-[#FDE047]"
-                        : "bg-white text-[#111111] hover:bg-[#FEF9C3]"
-                    }`}
-                    title={I18N[code].label}
-                  >
-                    {I18N[code].code}
-                  </button>
-                );
-              })}
-            </div>
+            <LanguageDropdown />
 
             <button
               type="button"
@@ -190,14 +166,14 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="nb-btn bg-[#A3E635] flex-1 py-2 text-xs font-black text-center"
               >
-                + 내 복수합격 기록하기
+                {t.nav.registerMobile}
               </Link>
               <Link
                 href="/verify"
                 onClick={() => setMobileOpen(false)}
                 className="nb-btn bg-white px-3 py-2 text-xs font-black"
               >
-                학교 인증
+                {t.nav.verify}
               </Link>
             </div>
           </div>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Pause, Play, Radio, Sparkles } from "lucide-react";
+import { useApp } from "./AppContext";
 
 export interface TickerItem {
   id: string;
@@ -117,8 +118,16 @@ export default function LiveDecisionTicker({
   items?: TickerItem[];
   compact?: boolean;
 }) {
+  const { lang, t } = useApp();
   const [items, setItems] = useState<TickerItem[]>(externalItems || FALLBACK_ITEMS);
   const [paused, setPaused] = useState(false);
+
+  const offerBadgeText = (count: number) => {
+    if (lang === "ko") return `${count}개교 합격`;
+    if (lang === "zh") return `${count}校录取`;
+    if (lang === "ja") return `${count}校合格`;
+    return `${count} Offers`;
+  };
 
   useEffect(() => {
     if (externalItems && externalItems.length > 0) {
@@ -150,24 +159,24 @@ export default function LiveDecisionTicker({
       <div className="flex items-center">
         {/* Fixed Left LED Status Badge */}
         <Link
-          href="/admissions"
+          href="/raw"
           className={`shrink-0 z-10 flex items-center gap-1.5 px-3 ${
             compact ? "py-1.5" : "py-2"
           } font-black text-[11px] tracking-wider border-r-2 border-white/20 ${
             isTop ? "bg-[#FDE047] text-[#111111]" : "bg-[#38BDF8] text-[#111111]"
           }`}
-          title="복수합격 실시간 전광판 전체 보기"
+          title={t.common.tickerTooltip}
         >
           {isTop ? (
             <>
               <Radio className="w-3.5 h-3.5 animate-pulse" />
-              <span className="hidden sm:inline">실시간 기록</span>
+              <span className="hidden sm:inline">{t.common.tickerLive}</span>
               <span className="sm:hidden">LIVE</span>
             </>
           ) : (
             <>
               <Sparkles className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">복수합격 DB</span>
+              <span className="hidden sm:inline">{t.nav.raw}</span>
               <span className="sm:hidden">DATA</span>
             </>
           )}
@@ -199,7 +208,7 @@ export default function LiveDecisionTicker({
                         : "bg-[#38BDF8] text-[#111111]"
                   }`}
                 >
-                  {item.offerCount}개교 합격
+                  {offerBadgeText(item.offerCount)}
                 </span>
 
                 {/* Enrolled School */}
@@ -246,16 +255,16 @@ export default function LiveDecisionTicker({
             type="button"
             onClick={() => setPaused((p) => !p)}
             className="px-2.5 py-2 text-stone-300 hover:text-[#FDE047] cursor-pointer"
-            title={paused ? "전광판 재생" : "전광판 일시정지"}
+            title={paused ? t.common.play : t.common.pause}
             aria-label={paused ? "Play ticker" : "Pause ticker"}
           >
             {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
           </button>
           <Link
-            href="/admissions"
+            href="/raw"
             className="hidden md:inline-block pr-3 text-[11px] font-black text-[#A3E635] hover:underline whitespace-nowrap"
           >
-            데이터셋 →
+            {t.nav.raw} →
           </Link>
         </div>
       </div>

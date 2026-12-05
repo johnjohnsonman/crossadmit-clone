@@ -1,6 +1,17 @@
-export type Lang = "ko" | "en" | "zh" | "ja";
+export type CoreLang = "ko" | "en" | "zh" | "ja";
 
-export type LocalizedText = Record<Lang, string>;
+export type Lang =
+  | CoreLang
+  | "es"
+  | "fr"
+  | "de"
+  | "pt"
+  | "vi"
+  | "id"
+  | "th"
+  | "hi";
+
+export type LocalizedText = Record<CoreLang, string>;
 
 export type MajorTrack =
   | "medical"

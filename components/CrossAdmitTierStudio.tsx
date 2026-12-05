@@ -88,7 +88,7 @@ function estimateWinProb(a: TierUni, b: TierUni): number {
 }
 
 export default function CrossAdmitTierStudio() {
-  const { lang } = useApp();
+  const { lang, t } = useApp();
   const searchParams = useSearchParams();
   const qTab = searchParams.get("tab");
   const qLeft = searchParams.get("left");
@@ -252,12 +252,12 @@ export default function CrossAdmitTierStudio() {
   const currentRoundSize = roundQueue.length;
   const roundLabel =
     currentRoundSize === 2
-      ? "🏆 결승전 (FINAL)"
+      ? t.tier.roundFinal
       : currentRoundSize === 4
-      ? "🔥 4강전 (SEMIFINAL)"
+      ? t.tier.roundSemi
       : currentRoundSize === 8
-      ? "⚡ 8강전 (QUARTERFINAL)"
-      : `🎯 ${currentRoundSize}강전`;
+      ? t.tier.roundQuarter
+      : `🎯 ${currentRoundSize}${t.tier.roundOfSuffix}`;
 
   const pickBracketWinner = (winner: TierUni, loser: TierUni) => {
     const winPct = estimateWinProb(winner, loser);
@@ -428,27 +428,24 @@ export default function CrossAdmitTierStudio() {
           <div className="space-y-1.5 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-[#FDE047] text-[#111111] px-2.5 py-0.5 text-xs font-black">
-                REVEALED PREFERENCE INDEX
+                {t.tier.heroBadge}
               </span>
               <span className="rounded-md bg-white/10 border border-white/20 px-2.5 py-0.5 text-xs font-bold text-[#A3E635]">
-                48개국 410개 대학 실시간 반영
+                {t.hero.countriesLabel} {realUnis.length.toLocaleString()}{t.hero.universitiesLabel}
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-              Cross-Admit 선호도 티어표 · 16강 월드컵 · 숏폼 스튜디오
+              {t.tier.heroTitle}
             </h1>
             <p className="text-xs sm:text-sm text-stone-300 font-medium leading-relaxed">
-              <strong className="text-[#FDE047]">Cross-Admit(크로스어드밋)</strong>은 미국·글로벌 입시에서
-              대학의 <strong className="text-white">진짜 선호도</strong>를 측정할 때 쓰는 핵심 용어입니다.
-              언론사 순위나 조작 가능한 지표 대신, <strong className="text-white">두 대학에 동시 합격한 학생이 최종적으로 어디를 선택했는가</strong>로
-              티어표와 토너먼트를 확인하고 틱톡·쇼츠·릴스·페북용 카드로 바로 저장하세요.
+              {t.tier.heroDesc}
             </p>
           </div>
           <Link
             href="/"
             className="nb-btn bg-[#FDE047] text-[#111111] px-4 py-2.5 text-xs font-black shrink-0 inline-flex items-center gap-1.5"
           >
-            <span>1:1 정밀 VS 비교기</span>
+            <span>{t.nav.home}</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -458,18 +455,18 @@ export default function CrossAdmitTierStudio() {
           {[
             {
               key: "tier" as StudioTab,
-              label: "🏆 S~D 선호도 티어표",
-              sub: "권역별 실제 Cross-Admit 서열",
+              label: t.tier.tabTier,
+              sub: t.tier.tierTitle,
             },
             {
               key: "bracket" as StudioTab,
-              label: "⚡ 16강 선호도 월드컵 (Pick One)",
-              sub: "내 선택 vs 실제 데이터 비교",
+              label: t.tier.tabBracket,
+              sub: t.tier.bracketTitle,
             },
             {
               key: "shorts" as StudioTab,
-              label: "🎬 틱톡·쇼츠·인스타·페북 카드 생성기",
-              sub: "9:16 · 4:5 · #stats 퀴즈 원클릭 PNG",
+              label: t.tier.tabShorts,
+              sub: t.tier.shortsTitle,
             },
           ].map((item) => {
             const active = tab === item.key;
@@ -514,7 +511,7 @@ export default function CrossAdmitTierStudio() {
                       : "bg-white text-stone-700 border-stone-200 hover:border-stone-500"
                   }`}
                 >
-                  {r.label}
+                  {(t.regions as Record<string, string>)[r.key] || r.label}
                 </button>
               ))}
             </div>
@@ -532,7 +529,7 @@ export default function CrossAdmitTierStudio() {
               className="nb-btn bg-[#FDE047] text-[#111111] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <Download className="w-4 h-4" />
-              <span>{exportingTier ? "이미지 생성 중..." : "📸 티어표 PNG 저장"}</span>
+              <span>{exportingTier ? t.tier.exporting : `📸 ${t.tier.downloadPng}`}</span>
             </button>
           </div>
 
@@ -543,11 +540,11 @@ export default function CrossAdmitTierStudio() {
                   CROSS-ADMIT TIER LIST
                 </span>
                 <span className="text-base sm:text-lg font-black">
-                  {REGION_OPTIONS.find((r) => r.key === tierRegion)?.label} 대학 선호도 티어표
+                  {(t.regions as Record<string, string>)[tierRegion] || tierRegion} · {t.tier.tierTitle}
                 </span>
               </div>
               <span className="text-[11px] font-bold text-stone-400">
-                미국·글로벌 실제 동시합격 선호도(Cross-Admit Yield) 기준 · crossadmit.com
+                Cross-Admit Revealed Preference · crossadmit.com
               </span>
             </div>
 
@@ -584,7 +581,9 @@ export default function CrossAdmitTierStudio() {
                           />
                           <div className="leading-tight">
                             <div className="text-xs font-black whitespace-nowrap">
-                              {u.region === "KR" && lang === "ko" ? u.shortName : u.shortName}
+                              {lang === "zh" || lang === "ja"
+                                ? formatUniversityName(u.name, lang, u.countryCode)
+                                : u.shortName}
                             </div>
                             <div className="text-[10px] font-bold text-stone-500 tabular">
                               {u.yieldRate}%

@@ -63,30 +63,73 @@ interface RawPairRow {
   choiceSide?: "LEFT" | "RIGHT" | "OTHER";
 }
 
-const DEFAULT_PAIRS_BY_LANG: Record<Lang, [string, string]> = {
-  ko: ["snu", "yonsei"],
-  en: ["harvard", "stanford"],
-  zh: ["tsinghua", "peking"],
-  ja: ["utokyo", "kyoto"],
-};
+function getDefaultPair(lang: Lang): [string, string] {
+  if (lang === "ko") return ["snu", "yonsei"];
+  if (lang === "zh") return ["tsinghua", "peking"];
+  if (lang === "ja") return ["utokyo", "kyoto"];
+  if (lang === "hi") return ["iit-bombay", "iit-delhi"];
+  if (lang === "de") return ["eth-zurich", "tum"];
+  if (lang === "fr") return ["sorbonne", "polytechnique"];
+  if (lang === "pt") return ["usp", "unicamp"];
+  if (lang === "es") return ["unam", "tec-monterrey"];
+  return ["harvard", "stanford"];
+}
 
-const QUICK_PRESETS: Array<{ label: string; left: string; right: string }> = [
-  { label: "의대 vs 서울대", left: "med", right: "snu" },
-  { label: "약대 vs 서울대", left: "pharm", right: "snu" },
-  { label: "한의대 vs 서울대", left: "oriental", right: "snu" },
-  { label: "서울대 vs 연세대", left: "snu", right: "yonsei" },
-  { label: "연세대 vs 고려대", left: "yonsei", right: "korea" },
-  { label: "KAIST vs 서울대", left: "kaist", right: "snu" },
-  { label: "Harvard vs Stanford", left: "harvard", right: "stanford" },
-  { label: "UC Berkeley vs UCLA", left: "uc-berkeley", right: "ucla" },
-];
+function getQuickPresets(lang: Lang): Array<{ label: string; left: string; right: string }> {
+  if (lang === "zh") {
+    return [
+      { label: "清华 vs 北大", left: "tsinghua", right: "peking" },
+      { label: "复旦 vs 上交", left: "fudan", right: "sjtu" },
+      { label: "浙大 vs 中科大", left: "zju", right: "ustc" },
+      { label: "港大 vs 港中文", left: "hku", right: "cuhk" },
+      { label: "东京大 vs 京都大", left: "utokyo", right: "kyoto" },
+      { label: "首尔大 vs KAIST", left: "snu", right: "kaist" },
+      { label: "哈佛 vs 斯坦福", left: "harvard", right: "stanford" },
+      { label: "伯克利 vs UCLA", left: "uc-berkeley", right: "ucla" },
+    ];
+  }
+  if (lang === "ja") {
+    return [
+      { label: "東京大 vs 京都大", left: "utokyo", right: "kyoto" },
+      { label: "早稲田 vs 慶應", left: "waseda", right: "keio" },
+      { label: "大阪大 vs 東北大", left: "osaka", right: "tohoku" },
+      { label: "東大 vs 東工大", left: "utokyo", right: "tokyo-tech" },
+      { label: "ソウル大 vs KAIST", left: "snu", right: "kaist" },
+      { label: "清華大 vs 北京大", left: "tsinghua", right: "peking" },
+      { label: "ハーバード vs スタンフォード", left: "harvard", right: "stanford" },
+      { label: "オックスフォード vs ケンブリッジ", left: "oxford", right: "cambridge" },
+    ];
+  }
+  if (lang === "ko") {
+    return [
+      { label: "의대 vs 서울대", left: "med", right: "snu" },
+      { label: "약대 vs 서울대", left: "pharm", right: "snu" },
+      { label: "서울대 vs 연세대", left: "snu", right: "yonsei" },
+      { label: "연세대 vs 고려대", left: "yonsei", right: "korea" },
+      { label: "KAIST vs 서울대", left: "kaist", right: "snu" },
+      { label: "도쿄대 vs 교토대", left: "utokyo", right: "kyoto" },
+      { label: "칭화대 vs 베이징대", left: "tsinghua", right: "peking" },
+      { label: "Harvard vs Stanford", left: "harvard", right: "stanford" },
+    ];
+  }
+  return [
+    { label: "Harvard vs Stanford", left: "harvard", right: "stanford" },
+    { label: "MIT vs Stanford", left: "mit", right: "stanford" },
+    { label: "UC Berkeley vs UCLA", left: "uc-berkeley", right: "ucla" },
+    { label: "Oxford vs Cambridge", left: "oxford", right: "cambridge" },
+    { label: "UTokyo vs Kyoto", left: "utokyo", right: "kyoto" },
+    { label: "Tsinghua vs Peking", left: "tsinghua", right: "peking" },
+    { label: "SNU vs KAIST", left: "snu", right: "kaist" },
+    { label: "ETH Zurich vs MIT", left: "eth-zurich", right: "mit" },
+  ];
+}
 
 export default function InteractiveVsHero({
   universities,
 }: {
   universities: AutocompleteUniversity[];
 }) {
-  const { lang, verifiedOnly } = useApp();
+  const { lang, verifiedOnly, t } = useApp();
   const [leftSlug, setLeftSlug] = useState<string>("snu");
   const [rightSlug, setRightSlug] = useState<string>("yonsei");
   const [stats, setStats] = useState<VsStatsResult>({
@@ -107,7 +150,7 @@ export default function InteractiveVsHero({
   const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    const [dLeft, dRight] = DEFAULT_PAIRS_BY_LANG[lang] || ["snu", "yonsei"];
+    const [dLeft, dRight] = getDefaultPair(lang);
     setLeftSlug(dLeft);
     setRightSlug(dRight);
   }, [lang]);
@@ -184,7 +227,7 @@ export default function InteractiveVsHero({
   if (!leftUni || !rightUni) {
     return (
       <section className="nb-box bg-white p-12 text-center text-sm font-bold text-stone-500">
-        대학 비교기를 불러오는 중입니다...
+        {t.hero.loadingHero}
       </section>
     );
   }
@@ -195,7 +238,8 @@ export default function InteractiveVsHero({
   const rightDisplayName = formatUniversityName(rightUni.name, lang, rightUni.countryCode);
   const leftShortDisplay = formatShortLabel(leftUni.shortName, lang);
   const rightShortDisplay = formatShortLabel(rightUni.shortName, lang);
-  const isKo = lang === "ko";
+  const realCount = Math.max(1037, universities.length - 5);
+  const presets = getQuickPresets(lang);
 
   return (
     <section className="nb-box bg-white p-6 sm:p-10 space-y-8">
@@ -204,49 +248,31 @@ export default function InteractiveVsHero({
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-block bg-[#FDE047] border border-[#18181B] rounded-md px-2.5 py-0.5 text-xs font-black">
-              CROSS-ADMIT VS · {isKo ? `48개국 ${universities.length || 410}개 대학` : `${universities.length || 410} Global Universities`}
+              CROSS-ADMIT VS · {t.hero.countriesLabel} {realCount.toLocaleString()}{t.hero.universitiesLabel}
             </span>
             <Link
               href="/tier"
               className="inline-block bg-[#18181B] text-[#A3E635] hover:bg-stone-800 rounded-md px-2.5 py-0.5 text-xs font-black transition"
             >
-              {isKo ? "🏆 선호도 티어표 · 16강 월드컵 →" : "🏆 Preference Tiers & Bracket →"}
+              {t.hero.tierLink}
             </Link>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-            {isKo
-              ? "두 대학에 동시 합격하면 어디를 선택할까?"
-              : "Which university do dual admits choose?"}
+            {t.hero.headline}
           </h1>
           <p className="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed max-w-2xl">
-            {isKo ? (
-              <>
-                <strong className="text-[#111111] bg-[#FEF9C3] px-1.5 py-0.5 rounded">
-                  Cross-Admit(크로스어드밋)
-                </strong>
-                은 미국·해외 입시에서 가장 신뢰하는{" "}
-                <strong className="text-[#111111]">실제 대학 선호도(Revealed Preference)</strong>{" "}
-                지표입니다. 인위적인 대학 순위가 아니라, 두 학교에 동시 합격한 학생들의 진짜 최종 선택으로 증명합니다.
-              </>
-            ) : (
-              <>
-                <strong className="text-[#111111] bg-[#FEF9C3] px-1.5 py-0.5 rounded">
-                  Cross-Admit
-                </strong>{" "}
-                is the gold-standard metric of{" "}
-                <strong className="text-[#111111]">revealed university preference</strong> used across U.S. &amp; global admissions—measuring where dual-admitted students actually enroll.
-              </>
-            )}
+            <strong className="text-[#111111] bg-[#FEF9C3] px-1.5 py-0.5 rounded">
+              {t.hero.subHighlight}
+            </strong>
+            {t.hero.subMid}
+            <strong className="text-[#111111]">{t.hero.subStrong}</strong>
+            {t.hero.subAfter}
           </p>
         </div>
         <div className="text-xs sm:text-sm font-bold text-stone-600 bg-stone-100 border border-stone-200 rounded-lg px-3.5 py-2 tabular self-start shrink-0">
           {stats.dataSource === "estimated"
-            ? isKo
-              ? "Yield 모델 추정 · 첫 기록 참여 가능"
-              : "Yield model estimate · Be the first to submit"
-            : isKo
-            ? `실측 표본 n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`
-            : `Sample n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`}
+            ? t.hero.estimatedBadge
+            : `${t.hero.samplePrefix} n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`}
         </div>
       </div>
 
@@ -286,7 +312,7 @@ export default function InteractiveVsHero({
               selectedSlug={leftUni.slug}
               excludeSlug={rightUni.slug}
               onSelect={(u) => setLeftSlug(u.slug)}
-              placeholder="대학 A 검색 (예: 서울대, Harvard)..."
+              placeholder={t.hero.searchLeft}
             />
             {!["med", "dent", "pharm", "oriental", "vet"].includes(leftUni.slug) && (
               <div className="flex justify-end">
@@ -295,7 +321,7 @@ export default function InteractiveVsHero({
                   className="text-xs font-bold text-stone-500 hover:text-[#111111] inline-flex items-center gap-1"
                 >
                   <Building2 className="w-3.5 h-3.5" />
-                  <span>{leftUni.shortName} 라운지</span>
+                  <span>{leftDisplayName} {t.hero.loungeSuffix}</span>
                 </Link>
               </div>
             )}
@@ -311,17 +337,17 @@ export default function InteractiveVsHero({
             type="button"
             onClick={handleSwap}
             className="border border-stone-300 hover:border-[#18181B] bg-white rounded-lg px-3 py-1.5 text-xs font-bold text-stone-700 hover:text-[#111111] inline-flex items-center gap-1 cursor-pointer transition"
-            title="좌우 대학 바꾸기"
+            title={t.hero.swapTitle}
           >
             <ArrowLeftRight className="w-3.5 h-3.5" />
-            <span className="md:hidden">바꾸기</span>
+            <span className="md:hidden">{t.hero.swapLabel}</span>
           </button>
         </div>
 
         {/* RIGHT UNIVERSITY */}
         <div className="md:col-span-5 bg-[#FAFAF9] border border-stone-200 rounded-2xl p-6 flex flex-col items-center text-center space-y-4">
           <UniversityEmblem
-            shortName={rightUni.shortName}
+            shortName={rightShortDisplay}
             color={rightUni.color}
             logoUrl={rightUni.logoUrl}
             countryCode={rightUni.countryCode}
@@ -352,7 +378,7 @@ export default function InteractiveVsHero({
               selectedSlug={rightUni.slug}
               excludeSlug={leftUni.slug}
               onSelect={(u) => setRightSlug(u.slug)}
-              placeholder="대학 B 검색 (예: 연세대, Stanford)..."
+              placeholder={t.hero.searchRight}
             />
             {!["med", "dent", "pharm", "oriental", "vet"].includes(rightUni.slug) && (
               <div className="flex justify-end">
@@ -361,7 +387,7 @@ export default function InteractiveVsHero({
                   className="text-xs font-bold text-stone-500 hover:text-[#111111] inline-flex items-center gap-1"
                 >
                   <Building2 className="w-3.5 h-3.5" />
-                  <span>{rightUni.shortName} 라운지</span>
+                  <span>{rightDisplayName} {t.hero.loungeSuffix}</span>
                 </Link>
               </div>
             )}
@@ -389,11 +415,11 @@ export default function InteractiveVsHero({
         {/* Clean Action Row */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            {QUICK_PRESETS.map((p) => {
+            {presets.map((p) => {
               const active = leftUni.slug === p.left && rightUni.slug === p.right;
               return (
                 <button
-                  key={p.label}
+                  key={`${p.left}-${p.right}`}
                   type="button"
                   onClick={() => {
                     setLeftSlug(p.left);
@@ -417,7 +443,7 @@ export default function InteractiveVsHero({
               className="nb-btn bg-[#18181B] text-[#FDE047] px-5 py-2.5 text-sm font-black inline-flex items-center gap-1.5"
             >
               <BarChart3 className="w-4 h-4" />
-              <span>상세 비교 · 로우 데이터 전체 보기 →</span>
+              <span>{t.hero.detailRawCta}</span>
             </Link>
             <Link
               href={`/crossadmit/register?left=${encodeURIComponent(leftUni.slug)}&right=${encodeURIComponent(
@@ -426,7 +452,7 @@ export default function InteractiveVsHero({
               className="nb-btn bg-[#A3E635] text-[#111111] px-4 py-2.5 text-sm font-black inline-flex items-center gap-1.5"
             >
               <FilePlus2 className="w-4 h-4" />
-              <span>내 선택 기록</span>
+              <span>{t.hero.logChoiceCta}</span>
             </Link>
           </div>
         </div>
@@ -439,11 +465,11 @@ export default function InteractiveVsHero({
             <span className="inline-flex items-center gap-1.5 text-sm sm:text-base font-black text-[#111111]">
               <Database className="w-4 h-4 text-stone-700" />
               <span>
-                {leftUni.shortName} vs {rightUni.shortName} 실제 선택 로우 데이터
+                {leftDisplayName} vs {rightDisplayName} · {t.hero.rawSectionSuffix}
               </span>
             </span>
             <span className="rounded-md bg-stone-100 border border-stone-300 px-2 py-0.5 text-xs font-black tabular text-stone-700">
-              {loading ? "로딩중..." : `${totalPairCount.toLocaleString()}건`}
+              {loading ? t.hero.loading : `${totalPairCount.toLocaleString()} ${t.hero.countSuffix}`}
             </span>
           </div>
 
@@ -457,7 +483,7 @@ export default function InteractiveVsHero({
                   : "bg-white text-stone-700 border-stone-300 hover:bg-stone-50"
               }`}
             >
-              전체 ({pairRows.length})
+              {t.hero.filterAll} ({pairRows.length})
             </button>
             <button
               type="button"
@@ -469,7 +495,7 @@ export default function InteractiveVsHero({
               }`}
               style={previewFilter === "LEFT" ? { backgroundColor: leftUni.color } : undefined}
             >
-              {leftUni.shortName} 선택 ({previewCounts.left})
+              {leftShortDisplay} {t.hero.filterChoose} ({previewCounts.left})
             </button>
             <button
               type="button"
@@ -481,7 +507,7 @@ export default function InteractiveVsHero({
               }`}
               style={previewFilter === "RIGHT" ? { backgroundColor: rightUni.color } : undefined}
             >
-              {rightUni.shortName} 선택 ({previewCounts.right})
+              {rightShortDisplay} {t.hero.filterChoose} ({previewCounts.right})
             </button>
             <Link
               href={
@@ -490,13 +516,13 @@ export default function InteractiveVsHero({
               }
               className="rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] px-3 py-1 text-xs font-black text-[#111111] transition"
             >
-              이 조합 쫙 보기 →
+              {t.hero.viewThisPair}
             </Link>
             <Link
               href="/raw"
               className="rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-3 py-1 text-xs font-bold text-stone-700 transition"
             >
-              전체 5,000+ 로우 데이터
+              {t.hero.allRawLink}
             </Link>
           </div>
         </div>
@@ -504,14 +530,12 @@ export default function InteractiveVsHero({
         <div className="rounded-xl border border-stone-200 overflow-hidden bg-white">
           {loading && pairRows.length === 0 ? (
             <div className="p-6 text-center text-xs font-bold text-stone-500">
-              동시합격 실제 선택 데이터를 불러오는 중입니다...
+              {t.hero.loadingRows}
             </div>
           ) : filteredPreview.length === 0 ? (
             <div className="p-6 text-center space-y-2">
               <div className="text-xs sm:text-sm font-bold text-stone-600">
-                {pairRows.length === 0
-                  ? "아직 이 조합의 개별 실측 기록이 없습니다. 첫 번째 동시합격 선택을 기록해 보세요!"
-                  : "선택한 필터 조건의 기록이 없습니다."}
+                {pairRows.length === 0 ? t.hero.emptyPair : t.hero.emptyFilter}
               </div>
               {pairRows.length === 0 && (
                 <Link
@@ -521,7 +545,7 @@ export default function InteractiveVsHero({
                   className="inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-[#A3E635] px-3 py-1.5 text-xs font-black text-[#111111]"
                 >
                   <FilePlus2 className="w-3.5 h-3.5" />
-                  <span>첫 기록 남기기 →</span>
+                  <span>{t.hero.firstLogCta}</span>
                 </Link>
               )}
             </div>
@@ -530,12 +554,12 @@ export default function InteractiveVsHero({
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#FAFAF9] border-b border-stone-200 text-[11px] font-black text-stone-500">
-                    <th className="py-2.5 px-3 w-[64px]">{isKo ? "연도" : "Year"}</th>
-                    <th className="py-2.5 px-3 w-[112px]">{isKo ? "전형" : "Round"}</th>
-                    <th className="py-2.5 px-3 min-w-[180px]">{isKo ? "최종 선택 (대학·전공)" : "Enrolled (School · Major)"}</th>
-                    <th className="py-2.5 px-3 min-w-[140px]">{isKo ? "함께 합격" : "Also Admitted"}</th>
-                    <th className="py-2.5 px-3 min-w-[150px]">{isKo ? "스펙 (내신·수능·GPA)" : "Stats (GPA · Test)"}</th>
-                    <th className="py-2.5 px-3 min-w-[200px]">{isKo ? "선택 사유 / 후기" : "Review / Reason"}</th>
+                    <th className="py-2.5 px-3 w-[64px]">{t.hero.colYear}</th>
+                    <th className="py-2.5 px-3 w-[112px]">{t.hero.colRound}</th>
+                    <th className="py-2.5 px-3 min-w-[180px]">{t.hero.colEnrolled}</th>
+                    <th className="py-2.5 px-3 min-w-[140px]">{t.hero.colAlso}</th>
+                    <th className="py-2.5 px-3 min-w-[150px]">{t.hero.colSpecs}</th>
+                    <th className="py-2.5 px-3 min-w-[200px]">{t.hero.colReview}</th>
                     <th className="py-2.5 px-2 w-[32px]" />
                   </tr>
                 </thead>
@@ -561,11 +585,7 @@ export default function InteractiveVsHero({
                       row.admittedDetails && row.admittedDetails.length > 0
                         ? row.admittedDetails
                             .filter((d) => d.slug !== row.registeredSlug && d.displayName !== row.registeredUniversity)
-                            .map((d) =>
-                              lang === "ko"
-                                ? formatUniversityName(d.name, lang, d.region)
-                                : d.shortName || formatUniversityName(d.name, lang, d.region)
-                            )
+                            .map((d) => formatUniversityName(d.name, lang, d.region) || d.shortName)
                         : (row.admittedUniversities || []).filter((u) => u !== row.registeredUniversity);
                     const specParts = [
                       row.specs?.gpa,
@@ -588,12 +608,13 @@ export default function InteractiveVsHero({
                           </td>
                           <td className="py-2.5 px-3 align-top">
                             <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700 whitespace-nowrap">
-                              {row.admissionType && row.admissionType !== "-" ? row.admissionType : isKo ? "일반전형" : "Regular"}
+                              {row.admissionType && row.admissionType !== "-" ? row.admissionType : t.hero.regularRound}
                             </span>
                           </td>
                           <td className="py-2.5 px-3 align-top">
                             <div className="flex items-start gap-1.5">
                               {row.registeredLogoUrl ? (
+                                // eslint-disable-next-line @next/next/no-img-element
                                 <img
                                   src={row.registeredLogoUrl}
                                   alt={enrolledDisplay}
@@ -614,7 +635,7 @@ export default function InteractiveVsHero({
                                   )}
                                 </div>
                                 <div className="text-[11px] font-semibold text-stone-500 truncate max-w-[180px]">
-                                  {row.registeredMajor || (isKo ? "전공 미기재" : "Undeclared")}
+                                  {row.registeredMajor || t.hero.undeclared}
                                 </div>
                               </div>
                             </div>
@@ -649,12 +670,12 @@ export default function InteractiveVsHero({
                                 ))}
                               </div>
                             ) : (
-                              <span className="text-[11px] text-stone-400">스펙 미기재</span>
+                              <span className="text-[11px] text-stone-400">{t.hero.noSpecs}</span>
                             )}
                           </td>
                           <td className="py-2.5 px-3 align-top text-stone-700 font-medium">
                             <p className="line-clamp-2 leading-relaxed">
-                              {fullReview || "복수합격 후 최종 선택 등록"}
+                              {fullReview || t.hero.defaultReview}
                             </p>
                           </td>
                           <td className="py-2.5 px-2 align-top text-stone-400">
@@ -672,15 +693,15 @@ export default function InteractiveVsHero({
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <div className="flex flex-wrap items-center gap-1.5">
                                     <span className="rounded bg-[#18181B] text-[#FDE047] px-2 py-0.5 text-[11px] font-black">
-                                      {row.year ? `${row.year}학년도` : "연도 미기재"}
+                                      {row.year ? `${row.year}${t.hero.yearSuffix}` : t.hero.yearUnknown}
                                     </span>
                                     <span className="rounded bg-white border border-stone-300 px-2 py-0.5 text-[11px] font-bold">
                                       {row.admissionType && row.admissionType !== "-"
                                         ? row.admissionType
-                                        : "일반전형"}
+                                        : t.hero.regularRound}
                                     </span>
                                     <span className="font-black text-[#111111]">
-                                      최종 선택: {row.registeredUniversity} ({row.registeredMajor})
+                                      {t.hero.finalChoiceLabel} {enrolledDisplay} ({row.registeredMajor})
                                     </span>
                                   </div>
                                   <div className="flex items-center gap-2">
@@ -689,7 +710,7 @@ export default function InteractiveVsHero({
                                         href={row.detailHref}
                                         className="inline-flex items-center gap-1 rounded-md border border-[#18181B] bg-white hover:bg-[#FDE047] px-2.5 py-1 text-[11px] font-black"
                                       >
-                                        <span>개별 상세 보기</span>
+                                        <span>{t.hero.viewDetailBtn}</span>
                                         <ExternalLink className="w-3 h-3" />
                                       </Link>
                                     )}
@@ -698,7 +719,7 @@ export default function InteractiveVsHero({
                                 {others.length > 0 && (
                                   <div className="flex flex-wrap items-center gap-1.5">
                                     <span className="text-[11px] font-black text-stone-500">
-                                      동시 합격 대학:
+                                      {t.hero.alsoAdmittedLabel}
                                     </span>
                                     {others.map((u) => (
                                       <span
@@ -715,25 +736,25 @@ export default function InteractiveVsHero({
                                   row.specs?.scholarship ||
                                   row.specs?.extracurricular) && (
                                   <div className="flex flex-wrap items-center gap-1.5">
-                                    <span className="text-[11px] font-black text-stone-500">상세 스펙:</span>
+                                    <span className="text-[11px] font-black text-stone-500">{t.hero.detailSpecsLabel}</span>
                                     {row.specs?.gpa && (
                                       <span className="rounded bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-900">
-                                        내신/GPA: {row.specs.gpa}
+                                        {t.hero.specGpa} {row.specs.gpa}
                                       </span>
                                     )}
                                     {row.specs?.testScore && (
                                       <span className="rounded bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-900">
-                                        시험: {row.specs.testScore}
+                                        {t.hero.specTest} {row.specs.testScore}
                                       </span>
                                     )}
                                     {row.specs?.scholarship && (
                                       <span className="rounded bg-lime-100 border border-lime-300 px-2 py-0.5 text-[11px] font-bold text-lime-900">
-                                        장학: {row.specs.scholarship}
+                                        {t.hero.specAid} {row.specs.scholarship}
                                       </span>
                                     )}
                                     {row.specs?.extracurricular && (
                                       <span className="rounded bg-stone-100 border border-stone-200 px-2 py-0.5 text-[11px] font-bold text-stone-700">
-                                        활동: {row.specs.extracurricular}
+                                        {t.hero.specActivity} {row.specs.extracurricular}
                                       </span>
                                     )}
                                   </div>
@@ -755,8 +776,7 @@ export default function InteractiveVsHero({
 
               <div className="bg-[#FAFAF9] border-t border-stone-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-bold text-stone-500">
-                  행을 클릭하면 원문 후기와 상세 스펙이 펼쳐집니다 · 최근{" "}
-                  {Math.min(6, filteredPreview.length)}건 미리보기
+                  {t.hero.clickHint} · {t.hero.previewPrefix} {Math.min(6, filteredPreview.length)} {t.hero.countSuffix}
                 </span>
                 <Link
                   href={
@@ -768,7 +788,7 @@ export default function InteractiveVsHero({
                   className="font-black text-[#111111] hover:underline inline-flex items-center gap-1"
                 >
                   <span>
-                    전체 {totalPairCount.toLocaleString()}건 로우 데이터 전용 페이지에서 쫙 보기 →
+                    {t.hero.viewAllPairRawPrefix} {totalPairCount.toLocaleString()} {t.hero.viewAllPairRawSuffix}
                   </span>
                 </Link>
               </div>

@@ -33,7 +33,7 @@ export default function UniversityAutocomplete({
   onSelect,
   placeholder,
 }: Props) {
-  const { lang } = useApp();
+  const { lang, t } = useApp();
   const selected = useMemo(
     () => universities.find((u) => u.slug === selectedSlug) || null,
     [universities, selectedSlug]
@@ -125,7 +125,7 @@ export default function UniversityAutocomplete({
               if (selected) setQuery(formatUniversityName(selected.name, lang, selected.countryCode));
             }
           }}
-          placeholder={placeholder || (lang === "ko" ? "대학명 입력 (자동완성)..." : "Search university...")}
+          placeholder={placeholder || t.common.searchUnivPlaceholder}
           className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-white pl-9 pr-8 py-2.5 text-sm font-bold focus:outline-none focus:bg-[#FFFBEB] transition"
         />
         <button
@@ -142,7 +142,7 @@ export default function UniversityAutocomplete({
         <div className="absolute left-0 right-0 mt-1.5 z-50 nb-box bg-white max-h-64 overflow-y-auto divide-y divide-[#111111]/15">
           {matches.length === 0 ? (
             <div className="p-3 text-xs font-bold text-stone-500 text-center">
-              일치하는 대학이 없습니다.
+              {t.common.noMatchUniv}
             </div>
           ) : (
             matches.map((u, idx) => (

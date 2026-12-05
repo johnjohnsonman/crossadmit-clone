@@ -19,7 +19,7 @@ import {
 import { useApp } from "./AppContext";
 import { pickText } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
-import type { Lang, UniversityProfile } from "@/lib/types";
+import type { CoreLang, UniversityProfile } from "@/lib/types";
 
 export interface StudyInKoreaComparison {
   pairSlug: string;
@@ -37,7 +37,7 @@ export interface StudyInKoreaComparison {
 }
 
 const COPY: Record<
-  Lang,
+  CoreLang,
   {
     badge: string;
     title: string;
@@ -128,7 +128,7 @@ export default function StudyInKoreaClient({
   featuredComparisons: StudyInKoreaComparison[];
 }) {
   const { lang } = useApp();
-  const copy = COPY[lang];
+  const copy = (COPY as Record<string, typeof COPY.en>)[lang] || COPY.en;
 
   const [search, setSearch] = useState("");
   const [englishOnly, setEnglishOnly] = useState(false);

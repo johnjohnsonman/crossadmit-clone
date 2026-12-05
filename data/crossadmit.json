@@ -1,5 +1,142 @@
 [
   {
+    "id": "g16-d5ec60d02d99fdd4",
+    "admittedUniversities": [
+      "스탠포드 대학교",
+      "하버드 대학교"
+    ],
+    "registeredUniversity": "하버드 대학교",
+    "admittedSlugs": [
+      "stanford",
+      "harvard"
+    ],
+    "registeredSlug": "harvard",
+    "admittedMajors": {
+      "스탠포드 대학교": "General Studies",
+      "하버드 대학교": "General Studies"
+    },
+    "registeredMajor": "General Studies",
+    "reasonTags": [],
+    "quote": "Cycle Recap - HLS bound — https://preview.redd.it/nrdpbb8zsy3f1.png?width=581&format=png&auto=webp&s=8dc5c007c3b33f8b7d467583ae3edb7a0f90df6a And with today's SLS WL, my cycle comes to a close. I committed to Harvard—my ",
+    "review": "Cycle Recap - HLS bound — https://preview.redd.it/nrdpbb8zsy3f1.png?width=581&format=png&auto=webp&s=8dc5c007c3b33f8b7d467583ae3edb7a0f90df6a And with today's SLS WL, my cycle comes to a close. I committed to Harvard—my top choice from day one—a while back, but I wanted to let Stanford keep reviewing my application out of curiosity. In differen",
+    "admissionType": "JD",
+    "subreddit": "r/lawschooladmissions",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "sourceHash": "d5ec60d02d99fdd4",
+    "createdAt": "2025-05-30T18:49:05.000Z"
+  },
+  {
+    "id": "g16-cc3396f530c04976",
+    "admittedUniversities": [
+      "맨체스터 대학교",
+      "더럼 대학교"
+    ],
+    "registeredUniversity": "더럼 대학교",
+    "admittedSlugs": [
+      "manchester",
+      "durham"
+    ],
+    "registeredSlug": "durham",
+    "admittedMajors": {
+      "맨체스터 대학교": "Computer Science",
+      "더럼 대학교": "Computer Science"
+    },
+    "registeredMajor": "Computer Science",
+    "reasonTags": [],
+    "quote": "Choosing between Durham university and Cranfield university for MSc in business analytics. — Hi, i am 22M. I am about to graduate this year with a cs degree and want to pursue masters in business analytics in UK, and app",
+    "review": "Choosing between Durham university and Cranfield university for MSc in business analytics. — Hi, i am 22M. I am about to graduate this year with a cs degree and want to pursue masters in business analytics in UK, and applied to 5 universities. They are, according to my preference 4.cranfield university, 2. durham university, 3.leeds university(they rejected me), 1. University of manchester ( decision yet to co",
+    "admissionType": "RD",
+    "subreddit": "r/UniUK",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "sourceHash": "cc3396f530c04976",
+    "createdAt": "2025-05-31T18:02:51.000Z"
+  },
+  {
+    "id": "g16-16efe3bba0839211",
+    "admittedUniversities": [
+      "컬럼비아 대학교",
+      "노스웨스턴 대학교",
+      "존스홉킨스 대학교"
+    ],
+    "registeredUniversity": "컬럼비아 대학교",
+    "admittedSlugs": [
+      "columbia",
+      "northwestern",
+      "jhu"
+    ],
+    "registeredSlug": "columbia",
+    "admittedMajors": {
+      "컬럼비아 대학교": "Natural Sciences",
+      "노스웨스턴 대학교": "Natural Sciences",
+      "존스홉킨스 대학교": "Natural Sciences"
+    },
+    "registeredMajor": "Natural Sciences",
+    "reasonTags": [],
+    "quote": "jazz musician bags 2 ivies!! — Hi if u know me irl no u dont # Demographics \\* Gender: female \\* Race/Ethnicity: white/middle eastern \\* Residence: big city \\* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy",
+    "review": "jazz musician bags 2 ivies!! — Hi if u know me irl no u dont # Demographics \\* Gender: female \\* Race/Ethnicity: white/middle eastern \\* Residence: big city \\* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): none Intended Major: Applied as cogsci/linuistics major to all but probably gonna change. also applied dual degree to scho",
+    "specs": {
+      "testScore": "ACT 36",
+      "scholarship": "full tuition"
+    },
+    "admissionType": "EA",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "16efe3bba0839211",
+    "createdAt": "2026-05-05T05:59:00.000Z"
+  },
+  {
+    "id": "g16-97e022fd83d981c0",
+    "admittedUniversities": [
+      "스탠포드 대학교",
+      "MIT",
+      "칼텍 (Caltech)",
+      "시카고 대학교",
+      "카네기멜론 대학교 (CMU)",
+      "듀크 대학교",
+      "존스홉킨스 대학교",
+      "텍사스 대학교 오스틴"
+    ],
+    "registeredUniversity": "시카고 대학교",
+    "admittedSlugs": [
+      "stanford",
+      "mit",
+      "caltech",
+      "uchicago",
+      "cmu",
+      "duke",
+      "jhu",
+      "ut-austin"
+    ],
+    "registeredSlug": "uchicago",
+    "admittedMajors": {
+      "스탠포드 대학교": "Computer Science",
+      "MIT": "Computer Science",
+      "칼텍 (Caltech)": "Computer Science",
+      "시카고 대학교": "Computer Science",
+      "카네기멜론 대학교 (CMU)": "Computer Science",
+      "듀크 대학교": "Computer Science",
+      "존스홉킨스 대학교": "Computer Science",
+      "텍사스 대학교 오스틴": "Computer Science"
+    },
+    "registeredMajor": "Computer Science",
+    "reasonTags": [],
+    "quote": "Rural Texan gets in to 1 of a dozen reaches — Curious to see what y'all think, I feel like chanceme would be pessimistic Demo/Background: - White/Male - Parents have PhDs - Public, non-competitive rural school Major: Bio",
+    "review": "Rural Texan gets in to 1 of a dozen reaches — Curious to see what y'all think, I feel like chanceme would be pessimistic Demo/Background: - White/Male - Parents have PhDs - Public, non-competitive rural school Major: Bioengineering/Biomedical Engineering or similar Academics: - 95.5 UW/102.1 W GPA - 17/380 in class - 1530 (790 Math/740 Reading) - Max Rigor at my s",
+    "admissionType": "EA",
+    "subreddit": "r/collegeresults",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "sourceHash": "97e022fd83d981c0",
+    "createdAt": "2025-08-11T18:14:18.000Z"
+  },
+  {
     "id": "g15-f55f36f3b379c4fa",
     "admittedUniversities": [
       "퍼듀 대학교",

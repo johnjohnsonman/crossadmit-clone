@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import type { Lang } from "@/lib/types";
-import { I18N, type UIStrings } from "@/lib/i18n";
+import { I18N, isSupportedLang, type UIStrings } from "@/lib/i18n";
 
 export interface VerifiedUniversitySession {
   slug: string | null;
@@ -41,9 +41,10 @@ export function AppProvider({
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("crossadmit_lang") as Lang | null;
-      if (saved && ["ko", "en", "zh", "ja"].includes(saved) && initialLang === "ko") {
+      const saved = window.localStorage.getItem("crossadmit_lang");
+      if (isSupportedLang(saved) && initialLang === "ko") {
         setLangState(saved);
+        document.documentElement.lang = saved;
       }
       const savedVerify = window.localStorage.getItem("crossadmit_verified_uni");
       if (savedVerify) {

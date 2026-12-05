@@ -62,7 +62,7 @@ const OSM_FALLBACK_STYLE: maplibregl.StyleSpecification = {
 };
 
 export default function WorldUniversityMap() {
-  const { lang } = useApp();
+  const { lang, t } = useApp();
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
@@ -210,10 +210,10 @@ export default function WorldUniversityMap() {
           <div>
             <div className="inline-flex items-center gap-1.5 bg-[#111111] text-[#A3E635] px-2.5 py-0.5 text-xs font-black">
               <Globe2 className="w-3.5 h-3.5" />
-              <span>WORLD UNIVERSITY MAP · OPENFREEMAP</span>
+              <span>{t.map.kicker}</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black mt-1">
-              세계 지도로 대학 찾기 ({filtered.length} / {universities.length}개교)
+              {t.map.title} ({filtered.length.toLocaleString()} / {universities.length.toLocaleString()})
             </h1>
           </div>
 
@@ -224,7 +224,7 @@ export default function WorldUniversityMap() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="대학명, 도시, 국가 검색..."
+                placeholder={t.map.searchPlaceholder}
                 className="w-full border-[2.5px] border-[#111111] bg-[#FFFBEB] pl-9 pr-3 py-1.5 text-xs font-bold"
               />
             </div>
@@ -235,7 +235,7 @@ export default function WorldUniversityMap() {
                 onlyStudyKorea ? "bg-[#FDE047]" : "bg-white"
               }`}
             >
-              🇰🇷 Study in Korea 영어트랙
+              {t.map.studyKoreaFilter}
             </button>
             <button
               type="button"
@@ -244,25 +244,28 @@ export default function WorldUniversityMap() {
                 onlyMedical ? "bg-[#A3E635]" : "bg-white"
               }`}
             >
-              🩺 메디컬 보유
+              {t.map.medicalFilter}
             </button>
           </div>
         </div>
 
         {/* Region Jump Chips */}
         <div className="flex flex-wrap gap-1.5 pt-1">
-          {Object.entries(REGION_VIEWS).map(([key, info]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => handleRegionJump(key)}
-              className={`nb-btn px-2.5 py-1 text-xs font-black cursor-pointer ${
-                region === key ? "bg-[#111111] text-[#FDE047]" : "bg-[#FFFBEB] text-[#111111]"
-              }`}
-            >
-              {info.label}
-            </button>
-          ))}
+          {Object.entries(REGION_VIEWS).map(([key, info]) => {
+            const regionLabel = (t.regions as Record<string, string>)[key] || info.label;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => handleRegionJump(key)}
+                className={`nb-btn px-2.5 py-1 text-xs font-black cursor-pointer ${
+                  region === key ? "bg-[#111111] text-[#FDE047]" : "bg-[#FFFBEB] text-[#111111]"
+                }`}
+              >
+                {regionLabel}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -271,14 +274,14 @@ export default function WorldUniversityMap() {
         {/* Left University List */}
         <aside className="lg:col-span-4 nb-box bg-white flex flex-col max-h-[620px]">
           <div className="px-4 py-3 border-b-[3px] border-[#111111] bg-[#FEF9C3] flex items-center justify-between text-xs font-black">
-            <span>검색 결과 {filtered.length}개 대학</span>
-            <span className="text-stone-600">클릭 시 지도 이동</span>
+            <span>{filtered.length.toLocaleString()} {t.map.showingCountSuffix}</span>
+            <span className="text-stone-600">{t.map.yieldLabel}</span>
           </div>
           <div className="overflow-y-auto divide-y-2 divide-[#111111]/15 flex-1">
             {loading ? (
-              <div className="p-6 text-center text-xs font-bold">지도 데이터를 불러오는 중...</div>
+              <div className="p-6 text-center text-xs font-bold">{t.map.loading}</div>
             ) : filtered.length === 0 ? (
-              <div className="p-6 text-center text-xs font-bold">조건에 맞는 대학이 없습니다.</div>
+              <div className="p-6 text-center text-xs font-bold">{t.common.noMatchUniv}</div>
             ) : (
               filtered.map((u) => {
                 const active = selected?.slug === u.slug;
@@ -325,7 +328,7 @@ export default function WorldUniversityMap() {
                     </div>
                     <div className="text-right shrink-0">
                       <div className="text-xs font-black tabular">{u.yieldRate}%</div>
-                      <div className="text-[10px] font-bold text-stone-500">선택률</div>
+                      <div className="text-[10px] font-bold text-stone-500">{t.map.yieldLabel}</div>
                     </div>
                   </button>
                 );
@@ -378,12 +381,12 @@ export default function WorldUniversityMap() {
               <div className="p-3.5 space-y-2.5">
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="bg-[#FFFBEB] border-2 border-[#111111] px-2.5 py-1.5">
-                    <div className="text-[10px] font-bold text-stone-500">동시합격 선택률</div>
+                    <div className="text-[10px] font-bold text-stone-500">{t.map.yieldLabel}</div>
                     <div className="text-sm font-black tabular">{selected.yieldRate}%</div>
                   </div>
                   <div className="bg-[#FFFBEB] border-2 border-[#111111] px-2.5 py-1.5">
-                    <div className="text-[10px] font-bold text-stone-500">라운지 멤버</div>
-                    <div className="text-sm font-black tabular">{selected.members.toLocaleString()}명</div>
+                    <div className="text-[10px] font-bold text-stone-500">{t.map.membersLabel}</div>
+                    <div className="text-sm font-black tabular">{selected.members.toLocaleString()}</div>
                   </div>
                 </div>
 
@@ -399,14 +402,14 @@ export default function WorldUniversityMap() {
                     className="nb-btn bg-[#111111] text-[#FDE047] py-2 text-xs font-black flex items-center justify-center gap-1"
                   >
                     <Building2 className="w-3.5 h-3.5" />
-                    <span>라운지 입장</span>
+                    <span>{t.map.openLounge}</span>
                   </Link>
                   <Link
-                    href={`/admissions?region=${encodeURIComponent(selected.region)}&school=${encodeURIComponent(selected.slug)}`}
+                    href={`/raw?school=${encodeURIComponent(selected.slug)}`}
                     className="nb-btn bg-[#A3E635] text-[#111111] py-2 text-xs font-black flex items-center justify-center gap-1"
                   >
                     <GraduationCap className="w-3.5 h-3.5" />
-                    <span>복수합격 피드 →</span>
+                    <span>{t.nav.raw} →</span>
                   </Link>
                 </div>
               </div>
@@ -415,9 +418,9 @@ export default function WorldUniversityMap() {
 
           {/* Legend badge */}
           <div className="hidden sm:flex absolute top-3 left-3 z-10 bg-white/95 border-2 border-[#111111] px-2.5 py-1 text-[11px] font-black items-center gap-2">
-            <span>핀 클릭 ➔ 캠퍼스 사진·공지·라운지 바로가기</span>
+            <span>{t.map.kicker}</span>
             <Link href="/lounge" className="underline inline-flex items-center gap-0.5">
-              목록 보기 <ExternalLink className="w-3 h-3" />
+              {t.nav.lounge} <ExternalLink className="w-3 h-3" />
             </Link>
           </div>
         </section>

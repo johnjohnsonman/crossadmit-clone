@@ -17,32 +17,24 @@ import UniversityEmblem from "./UniversityEmblem";
 import { formatUniversityName } from "@/lib/i18n";
 import type { RankedUniversityRow } from "@/app/api/rankings/route";
 
-const REGIONS = [
-  { id: "ALL", labelKo: "🌍 전체", labelEn: "🌍 All" },
-  { id: "US", labelKo: "🇺🇸 미국", labelEn: "🇺🇸 US" },
-  { id: "KR", labelKo: "🇰🇷 한국", labelEn: "🇰🇷 Korea" },
-  { id: "UK", labelKo: "🇬🇧 영국", labelEn: "🇬🇧 UK" },
-  { id: "EU", labelKo: "🇪🇺 유럽", labelEn: "🇪🇺 Europe" },
-  { id: "CA", labelKo: "🇨🇦 캐나다", labelEn: "🇨🇦 Canada" },
-  { id: "JP", labelKo: "🇯🇵 일본", labelEn: "🇯🇵 Japan" },
-  { id: "CN", labelKo: "🇨🇳 중국", labelEn: "🇨🇳 China" },
-  { id: "IN", labelKo: "🇮🇳 인도", labelEn: "🇮🇳 India" },
-  { id: "ASIA", labelKo: "🌏 아시아", labelEn: "🌏 Asia" },
-  { id: "AU", labelKo: "🇦🇺 호주·NZ", labelEn: "🇦🇺 AU/NZ" },
-  { id: "LATAM", labelKo: "🌎 중남미", labelEn: "🌎 LATAM" },
-  { id: "MEA", labelKo: "🌍 중동·아프리카", labelEn: "🌍 MEA" },
-];
-
-const SORTS = [
-  { id: "preference", labelKo: "🏆 Cross-Admit 선호도순", labelEn: "🏆 Preference Index", icon: Trophy },
-  { id: "winrate", labelKo: "⚔️ 실측 맞대결 승률순", labelEn: "⚔️ Direct H2H Win %", icon: Swords },
-  { id: "samples", labelKo: "📊 최다 합격 표본순", labelEn: "📊 Most Records", icon: Database },
-  { id: "selectivity", labelKo: "🔥 공식 입시 난이도순", labelEn: "🔥 Selectivity", icon: Flame },
-];
+const REGION_IDS = [
+  "ALL",
+  "US",
+  "KR",
+  "JP",
+  "CN",
+  "UK",
+  "EU",
+  "CA",
+  "IN",
+  "ASIA",
+  "AU",
+  "LATAM",
+  "MEA",
+] as const;
 
 export default function GlobalRankingsClient() {
-  const { lang } = useApp();
-  const isKo = lang === "ko";
+  const { lang, t } = useApp();
 
   const [region, setRegion] = useState("ALL");
   const [sort, setSort] = useState("preference");
@@ -51,12 +43,19 @@ export default function GlobalRankingsClient() {
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState<RankedUniversityRow[]>([]);
   const [meta, setMeta] = useState({
-    totalUniversities: 806,
+    totalUniversities: 1037,
     totalCountries: 120,
     totalCrossAdmitRecords: 0,
     totalAdmissionsRecords: 0,
     regionCounts: {} as Record<string, number>,
   });
+
+  const sorts = [
+    { id: "preference", label: t.rankings.sortPreference, icon: Trophy },
+    { id: "winrate", label: t.rankings.sortWinrate, icon: Swords },
+    { id: "samples", label: t.rankings.sortSamples, icon: Database },
+    { id: "selectivity", label: t.rankings.sortSelectivity, icon: Flame },
+  ];
 
   useEffect(() => {
     let active = true;
@@ -70,7 +69,7 @@ export default function GlobalRankingsClient() {
         if (!active || !data.success) return;
         setRows(data.rankings || []);
         setMeta({
-          totalUniversities: data.totalUniversities || 806,
+          totalUniversities: data.totalUniversities || 1037,
           totalCountries: data.totalCountries || 120,
           totalCrossAdmitRecords: data.totalCrossAdmitRecords || 0,
           totalAdmissionsRecords: data.totalAdmissionsRecords || 0,
@@ -99,28 +98,24 @@ export default function GlobalRankingsClient() {
           <div className="space-y-2 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-[#FDE047] text-[#111111] px-2.5 py-0.5 text-[11px] font-black tracking-wide">
-                REVEALED PREFERENCE LEADERBOARD
+                {t.rankings.badge}
               </span>
               <span className="rounded-md bg-white/10 text-stone-200 border border-white/20 px-2.5 py-0.5 text-[11px] font-bold">
-                {meta.totalUniversities} Universities · {meta.totalCountries} Countries
+                {meta.totalUniversities.toLocaleString()} {t.rankings.universitiesUnit} · {meta.totalCountries} {t.rankings.countriesUnit}
               </span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
-              {isKo
-                ? "글로벌 Cross-Admit 대학 선호도 랭킹"
-                : "Global Cross-Admit Revealed Preference Rankings"}
+              {t.rankings.title}
             </h1>
             <p className="text-xs sm:text-sm text-stone-300 font-medium leading-relaxed">
-              {isKo
-                ? "미국·해외 입시에서 대학의 진짜 선호도를 재는 'Cross-Admit(복수합격 시 실제 선택률)' 지표와 실제 합격 DB·정부 공식 공시를 통합한 전 세계 410개 대학 순위표입니다."
-                : "Rankings powered by Revealed Preference (Cross-Admit) — where students admitted to multiple universities actually choose to enroll — combined with live admissions datasets and official government disclosures."}
+              {t.rankings.desc}
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2 shrink-0">
             <div className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-center">
               <div className="text-[10px] font-bold text-stone-400">
-                {isKo ? "동시합격 실측" : "Cross-Admit"}
+                {t.rankings.statCrossAdmit}
               </div>
               <div className="text-lg font-black text-[#FDE047] tabular">
                 {meta.totalCrossAdmitRecords.toLocaleString()}
@@ -128,7 +123,7 @@ export default function GlobalRankingsClient() {
             </div>
             <div className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-center">
               <div className="text-[10px] font-bold text-stone-400">
-                {isKo ? "실제 합격 DB" : "Admissions DB"}
+                {t.rankings.statAdmissions}
               </div>
               <div className="text-lg font-black text-[#A3E635] tabular">
                 {meta.totalAdmissionsRecords.toLocaleString()}
@@ -139,7 +134,7 @@ export default function GlobalRankingsClient() {
               className="nb-btn bg-[#A3E635] text-[#111111] px-4 py-2.5 text-xs font-black inline-flex items-center gap-1.5"
             >
               <Trophy className="w-4 h-4" />
-              <span>{isKo ? "내 티어표 만들기" : "Make Your Tier List"}</span>
+              <span>{t.rankings.makeTierBtn}</span>
             </Link>
           </div>
         </div>
@@ -154,17 +149,13 @@ export default function GlobalRankingsClient() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={
-                isKo
-                  ? "대학명, 국가, 도시 검색 (예: Stanford, 서울대, Oxford, IIT, 도쿄대)..."
-                  : "Search university, city, or country (e.g. Stanford, Oxford, ETH, IIT, SNU)..."
-              }
+              placeholder={t.rankings.searchPlaceholder}
               className="w-full rounded-xl border-2 border-[#18181B] bg-[#FAFAF9] pl-9 pr-3 py-2 text-xs sm:text-sm font-bold text-[#111111] focus:outline-none focus:bg-white"
             />
           </div>
 
           <div className="flex flex-wrap gap-1.5">
-            {SORTS.map((s) => {
+            {sorts.map((s) => {
               const active = sort === s.id;
               return (
                 <button
@@ -177,7 +168,7 @@ export default function GlobalRankingsClient() {
                       : "bg-white text-stone-700 border-stone-200 hover:border-[#18181B]"
                   }`}
                 >
-                  {isKo ? s.labelKo : s.labelEn}
+                  {s.label}
                 </button>
               );
             })}
@@ -185,21 +176,21 @@ export default function GlobalRankingsClient() {
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {REGIONS.map((r) => {
-            const active = region === r.id;
-            const cnt = meta.regionCounts[r.id];
+          {REGION_IDS.map((rid) => {
+            const active = region === rid;
+            const cnt = meta.regionCounts[rid];
             return (
               <button
-                key={r.id}
+                key={rid}
                 type="button"
-                onClick={() => setRegion(r.id)}
+                onClick={() => setRegion(rid)}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition ${
                   active
                     ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
                     : "bg-[#FAFAF9] text-stone-700 border-stone-200 hover:border-stone-500"
                 }`}
               >
-                <span>{isKo ? r.labelKo : r.labelEn}</span>
+                <span>{t.regions[rid]}</span>
                 {cnt != null && <span className="ml-1 opacity-65 tabular">({cnt})</span>}
               </button>
             );
@@ -211,11 +202,11 @@ export default function GlobalRankingsClient() {
       <section className="nb-box bg-white overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-sm font-black text-stone-500">
-            {isKo ? "전 세계 Cross-Admit 선호도 순위를 집계 중입니다..." : "Computing global Cross-Admit rankings..."}
+            {t.rankings.loading}
           </div>
         ) : pagedRows.length === 0 ? (
           <div className="p-12 text-center text-sm font-bold text-stone-500">
-            {isKo ? "검색 조건에 맞는 대학이 없습니다." : "No universities match your search."}
+            {t.rankings.empty}
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -223,20 +214,20 @@ export default function GlobalRankingsClient() {
               <thead>
                 <tr className="border-b-2 border-[#18181B] bg-[#FAFAF9] text-[11px] font-black text-stone-500 uppercase">
                   <th className="py-3 px-3.5 w-14 text-center">#</th>
-                  <th className="py-3 px-3.5">{isKo ? "대학" : "University"}</th>
-                  <th className="py-3 px-3.5 w-44">{isKo ? "Cross-Admit 선호 지수" : "Preference Index"}</th>
-                  <th className="py-3 px-3.5 w-36">{isKo ? "직접 맞대결 전적" : "Direct H2H"}</th>
-                  <th className="py-3 px-3.5 w-36">{isKo ? "공식 입시·재학생" : "Official Stats"}</th>
-                  <th className="py-3 px-3.5 w-24 text-right">{isKo ? "합격 DB" : "DB"}</th>
-                  <th className="py-3 px-3.5 w-48 text-right">{isKo ? "주요 라이벌 VS" : "Top Rival VS"}</th>
+                  <th className="py-3 px-3.5">{t.rankings.colUniv}</th>
+                  <th className="py-3 px-3.5 w-44">{t.rankings.colPrefIndex}</th>
+                  <th className="py-3 px-3.5 w-36">{t.rankings.colDirectH2h}</th>
+                  <th className="py-3 px-3.5 w-36">{t.rankings.colOfficialStats}</th>
+                  <th className="py-3 px-3.5 w-24 text-right">{t.rankings.colDb}</th>
+                  <th className="py-3 px-3.5 w-48 text-right">{t.rankings.colTopRival}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-200 text-xs">
                 {pagedRows.map((u, idx) => {
                   const rank = (page - 1) * pageSize + idx + 1;
-                  const displayName = formatUniversityName(u.name, lang, u.region);
+                  const displayName = formatUniversityName(u.name, lang, u.countryCode || u.region);
                   const rivalLabel = u.topRival
-                    ? isKo && u.topRival.region === "KR"
+                    ? lang === "ko" && u.topRival.region === "KR"
                       ? u.topRival.nameKo
                       : u.topRival.nameEn
                     : null;
@@ -319,7 +310,7 @@ export default function GlobalRankingsClient() {
                               {u.officialStats.competitionRate}:1
                             </span>
                             <div className="text-[10px] text-stone-500 font-semibold">
-                              대학알리미 {u.officialStats.year ?? 2026}
+                              {lang === "ko" ? "대학알리미" : "AcademyInfo"} {u.officialStats.year ?? 2026}
                             </div>
                           </div>
                         ) : u.officialStats?.acceptanceRate != null ? (
@@ -337,7 +328,7 @@ export default function GlobalRankingsClient() {
                               {u.officialStats.totalStudents.toLocaleString()}
                             </span>
                             <div className="text-[10px] text-stone-500 font-semibold">
-                              {isKo ? "공식 재학생" : "Students"}
+                              {t.rankings.studentsLabel}
                             </div>
                           </div>
                         ) : (
@@ -351,7 +342,7 @@ export default function GlobalRankingsClient() {
                           className="font-black text-[#111111] hover:underline"
                         >
                           {u.admissionsCount.toLocaleString()}
-                          {isKo ? "건" : ""}
+                          {t.rankings.recordsUnit}
                         </Link>
                       </td>
 
@@ -374,7 +365,7 @@ export default function GlobalRankingsClient() {
                               className="rounded-lg border border-stone-300 bg-white hover:border-[#18181B] px-2.5 py-1 text-[11px] font-bold text-stone-700 inline-flex items-center gap-1"
                             >
                               <Building2 className="w-3 h-3" />
-                              <span>{isKo ? "라운지" : "Lounge"}</span>
+                              <span>{t.rankings.loungeBtn}</span>
                             </Link>
                           )}
                         </div>
@@ -390,16 +381,8 @@ export default function GlobalRankingsClient() {
         {/* Pagination */}
         {totalPages > 1 && (
           <div className="border-t border-stone-200 bg-[#FAFAF9] px-4 py-3 flex items-center justify-between text-xs font-bold">
-            <span className="text-stone-500">
-              {isKo
-                ? `총 ${rows.length}개교 중 ${(page - 1) * pageSize + 1}–${Math.min(
-                    rows.length,
-                    page * pageSize
-                  )}위`
-                : `Showing ${(page - 1) * pageSize + 1}–${Math.min(
-                    rows.length,
-                    page * pageSize
-                  )} of ${rows.length} universities`}
+            <span className="text-stone-500 tabular">
+              {(page - 1) * pageSize + 1}–{Math.min(rows.length, page * pageSize)} / {rows.length.toLocaleString()} {t.rankings.showingOf}
             </span>
             <div className="flex items-center gap-1.5">
               <button
@@ -431,23 +414,17 @@ export default function GlobalRankingsClient() {
         <div className="space-y-1">
           <div className="text-sm sm:text-base font-black text-[#111111] flex items-center gap-1.5">
             <Globe2 className="w-4 h-4" />
-            <span>
-              {isKo
-                ? "내 복수합격 선택이 전 세계 Cross-Admit 순위를 바꿉니다"
-                : "Your dual-admit decision shapes global Cross-Admit rankings"}
-            </span>
+            <span>{t.rankings.bottomTitle}</span>
           </div>
           <p className="text-xs font-bold text-[#111111]/75">
-            {isKo
-              ? "로그인 없이 30초 만에 합격 기록을 남기고 내 목표 대학의 실시간 선택률을 확인하세요."
-              : "Submit your real offer choices in 30 seconds — zero login required."}
+            {t.rankings.bottomDesc}
           </p>
         </div>
         <Link
           href="/crossadmit/register"
           className="nb-btn bg-[#18181B] text-[#FDE047] px-5 py-2.5 text-xs font-black whitespace-nowrap"
         >
-          {isKo ? "+ 동시합격 기록 남기기" : "+ Log My Cross-Admit"}
+          {t.rankings.bottomCta}
         </Link>
       </section>
     </main>

@@ -153,7 +153,7 @@ function matchesSchoolFacet(facet: LiveWireSchoolFacet, term: string): boolean {
 
 export default function RawDatasetExplorer() {
   const searchParams = useSearchParams();
-  const { lang } = useApp();
+  const { lang, t } = useApp();
 
   const [records, setRecords] = useState<LiveWireRecord[]>([]);
   const [schoolFacets, setSchoolFacets] = useState<LiveWireSchoolFacet[]>([]);
@@ -671,15 +671,15 @@ export default function RawDatasetExplorer() {
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 bg-[#FDE047] text-[#111111] rounded-md px-2.5 py-1 text-xs font-black">
               <Database className="w-3.5 h-3.5" />
-              <span>RAW DATASET</span>
+              <span>{t.raw.kicker}</span>
             </span>
             <h1 className="text-base sm:text-lg font-black tracking-tight">
-              전체 합격 · 복수합격 선택 로우 데이터
+              {t.raw.title}
             </h1>
             <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-0.5 text-xs font-black tabular text-[#FDE047]">
               {loading
-                ? "로딩 중..."
-                : `${filtered.length.toLocaleString()}건 / 전체 ${(summary?.total || records.length).toLocaleString()}건`}
+                ? t.hero.loading
+                : `${filtered.length.toLocaleString()} / ${(summary?.total || records.length).toLocaleString()}`}
             </span>
           </div>
 
@@ -690,7 +690,7 @@ export default function RawDatasetExplorer() {
               className="rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
             >
               {copiedUrl ? <Check className="w-3.5 h-3.5 text-[#A3E635]" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedUrl ? "링크 복사됨" : "필터 URL 복사"}</span>
+              <span>{copiedUrl ? t.raw.copiedLink : t.raw.copyLink}</span>
             </button>
             <button
               type="button"
@@ -698,7 +698,7 @@ export default function RawDatasetExplorer() {
               className="rounded-lg bg-white text-[#111111] hover:bg-[#FEF9C3] px-2.5 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>CSV</span>
+              <span>{t.raw.exportCsv}</span>
             </button>
             <button
               type="button"
@@ -713,7 +713,7 @@ export default function RawDatasetExplorer() {
               className="rounded-lg bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
             >
               <FilePlus2 className="w-3.5 h-3.5" />
-              <span>내 기록 추가</span>
+              <span>{t.nav.registerShort}</span>
             </Link>
           </div>
         </div>
@@ -773,11 +773,7 @@ export default function RawDatasetExplorer() {
                       removeSchoolFilter(selectedSchools[selectedSchools.length - 1]);
                     }
                   }}
-                  placeholder={
-                    selectedSchools.length === 0
-                      ? "대학명 입력 (예: 성균관대, 서울대, 연대, UCLA) — 등록+동시합격 모두 표시"
-                      : "+ 동시합격 대학 추가 (VS 조합 필터)..."
-                  }
+                  placeholder={t.raw.schoolSearchPlaceholder}
                   className="flex-1 min-w-[140px] text-xs font-bold text-[#111111] placeholder:text-stone-400 focus:outline-none bg-transparent py-0.5"
                 />
               </div>
@@ -834,7 +830,7 @@ export default function RawDatasetExplorer() {
                     : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
                 }`}
               >
-                전체 쫙 보기
+                {t.raw.allOffers}
               </button>
               {POPULAR_SINGLE_SCHOOLS.map((chip) => {
                 const meta = facetBySlug.get(chip.slug);
@@ -890,7 +886,7 @@ export default function RawDatasetExplorer() {
                           : "text-stone-600 hover:bg-stone-100"
                       }`}
                     >
-                      {reg.label}
+                      {(t.regions as Record<string, string>)[reg.key] || reg.label}
                       <span className="ml-1 opacity-70 tabular">{cnt.toLocaleString()}</span>
                     </button>
                   );
@@ -944,7 +940,7 @@ export default function RawDatasetExplorer() {
                     : "bg-white text-stone-700 border-stone-300"
                 }`}
               >
-                스펙 포함
+                {t.raw.specsOnly}
               </button>
 
               <button
@@ -956,7 +952,7 @@ export default function RawDatasetExplorer() {
                     : "bg-white text-stone-700 border-stone-300"
                 }`}
               >
-                후기 포함
+                {t.raw.reviewOnly}
               </button>
 
               <button
@@ -968,7 +964,7 @@ export default function RawDatasetExplorer() {
                     : "bg-white text-stone-700 border-stone-300"
                 }`}
               >
-                장학 포함
+                {t.raw.scholarshipOnly}
               </button>
             </div>
 
@@ -981,14 +977,13 @@ export default function RawDatasetExplorer() {
                     ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
                     : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
                 }`}
-                title="모든 행의 후기 원문을 접지 않고 쫙 펼쳐서 봅니다"
               >
                 {expandAllReviews ? (
                   <AlignJustify className="w-3.5 h-3.5" />
                 ) : (
                   <List className="w-3.5 h-3.5" />
                 )}
-                <span>{expandAllReviews ? "후기 전체 펼침 ON" : "후기 전부 펼치기"}</span>
+                <span>{expandAllReviews ? t.raw.collapseAll : t.raw.expandAll}</span>
               </button>
 
               <div className="relative">
@@ -997,7 +992,7 @@ export default function RawDatasetExplorer() {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="학과·내신·수능·후기 키워드 검색..."
+                  placeholder={t.raw.searchPlaceholder}
                   className="rounded-lg border border-stone-300 bg-white pl-8 pr-3 py-1.5 text-xs font-bold w-56 focus:outline-none focus:border-[#18181B]"
                 />
               </div>
@@ -1009,7 +1004,7 @@ export default function RawDatasetExplorer() {
                   className="rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>초기화</span>
+                  <span>{t.raw.resetFilters}</span>
                 </button>
               )}
             </div>
@@ -1213,11 +1208,11 @@ export default function RawDatasetExplorer() {
               }
               className="rounded border border-stone-300 bg-white px-2 py-0.5 text-[11px] font-black text-stone-700"
             >
-              <option value="rich">정렬: 정보 풍부·최신순</option>
-              <option value="year_desc">정렬: 최신 연도순</option>
-              <option value="year_asc">정렬: 오래된 연도순</option>
-              <option value="offers_desc">정렬: 복수합격 많은순</option>
-              <option value="univ_asc">정렬: 대학명 가나다순</option>
+              <option value="rich">{t.raw.sortRich}</option>
+              <option value="year_desc">{t.raw.sortYearDesc}</option>
+              <option value="year_asc">{t.raw.sortYearAsc}</option>
+              <option value="offers_desc">{t.raw.sortOffersDesc}</option>
+              <option value="univ_asc">{t.raw.sortUnivAsc}</option>
             </select>
           </div>
         </div>
@@ -1225,19 +1220,19 @@ export default function RawDatasetExplorer() {
         {/* Full-Width Spreadsheet-Style Raw Table */}
         {loading ? (
           <div className="p-16 text-center text-sm font-black text-stone-500">
-            5,000+건 전체 로우 데이터셋을 불러오는 중입니다...
+            {t.raw.loading}
           </div>
         ) : filtered.length === 0 ? (
           <div className="p-14 text-center space-y-3">
             <div className="text-sm font-black text-stone-700">
-              선택한 조건에 맞는 로우 데이터가 없습니다.
+              {t.raw.empty}
             </div>
             <button
               type="button"
               onClick={resetFilters}
               className="nb-btn bg-[#FDE047] px-4 py-2 text-xs font-black cursor-pointer"
             >
-              전체 필터 초기화
+              {t.raw.resetFilters}
             </button>
           </div>
         ) : (
@@ -1254,18 +1249,18 @@ export default function RawDatasetExplorer() {
                       }
                       className="inline-flex items-center gap-0.5 hover:text-[#111111] cursor-pointer"
                     >
-                      <span>연도</span>
+                      <span>{t.raw.colYear}</span>
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="py-2.5 px-2.5 w-[108px]">전형</th>
+                  <th className="py-2.5 px-2.5 w-[108px]">{t.raw.colRound}</th>
                   <th className="py-2.5 px-2.5 w-[76px]">
                     <button
                       type="button"
                       onClick={() => setSortBy("offers_desc")}
                       className="inline-flex items-center gap-0.5 hover:text-[#111111] cursor-pointer"
                     >
-                      <span>합격수</span>
+                      <span>#</span>
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
@@ -1275,14 +1270,14 @@ export default function RawDatasetExplorer() {
                       onClick={() => setSortBy("univ_asc")}
                       className="inline-flex items-center gap-0.5 hover:text-[#111111] cursor-pointer"
                     >
-                      <span>최종 선택 (대학 · 전공)</span>
+                      <span>{t.raw.colEnrolled}</span>
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="py-2.5 px-3 min-w-[200px]">함께 합격한 대학</th>
-                  <th className="py-2.5 px-3 min-w-[190px]">스펙 (내신 · 수능 · GPA · 장학)</th>
-                  <th className="py-2.5 px-3 min-w-[290px]">선택 사유 / 후기 원문</th>
-                  <th className="py-2.5 px-2.5 w-[44px] text-center">상세</th>
+                  <th className="py-2.5 px-3 min-w-[200px]">{t.raw.colAlso}</th>
+                  <th className="py-2.5 px-3 min-w-[190px]">{t.raw.colSpecs}</th>
+                  <th className="py-2.5 px-3 min-w-[290px]">{t.raw.colReview}</th>
+                  <th className="py-2.5 px-2.5 w-[44px] text-center">+</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100 text-xs">

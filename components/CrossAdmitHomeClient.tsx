@@ -56,7 +56,7 @@ export default function CrossAdmitHomeClient() {
   const [comparisons, setComparisons] = useState<ComputedComparison[]>([]);
   const [universities, setUniversities] = useState<CompactUniversity[]>([]);
   const [recentRaw, setRecentRaw] = useState<LiveWireRecord[]>([]);
-  const [totalRawCount, setTotalRawCount] = useState<number>(10041);
+  const [totalRawCount, setTotalRawCount] = useState<number>(11473);
   const [category, setCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showAllVs, setShowAllVs] = useState<boolean>(false);
@@ -78,9 +78,8 @@ export default function CrossAdmitHomeClient() {
         if (caJson.success) setComparisons(caJson.comparisons || []);
         if (uniJson.success) setUniversities(uniJson.universities || []);
         if (rawJson.success) {
-          setTotalRawCount(rawJson.summary?.total || rawJson.stats?.ALL || 10041);
+          setTotalRawCount(rawJson.summary?.total || rawJson.stats?.ALL || 11473);
           const multi = (rawJson.records || []).filter((r: LiveWireRecord) => r.offerCount >= 2);
-          // Show a balanced mix of KR & Global raw dataset rows
           const kr = multi.filter((r: LiveWireRecord) => r.registeredRegion === "KR").slice(0, 4);
           const gl = multi.filter((r: LiveWireRecord) => r.registeredRegion !== "KR").slice(0, 4);
           const mixed: LiveWireRecord[] = [];
@@ -141,10 +140,10 @@ export default function CrossAdmitHomeClient() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
             <span className="text-[11px] font-black text-stone-500 uppercase tracking-wider">
-              CROSS-ADMIT VS STATISTICS
+              {t.home.vsSectionKicker}
             </span>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight">
-              주요 대학 복수합격 VS 선택 통계
+              {t.home.vsSectionTitle}
             </h2>
           </div>
 
@@ -167,7 +166,7 @@ export default function CrossAdmitHomeClient() {
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{verifiedOnly ? "인증 표본만" : "전체 표본"}</span>
+              <span>{verifiedOnly ? t.home.verifiedOnlyBtn : t.home.allSamplesBtn}</span>
             </button>
           </div>
         </div>
@@ -196,8 +195,14 @@ export default function CrossAdmitHomeClient() {
             const u2 = c.slug2 ? uniBySlug.get(c.slug2) : undefined;
             const targetHref =
               c.slug1 && c.slug2 ? `/vs/${c.slug1}-vs-${c.slug2}` : `/crossadmit/${c.id}`;
-            const short1Display = formatShortLabel(c.short1, lang);
-            const short2Display = formatShortLabel(c.short2, lang);
+            const short1Display =
+              u1 && (lang === "zh" || lang === "ja")
+                ? formatUniversityName(u1.name, lang, u1.countryCode)
+                : formatShortLabel(c.short1, lang);
+            const short2Display =
+              u2 && (lang === "zh" || lang === "ja")
+                ? formatUniversityName(u2.name, lang, u2.countryCode)
+                : formatShortLabel(c.short2, lang);
             return (
               <Link
                 key={c.id}
@@ -210,13 +215,13 @@ export default function CrossAdmitHomeClient() {
                       {c.tag}
                     </span>
                     <span className="font-bold text-stone-500 tabular">
-                      {lang === "ko" ? `표본 n=${c.totalAdmitted.toLocaleString()}` : `n=${c.totalAdmitted.toLocaleString()}`}
+                      {t.home.samplePrefix} n={c.totalAdmitted.toLocaleString()}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <UniversityEmblem
-                      shortName={short1Display}
+                      shortName={formatShortLabel(c.short1, lang)}
                       color={u1?.color || "#1D4ED8"}
                       logoUrl={u1?.logoUrl}
                       size="md"
@@ -225,13 +230,13 @@ export default function CrossAdmitHomeClient() {
                       VS
                     </span>
                     <UniversityEmblem
-                      shortName={short2Display}
+                      shortName={formatShortLabel(c.short2, lang)}
                       color={u2?.color || "#0F766E"}
                       logoUrl={u2?.logoUrl}
                       size="md"
                     />
                     <h3 className="text-base sm:text-lg font-black leading-snug ml-1 line-clamp-2">
-                      {u1 && u2 && !c.isCurated
+                      {u1 && u2
                         ? `${formatUniversityName(u1.name, lang, u1.countryCode)} vs ${formatUniversityName(u2.name, lang, u2.countryCode)}`
                         : pickText(c.title, lang)}
                     </h3>
@@ -239,11 +244,11 @@ export default function CrossAdmitHomeClient() {
                 </div>
 
                 <div className="space-y-2 pt-1">
-                  <div className="flex justify-between text-sm font-black tabular">
-                    <span style={{ color: c.percentage1 >= c.percentage2 ? u1?.color || "#111" : "#71717A" }}>
+                  <div className="flex justify-between text-sm font-black tabular gap-2">
+                    <span className="truncate" style={{ color: c.percentage1 >= c.percentage2 ? u1?.color || "#111" : "#71717A" }}>
                       {short1Display} {c.percentage1}%
                     </span>
-                    <span style={{ color: c.percentage2 > c.percentage1 ? u2?.color || "#111" : "#71717A" }}>
+                    <span className="truncate text-right" style={{ color: c.percentage2 > c.percentage1 ? u2?.color || "#111" : "#71717A" }}>
                       {c.percentage2}% {short2Display}
                     </span>
                   </div>
@@ -254,7 +259,7 @@ export default function CrossAdmitHomeClient() {
                   <div className="flex justify-between items-center text-xs font-semibold text-stone-500 pt-1">
                     <span className="tabular">95% CI {c.ciMargin}</span>
                     <span className="text-[#111111] font-black">
-                      {lang === "ko" ? "상세 비교 →" : "Details →"}
+                      {t.home.detailsLink}
                     </span>
                   </div>
                 </div>
@@ -270,29 +275,29 @@ export default function CrossAdmitHomeClient() {
               onClick={() => setShowAllVs(true)}
               className="nb-btn bg-white px-5 py-2 text-xs font-black cursor-pointer"
             >
-              VS 통계 더 보기 ({filteredComparisons.length - 12}건 더 있음)
+              {t.home.moreVsPrefix}{filteredComparisons.length - 12}{t.home.moreVsSuffix}
             </button>
           </div>
         )}
 
         {filteredComparisons.length === 0 && !loading && (
           <div className="nb-box bg-white p-8 text-center text-sm font-black">
-            검색 결과가 없습니다. 상단 VS 비교기에서 원하는 두 대학을 직접 선택해 보세요.
+            {t.home.noSearchResults}
           </div>
         )}
       </section>
 
-      {/* 3. RAW DATASET PREVIEW TABLE (Tabular Open-Dataset Feel) */}
+      {/* 3. RAW DATASET PREVIEW TABLE */}
       <section className="nb-box bg-white overflow-hidden">
         <div className="px-4 sm:px-5 py-3.5 bg-[#111111] text-white flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <Database className="w-4 h-4 text-[#FDE047]" />
             <div>
               <h2 className="text-sm sm:text-base font-black">
-                실측 복수합격 로우 데이터셋 (Raw Dataset Preview)
+                {t.home.rawPreviewTitle}
               </h2>
               <p className="text-[11px] text-stone-300 font-semibold">
-                총 {totalRawCount.toLocaleString()}건의 실측 합격·등록·스펙·후기 원본 데이터 · 국가별 필터 / 지도 / CSV 지원
+                {t.home.rawPreviewDescPrefix}{totalRawCount.toLocaleString()}{t.home.rawPreviewDescSuffix}
               </p>
             </div>
           </div>
@@ -301,9 +306,7 @@ export default function CrossAdmitHomeClient() {
             className="nb-btn bg-[#FDE047] text-[#111111] px-3.5 py-1.5 text-xs font-black inline-flex items-center gap-1"
           >
             <span>
-              {lang === "ko"
-                ? `전체 로우 데이터 열기 (${totalRawCount.toLocaleString()}건)`
-                : `Open Full Raw Dataset (${totalRawCount.toLocaleString()})`}
+              {t.home.openFullRawPrefix}{totalRawCount.toLocaleString()}{t.home.openFullRawSuffix}
             </span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -313,18 +316,12 @@ export default function CrossAdmitHomeClient() {
           <table className="w-full text-xs border-collapse">
             <thead>
               <tr className="bg-[#FEF9C3] border-b-2 border-[#111111] text-[11px] font-black text-stone-800">
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">{lang === "ko" ? "연도" : "Year"}</th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">{lang === "ko" ? "국가" : "Region"}</th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">
-                  {lang === "ko" ? "최종 등록 (Enrolled)" : "Enrolled"}
-                </th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">
-                  {lang === "ko" ? "동시 합격 (Also Admitted)" : "Also Admitted"}
-                </th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">
-                  {lang === "ko" ? "스펙 (GPA · 시험)" : "Stats (GPA · Test)"}
-                </th>
-                <th className="text-left px-3 py-2.5">{lang === "ko" ? "후기 요약" : "Review"}</th>
+                <th className="text-left px-3 py-2.5 whitespace-nowrap">{t.home.colYear}</th>
+                <th className="text-left px-3 py-2.5 whitespace-nowrap">{t.home.colRegion}</th>
+                <th className="text-left px-3 py-2.5 whitespace-nowrap">{t.home.colEnrolled}</th>
+                <th className="text-left px-3 py-2.5 whitespace-nowrap">{t.home.colAlso}</th>
+                <th className="text-left px-3 py-2.5 whitespace-nowrap">{t.home.colSpecs}</th>
+                <th className="text-left px-3 py-2.5">{t.home.colReview}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-200 font-mono">
@@ -412,10 +409,10 @@ export default function CrossAdmitHomeClient() {
           <div className="space-y-0.5">
             <div className="text-xs font-black inline-flex items-center gap-1.5">
               <Award className="w-4 h-4" />
-              <span>글로벌 Cross-Admit 랭킹</span>
+              <span>{t.home.cardRankingsTitle}</span>
             </div>
             <p className="text-[11px] font-bold text-[#111111]/75">
-              410개 대학 실측 선호도·직접 맞대결 승률 순위표
+              {t.home.cardRankingsDesc}
             </p>
           </div>
           <ArrowRight className="w-4 h-4 shrink-0" />
@@ -428,10 +425,10 @@ export default function CrossAdmitHomeClient() {
           <div className="space-y-0.5">
             <div className="text-xs font-black inline-flex items-center gap-1.5">
               <Trophy className="w-4 h-4" />
-              <span>티어표 · 16강 월드컵</span>
+              <span>{t.home.cardTierTitle}</span>
             </div>
             <p className="text-[11px] font-semibold text-stone-600">
-              S~D 티어표·틱톡/쇼츠/인스타 카드 30초 제작
+              {t.home.cardTierDesc}
             </p>
           </div>
           <ArrowRight className="w-4 h-4 shrink-0" />
@@ -444,10 +441,10 @@ export default function CrossAdmitHomeClient() {
           <div className="space-y-0.5">
             <div className="text-xs font-black inline-flex items-center gap-1.5">
               <MapIcon className="w-4 h-4" />
-              <span>글로벌 대학 지도</span>
+              <span>{t.home.cardMapTitle}</span>
             </div>
             <p className="text-[11px] font-semibold text-stone-600">
-              전 세계 48개국 410개 대학 캠퍼스·통계 탐색
+              {t.home.cardMapDesc}
             </p>
           </div>
           <ArrowRight className="w-4 h-4 shrink-0" />
@@ -460,10 +457,10 @@ export default function CrossAdmitHomeClient() {
           <div className="space-y-0.5">
             <div className="text-xs font-black inline-flex items-center gap-1.5">
               <Building2 className="w-4 h-4" />
-              <span>대학별 라운지 (410개교)</span>
+              <span>{t.home.cardLoungeTitle}</span>
             </div>
             <p className="text-[11px] font-semibold text-stone-600">
-              로그인 없는 자유게시판·캠퍼스 유튜브·합격 DB
+              {t.home.cardLoungeDesc}
             </p>
           </div>
           <ArrowRight className="w-4 h-4 shrink-0" />

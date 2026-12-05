@@ -12,6 +12,7 @@ interface LoungeSummary {
   name: { ko: string; en: string; zh: string; ja: string };
   shortName: string;
   country: string;
+  countryCode?: string;
   region: WorldRegion;
   city: string;
   color: string;
@@ -25,21 +26,21 @@ interface LoungeSummary {
   topNotice: UniversityNotice | null;
 }
 
-const REGIONS = [
-  { id: "ALL", label: "🌍 전체" },
-  { id: "KR", label: "🇰🇷 한국" },
-  { id: "US", label: "🇺🇸 미국" },
-  { id: "UK", label: "🇬🇧 영국" },
-  { id: "EU", label: "🇪🇺 유럽" },
-  { id: "JP", label: "🇯🇵 일본" },
-  { id: "CN", label: "🇨🇳 중국" },
-  { id: "IN", label: "🇮🇳 인도" },
-  { id: "LATAM", label: "🌎 중남미" },
-  { id: "ASIA", label: "🌏 동남아·홍콩·대만" },
-  { id: "CA", label: "🇨🇦 캐나다" },
-  { id: "AU", label: "🇦🇺 호주·NZ" },
-  { id: "MEA", label: "🌍 중동·아프리카" },
-];
+const REGION_IDS = [
+  "ALL",
+  "KR",
+  "JP",
+  "CN",
+  "US",
+  "UK",
+  "EU",
+  "IN",
+  "ASIA",
+  "CA",
+  "AU",
+  "LATAM",
+  "MEA",
+] as const;
 
 export default function LoungeDirectoryPage() {
   const { lang, t } = useApp();
@@ -47,6 +48,7 @@ export default function LoungeDirectoryPage() {
   const [region, setRegion] = useState<string>("ALL");
   const [search, setSearch] = useState<string>("");
   const [studyKoreaOnly, setStudyKoreaOnly] = useState<boolean>(false);
+  const [visibleCount, setVisibleCount] = useState<number>(60);
   const [imgErr, setImgErr] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -80,6 +82,8 @@ export default function LoungeDirectoryPage() {
     });
   }, [universities, region, search, studyKoreaOnly]);
 
+  const displayed = filtered.slice(0, visibleCount);
+
   return (
     <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-6">
       <section className="nb-box bg-[#FDE047] p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -88,7 +92,7 @@ export default function LoungeDirectoryPage() {
             GLOBAL UNIVERSITY LOUNGES · 8 BOARDS EACH
           </span>
           <h1 className="text-2xl sm:text-3xl font-black mt-1.5">
-            전 세계 {universities.length}개 대학 통합 라운지
+            {t.nav.lounge} ({universities.length.toLocaleString()})
           </h1>
           <p className="text-xs sm:text-sm font-bold text-[#111111]/80 mt-1">{t.loungeSubtitle}</p>
         </div>
@@ -97,7 +101,7 @@ export default function LoungeDirectoryPage() {
           className="nb-btn shrink-0 bg-[#111111] text-[#FDE047] px-5 py-3 text-xs sm:text-sm font-black inline-flex items-center gap-2"
         >
           <Map className="w-4 h-4" />
-          <span>세계 지도로 보기 →</span>
+          <span>{t.mapPromoCta}</span>
         </Link>
       </section>
 
@@ -109,33 +113,42 @@ export default function LoungeDirectoryPage() {
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="대학명, 도시, 국가 검색 (예: 서울대, Stanford, Oxford, 도쿄대)..."
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setVisibleCount(60);
+              }}
+              placeholder={t.map.searchPlaceholder}
               className="w-full border-[2.5px] border-[#111111] bg-[#FFFBEB] pl-9 pr-3 py-2 text-xs font-bold"
             />
           </div>
           <button
             type="button"
-            onClick={() => setStudyKoreaOnly((v) => !v)}
+            onClick={() => {
+              setStudyKoreaOnly((v) => !v);
+              setVisibleCount(60);
+            }}
             className={`nb-btn px-3.5 py-2 text-xs font-black cursor-pointer ${
               studyKoreaOnly ? "bg-[#A3E635]" : "bg-white"
             }`}
           >
-            🇰🇷 Study in Korea 영어트랙만
+            {t.map.studyKoreaFilter}
           </button>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {REGIONS.map((r) => (
+          {REGION_IDS.map((rid) => (
             <button
-              key={r.id}
+              key={rid}
               type="button"
-              onClick={() => setRegion(r.id)}
+              onClick={() => {
+                setRegion(rid);
+                setVisibleCount(60);
+              }}
               className={`nb-btn px-2.5 py-1 text-xs font-black cursor-pointer ${
-                region === r.id ? "bg-[#111111] text-[#FDE047]" : "bg-[#FFFBEB]"
+                region === rid ? "bg-[#111111] text-[#FDE047]" : "bg-[#FFFBEB]"
               }`}
             >
-              {r.label}
+              {t.regions[rid]}
             </button>
           ))}
         </div>
@@ -144,100 +157,118 @@ export default function LoungeDirectoryPage() {
       {/* Grid */}
       {loading ? (
         <div className="nb-box bg-white p-10 text-center text-sm font-black">
-          대학 라운지 목록을 불러오는 중입니다...
+          {t.hero.loading}
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="nb-box bg-white p-10 text-center text-sm font-black">
+          {t.common.noMatchUniv}
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((u) => (
-            <Link
-              key={u.slug}
-              href={`/univ/${u.slug}`}
-              className="nb-box bg-white overflow-hidden hover:-translate-y-0.5 transition flex flex-col justify-between"
-            >
-              <div>
-                <div
-                  className="h-32 relative p-3.5 flex flex-col justify-between text-white border-b-[3px] border-[#111111]"
-                  style={{ background: u.coverGradient }}
-                >
-                  {u.coverPhotoUrl && !imgErr[u.slug] && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={u.coverPhotoUrl}
-                      alt={u.name.en}
-                      onError={() => setImgErr((p) => ({ ...p, [u.slug]: true }))}
-                      className="absolute inset-0 w-full h-full object-cover opacity-70"
-                    />
-                  )}
-                  <div className="relative z-10 flex items-center justify-between text-xs font-black">
-                    <span className="bg-[#111111] text-[#FDE047] px-2 py-0.5 tabular">
-                      {u.topNotice?.dday || "LIVE"}
-                    </span>
-                    <span className="bg-white text-[#111111] border border-[#111111] px-2 py-0.5 tabular">
-                      선택률 {u.yieldRate}%
-                    </span>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {displayed.map((u) => (
+              <Link
+                key={u.slug}
+                href={`/univ/${u.slug}`}
+                className="nb-box bg-white overflow-hidden hover:-translate-y-0.5 transition flex flex-col justify-between"
+              >
+                <div>
+                  <div
+                    className="h-32 relative p-3.5 flex flex-col justify-between text-white border-b-[3px] border-[#111111]"
+                    style={{ background: u.coverGradient }}
+                  >
+                    {u.coverPhotoUrl && !imgErr[u.slug] && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={u.coverPhotoUrl}
+                        alt={u.name.en}
+                        onError={() => setImgErr((p) => ({ ...p, [u.slug]: true }))}
+                        className="absolute inset-0 w-full h-full object-cover opacity-70"
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center justify-between text-xs font-black">
+                      <span className="bg-[#111111] text-[#FDE047] px-2 py-0.5 tabular">
+                        {u.topNotice?.dday || "LIVE"}
+                      </span>
+                      <span className="bg-white text-[#111111] border border-[#111111] px-2 py-0.5 tabular">
+                        {t.map.yieldLabel} {u.yieldRate}%
+                      </span>
+                    </div>
+                    <div className="relative z-10 flex items-end gap-2 max-w-full">
+                      {u.logoUrl && (
+                        <div className="w-12 h-12 bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] p-2 flex items-center justify-center shrink-0">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={u.logoUrl}
+                            alt={u.shortName}
+                            className="max-w-full max-h-full w-auto h-auto object-contain"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+                      <div className="bg-[#111111]/80 px-2.5 py-1 min-w-0">
+                        <div className="text-sm font-black truncate">
+                          {formatUniversityName(u.name, lang, u.countryCode || u.region)}
+                        </div>
+                        <div className="text-[11px] text-stone-300 font-semibold flex items-center gap-1">
+                          <MapPin className="w-3 h-3 shrink-0" />
+                          <span className="truncate">
+                            {u.city}, {u.country}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="relative z-10 flex items-end gap-2 max-w-full">
-                    {u.logoUrl && (
-                      <div className="w-12 h-12 bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] p-2 flex items-center justify-center shrink-0">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={u.logoUrl}
-                          alt={u.shortName}
-                          className="max-w-full max-h-full w-auto h-auto object-contain"
-                          loading="lazy"
-                        />
+
+                  <div className="p-4 space-y-2">
+                    {u.topNotice && (
+                      <div className="text-xs font-bold text-stone-800 line-clamp-2">
+                        📢 {pickText(u.topNotice.title, lang)}
                       </div>
                     )}
-                    <div className="bg-[#111111]/80 px-2.5 py-1 min-w-0">
-                      <div className="text-sm font-black truncate">
-                        {formatUniversityName(u.name, lang, u.region)}
-                      </div>
-                      <div className="text-[11px] text-stone-300 font-semibold flex items-center gap-1">
-                        <MapPin className="w-3 h-3 shrink-0" />
-                        <span className="truncate">
-                          {u.city}, {u.country}
+                    <div className="flex flex-wrap gap-1.5">
+                      {u.studyInKorea?.englishTrack && (
+                        <span className="text-[11px] font-black bg-[#38BDF8] border border-[#111111] px-1.5 py-0.5">
+                          EN Track
                         </span>
-                      </div>
+                      )}
+                      {u.studyInKorea?.gksAvailable && (
+                        <span className="text-[11px] font-black bg-[#FEF9C3] border border-[#111111] px-1.5 py-0.5">
+                          GKS
+                        </span>
+                      )}
+                      {u.hasMedical && (
+                        <span className="text-[11px] font-black bg-[#A3E635] border border-[#111111] px-1.5 py-0.5">
+                          Medical
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
 
-                <div className="p-4 space-y-2">
-                  {u.topNotice && (
-                    <div className="text-xs font-bold text-stone-800 line-clamp-2">
-                      📢 {pickText(u.topNotice.title, lang)}
-                    </div>
-                  )}
-                  <div className="flex flex-wrap gap-1.5">
-                    {u.studyInKorea?.englishTrack && (
-                      <span className="text-[11px] font-black bg-[#38BDF8] border border-[#111111] px-1.5 py-0.5">
-                        EN Track
-                      </span>
-                    )}
-                    {u.studyInKorea?.gksAvailable && (
-                      <span className="text-[11px] font-black bg-[#FEF9C3] border border-[#111111] px-1.5 py-0.5">
-                        GKS
-                      </span>
-                    )}
-                    {u.hasMedical && (
-                      <span className="text-[11px] font-black bg-[#A3E635] border border-[#111111] px-1.5 py-0.5">
-                        Medical
-                      </span>
-                    )}
-                  </div>
+                <div className="px-4 py-2.5 bg-[#FFFBEB] border-t-2 border-[#111111] flex items-center justify-between text-xs font-black">
+                  <span className="text-stone-600 inline-flex items-center gap-1">
+                    <Building2 className="w-3.5 h-3.5" />
+                    <span>{t.map.membersLabel} {u.members.toLocaleString()}</span>
+                  </span>
+                  <span>{t.map.openLounge}</span>
                 </div>
-              </div>
+              </Link>
+            ))}
+          </div>
 
-              <div className="px-4 py-2.5 bg-[#FFFBEB] border-t-2 border-[#111111] flex items-center justify-between text-xs font-black">
-                <span className="text-stone-600 inline-flex items-center gap-1">
-                  <Building2 className="w-3.5 h-3.5" />
-                  <span>멤버 {u.members.toLocaleString()}명</span>
-                </span>
-                <span>게시판 · 합격 DB 입장 →</span>
-              </div>
-            </Link>
-          ))}
-        </div>
+          {filtered.length > visibleCount && (
+            <div className="text-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + 60)}
+                className="nb-btn bg-white px-6 py-2.5 text-xs font-black cursor-pointer"
+              >
+                {t.raw.loadMore} ({(filtered.length - visibleCount).toLocaleString()})
+              </button>
+            </div>
+          )}
+        </>
       )}
     </main>
   );
