@@ -518,7 +518,7 @@ async function renderBracketShort(region: "US" | "KR", lang: "en" | "ko") {
         <text x="200" y="117" font-family="${FONT_SANS}" font-size="21" font-weight="900" fill="#0B0F17" text-anchor="middle">CROSSADMIT BRACKET</text>
         <text x="1008" y="117" font-family="${FONT_SANS}" font-size="21" font-weight="700" fill="#94A3B8" text-anchor="end">REAL DUAL-ADMIT DATA</text>
 
-        <text x="72" y="205" font-family="${FONT_SERIF}" font-size="56" font-weight="700" fill="#FFFFFF">${escXml(
+        <text x="72" y="205" font-family="${FONT_SERIF}" font-size="${isKo ? 54 : 47}" font-weight="700" fill="#FFFFFF">${escXml(
           isKo ? "한국 TOP 8 동시합격 토너먼트" : "US TOP 8 CROSS-ADMIT BRACKET"
         )}</text>
         <text x="72" y="254" font-family="${FONT_SANS}" font-size="27" font-weight="600" fill="#94A3B8">${escXml(
@@ -752,23 +752,23 @@ async function renderMiniDoc16x9() {
         const insP = easeOutCubic((lt - 4.5) / 0.8);
         return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
           <rect width="${W}" height="${H}" fill="#0E121B"/>
-          <rect x="110" y="86" width="380" height="46" rx="8" fill="#FDE047"/>
-          <text x="300" y="118" font-family="${FONT_SANS}" font-size="21" font-weight="900" fill="#111111" text-anchor="middle">CHAPTER 02 · HARVARD vs STANFORD</text>
+          <rect x="110" y="86" width="460" height="46" rx="8" fill="#FDE047"/>
+          <text x="340" y="118" font-family="${FONT_SANS}" font-size="21" font-weight="900" fill="#111111" text-anchor="middle">CHAPTER 02 · HARVARD vs STANFORD</text>
           <text x="1810" y="118" font-family="${FONT_SANS}" font-size="22" font-weight="700" fill="#94A3B8" text-anchor="end">REAL DUAL-ADMITS · n=${hs.total}</text>
 
-          <text x="110" y="220" font-family="${FONT_SERIF}" font-size="64" font-weight="700" fill="#FFFFFF">Harvard vs. Stanford: Where ${hs.total} Dual-Admits Enrolled</text>
+          <text x="110" y="220" font-family="${FONT_SERIF}" font-size="58" font-weight="700" fill="#FFFFFF">Harvard vs. Stanford: Where ${hs.total} Dual-Admits Enrolled</text>
 
           <!-- Bar Race Box -->
           <rect x="110" y="276" width="1700" height="390" rx="26" fill="#161C2A" stroke="#334155" stroke-width="2.5"/>
 
           <text x="164" y="366" font-family="${FONT_SANS}" font-size="38" font-weight="900" fill="#FFFFFF">Harvard University</text>
-          <text x="560" y="366" font-family="${FONT_SANS}" font-size="24" font-weight="600" fill="#94A3B8">3.5% Acceptance · 84% Official Yield · Cambridge, MA</text>
+          <text x="580" y="366" font-family="${FONT_SANS}" font-size="24" font-weight="600" fill="#94A3B8">3.5% Acceptance · 84% Official Yield · Cambridge, MA</text>
           <text x="1750" y="378" font-family="${FONT_SERIF}" font-size="78" font-weight="700" fill="#F87171" text-anchor="end">${pH}%</text>
           <rect x="164" y="394" width="1586" height="58" rx="14" fill="#1E293B"/>
           <rect x="164" y="394" width="${Math.max(14, Math.round((1586 * pH) / 100))}" height="58" rx="14" fill="#A51C30"/>
 
           <text x="164" y="534" font-family="${FONT_SANS}" font-size="38" font-weight="900" fill="#FDE047">Stanford University · WINNER</text>
-          <text x="580" y="534" font-family="${FONT_SANS}" font-size="24" font-weight="600" fill="#94A3B8">3.9% Acceptance · 82% Official Yield · Palo Alto, CA</text>
+          <text x="760" y="534" font-family="${FONT_SANS}" font-size="24" font-weight="600" fill="#94A3B8">3.9% Acceptance · 82% Official Yield · Palo Alto, CA</text>
           <text x="1750" y="546" font-family="${FONT_SERIF}" font-size="78" font-weight="700" fill="#FDE047" text-anchor="end">${pS}%</text>
           <rect x="164" y="562" width="1586" height="58" rx="14" fill="#1E293B"/>
           <rect x="164" y="562" width="${Math.max(14, Math.round((1586 * pS) / 100))}" height="58" rx="14" fill="#FDE047"/>
