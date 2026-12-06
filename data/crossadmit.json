@@ -21834,7 +21834,7 @@
     "id": "kr-snuyon-001",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "admittedSlugs": [
@@ -21870,7 +21870,7 @@
     "id": "kr-snuyon-002",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -21903,7 +21903,7 @@
     "id": "kr-snuyon-003",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -21936,7 +21936,7 @@
     "id": "kr-snuyon-004",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "admittedSlugs": [
@@ -21972,7 +21972,7 @@
     "id": "kr-snuyon-005",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22005,7 +22005,7 @@
     "id": "kr-snuyon-006",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22038,7 +22038,7 @@
     "id": "kr-snuyon-007",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "admittedSlugs": [
@@ -22051,7 +22051,7 @@
       "연세대학교": "시스템반도체공학과",
       "고려대학교(서울캠)": "통계학과"
     },
-    "registeredUniversity": "연세대학교",
+    "registeredUniversity": "연세대학교(서울캠)",
     "registeredSlug": "yonsei",
     "registeredMajor": "시스템반도체공학과",
     "reasonTags": [
@@ -22074,7 +22074,7 @@
     "id": "kr-snuyon-008",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22107,7 +22107,7 @@
     "id": "kr-snuyon-009",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22140,7 +22140,7 @@
     "id": "kr-snuyon-010",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "admittedSlugs": [
@@ -22176,7 +22176,7 @@
     "id": "kr-snuyon-011",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22209,7 +22209,7 @@
     "id": "kr-snuyon-012",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22242,7 +22242,7 @@
     "id": "kr-snuyon-013",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "admittedSlugs": [
@@ -22278,7 +22278,7 @@
     "id": "kr-snuyon-014",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22311,7 +22311,7 @@
     "id": "kr-snuyon-015",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22344,7 +22344,7 @@
     "id": "kr-snuyon-016",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "admittedSlugs": [
@@ -22380,7 +22380,7 @@
     "id": "kr-snuyon-017",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22413,7 +22413,7 @@
     "id": "kr-snuyon-018",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22423,7 +22423,7 @@
       "서울대학교": "경제학부",
       "연세대학교": "언더우드국제대학(UIC)"
     },
-    "registeredUniversity": "연세대학교",
+    "registeredUniversity": "연세대학교(서울캠)",
     "registeredSlug": "yonsei",
     "registeredMajor": "언더우드국제대학(UIC)",
     "reasonTags": [
@@ -22446,7 +22446,7 @@
     "id": "kr-snuyon-019",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "admittedSlugs": [
@@ -22482,7 +22482,7 @@
     "id": "kr-snuyon-020",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22515,7 +22515,7 @@
     "id": "kr-snuyon-021",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22548,7 +22548,7 @@
     "id": "kr-snuyon-022",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "admittedSlugs": [
@@ -22584,7 +22584,7 @@
     "id": "kr-snuyon-023",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22617,7 +22617,7 @@
     "id": "kr-snuyon-024",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22650,7 +22650,7 @@
     "id": "kr-snuyon-025",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "admittedSlugs": [
@@ -22686,7 +22686,7 @@
     "id": "kr-snuyon-026",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22719,7 +22719,7 @@
     "id": "kr-snuyon-027",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22752,7 +22752,7 @@
     "id": "kr-snuyon-028",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "admittedSlugs": [
@@ -22765,7 +22765,7 @@
       "연세대학교": "언더우드국제대학(UIC)",
       "고려대학교(서울캠)": "데이터과학과"
     },
-    "registeredUniversity": "연세대학교",
+    "registeredUniversity": "연세대학교(서울캠)",
     "registeredSlug": "yonsei",
     "registeredMajor": "언더우드국제대학(UIC)",
     "reasonTags": [
@@ -22788,7 +22788,7 @@
     "id": "kr-snuyon-029",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22821,7 +22821,7 @@
     "id": "kr-snuyon-030",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -22854,7 +22854,7 @@
     "id": "kr-snuyon-031",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "admittedSlugs": [
@@ -22890,7 +22890,7 @@
     "id": "kr-snuyon-032",
     "admittedUniversities": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -24007,7 +24007,7 @@
     "admittedUniversities": [
       "서울대학교",
       "순천향대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -24664,7 +24664,7 @@
     "admittedUniversities": [
       "서울대학교",
       "조선대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -25263,7 +25263,7 @@
     "admittedUniversities": [
       "서울대학교",
       "인하대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -25920,7 +25920,7 @@
     "admittedUniversities": [
       "서울대학교",
       "계명대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -26519,7 +26519,7 @@
     "admittedUniversities": [
       "서울대학교",
       "이화여자대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -27176,7 +27176,7 @@
     "admittedUniversities": [
       "서울대학교",
       "경북대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -27775,7 +27775,7 @@
     "admittedUniversities": [
       "서울대학교",
       "경희대학교(서울캠)",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "admittedSlugs": [
       "snu",
@@ -44296,7 +44296,7 @@
       "pknu",
       "hufs"
     ],
-    "registeredSlug": "부경대학교",
+    "registeredSlug": "pknu",
     "admittedMajors": {
       "부경대학교": "경영학부",
       "한국외국어대학교": "GBT학부"
@@ -44326,7 +44326,7 @@
     "admittedUniversities": [
       "세종대학교",
       "한양대학교",
-      "명지대학교(자연캠)"
+      "명지대학교"
     ],
     "registeredUniversity": "세종대학교",
     "admittedSlugs": [
@@ -44451,7 +44451,7 @@
     "id": "legacy-ca-1827",
     "admittedUniversities": [
       "숭실대학교",
-      "명지대학교(인문캠)",
+      "명지대학교",
       "가톨릭대학교",
       "경기대학교"
     ],
@@ -44492,7 +44492,7 @@
     "id": "legacy-ca-1826",
     "admittedUniversities": [
       "인하대학교",
-      "명지대학교(인문캠)",
+      "명지대학교",
       "가천대학교"
     ],
     "registeredUniversity": "인하대학교",
@@ -44533,7 +44533,7 @@
     "id": "legacy-ca-1825",
     "admittedUniversities": [
       "인하대학교",
-      "명지대학교(인문캠)",
+      "명지대학교",
       "전북대학교"
     ],
     "registeredUniversity": "인하대학교",
@@ -44774,18 +44774,19 @@
   {
     "id": "legacy-ca-1816",
     "admittedUniversities": [
-      "명지대학교(인문캠)",
+      "명지대학교",
       "서울여자대학교",
       "경기대학교",
       "한밭대학교"
     ],
-    "registeredUniversity": "명지대학교(인문캠)",
+    "registeredUniversity": "명지대학교",
     "admittedSlugs": [
       "myongji",
       "swu",
-      "kyonggi"
+      "kyonggi",
+      "hanbat"
     ],
-    "registeredSlug": "명지대학교(인문캠)",
+    "registeredSlug": "myongji",
     "admittedMajors": {
       "명지대학교(인문캠)": "경제학과",
       "서울여자대학교": "경제학과",
@@ -44817,19 +44818,19 @@
   {
     "id": "legacy-ca-1815",
     "admittedUniversities": [
-      "상명대학교(서울캠)",
+      "상명대학교",
       "덕성여자대학교",
       "가톨릭대학교",
       "경기대학교"
     ],
-    "registeredUniversity": "상명대학교(서울캠)",
+    "registeredUniversity": "상명대학교",
     "admittedSlugs": [
       "sangmyung",
       "duksung",
       "catholic-med",
       "kyonggi"
     ],
-    "registeredSlug": "상명대학교(서울캠)",
+    "registeredSlug": "sangmyung",
     "admittedMajors": {
       "상명대학교(서울캠)": "경영학과",
       "덕성여자대학교": "경영학과",
@@ -45025,15 +45026,15 @@
   {
     "id": "legacy-ca-1807",
     "admittedUniversities": [
-      "명지대학교(인문캠)",
+      "명지대학교",
       "충북대학교"
     ],
-    "registeredUniversity": "명지대학교(인문캠)",
+    "registeredUniversity": "명지대학교",
     "admittedSlugs": [
       "myongji",
       "cbnu"
     ],
-    "registeredSlug": "명지대학교(인문캠)",
+    "registeredSlug": "myongji",
     "admittedMajors": {
       "명지대학교(인문캠)": "미술사학과",
       "충북대학교": "고고미술사학과"
@@ -45075,7 +45076,7 @@
       "세명대학교",
       "백석대학교"
     ],
-    "registeredSlug": "강남대학교",
+    "registeredSlug": "kangnam-u",
     "admittedMajors": {
       "강남대학교": "사회복지학부",
       "나사렛대학교": "사회복지학부",
@@ -45105,20 +45106,19 @@
   {
     "id": "legacy-ca-1805",
     "admittedUniversities": [
-      "강릉원주대학교",
       "고려대학교(서울캠)",
       "성균관대학교",
       "GIST",
       "UNIST"
     ],
-    "registeredUniversity": "강릉원주대학교",
+    "registeredUniversity": "국립강릉원주대학교",
     "admittedSlugs": [
       "korea",
       "skku",
       "gist",
       "unist"
     ],
-    "registeredSlug": "강릉원주대학교",
+    "registeredSlug": "gwnu",
     "admittedMajors": {
       "강릉원주대학교": "치의예과",
       "고려대학교(서울캠)": "바이오의공학부",
@@ -45153,8 +45153,6 @@
     "id": "legacy-ca-1804",
     "admittedUniversities": [
       "서울교육대학교",
-      "대구교육대학교",
-      "부산교육대학교",
       "이화여자대학교",
       "숭실대학교"
     ],
@@ -45164,7 +45162,7 @@
       "ewha",
       "soongsil"
     ],
-    "registeredSlug": "서울교육대학교",
+    "registeredSlug": "snue",
     "admittedMajors": {
       "서울교육대학교": "초등교육과",
       "대구교육대학교": "초등교육과",
@@ -45273,17 +45271,17 @@
   {
     "id": "legacy-ca-1800",
     "admittedUniversities": [
-      "명지대학교(자연캠)",
+      "명지대학교",
       "단국대학교",
       "경기대학교"
     ],
-    "registeredUniversity": "명지대학교(자연캠)",
+    "registeredUniversity": "명지대학교",
     "admittedSlugs": [
       "myongji",
       "dankook",
       "kyonggi"
     ],
-    "registeredSlug": "명지대학교(자연캠)",
+    "registeredSlug": "myongji",
     "admittedMajors": {
       "명지대학교(자연캠)": "생명과학정보학과",
       "단국대학교": "생명공학과",
@@ -45391,7 +45389,8 @@
     "admittedSlugs": [
       "soongsil",
       "sookmyung",
-      "cbnu"
+      "cbnu",
+      "kumoh"
     ],
     "registeredSlug": "soongsil",
     "admittedMajors": {
@@ -45424,15 +45423,15 @@
   {
     "id": "legacy-ca-1796",
     "admittedUniversities": [
-      "공주교대",
-      "상명대학교(서울캠)"
+      "공주교육대학교",
+      "상명대학교"
     ],
-    "registeredUniversity": "공주교대",
+    "registeredUniversity": "공주교육대학교",
     "admittedSlugs": [
-      "공주교대",
-      "상명대학교(서울캠)"
+      "gongju-nue",
+      "sangmyung"
     ],
-    "registeredSlug": "공주교대",
+    "registeredSlug": "gongju-nue",
     "admittedMajors": {
       "공주교대": "초등교육과",
       "상명대학교(서울캠)": "국어교육과"
@@ -45484,17 +45483,17 @@
   {
     "id": "legacy-ca-1794",
     "admittedUniversities": [
-      "명지대학교(자연캠)",
+      "명지대학교",
       "우송대학교",
-      "강릉원주대학교"
+      "국립강릉원주대학교"
     ],
-    "registeredUniversity": "명지대학교(자연캠)",
+    "registeredUniversity": "명지대학교",
     "admittedSlugs": [
-      "명지대학교(자연캠)",
-      "우송대학교",
-      "강릉원주대학교"
+      "myongji",
+      "wsu-kr",
+      "gwnu"
     ],
-    "registeredSlug": "명지대학교(자연캠)",
+    "registeredSlug": "myongji",
     "admittedMajors": {
       "명지대학교(자연캠)": "교통공학과",
       "우송대학교": "철도소프트웨어학과",
@@ -45739,14 +45738,17 @@
     "admittedUniversities": [
       "MIT",
       "존스홉킨스 대학교",
-      "Northeastern University",
-      "U of Michigan-Ann Arbor",
-      "University of Florida"
+      "노스이스턴 대학교",
+      "미시간 대학교",
+      "플로리다 대학교"
     ],
     "registeredUniversity": "MIT",
     "admittedSlugs": [
       "mit",
-      "jhu"
+      "jhu",
+      "northeastern",
+      "umich",
+      "ufl"
     ],
     "registeredSlug": "mit",
     "admittedMajors": {
@@ -45782,20 +45784,15 @@
   {
     "id": "legacy-ca-1779",
     "admittedUniversities": [
-      "Vanderbilt University",
-      "Loyola University Chicago",
-      "WashU in St Louis",
-      "Northeastern University",
-      "Bowdoin College",
-      "Wake Forest University",
       "UC 버클리",
       "조지아 공과대학교",
       "UC 샌디에이고",
-      "Cal Poly Pomona",
       "워싱턴 대학교 (UW)",
-      "컬럼비아 대학교"
+      "컬럼비아 대학교",
+      "웨이크 포레스트 대학교",
+      "Cal Poly Pomona"
     ],
-    "registeredUniversity": "Vanderbilt University",
+    "registeredUniversity": "밴더빌트 대학교",
     "admittedSlugs": [
       "uc-berkeley",
       "gatech",
@@ -45803,7 +45800,7 @@
       "uw",
       "columbia"
     ],
-    "registeredSlug": "Vanderbilt University",
+    "registeredSlug": "vanderbilt",
     "admittedMajors": {
       "Vanderbilt University": "Civil Engineering",
       "Loyola University Chicago": "Business Engineering",
@@ -45851,11 +45848,11 @@
     ],
     "registeredUniversity": "부산교육대학교",
     "admittedSlugs": [
-      "부산교육대학교",
-      "진주교육대학교",
-      "전주교육대학교"
+      "bnue",
+      "cue-jj",
+      "jnue"
     ],
-    "registeredSlug": "부산교육대학교",
+    "registeredSlug": "bnue",
     "admittedMajors": {
       "부산교육대학교": "초등교육과",
       "진주교육대학교": "초등교육과",
@@ -45882,16 +45879,14 @@
     "id": "legacy-ca-1777",
     "admittedUniversities": [
       "MIT",
-      "RPI",
       "조지아 공과대학교",
-      "Emory University",
       "스탠포드 대학교",
       "UCLA",
       "듀크 대학교",
       "UC 버클리",
       "존스홉킨스 대학교",
-      "Vanderbilt University",
-      "Amherst College"
+      "밴더빌트 대학교",
+      "애머스트 칼리지"
     ],
     "registeredUniversity": "MIT",
     "admittedSlugs": [
@@ -45901,7 +45896,9 @@
       "ucla",
       "duke",
       "uc-berkeley",
-      "jhu"
+      "jhu",
+      "vanderbilt",
+      "amherst"
     ],
     "registeredSlug": "mit",
     "admittedMajors": {
@@ -45986,7 +45983,7 @@
       "ginue",
       "knue"
     ],
-    "registeredSlug": "경인교육대학교",
+    "registeredSlug": "ginue",
     "admittedMajors": {
       "경인교육대학교": "초등교육과",
       "한국교원대학교": "초등교육과"
@@ -46019,7 +46016,7 @@
       "건국대학교(서울캠)",
       "성신여자대학교",
       "인하대학교",
-      "상명대학교(서울캠)"
+      "상명대학교"
     ],
     "registeredUniversity": "건국대학교(서울캠)",
     "admittedSlugs": [
@@ -46093,14 +46090,17 @@
     "admittedUniversities": [
       "MIT",
       "존스홉킨스 대학교",
-      "Northeastern University",
-      "U of Michigan-Ann Arbor",
-      "University of Florida"
+      "노스이스턴 대학교",
+      "미시간 대학교",
+      "플로리다 대학교"
     ],
     "registeredUniversity": "MIT",
     "admittedSlugs": [
       "mit",
-      "jhu"
+      "jhu",
+      "northeastern",
+      "umich",
+      "ufl"
     ],
     "registeredSlug": "mit",
     "admittedMajors": {
@@ -46393,7 +46393,6 @@
     "id": "legacy-ca-1753",
     "admittedUniversities": [
       "시카고 대학교",
-      "Texas A&M University",
       "코넬 대학교"
     ],
     "registeredUniversity": "시카고 대학교",
@@ -46444,7 +46443,7 @@
       "상지대학교",
       "한국교통대학교"
     ],
-    "registeredSlug": "삼육대학교",
+    "registeredSlug": "syu",
     "admittedMajors": {
       "삼육대학교": "항공관광외국어학부",
       "상지대학교": "항공서비스학과",
@@ -46468,7 +46467,6 @@
     "id": "legacy-ca-1750",
     "admittedUniversities": [
       "컬럼비아 대학교",
-      "UC Davis",
       "서던캘리포니아 대학교 (USC)",
       "UC 버클리"
     ],
@@ -46509,19 +46507,19 @@
   {
     "id": "legacy-ca-1749",
     "admittedUniversities": [
-      "Sciences Po",
+      "시앙스포 (파리정치대학)",
       "Trinity University",
       "University of Denver",
-      "George Mason University"
+      "조지 메이슨 대학교"
     ],
-    "registeredUniversity": "Sciences Po",
+    "registeredUniversity": "시앙스포 (파리정치대학)",
     "admittedSlugs": [
       "Sciences Po",
       "Trinity University",
       "University of Denver",
       "George Mason University"
     ],
-    "registeredSlug": "Sciences Po",
+    "registeredSlug": "sciences-po",
     "admittedMajors": {
       "Sciences Po": "International Relations",
       "Trinity University": "International Relations",
@@ -46555,15 +46553,16 @@
     "id": "legacy-ca-1748",
     "admittedUniversities": [
       "예일 대학교",
-      "Cal Poly SLO",
       "UC 버클리",
-      "Barnard College",
-      "Wellesley College"
+      "바너드 칼리지",
+      "웰즐리 칼리지"
     ],
     "registeredUniversity": "예일 대학교",
     "admittedSlugs": [
       "yale",
-      "uc-berkeley"
+      "uc-berkeley",
+      "barnard",
+      "wellesley"
     ],
     "registeredSlug": "yale",
     "admittedMajors": {
@@ -46599,14 +46598,14 @@
   {
     "id": "legacy-ca-1747",
     "admittedUniversities": [
-      "University of Vermont",
+      "버몬트 대학교",
       "하버드 대학교",
-      "Wake Forest University",
-      "UNC Chapel Hill",
-      "George Washington Univ.",
+      "웨이크 포레스트 대학교",
+      "노스캐롤라이나 대학교 채플힐",
+      "조지 워싱턴 대학교",
       "University of Colorado"
     ],
-    "registeredUniversity": "University of Vermont",
+    "registeredUniversity": "버몬트 대학교",
     "admittedSlugs": [
       "University of Vermont",
       "harvard",
@@ -46615,7 +46614,7 @@
       "George Washington Univ.",
       "University of Colorado"
     ],
-    "registeredSlug": "University of Vermont",
+    "registeredSlug": "uvm",
     "admittedMajors": {
       "University of Vermont": "Undecided",
       "하버드 대학교": "Undecided",
@@ -46652,12 +46651,13 @@
     "admittedUniversities": [
       "UCLA",
       "UC 버클리",
-      "Carnegie Mellon Univ."
+      "카네기멜론 대학교 (CMU)"
     ],
     "registeredUniversity": "UCLA",
     "admittedSlugs": [
       "ucla",
-      "uc-berkeley"
+      "uc-berkeley",
+      "cmu"
     ],
     "registeredSlug": "ucla",
     "admittedMajors": {
@@ -46683,19 +46683,25 @@
       "펜실베이니아 대학교 (UPenn)",
       "듀크 대학교",
       "버지니아 대학교",
-      "Emory University",
-      "American University",
-      "University of Miami",
-      "Boston College",
-      "George Washington Univ.",
-      "University of Florida"
+      "에모리 대학교",
+      "아메리칸 대학교",
+      "마이애미 대학교",
+      "보스턴 칼리지",
+      "조지 워싱턴 대학교",
+      "플로리다 대학교"
     ],
     "registeredUniversity": "예일 대학교",
     "admittedSlugs": [
       "yale",
       "upenn",
       "duke",
-      "uva"
+      "uva",
+      "emory",
+      "american-u",
+      "umiami",
+      "boston-college",
+      "gwu",
+      "ufl"
     ],
     "registeredSlug": "yale",
     "admittedMajors": {
@@ -46738,7 +46744,6 @@
     "admittedUniversities": [
       "프린스턴 대학교",
       "코넬 대학교",
-      "The Univ of Oklahoma",
       "워싱턴 대학교 (UW)"
     ],
     "registeredUniversity": "프린스턴 대학교",
@@ -46781,20 +46786,26 @@
     "id": "legacy-ca-1728",
     "admittedUniversities": [
       "펜실베이니아 대학교 (UPenn)",
-      "Drexel University",
       "서던캘리포니아 대학교 (USC)",
-      "Savannah College of Art",
-      "Northeastern University",
-      "Rochester Inst of Tech",
-      "UC Irvine",
-      "University of Maryland",
-      "RPI",
-      "Carnegie Mellon Univ."
+      "사바나 예술 디자인 대학교",
+      "노스이스턴 대학교",
+      "로체스터 공과대학교",
+      "UC 어바인",
+      "메릴랜드 대학교 칼리지파크",
+      "렌셀러 폴리테크닉 인스티튜트",
+      "카네기멜론 대학교 (CMU)"
     ],
     "registeredUniversity": "펜실베이니아 대학교 (UPenn)",
     "admittedSlugs": [
       "upenn",
-      "usc"
+      "usc",
+      "scad",
+      "northeastern",
+      "rit",
+      "uci",
+      "umd",
+      "rpi",
+      "cmu"
     ],
     "registeredSlug": "upenn",
     "admittedMajors": {
@@ -46837,7 +46848,6 @@
     "admittedUniversities": [
       "뉴욕 대학교 (NYU)",
       "런던정경대 (LSE)",
-      "King’s College London",
       "에든버러 대학교"
     ],
     "registeredUniversity": "뉴욕 대학교 (NYU)",
@@ -46872,12 +46882,13 @@
     "admittedUniversities": [
       "시카고 대학교",
       "코넬 대학교",
-      "U of Texas at Austin"
+      "텍사스 대학교 오스틴"
     ],
     "registeredUniversity": "시카고 대학교",
     "admittedSlugs": [
       "uchicago",
-      "cornell"
+      "cornell",
+      "ut-austin"
     ],
     "registeredSlug": "uchicago",
     "admittedMajors": {
@@ -46941,7 +46952,7 @@
     "admittedUniversities": [
       "하버드 대학교",
       "라이스 대학교",
-      "U of Texas at Austin",
+      "텍사스 대학교 오스틴",
       "Trinity University"
     ],
     "registeredUniversity": "하버드 대학교",
@@ -46982,22 +46993,21 @@
   {
     "id": "legacy-ca-1711",
     "admittedUniversities": [
-      "U of Michigan-Ann Arbor",
-      "UMass Amherst",
-      "Duke Kunshan University",
-      "University of Wisconsin",
       "와세다대학교",
       "워싱턴 대학교 (UW)",
       "UC 샌디에이고",
-      "UC Irvine"
+      "위스콘신 대학교 매디슨",
+      "UC 어바인"
     ],
-    "registeredUniversity": "U of Michigan-Ann Arbor",
+    "registeredUniversity": "미시간 대학교",
     "admittedSlugs": [
       "waseda",
       "uw",
-      "ucsd"
+      "ucsd",
+      "uw-madison",
+      "uci"
     ],
-    "registeredSlug": "U of Michigan-Ann Arbor",
+    "registeredSlug": "umich",
     "admittedMajors": {
       "U of Michigan-Ann Arbor": "Sociology",
       "UMass Amherst": "Sociology",
@@ -47069,14 +47079,14 @@
     "id": "legacy-ca-1707",
     "admittedUniversities": [
       "라이스 대학교",
-      "Auburn University",
-      "Emory University"
+      "오번 대학교",
+      "에모리 대학교"
     ],
     "registeredUniversity": "라이스 대학교",
     "admittedSlugs": [
       "rice",
-      "Auburn University",
-      "Emory University"
+      "auburn",
+      "emory"
     ],
     "registeredSlug": "rice",
     "admittedMajors": {
@@ -47116,11 +47126,10 @@
       "서던캘리포니아 대학교 (USC)",
       "펜실베이니아 대학교 (UPenn)",
       "UCLA",
-      "UC Santa Cruz",
       "UC 샌디에이고",
       "UC 버클리",
-      "Northeastern University",
-      "조지아 공과대학교"
+      "조지아 공과대학교",
+      "노스이스턴 대학교"
     ],
     "registeredUniversity": "칼텍 (Caltech)",
     "admittedSlugs": [
@@ -47131,7 +47140,8 @@
       "ucla",
       "ucsd",
       "uc-berkeley",
-      "gatech"
+      "gatech",
+      "northeastern"
     ],
     "registeredSlug": "caltech",
     "admittedMajors": {
@@ -47173,17 +47183,20 @@
     "id": "legacy-ca-1704",
     "admittedUniversities": [
       "서던캘리포니아 대학교 (USC)",
-      "Case Western Reserve Univ",
-      "George Washington Univ.",
-      "Northeastern University",
-      "University of Maryland",
-      "George Mason University",
-      "시카고 대학교"
+      "시카고 대학교",
+      "조지 워싱턴 대학교",
+      "노스이스턴 대학교",
+      "메릴랜드 대학교 칼리지파크",
+      "조지 메이슨 대학교"
     ],
     "registeredUniversity": "서던캘리포니아 대학교 (USC)",
     "admittedSlugs": [
       "usc",
-      "uchicago"
+      "uchicago",
+      "gwu",
+      "northeastern",
+      "umd",
+      "gmu"
     ],
     "registeredSlug": "usc",
     "admittedMajors": {
@@ -47222,10 +47235,9 @@
     "id": "legacy-ca-1700",
     "admittedUniversities": [
       "컬럼비아 대학교",
-      "UNC Chapel Hill",
-      "Rochester Inst of Tech",
-      "North Carolina State Univ",
       "퍼듀 대학교",
+      "로체스터 공과대학교",
+      "노스캐롤라이나 주립대학교",
       "East Carolina University",
       "Hollins University"
     ],
@@ -47273,16 +47285,18 @@
     "id": "legacy-ca-1698",
     "admittedUniversities": [
       "UC 버클리",
-      "UC Davis",
-      "George Washington Univ.",
-      "UC Santa Barbara",
       "UC 샌디에이고",
-      "UC Irvine"
+      "조지 워싱턴 대학교",
+      "UC 산타바바라",
+      "UC 어바인"
     ],
     "registeredUniversity": "UC 버클리",
     "admittedSlugs": [
       "uc-berkeley",
-      "ucsd"
+      "ucsd",
+      "gwu",
+      "ucsb",
+      "uci"
     ],
     "registeredSlug": "uc-berkeley",
     "admittedMajors": {
@@ -47321,12 +47335,13 @@
     "admittedUniversities": [
       "펜실베이니아 대학교 (UPenn)",
       "버지니아 대학교",
-      "Vanderbilt University"
+      "밴더빌트 대학교"
     ],
     "registeredUniversity": "펜실베이니아 대학교 (UPenn)",
     "admittedSlugs": [
       "upenn",
-      "uva"
+      "uva",
+      "vanderbilt"
     ],
     "registeredSlug": "upenn",
     "admittedMajors": {
@@ -47536,7 +47551,7 @@
       "중앙대학교",
       "숙명여자대학교",
       "경북대학교",
-      "명지대학교(인문캠)",
+      "명지대학교",
       "충남대학교"
     ],
     "registeredUniversity": "중앙대학교",
@@ -47743,7 +47758,7 @@
       "seoultech",
       "cbnu"
     ],
-    "registeredSlug": "서울과학기술대학교",
+    "registeredSlug": "seoultech",
     "admittedMajors": {
       "서울과학기술대학교": "전기정보공학과",
       "충북대학교": "전기공학과"
@@ -47780,9 +47795,10 @@
     "admittedSlugs": [
       "cbnu",
       "koreatech",
-      "kangwon"
+      "kangwon",
+      "kongju"
     ],
-    "registeredSlug": "충북대학교",
+    "registeredSlug": "cbnu",
     "admittedMajors": {
       "충북대학교": "정보통신공학부",
       "한국기술교육대학교": "컴퓨터공학과",
@@ -48158,16 +48174,14 @@
     "id": "legacy-ca-1657",
     "admittedUniversities": [
       "스탠포드 대학교",
-      "Penn State University",
       "코넬 대학교",
-      "University of Alabama",
       "듀크 대학교",
-      "U of Michigan-Ann Arbor",
-      "Vanderbilt University",
-      "Northeastern University",
       "UCLA",
-      "Stony Brook University",
-      "UC 샌디에이고"
+      "UC 샌디에이고",
+      "미시간 대학교",
+      "밴더빌트 대학교",
+      "노스이스턴 대학교",
+      "스토니브룩 대학교"
     ],
     "registeredUniversity": "스탠포드 대학교",
     "admittedSlugs": [
@@ -48175,7 +48189,11 @@
       "cornell",
       "duke",
       "ucla",
-      "ucsd"
+      "ucsd",
+      "umich",
+      "vanderbilt",
+      "northeastern",
+      "stony-brook"
     ],
     "registeredSlug": "stanford",
     "admittedMajors": {
@@ -48218,17 +48236,20 @@
     "id": "legacy-ca-1656",
     "admittedUniversities": [
       "스탠포드 대학교",
-      "UMass Amherst",
       "브라운 대학교",
-      "Boston College",
-      "Williams College",
-      "Georgetown University",
-      "Amherst College"
+      "보스턴 칼리지",
+      "윌리엄스 칼리지",
+      "조지타운 대학교",
+      "애머스트 칼리지"
     ],
     "registeredUniversity": "스탠포드 대학교",
     "admittedSlugs": [
       "stanford",
-      "brown"
+      "brown",
+      "boston-college",
+      "williams",
+      "georgetown",
+      "amherst"
     ],
     "registeredSlug": "stanford",
     "admittedMajors": {
@@ -48274,7 +48295,7 @@
       "UNIST",
       "GIST",
       "한양대학교",
-      "경상대학교"
+      "경상국립대학교"
     ],
     "registeredUniversity": "KAIST",
     "admittedSlugs": [
@@ -48429,7 +48450,6 @@
       "보스턴 대학교",
       "MIT",
       "브라운 대학교",
-      "Vanderbilt University",
       "시카고 대학교",
       "컬럼비아 대학교"
     ],
@@ -48487,11 +48507,9 @@
     "id": "legacy-ca-1649",
     "admittedUniversities": [
       "뉴욕 대학교 (NYU)",
-      "UMass Amherst",
       "워싱턴 대학교 (UW)",
       "UC 샌디에이고",
       "보스턴 대학교",
-      "Tufts University",
       "UC 버클리",
       "시카고 대학교"
     ],
@@ -48542,13 +48560,12 @@
       "코넬 대학교",
       "UCLA",
       "조지아 공과대학교",
-      "UC Santa Barbara",
       "워털루 대학교",
       "워싱턴 대학교 (UW)",
-      "University of Alberta",
-      "University of Minnesota",
       "토론토 대학교",
-      "Northeastern University"
+      "앨버타 대학교",
+      "미네소타 대학교 트윈시티",
+      "노스이스턴 대학교"
     ],
     "registeredUniversity": "코넬 대학교",
     "admittedSlugs": [
@@ -48557,7 +48574,10 @@
       "gatech",
       "waterloo",
       "uw",
-      "utoronto"
+      "utoronto",
+      "ualberta",
+      "umn",
+      "northeastern"
     ],
     "registeredSlug": "cornell",
     "admittedMajors": {
@@ -48602,16 +48622,20 @@
       "UC 버클리",
       "서던캘리포니아 대학교 (USC)",
       "UCLA",
-      "UC Santa Cruz",
-      "UC Irvine",
-      "UC Santa Barbara",
-      "UC Davis"
+      "UC 산타크루즈",
+      "UC 어바인",
+      "UC 산타바바라",
+      "UC 데이비스"
     ],
     "registeredUniversity": "UC 버클리",
     "admittedSlugs": [
       "uc-berkeley",
       "usc",
-      "ucla"
+      "ucla",
+      "ucsc",
+      "uci",
+      "ucsb",
+      "uc-davis"
     ],
     "registeredSlug": "uc-berkeley",
     "admittedMajors": {
@@ -48649,23 +48673,23 @@
   {
     "id": "legacy-ca-1646",
     "admittedUniversities": [
-      "Williams College",
-      "RISD",
-      "Case Western Reserve Univ",
-      "U of Michigan-Ann Arbor",
-      "WashU in St Louis",
-      "Carnegie Mellon Univ."
+      "윌리엄스 칼리지",
+      "로드아일랜드 스쿨 오브 디자인",
+      "케이스 웨스턴 리저브 대학교",
+      "미시간 대학교",
+      "워싱턴 대학교 세인트루이스",
+      "카네기멜론 대학교 (CMU)"
     ],
-    "registeredUniversity": "Williams College",
+    "registeredUniversity": "윌리엄스 칼리지",
     "admittedSlugs": [
-      "Williams College",
-      "RISD",
-      "Case Western Reserve Univ",
-      "U of Michigan-Ann Arbor",
-      "WashU in St Louis",
-      "Carnegie Mellon Univ."
+      "williams",
+      "risd",
+      "case-western",
+      "umich",
+      "washu",
+      "cmu"
     ],
-    "registeredSlug": "Williams College",
+    "registeredSlug": "williams",
     "admittedMajors": {
       "Williams College": "Art History",
       "RISD": "Fine Arts",
@@ -48702,13 +48726,15 @@
     "admittedUniversities": [
       "뉴욕 대학교 (NYU)",
       "서던캘리포니아 대학교 (USC)",
-      "Parsons School of Design",
-      "Pratt Institute"
+      "파슨스 디자인 스쿨",
+      "프랫 인스티튜트"
     ],
     "registeredUniversity": "뉴욕 대학교 (NYU)",
     "admittedSlugs": [
       "nyu",
-      "usc"
+      "usc",
+      "parsons",
+      "pratt"
     ],
     "registeredSlug": "nyu",
     "admittedMajors": {
@@ -48744,13 +48770,12 @@
     "id": "legacy-ca-1644",
     "admittedUniversities": [
       "프린스턴 대학교",
-      "Rutgers University",
       "브라운 대학교",
       "라이스 대학교",
       "펜실베이니아 대학교 (UPenn)",
       "뉴욕 대학교 (NYU)",
       "존스홉킨스 대학교",
-      "Amherst College"
+      "애머스트 칼리지"
     ],
     "registeredUniversity": "프린스턴 대학교",
     "admittedSlugs": [
@@ -48759,7 +48784,8 @@
       "rice",
       "upenn",
       "nyu",
-      "jhu"
+      "jhu",
+      "amherst"
     ],
     "registeredSlug": "princeton",
     "admittedMajors": {
@@ -48800,14 +48826,13 @@
     "admittedUniversities": [
       "UCLA",
       "UC 샌디에이고",
-      "UC Santa Barbara",
-      "UC Irvine",
-      "UC Davis",
-      "UC Santa Cruz",
       "조지아 공과대학교",
-      "Santa Clara University",
+      "UC 어바인",
+      "UC 데이비스",
+      "UC 산타크루즈",
+      "산타클라라 대학교",
       "University of the Pacific",
-      "Cal Poly SLO"
+      "칼폴리 샌루이스오비스포"
     ],
     "registeredUniversity": "UCLA",
     "admittedSlugs": [
@@ -48893,15 +48918,12 @@
     "id": "legacy-ca-1640",
     "admittedUniversities": [
       "듀크 대학교",
-      "City University of London",
-      "Indiana University",
-      "UNC Chapel Hill",
       "UC 버클리",
-      "North Carolina State Univ",
       "UCLA",
       "워릭 대학교",
-      "Carnegie Mellon Univ.",
       "에든버러 대학교",
+      "노스캐롤라이나 주립대학교",
+      "카네기멜론 대학교 (CMU)",
       "London School of Econ"
     ],
     "registeredUniversity": "듀크 대학교",
@@ -48987,7 +49009,7 @@
     "admittedUniversities": [
       "동국대학교(서울캠)",
       "단국대학교",
-      "상명대학교(서울캠)"
+      "상명대학교"
     ],
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
@@ -49029,7 +49051,7 @@
     "admittedUniversities": [
       "이화여자대학교",
       "동국대학교(서울캠)",
-      "상명대학교(서울캠)"
+      "상명대학교"
     ],
     "registeredUniversity": "이화여자대학교",
     "admittedSlugs": [
@@ -49108,14 +49130,14 @@
     "id": "legacy-ca-1635",
     "admittedUniversities": [
       "브라운 대학교",
-      "Wellesley College",
-      "Wesleyan University",
-      "시카고 대학교"
+      "시카고 대학교",
+      "웨슬리언 대학교"
     ],
     "registeredUniversity": "브라운 대학교",
     "admittedSlugs": [
       "brown",
-      "uchicago"
+      "uchicago",
+      "wesleyan"
     ],
     "registeredSlug": "brown",
     "admittedMajors": {
@@ -49162,7 +49184,7 @@
       "yonsei",
       "uos"
     ],
-    "registeredSlug": "서울교육대학교",
+    "registeredSlug": "snue",
     "admittedMajors": {
       "서울교육대학교": "초등교육과",
       "고려대학교(서울캠)": "영어교육과",
@@ -49309,10 +49331,10 @@
     "id": "legacy-ca-1628",
     "admittedUniversities": [
       "뉴욕 대학교 (NYU)",
-      "Penn State University",
-      "University of Maryland",
+      "펜실베이니아 주립대학교",
+      "메릴랜드 대학교 칼리지파크",
       "UT Dallas",
-      "Arizona State University",
+      "애리조나 주립대학교",
       "U of Central Florida"
     ],
     "registeredUniversity": "뉴욕 대학교 (NYU)",
@@ -49721,7 +49743,6 @@
     "id": "legacy-ca-1614",
     "admittedUniversities": [
       "듀크 대학교",
-      "Vanderbilt University",
       "펜실베이니아 대학교 (UPenn)",
       "뉴욕 대학교 (NYU)",
       "퍼듀 대학교",
@@ -49770,15 +49791,19 @@
     "admittedUniversities": [
       "뉴욕 대학교 (NYU)",
       "UC 샌디에이고",
-      "George Washington Univ.",
-      "American University",
-      "UC Davis",
-      "University of Florida"
+      "조지 워싱턴 대학교",
+      "아메리칸 대학교",
+      "UC 데이비스",
+      "플로리다 대학교"
     ],
     "registeredUniversity": "뉴욕 대학교 (NYU)",
     "admittedSlugs": [
       "nyu",
-      "ucsd"
+      "ucsd",
+      "gwu",
+      "american-u",
+      "uc-davis",
+      "ufl"
     ],
     "registeredSlug": "nyu",
     "admittedMajors": {
@@ -49803,23 +49828,23 @@
   {
     "id": "legacy-ca-1612",
     "admittedUniversities": [
-      "Georgetown University",
-      "University of Pittsburgh",
-      "Vanderbilt University",
       "UCLA",
-      "Carnegie Mellon Univ.",
-      "Boston College",
       "UC 버클리",
-      "University of Rochester",
-      "뉴욕 대학교 (NYU)"
+      "뉴욕 대학교 (NYU)",
+      "카네기멜론 대학교 (CMU)",
+      "보스턴 칼리지",
+      "로체스터 대학교"
     ],
-    "registeredUniversity": "Georgetown University",
+    "registeredUniversity": "조지타운 대학교",
     "admittedSlugs": [
       "ucla",
       "uc-berkeley",
-      "nyu"
+      "nyu",
+      "cmu",
+      "boston-college",
+      "rochester"
     ],
-    "registeredSlug": "Georgetown University",
+    "registeredSlug": "georgetown",
     "admittedMajors": {
       "Georgetown University": "Economics",
       "University of Pittsburgh": "Economics",
@@ -49859,14 +49884,14 @@
     "id": "legacy-ca-1611",
     "admittedUniversities": [
       "성신여자대학교",
-      "명지대학교(인문캠)"
+      "명지대학교"
     ],
     "registeredUniversity": "성신여자대학교",
     "admittedSlugs": [
       "sungshin",
       "myongji"
     ],
-    "registeredSlug": "성신여자대학교",
+    "registeredSlug": "sungshin",
     "admittedMajors": {
       "성신여자대학교": "미디어커뮤니케이션학과",
       "명지대학교(인문캠)": "자유전공학부"
@@ -49897,20 +49922,21 @@
   {
     "id": "legacy-ca-1610",
     "admittedUniversities": [
-      "대전대학교",
       "서울대학교",
       "서울교육대학교",
       "한국교원대학교",
       "청주교육대학교",
-      "공주교대"
+      "공주교육대학교"
     ],
     "registeredUniversity": "대전대학교",
     "admittedSlugs": [
       "snu",
       "snue",
-      "knue"
+      "knue",
+      "cje",
+      "gongju-nue"
     ],
-    "registeredSlug": "대전대학교",
+    "registeredSlug": "dju",
     "admittedMajors": {
       "대전대학교": "한의예과",
       "서울대학교": "교육학과",
@@ -50019,9 +50045,9 @@
     "id": "legacy-ca-1604",
     "admittedUniversities": [
       "퍼듀 대학교",
-      "University of Notre Dame",
-      "Indiana University",
-      "Villanova University",
+      "노트르담 대학교",
+      "인디애나 대학교 블루밍턴",
+      "빌라노바 대학교",
       "Loyola University Chicago"
     ],
     "registeredUniversity": "퍼듀 대학교",
@@ -50399,15 +50425,15 @@
   {
     "id": "legacy-ca-1594",
     "admittedUniversities": [
-      "Cal Poly SLO",
-      "Illinois Tech",
-      "University of Wisconsin",
+      "칼폴리 샌루이스오비스포",
+      "일리노이 공과대학교",
+      "위스콘신 대학교 매디슨",
       "Loyola University Chicago",
       "Washington State Univ",
       "워싱턴 대학교 (UW)",
-      "RPI"
+      "렌셀러 폴리테크닉 인스티튜트"
     ],
-    "registeredUniversity": "Cal Poly SLO",
+    "registeredUniversity": "칼폴리 샌루이스오비스포",
     "admittedSlugs": [
       "Cal Poly SLO",
       "Illinois Tech",
@@ -50417,7 +50443,7 @@
       "uw",
       "RPI"
     ],
-    "registeredSlug": "Cal Poly SLO",
+    "registeredSlug": "cal-poly-slo",
     "admittedMajors": {
       "Cal Poly SLO": "Engineering",
       "Illinois Tech": "Engineering",
@@ -50523,19 +50549,13 @@
     "admittedUniversities": [
       "스탠포드 대학교",
       "UC 버클리",
-      "Wesleyan University",
-      "Tufts University",
-      "Scripps College",
-      "Harvey Mudd College",
-      "Barnard College",
-      "UC Santa Cruz",
       "다트머스 대학교",
-      "UC Davis",
       "브라운 대학교",
       "UC 샌디에이고",
       "코넬 대학교",
       "UCLA",
-      "MIT"
+      "MIT",
+      "UC 데이비스"
     ],
     "registeredUniversity": "스탠포드 대학교",
     "admittedSlugs": [
@@ -50546,7 +50566,8 @@
       "ucsd",
       "cornell",
       "ucla",
-      "mit"
+      "mit",
+      "uc-davis"
     ],
     "registeredSlug": "stanford",
     "admittedMajors": {
@@ -50636,10 +50657,9 @@
     "admittedUniversities": [
       "스탠포드 대학교",
       "일리노이 대학교 (UIUC)",
-      "University of Maryland",
-      "Case Western Reserve Univ",
-      "UMBC",
-      "UC 샌디에이고"
+      "UC 샌디에이고",
+      "케이스 웨스턴 리저브 대학교",
+      "UMBC"
     ],
     "registeredUniversity": "스탠포드 대학교",
     "admittedSlugs": [
@@ -50683,20 +50703,17 @@
     "id": "legacy-ca-1576",
     "admittedUniversities": [
       "컬럼비아 대학교",
-      "Amherst College",
       "듀크 대학교",
       "다트머스 대학교",
       "UC 버클리",
-      "UC Davis",
-      "Swarthmore College",
-      "UC Irvine",
       "UC 샌디에이고",
-      "UC Santa Barbara",
-      "Williams College",
       "라이스 대학교",
-      "Middlebury College",
-      "Carnegie Mellon Univ.",
-      "UCLA"
+      "UCLA",
+      "UC 어바인",
+      "UC 산타바바라",
+      "윌리엄스 칼리지",
+      "미들베리 칼리지",
+      "카네기멜론 대학교 (CMU)"
     ],
     "registeredUniversity": "컬럼비아 대학교",
     "admittedSlugs": [
@@ -50706,7 +50723,12 @@
       "uc-berkeley",
       "ucsd",
       "rice",
-      "ucla"
+      "ucla",
+      "uci",
+      "ucsb",
+      "williams",
+      "middlebury",
+      "cmu"
     ],
     "registeredSlug": "columbia",
     "admittedMajors": {
@@ -50854,7 +50876,7 @@
       "wku",
       "kosin"
     ],
-    "registeredSlug": "원광대학교",
+    "registeredSlug": "wku",
     "admittedMajors": {
       "원광대학교": "의예과",
       "고신대학교": "의예과"
@@ -50938,7 +50960,7 @@
       "jejunu",
       "jbnu"
     ],
-    "registeredSlug": "제주대학교",
+    "registeredSlug": "jejunu",
     "admittedMajors": {
       "제주대학교": "의예과",
       "전북대학교": "치의예과"
@@ -51048,7 +51070,6 @@
   {
     "id": "legacy-ca-1561",
     "admittedUniversities": [
-      "부산교육대학교",
       "이화여자대학교",
       "중앙대학교"
     ],
@@ -51057,7 +51078,7 @@
       "ewha",
       "cau"
     ],
-    "registeredSlug": "부산교육대학교",
+    "registeredSlug": "bnue",
     "admittedMajors": {
       "부산교육대학교": "초등교육과",
       "이화여자대학교": "지리교육과",
@@ -51254,14 +51275,16 @@
       "듀크 대학교",
       "버지니아 대학교",
       "서던캘리포니아 대학교 (USC)",
-      "Georgetown University",
-      "WashU in St Louis"
+      "조지타운 대학교",
+      "워싱턴 대학교 세인트루이스"
     ],
     "registeredUniversity": "듀크 대학교",
     "admittedSlugs": [
       "duke",
       "uva",
-      "usc"
+      "usc",
+      "georgetown",
+      "washu"
     ],
     "registeredSlug": "duke",
     "admittedMajors": {
@@ -51297,21 +51320,23 @@
   {
     "id": "legacy-ca-1554",
     "admittedUniversities": [
-      "University of Maryland",
       "하버드 대학교",
       "UCLA",
-      "U of Michigan-Ann Arbor",
-      "Vanderbilt University",
       "펜실베이니아 대학교 (UPenn)",
-      "University of Florida"
+      "미시간 대학교",
+      "밴더빌트 대학교",
+      "플로리다 대학교"
     ],
-    "registeredUniversity": "University of Maryland",
+    "registeredUniversity": "메릴랜드 대학교 칼리지파크",
     "admittedSlugs": [
       "harvard",
       "ucla",
-      "upenn"
+      "upenn",
+      "umich",
+      "vanderbilt",
+      "ufl"
     ],
-    "registeredSlug": "University of Maryland",
+    "registeredSlug": "umd",
     "admittedMajors": {
       "University of Maryland": "Computer Science",
       "하버드 대학교": "Computer Science",
@@ -51354,7 +51379,6 @@
       "컬럼비아 대학교",
       "UCLA",
       "듀크 대학교",
-      "Vanderbilt University",
       "코넬 대학교"
     ],
     "registeredUniversity": "프린스턴 대학교",
@@ -51405,14 +51429,13 @@
     "id": "legacy-ca-1551",
     "admittedUniversities": [
       "예일 대학교",
-      "U of Texas at Austin",
       "스탠포드 대학교",
       "UC 버클리",
       "시카고 대학교",
       "UCLA",
       "컬럼비아 대학교",
-      "Vanderbilt University",
-      "WashU in St Louis",
+      "밴더빌트 대학교",
+      "워싱턴 대학교 세인트루이스",
       "Cal Poly Pomona"
     ],
     "registeredUniversity": "예일 대학교",
@@ -51467,9 +51490,8 @@
       "하버드 대학교",
       "예일 대학교",
       "UC 버클리",
-      "Vanderbilt University",
       "UCLA",
-      "UC Davis"
+      "UC 데이비스"
     ],
     "registeredUniversity": "스탠포드 대학교",
     "admittedSlugs": [
@@ -51477,7 +51499,8 @@
       "harvard",
       "yale",
       "uc-berkeley",
-      "ucla"
+      "ucla",
+      "uc-davis"
     ],
     "registeredSlug": "stanford",
     "admittedMajors": {
@@ -51542,17 +51565,17 @@
     "admittedUniversities": [
       "스탠포드 대학교",
       "프린스턴 대학교",
-      "UC Santa Barbara",
       "브라운 대학교",
-      "UC Irvine",
-      "다트머스 대학교"
+      "다트머스 대학교",
+      "UC 어바인"
     ],
     "registeredUniversity": "스탠포드 대학교",
     "admittedSlugs": [
       "stanford",
       "princeton",
       "brown",
-      "dartmouth"
+      "dartmouth",
+      "uci"
     ],
     "registeredSlug": "stanford",
     "admittedMajors": {
@@ -51591,15 +51614,15 @@
     "admittedUniversities": [
       "UCLA",
       "UC 버클리",
-      "UC Irvine",
       "UC 샌디에이고",
-      "Georgetown University"
+      "조지타운 대학교"
     ],
     "registeredUniversity": "UCLA",
     "admittedSlugs": [
       "ucla",
       "uc-berkeley",
-      "ucsd"
+      "ucsd",
+      "georgetown"
     ],
     "registeredSlug": "ucla",
     "admittedMajors": {
@@ -51794,15 +51817,15 @@
   {
     "id": "legacy-ca-1539",
     "admittedUniversities": [
-      "국립경찰대학",
+      "경찰대학",
       "고려대학교(서울캠)"
     ],
-    "registeredUniversity": "국립경찰대학",
+    "registeredUniversity": "경찰대학",
     "admittedSlugs": [
-      "국립경찰대학",
+      "knpu",
       "korea"
     ],
-    "registeredSlug": "국립경찰대학",
+    "registeredSlug": "knpu",
     "admittedMajors": {
       "국립경찰대학": "법학과",
       "고려대학교(서울캠)": "행정학과"
@@ -51822,24 +51845,28 @@
     "id": "legacy-ca-1538",
     "admittedUniversities": [
       "예일 대학교",
-      "UMBC",
-      "Spelman College",
       "듀크 대학교",
       "브라운 대학교",
-      "Williams College",
-      "University of Maryland",
       "시카고 대학교",
-      "WashU in St Louis",
-      "Vanderbilt University",
-      "Northeastern University",
-      "Fordham University"
+      "윌리엄스 칼리지",
+      "메릴랜드 대학교 칼리지파크",
+      "워싱턴 대학교 세인트루이스",
+      "밴더빌트 대학교",
+      "노스이스턴 대학교",
+      "포덤 대학교"
     ],
     "registeredUniversity": "예일 대학교",
     "admittedSlugs": [
       "yale",
       "duke",
       "brown",
-      "uchicago"
+      "uchicago",
+      "williams",
+      "umd",
+      "washu",
+      "vanderbilt",
+      "northeastern",
+      "fordham"
     ],
     "registeredSlug": "yale",
     "admittedMajors": {
@@ -51970,7 +51997,7 @@
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
       "dongguk",
-      "대전대학교"
+      "dju"
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
@@ -51993,7 +52020,6 @@
     "admittedUniversities": [
       "예일 대학교",
       "컬럼비아 대학교",
-      "University of Minnesota",
       "스탠포드 대학교",
       "하버드 대학교",
       "프린스턴 대학교"
@@ -52221,7 +52247,7 @@
       "chosun",
       "jnu"
     ],
-    "registeredSlug": "조선대학교",
+    "registeredSlug": "chosun",
     "admittedMajors": {
       "조선대학교": "의예과",
       "전남대학교": "치의예과"
@@ -52268,7 +52294,6 @@
   {
     "id": "legacy-ca-1523",
     "admittedUniversities": [
-      "세명대학교",
       "한양대학교",
       "제주대학교",
       "GIST"
@@ -52279,7 +52304,7 @@
       "jejunu",
       "gist"
     ],
-    "registeredSlug": "세명대학교",
+    "registeredSlug": "semyung",
     "admittedMajors": {
       "세명대학교": "한의예과",
       "한양대학교": "신소재공학과",
@@ -52562,15 +52587,16 @@
     "id": "legacy-ca-1514",
     "admittedUniversities": [
       "코넬 대학교",
-      "Worcester Polytechnic Ins",
-      "UMass Amherst",
       "뉴욕 대학교 (NYU)",
-      "Northeastern University"
+      "매사추세츠 대학교 애머스트",
+      "노스이스턴 대학교"
     ],
     "registeredUniversity": "코넬 대학교",
     "admittedSlugs": [
       "cornell",
-      "nyu"
+      "nyu",
+      "umass-amherst",
+      "northeastern"
     ],
     "registeredSlug": "cornell",
     "admittedMajors": {
@@ -52609,13 +52635,11 @@
     "admittedUniversities": [
       "듀크 대학교",
       "시카고 대학교",
-      "Vanderbilt University",
-      "Amherst College",
       "뉴욕 대학교 (NYU)",
-      "Bowdoin College",
       "서던캘리포니아 대학교 (USC)",
-      "Arizona State University",
-      "브라운 대학교"
+      "브라운 대학교",
+      "보든 칼리지",
+      "애리조나 주립대학교"
     ],
     "registeredUniversity": "듀크 대학교",
     "admittedSlugs": [
@@ -52623,7 +52647,9 @@
       "uchicago",
       "nyu",
       "usc",
-      "brown"
+      "brown",
+      "bowdoin",
+      "asu"
     ],
     "registeredSlug": "duke",
     "admittedMajors": {
@@ -52676,8 +52702,8 @@
       "존스홉킨스 대학교",
       "브라운 대학교",
       "UC 버클리",
-      "Vanderbilt University",
-      "University of Minnesota"
+      "밴더빌트 대학교",
+      "미네소타 대학교 트윈시티"
     ],
     "registeredUniversity": "시카고 대학교",
     "admittedSlugs": [
@@ -52693,7 +52719,9 @@
       "northwestern",
       "jhu",
       "brown",
-      "uc-berkeley"
+      "uc-berkeley",
+      "vanderbilt",
+      "umn"
     ],
     "registeredSlug": "uchicago",
     "admittedMajors": {
@@ -52742,10 +52770,10 @@
     ],
     "registeredUniversity": "진주교육대학교",
     "admittedSlugs": [
-      "진주교육대학교",
+      "cue-jj",
       "kookmin"
     ],
-    "registeredSlug": "진주교육대학교",
+    "registeredSlug": "cue-jj",
     "admittedMajors": {
       "진주교육대학교": "초등교육과",
       "국민대학교": "법학과"
@@ -52936,7 +52964,6 @@
     "id": "legacy-ca-1504",
     "admittedUniversities": [
       "유니버시티 칼리지 런던 (UCL)",
-      "King’s College London",
       "토론토 대학교",
       "맨체스터 대학교"
     ],
@@ -52974,7 +53001,6 @@
     "admittedUniversities": [
       "프린스턴 대학교",
       "듀크 대학교",
-      "U of Texas at Austin",
       "컬럼비아 대학교",
       "펜실베이니아 대학교 (UPenn)"
     ],
@@ -53020,22 +53046,22 @@
     "id": "legacy-ca-1502",
     "admittedUniversities": [
       "뉴욕 대학교 (NYU)",
-      "George Washington Univ.",
-      "University of Wisconsin",
-      "University of Pittsburgh",
-      "University of Connecticut",
-      "Drexel University",
-      "Fordham University"
+      "조지 워싱턴 대학교",
+      "위스콘신 대학교 매디슨",
+      "피츠버그 대학교",
+      "코네티컷 대학교",
+      "드렉셀 대학교",
+      "포덤 대학교"
     ],
     "registeredUniversity": "뉴욕 대학교 (NYU)",
     "admittedSlugs": [
       "nyu",
-      "George Washington Univ.",
-      "University of Wisconsin",
-      "University of Pittsburgh",
-      "University of Connecticut",
-      "Drexel University",
-      "Fordham University"
+      "gwu",
+      "uw-madison",
+      "pitt",
+      "uconn",
+      "drexel",
+      "fordham"
     ],
     "registeredSlug": "nyu",
     "admittedMajors": {
@@ -53077,7 +53103,6 @@
       "UC 버클리",
       "시카고 대학교",
       "UCLA",
-      "UC Santa Barbara",
       "UC 샌디에이고"
     ],
     "registeredUniversity": "브라운 대학교",
@@ -53125,21 +53150,21 @@
   {
     "id": "legacy-ca-1500",
     "admittedUniversities": [
-      "NYU Abu Dhabi",
-      "Emory University",
-      "Williams College",
-      "University of Florida",
-      "George Washington Univ."
+      "NYU 아부다비",
+      "에모리 대학교",
+      "윌리엄스 칼리지",
+      "플로리다 대학교",
+      "조지 워싱턴 대학교"
     ],
-    "registeredUniversity": "NYU Abu Dhabi",
+    "registeredUniversity": "NYU 아부다비",
     "admittedSlugs": [
-      "NYU Abu Dhabi",
-      "Emory University",
-      "Williams College",
-      "University of Florida",
-      "George Washington Univ."
+      "nyu-abudhabi",
+      "emory",
+      "williams",
+      "ufl",
+      "gwu"
     ],
-    "registeredSlug": "NYU Abu Dhabi",
+    "registeredSlug": "nyu-abudhabi",
     "admittedMajors": {
       "NYU Abu Dhabi": "Statistics",
       "Emory University": "Statistics",
@@ -53304,7 +53329,7 @@
       "sangji",
       "korea"
     ],
-    "registeredSlug": "상지대학교",
+    "registeredSlug": "sangji",
     "admittedMajors": {
       "상지대학교": "한의예과",
       "고려대학교(서울캠)": "보건정책관리학부"
@@ -53359,7 +53384,6 @@
   {
     "id": "legacy-ca-1493",
     "admittedUniversities": [
-      "진주교육대학교",
       "아주대학교",
       "한국외국어대학교"
     ],
@@ -53368,7 +53392,7 @@
       "ajou",
       "hufs"
     ],
-    "registeredSlug": "진주교육대학교",
+    "registeredSlug": "cue-jj",
     "admittedMajors": {
       "진주교육대학교": "초등교육과",
       "아주대학교": "금융교육과",
@@ -53403,7 +53427,7 @@
       "korea",
       "sch"
     ],
-    "registeredSlug": "인제대학교",
+    "registeredSlug": "inje",
     "admittedMajors": {
       "인제대학교": "의예과",
       "고려대학교(서울캠)": "의예과",
@@ -53696,7 +53720,7 @@
       "yonsei",
       "korea"
     ],
-    "registeredSlug": "서울교육대학교",
+    "registeredSlug": "snue",
     "admittedMajors": {
       "서울교육대학교": "초등교육과",
       "연세대학교(서울캠)": "교육학과",
@@ -53777,12 +53801,11 @@
       "UC 버클리",
       "코넬 대학교",
       "다트머스 대학교",
-      "Vanderbilt University",
       "서던캘리포니아 대학교 (USC)",
       "UC 샌디에이고",
-      "UC Irvine",
-      "UC Santa Barbara",
-      "University of Oregon"
+      "UC 어바인",
+      "UC 산타바바라",
+      "오리건 대학교"
     ],
     "registeredUniversity": "스탠포드 대학교",
     "admittedSlugs": [
@@ -53791,7 +53814,10 @@
       "cornell",
       "dartmouth",
       "usc",
-      "ucsd"
+      "ucsd",
+      "uci",
+      "ucsb",
+      "uoregon"
     ],
     "registeredSlug": "stanford",
     "admittedMajors": {
@@ -53834,10 +53860,9 @@
       "예일 대학교",
       "펜실베이니아 대학교 (UPenn)",
       "뉴욕 대학교 (NYU)",
-      "Harvey Mudd College",
       "UC 버클리",
       "UC 샌디에이고",
-      "UC Irvine",
+      "UC 어바인",
       "Cal Poly Pomona",
       "Stevens Institute of Tech",
       "University of Denver",
@@ -53894,12 +53919,12 @@
     "admittedUniversities": [
       "서던캘리포니아 대학교 (USC)",
       "UC 버클리",
-      "Northeastern University",
-      "UC Irvine",
-      "University of San Diego",
-      "Babson College",
+      "노스이스턴 대학교",
+      "UC 어바인",
+      "샌디에이고 대학교",
+      "밥슨 칼리지",
       "Chapman University",
-      "UC Davis"
+      "UC 데이비스"
     ],
     "registeredUniversity": "서던캘리포니아 대학교 (USC)",
     "admittedSlugs": [
@@ -53947,7 +53972,6 @@
     "admittedUniversities": [
       "시카고 대학교",
       "옥스퍼드 대학교",
-      "King’s College London",
       "유니버시티 칼리지 런던 (UCL)"
     ],
     "registeredUniversity": "시카고 대학교",
@@ -54123,15 +54147,15 @@
   {
     "id": "legacy-ca-1470",
     "admittedUniversities": [
-      "명지대학교(인문캠)",
+      "명지대학교",
       "동덕여자대학교"
     ],
-    "registeredUniversity": "명지대학교(인문캠)",
+    "registeredUniversity": "명지대학교",
     "admittedSlugs": [
       "myongji",
       "dongduk"
     ],
-    "registeredSlug": "명지대학교(인문캠)",
+    "registeredSlug": "myongji",
     "admittedMajors": {
       "명지대학교(인문캠)": "융합전공학부",
       "동덕여자대학교": "식품영양학과"
@@ -54441,7 +54465,7 @@
       "dankook",
       "konyang"
     ],
-    "registeredSlug": "성신여자대학교",
+    "registeredSlug": "sungshin",
     "admittedMajors": {
       "성신여자대학교": "간호학과",
       "가천대학교": "간호학과",
@@ -54600,7 +54624,7 @@
       "UNIST",
       "한양대학교",
       "전남대학교",
-      "경상대학교"
+      "경상국립대학교"
     ],
     "registeredUniversity": "POSTECH",
     "admittedSlugs": [
@@ -54880,7 +54904,6 @@
   {
     "id": "legacy-ca-1448",
     "admittedUniversities": [
-      "춘천교육대학교",
       "이화여자대학교",
       "한국외국어대학교"
     ],
@@ -54889,7 +54912,7 @@
       "ewha",
       "hufs"
     ],
-    "registeredSlug": "춘천교육대학교",
+    "registeredSlug": "cnue-cc",
     "admittedMajors": {
       "춘천교육대학교": "초등교육과",
       "이화여자대학교": "인문통합",
@@ -55083,7 +55106,7 @@
     "id": "legacy-ca-1442",
     "admittedUniversities": [
       "건국대학교(서울캠)",
-      "상명대학교(서울캠)"
+      "상명대학교"
     ],
     "registeredUniversity": "건국대학교(서울캠)",
     "admittedSlugs": [
@@ -55395,7 +55418,7 @@
       "UC 버클리",
       "뉴욕 대학교 (NYU)",
       "노스웨스턴 대학교",
-      "Indiana University"
+      "인디애나 대학교 블루밍턴"
     ],
     "registeredUniversity": "시카고 대학교",
     "admittedSlugs": [
@@ -55403,7 +55426,8 @@
       "yale",
       "uc-berkeley",
       "nyu",
-      "northwestern"
+      "northwestern",
+      "indiana"
     ],
     "registeredSlug": "uchicago",
     "admittedMajors": {
@@ -55444,7 +55468,7 @@
       "프린스턴 대학교",
       "존스홉킨스 대학교",
       "MIT",
-      "Georgetown University"
+      "조지타운 대학교"
     ],
     "registeredUniversity": "펜실베이니아 대학교 (UPenn)",
     "admittedSlugs": [
@@ -55458,7 +55482,8 @@
       "columbia",
       "princeton",
       "jhu",
-      "mit"
+      "mit",
+      "georgetown"
     ],
     "registeredSlug": "upenn",
     "admittedMajors": {
@@ -55503,8 +55528,8 @@
     "admittedUniversities": [
       "뉴욕 대학교 (NYU)",
       "퍼듀 대학교",
-      "UMass Amherst",
-      "Indiana University",
+      "매사추세츠 대학교 애머스트",
+      "인디애나 대학교 블루밍턴",
       "Bentley University"
     ],
     "registeredUniversity": "뉴욕 대학교 (NYU)",
@@ -55597,7 +55622,7 @@
       "knue",
       "ginue"
     ],
-    "registeredSlug": "서울교육대학교",
+    "registeredSlug": "snue",
     "admittedMajors": {
       "서울교육대학교": "초등교육과",
       "한국교원대학교": "초등교육과",
@@ -55885,17 +55910,22 @@
       "스탠포드 대학교",
       "컬럼비아 대학교",
       "브라운 대학교",
-      "Boston College",
-      "George Washington Univ.",
-      "Northeastern University",
-      "Brandeis University",
-      "Tufts University"
+      "보스턴 칼리지",
+      "조지 워싱턴 대학교",
+      "노스이스턴 대학교",
+      "브랜다이스 대학교",
+      "터프츠 대학교"
     ],
     "registeredUniversity": "스탠포드 대학교",
     "admittedSlugs": [
       "stanford",
       "columbia",
-      "brown"
+      "brown",
+      "boston-college",
+      "gwu",
+      "northeastern",
+      "brandeis",
+      "tufts"
     ],
     "registeredSlug": "stanford",
     "admittedMajors": {
@@ -56007,17 +56037,17 @@
   {
     "id": "legacy-ca-1399",
     "admittedUniversities": [
-      "명지대학교(자연캠)",
+      "명지대학교",
       "경기대학교",
       "단국대학교"
     ],
-    "registeredUniversity": "명지대학교(자연캠)",
+    "registeredUniversity": "명지대학교",
     "admittedSlugs": [
       "myongji",
       "kyonggi",
       "dankook"
     ],
-    "registeredSlug": "명지대학교(자연캠)",
+    "registeredSlug": "myongji",
     "admittedMajors": {
       "명지대학교(자연캠)": "생명공학과",
       "경기대학교": "생명공학과",
@@ -56258,14 +56288,13 @@
   {
     "id": "legacy-ca-1389",
     "admittedUniversities": [
-      "명지대학교(자연캠)",
+      "명지대학교",
       "한국외국어대학교",
       "한성대학교",
       "경기대학교",
-      "공주대학교",
-      "상명대학교(천안캠)"
+      "상명대학교"
     ],
-    "registeredUniversity": "명지대학교(자연캠)",
+    "registeredUniversity": "명지대학교",
     "admittedSlugs": [
       "myongji",
       "hufs",
@@ -56273,7 +56302,7 @@
       "kyonggi",
       "sangmyung"
     ],
-    "registeredSlug": "명지대학교(자연캠)",
+    "registeredSlug": "myongji",
     "admittedMajors": {
       "명지대학교(자연캠)": "전자공학과",
       "한국외국어대학교": "전자공학과",
@@ -56305,16 +56334,16 @@
     "id": "legacy-ca-1388",
     "admittedUniversities": [
       "조지아 공과대학교",
-      "University of Georgia",
-      "Emory University",
-      "UNC Chapel Hill"
+      "조지아 대학교",
+      "에모리 대학교",
+      "노스캐롤라이나 대학교 채플힐"
     ],
     "registeredUniversity": "조지아 공과대학교",
     "admittedSlugs": [
       "gatech",
-      "University of Georgia",
-      "Emory University",
-      "UNC Chapel Hill"
+      "uga",
+      "emory",
+      "unc"
     ],
     "registeredSlug": "gatech",
     "admittedMajors": {
@@ -56341,11 +56370,11 @@
     "id": "legacy-ca-1387",
     "admittedUniversities": [
       "School of Visual Arts",
-      "Penn State University",
-      "Savannah College of Art",
-      "UC Santa Barbara",
+      "펜실베이니아 주립대학교",
+      "사바나 예술 디자인 대학교",
+      "UC 산타바바라",
       "School of the Art",
-      "Syracuse University",
+      "시러큐스 대학교",
       "Emerson College"
     ],
     "registeredUniversity": "School of Visual Arts",
@@ -56432,7 +56461,7 @@
       "kangwon",
       "wku"
     ],
-    "registeredSlug": "강원대학교",
+    "registeredSlug": "kangwon",
     "admittedMajors": {
       "강원대학교": "의예과",
       "원광대학교": "의예과"
@@ -56526,16 +56555,16 @@
     "id": "legacy-ca-1361",
     "admittedUniversities": [
       "UC 버클리",
-      "Georgetown University",
       "듀크 대학교",
-      "U of Michigan-Ann Arbor",
-      "노스웨스턴 대학교"
+      "노스웨스턴 대학교",
+      "미시간 대학교"
     ],
     "registeredUniversity": "UC 버클리",
     "admittedSlugs": [
       "uc-berkeley",
       "duke",
-      "northwestern"
+      "northwestern",
+      "umich"
     ],
     "registeredSlug": "uc-berkeley",
     "admittedMajors": {
@@ -56821,7 +56850,6 @@
     "admittedUniversities": [
       "전북대학교",
       "원광대학교",
-      "군산대학교",
       "제주대학교"
     ],
     "registeredUniversity": "전북대학교",
@@ -56861,7 +56889,7 @@
       "dongduk",
       "swu"
     ],
-    "registeredSlug": "동덕여자대학교",
+    "registeredSlug": "dongduk",
     "admittedMajors": {
       "동덕여자대학교": "문화예술경영학과",
       "서울여자대학교": "디지털미디어학과"
@@ -56895,7 +56923,7 @@
       "dongduk",
       "konkuk"
     ],
-    "registeredSlug": "동덕여자대학교",
+    "registeredSlug": "dongduk",
     "admittedMajors": {
       "동덕여자대학교": "실내디자인과",
       "건국대학교(서울캠)": "산업디자인과",
@@ -56951,7 +56979,7 @@
       "dongduk",
       "seoultech"
     ],
-    "registeredSlug": "동덕여자대학교",
+    "registeredSlug": "dongduk",
     "admittedMajors": {
       "동덕여자대학교": "문예창작과",
       "서울과학기술대학교": "문예창작과"
@@ -57061,8 +57089,8 @@
     "id": "legacy-ca-1248",
     "admittedUniversities": [
       "충북대학교",
-      "경상대학교",
-      "상명대학교(서울캠)",
+      "경상국립대학교",
+      "상명대학교",
       "영남대학교"
     ],
     "registeredUniversity": "충북대학교",
@@ -57072,7 +57100,7 @@
       "sangmyung",
       "yu"
     ],
-    "registeredSlug": "충북대학교",
+    "registeredSlug": "cbnu",
     "admittedMajors": {
       "충북대학교": "영어교육과",
       "경상대학교": "영어교육과",
@@ -57222,7 +57250,7 @@
     "registeredUniversity": "고려대학교(서울캠)",
     "admittedSlugs": [
       "korea",
-      "광주교육대학교"
+      "gnue-gj"
     ],
     "registeredSlug": "korea",
     "admittedMajors": {
@@ -57248,10 +57276,10 @@
     ],
     "registeredUniversity": "원광대학교",
     "admittedSlugs": [
-      "원광대학교",
-      "대전대학교"
+      "wku",
+      "dju"
     ],
-    "registeredSlug": "원광대학교",
+    "registeredSlug": "wku",
     "admittedMajors": {
       "원광대학교": "한의학과",
       "대전대학교": "한의예과"
@@ -57450,7 +57478,7 @@
       "gachon",
       "hansung"
     ],
-    "registeredSlug": "동덕여자대학교",
+    "registeredSlug": "dongduk",
     "admittedMajors": {
       "동덕여자대학교": "모델학과",
       "가천대학교": "패션디자인과",
@@ -57593,7 +57621,6 @@
     "id": "legacy-ca-1204",
     "admittedUniversities": [
       "건국대학교(서울캠)",
-      "우석대학교",
       "제주대학교"
     ],
     "registeredUniversity": "건국대학교(서울캠)",
@@ -57830,7 +57857,8 @@
     "registeredUniversity": "경희대학교(서울캠)",
     "admittedSlugs": [
       "khu",
-      "hongik"
+      "hongik",
+      "bnue"
     ],
     "registeredSlug": "khu",
     "admittedMajors": {
@@ -58044,7 +58072,7 @@
       "swu",
       "dankook"
     ],
-    "registeredSlug": "서울여자대학교",
+    "registeredSlug": "swu",
     "admittedMajors": {
       "서울여자대학교": "사회복지학과",
       "단국대학교": "영어영문학과"
@@ -58194,7 +58222,7 @@
       "MIT",
       "코넬 대학교",
       "뉴욕 대학교 (NYU)",
-      "LBS"
+      "런던 비즈니스 스쿨 (LBS)"
     ],
     "registeredUniversity": "UC 버클리",
     "admittedSlugs": [
@@ -58204,7 +58232,8 @@
       "ucla",
       "mit",
       "cornell",
-      "nyu"
+      "nyu",
+      "lbs"
     ],
     "registeredSlug": "uc-berkeley",
     "admittedMajors": {
@@ -58380,7 +58409,7 @@
       "cku",
       "konyang"
     ],
-    "registeredSlug": "가톨릭관동대학교",
+    "registeredSlug": "cku",
     "admittedMajors": {
       "가톨릭관동대학교": "의학과",
       "건양대학교": "의학과"
@@ -58407,7 +58436,7 @@
       "cku",
       "wku"
     ],
-    "registeredSlug": "가톨릭관동대학교",
+    "registeredSlug": "cku",
     "admittedMajors": {
       "가톨릭관동대학교": "의학과",
       "원광대학교": "의학과"
@@ -58431,10 +58460,10 @@
     ],
     "registeredUniversity": "가톨릭관동대학교",
     "admittedSlugs": [
-      "가톨릭관동대학교",
-      "대구한의대학교"
+      "cku",
+      "dhu-kr"
     ],
-    "registeredSlug": "가톨릭관동대학교",
+    "registeredSlug": "cku",
     "admittedMajors": {
       "가톨릭관동대학교": "의학과",
       "대구한의대학교": "한의학과"
@@ -58497,7 +58526,7 @@
       "cau",
       "uos"
     ],
-    "registeredSlug": "가톨릭관동대학교",
+    "registeredSlug": "cku",
     "admittedMajors": {
       "가톨릭관동대학교": "의학과",
       "원광대학교": "의학과",
@@ -58527,7 +58556,7 @@
       "cku",
       "wku"
     ],
-    "registeredSlug": "가톨릭관동대학교",
+    "registeredSlug": "cku",
     "admittedMajors": {
       "가톨릭관동대학교": "의학과",
       "원광대학교": "치의학과"
@@ -58554,7 +58583,7 @@
       "cku",
       "pnu"
     ],
-    "registeredSlug": "가톨릭관동대학교",
+    "registeredSlug": "cku",
     "admittedMajors": {
       "가톨릭관동대학교": "의학과",
       "부산대학교": "치의학전문대학원"
@@ -58613,7 +58642,7 @@
     "id": "legacy-ca-1093",
     "admittedUniversities": [
       "대동대학교",
-      "경상대학교",
+      "경상국립대학교",
       "진주보건대",
       "동서대학교"
     ],
@@ -58649,15 +58678,15 @@
     "admittedUniversities": [
       "동의대학교",
       "경성대학교",
-      "목포해양대학교"
+      "국립목포해양대학교"
     ],
     "registeredUniversity": "동의대학교",
     "admittedSlugs": [
-      "동의대학교",
-      "경성대학교",
-      "목포해양대학교"
+      "deu",
+      "ks-kr",
+      "mmu-kr"
     ],
-    "registeredSlug": "동의대학교",
+    "registeredSlug": "deu",
     "admittedMajors": {
       "동의대학교": "경영학부",
       "경성대학교": "경영학과",
@@ -58950,12 +58979,12 @@
     "id": "legacy-ca-1065",
     "admittedUniversities": [
       "뉴욕 대학교 (NYU)",
-      "Penn State University"
+      "펜실베이니아 주립대학교"
     ],
     "registeredUniversity": "뉴욕 대학교 (NYU)",
     "admittedSlugs": [
       "nyu",
-      "Penn State University"
+      "penn-state"
     ],
     "registeredSlug": "nyu",
     "admittedMajors": {
@@ -59086,15 +59115,15 @@
   {
     "id": "legacy-ca-1049",
     "admittedUniversities": [
-      "Carnegie Mellon Univ.",
+      "카네기멜론 대학교 (CMU)",
       "서던캘리포니아 대학교 (USC)"
     ],
-    "registeredUniversity": "Carnegie Mellon Univ.",
+    "registeredUniversity": "카네기멜론 대학교 (CMU)",
     "admittedSlugs": [
-      "Carnegie Mellon Univ.",
+      "cmu",
       "usc"
     ],
-    "registeredSlug": "Carnegie Mellon Univ.",
+    "registeredSlug": "cmu",
     "admittedMajors": {
       "Carnegie Mellon Univ.": "MBA",
       "서던캘리포니아 대학교 (USC)": "MBA"
@@ -59230,19 +59259,19 @@
   {
     "id": "legacy-ca-29",
     "admittedUniversities": [
-      "Colgate University",
       "UCLA",
       "UC 버클리",
       "라이스 대학교",
-      "Vanderbilt University"
+      "밴더빌트 대학교"
     ],
-    "registeredUniversity": "Colgate University",
+    "registeredUniversity": "콜게이트 대학교",
     "admittedSlugs": [
       "ucla",
       "uc-berkeley",
-      "rice"
+      "rice",
+      "vanderbilt"
     ],
-    "registeredSlug": "Colgate University",
+    "registeredSlug": "colgate",
     "admittedMajors": {
       "Colgate University": "International Relations",
       "UCLA": "Sociology",
@@ -59267,14 +59296,14 @@
     "id": "legacy-ca-27",
     "admittedUniversities": [
       "UCLA",
-      "UC Davis",
       "UC 버클리",
-      "UC Riverside"
+      "UC 리버사이드"
     ],
     "registeredUniversity": "UCLA",
     "admittedSlugs": [
       "ucla",
-      "uc-berkeley"
+      "uc-berkeley",
+      "ucr"
     ],
     "registeredSlug": "ucla",
     "admittedMajors": {
@@ -59338,13 +59367,14 @@
       "UC 버클리",
       "듀크 대학교",
       "노스웨스턴 대학교",
-      "U of Michigan-Ann Arbor"
+      "미시간 대학교"
     ],
     "registeredUniversity": "UC 버클리",
     "admittedSlugs": [
       "uc-berkeley",
       "duke",
-      "northwestern"
+      "northwestern",
+      "umich"
     ],
     "registeredSlug": "uc-berkeley",
     "admittedMajors": {

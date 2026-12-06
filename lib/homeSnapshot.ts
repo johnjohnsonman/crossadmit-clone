@@ -78,11 +78,13 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     byName.set(u.name.ko.toLowerCase(), u);
     byName.set(u.name.en.toLowerCase(), u);
     byName.set(u.shortName.toLowerCase(), u);
+    const stripped = u.name.ko.replace(/\([^)]*캠\)$/, "").trim().toLowerCase();
+    if (stripped && !byName.has(stripped)) byName.set(stripped, u);
   }
   const findU = (k?: string) => {
     if (!k) return undefined;
-    const low = k.trim().toLowerCase();
-    return bySlug.get(low) || byName.get(low);
+    const low = k.trim().replace(/’/g, "'").toLowerCase();
+    return bySlug.get(low) || byName.get(low) || byName.get(low.replace(/\([^)]*캠\)$/, "").trim());
   };
   const toBadges = (names?: string[], slugs?: string[], skipSlug?: string): LiveWireSchoolBadge[] => {
     const out: LiveWireSchoolBadge[] = [];

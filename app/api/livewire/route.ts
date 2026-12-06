@@ -189,6 +189,8 @@ function buildUnifiedRecords(
     byName.set(u.name.ko.toLowerCase(), u);
     byName.set(u.name.en.toLowerCase(), u);
     byName.set(u.shortName.toLowerCase(), u);
+    const stripped = u.name.ko.replace(/\([^)]*캠\)$/, "").trim().toLowerCase();
+    if (stripped && !byName.has(stripped)) byName.set(stripped, u);
   }
 
   const localCrossSubs = getCrossAdmitSubmissions();

@@ -102034,7 +102034,7 @@
     "source": "verified",
     "username": "snu_ys_2026_1",
     "alsoAdmitted": [
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "testScores": {
@@ -102056,7 +102056,7 @@
     "source": "generated",
     "username": "snu_ys_2026_2",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "gpa": {
       "unweighted": "내신 1.09"
@@ -102076,7 +102076,7 @@
     "source": "generated",
     "username": "snu_ys_2025_3",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "testScores": {
       "type": "수능",
@@ -102097,7 +102097,7 @@
     "source": "verified",
     "username": "snu_ys_2025_4",
     "alsoAdmitted": [
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "gpa": {
@@ -102118,7 +102118,7 @@
     "source": "generated",
     "username": "snu_ys_2025_5",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "testScores": {
       "type": "수능",
@@ -102139,7 +102139,7 @@
     "source": "generated",
     "username": "snu_ys_2024_6",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "gpa": {
       "unweighted": "내신 1.13"
@@ -102148,7 +102148,7 @@
   },
   {
     "id": "kr-snuyon-adm-007",
-    "university": "연세대학교",
+    "university": "연세대학교(서울캠)",
     "universityEn": "Yonsei University",
     "universitySlug": "yonsei",
     "major": "시스템반도체공학과",
@@ -102181,7 +102181,7 @@
     "source": "generated",
     "username": "snu_ys_2023_8",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "gpa": {
       "unweighted": "내신 1.15"
@@ -102201,7 +102201,7 @@
     "source": "generated",
     "username": "snu_ys_2022_9",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "testScores": {
       "type": "수능",
@@ -102222,7 +102222,7 @@
     "source": "verified",
     "username": "snu_ys_2026_10",
     "alsoAdmitted": [
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "gpa": {
@@ -102243,7 +102243,7 @@
     "source": "generated",
     "username": "snu_ys_2026_11",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "testScores": {
       "type": "수능",
@@ -102264,7 +102264,7 @@
     "source": "generated",
     "username": "snu_ys_2025_12",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "gpa": {
       "unweighted": "내신 1.19"
@@ -102284,7 +102284,7 @@
     "source": "verified",
     "username": "snu_ys_2025_13",
     "alsoAdmitted": [
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "testScores": {
@@ -102306,7 +102306,7 @@
     "source": "generated",
     "username": "snu_ys_2025_14",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "gpa": {
       "unweighted": "내신 1.21"
@@ -102326,7 +102326,7 @@
     "source": "generated",
     "username": "snu_ys_2024_15",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "testScores": {
       "type": "수능",
@@ -102347,7 +102347,7 @@
     "source": "verified",
     "username": "snu_ys_2024_16",
     "alsoAdmitted": [
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "gpa": {
@@ -102368,7 +102368,7 @@
     "source": "generated",
     "username": "snu_ys_2023_17",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "testScores": {
       "type": "수능",
@@ -102378,7 +102378,7 @@
   },
   {
     "id": "kr-snuyon-adm-018",
-    "university": "연세대학교",
+    "university": "연세대학교(서울캠)",
     "universityEn": "Yonsei University",
     "universitySlug": "yonsei",
     "major": "언더우드국제대학(UIC)",
@@ -102409,7 +102409,7 @@
     "source": "verified",
     "username": "snu_ys_2026_19",
     "alsoAdmitted": [
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "testScores": {
@@ -102431,7 +102431,7 @@
     "source": "generated",
     "username": "snu_ys_2026_20",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "gpa": {
       "unweighted": "내신 1.27"
@@ -102451,7 +102451,7 @@
     "source": "generated",
     "username": "snu_ys_2025_21",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "testScores": {
       "type": "수능",
@@ -102472,7 +102472,7 @@
     "source": "verified",
     "username": "snu_ys_2025_22",
     "alsoAdmitted": [
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "gpa": {
@@ -102493,7 +102493,7 @@
     "source": "generated",
     "username": "snu_ys_2025_23",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "testScores": {
       "type": "수능",
@@ -102514,7 +102514,7 @@
     "source": "generated",
     "username": "snu_ys_2024_24",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "gpa": {
       "unweighted": "내신 1.31"
@@ -102534,7 +102534,7 @@
     "source": "verified",
     "username": "snu_ys_2024_25",
     "alsoAdmitted": [
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "testScores": {
@@ -102556,7 +102556,7 @@
     "source": "generated",
     "username": "snu_ys_2023_26",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "gpa": {
       "unweighted": "내신 1.33"
@@ -102576,7 +102576,7 @@
     "source": "generated",
     "username": "snu_ys_2022_27",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "testScores": {
       "type": "수능",
@@ -102586,7 +102586,7 @@
   },
   {
     "id": "kr-snuyon-adm-028",
-    "university": "연세대학교",
+    "university": "연세대학교(서울캠)",
     "universityEn": "Yonsei University",
     "universitySlug": "yonsei",
     "major": "언더우드국제대학(UIC)",
@@ -102618,7 +102618,7 @@
     "source": "generated",
     "username": "snu_ys_2026_29",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "testScores": {
       "type": "수능",
@@ -102639,7 +102639,7 @@
     "source": "generated",
     "username": "snu_ys_2025_30",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "gpa": {
       "unweighted": "내신 1.09"
@@ -102659,7 +102659,7 @@
     "source": "verified",
     "username": "snu_ys_2025_31",
     "alsoAdmitted": [
-      "연세대학교",
+      "연세대학교(서울캠)",
       "고려대학교(서울캠)"
     ],
     "testScores": {
@@ -102681,7 +102681,7 @@
     "source": "generated",
     "username": "snu_ys_2025_32",
     "alsoAdmitted": [
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "gpa": {
       "unweighted": "내신 1.11"
@@ -103384,7 +103384,7 @@
     "username": "med_2025_13",
     "alsoAdmitted": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "waitlistedSchools": [
       "고려대학교(서울캠)"
@@ -103792,7 +103792,7 @@
     "username": "med_2023_28",
     "alsoAdmitted": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "rejectedSchools": [
       "성균관대학교"
@@ -104165,7 +104165,7 @@
     "username": "med_2025_43",
     "alsoAdmitted": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "waitlistedSchools": [
       "고려대학교(서울캠)"
@@ -104573,7 +104573,7 @@
     "username": "med_2023_58",
     "alsoAdmitted": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "rejectedSchools": [
       "성균관대학교"
@@ -104946,7 +104946,7 @@
     "username": "snu_2025_73",
     "alsoAdmitted": [
       "이화여자대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "waitlistedSchools": [
       "고려대학교(서울캠)"
@@ -105354,7 +105354,7 @@
     "username": "med_2023_88",
     "alsoAdmitted": [
       "서울대학교",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "rejectedSchools": [
       "성균관대학교"
@@ -105727,7 +105727,7 @@
     "username": "snu_2025_103",
     "alsoAdmitted": [
       "경희대학교(서울캠)",
-      "연세대학교"
+      "연세대학교(서울캠)"
     ],
     "waitlistedSchools": [
       "고려대학교(서울캠)"
@@ -281834,7 +281834,7 @@
     "alsoAdmitted": [
       "듀크 대학교",
       "노스웨스턴 대학교",
-      "U of Michigan-Ann Arbor"
+      "미시간 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -281887,9 +281887,9 @@
     "source": "verified",
     "username": "member_27",
     "alsoAdmitted": [
-      "UC Davis",
+      "UC 데이비스",
       "UC 버클리",
-      "UC Riverside"
+      "UC 리버사이드"
     ],
     "review": "Proximity to home and top 10 math program in the world.",
     "likes": 3,
@@ -281913,7 +281913,7 @@
   },
   {
     "id": "legacy-adm-29",
-    "university": "Colgate University",
+    "university": "콜게이트 대학교",
     "universityEn": "Colgate University",
     "major": "International Relations",
     "year": 2014,
@@ -281926,11 +281926,12 @@
       "UCLA",
       "UC 버클리",
       "라이스 대학교",
-      "Vanderbilt University"
+      "밴더빌트 대학교"
     ],
     "review": "Colgate/liberal arts여서 소수정예 수업. \n\n4년 전액 장학금Last minute에 넣었는데 합격했습니다.regular decisionRegular decision\n\nFull scholarshipRegular decision",
     "likes": 4,
-    "comments": []
+    "comments": [],
+    "universitySlug": "colgate"
   },
   {
     "id": "legacy-adm-31",
@@ -282122,8 +282123,8 @@
   },
   {
     "id": "legacy-adm-1049",
-    "university": "Carnegie Mellon Univ.",
-    "universityEn": "Carnegie Mellon Univ.",
+    "university": "카네기멜론 대학교 (CMU)",
+    "universityEn": "Carnegie Mellon University",
     "major": "MBA",
     "year": 2015,
     "admissionType": "일반",
@@ -282135,7 +282136,8 @@
       "서던캘리포니아 대학교 (USC)"
     ],
     "likes": 1,
-    "comments": []
+    "comments": [],
+    "universitySlug": "cmu"
   },
   {
     "id": "legacy-adm-1050",
@@ -282251,7 +282253,7 @@
   },
   {
     "id": "legacy-adm-1064",
-    "university": "University of Cape Town",
+    "university": "케이프타운 대학교 (UCT)",
     "universityEn": "University of Cape Town",
     "major": "Biochemistry",
     "year": 2019,
@@ -282266,7 +282268,8 @@
     ],
     "review": "집이랑 제일 가까운 좋은 대학",
     "likes": 2,
-    "comments": []
+    "comments": [],
+    "universitySlug": "uct"
   },
   {
     "id": "legacy-adm-1065",
@@ -282281,7 +282284,7 @@
     "source": "verified",
     "username": "member_1065",
     "alsoAdmitted": [
-      "Penn State University"
+      "펜실베이니아 주립대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -282324,7 +282327,7 @@
   },
   {
     "id": "legacy-adm-1069",
-    "university": "Penn State University",
+    "university": "펜실베이니아 주립대학교",
     "universityEn": "Penn State University",
     "major": "Psychology",
     "year": 2015,
@@ -282334,7 +282337,7 @@
     "source": "verified",
     "username": "member_1069",
     "alsoAdmitted": [
-      "Boston College"
+      "보스턴 칼리지"
     ],
     "testScores": {
       "type": "성적",
@@ -282348,11 +282351,12 @@
     ],
     "review": "밴더빌트 좋았어요",
     "likes": 2,
-    "comments": []
+    "comments": [],
+    "universitySlug": "penn-state"
   },
   {
     "id": "legacy-adm-1071",
-    "university": "Baylor University",
+    "university": "베일러 대학교",
     "universityEn": "Baylor University",
     "major": "Political Science",
     "year": 2005,
@@ -282363,7 +282367,8 @@
     "username": "member_1071",
     "alsoAdmitted": [],
     "likes": 2,
-    "comments": []
+    "comments": [],
+    "universitySlug": "baylor"
   },
   {
     "id": "legacy-adm-1072",
@@ -282569,7 +282574,7 @@
   },
   {
     "id": "legacy-adm-1085",
-    "university": "Texas A&M University",
+    "university": "텍사스 A&M 대학교",
     "universityEn": "Texas A&M University",
     "major": "MBA",
     "year": 2020,
@@ -282580,7 +282585,8 @@
     "username": "member_1085",
     "alsoAdmitted": [],
     "likes": 1,
-    "comments": []
+    "comments": [],
+    "universitySlug": "texas-am"
   },
   {
     "id": "legacy-adm-1086",
@@ -282636,7 +282642,7 @@
   {
     "id": "legacy-adm-1092",
     "university": "동의대학교",
-    "universityEn": "동의대학교",
+    "universityEn": "Dong-eui University",
     "major": "경영학부",
     "year": 2020,
     "admissionType": "일반",
@@ -282646,11 +282652,12 @@
     "username": "member_1092",
     "alsoAdmitted": [
       "경성대학교",
-      "목포해양대학교"
+      "국립목포해양대학교"
     ],
     "review": "친구의 권유",
     "likes": 1,
-    "comments": []
+    "comments": [],
+    "universitySlug": "deu"
   },
   {
     "id": "legacy-adm-1093",
@@ -282664,7 +282671,7 @@
     "source": "verified",
     "username": "member_1093",
     "alsoAdmitted": [
-      "경상대학교",
+      "경상국립대학교",
       "진주보건대",
       "동서대학교"
     ],
@@ -282873,7 +282880,7 @@
     "source": "verified",
     "username": "member_1107",
     "alsoAdmitted": [
-      "University of Kent"
+      "켄트 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -283396,7 +283403,7 @@
       "MIT",
       "코넬 대학교",
       "뉴욕 대학교 (NYU)",
-      "LBS"
+      "런던 비즈니스 스쿨 (LBS)"
     ],
     "testScores": {
       "type": "성적",
@@ -285156,8 +285163,8 @@
     "source": "verified",
     "username": "member_1248",
     "alsoAdmitted": [
-      "경상대학교",
-      "상명대학교(서울캠)",
+      "경상국립대학교",
+      "상명대학교",
       "영남대학교"
     ],
     "review": "우주상향 합격 지거국",
@@ -285186,8 +285193,8 @@
   },
   {
     "id": "legacy-adm-1250",
-    "university": "군산대학교",
-    "universityEn": "군산대학교",
+    "university": "국립군산대학교",
+    "universityEn": "Kunsan National University",
     "major": "융합기술창업학과",
     "year": 2020,
     "admissionType": "교과",
@@ -285200,7 +285207,8 @@
       "unweighted": "6.9"
     },
     "likes": 1,
-    "comments": []
+    "comments": [],
+    "universitySlug": "kunsan-u"
   },
   {
     "id": "legacy-adm-1252",
@@ -285406,7 +285414,7 @@
   {
     "id": "legacy-adm-1272",
     "university": "목원대학교",
-    "universityEn": "목원대학교",
+    "universityEn": "Mokwon University",
     "major": "시각디자인",
     "year": 2021,
     "admissionType": "실기",
@@ -285416,7 +285424,8 @@
     "username": "member_1272",
     "alsoAdmitted": [],
     "likes": 0,
-    "comments": []
+    "comments": [],
+    "universitySlug": "mokwon"
   },
   {
     "id": "legacy-adm-1274",
@@ -285472,7 +285481,7 @@
   {
     "id": "legacy-adm-1278",
     "university": "전주대학교",
-    "universityEn": "전주대학교",
+    "universityEn": "Jeonju University",
     "major": "상담심리학과",
     "year": 2018,
     "admissionType": "정시",
@@ -285483,7 +285492,8 @@
     "alsoAdmitted": [],
     "review": "가장 흥미와 적성이 잘 맞을거라고 생각되어 등록하게 되었음",
     "likes": 0,
-    "comments": []
+    "comments": [],
+    "universitySlug": "jj-kr"
   },
   {
     "id": "legacy-adm-1280",
@@ -285554,7 +285564,7 @@
   {
     "id": "legacy-adm-1283",
     "university": "전주대학교",
-    "universityEn": "전주대학교",
+    "universityEn": "Jeonju University",
     "major": "전기전자공학과",
     "year": 2020,
     "admissionType": "정시",
@@ -285564,7 +285574,8 @@
     "username": "member_1283",
     "alsoAdmitted": [],
     "likes": 0,
-    "comments": []
+    "comments": [],
+    "universitySlug": "jj-kr"
   },
   {
     "id": "legacy-adm-1284",
@@ -285860,7 +285871,7 @@
     "username": "member_1306",
     "alsoAdmitted": [
       "원광대학교",
-      "군산대학교",
+      "국립군산대학교",
       "제주대학교"
     ],
     "review": "학습 환경이 좋아서 등록했습니다!",
@@ -286086,7 +286097,7 @@
   {
     "id": "legacy-adm-1329",
     "university": "광주교육대학교",
-    "universityEn": "광주교육대학교",
+    "universityEn": "Gwangju National University of Education",
     "major": "초등교육과",
     "year": 2021,
     "admissionType": "정시",
@@ -286107,7 +286118,8 @@
     ],
     "review": "저만 믿으세요",
     "likes": 1,
-    "comments": []
+    "comments": [],
+    "universitySlug": "gnue-gj"
   },
   {
     "id": "legacy-adm-1330",
@@ -286355,7 +286367,7 @@
   {
     "id": "legacy-adm-1346",
     "university": "공주대학교",
-    "universityEn": "공주대학교",
+    "universityEn": "Kongju National University",
     "major": "상업정보교육과",
     "year": 2017,
     "admissionType": "정시",
@@ -286365,12 +286377,13 @@
     "username": "member_1346",
     "alsoAdmitted": [],
     "likes": 2,
-    "comments": []
+    "comments": [],
+    "universitySlug": "kongju"
   },
   {
     "id": "legacy-adm-1348",
     "university": "신라대학교",
-    "universityEn": "신라대학교",
+    "universityEn": "Silla University",
     "major": "공무원법학과",
     "year": 2021,
     "admissionType": "일반",
@@ -286380,7 +286393,8 @@
     "username": "member_1348",
     "alsoAdmitted": [],
     "likes": 2,
-    "comments": []
+    "comments": [],
+    "universitySlug": "silla-u"
   },
   {
     "id": "legacy-adm-1349",
@@ -286408,7 +286422,7 @@
   {
     "id": "legacy-adm-1350",
     "university": "경성대학교",
-    "universityEn": "경성대학교",
+    "universityEn": "Kyungsung University",
     "major": "중국학과",
     "year": 2021,
     "admissionType": "특기자전형",
@@ -286418,7 +286432,8 @@
     "username": "member_1350",
     "alsoAdmitted": [],
     "likes": 2,
-    "comments": []
+    "comments": [],
+    "universitySlug": "ks-kr"
   },
   {
     "id": "legacy-adm-1351",
@@ -286556,9 +286571,9 @@
     "source": "verified",
     "username": "member_1361",
     "alsoAdmitted": [
-      "Georgetown University",
+      "조지타운 대학교",
       "듀크 대학교",
-      "U of Michigan-Ann Arbor",
+      "미시간 대학교",
       "노스웨스턴 대학교"
     ],
     "testScores": {
@@ -286833,11 +286848,11 @@
     "source": "verified",
     "username": "member_1387",
     "alsoAdmitted": [
-      "Penn State University",
-      "Savannah College of Art",
-      "UC Santa Barbara",
+      "펜실베이니아 주립대학교",
+      "사바나 예술 디자인 대학교",
+      "UC 산타바바라",
       "School of the Art",
-      "Syracuse University",
+      "시러큐스 대학교",
       "Emerson College"
     ],
     "testScores": {
@@ -286867,9 +286882,9 @@
     "source": "verified",
     "username": "member_1388",
     "alsoAdmitted": [
-      "University of Georgia",
-      "Emory University",
-      "UNC Chapel Hill"
+      "조지아 대학교",
+      "에모리 대학교",
+      "노스캐롤라이나 대학교 채플힐"
     ],
     "testScores": {
       "type": "성적",
@@ -286894,7 +286909,7 @@
       "한성대학교",
       "경기대학교",
       "공주대학교",
-      "상명대학교(천안캠)"
+      "상명대학교"
     ],
     "gpa": {
       "unweighted": "내신 전과목 3.98 국수영과 3.55"
@@ -287315,11 +287330,11 @@
     "alsoAdmitted": [
       "컬럼비아 대학교",
       "브라운 대학교",
-      "Boston College",
-      "George Washington Univ.",
-      "Northeastern University",
-      "Brandeis University",
-      "Tufts University"
+      "보스턴 칼리지",
+      "조지 워싱턴 대학교",
+      "노스이스턴 대학교",
+      "브랜다이스 대학교",
+      "터프츠 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -287348,7 +287363,7 @@
     "username": "member_1407",
     "alsoAdmitted": [
       "일리노이 대학교 (UIUC)",
-      "UC Santa Cruz"
+      "UC 산타크루즈"
     ],
     "testScores": {
       "type": "성적",
@@ -287822,8 +287837,8 @@
     "username": "member_1429",
     "alsoAdmitted": [
       "퍼듀 대학교",
-      "UMass Amherst",
-      "Indiana University",
+      "매사추세츠 대학교 애머스트",
+      "인디애나 대학교 블루밍턴",
       "Bentley University"
     ],
     "testScores": {
@@ -287890,7 +287905,7 @@
       "프린스턴 대학교",
       "존스홉킨스 대학교",
       "MIT",
-      "Georgetown University"
+      "조지타운 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -287923,7 +287938,7 @@
       "UC 버클리",
       "뉴욕 대학교 (NYU)",
       "노스웨스턴 대학교",
-      "Indiana University"
+      "인디애나 대학교 블루밍턴"
     ],
     "testScores": {
       "type": "성적",
@@ -288139,7 +288154,7 @@
     "source": "verified",
     "username": "member_1442",
     "alsoAdmitted": [
-      "상명대학교(서울캠)"
+      "상명대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -288272,7 +288287,7 @@
   {
     "id": "legacy-adm-1448",
     "university": "춘천교육대학교",
-    "universityEn": "춘천교육대학교",
+    "universityEn": "Chuncheon National University of Education",
     "major": "초등교육과",
     "year": 2021,
     "admissionType": "정시",
@@ -288290,7 +288305,8 @@
     },
     "review": "교사가 꿈이어서 교대 선택했습니다.",
     "likes": 2,
-    "comments": []
+    "comments": [],
+    "universitySlug": "cnue-cc"
   },
   {
     "id": "legacy-adm-1449",
@@ -288481,7 +288497,7 @@
       "UNIST",
       "한양대학교",
       "전남대학교",
-      "경상대학교"
+      "경상국립대학교"
     ],
     "gpa": {
       "unweighted": "내신 1.04"
@@ -288951,7 +288967,7 @@
     "username": "member_1477",
     "alsoAdmitted": [
       "옥스퍼드 대학교",
-      "King’s College London",
+      "킹스 칼리지 런던",
       "유니버시티 칼리지 런던 (UCL)"
     ],
     "testScores": {
@@ -288979,12 +288995,12 @@
     "username": "member_1478",
     "alsoAdmitted": [
       "UC 버클리",
-      "Northeastern University",
-      "UC Irvine",
-      "University of San Diego",
-      "Babson College",
+      "노스이스턴 대학교",
+      "UC 어바인",
+      "샌디에이고 대학교",
+      "밥슨 칼리지",
       "Chapman University",
-      "UC Davis"
+      "UC 데이비스"
     ],
     "testScores": {
       "type": "성적",
@@ -289015,10 +289031,10 @@
     "alsoAdmitted": [
       "펜실베이니아 대학교 (UPenn)",
       "뉴욕 대학교 (NYU)",
-      "Harvey Mudd College",
+      "하비 머드 칼리지",
       "UC 버클리",
       "UC 샌디에이고",
-      "UC Irvine",
+      "UC 어바인",
       "Cal Poly Pomona",
       "Stevens Institute of Tech",
       "University of Denver",
@@ -289056,12 +289072,12 @@
       "UC 버클리",
       "코넬 대학교",
       "다트머스 대학교",
-      "Vanderbilt University",
+      "밴더빌트 대학교",
       "서던캘리포니아 대학교 (USC)",
       "UC 샌디에이고",
-      "UC Irvine",
-      "UC Santa Barbara",
-      "University of Oregon"
+      "UC 어바인",
+      "UC 산타바바라",
+      "오리건 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -289374,7 +289390,7 @@
   {
     "id": "legacy-adm-1493",
     "university": "진주교육대학교",
-    "universityEn": "진주교육대학교",
+    "universityEn": "Chinju National University of Education",
     "major": "초등교육과",
     "year": 2021,
     "admissionType": "정시",
@@ -289392,7 +289408,8 @@
     },
     "review": "무조건 잠줄이지마시고 체력에 맞게 자신만의 패턴을 찾아서 공부하시길 바랍니다.",
     "likes": 2,
-    "comments": []
+    "comments": [],
+    "universitySlug": "cue-jj"
   },
   {
     "id": "legacy-adm-1494",
@@ -289530,7 +289547,7 @@
   },
   {
     "id": "legacy-adm-1500",
-    "university": "NYU Abu Dhabi",
+    "university": "NYU 아부다비",
     "universityEn": "NYU Abu Dhabi",
     "major": "Statistics",
     "year": 2020,
@@ -289540,10 +289557,10 @@
     "source": "verified",
     "username": "member_1500",
     "alsoAdmitted": [
-      "Emory University",
-      "Williams College",
-      "University of Florida",
-      "George Washington Univ."
+      "에모리 대학교",
+      "윌리엄스 칼리지",
+      "플로리다 대학교",
+      "조지 워싱턴 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -289557,7 +289574,8 @@
     ],
     "review": "It was my top choice.  I received a full scholarship!COA $20k/yrCOA $22k/yrhonors college - Benacquisto full scholarship$24k/yr merit",
     "likes": 3,
-    "comments": []
+    "comments": [],
+    "universitySlug": "nyu-abudhabi"
   },
   {
     "id": "legacy-adm-1501",
@@ -289575,7 +289593,7 @@
       "UC 버클리",
       "시카고 대학교",
       "UCLA",
-      "UC Santa Barbara",
+      "UC 산타바바라",
       "UC 샌디에이고"
     ],
     "testScores": {
@@ -289605,12 +289623,12 @@
     "source": "verified",
     "username": "member_1502",
     "alsoAdmitted": [
-      "George Washington Univ.",
-      "University of Wisconsin",
-      "University of Pittsburgh",
-      "University of Connecticut",
-      "Drexel University",
-      "Fordham University"
+      "조지 워싱턴 대학교",
+      "위스콘신 대학교 매디슨",
+      "피츠버그 대학교",
+      "코네티컷 대학교",
+      "드렉셀 대학교",
+      "포덤 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -289640,7 +289658,7 @@
     "username": "member_1503",
     "alsoAdmitted": [
       "듀크 대학교",
-      "U of Texas at Austin",
+      "텍사스 대학교 오스틴",
       "컬럼비아 대학교",
       "펜실베이니아 대학교 (UPenn)"
     ],
@@ -289671,7 +289689,7 @@
     "source": "verified",
     "username": "member_1504",
     "alsoAdmitted": [
-      "King’s College London",
+      "킹스 칼리지 런던",
       "토론토 대학교",
       "맨체스터 대학교"
     ],
@@ -289807,7 +289825,7 @@
   {
     "id": "legacy-adm-1510",
     "university": "진주교육대학교",
-    "universityEn": "진주교육대학교",
+    "universityEn": "Chinju National University of Education",
     "major": "초등교육과",
     "year": 2020,
     "admissionType": "정시",
@@ -289823,7 +289841,8 @@
       "score": "국수영/생윤/사문/아랍어 원점수91/77/79/45/44/10 등급 1/2/3/3/2/5"
     },
     "likes": 5,
-    "comments": []
+    "comments": [],
+    "universitySlug": "cue-jj"
   },
   {
     "id": "legacy-adm-1512",
@@ -289850,8 +289869,8 @@
       "존스홉킨스 대학교",
       "브라운 대학교",
       "UC 버클리",
-      "Vanderbilt University",
-      "University of Minnesota"
+      "밴더빌트 대학교",
+      "미네소타 대학교 트윈시티"
     ],
     "testScores": {
       "type": "성적",
@@ -289880,12 +289899,12 @@
     "username": "member_1513",
     "alsoAdmitted": [
       "시카고 대학교",
-      "Vanderbilt University",
-      "Amherst College",
+      "밴더빌트 대학교",
+      "애머스트 칼리지",
       "뉴욕 대학교 (NYU)",
-      "Bowdoin College",
+      "보든 칼리지",
       "서던캘리포니아 대학교 (USC)",
-      "Arizona State University",
+      "애리조나 주립대학교",
       "브라운 대학교"
     ],
     "testScores": {
@@ -289916,9 +289935,9 @@
     "username": "member_1514",
     "alsoAdmitted": [
       "Worcester Polytechnic Ins",
-      "UMass Amherst",
+      "매사추세츠 대학교 애머스트",
       "뉴욕 대학교 (NYU)",
-      "Northeastern University"
+      "노스이스턴 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -290138,7 +290157,7 @@
   {
     "id": "legacy-adm-1523",
     "university": "세명대학교",
-    "universityEn": "세명대학교",
+    "universityEn": "Semyung University",
     "major": "한의예과",
     "year": 2021,
     "admissionType": "정시",
@@ -290152,7 +290171,8 @@
       "GIST"
     ],
     "likes": 1,
-    "comments": []
+    "comments": [],
+    "universitySlug": "semyung"
   },
   {
     "id": "legacy-adm-1524",
@@ -290342,7 +290362,7 @@
     "username": "member_1533",
     "alsoAdmitted": [
       "컬럼비아 대학교",
-      "University of Minnesota",
+      "미네소타 대학교 트윈시티",
       "스탠포드 대학교",
       "하버드 대학교",
       "프린스턴 대학교"
@@ -290449,13 +290469,13 @@
       "Spelman College",
       "듀크 대학교",
       "브라운 대학교",
-      "Williams College",
-      "University of Maryland",
+      "윌리엄스 칼리지",
+      "메릴랜드 대학교 칼리지파크",
       "시카고 대학교",
-      "WashU in St Louis",
-      "Vanderbilt University",
-      "Northeastern University",
-      "Fordham University"
+      "워싱턴 대학교 세인트루이스",
+      "밴더빌트 대학교",
+      "노스이스턴 대학교",
+      "포덤 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -290473,8 +290493,8 @@
   },
   {
     "id": "legacy-adm-1539",
-    "university": "국립경찰대학",
-    "universityEn": "국립경찰대학",
+    "university": "경찰대학",
+    "universityEn": "Korean National Police University",
     "major": "법학과",
     "year": 2019,
     "admissionType": "일반",
@@ -290486,7 +290506,8 @@
       "고려대학교(서울캠)"
     ],
     "likes": 2,
-    "comments": []
+    "comments": [],
+    "universitySlug": "knpu"
   },
   {
     "id": "legacy-adm-1540",
@@ -290662,9 +290683,9 @@
     "username": "member_1547",
     "alsoAdmitted": [
       "UC 버클리",
-      "UC Irvine",
+      "UC 어바인",
       "UC 샌디에이고",
-      "Georgetown University"
+      "조지타운 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -290694,9 +290715,9 @@
     "username": "member_1548",
     "alsoAdmitted": [
       "프린스턴 대학교",
-      "UC Santa Barbara",
+      "UC 산타바바라",
       "브라운 대학교",
-      "UC Irvine",
+      "UC 어바인",
       "다트머스 대학교"
     ],
     "testScores": {
@@ -290747,9 +290768,9 @@
       "하버드 대학교",
       "예일 대학교",
       "UC 버클리",
-      "Vanderbilt University",
+      "밴더빌트 대학교",
       "UCLA",
-      "UC Davis"
+      "UC 데이비스"
     ],
     "testScores": {
       "type": "성적",
@@ -290777,14 +290798,14 @@
     "source": "verified",
     "username": "member_1551",
     "alsoAdmitted": [
-      "U of Texas at Austin",
+      "텍사스 대학교 오스틴",
       "스탠포드 대학교",
       "UC 버클리",
       "시카고 대학교",
       "UCLA",
       "컬럼비아 대학교",
-      "Vanderbilt University",
-      "WashU in St Louis",
+      "밴더빌트 대학교",
+      "워싱턴 대학교 세인트루이스",
       "Cal Poly Pomona"
     ],
     "testScores": {
@@ -290820,7 +290841,7 @@
       "컬럼비아 대학교",
       "UCLA",
       "듀크 대학교",
-      "Vanderbilt University",
+      "밴더빌트 대학교",
       "코넬 대학교"
     ],
     "testScores": {
@@ -290838,8 +290859,8 @@
   },
   {
     "id": "legacy-adm-1554",
-    "university": "University of Maryland",
-    "universityEn": "University of Maryland",
+    "university": "메릴랜드 대학교 칼리지파크",
+    "universityEn": "University of Maryland, College Park",
     "major": "Computer Science",
     "year": 2020,
     "admissionType": "Regular Decision",
@@ -290850,10 +290871,10 @@
     "alsoAdmitted": [
       "하버드 대학교",
       "UCLA",
-      "U of Michigan-Ann Arbor",
-      "Vanderbilt University",
+      "미시간 대학교",
+      "밴더빌트 대학교",
       "펜실베이니아 대학교 (UPenn)",
-      "University of Florida"
+      "플로리다 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -290867,7 +290888,8 @@
     ],
     "review": "I chose Maryland mainly because of finances and grad school plans. A little bit of soul searching, too.\n\nI see myself as a product of the state school system, and I think in general they're respectable institutions to support, at least at the undergraduate level. In any case, it's just the way I want the story of my life to go.deserved this, their essays are stupid",
     "likes": 4,
-    "comments": []
+    "comments": [],
+    "universitySlug": "umd"
   },
   {
     "id": "legacy-adm-1555",
@@ -290884,8 +290906,8 @@
     "alsoAdmitted": [
       "버지니아 대학교",
       "서던캘리포니아 대학교 (USC)",
-      "Georgetown University",
-      "WashU in St Louis"
+      "조지타운 대학교",
+      "워싱턴 대학교 세인트루이스"
     ],
     "testScores": {
       "type": "성적",
@@ -291025,7 +291047,7 @@
   {
     "id": "legacy-adm-1561",
     "university": "부산교육대학교",
-    "universityEn": "부산교육대학교",
+    "universityEn": "Busan National University of Education",
     "major": "초등교육과",
     "year": 2021,
     "admissionType": "일반",
@@ -291042,7 +291064,8 @@
       "score": "국수영세지세계사 11114"
     },
     "likes": 3,
-    "comments": []
+    "comments": [],
+    "universitySlug": "bnue"
   },
   {
     "id": "legacy-adm-1562",
@@ -291262,19 +291285,19 @@
     "source": "verified",
     "username": "member_1576",
     "alsoAdmitted": [
-      "Amherst College",
+      "애머스트 칼리지",
       "듀크 대학교",
       "다트머스 대학교",
       "UC 버클리",
-      "UC Davis",
-      "Swarthmore College",
-      "UC Irvine",
+      "UC 데이비스",
+      "스와스모어 칼리지",
+      "UC 어바인",
       "UC 샌디에이고",
-      "UC Santa Barbara",
-      "Williams College",
+      "UC 산타바바라",
+      "윌리엄스 칼리지",
       "라이스 대학교",
-      "Middlebury College",
-      "Carnegie Mellon Univ.",
+      "미들베리 칼리지",
+      "카네기멜론 대학교 (CMU)",
       "UCLA"
     ],
     "testScores": {
@@ -291305,8 +291328,8 @@
     "username": "member_1577",
     "alsoAdmitted": [
       "일리노이 대학교 (UIUC)",
-      "University of Maryland",
-      "Case Western Reserve Univ",
+      "메릴랜드 대학교 칼리지파크",
+      "케이스 웨스턴 리저브 대학교",
       "UMBC",
       "UC 샌디에이고"
     ],
@@ -291385,14 +291408,14 @@
     "username": "member_1591",
     "alsoAdmitted": [
       "UC 버클리",
-      "Wesleyan University",
-      "Tufts University",
-      "Scripps College",
-      "Harvey Mudd College",
-      "Barnard College",
-      "UC Santa Cruz",
+      "웨슬리언 대학교",
+      "터프츠 대학교",
+      "스크립스 칼리지",
+      "하비 머드 칼리지",
+      "바너드 칼리지",
+      "UC 산타크루즈",
       "다트머스 대학교",
-      "UC Davis",
+      "UC 데이비스",
       "브라운 대학교",
       "UC 샌디에이고",
       "코넬 대학교",
@@ -291462,8 +291485,8 @@
   },
   {
     "id": "legacy-adm-1594",
-    "university": "Cal Poly SLO",
-    "universityEn": "Cal Poly SLO",
+    "university": "칼폴리 샌루이스오비스포",
+    "universityEn": "Cal Poly San Luis Obispo",
     "major": "Engineering",
     "year": 2020,
     "admissionType": "Regular Decision",
@@ -291472,12 +291495,12 @@
     "source": "verified",
     "username": "member_1594",
     "alsoAdmitted": [
-      "Illinois Tech",
-      "University of Wisconsin",
+      "일리노이 공과대학교",
+      "위스콘신 대학교 매디슨",
       "Loyola University Chicago",
       "Washington State Univ",
       "워싱턴 대학교 (UW)",
-      "RPI"
+      "렌셀러 폴리테크닉 인스티튜트"
     ],
     "testScores": {
       "type": "성적",
@@ -291491,7 +291514,8 @@
     ],
     "review": "Accepted off the wait list!\n\nOverall I'm really happy with how everything turned out. I think I got extremely lucky and a good ROI for how much work I put in. The admissions process really is super random.\n\nI'm stupid and didn't realize I was applying to so many reaches. If you are applying to Engineering or Compsci be aware that these majors usually have much higher admissions standards. Also, ap",
     "likes": 4,
-    "comments": []
+    "comments": [],
+    "universitySlug": "cal-poly-slo"
   },
   {
     "id": "legacy-adm-1595",
@@ -291739,9 +291763,9 @@
     "source": "verified",
     "username": "member_1604",
     "alsoAdmitted": [
-      "University of Notre Dame",
-      "Indiana University",
-      "Villanova University",
+      "노트르담 대학교",
+      "인디애나 대학교 블루밍턴",
+      "빌라노바 대학교",
       "Loyola University Chicago"
     ],
     "testScores": {
@@ -291856,7 +291880,7 @@
   {
     "id": "legacy-adm-1610",
     "university": "대전대학교",
-    "universityEn": "대전대학교",
+    "universityEn": "Daejeon University",
     "major": "한의예과",
     "year": 2021,
     "admissionType": "교과우수자",
@@ -291869,7 +291893,7 @@
       "서울교육대학교",
       "한국교원대학교",
       "청주교육대학교",
-      "공주교대"
+      "공주교육대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -291883,7 +291907,8 @@
     ],
     "review": "마지막까지 포기하지않는 사람이 결국 성공합니다.",
     "likes": 3,
-    "comments": []
+    "comments": [],
+    "universitySlug": "dju"
   },
   {
     "id": "legacy-adm-1611",
@@ -291897,7 +291922,7 @@
     "source": "verified",
     "username": "member_1611",
     "alsoAdmitted": [
-      "명지대학교(인문캠)"
+      "명지대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -291916,7 +291941,7 @@
   },
   {
     "id": "legacy-adm-1612",
-    "university": "Georgetown University",
+    "university": "조지타운 대학교",
     "universityEn": "Georgetown University",
     "major": "Economics",
     "year": 2020,
@@ -291926,13 +291951,13 @@
     "source": "verified",
     "username": "member_1612",
     "alsoAdmitted": [
-      "University of Pittsburgh",
-      "Vanderbilt University",
+      "피츠버그 대학교",
+      "밴더빌트 대학교",
       "UCLA",
-      "Carnegie Mellon Univ.",
-      "Boston College",
+      "카네기멜론 대학교 (CMU)",
+      "보스턴 칼리지",
       "UC 버클리",
-      "University of Rochester",
+      "로체스터 대학교",
       "뉴욕 대학교 (NYU)"
     ],
     "testScores": {
@@ -291947,7 +291972,8 @@
     ],
     "review": "accepted off waitlistChancellor's Scholarship full rideStern BPE programwait list",
     "likes": 3,
-    "comments": []
+    "comments": [],
+    "universitySlug": "georgetown"
   },
   {
     "id": "legacy-adm-1613",
@@ -291963,10 +291989,10 @@
     "username": "member_1613",
     "alsoAdmitted": [
       "UC 샌디에이고",
-      "George Washington Univ.",
-      "American University",
-      "UC Davis",
-      "University of Florida"
+      "조지 워싱턴 대학교",
+      "아메리칸 대학교",
+      "UC 데이비스",
+      "플로리다 대학교"
     ],
     "likes": 3,
     "comments": []
@@ -291984,7 +292010,7 @@
     "source": "verified",
     "username": "member_1614",
     "alsoAdmitted": [
-      "Vanderbilt University",
+      "밴더빌트 대학교",
       "펜실베이니아 대학교 (UPenn)",
       "뉴욕 대학교 (NYU)",
       "퍼듀 대학교",
@@ -292343,10 +292369,10 @@
     "source": "verified",
     "username": "member_1628",
     "alsoAdmitted": [
-      "Penn State University",
-      "University of Maryland",
+      "펜실베이니아 주립대학교",
+      "메릴랜드 대학교 칼리지파크",
       "UT Dallas",
-      "Arizona State University",
+      "애리조나 주립대학교",
       "U of Central Florida"
     ],
     "testScores": {
@@ -292527,8 +292553,8 @@
     "source": "verified",
     "username": "member_1635",
     "alsoAdmitted": [
-      "Wellesley College",
-      "Wesleyan University",
+      "웰즐리 칼리지",
+      "웨슬리언 대학교",
       "시카고 대학교"
     ],
     "testScores": {
@@ -292588,7 +292614,7 @@
     "username": "member_1637",
     "alsoAdmitted": [
       "동국대학교(서울캠)",
-      "상명대학교(서울캠)"
+      "상명대학교"
     ],
     "gpa": {
       "unweighted": "국영수사과  1.66/ 국영수사 1.53/ 전과목1.8"
@@ -292614,7 +292640,7 @@
     "username": "member_1638",
     "alsoAdmitted": [
       "단국대학교",
-      "상명대학교(서울캠)"
+      "상명대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -292667,13 +292693,13 @@
     "username": "member_1640",
     "alsoAdmitted": [
       "City University of London",
-      "Indiana University",
-      "UNC Chapel Hill",
+      "인디애나 대학교 블루밍턴",
+      "노스캐롤라이나 대학교 채플힐",
       "UC 버클리",
-      "North Carolina State Univ",
+      "노스캐롤라이나 주립대학교",
       "UCLA",
       "워릭 대학교",
-      "Carnegie Mellon Univ.",
+      "카네기멜론 대학교 (CMU)",
       "에든버러 대학교",
       "London School of Econ"
     ],
@@ -292754,14 +292780,14 @@
     "username": "member_1643",
     "alsoAdmitted": [
       "UC 샌디에이고",
-      "UC Santa Barbara",
-      "UC Irvine",
-      "UC Davis",
-      "UC Santa Cruz",
+      "UC 산타바바라",
+      "UC 어바인",
+      "UC 데이비스",
+      "UC 산타크루즈",
       "조지아 공과대학교",
-      "Santa Clara University",
+      "산타클라라 대학교",
       "University of the Pacific",
-      "Cal Poly SLO"
+      "칼폴리 샌루이스오비스포"
     ],
     "testScores": {
       "type": "성적",
@@ -292796,7 +292822,7 @@
       "펜실베이니아 대학교 (UPenn)",
       "뉴욕 대학교 (NYU)",
       "존스홉킨스 대학교",
-      "Amherst College"
+      "애머스트 칼리지"
     ],
     "testScores": {
       "type": "성적",
@@ -292826,8 +292852,8 @@
     "username": "member_1645",
     "alsoAdmitted": [
       "서던캘리포니아 대학교 (USC)",
-      "Parsons School of Design",
-      "Pratt Institute"
+      "파슨스 디자인 스쿨",
+      "프랫 인스티튜트"
     ],
     "testScores": {
       "type": "성적",
@@ -292845,7 +292871,7 @@
   },
   {
     "id": "legacy-adm-1646",
-    "university": "Williams College",
+    "university": "윌리엄스 칼리지",
     "universityEn": "Williams College",
     "major": "Art History",
     "year": 2020,
@@ -292855,11 +292881,11 @@
     "source": "verified",
     "username": "member_1646",
     "alsoAdmitted": [
-      "RISD",
-      "Case Western Reserve Univ",
-      "U of Michigan-Ann Arbor",
-      "WashU in St Louis",
-      "Carnegie Mellon Univ."
+      "로드아일랜드 스쿨 오브 디자인",
+      "케이스 웨스턴 리저브 대학교",
+      "미시간 대학교",
+      "워싱턴 대학교 세인트루이스",
+      "카네기멜론 대학교 (CMU)"
     ],
     "testScores": {
       "type": "성적",
@@ -292873,7 +292899,8 @@
     ],
     "review": "I know Im no college app expert, but I just want to share some thoughts based on my results.\n\nGPA is important, and I cannot stress enough - no amounts of hooks, standardized testing or EC achievements could cover that, although they would definitely help. I clowned myself by thinking a competitive HS + a competitive class load + a somewhat prestigious EC award is all I need for ivies. I got in Wa",
     "likes": 3,
-    "comments": []
+    "comments": [],
+    "universitySlug": "williams"
   },
   {
     "id": "legacy-adm-1647",
@@ -292890,10 +292917,10 @@
     "alsoAdmitted": [
       "서던캘리포니아 대학교 (USC)",
       "UCLA",
-      "UC Santa Cruz",
-      "UC Irvine",
-      "UC Santa Barbara",
-      "UC Davis"
+      "UC 산타크루즈",
+      "UC 어바인",
+      "UC 산타바바라",
+      "UC 데이비스"
     ],
     "testScores": {
       "type": "성적",
@@ -292924,13 +292951,13 @@
     "alsoAdmitted": [
       "UCLA",
       "조지아 공과대학교",
-      "UC Santa Barbara",
+      "UC 산타바바라",
       "워털루 대학교",
       "워싱턴 대학교 (UW)",
-      "University of Alberta",
-      "University of Minnesota",
+      "앨버타 대학교",
+      "미네소타 대학교 트윈시티",
       "토론토 대학교",
-      "Northeastern University"
+      "노스이스턴 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -292959,11 +292986,11 @@
     "source": "verified",
     "username": "member_1649",
     "alsoAdmitted": [
-      "UMass Amherst",
+      "매사추세츠 대학교 애머스트",
       "워싱턴 대학교 (UW)",
       "UC 샌디에이고",
       "보스턴 대학교",
-      "Tufts University",
+      "터프츠 대학교",
       "UC 버클리",
       "시카고 대학교"
     ],
@@ -293028,7 +293055,7 @@
       "보스턴 대학교",
       "MIT",
       "브라운 대학교",
-      "Vanderbilt University",
+      "밴더빌트 대학교",
       "시카고 대학교",
       "컬럼비아 대학교"
     ],
@@ -293126,7 +293153,7 @@
       "UNIST",
       "GIST",
       "한양대학교",
-      "경상대학교"
+      "경상국립대학교"
     ],
     "gpa": {
       "unweighted": "1.19 (1.16-1.52-1.18-1.00-1.13)/ 11124(물1 화2)\n\n수과학 내신 상승세 (2-2부터 수과학 1.0)"
@@ -293151,12 +293178,12 @@
     "source": "verified",
     "username": "member_1656",
     "alsoAdmitted": [
-      "UMass Amherst",
+      "매사추세츠 대학교 애머스트",
       "브라운 대학교",
-      "Boston College",
-      "Williams College",
-      "Georgetown University",
-      "Amherst College"
+      "보스턴 칼리지",
+      "윌리엄스 칼리지",
+      "조지타운 대학교",
+      "애머스트 칼리지"
     ],
     "testScores": {
       "type": "성적",
@@ -293185,15 +293212,15 @@
     "source": "verified",
     "username": "member_1657",
     "alsoAdmitted": [
-      "Penn State University",
+      "펜실베이니아 주립대학교",
       "코넬 대학교",
-      "University of Alabama",
+      "앨라배마 대학교",
       "듀크 대학교",
-      "U of Michigan-Ann Arbor",
-      "Vanderbilt University",
-      "Northeastern University",
+      "미시간 대학교",
+      "밴더빌트 대학교",
+      "노스이스턴 대학교",
       "UCLA",
-      "Stony Brook University",
+      "스토니브룩 대학교",
       "UC 샌디에이고"
     ],
     "testScores": {
@@ -293457,7 +293484,7 @@
   {
     "id": "legacy-adm-1671",
     "university": "청주대학교",
-    "universityEn": "청주대학교",
+    "universityEn": "Cheongju University",
     "major": "한문교육과",
     "year": 2014,
     "admissionType": "정시",
@@ -293467,7 +293494,8 @@
     "username": "member_1671",
     "alsoAdmitted": [],
     "likes": 3,
-    "comments": []
+    "comments": [],
+    "universitySlug": "cju-kr"
   },
   {
     "id": "legacy-adm-1672",
@@ -293502,7 +293530,7 @@
   {
     "id": "legacy-adm-1673",
     "university": "청주대학교",
-    "universityEn": "청주대학교",
+    "universityEn": "Cheongju University",
     "major": "방사선학과",
     "year": 2016,
     "admissionType": "정시",
@@ -293512,7 +293540,8 @@
     "username": "member_1673",
     "alsoAdmitted": [],
     "likes": 3,
-    "comments": []
+    "comments": [],
+    "universitySlug": "cju-kr"
   },
   {
     "id": "legacy-adm-1675",
@@ -293757,7 +293786,7 @@
     "alsoAdmitted": [
       "숙명여자대학교",
       "경북대학교",
-      "명지대학교(인문캠)",
+      "명지대학교",
       "충남대학교"
     ],
     "testScores": {
@@ -293916,7 +293945,7 @@
     "username": "member_1697",
     "alsoAdmitted": [
       "버지니아 대학교",
-      "Vanderbilt University"
+      "밴더빌트 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -293945,11 +293974,11 @@
     "source": "verified",
     "username": "member_1698",
     "alsoAdmitted": [
-      "UC Davis",
-      "George Washington Univ.",
-      "UC Santa Barbara",
+      "UC 데이비스",
+      "조지 워싱턴 대학교",
+      "UC 산타바바라",
       "UC 샌디에이고",
-      "UC Irvine"
+      "UC 어바인"
     ],
     "gpa": {
       "unweighted": "GPA: 3.93 UW, 4.23 W, 4.36 UC GPA\nAPs: 12 courses - Got mostly 5s on all the exams (English Lang,  Lit, US History, World History, Env Science, Psych, Comp Sci , Calc ab, Microecon, Macroecon, US Gov and Politics, Comp Gov and Politics), 1 dual enrollment"
@@ -293974,9 +294003,9 @@
     "source": "verified",
     "username": "member_1700",
     "alsoAdmitted": [
-      "UNC Chapel Hill",
-      "Rochester Inst of Tech",
-      "North Carolina State Univ",
+      "노스캐롤라이나 대학교 채플힐",
+      "로체스터 공과대학교",
+      "노스캐롤라이나 주립대학교",
       "퍼듀 대학교",
       "East Carolina University",
       "Hollins University"
@@ -293998,7 +294027,7 @@
   {
     "id": "legacy-adm-1701",
     "university": "대전대학교",
-    "universityEn": "대전대학교",
+    "universityEn": "Daejeon University",
     "major": "한의예과",
     "year": 2020,
     "admissionType": "교과",
@@ -294008,7 +294037,8 @@
     "username": "member_1701",
     "alsoAdmitted": [],
     "likes": 4,
-    "comments": []
+    "comments": [],
+    "universitySlug": "dju"
   },
   {
     "id": "legacy-adm-1704",
@@ -294023,11 +294053,11 @@
     "source": "verified",
     "username": "member_1704",
     "alsoAdmitted": [
-      "Case Western Reserve Univ",
-      "George Washington Univ.",
-      "Northeastern University",
-      "University of Maryland",
-      "George Mason University",
+      "케이스 웨스턴 리저브 대학교",
+      "조지 워싱턴 대학교",
+      "노스이스턴 대학교",
+      "메릴랜드 대학교 칼리지파크",
+      "조지 메이슨 대학교",
       "시카고 대학교"
     ],
     "testScores": {
@@ -294061,10 +294091,10 @@
       "서던캘리포니아 대학교 (USC)",
       "펜실베이니아 대학교 (UPenn)",
       "UCLA",
-      "UC Santa Cruz",
+      "UC 산타크루즈",
       "UC 샌디에이고",
       "UC 버클리",
-      "Northeastern University",
+      "노스이스턴 대학교",
       "조지아 공과대학교"
     ],
     "testScores": {
@@ -294121,8 +294151,8 @@
     "source": "verified",
     "username": "member_1707",
     "alsoAdmitted": [
-      "Auburn University",
-      "Emory University"
+      "오번 대학교",
+      "에모리 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -294217,8 +294247,8 @@
   },
   {
     "id": "legacy-adm-1711",
-    "university": "U of Michigan-Ann Arbor",
-    "universityEn": "U of Michigan-Ann Arbor",
+    "university": "미시간 대학교",
+    "universityEn": "University of Michigan",
     "major": "Sociology",
     "year": 2021,
     "admissionType": "Early Action",
@@ -294227,13 +294257,13 @@
     "source": "verified",
     "username": "member_1711",
     "alsoAdmitted": [
-      "UMass Amherst",
-      "Duke Kunshan University",
-      "University of Wisconsin",
+      "매사추세츠 대학교 애머스트",
+      "듀크 쿤산 대학교",
+      "위스콘신 대학교 매디슨",
       "와세다대학교",
       "워싱턴 대학교 (UW)",
       "UC 샌디에이고",
-      "UC Irvine"
+      "UC 어바인"
     ],
     "testScores": {
       "type": "성적",
@@ -294247,7 +294277,8 @@
     ],
     "review": "I'm Taiwanese from Taipei.\n\nI love Waseda, and it's my junior dream school and very very cost-friendly too, but I ended up choosing UMich because going there 1 yr is equivalent to going to Waseda for 4+ years...\n\nThe whole process was both wonderful and awful for me this year in particular, and I have to go through all the different kind of college applications (american, japanese, and chinese) an",
     "likes": 3,
-    "comments": []
+    "comments": [],
+    "universitySlug": "umich"
   },
   {
     "id": "legacy-adm-1712",
@@ -294263,7 +294294,7 @@
     "username": "member_1712",
     "alsoAdmitted": [
       "라이스 대학교",
-      "U of Texas at Austin",
+      "텍사스 대학교 오스틴",
       "Trinity University"
     ],
     "testScores": {
@@ -294532,7 +294563,7 @@
     "username": "member_1724",
     "alsoAdmitted": [
       "코넬 대학교",
-      "U of Texas at Austin"
+      "텍사스 대학교 오스틴"
     ],
     "testScores": {
       "type": "성적",
@@ -294582,7 +294613,7 @@
     "username": "member_1726",
     "alsoAdmitted": [
       "런던정경대 (LSE)",
-      "King’s College London",
+      "킹스 칼리지 런던",
       "에든버러 대학교"
     ],
     "testScores": {
@@ -294605,15 +294636,15 @@
     "source": "verified",
     "username": "member_1728",
     "alsoAdmitted": [
-      "Drexel University",
+      "드렉셀 대학교",
       "서던캘리포니아 대학교 (USC)",
-      "Savannah College of Art",
-      "Northeastern University",
-      "Rochester Inst of Tech",
-      "UC Irvine",
-      "University of Maryland",
-      "RPI",
-      "Carnegie Mellon Univ."
+      "사바나 예술 디자인 대학교",
+      "노스이스턴 대학교",
+      "로체스터 공과대학교",
+      "UC 어바인",
+      "메릴랜드 대학교 칼리지파크",
+      "렌셀러 폴리테크닉 인스티튜트",
+      "카네기멜론 대학교 (CMU)"
     ],
     "testScores": {
       "type": "성적",
@@ -294677,7 +294708,7 @@
   },
   {
     "id": "legacy-adm-1731",
-    "university": "Stony Brook University",
+    "university": "스토니브룩 대학교",
     "universityEn": "Stony Brook University",
     "major": "ComputerScience",
     "year": 2020,
@@ -294699,7 +294730,8 @@
     ],
     "review": "문상",
     "likes": 4,
-    "comments": []
+    "comments": [],
+    "universitySlug": "stony-brook"
   },
   {
     "id": "legacy-adm-1735",
@@ -294748,12 +294780,12 @@
       "펜실베이니아 대학교 (UPenn)",
       "듀크 대학교",
       "버지니아 대학교",
-      "Emory University",
-      "American University",
-      "University of Miami",
-      "Boston College",
-      "George Washington Univ.",
-      "University of Florida"
+      "에모리 대학교",
+      "아메리칸 대학교",
+      "마이애미 대학교",
+      "보스턴 칼리지",
+      "조지 워싱턴 대학교",
+      "플로리다 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -294819,14 +294851,14 @@
     "username": "member_1743",
     "alsoAdmitted": [
       "UC 버클리",
-      "Carnegie Mellon Univ."
+      "카네기멜론 대학교 (CMU)"
     ],
     "likes": 8,
     "comments": []
   },
   {
     "id": "legacy-adm-1747",
-    "university": "University of Vermont",
+    "university": "버몬트 대학교",
     "universityEn": "University of Vermont",
     "major": "Undecided",
     "year": 2021,
@@ -294837,9 +294869,9 @@
     "username": "member_1747",
     "alsoAdmitted": [
       "하버드 대학교",
-      "Wake Forest University",
-      "UNC Chapel Hill",
-      "George Washington Univ.",
+      "웨이크 포레스트 대학교",
+      "노스캐롤라이나 대학교 채플힐",
+      "조지 워싱턴 대학교",
       "University of Colorado"
     ],
     "testScores": {
@@ -294854,7 +294886,8 @@
     ],
     "review": "I had a weird high school experience especially with moving and then directly being hit by Covid. I moved to a new part of the US from Costa Rica the summer before my junior year. I didn't really realize the effects until after I had applied, so I am assuming that many colleges assumed that my lack of extracurriculars the last two years was just because I moved and got lazy.\n\nLike many people, I w",
     "likes": 3,
-    "comments": []
+    "comments": [],
+    "universitySlug": "uvm"
   },
   {
     "id": "legacy-adm-1748",
@@ -294869,10 +294902,10 @@
     "source": "verified",
     "username": "member_1748",
     "alsoAdmitted": [
-      "Cal Poly SLO",
+      "칼폴리 샌루이스오비스포",
       "UC 버클리",
-      "Barnard College",
-      "Wellesley College"
+      "바너드 칼리지",
+      "웰즐리 칼리지"
     ],
     "testScores": {
       "type": "성적",
@@ -294890,7 +294923,7 @@
   },
   {
     "id": "legacy-adm-1749",
-    "university": "Sciences Po",
+    "university": "시앙스포 (파리정치대학)",
     "universityEn": "Sciences Po",
     "major": "International Relations",
     "year": 2019,
@@ -294902,7 +294935,7 @@
     "alsoAdmitted": [
       "Trinity University",
       "University of Denver",
-      "George Mason University"
+      "조지 메이슨 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -294916,7 +294949,8 @@
     ],
     "review": "The outright Georgetown RD rejection was hugely surprising considered both my father and I are alumni, and we both volunteered for the school as alumni interviewers in the past. They probably did us a favor with the rejection, however, because there was no way we could afford to send him there. His final four were Sciences Po, Seton Hall’s School of Diplomacy (a hidden gem IMO that treats prospect",
     "likes": 5,
-    "comments": []
+    "comments": [],
+    "universitySlug": "sciences-po"
   },
   {
     "id": "legacy-adm-1750",
@@ -294931,7 +294965,7 @@
     "source": "verified",
     "username": "member_1750",
     "alsoAdmitted": [
-      "UC Davis",
+      "UC 데이비스",
       "서던캘리포니아 대학교 (USC)",
       "UC 버클리"
     ],
@@ -294975,7 +295009,7 @@
   {
     "id": "legacy-adm-1752",
     "university": "삼육대학교",
-    "universityEn": "삼육대학교",
+    "universityEn": "Sahmyook University",
     "major": "항공관광외국어학부",
     "year": 2021,
     "admissionType": "학교생활우수자",
@@ -294997,7 +295031,8 @@
       "일반고"
     ],
     "likes": 5,
-    "comments": []
+    "comments": [],
+    "universitySlug": "syu"
   },
   {
     "id": "legacy-adm-1753",
@@ -295012,7 +295047,7 @@
     "source": "verified",
     "username": "member_1753",
     "alsoAdmitted": [
-      "Texas A&M University",
+      "텍사스 A&M 대학교",
       "코넬 대학교"
     ],
     "testScores": {
@@ -295237,9 +295272,9 @@
     "username": "member_1761",
     "alsoAdmitted": [
       "존스홉킨스 대학교",
-      "Northeastern University",
-      "U of Michigan-Ann Arbor",
-      "University of Florida"
+      "노스이스턴 대학교",
+      "미시간 대학교",
+      "플로리다 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -295297,7 +295332,7 @@
     "alsoAdmitted": [
       "성신여자대학교",
       "인하대학교",
-      "상명대학교(서울캠)"
+      "상명대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -295610,16 +295645,16 @@
     "source": "verified",
     "username": "member_1777",
     "alsoAdmitted": [
-      "RPI",
+      "렌셀러 폴리테크닉 인스티튜트",
       "조지아 공과대학교",
-      "Emory University",
+      "에모리 대학교",
       "스탠포드 대학교",
       "UCLA",
       "듀크 대학교",
       "UC 버클리",
       "존스홉킨스 대학교",
-      "Vanderbilt University",
-      "Amherst College"
+      "밴더빌트 대학교",
+      "애머스트 칼리지"
     ],
     "testScores": {
       "type": "성적",
@@ -295638,7 +295673,7 @@
   {
     "id": "legacy-adm-1778",
     "university": "부산교육대학교",
-    "universityEn": "부산교육대학교",
+    "universityEn": "Busan National University of Education",
     "major": "초등교육과",
     "year": 2021,
     "admissionType": "지역인재",
@@ -295659,11 +295694,12 @@
     },
     "review": "성적 때문에 합격한 것 같아요. 임원 및 동아리 활동도 도움이 되었습니다. 벼락치기 및 모조리 외우는 공부법이 도움이 되었어요 ~ 화이팅 !",
     "likes": 6,
-    "comments": []
+    "comments": [],
+    "universitySlug": "bnue"
   },
   {
     "id": "legacy-adm-1779",
-    "university": "Vanderbilt University",
+    "university": "밴더빌트 대학교",
     "universityEn": "Vanderbilt University",
     "major": "Civil Engineering",
     "year": 2021,
@@ -295674,10 +295710,10 @@
     "username": "member_1779",
     "alsoAdmitted": [
       "Loyola University Chicago",
-      "WashU in St Louis",
-      "Northeastern University",
-      "Bowdoin College",
-      "Wake Forest University",
+      "워싱턴 대학교 세인트루이스",
+      "노스이스턴 대학교",
+      "보든 칼리지",
+      "웨이크 포레스트 대학교",
       "UC 버클리",
       "조지아 공과대학교",
       "UC 샌디에이고",
@@ -295697,7 +295733,8 @@
     ],
     "review": "pomona and columbia both mentioned specifically my advocacy work w the feminism club and my environmental research.\n\ni applied for a lot of school merit scholarships since my family would receive no financial aid so that means i started writing/applying pretty early\n\ni sent a classical voice portfolio to stanford, good thing i didn't send it any where else\n\naccording to my spreadsheet i wrote 73 e",
     "likes": 6,
-    "comments": []
+    "comments": [],
+    "universitySlug": "vanderbilt"
   },
   {
     "id": "legacy-adm-1780",
@@ -295713,9 +295750,9 @@
     "username": "member_1780",
     "alsoAdmitted": [
       "존스홉킨스 대학교",
-      "Northeastern University",
-      "U of Michigan-Ann Arbor",
-      "University of Florida"
+      "노스이스턴 대학교",
+      "미시간 대학교",
+      "플로리다 대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -295892,7 +295929,7 @@
   {
     "id": "legacy-adm-1789",
     "university": "우송대학교",
-    "universityEn": "우송대학교",
+    "universityEn": "Woosong University",
     "major": "철도전기시스템학과",
     "year": 2018,
     "admissionType": "일반",
@@ -295902,7 +295939,8 @@
     "username": "member_1789",
     "alsoAdmitted": [],
     "likes": 9,
-    "comments": []
+    "comments": [],
+    "universitySlug": "wsu-kr"
   },
   {
     "id": "legacy-adm-1790",
@@ -295987,7 +296025,7 @@
     "username": "member_1794",
     "alsoAdmitted": [
       "우송대학교",
-      "강릉원주대학교"
+      "국립강릉원주대학교"
     ],
     "gpa": {
       "unweighted": "4점대"
@@ -296023,8 +296061,8 @@
   },
   {
     "id": "legacy-adm-1796",
-    "university": "공주교대",
-    "universityEn": "공주교대",
+    "university": "공주교육대학교",
+    "universityEn": "Gongju National University of Education",
     "major": "초등교육과",
     "year": 2021,
     "admissionType": "정시",
@@ -296033,14 +296071,15 @@
     "source": "verified",
     "username": "member_1796",
     "alsoAdmitted": [
-      "상명대학교(서울캠)"
+      "상명대학교"
     ],
     "testScores": {
       "type": "성적",
       "score": "국/수/영/정법/사문-2/1/1/2/2 평백 92"
     },
     "likes": 2,
-    "comments": []
+    "comments": [],
+    "universitySlug": "gongju-nue"
   },
   {
     "id": "legacy-adm-1797",
@@ -296249,8 +296288,8 @@
   },
   {
     "id": "legacy-adm-1805",
-    "university": "강릉원주대학교",
-    "universityEn": "강릉원주대학교",
+    "university": "국립강릉원주대학교",
+    "universityEn": "Gangneung-Wonju National University",
     "major": "치의예과",
     "year": 2021,
     "admissionType": "해람인재",
@@ -296276,12 +296315,13 @@
     ],
     "review": "수시 아무도 모릅니다. 정시 자신 있으면 최저 빡센곳 노리고 상향지원 하세요. 본인 성적보다 더 높은 곳을 갈 수 있다는 것이 정시와 비교한 수시의 가장 큰 메리트입니다. 하지만 생기부의 퀄리티가 꼭 뒷받침되어야 합니다.\n또한 경쟁률은 숫자에 불과합니다. 제가 썼던 곳 중 가장 경쟁률이 높았던 곳이 지금 치대였고, 제일 낮았던 곳이 카이스트였는데 광탈했습니다. 경쟁률보다는 어떤 사람들이 지원했는가가 훨씬 중요하기 때문에 여기에 크게 연연하지 않았으면 좋겠어요.\n수험생활 한번에 끝낸다고 생각하고, 수시든 정시든 고등학교 3년간 가능한 모든 열정을 쏟아 부으시길 바래요!",
     "likes": 4,
-    "comments": []
+    "comments": [],
+    "universitySlug": "gwnu"
   },
   {
     "id": "legacy-adm-1806",
     "university": "강남대학교",
-    "universityEn": "강남대학교",
+    "universityEn": "Kangnam University",
     "major": "사회복지학부",
     "year": 2021,
     "admissionType": "학생부종합",
@@ -296301,7 +296341,8 @@
       "생기부19장/ 정규 봉사 동아리 회장2년/ 사회복지 관련 자율 동아리 2년 활동/봉사시간 대략 140시간(한 곳에서 꾸준히)/상장 19장/도서70권"
     ],
     "likes": 5,
-    "comments": []
+    "comments": [],
+    "universitySlug": "kangnam-u"
   },
   {
     "id": "legacy-adm-1807",
@@ -296733,7 +296774,7 @@
     "source": "verified",
     "username": "member_1825",
     "alsoAdmitted": [
-      "명지대학교(인문캠)",
+      "명지대학교",
       "전북대학교"
     ],
     "testScores": {
@@ -296763,7 +296804,7 @@
     "source": "verified",
     "username": "member_1826",
     "alsoAdmitted": [
-      "명지대학교(인문캠)",
+      "명지대학교",
       "가천대학교"
     ],
     "gpa": {
@@ -296789,7 +296830,7 @@
     "source": "verified",
     "username": "member_1827",
     "alsoAdmitted": [
-      "명지대학교(인문캠)",
+      "명지대학교",
       "가톨릭대학교",
       "경기대학교"
     ],
@@ -296990,8 +297031,8 @@
   },
   {
     "id": "legacy-adm-1839",
-    "university": "공주교대",
-    "universityEn": "공주교대",
+    "university": "공주교육대학교",
+    "universityEn": "Gongju National University of Education",
     "major": "초등교육과",
     "year": 2021,
     "admissionType": "나군 정시",
@@ -297000,7 +297041,7 @@
     "source": "verified",
     "username": "member_1839",
     "alsoAdmitted": [
-      "상명대학교(서울캠)"
+      "상명대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -297008,7 +297049,8 @@
     },
     "review": "최종 지원시 진학사 칸수 및 배치표는 오래전이라 기억이 잘 나지는 않지만, 교원대는 상향이였고 공주교대는 적정~안정, 상명대는 하향이였습니당.\n(저는 재수생이어서 무조건 안정을 추구하기도 했고 교대를 너무 가고 싶어서 고민 끝에 정시 원서 3장을 이런 식으로 썼습니다!) 저는 현역때 수능성적이 43223이였는데요 결국 원하는 대학에 실패하여 쌩재수를 선택했습니다. ㅠㅠ 심하게 뒷북이긴 하지만 수능이 백일도 안남은 이 시점에서 수험생 분들께 힘이 되었으면 하는 마음에 한번 합격 수기를 올려봅니당,, 늦지 않았으니까 끝까지 힘내셨으면 좋겠어요!!! 저도 엄청 멘탈 약하고 잘 흔들리는데 그래도 마지막 백일 남았을때 바짝해서 현역 때에 비해 성적 많이 올렸습니다 ㅎㅎ",
     "likes": 2,
-    "comments": []
+    "comments": [],
+    "universitySlug": "gongju-nue"
   },
   {
     "id": "legacy-adm-1840",
@@ -297294,7 +297336,7 @@
     "username": "member_1854",
     "alsoAdmitted": [
       "한양대학교",
-      "명지대학교(자연캠)"
+      "명지대학교"
     ],
     "testScores": {
       "type": "성적",
@@ -297610,7 +297652,7 @@
   {
     "id": "legacy-adm-1868",
     "university": "서원대학교",
-    "universityEn": "서원대학교",
+    "universityEn": "Seowon University",
     "major": "사회교육과",
     "year": 2022,
     "admissionType": "일반학생전형",
@@ -297631,11 +297673,12 @@
     ],
     "review": "서원대가 사범대쪽을 많이 밀어주며 내 성적대에 추합 결과가 있었기에 이 학교를 선택했음",
     "likes": 3,
-    "comments": []
+    "comments": [],
+    "universitySlug": "seowon"
   },
   {
     "id": "legacy-adm-1869",
-    "university": "University of Notre Dame",
+    "university": "노트르담 대학교",
     "universityEn": "University of Notre Dame",
     "major": "Law School",
     "year": 2021,
@@ -297653,7 +297696,8 @@
       "unweighted": "(Korean Undergrad) 4.15/4.3"
     },
     "likes": 6,
-    "comments": []
+    "comments": [],
+    "universitySlug": "notre-dame"
   },
   {
     "id": "legacy-adm-1870",
@@ -297826,7 +297870,7 @@
   },
   {
     "id": "legacy-adm-1878",
-    "university": "Emory University",
+    "university": "에모리 대학교",
     "universityEn": "Emory University",
     "major": "Applied Math",
     "year": 2022,
@@ -297848,7 +297892,8 @@
     ],
     "review": "happy to get accepted",
     "likes": 3,
-    "comments": []
+    "comments": [],
+    "universitySlug": "emory"
   },
   {
     "id": "legacy-adm-1879",

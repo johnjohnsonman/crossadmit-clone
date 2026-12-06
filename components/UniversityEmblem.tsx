@@ -63,7 +63,7 @@ export default function UniversityEmblem({
           alt={`${shortName} official logo`}
           onError={() => setImgFailed(true)}
           className="max-w-full max-h-full w-auto h-auto object-contain"
-          loading="lazy"
+          decoding="async"
         />
       </div>
     );

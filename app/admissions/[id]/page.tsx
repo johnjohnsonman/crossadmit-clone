@@ -50,11 +50,16 @@ function buildUniLookup(unis: UniversityProfile[]) {
     byName.set(u.name.ko.toLowerCase(), u);
     byName.set(u.name.en.toLowerCase(), u);
     byName.set(u.shortName.toLowerCase(), u);
+    // Also index campus-suffix stripped Korean names ("연세대학교(서울캠)" -> "연세대학교")
+    const stripped = u.name.ko.replace(/\([^)]*캠\)$/, "").trim().toLowerCase();
+    if (stripped && !byName.has(stripped)) {
+      byName.set(stripped, u);
+    }
   }
   const find = (key?: string) => {
     if (!key) return undefined;
-    const k = key.trim().toLowerCase();
-    return bySlug.get(k) || byName.get(k);
+    const k = key.trim().replace(/’/g, "'").toLowerCase();
+    return bySlug.get(k) || byName.get(k) || byName.get(k.replace(/\([^)]*캠\)$/, "").trim());
   };
   return { bySlug, byName, find };
 }
