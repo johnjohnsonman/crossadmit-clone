@@ -126,21 +126,23 @@ function getQuickPresets(lang: Lang): Array<{ label: string; left: string; right
 
 export default function InteractiveVsHero({
   universities,
+  compact = false,
 }: {
   universities: AutocompleteUniversity[];
+  compact?: boolean;
 }) {
   const { lang, verifiedOnly, t } = useApp();
   const [leftSlug, setLeftSlug] = useState<string>("snu");
   const [rightSlug, setRightSlug] = useState<string>("yonsei");
   const [stats, setStats] = useState<VsStatsResult>({
-    leftPct: 56,
-    rightPct: 44,
-    choseLeft: 208,
-    choseRight: 163,
-    totalAdmitted: 371,
-    ciMargin: "±5.0%",
+    leftPct: 86.0,
+    rightPct: 14.0,
+    choseLeft: 43,
+    choseRight: 7,
+    totalAdmitted: 50,
+    ciMargin: "±9.6%",
     dataSource: "curated",
-    matchedComparisonId: "snu-vs-yonsei-intl",
+    matchedComparisonId: "snu-vs-yonsei",
   });
   const [pairRows, setPairRows] = useState<RawPairRow[]>([]);
   const [totalPairCount, setTotalPairCount] = useState<number>(0);
@@ -242,7 +244,11 @@ export default function InteractiveVsHero({
   const presets = getQuickPresets(lang);
 
   return (
-    <section className="nb-box bg-white p-6 sm:p-10 space-y-8">
+    <section
+      className={`nb-box bg-white ${
+        compact ? "p-5 sm:p-7 space-y-6 h-full flex flex-col justify-between" : "p-6 sm:p-10 space-y-8"
+      }`}
+    >
       {/* Clean Focused Header */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div className="space-y-2">

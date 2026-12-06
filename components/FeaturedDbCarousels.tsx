@@ -1,0 +1,644 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
+import { useApp } from "./AppContext";
+import { formatUniversityName } from "@/lib/i18n";
+import UniversityEmblem from "./UniversityEmblem";
+import type { LiveWireRecord } from "@/app/api/livewire/route";
+
+export type FeaturedTheme =
+  | "all"
+  | "snu_med"
+  | "twist_rej"
+  | "multi4"
+  | "scholarship"
+  | "kr_regional";
+
+const REGIONAL_KR_SLUGS = new Set([
+  "pnu",
+  "knu",
+  "jnu",
+  "cnu-daejeon",
+  "jbnu",
+  "cbnu",
+  "gnu",
+  "kangwon",
+  "jejunu",
+  "pknu",
+  "yu",
+  "kmu",
+  "donga",
+  "chosun",
+  "wku",
+  "ulsan-med",
+  "hallym",
+  "sch",
+  "inje",
+  "handong",
+  "koreatech",
+  "changwon-u",
+  "snue",
+  "ginue",
+  "knue",
+]);
+
+function shuffleArray<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function isSnuVsMed(r: LiveWireRecord): boolean {
+  const hasSnu =
+    r.registeredSlug === "snu" ||
+    r.alsoAdmitted.some((a) => a.slug === "snu");
+  if (!hasSnu) return false;
+  const hay = `${r.major} ${r.review || ""}`.replace(
+    /한의예과?|한의학과?|한의대|치의예과?|치의학과?|수의예과?|수의학과?/g,
+    " "
+  );
+  return /(?<![한치수])(?:의예|의대|의학과)/.test(hay);
+}
+
+function isHighSpecTwist(r: LiveWireRecord): boolean {
+  const hasRej = (r.rejectedSchools?.length || 0) >= 2 || r.status === "불합격";
+  if (!hasRej) return false;
+  const hasHighSpec =
+    /3\.9|4\.0|내신\s*1\.[0-4]/.test(r.gpa || "") ||
+    /15[2-9]\d|1600|\b3[456]\b|9[89]\./.test(r.testScore || "");
+  return hasHighSpec && (r.review?.length || 0) >= 90;
+}
+
+function isKrRegional(r: LiveWireRecord): boolean {
+  return (
+    r.registeredRegion === "KR" &&
+    Boolean(r.registeredSlug && REGIONAL_KR_SLUGS.has(r.registeredSlug))
+  );
+}
+
+function getEditorialLabel(r: LiveWireRecord, isKo: boolean): string {
+  if (isSnuVsMed(r)) return isKo ? "의대 vs 서울대" : "SNU vs Medical";
+  if (r.status === "불합격") return isKo ? "고스펙 불합격 사례" : "Rejection Case";
+  if (isHighSpecTwist(r)) return isKo ? "합격·불합격 반전" : "Split Decision";
+  if (r.scholarship) return isKo ? "장학금 선택" : "Scholarship Pick";
+  if (r.offerCount >= 4) return isKo ? `${r.offerCount}개교 복수합격` : `${r.offerCount} Offers`;
+  if (isKrRegional(r)) return isKo ? "지역거점·지방대" : "Regional Choice";
+  return isKo ? "복수합격 선택" : "Cross-Admit";
+}
+
+function buildSpotlightDeck(records: LiveWireRecord[]): LiveWireRecord[] {
+  if (records.length === 0) return [];
+  const rich = records.filter((r) => (r.review?.length || 0) >= 85);
+  const snuMed = shuffleArray(rich.filter(isSnuVsMed)).slice(0, 4);
+  const twists = shuffleArray(rich.filter((r) => !isSnuVsMed(r) && isHighSpecTwist(r))).slice(0, 4);
+  const multi = shuffleArray(rich.filter((r) => r.offerCount >= 3 && Boolean(r.gpa || r.testScore))).slice(0, 4);
+  const regional = shuffleArray(rich.filter((r) => isKrRegional(r) && r.offerCount >= 2)).slice(0, 3);
+  const scholar = shuffleArray(rich.filter((r) => Boolean(r.scholarship) && r.offerCount >= 2)).slice(0, 3);
+
+  const seen = new Set<string>();
+  const combined: LiveWireRecord[] = [];
+  const buckets = [snuMed, twists, multi, regional, scholar];
+  for (let round = 0; round < 4; round++) {
+    for (const b of buckets) {
+      const item = b[round];
+      if (item && !seen.has(item.id)) {
+        seen.add(item.id);
+        combined.push(item);
+      }
+    }
+  }
+  return combined.slice(0, 16);
+}
+
+function formatSpecLine(r: LiveWireRecord): string {
+  const parts: string[] = [];
+  if (r.gpa) parts.push(r.gpa.startsWith("내신") ? r.gpa : `GPA ${r.gpa}`);
+  if (r.testScore) parts.push(r.testScore);
+  if (r.scholarship) parts.push(r.scholarship);
+  return parts.slice(0, 2).join(" · ");
+}
+
+/**
+ * 1. Top-Right Hero Side Carousel (rotates horizontally, pauses on hover, zero visual clutter)
+ */
+export function FeaturedHeroCarousel({
+  records,
+  loading,
+}: {
+  records: LiveWireRecord[];
+  loading: boolean;
+}) {
+  const { lang } = useApp();
+  const isKo = lang === "ko";
+
+  const [deck, setDeck] = useState<LiveWireRecord[]>([]);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (records.length > 0 && deck.length === 0) {
+      setDeck(buildSpotlightDeck(records));
+      setIndex(0);
+    }
+  }, [records, deck.length]);
+
+  useEffect(() => {
+    if (paused || deck.length <= 1) return;
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % deck.length);
+    }, 6800);
+    return () => clearInterval(timer);
+  }, [paused, deck.length]);
+
+  const handleReshuffle = () => {
+    setDeck(buildSpotlightDeck(records));
+    setIndex(0);
+  };
+
+  const handlePrev = () => {
+    if (deck.length === 0) return;
+    setIndex((prev) => (prev - 1 + deck.length) % deck.length);
+  };
+
+  const handleNext = () => {
+    if (deck.length === 0) return;
+    setIndex((prev) => (prev + 1) % deck.length);
+  };
+
+  if (loading || deck.length === 0) {
+    return (
+      <aside className="nb-box bg-white p-6 flex flex-col justify-between min-h-[380px]">
+        <div className="space-y-3 animate-pulse">
+          <div className="h-3 w-28 bg-stone-200 rounded" />
+          <div className="h-6 w-48 bg-stone-200 rounded" />
+          <div className="h-24 w-full bg-stone-100 rounded-xl" />
+          <div className="h-20 w-full bg-stone-100 rounded-xl" />
+        </div>
+        <div className="text-xs font-semibold text-stone-400">
+          {isKo ? "실제 입시 기록을 불러오는 중입니다." : "Loading featured applicant records..."}
+        </div>
+      </aside>
+    );
+  }
+
+  return (
+    <aside
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="nb-box bg-white flex flex-col justify-between overflow-hidden"
+    >
+      {/* Top hairline header + controls */}
+      <div className="px-5 py-3.5 border-b border-stone-200 flex items-center justify-between gap-2 bg-[#FAFAF9]">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="text-[11px] font-black tracking-wider uppercase text-[#111111]">
+            {isKo ? "FEATURED 기록" : "FEATURED RECORD"}
+          </span>
+          <span className="text-[11px] font-bold text-stone-400 tabular">
+            {String(index + 1).padStart(2, "0")} / {String(deck.length).padStart(2, "0")}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={handleReshuffle}
+            title={isKo ? "랜덤 새로뽑기" : "Shuffle"}
+            className="rounded-md border border-stone-200 hover:border-[#18181B] bg-white p-1.5 text-stone-600 hover:text-[#111111] cursor-pointer transition"
+          >
+            <Shuffle className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous featured record"
+            className="rounded-md border border-stone-200 hover:border-[#18181B] bg-white p-1.5 text-stone-600 hover:text-[#111111] cursor-pointer transition"
+          >
+            <ChevronLeft className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next featured record"
+            className="rounded-md border border-stone-200 hover:border-[#18181B] bg-white p-1.5 text-stone-600 hover:text-[#111111] cursor-pointer transition"
+          >
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Horizontal sliding viewport */}
+      <div className="overflow-hidden flex-1 flex flex-col">
+        <div
+          className="flex transition-transform duration-500 ease-out flex-1"
+          style={{ transform: `translateX(-${index * 100}%)` }}
+        >
+          {deck.map((r) => {
+            const schoolName = r.registeredNameLocalized
+              ? formatUniversityName(r.registeredNameLocalized, lang, r.registeredRegion)
+              : r.registeredUniversity;
+            const specLine = formatSpecLine(r);
+            const label = getEditorialLabel(r, isKo);
+            const statusText =
+              r.status === "불합격"
+                ? isKo
+                  ? "불합격"
+                  : "Rejected"
+                : r.status === "대기"
+                ? isKo
+                  ? "대기"
+                  : "Waitlisted"
+                : r.status === "등록"
+                ? isKo
+                  ? "최종 등록"
+                  : "Enrolled"
+                : isKo
+                ? "합격"
+                : "Admitted";
+
+            return (
+              <div
+                key={r.id}
+                className="w-full shrink-0 p-5 sm:p-6 flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-4">
+                  {/* Clean editorial kicker */}
+                  <div className="flex items-center justify-between text-[11px] font-bold text-stone-500">
+                    <span className="text-[#111111] border-b-2 border-[#FDE047] pb-0.5 font-black">
+                      {label}
+                    </span>
+                    <span className="tabular">
+                      {r.year} · {r.admissionType}
+                    </span>
+                  </div>
+
+                  {/* Primary School + Major */}
+                  <div className="flex items-center gap-3">
+                    <UniversityEmblem
+                      shortName={r.registeredShort}
+                      color={r.registeredColor}
+                      logoUrl={r.registeredLogoUrl}
+                      countryCode={r.registeredCountryCode}
+                      size="md"
+                    />
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`text-[10px] font-black px-1.5 py-0.5 rounded ${
+                            r.status === "불합격"
+                              ? "bg-rose-50 text-rose-700 border border-rose-200"
+                              : "bg-stone-100 text-[#111111] border border-stone-200"
+                          }`}
+                        >
+                          {statusText}
+                        </span>
+                      </div>
+                      <h3 className="text-base sm:text-lg font-black tracking-tight text-[#111111] truncate mt-0.5">
+                        {schoolName}
+                      </h3>
+                      <p className="text-xs font-semibold text-stone-500 truncate">{r.major}</p>
+                    </div>
+                  </div>
+
+                  {/* Specs */}
+                  {specLine && (
+                    <div className="text-xs font-bold text-stone-700 bg-[#FAFAF9] border border-stone-200 rounded-lg px-3 py-2 tabular truncate">
+                      {specLine}
+                    </div>
+                  )}
+
+                  {/* Declined & Rejected compact rows */}
+                  {(r.alsoAdmitted.length > 0 || (r.rejectedSchools?.length || 0) > 0) && (
+                    <div className="space-y-1.5 text-[11px]">
+                      {r.alsoAdmitted.length > 0 && (
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-bold text-stone-400 shrink-0 w-12">
+                            {isKo ? "동시합격" : "Admitted"}
+                          </span>
+                          <span className="font-bold text-stone-800 truncate">
+                            {r.alsoAdmitted
+                              .slice(0, 3)
+                              .map((a) => a.shortName)
+                              .join(", ")}
+                            {r.alsoAdmitted.length > 3 ? ` +${r.alsoAdmitted.length - 3}` : ""}
+                          </span>
+                        </div>
+                      )}
+                      {(r.rejectedSchools?.length || 0) > 0 && (
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-bold text-rose-500/80 shrink-0 w-12">
+                            {isKo ? "불합격" : "Rejected"}
+                          </span>
+                          <span className="font-semibold text-stone-600 truncate">
+                            {r.rejectedSchools
+                              .slice(0, 3)
+                              .map((j) => j.shortName)
+                              .join(", ")}
+                            {r.rejectedSchools.length > 3
+                              ? ` +${r.rejectedSchools.length - 3}`
+                              : ""}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Real applicant quote */}
+                  {r.review && (
+                    <blockquote className="border-l-2 border-stone-300 pl-3 text-xs sm:text-[13px] text-stone-700 leading-relaxed line-clamp-5">
+                      {r.review}
+                    </blockquote>
+                  )}
+                </div>
+
+                {/* Clean footer links */}
+                <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-2 text-xs">
+                  <Link
+                    href={r.detailHref}
+                    className="font-black text-[#111111] hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>{isKo ? "전체 기록 보기" : "Read full record"}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href={
+                      r.registeredSlug
+                        ? `/match?school=${encodeURIComponent(r.registeredSlug)}`
+                        : "/match"
+                    }
+                    className="font-semibold text-stone-500 hover:text-[#111111] transition"
+                  >
+                    {isKo ? "유사 스펙 매칭" : "Match stats"}
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Minimal dot indicators */}
+      <div className="px-5 py-2.5 border-t border-stone-100 flex items-center justify-between bg-[#FAFAF9]">
+        <div className="flex items-center gap-1">
+          {deck.slice(0, 10).map((item, i) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Slide ${i + 1}`}
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                index % 10 === i ? "w-5 bg-[#18181B]" : "w-1.5 bg-stone-300 hover:bg-stone-400"
+              }`}
+            />
+          ))}
+        </div>
+        <span className="text-[10px] font-semibold text-stone-400">
+          {paused
+            ? isKo
+              ? "일시정지"
+              : "Paused"
+            : isKo
+            ? "자동 전환"
+            : "Auto"}
+        </span>
+      </div>
+    </aside>
+  );
+}
+
+/**
+ * 2. Lower Editorial Horizontal Carousel Shelf ("Featured DB")
+ * Calm horizontal scroll with manual arrows + theme tabs + random shuffle (zero jitter)
+ */
+export function FeaturedDbShelf({
+  records,
+  totalCount,
+}: {
+  records: LiveWireRecord[];
+  totalCount: number;
+}) {
+  const { lang } = useApp();
+  const isKo = lang === "ko";
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+
+  const [theme, setTheme] = useState<FeaturedTheme>("all");
+  const [shuffleSeed, setShuffleSeed] = useState(0);
+
+  const tabs: Array<{ key: FeaturedTheme; label: string }> = isKo
+    ? [
+        { key: "all", label: "전체 추천" },
+        { key: "snu_med", label: "의대 vs 서울대" },
+        { key: "twist_rej", label: "불합격 포함 사례" },
+        { key: "multi4", label: "복수합격 4+" },
+        { key: "scholarship", label: "장학금 선택" },
+        { key: "kr_regional", label: "지역거점·지방대" },
+      ]
+    : [
+        { key: "all", label: "Editor's Picks" },
+        { key: "snu_med", label: "SNU vs Med" },
+        { key: "twist_rej", label: "With Rejections" },
+        { key: "multi4", label: "4+ Offers" },
+        { key: "scholarship", label: "Scholarships" },
+        { key: "kr_regional", label: "Korea Regional" },
+      ];
+
+  const items = useMemo(() => {
+    void shuffleSeed;
+    if (records.length === 0) return [];
+    const rich = records.filter((r) => (r.review?.length || 0) >= 60);
+    let pool: LiveWireRecord[] = [];
+
+    if (theme === "all") {
+      pool = buildSpotlightDeck(records);
+    } else if (theme === "snu_med") {
+      pool = shuffleArray(rich.filter(isSnuVsMed));
+    } else if (theme === "twist_rej") {
+      pool = shuffleArray(rich.filter(isHighSpecTwist));
+    } else if (theme === "multi4") {
+      pool = shuffleArray(rich.filter((r) => r.offerCount >= 4));
+    } else if (theme === "scholarship") {
+      pool = shuffleArray(rich.filter((r) => Boolean(r.scholarship)));
+    } else if (theme === "kr_regional") {
+      pool = shuffleArray(rich.filter(isKrRegional));
+    }
+
+    return pool.slice(0, 12);
+  }, [records, theme, shuffleSeed]);
+
+  const scrollByCards = (dir: -1 | 1) => {
+    if (!scrollerRef.current) return;
+    scrollerRef.current.scrollBy({ left: dir * 380, behavior: "smooth" });
+  };
+
+  if (records.length === 0) return null;
+
+  return (
+    <section className="space-y-4">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <span className="text-[11px] font-black text-stone-500 uppercase tracking-wider">
+            FEATURED ADMISSIONS ARCHIVE · {totalCount.toLocaleString()} RECORDS
+          </span>
+          <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#111111]">
+            {isKo ? "주목할 만한 실제 합격·불합격 기록" : "Featured Applicant Decisions"}
+          </h2>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setShuffleSeed((s) => s + 1)}
+            className="rounded-lg border border-stone-300 hover:border-[#18181B] bg-white px-3 py-1.5 text-xs font-bold text-stone-700 hover:text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition"
+          >
+            <Shuffle className="w-3.5 h-3.5" />
+            <span>{isKo ? "랜덤 섞기" : "Shuffle"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCards(-1)}
+            aria-label="Scroll left"
+            className="rounded-lg border border-stone-300 hover:border-[#18181B] bg-white p-1.5 text-stone-700 hover:text-[#111111] cursor-pointer transition"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCards(1)}
+            aria-label="Scroll right"
+            className="rounded-lg border border-stone-300 hover:border-[#18181B] bg-white p-1.5 text-stone-700 hover:text-[#111111] cursor-pointer transition"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Minimal text-only theme tabs */}
+      <div className="flex flex-wrap items-center gap-1.5">
+        {tabs.map((tab) => {
+          const active = theme === tab.key;
+          return (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => {
+                setTheme(tab.key);
+                scrollerRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+              }}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold border cursor-pointer transition ${
+                active
+                  ? "bg-[#18181B] text-[#FDE047] border-[#18181B] font-black"
+                  : "bg-white text-stone-600 border-stone-200 hover:border-stone-400 hover:text-[#111111]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Horizontal card shelf */}
+      <div
+        ref={scrollerRef}
+        className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth"
+      >
+        {items.map((r) => {
+          const schoolName = r.registeredNameLocalized
+            ? formatUniversityName(r.registeredNameLocalized, lang, r.registeredRegion)
+            : r.registeredUniversity;
+          const specLine = formatSpecLine(r);
+
+          return (
+            <Link
+              key={r.id}
+              href={r.detailHref}
+              className="snap-start w-[310px] sm:w-[355px] shrink-0 rounded-xl border border-stone-200 hover:border-[#18181B] bg-white p-5 flex flex-col justify-between gap-3.5 transition group"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between text-[11px] font-bold text-stone-400">
+                  <span className="text-stone-700 font-black">
+                    {getEditorialLabel(r, isKo)}
+                  </span>
+                  <span className="tabular">
+                    {r.year} · {r.registeredCountryCode}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <UniversityEmblem
+                    shortName={r.registeredShort}
+                    color={r.registeredColor}
+                    logoUrl={r.registeredLogoUrl}
+                    countryCode={r.registeredCountryCode}
+                    size="sm"
+                  />
+                  <div className="min-w-0">
+                    <div className="text-sm font-black text-[#111111] truncate group-hover:underline">
+                      {schoolName}
+                    </div>
+                    <div className="text-[11px] font-semibold text-stone-500 truncate">
+                      {r.major} · {r.admissionType}
+                    </div>
+                  </div>
+                </div>
+
+                {specLine && (
+                  <div className="text-[11px] font-bold text-stone-700 bg-[#FAFAF9] border border-stone-200/80 rounded-md px-2.5 py-1.5 tabular truncate">
+                    {specLine}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap gap-1 text-[10.5px] font-bold">
+                  {r.alsoAdmitted.slice(0, 2).map((a, i) => (
+                    <span
+                      key={`a-${i}`}
+                      className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-stone-700"
+                    >
+                      {isKo ? "합격" : "Adm"} {a.shortName}
+                    </span>
+                  ))}
+                  {r.alsoAdmitted.length > 2 && (
+                    <span className="text-stone-400 px-1 py-0.5">
+                      +{r.alsoAdmitted.length - 2}
+                    </span>
+                  )}
+                  {(r.rejectedSchools || []).slice(0, 2).map((j, i) => (
+                    <span
+                      key={`j-${i}`}
+                      className="rounded bg-rose-50/70 border border-rose-200/80 px-1.5 py-0.5 text-rose-700"
+                    >
+                      {isKo ? "불합격" : "Rej"} {j.shortName}
+                    </span>
+                  ))}
+                </div>
+
+                {r.review && (
+                  <p className="text-xs text-stone-600 leading-relaxed line-clamp-3">
+                    {r.review}
+                  </p>
+                )}
+              </div>
+
+              <div className="pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] font-bold text-stone-500">
+                <span>
+                  {r.offerCount >= 2
+                    ? isKo
+                      ? `총 ${r.offerCount}개교 합격`
+                      : `${r.offerCount} offers`
+                    : r.status}
+                </span>
+                <span className="text-[#111111] font-black inline-flex items-center gap-0.5">
+                  {isKo ? "상세 보기" : "View"}
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

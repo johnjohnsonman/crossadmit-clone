@@ -15,6 +15,7 @@ import {
 import { useApp } from "./AppContext";
 import { pickText, formatUniversityName, formatShortLabel } from "@/lib/i18n";
 import InteractiveVsHero from "./InteractiveVsHero";
+import { FeaturedHeroCarousel, FeaturedDbShelf } from "./FeaturedDbCarousels";
 import UniversityEmblem from "./UniversityEmblem";
 import type { ComputedComparison } from "@/lib/dataStore";
 import type { UniversityNotice, WorldRegion } from "@/lib/types";
@@ -55,8 +56,9 @@ export default function CrossAdmitHomeClient() {
   const { lang, verifiedOnly, toggleVerifiedOnly, t } = useApp();
   const [comparisons, setComparisons] = useState<ComputedComparison[]>([]);
   const [universities, setUniversities] = useState<CompactUniversity[]>([]);
+  const [allRawRecords, setAllRawRecords] = useState<LiveWireRecord[]>([]);
   const [recentRaw, setRecentRaw] = useState<LiveWireRecord[]>([]);
-  const [totalRawCount, setTotalRawCount] = useState<number>(8205);
+  const [totalRawCount, setTotalRawCount] = useState<number>(9095);
   const [category, setCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showAllVs, setShowAllVs] = useState<boolean>(false);
@@ -78,8 +80,10 @@ export default function CrossAdmitHomeClient() {
         if (caJson.success) setComparisons(caJson.comparisons || []);
         if (uniJson.success) setUniversities(uniJson.universities || []);
         if (rawJson.success) {
-          setTotalRawCount(rawJson.summary?.total || rawJson.stats?.ALL || 11473);
-          const multi = (rawJson.records || []).filter((r: LiveWireRecord) => r.offerCount >= 2);
+          const allRecs: LiveWireRecord[] = rawJson.records || [];
+          setAllRawRecords(allRecs);
+          setTotalRawCount(rawJson.summary?.total || rawJson.stats?.ALL || allRecs.length || 9095);
+          const multi = allRecs.filter((r: LiveWireRecord) => r.offerCount >= 2);
           const kr = multi.filter((r: LiveWireRecord) => r.registeredRegion === "KR").slice(0, 4);
           const gl = multi.filter((r: LiveWireRecord) => r.registeredRegion !== "KR").slice(0, 4);
           const mixed: LiveWireRecord[] = [];
@@ -132,10 +136,20 @@ export default function CrossAdmitHomeClient() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-10">
-      {/* 1. CORE HERO: Interactive Logo vs Logo Comparator */}
-      <InteractiveVsHero universities={universities} />
+      {/* 1. CORE HERO: Interactive VS Comparator (Left) + Calm Editorial Random Featured Carousel (Right) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+        <div className="xl:col-span-8 flex flex-col">
+          <InteractiveVsHero universities={universities} compact />
+        </div>
+        <div className="xl:col-span-4 flex flex-col">
+          <FeaturedHeroCarousel records={allRawRecords} loading={loading} />
+        </div>
+      </div>
 
-      {/* 2. CORE PRODUCT: Focused CrossAdmit VS Grid */}
+      {/* 2. FEATURED DB HORIZONTAL CAROUSEL (Curated / Random Shuffled Real Decisions) */}
+      <FeaturedDbShelf records={allRawRecords} totalCount={totalRawCount} />
+
+      {/* 3. CORE PRODUCT: Focused CrossAdmit VS Grid */}
       <section className="space-y-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
