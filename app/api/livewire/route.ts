@@ -231,6 +231,12 @@ function buildUnifiedRecords(
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
       }
+    } else if (s.id.startsWith("kr-snumed-")) {
+      const candidate = `kr-snumed-adm-${s.id.slice(10)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
     } else if (s.id.startsWith("kr-dc-")) {
       const candidate = `kr-dc-adm-${s.id.slice(6)}`;
       if (admById.has(candidate)) {

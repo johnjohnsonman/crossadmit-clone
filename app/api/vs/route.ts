@@ -158,6 +158,9 @@ export async function GET(request: Request) {
     const admIds = new Set(allAdmissions.map((a) => a.id));
     const resolveDetailHref = (id: string) => {
       if (admIds.has(id)) return `/admissions/${id}`;
+      if (id.startsWith("kr-snumed-") && admIds.has(`kr-snumed-adm-${id.slice(10)}`)) {
+        return `/admissions/kr-snumed-adm-${id.slice(10)}`;
+      }
       if (id.startsWith("kr-dc-") && admIds.has(`kr-dc-adm-${id.slice(6)}`)) {
         return `/admissions/kr-dc-adm-${id.slice(6)}`;
       }

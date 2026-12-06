@@ -1,5 +1,4715 @@
 [
   {
+    "id": "kr-snumed-dc-4a45b70f684a20",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "전기정보공학부",
+      "경북대학교": "의예과"
+    },
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "전기정보공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "서울대갤"
+    ],
+    "quote": "하 시발 의대버리고 서울대 갈걸\n좆되고있는게 너무 많아서 찾다가 관뒀는데\n\n1. 페미니즘 정책으로 인한 출산율 급감\n\n2. 난민\n\n3. 최저임금 상승으로 인한 빈부격차 상승 그리고 자영업자 폐업 및 실업률 상승, 경제성장률 감소\n\n4. 원전 폐기로 인한 전기료 상승과 대기오염, 삼림파괴\n\n5. 한미연합군사훈련 중지\n\n등등",
+    "review": "하 시발 의대버리고 서울대 갈걸\n좆되고있는게 너무 많아서 찾다가 관뒀는데\n\n1. 페미니즘 정책으로 인한 출산율 급감\n\n2. 난민\n\n3. 최저임금 상승으로 인한 빈부격차 상승 그리고 자영업자 폐업 및 실업률 상승, 경제성장률 감소\n\n4. 원전 폐기로 인한 전기료 상승과 대기오염, 삼림파괴\n\n5. 한미연합군사훈련 중지\n\n등등등....\n\n자기 대가리를 자기가 깨면서 괜찮을 것이라고 외치는데, 그 결과로 역시나 대가리가 깨져 뒈지는중 ㅇㅇ\n\n망할 짓을 하니 역시나 망하는구나, 쌤통이다 하는 생각만 든다 ㅋㅋ\n\n그냥 이딴 병신국가는 지구상에서 사라지는 것이 마땅하다",
+    "specs": {},
+    "admissionType": "수시 (학종)",
+    "subreddit": "dcinside/서울대갤",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "sourceHash": "4a45b70f684a20",
+    "createdAt": "2025-02-18T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-001",
+    "admittedUniversities": [
+      "서울대학교",
+      "연세대학교(서울캠)",
+      "KAIST"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "yonsei",
+      "kaist"
+    ],
+    "admittedMajors": {
+      "서울대학교": "화학생물공학부",
+      "연세대학교(서울캠)": "의예과",
+      "KAIST": "화학생물공학부"
+    },
+    "registeredUniversity": "연세대학교(서울캠)",
+    "registeredSlug": "yonsei",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "정시 (수능)으로 서울대 화학생물공학부와 연세대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 연세대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생",
+    "review": "정시 (수능)으로 서울대 화학생물공학부와 연세대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 연세대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 백분위 98.4% (표점 408)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-01T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-002",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "첨단융합학부",
+      "경북대학교": "의예과"
+    },
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "현역 때 서울대 첨단융합학부 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 ",
+    "review": "현역 때 서울대 첨단융합학부 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.5%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-02T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-003",
+    "admittedUniversities": [
+      "서울대학교",
+      "성균관대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "skku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "통계학과",
+      "성균관대학교": "의예과"
+    },
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "통계학과",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수능 성적에 맞춰 성균관대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 통계학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "review": "수능 성적에 맞춰 성균관대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 통계학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.0% (표점 414)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-03T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-004",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교",
+      "고려대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu",
+      "korea"
+    ],
+    "admittedMajors": {
+      "서울대학교": "전기정보공학부",
+      "경북대학교": "의예과",
+      "고려대학교(서울캠)": "전기정보공학부"
+    },
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "수능 끝나고 가군 울산대 의예과, 나군 서울대 전기정보공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 울산대 의예과가 맞는 길",
+    "review": "수능 끝나고 가군 울산대 의예과, 나군 서울대 전기정보공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 울산대 의예과가 맞는 길이라고 봅니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 98.5%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-04T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-005",
+    "admittedUniversities": [
+      "서울대학교",
+      "고려대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "korea"
+    ],
+    "admittedMajors": {
+      "서울대학교": "생명과학부",
+      "고려대학교(서울캠)": "의예과"
+    },
+    "registeredUniversity": "고려대학교(서울캠)",
+    "registeredSlug": "korea",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 생명과학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 생명과학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.6% (표점 420)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-05T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-006",
+    "admittedUniversities": [
+      "서울대학교",
+      "한양대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "hanyang"
+    ],
+    "admittedMajors": {
+      "서울대학교": "항공우주공학과",
+      "한양대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "항공우주공학과",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "솔직히 한양대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 항공우주공학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "review": "솔직히 한양대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 항공우주공학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.1%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-02-06T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-007",
+    "admittedUniversities": [
+      "서울대학교",
+      "경희대학교(서울캠)",
+      "POSTECH"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "khu",
+      "postech"
+    ],
+    "admittedMajors": {
+      "서울대학교": "건설환경공학부",
+      "경희대학교(서울캠)": "의예과",
+      "POSTECH": "건설환경공학부"
+    },
+    "waitlistedUniversities": [
+      "울산대학교"
+    ],
+    "waitlistedSlugs": [
+      "ulsan"
+    ],
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "경희대학교(서울캠)",
+    "registeredSlug": "khu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수시 (지역균형)으로 경희대 의예과와 서울대 건설환경공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 경희대 의예과 진학을 최종 확정했습니다.",
+    "review": "수시 (지역균형)으로 경희대 의예과와 서울대 건설환경공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 경희대 의예과 진학을 최종 확정했습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (지역균형)",
+    "verified": true,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-12-07T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-008",
+    "admittedUniversities": [
+      "서울대학교",
+      "중앙대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "cau"
+    ],
+    "admittedMajors": {
+      "서울대학교": "수리과학부",
+      "중앙대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "중앙대학교",
+    "registeredSlug": "cau",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "원래 서울대 수리과학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "review": "원래 서울대 수리과학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "specs": {
+      "gpa": "내신 1.10"
+    },
+    "admissionType": "수시 (지역인재)",
+    "verified": false,
+    "year": 2023,
+    "source": "seed",
+    "createdAt": "2023-12-08T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-009",
+    "admittedUniversities": [
+      "서울대학교",
+      "이화여자대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "ewha"
+    ],
+    "admittedMajors": {
+      "서울대학교": "산업공학과",
+      "이화여자대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "yonsei"
+    ],
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "이화여자대학교",
+    "registeredSlug": "ewha",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수시 (교과)으로 서울대 산업공학과와 이화여대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 이화여대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생",
+    "review": "수시 (교과)으로 서울대 산업공학과와 이화여대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 이화여대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다.",
+    "specs": {
+      "gpa": "내신 1.17",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (교과)",
+    "verified": false,
+    "year": 2022,
+    "source": "seed",
+    "createdAt": "2022-12-09T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-010",
+    "admittedUniversities": [
+      "서울대학교",
+      "아주대학교",
+      "성균관대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "ajou",
+      "skku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경영대학",
+      "아주대학교": "의예과",
+      "성균관대학교": "경영대학"
+    },
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "아주대학교",
+    "registeredSlug": "ajou",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "현역 때 서울대 경영대학 붙고 1년 다니다가 반수로 아주대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (논술) 준비하느라 힘들었지만 후회 없는 선택입",
+    "review": "현역 때 서울대 경영대학 붙고 1년 다니다가 반수로 아주대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (논술) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "gpa": "내신 1.24"
+    },
+    "admissionType": "수시 (논술)",
+    "verified": true,
+    "year": 2021,
+    "source": "seed",
+    "createdAt": "2021-12-10T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-011",
+    "admittedUniversities": [
+      "서울대학교",
+      "인하대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "inha"
+    ],
+    "admittedMajors": {
+      "서울대학교": "기계공학부",
+      "인하대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "성균관대학교"
+    ],
+    "waitlistedSlugs": [
+      "skku"
+    ],
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "기계공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "정시 (수능)으로 인하대 의예과 최초합, 서울대 기계공학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 기계공학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다.",
+    "review": "정시 (수능)으로 인하대 의예과 최초합, 서울대 기계공학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 기계공학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.8% (표점 414)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-012",
+    "admittedUniversities": [
+      "서울대학교",
+      "가천대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "gachon"
+    ],
+    "admittedMajors": {
+      "서울대학교": "자유전공학부",
+      "가천대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "가천대학교",
+    "registeredSlug": "gachon",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수능 끝나고 가군 가천대 의예과, 나군 서울대 자유전공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 가천대 의예과가 맞는 길이",
+    "review": "수능 끝나고 가군 가천대 의예과, 나군 서울대 자유전공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 가천대 의예과가 맞는 길이라고 봅니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.3%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-12T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-013",
+    "admittedUniversities": [
+      "서울대학교",
+      "순천향대학교",
+      "연세대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "sch",
+      "yonsei"
+    ],
+    "admittedMajors": {
+      "서울대학교": "원자핵공학과",
+      "순천향대학교": "의예과",
+      "연세대학교": "원자핵공학과"
+    },
+    "waitlistedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "korea"
+    ],
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "순천향대학교",
+    "registeredSlug": "sch",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 원자핵공학과을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 원자핵공학과을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 백분위 98.8% (표점 420)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-13T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-014",
+    "admittedUniversities": [
+      "서울대학교",
+      "한림대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "hallym"
+    ],
+    "admittedMajors": {
+      "서울대학교": "컴퓨터공학부",
+      "한림대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "컴퓨터공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "지방 한림대 의예과랑 서울대 컴퓨터공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다",
+    "review": "지방 한림대 의예과랑 서울대 컴퓨터공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.9%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-14T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-015",
+    "admittedUniversities": [
+      "서울대학교",
+      "인제대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "inje"
+    ],
+    "admittedMajors": {
+      "서울대학교": "물리천문학부",
+      "인제대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "가톨릭대학교"
+    ],
+    "waitlistedSlugs": [
+      "catholic-kr"
+    ],
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "인제대학교",
+    "registeredSlug": "inje",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능)으로 인제대 의예과와 서울대 물리천문학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 인제대 의예과 진학을 최종 확정했습니다.",
+    "review": "정시 (수능)으로 인제대 의예과와 서울대 물리천문학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 인제대 의예과 진학을 최종 확정했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.4% (표점 426)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-15T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-016",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교",
+      "KAIST"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu",
+      "kaist"
+    ],
+    "admittedMajors": {
+      "서울대학교": "재료공학부",
+      "경북대학교": "의예과",
+      "KAIST": "재료공학부"
+    },
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "재료공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "경북대 의예과와 서울대 재료공학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 재료공학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "review": "경북대 의예과와 서울대 재료공학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 재료공학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 98.9%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-02-16T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-017",
+    "admittedUniversities": [
+      "서울대학교",
+      "부산대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "pnu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경제학부",
+      "부산대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "울산대학교"
+    ],
+    "waitlistedSlugs": [
+      "ulsan"
+    ],
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "부산대학교",
+    "registeredSlug": "pnu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수시 (지역균형)으로 서울대 경제학부와 부산대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 부산대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활",
+    "review": "수시 (지역균형)으로 서울대 경제학부와 부산대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 부산대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다.",
+    "specs": {
+      "gpa": "내신 1.31",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)",
+      "scholarship": "국립대 등록금·성적장학"
+    },
+    "admissionType": "수시 (지역균형)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-12-17T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-018",
+    "admittedUniversities": [
+      "서울대학교",
+      "전남대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "jnu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "화학생물공학부",
+      "전남대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "전남대학교",
+    "registeredSlug": "jnu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "현역 때 서울대 화학생물공학부 붙고 1년 다니다가 반수로 전남대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (지역인재) 준비하느라 힘들었지만 후회 없",
+    "review": "현역 때 서울대 화학생물공학부 붙고 1년 다니다가 반수로 전남대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (지역인재) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "gpa": "내신 1.38"
+    },
+    "admissionType": "수시 (지역인재)",
+    "verified": false,
+    "year": 2023,
+    "source": "seed",
+    "createdAt": "2023-12-18T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-019",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교",
+      "고려대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu",
+      "korea"
+    ],
+    "admittedMajors": {
+      "서울대학교": "첨단융합학부",
+      "경북대학교": "의예과",
+      "고려대학교(서울캠)": "첨단융합학부"
+    },
+    "waitlistedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "yonsei"
+    ],
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "첨단융합학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수시 (교과)으로 서울대 첨단융합학부와 충남대 의예과에 동시 합격했고, 고민 끝에 서울대 첨단융합학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다.",
+    "review": "수시 (교과)으로 서울대 첨단융합학부와 충남대 의예과에 동시 합격했고, 고민 끝에 서울대 첨단융합학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (교과)",
+    "verified": true,
+    "year": 2022,
+    "source": "seed",
+    "createdAt": "2022-12-19T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-020",
+    "admittedUniversities": [
+      "서울대학교",
+      "전북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "jbnu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "통계학과",
+      "전북대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "전북대학교",
+    "registeredSlug": "jbnu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수능 끝나고 가군 전북대 의예과, 나군 서울대 통계학과 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 전북대 의예과가 맞는 길이라고",
+    "review": "수능 끝나고 가군 전북대 의예과, 나군 서울대 통계학과 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 전북대 의예과가 맞는 길이라고 봅니다.",
+    "specs": {
+      "gpa": "내신 1.10"
+    },
+    "admissionType": "수시 (논술)",
+    "verified": false,
+    "year": 2021,
+    "source": "seed",
+    "createdAt": "2021-12-20T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-021",
+    "admittedUniversities": [
+      "서울대학교",
+      "충북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "cbnu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "전기정보공학부",
+      "충북대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "성균관대학교"
+    ],
+    "waitlistedSlugs": [
+      "skku"
+    ],
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "충북대학교",
+    "registeredSlug": "cbnu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 전기정보공학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 충북대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 전기정보공학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 충북대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.6% (표점 420)",
+      "scholarship": "국립대 등록금·성적장학"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-21T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-022",
+    "admittedUniversities": [
+      "서울대학교",
+      "경상국립대학교",
+      "POSTECH"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "gnu",
+      "postech"
+    ],
+    "admittedMajors": {
+      "서울대학교": "생명과학부",
+      "경상국립대학교": "의예과",
+      "POSTECH": "생명과학부"
+    },
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "생명과학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "경상국립대 의예과와 서울대 생명과학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 생명과학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "review": "경상국립대 의예과와 서울대 생명과학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 생명과학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 99.1%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-22T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-023",
+    "admittedUniversities": [
+      "서울대학교",
+      "강원대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "kangwon"
+    ],
+    "admittedMajors": {
+      "서울대학교": "항공우주공학과",
+      "강원대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "korea"
+    ],
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "강원대학교",
+    "registeredSlug": "kangwon",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능)으로 강원대 의예과와 서울대 항공우주공학과 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 강원대 의예과 진학을 최종 확정했습니다.",
+    "review": "정시 (수능)으로 강원대 의예과와 서울대 항공우주공학과 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 강원대 의예과 진학을 최종 확정했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 98.6% (표점 426)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-23T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-024",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "건설환경공학부",
+      "경북대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "건설환경공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "솔직히 제주대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 건설환경공학부에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "review": "솔직히 제주대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 건설환경공학부에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.7%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-24T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-025",
+    "admittedUniversities": [
+      "서울대학교",
+      "영남대학교",
+      "성균관대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "yu",
+      "skku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "수리과학부",
+      "영남대학교": "의예과",
+      "성균관대학교": "수리과학부"
+    },
+    "waitlistedUniversities": [
+      "가톨릭대학교"
+    ],
+    "waitlistedSlugs": [
+      "catholic-kr"
+    ],
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "영남대학교",
+    "registeredSlug": "yu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능)으로 서울대 수리과학부와 영남대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 영남대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에",
+    "review": "정시 (수능)으로 서울대 수리과학부와 영남대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 영남대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 백분위 99.2% (표점 408)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-25T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-026",
+    "admittedUniversities": [
+      "서울대학교",
+      "계명대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "kmu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "산업공학과",
+      "계명대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "계명대학교",
+    "registeredSlug": "kmu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "현역 때 서울대 산업공학과 붙고 1년 다니다가 반수로 계명대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택",
+    "review": "현역 때 서울대 산업공학과 붙고 1년 다니다가 반수로 계명대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 98.7%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-02-01T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-027",
+    "admittedUniversities": [
+      "서울대학교",
+      "단국대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "dankook"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경영대학",
+      "단국대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "울산대학교"
+    ],
+    "waitlistedSlugs": [
+      "ulsan"
+    ],
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "경영대학",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수능 성적에 맞춰 단국대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 경영대학입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "review": "수능 성적에 맞춰 단국대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 경영대학입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "specs": {
+      "gpa": "내신 1.17",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (지역균형)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-12-02T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-028",
+    "admittedUniversities": [
+      "서울대학교",
+      "조선대학교",
+      "연세대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "chosun",
+      "yonsei"
+    ],
+    "admittedMajors": {
+      "서울대학교": "기계공학부",
+      "조선대학교": "의예과",
+      "연세대학교": "기계공학부"
+    },
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "조선대학교",
+    "registeredSlug": "chosun",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수능 끝나고 가군 조선대 의예과, 나군 서울대 기계공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 조선대 의예과가 맞는 길이라",
+    "review": "수능 끝나고 가군 조선대 의예과, 나군 서울대 기계공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 조선대 의예과가 맞는 길이라고 봅니다.",
+    "specs": {
+      "gpa": "내신 1.24"
+    },
+    "admissionType": "수시 (지역인재)",
+    "verified": true,
+    "year": 2023,
+    "source": "seed",
+    "createdAt": "2023-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-029",
+    "admittedUniversities": [
+      "서울대학교",
+      "동아대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "donga"
+    ],
+    "admittedMajors": {
+      "서울대학교": "자유전공학부",
+      "동아대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "yonsei"
+    ],
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "동아대학교",
+    "registeredSlug": "donga",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 자유전공학부을 함께 썼고 둘 다 붙었습니다. 수시 (교과) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 동아대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 자유전공학부을 함께 썼고 둘 다 붙었습니다. 수시 (교과) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 동아대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "gpa": "내신 1.31",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (교과)",
+    "verified": false,
+    "year": 2022,
+    "source": "seed",
+    "createdAt": "2022-12-04T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-030",
+    "admittedUniversities": [
+      "서울대학교",
+      "을지대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "eulji"
+    ],
+    "admittedMajors": {
+      "서울대학교": "원자핵공학과",
+      "을지대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "원자핵공학과",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "솔직히 을지대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 원자핵공학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "review": "솔직히 을지대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 원자핵공학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "specs": {
+      "gpa": "내신 1.38"
+    },
+    "admissionType": "수시 (논술)",
+    "verified": false,
+    "year": 2021,
+    "source": "seed",
+    "createdAt": "2021-12-05T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-031",
+    "admittedUniversities": [
+      "서울대학교",
+      "건양대학교",
+      "KAIST"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "konyang",
+      "kaist"
+    ],
+    "admittedMajors": {
+      "서울대학교": "컴퓨터공학부",
+      "건양대학교": "의예과",
+      "KAIST": "컴퓨터공학부"
+    },
+    "waitlistedUniversities": [
+      "성균관대학교"
+    ],
+    "waitlistedSlugs": [
+      "skku"
+    ],
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "건양대학교",
+    "registeredSlug": "konyang",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능)으로 건양대 의예과와 서울대 컴퓨터공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 건양대 의예과 진학을 최종 확정했습니다.",
+    "review": "정시 (수능)으로 건양대 의예과와 서울대 컴퓨터공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 건양대 의예과 진학을 최종 확정했습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 백분위 99.4% (표점 426)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-06T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-032",
+    "admittedUniversities": [
+      "서울대학교",
+      "원광대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "wku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "물리천문학부",
+      "원광대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "물리천문학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "지방 원광대 의예과랑 서울대 물리천문학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다",
+    "review": "지방 원광대 의예과랑 서울대 물리천문학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 98.9%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-07T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-033",
+    "admittedUniversities": [
+      "서울대학교",
+      "연세대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "yonsei"
+    ],
+    "admittedMajors": {
+      "서울대학교": "재료공학부",
+      "연세대학교(서울캠)": "의예과"
+    },
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "재료공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수능 성적에 맞춰 연세대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 재료공학부입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "review": "수능 성적에 맞춰 연세대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 재료공학부입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 98.4% (표점 408)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-08T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-034",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교",
+      "고려대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu",
+      "korea"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경제학부",
+      "경북대학교": "의예과",
+      "고려대학교(서울캠)": "경제학부"
+    },
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "현역 때 서울대 경제학부 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택",
+    "review": "현역 때 서울대 경제학부 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 99.5%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-09T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-035",
+    "admittedUniversities": [
+      "서울대학교",
+      "성균관대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "skku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "화학생물공학부",
+      "성균관대학교": "의예과"
+    },
+    "registeredUniversity": "성균관대학교",
+    "registeredSlug": "skku",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "정시 (수능) 전형에서 서울대 화학생물공학부 최초합, 성균관대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 성균관대 의예과에 예치금을 넣었습니다. 서울대 화학생물공학부 포기할 때 많이 아쉽긴 했",
+    "review": "정시 (수능) 전형에서 서울대 화학생물공학부 최초합, 성균관대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 성균관대 의예과에 예치금을 넣었습니다. 서울대 화학생물공학부 포기할 때 많이 아쉽긴 했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.0% (표점 414)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-10T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-036",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "첨단융합학부",
+      "경북대학교": "의예과"
+    },
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "수능 끝나고 가군 울산대 의예과, 나군 서울대 첨단융합학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 울산대 의예과가 맞는 길이",
+    "review": "수능 끝나고 가군 울산대 의예과, 나군 서울대 첨단융합학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 울산대 의예과가 맞는 길이라고 봅니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 98.5%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-037",
+    "admittedUniversities": [
+      "서울대학교",
+      "고려대학교(서울캠)",
+      "POSTECH"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "korea",
+      "postech"
+    ],
+    "admittedMajors": {
+      "서울대학교": "통계학과",
+      "고려대학교(서울캠)": "의예과",
+      "POSTECH": "통계학과"
+    },
+    "registeredUniversity": "고려대학교(서울캠)",
+    "registeredSlug": "korea",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 통계학과을 함께 썼고 둘 다 붙었습니다. 수시 (지역균형) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 통계학과을 함께 썼고 둘 다 붙었습니다. 수시 (지역균형) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (지역균형)",
+    "verified": true,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-12-12T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-038",
+    "admittedUniversities": [
+      "서울대학교",
+      "한양대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "hanyang"
+    ],
+    "admittedMajors": {
+      "서울대학교": "전기정보공학부",
+      "한양대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "전기정보공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "지방 한양대 의예과랑 서울대 전기정보공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 수시 (지역인재) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상",
+    "review": "지방 한양대 의예과랑 서울대 전기정보공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 수시 (지역인재) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다.",
+    "specs": {
+      "gpa": "내신 1.10"
+    },
+    "admissionType": "수시 (지역인재)",
+    "verified": false,
+    "year": 2023,
+    "source": "seed",
+    "createdAt": "2023-12-13T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-039",
+    "admittedUniversities": [
+      "서울대학교",
+      "경희대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "khu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "생명과학부",
+      "경희대학교(서울캠)": "의예과"
+    },
+    "waitlistedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "yonsei"
+    ],
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "경희대학교(서울캠)",
+    "registeredSlug": "khu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수시 (교과)으로 경희대 의예과와 서울대 생명과학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 경희대 의예과 진학을 최종 확정했습니다.",
+    "review": "수시 (교과)으로 경희대 의예과와 서울대 생명과학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 경희대 의예과 진학을 최종 확정했습니다.",
+    "specs": {
+      "gpa": "내신 1.17",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (교과)",
+    "verified": false,
+    "year": 2022,
+    "source": "seed",
+    "createdAt": "2022-12-14T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-040",
+    "admittedUniversities": [
+      "서울대학교",
+      "중앙대학교",
+      "성균관대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "cau",
+      "skku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "항공우주공학과",
+      "중앙대학교": "의예과",
+      "성균관대학교": "항공우주공학과"
+    },
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "중앙대학교",
+    "registeredSlug": "cau",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "원래 서울대 항공우주공학과가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "review": "원래 서울대 항공우주공학과가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "specs": {
+      "gpa": "내신 1.24"
+    },
+    "admissionType": "수시 (논술)",
+    "verified": true,
+    "year": 2021,
+    "source": "seed",
+    "createdAt": "2021-12-15T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-041",
+    "admittedUniversities": [
+      "서울대학교",
+      "이화여자대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "ewha"
+    ],
+    "admittedMajors": {
+      "서울대학교": "건설환경공학부",
+      "이화여자대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "성균관대학교"
+    ],
+    "waitlistedSlugs": [
+      "skku"
+    ],
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "건설환경공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "정시 (수능)으로 이화여대 의예과 최초합, 서울대 건설환경공학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 건설환경공학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다.",
+    "review": "정시 (수능)으로 이화여대 의예과 최초합, 서울대 건설환경공학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 건설환경공학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.2% (표점 408)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-16T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-042",
+    "admittedUniversities": [
+      "서울대학교",
+      "아주대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "ajou"
+    ],
+    "admittedMajors": {
+      "서울대학교": "수리과학부",
+      "아주대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "아주대학교",
+    "registeredSlug": "ajou",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "현역 때 서울대 수리과학부 붙고 1년 다니다가 반수로 아주대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택",
+    "review": "현역 때 서울대 수리과학부 붙고 1년 다니다가 반수로 아주대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 98.7%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-17T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-043",
+    "admittedUniversities": [
+      "서울대학교",
+      "인하대학교",
+      "연세대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "inha",
+      "yonsei"
+    ],
+    "admittedMajors": {
+      "서울대학교": "산업공학과",
+      "인하대학교": "의예과",
+      "연세대학교": "산업공학과"
+    },
+    "waitlistedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "korea"
+    ],
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "인하대학교",
+    "registeredSlug": "inha",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능) 전형에서 서울대 산업공학과 최초합, 인하대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 인하대 의예과에 예치금을 넣었습니다. 서울대 산업공학과 포기할 때 많이 아쉽긴 했습니다.",
+    "review": "정시 (수능) 전형에서 서울대 산업공학과 최초합, 인하대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 인하대 의예과에 예치금을 넣었습니다. 서울대 산업공학과 포기할 때 많이 아쉽긴 했습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 백분위 99.8% (표점 414)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-18T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-044",
+    "admittedUniversities": [
+      "서울대학교",
+      "가천대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "gachon"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경영대학",
+      "가천대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "가천대학교",
+    "registeredSlug": "gachon",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수능 끝나고 가군 가천대 의예과, 나군 서울대 경영대학 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 가천대 의예과가 맞는 길이라고",
+    "review": "수능 끝나고 가군 가천대 의예과, 나군 서울대 경영대학 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 가천대 의예과가 맞는 길이라고 봅니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.3%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-19T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-045",
+    "admittedUniversities": [
+      "서울대학교",
+      "순천향대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "sch"
+    ],
+    "admittedMajors": {
+      "서울대학교": "기계공학부",
+      "순천향대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "가톨릭대학교"
+    ],
+    "waitlistedSlugs": [
+      "catholic-kr"
+    ],
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "순천향대학교",
+    "registeredSlug": "sch",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 기계공학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 기계공학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "testScore": "수능 백분위 98.8% (표점 420)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-20T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-046",
+    "admittedUniversities": [
+      "서울대학교",
+      "한림대학교",
+      "KAIST"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "hallym",
+      "kaist"
+    ],
+    "admittedMajors": {
+      "서울대학교": "자유전공학부",
+      "한림대학교": "의예과",
+      "KAIST": "자유전공학부"
+    },
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "자유전공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "한림대 의예과와 서울대 자유전공학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 자유전공학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "review": "한림대 의예과와 서울대 자유전공학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 자유전공학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 99.9%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-02-21T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-047",
+    "admittedUniversities": [
+      "서울대학교",
+      "인제대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "inje"
+    ],
+    "admittedMajors": {
+      "서울대학교": "원자핵공학과",
+      "인제대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "울산대학교"
+    ],
+    "waitlistedSlugs": [
+      "ulsan"
+    ],
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "인제대학교",
+    "registeredSlug": "inje",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수시 (지역균형)으로 인제대 의예과와 서울대 원자핵공학과 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 인제대 의예과 진학을 최종 확정했습니다.",
+    "review": "수시 (지역균형)으로 인제대 의예과와 서울대 원자핵공학과 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 인제대 의예과 진학을 최종 확정했습니다.",
+    "specs": {
+      "gpa": "내신 1.31",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (지역균형)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-12-22T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-048",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "컴퓨터공학부",
+      "경북대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "원래 서울대 컴퓨터공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 경북대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 경북대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "review": "원래 서울대 컴퓨터공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 경북대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 경북대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "specs": {
+      "gpa": "내신 1.38"
+    },
+    "admissionType": "수시 (지역인재)",
+    "verified": false,
+    "year": 2023,
+    "source": "seed",
+    "createdAt": "2023-12-23T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-049",
+    "admittedUniversities": [
+      "서울대학교",
+      "부산대학교",
+      "고려대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "pnu",
+      "korea"
+    ],
+    "admittedMajors": {
+      "서울대학교": "물리천문학부",
+      "부산대학교": "의예과",
+      "고려대학교(서울캠)": "물리천문학부"
+    },
+    "waitlistedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "yonsei"
+    ],
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "물리천문학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수시 (교과)으로 서울대 물리천문학부와 부산대 의예과에 동시 합격했고, 고민 끝에 서울대 물리천문학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다.",
+    "review": "수시 (교과)으로 서울대 물리천문학부와 부산대 의예과에 동시 합격했고, 고민 끝에 서울대 물리천문학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)",
+      "scholarship": "국립대 등록금·성적장학"
+    },
+    "admissionType": "수시 (교과)",
+    "verified": true,
+    "year": 2022,
+    "source": "seed",
+    "createdAt": "2022-12-24T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-050",
+    "admittedUniversities": [
+      "서울대학교",
+      "전남대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "jnu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "재료공학부",
+      "전남대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "전남대학교",
+    "registeredSlug": "jnu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "현역 때 서울대 재료공학부 붙고 1년 다니다가 반수로 전남대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (논술) 준비하느라 힘들었지만 후회 없는 선택",
+    "review": "현역 때 서울대 재료공학부 붙고 1년 다니다가 반수로 전남대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (논술) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "gpa": "내신 1.10"
+    },
+    "admissionType": "수시 (논술)",
+    "verified": false,
+    "year": 2021,
+    "source": "seed",
+    "createdAt": "2021-12-25T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-051",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경제학부",
+      "경북대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "성균관대학교"
+    ],
+    "waitlistedSlugs": [
+      "skku"
+    ],
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "경제학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수능 성적에 맞춰 충남대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 경제학부입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "review": "수능 성적에 맞춰 충남대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 경제학부입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.0% (표점 414)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-01T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-052",
+    "admittedUniversities": [
+      "서울대학교",
+      "전북대학교",
+      "POSTECH"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "jbnu",
+      "postech"
+    ],
+    "admittedMajors": {
+      "서울대학교": "화학생물공학부",
+      "전북대학교": "의예과",
+      "POSTECH": "화학생물공학부"
+    },
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "전북대학교",
+    "registeredSlug": "jbnu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수능 끝나고 가군 전북대 의예과, 나군 서울대 화학생물공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 전북대 의예과가 맞는 길",
+    "review": "수능 끝나고 가군 전북대 의예과, 나군 서울대 화학생물공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 전북대 의예과가 맞는 길이라고 봅니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 98.5%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-02T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-053",
+    "admittedUniversities": [
+      "서울대학교",
+      "충북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "cbnu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "첨단융합학부",
+      "충북대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "korea"
+    ],
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "충북대학교",
+    "registeredSlug": "cbnu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 첨단융합학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 충북대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 첨단융합학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 충북대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.6% (표점 420)",
+      "scholarship": "국립대 등록금·성적장학"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-03T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-054",
+    "admittedUniversities": [
+      "서울대학교",
+      "경상국립대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "gnu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "통계학과",
+      "경상국립대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "통계학과",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "솔직히 경상국립대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 통계학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "review": "솔직히 경상국립대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 통계학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.1%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-04T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-055",
+    "admittedUniversities": [
+      "서울대학교",
+      "강원대학교",
+      "성균관대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "kangwon",
+      "skku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "전기정보공학부",
+      "강원대학교": "의예과",
+      "성균관대학교": "전기정보공학부"
+    },
+    "waitlistedUniversities": [
+      "가톨릭대학교"
+    ],
+    "waitlistedSlugs": [
+      "catholic-kr"
+    ],
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "강원대학교",
+    "registeredSlug": "kangwon",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능)으로 강원대 의예과와 서울대 전기정보공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 강원대 의예과 진학을 최종 확정했습니다.",
+    "review": "정시 (수능)으로 강원대 의예과와 서울대 전기정보공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 강원대 의예과 진학을 최종 확정했습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 백분위 98.6% (표점 426)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-05T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-056",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "생명과학부",
+      "경북대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "원래 서울대 생명과학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 제주대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 제주대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "review": "원래 서울대 생명과학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 제주대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 제주대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.7%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-02-06T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-057",
+    "admittedUniversities": [
+      "서울대학교",
+      "영남대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "yu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "항공우주공학과",
+      "영남대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "울산대학교"
+    ],
+    "waitlistedSlugs": [
+      "ulsan"
+    ],
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "항공우주공학과",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수능 성적에 맞춰 영남대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 항공우주공학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "review": "수능 성적에 맞춰 영남대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 항공우주공학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "specs": {
+      "gpa": "내신 1.17",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (지역균형)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-12-07T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-058",
+    "admittedUniversities": [
+      "서울대학교",
+      "계명대학교",
+      "연세대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "kmu",
+      "yonsei"
+    ],
+    "admittedMajors": {
+      "서울대학교": "건설환경공학부",
+      "계명대학교": "의예과",
+      "연세대학교": "건설환경공학부"
+    },
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "계명대학교",
+    "registeredSlug": "kmu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "현역 때 서울대 건설환경공학부 붙고 1년 다니다가 반수로 계명대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (지역인재) 준비하느라 힘들었지만 후회 없",
+    "review": "현역 때 서울대 건설환경공학부 붙고 1년 다니다가 반수로 계명대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (지역인재) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "gpa": "내신 1.24"
+    },
+    "admissionType": "수시 (지역인재)",
+    "verified": true,
+    "year": 2023,
+    "source": "seed",
+    "createdAt": "2023-12-08T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-059",
+    "admittedUniversities": [
+      "서울대학교",
+      "단국대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "dankook"
+    ],
+    "admittedMajors": {
+      "서울대학교": "수리과학부",
+      "단국대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "yonsei"
+    ],
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "수리과학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수시 (교과)으로 단국대 의예과 최초합, 서울대 수리과학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 수리과학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다.",
+    "review": "수시 (교과)으로 단국대 의예과 최초합, 서울대 수리과학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 수리과학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다.",
+    "specs": {
+      "gpa": "내신 1.31",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (교과)",
+    "verified": false,
+    "year": 2022,
+    "source": "seed",
+    "createdAt": "2022-12-09T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-060",
+    "admittedUniversities": [
+      "서울대학교",
+      "조선대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "chosun"
+    ],
+    "admittedMajors": {
+      "서울대학교": "산업공학과",
+      "조선대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "산업공학과",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "솔직히 조선대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 산업공학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "review": "솔직히 조선대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 산업공학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "specs": {
+      "gpa": "내신 1.38"
+    },
+    "admissionType": "수시 (논술)",
+    "verified": false,
+    "year": 2021,
+    "source": "seed",
+    "createdAt": "2021-12-10T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-061",
+    "admittedUniversities": [
+      "서울대학교",
+      "동아대학교",
+      "KAIST"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "donga",
+      "kaist"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경영대학",
+      "동아대학교": "의예과",
+      "KAIST": "경영대학"
+    },
+    "waitlistedUniversities": [
+      "성균관대학교"
+    ],
+    "waitlistedSlugs": [
+      "skku"
+    ],
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "동아대학교",
+    "registeredSlug": "donga",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 경영대학을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 동아대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 경영대학을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 동아대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 백분위 98.8% (표점 420)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-062",
+    "admittedUniversities": [
+      "서울대학교",
+      "을지대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "eulji"
+    ],
+    "admittedMajors": {
+      "서울대학교": "기계공학부",
+      "을지대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "기계공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "지방 을지대 의예과랑 서울대 기계공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다.",
+    "review": "지방 을지대 의예과랑 서울대 기계공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.9%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-12T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-063",
+    "admittedUniversities": [
+      "서울대학교",
+      "건양대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "konyang"
+    ],
+    "admittedMajors": {
+      "서울대학교": "자유전공학부",
+      "건양대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "korea"
+    ],
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "건양대학교",
+    "registeredSlug": "konyang",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능)으로 건양대 의예과와 서울대 자유전공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 건양대 의예과 진학을 최종 확정했습니다.",
+    "review": "정시 (수능)으로 건양대 의예과와 서울대 자유전공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 건양대 의예과 진학을 최종 확정했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.4% (표점 426)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-13T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-064",
+    "admittedUniversities": [
+      "서울대학교",
+      "원광대학교",
+      "고려대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "wku",
+      "korea"
+    ],
+    "admittedMajors": {
+      "서울대학교": "원자핵공학과",
+      "원광대학교": "의예과",
+      "고려대학교(서울캠)": "원자핵공학과"
+    },
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "원광대학교",
+    "registeredSlug": "wku",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "원래 서울대 원자핵공학과가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 원광대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 원광대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "review": "원래 서울대 원자핵공학과가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 원광대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 원광대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 98.9%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-14T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-065",
+    "admittedUniversities": [
+      "서울대학교",
+      "연세대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "yonsei"
+    ],
+    "admittedMajors": {
+      "서울대학교": "컴퓨터공학부",
+      "연세대학교(서울캠)": "의예과"
+    },
+    "registeredUniversity": "연세대학교(서울캠)",
+    "registeredSlug": "yonsei",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "정시 (수능)으로 서울대 컴퓨터공학부와 연세대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 연세대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활",
+    "review": "정시 (수능)으로 서울대 컴퓨터공학부와 연세대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 연세대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다.",
+    "specs": {
+      "testScore": "수능 백분위 98.4% (표점 408)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-15T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-066",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "물리천문학부",
+      "경북대학교": "의예과"
+    },
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "현역 때 서울대 물리천문학부 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 ",
+    "review": "현역 때 서울대 물리천문학부 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.5%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-02-16T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-067",
+    "admittedUniversities": [
+      "서울대학교",
+      "성균관대학교",
+      "POSTECH"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "skku",
+      "postech"
+    ],
+    "admittedMajors": {
+      "서울대학교": "재료공학부",
+      "성균관대학교": "의예과",
+      "POSTECH": "재료공학부"
+    },
+    "registeredUniversity": "성균관대학교",
+    "registeredSlug": "skku",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "수시 (지역균형) 전형에서 서울대 재료공학부 최초합, 성균관대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 성균관대 의예과에 예치금을 넣었습니다. 서울대 재료공학부 포기할 때 많이 아쉽긴 했습니",
+    "review": "수시 (지역균형) 전형에서 서울대 재료공학부 최초합, 성균관대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 성균관대 의예과에 예치금을 넣었습니다. 서울대 재료공학부 포기할 때 많이 아쉽긴 했습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (지역균형)",
+    "verified": true,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-12-17T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-068",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경제학부",
+      "경북대학교": "의예과"
+    },
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "경제학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "지방 울산대 의예과랑 서울대 경제학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 수시 (지역인재) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다",
+    "review": "지방 울산대 의예과랑 서울대 경제학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 수시 (지역인재) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다.",
+    "specs": {
+      "gpa": "내신 1.10"
+    },
+    "admissionType": "수시 (지역인재)",
+    "verified": false,
+    "year": 2023,
+    "source": "seed",
+    "createdAt": "2023-12-18T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-069",
+    "admittedUniversities": [
+      "서울대학교",
+      "고려대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "korea"
+    ],
+    "admittedMajors": {
+      "서울대학교": "화학생물공학부",
+      "고려대학교(서울캠)": "의예과"
+    },
+    "registeredUniversity": "고려대학교(서울캠)",
+    "registeredSlug": "korea",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 화학생물공학부을 함께 썼고 둘 다 붙었습니다. 수시 (교과) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 화학생물공학부을 함께 썼고 둘 다 붙었습니다. 수시 (교과) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "gpa": "내신 1.17",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (교과)",
+    "verified": false,
+    "year": 2022,
+    "source": "seed",
+    "createdAt": "2022-12-19T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-070",
+    "admittedUniversities": [
+      "서울대학교",
+      "한양대학교",
+      "성균관대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "hanyang",
+      "skku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "첨단융합학부",
+      "한양대학교": "의예과",
+      "성균관대학교": "첨단융합학부"
+    },
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "한양대학교",
+    "registeredSlug": "hanyang",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "서울대 첨단융합학부랑 한양대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한양대 의예과가 훨씬 안전하다고 결론 냈습니다. 수시 (논술)으로 합격한 만큼 6년 열심히 버텨보려 합니다.",
+    "review": "서울대 첨단융합학부랑 한양대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한양대 의예과가 훨씬 안전하다고 결론 냈습니다. 수시 (논술)으로 합격한 만큼 6년 열심히 버텨보려 합니다.",
+    "specs": {
+      "gpa": "내신 1.24"
+    },
+    "admissionType": "수시 (논술)",
+    "verified": true,
+    "year": 2021,
+    "source": "seed",
+    "createdAt": "2021-12-20T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-071",
+    "admittedUniversities": [
+      "서울대학교",
+      "경희대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "khu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "통계학과",
+      "경희대학교(서울캠)": "의예과"
+    },
+    "waitlistedUniversities": [
+      "성균관대학교"
+    ],
+    "waitlistedSlugs": [
+      "skku"
+    ],
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "경희대학교(서울캠)",
+    "registeredSlug": "khu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능)으로 경희대 의예과와 서울대 통계학과 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 경희대 의예과 진학을 최종 확정했습니다.",
+    "review": "정시 (수능)으로 경희대 의예과와 서울대 통계학과 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 경희대 의예과 진학을 최종 확정했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 98.6% (표점 426)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-21T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-072",
+    "admittedUniversities": [
+      "서울대학교",
+      "중앙대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "cau"
+    ],
+    "admittedMajors": {
+      "서울대학교": "전기정보공학부",
+      "중앙대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "중앙대학교",
+    "registeredSlug": "cau",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "원래 서울대 전기정보공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "review": "원래 서울대 전기정보공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.7%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-22T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-073",
+    "admittedUniversities": [
+      "서울대학교",
+      "이화여자대학교",
+      "연세대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "ewha",
+      "yonsei"
+    ],
+    "admittedMajors": {
+      "서울대학교": "생명과학부",
+      "이화여자대학교": "의예과",
+      "연세대학교": "생명과학부"
+    },
+    "waitlistedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "korea"
+    ],
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "생명과학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "정시 (수능)으로 서울대 생명과학부와 이화여대 의예과에 동시 합격했고, 고민 끝에 서울대 생명과학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다.",
+    "review": "정시 (수능)으로 서울대 생명과학부와 이화여대 의예과에 동시 합격했고, 고민 끝에 서울대 생명과학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 백분위 99.2% (표점 408)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-23T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-074",
+    "admittedUniversities": [
+      "서울대학교",
+      "아주대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "ajou"
+    ],
+    "admittedMajors": {
+      "서울대학교": "항공우주공학과",
+      "아주대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "아주대학교",
+    "registeredSlug": "ajou",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "현역 때 서울대 항공우주공학과 붙고 1년 다니다가 반수로 아주대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 ",
+    "review": "현역 때 서울대 항공우주공학과 붙고 1년 다니다가 반수로 아주대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 98.7%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-24T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-075",
+    "admittedUniversities": [
+      "서울대학교",
+      "인하대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "inha"
+    ],
+    "admittedMajors": {
+      "서울대학교": "건설환경공학부",
+      "인하대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "가톨릭대학교"
+    ],
+    "waitlistedSlugs": [
+      "catholic-kr"
+    ],
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "인하대학교",
+    "registeredSlug": "inha",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능) 전형에서 서울대 건설환경공학부 최초합, 인하대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 인하대 의예과에 예치금을 넣었습니다. 서울대 건설환경공학부 포기할 때 많이 아쉽긴 했습니",
+    "review": "정시 (수능) 전형에서 서울대 건설환경공학부 최초합, 인하대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 인하대 의예과에 예치금을 넣었습니다. 서울대 건설환경공학부 포기할 때 많이 아쉽긴 했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.8% (표점 414)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-25T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-076",
+    "admittedUniversities": [
+      "서울대학교",
+      "가천대학교",
+      "KAIST"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "gachon",
+      "kaist"
+    ],
+    "admittedMajors": {
+      "서울대학교": "수리과학부",
+      "가천대학교": "의예과",
+      "KAIST": "수리과학부"
+    },
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "수리과학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "가천대 의예과와 서울대 수리과학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 수리과학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "review": "가천대 의예과와 서울대 수리과학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 수리과학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 99.3%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-02-01T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-077",
+    "admittedUniversities": [
+      "서울대학교",
+      "순천향대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "sch"
+    ],
+    "admittedMajors": {
+      "서울대학교": "산업공학과",
+      "순천향대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "울산대학교"
+    ],
+    "waitlistedSlugs": [
+      "ulsan"
+    ],
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "순천향대학교",
+    "registeredSlug": "sch",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 산업공학과을 함께 썼고 둘 다 붙었습니다. 수시 (지역균형) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 산업공학과을 함께 썼고 둘 다 붙었습니다. 수시 (지역균형) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "gpa": "내신 1.31",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (지역균형)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-12-02T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-078",
+    "admittedUniversities": [
+      "서울대학교",
+      "한림대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "hallym"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경영대학",
+      "한림대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "한림대학교",
+    "registeredSlug": "hallym",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "서울대 경영대학랑 한림대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한림대 의예과가 훨씬 안전하다고 결론 냈습니다. 수시 (지역인재)으로 합격한 만큼 6년 열심히 버텨보려 합니다.",
+    "review": "서울대 경영대학랑 한림대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한림대 의예과가 훨씬 안전하다고 결론 냈습니다. 수시 (지역인재)으로 합격한 만큼 6년 열심히 버텨보려 합니다.",
+    "specs": {
+      "gpa": "내신 1.38"
+    },
+    "admissionType": "수시 (지역인재)",
+    "verified": false,
+    "year": 2023,
+    "source": "seed",
+    "createdAt": "2023-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-079",
+    "admittedUniversities": [
+      "서울대학교",
+      "인제대학교",
+      "고려대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "inje",
+      "korea"
+    ],
+    "admittedMajors": {
+      "서울대학교": "기계공학부",
+      "인제대학교": "의예과",
+      "고려대학교(서울캠)": "기계공학부"
+    },
+    "waitlistedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "yonsei"
+    ],
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "기계공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수시 (교과)으로 서울대 기계공학부와 인제대 의예과에 동시 합격했고, 고민 끝에 서울대 기계공학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다.",
+    "review": "수시 (교과)으로 서울대 기계공학부와 인제대 의예과에 동시 합격했고, 고민 끝에 서울대 기계공학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (교과)",
+    "verified": true,
+    "year": 2022,
+    "source": "seed",
+    "createdAt": "2022-12-04T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-080",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "자유전공학부",
+      "경북대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "원래 서울대 자유전공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 경북대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 경북대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "review": "원래 서울대 자유전공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 경북대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 경북대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "specs": {
+      "gpa": "내신 1.10"
+    },
+    "admissionType": "수시 (논술)",
+    "verified": false,
+    "year": 2021,
+    "source": "seed",
+    "createdAt": "2021-12-05T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-081",
+    "admittedUniversities": [
+      "서울대학교",
+      "부산대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "pnu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "원자핵공학과",
+      "부산대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "성균관대학교"
+    ],
+    "waitlistedSlugs": [
+      "skku"
+    ],
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "원자핵공학과",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수능 성적에 맞춰 부산대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 원자핵공학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "review": "수능 성적에 맞춰 부산대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 원자핵공학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 98.4% (표점 408)",
+      "scholarship": "국립대 등록금·성적장학"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-06T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-082",
+    "admittedUniversities": [
+      "서울대학교",
+      "전남대학교",
+      "POSTECH"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "jnu",
+      "postech"
+    ],
+    "admittedMajors": {
+      "서울대학교": "컴퓨터공학부",
+      "전남대학교": "의예과",
+      "POSTECH": "컴퓨터공학부"
+    },
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "전남대학교",
+    "registeredSlug": "jnu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "현역 때 서울대 컴퓨터공학부 붙고 1년 다니다가 반수로 전남대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선",
+    "review": "현역 때 서울대 컴퓨터공학부 붙고 1년 다니다가 반수로 전남대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 99.5%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-07T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-083",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "물리천문학부",
+      "경북대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "korea"
+    ],
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능) 전형에서 서울대 물리천문학부 최초합, 충남대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 충남대 의예과에 예치금을 넣었습니다. 서울대 물리천문학부 포기할 때 많이 아쉽긴 했습니다.",
+    "review": "정시 (수능) 전형에서 서울대 물리천문학부 최초합, 충남대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 충남대 의예과에 예치금을 넣었습니다. 서울대 물리천문학부 포기할 때 많이 아쉽긴 했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.0% (표점 414)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-08T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-084",
+    "admittedUniversities": [
+      "서울대학교",
+      "전북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "jbnu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "재료공학부",
+      "전북대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "재료공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "솔직히 전북대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 재료공학부에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "review": "솔직히 전북대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 재료공학부에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 98.5%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-09T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-085",
+    "admittedUniversities": [
+      "서울대학교",
+      "충북대학교",
+      "성균관대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "cbnu",
+      "skku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경제학부",
+      "충북대학교": "의예과",
+      "성균관대학교": "경제학부"
+    },
+    "waitlistedUniversities": [
+      "가톨릭대학교"
+    ],
+    "waitlistedSlugs": [
+      "catholic-kr"
+    ],
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "충북대학교",
+    "registeredSlug": "cbnu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 경제학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 충북대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 경제학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 충북대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 백분위 99.6% (표점 420)",
+      "scholarship": "국립대 등록금·성적장학"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-10T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-086",
+    "admittedUniversities": [
+      "서울대학교",
+      "경상국립대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "gnu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "화학생물공학부",
+      "경상국립대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "경상국립대학교",
+    "registeredSlug": "gnu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "서울대 화학생물공학부랑 경상국립대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 경상국립대 의예과가 훨씬 안전하다고 결론 냈습니다. 정시 (수능)으로 합격한 만큼 6년 열심히 버텨보려 ",
+    "review": "서울대 화학생물공학부랑 경상국립대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 경상국립대 의예과가 훨씬 안전하다고 결론 냈습니다. 정시 (수능)으로 합격한 만큼 6년 열심히 버텨보려 합니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.1%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-087",
+    "admittedUniversities": [
+      "서울대학교",
+      "강원대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "kangwon"
+    ],
+    "admittedMajors": {
+      "서울대학교": "첨단융합학부",
+      "강원대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "울산대학교"
+    ],
+    "waitlistedSlugs": [
+      "ulsan"
+    ],
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "첨단융합학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수능 성적에 맞춰 강원대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 첨단융합학부입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "review": "수능 성적에 맞춰 강원대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 첨단융합학부입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "specs": {
+      "gpa": "내신 1.17",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (지역균형)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-12-12T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-088",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교",
+      "연세대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu",
+      "yonsei"
+    ],
+    "admittedMajors": {
+      "서울대학교": "통계학과",
+      "경북대학교": "의예과",
+      "연세대학교": "통계학과"
+    },
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "원래 서울대 통계학과가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 제주대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 제주대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "review": "원래 서울대 통계학과가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 제주대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 제주대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "specs": {
+      "gpa": "내신 1.24"
+    },
+    "admissionType": "수시 (지역인재)",
+    "verified": true,
+    "year": 2023,
+    "source": "seed",
+    "createdAt": "2023-12-13T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-089",
+    "admittedUniversities": [
+      "서울대학교",
+      "영남대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "yu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "전기정보공학부",
+      "영남대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "yonsei"
+    ],
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "전기정보공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수시 (교과)으로 영남대 의예과 최초합, 서울대 전기정보공학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 전기정보공학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다.",
+    "review": "수시 (교과)으로 영남대 의예과 최초합, 서울대 전기정보공학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 전기정보공학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다.",
+    "specs": {
+      "gpa": "내신 1.31",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (교과)",
+    "verified": false,
+    "year": 2022,
+    "source": "seed",
+    "createdAt": "2022-12-14T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-090",
+    "admittedUniversities": [
+      "서울대학교",
+      "계명대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "kmu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "생명과학부",
+      "계명대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "계명대학교",
+    "registeredSlug": "kmu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "현역 때 서울대 생명과학부 붙고 1년 다니다가 반수로 계명대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (논술) 준비하느라 힘들었지만 후회 없는 선택",
+    "review": "현역 때 서울대 생명과학부 붙고 1년 다니다가 반수로 계명대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (논술) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "gpa": "내신 1.38"
+    },
+    "admissionType": "수시 (논술)",
+    "verified": false,
+    "year": 2021,
+    "source": "seed",
+    "createdAt": "2021-12-15T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-091",
+    "admittedUniversities": [
+      "서울대학교",
+      "단국대학교",
+      "KAIST"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "dankook",
+      "kaist"
+    ],
+    "admittedMajors": {
+      "서울대학교": "항공우주공학과",
+      "단국대학교": "의예과",
+      "KAIST": "항공우주공학과"
+    },
+    "waitlistedUniversities": [
+      "성균관대학교"
+    ],
+    "waitlistedSlugs": [
+      "skku"
+    ],
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "단국대학교",
+    "registeredSlug": "dankook",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능) 전형에서 서울대 항공우주공학과 최초합, 단국대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 단국대 의예과에 예치금을 넣었습니다. 서울대 항공우주공학과 포기할 때 많이 아쉽긴 했습니",
+    "review": "정시 (수능) 전형에서 서울대 항공우주공학과 최초합, 단국대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 단국대 의예과에 예치금을 넣었습니다. 서울대 항공우주공학과 포기할 때 많이 아쉽긴 했습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 백분위 99.8% (표점 414)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-16T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-092",
+    "admittedUniversities": [
+      "서울대학교",
+      "조선대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "chosun"
+    ],
+    "admittedMajors": {
+      "서울대학교": "건설환경공학부",
+      "조선대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "건설환경공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "지방 조선대 의예과랑 서울대 건설환경공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니",
+    "review": "지방 조선대 의예과랑 서울대 건설환경공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.3%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-17T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-093",
+    "admittedUniversities": [
+      "서울대학교",
+      "동아대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "donga"
+    ],
+    "admittedMajors": {
+      "서울대학교": "수리과학부",
+      "동아대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "korea"
+    ],
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "동아대학교",
+    "registeredSlug": "donga",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 수리과학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 동아대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 수리과학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 동아대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "testScore": "수능 백분위 98.8% (표점 420)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-18T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-094",
+    "admittedUniversities": [
+      "서울대학교",
+      "을지대학교",
+      "고려대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "eulji",
+      "korea"
+    ],
+    "admittedMajors": {
+      "서울대학교": "산업공학과",
+      "을지대학교": "의예과",
+      "고려대학교(서울캠)": "산업공학과"
+    },
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "산업공학과",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "을지대 의예과와 서울대 산업공학과 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 산업공학과 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "review": "을지대 의예과와 서울대 산업공학과 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 산업공학과 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 99.9%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-19T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-095",
+    "admittedUniversities": [
+      "서울대학교",
+      "건양대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "konyang"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경영대학",
+      "건양대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "가톨릭대학교"
+    ],
+    "waitlistedSlugs": [
+      "catholic-kr"
+    ],
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "경영대학",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "정시 (수능)으로 건양대 의예과 최초합, 서울대 경영대학 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 경영대학에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다.",
+    "review": "정시 (수능)으로 건양대 의예과 최초합, 서울대 경영대학 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 경영대학에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.4% (표점 426)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-20T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-096",
+    "admittedUniversities": [
+      "서울대학교",
+      "원광대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "wku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "기계공학부",
+      "원광대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "원광대학교",
+    "registeredSlug": "wku",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "원래 서울대 기계공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 원광대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 원광대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "review": "원래 서울대 기계공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 원광대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 원광대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 98.9%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-02-21T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-097",
+    "admittedUniversities": [
+      "서울대학교",
+      "연세대학교(서울캠)",
+      "POSTECH"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "yonsei",
+      "postech"
+    ],
+    "admittedMajors": {
+      "서울대학교": "자유전공학부",
+      "연세대학교(서울캠)": "의예과",
+      "POSTECH": "자유전공학부"
+    },
+    "registeredUniversity": "연세대학교(서울캠)",
+    "registeredSlug": "yonsei",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "수시 (지역균형)으로 서울대 자유전공학부와 연세대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 연세대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 ",
+    "review": "수시 (지역균형)으로 서울대 자유전공학부와 연세대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 연세대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (지역균형)",
+    "verified": true,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-12-22T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-098",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu"
+    ],
+    "admittedMajors": {
+      "서울대학교": "원자핵공학과",
+      "경북대학교": "의예과"
+    },
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "현역 때 서울대 원자핵공학과 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (지역인재) 준비하느라 힘들었지만 후회 없",
+    "review": "현역 때 서울대 원자핵공학과 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (지역인재) 준비하느라 힘들었지만 후회 없는 선택입니다.",
+    "specs": {
+      "gpa": "내신 1.10"
+    },
+    "admissionType": "수시 (지역인재)",
+    "verified": false,
+    "year": 2023,
+    "source": "seed",
+    "createdAt": "2023-12-23T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-099",
+    "admittedUniversities": [
+      "서울대학교",
+      "성균관대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "skku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "컴퓨터공학부",
+      "성균관대학교": "의예과"
+    },
+    "registeredUniversity": "성균관대학교",
+    "registeredSlug": "skku",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "수시 (교과) 전형에서 서울대 컴퓨터공학부 최초합, 성균관대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 성균관대 의예과에 예치금을 넣었습니다. 서울대 컴퓨터공학부 포기할 때 많이 아쉽긴 했습니",
+    "review": "수시 (교과) 전형에서 서울대 컴퓨터공학부 최초합, 성균관대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 성균관대 의예과에 예치금을 넣었습니다. 서울대 컴퓨터공학부 포기할 때 많이 아쉽긴 했습니다.",
+    "specs": {
+      "gpa": "내신 1.17",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (교과)",
+    "verified": false,
+    "year": 2022,
+    "source": "seed",
+    "createdAt": "2022-12-24T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-100",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교",
+      "성균관대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu",
+      "skku"
+    ],
+    "admittedMajors": {
+      "서울대학교": "물리천문학부",
+      "경북대학교": "의예과",
+      "성균관대학교": "물리천문학부"
+    },
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "수능 끝나고 가군 울산대 의예과, 나군 서울대 물리천문학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 울산대 의예과가 맞는 길이",
+    "review": "수능 끝나고 가군 울산대 의예과, 나군 서울대 물리천문학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 울산대 의예과가 맞는 길이라고 봅니다.",
+    "specs": {
+      "gpa": "내신 1.24"
+    },
+    "admissionType": "수시 (논술)",
+    "verified": true,
+    "year": 2021,
+    "source": "seed",
+    "createdAt": "2021-12-25T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-101",
+    "admittedUniversities": [
+      "서울대학교",
+      "고려대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "korea"
+    ],
+    "admittedMajors": {
+      "서울대학교": "재료공학부",
+      "고려대학교(서울캠)": "의예과"
+    },
+    "registeredUniversity": "고려대학교(서울캠)",
+    "registeredSlug": "korea",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "메이저 의대"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 재료공학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 재료공학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.6% (표점 420)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-01T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-102",
+    "admittedUniversities": [
+      "서울대학교",
+      "한양대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "hanyang"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경제학부",
+      "한양대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "한양대학교",
+    "registeredSlug": "hanyang",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "서울대 경제학부랑 한양대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한양대 의예과가 훨씬 안전하다고 결론 냈습니다. 정시 (수능)으로 합격한 만큼 6년 열심히 버텨보려 합니다.",
+    "review": "서울대 경제학부랑 한양대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한양대 의예과가 훨씬 안전하다고 결론 냈습니다. 정시 (수능)으로 합격한 만큼 6년 열심히 버텨보려 합니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.1%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-02T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-103",
+    "admittedUniversities": [
+      "서울대학교",
+      "경희대학교(서울캠)",
+      "연세대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "khu",
+      "yonsei"
+    ],
+    "admittedMajors": {
+      "서울대학교": "화학생물공학부",
+      "경희대학교(서울캠)": "의예과",
+      "연세대학교": "화학생물공학부"
+    },
+    "waitlistedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "korea"
+    ],
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "화학생물공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "정시 (수능)으로 서울대 화학생물공학부와 경희대 의예과에 동시 합격했고, 고민 끝에 서울대 화학생물공학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다.",
+    "review": "정시 (수능)으로 서울대 화학생물공학부와 경희대 의예과에 동시 합격했고, 고민 끝에 서울대 화학생물공학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 백분위 98.6% (표점 426)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-03T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-104",
+    "admittedUniversities": [
+      "서울대학교",
+      "중앙대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "cau"
+    ],
+    "admittedMajors": {
+      "서울대학교": "첨단융합학부",
+      "중앙대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "중앙대학교",
+    "registeredSlug": "cau",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "원래 서울대 첨단융합학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "review": "원래 서울대 첨단융합학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "specs": {
+      "testScore": "수능 국수영탐 11111 (백분위 99.7%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-04T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-105",
+    "admittedUniversities": [
+      "서울대학교",
+      "이화여자대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "ewha"
+    ],
+    "admittedMajors": {
+      "서울대학교": "통계학과",
+      "이화여자대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "가톨릭대학교"
+    ],
+    "waitlistedSlugs": [
+      "catholic-kr"
+    ],
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "이화여자대학교",
+    "registeredSlug": "ewha",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "정시 (수능)으로 서울대 통계학과와 이화여대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 이화여대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활",
+    "review": "정시 (수능)으로 서울대 통계학과와 이화여대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 이화여대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.2% (표점 408)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "seed",
+    "createdAt": "2025-02-05T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-106",
+    "admittedUniversities": [
+      "서울대학교",
+      "아주대학교",
+      "KAIST"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "ajou",
+      "kaist"
+    ],
+    "admittedMajors": {
+      "서울대학교": "전기정보공학부",
+      "아주대학교": "의예과",
+      "KAIST": "전기정보공학부"
+    },
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "전기정보공학부",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "아주대 의예과와 서울대 전기정보공학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 전기정보공학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "review": "아주대 의예과와 서울대 전기정보공학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 전기정보공학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 98.7%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-02-06T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-107",
+    "admittedUniversities": [
+      "서울대학교",
+      "인하대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "inha"
+    ],
+    "admittedMajors": {
+      "서울대학교": "생명과학부",
+      "인하대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "울산대학교"
+    ],
+    "waitlistedSlugs": [
+      "ulsan"
+    ],
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "인하대학교",
+    "registeredSlug": "inha",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수시 (지역균형) 전형에서 서울대 생명과학부 최초합, 인하대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 인하대 의예과에 예치금을 넣었습니다. 서울대 생명과학부 포기할 때 많이 아쉽긴 했습니다.",
+    "review": "수시 (지역균형) 전형에서 서울대 생명과학부 최초합, 인하대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 인하대 의예과에 예치금을 넣었습니다. 서울대 생명과학부 포기할 때 많이 아쉽긴 했습니다.",
+    "specs": {
+      "gpa": "내신 1.31",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (지역균형)",
+    "verified": false,
+    "year": 2024,
+    "source": "seed",
+    "createdAt": "2024-12-07T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-108",
+    "admittedUniversities": [
+      "서울대학교",
+      "가천대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "gachon"
+    ],
+    "admittedMajors": {
+      "서울대학교": "항공우주공학과",
+      "가천대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "성균관대학교"
+    ],
+    "rejectedSlugs": [
+      "skku"
+    ],
+    "registeredUniversity": "가천대학교",
+    "registeredSlug": "gachon",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "수능 끝나고 가군 가천대 의예과, 나군 서울대 항공우주공학과 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 가천대 의예과가 맞는 길",
+    "review": "수능 끝나고 가군 가천대 의예과, 나군 서울대 항공우주공학과 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 가천대 의예과가 맞는 길이라고 봅니다.",
+    "specs": {
+      "gpa": "내신 1.38"
+    },
+    "admissionType": "수시 (지역인재)",
+    "verified": false,
+    "year": 2023,
+    "source": "seed",
+    "createdAt": "2023-12-08T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-109",
+    "admittedUniversities": [
+      "서울대학교",
+      "순천향대학교",
+      "고려대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "sch",
+      "korea"
+    ],
+    "admittedMajors": {
+      "서울대학교": "건설환경공학부",
+      "순천향대학교": "의예과",
+      "고려대학교(서울캠)": "건설환경공학부"
+    },
+    "waitlistedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "waitlistedSlugs": [
+      "yonsei"
+    ],
+    "rejectedUniversities": [
+      "울산대학교"
+    ],
+    "rejectedSlugs": [
+      "ulsan"
+    ],
+    "registeredUniversity": "순천향대학교",
+    "registeredSlug": "sch",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 건설환경공학부을 함께 썼고 둘 다 붙었습니다. 수시 (교과) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습",
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 건설환경공학부을 함께 썼고 둘 다 붙었습니다. 수시 (교과) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다.",
+    "specs": {
+      "gpa": "내신 1.03",
+      "testScore": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "admissionType": "수시 (교과)",
+    "verified": true,
+    "year": 2022,
+    "source": "seed",
+    "createdAt": "2022-12-09T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-110",
+    "admittedUniversities": [
+      "서울대학교",
+      "한림대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "hallym"
+    ],
+    "admittedMajors": {
+      "서울대학교": "수리과학부",
+      "한림대학교": "의예과"
+    },
+    "rejectedUniversities": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "korea"
+    ],
+    "registeredUniversity": "한림대학교",
+    "registeredSlug": "hallym",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "서울대 수리과학부랑 한림대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한림대 의예과가 훨씬 안전하다고 결론 냈습니다. 수시 (논술)으로 합격한 만큼 6년 열심히 버텨보려 합니다.",
+    "review": "서울대 수리과학부랑 한림대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한림대 의예과가 훨씬 안전하다고 결론 냈습니다. 수시 (논술)으로 합격한 만큼 6년 열심히 버텨보려 합니다.",
+    "specs": {
+      "gpa": "내신 1.10"
+    },
+    "admissionType": "수시 (논술)",
+    "verified": false,
+    "year": 2021,
+    "source": "seed",
+    "createdAt": "2021-12-10T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-111",
+    "admittedUniversities": [
+      "서울대학교",
+      "인제대학교"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "inje"
+    ],
+    "admittedMajors": {
+      "서울대학교": "산업공학과",
+      "인제대학교": "의예과"
+    },
+    "waitlistedUniversities": [
+      "성균관대학교"
+    ],
+    "waitlistedSlugs": [
+      "skku"
+    ],
+    "rejectedUniversities": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSlugs": [
+      "yonsei"
+    ],
+    "registeredUniversity": "서울대학교",
+    "registeredSlug": "snu",
+    "registeredMajor": "산업공학과",
+    "reasonTags": [
+      "서울대 진학",
+      "전공 적성",
+      "연구·커리어"
+    ],
+    "quote": "수능 성적에 맞춰 인제대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 산업공학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "review": "수능 성적에 맞춰 인제대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 산업공학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 99.4% (표점 426)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "kr-snumed-112",
+    "admittedUniversities": [
+      "서울대학교",
+      "경북대학교",
+      "POSTECH"
+    ],
+    "admittedSlugs": [
+      "snu",
+      "knu",
+      "postech"
+    ],
+    "admittedMajors": {
+      "서울대학교": "경영대학",
+      "경북대학교": "의예과",
+      "POSTECH": "경영대학"
+    },
+    "rejectedUniversities": [
+      "가톨릭대학교"
+    ],
+    "rejectedSlugs": [
+      "catholic-kr"
+    ],
+    "registeredUniversity": "경북대학교",
+    "registeredSlug": "knu",
+    "registeredMajor": "의예과",
+    "reasonTags": [
+      "의예과 진학",
+      "전문직 안정성",
+      "의대 선택"
+    ],
+    "quote": "원래 서울대 경영대학가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 경북대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 경북대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "review": "원래 서울대 경영대학가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 경북대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 경북대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "수능 국수영탐 11111 (백분위 98.9%)"
+    },
+    "admissionType": "정시 (수능)",
+    "verified": true,
+    "year": 2026,
+    "source": "seed",
+    "createdAt": "2026-02-12T09:00:00.000Z"
+  },
+  {
     "id": "v2b-559d01991458b63e",
     "admittedUniversities": [
       "서던캘리포니아 대학교 (USC)",
@@ -31611,474 +36321,6 @@
     "verified": true,
     "year": 2027,
     "createdAt": "2026-11-29T00:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0015",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-28T20:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0016",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-28T16:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0017",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": false,
-    "year": 2027,
-    "createdAt": "2026-11-28T12:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0018",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-28T08:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0019",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-28T04:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0020",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": false,
-    "year": 2027,
-    "createdAt": "2026-11-28T00:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0021",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-27T20:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0022",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-27T16:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0023",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": false,
-    "year": 2027,
-    "createdAt": "2026-11-27T12:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0024",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-27T08:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0025",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-27T04:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0026",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": false,
-    "year": 2027,
-    "createdAt": "2026-11-27T00:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0027",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-26T20:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0028",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-26T16:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0029",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": false,
-    "year": 2027,
-    "createdAt": "2026-11-26T12:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0030",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-26T08:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0031",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": true,
-    "year": 2027,
-    "createdAt": "2026-11-26T04:19:17.610Z"
-  },
-  {
-    "id": "ca-2027-0032",
-    "admittedUniversities": [
-      "경북대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "경북대학교",
-    "admittedSlugs": [
-      "knu",
-      "snu"
-    ],
-    "registeredSlug": "knu",
-    "admittedMajors": {
-      "경북대학교": "의예과",
-      "서울대학교": "전기전자공학부"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "전공 적성",
-      "장학금·학비"
-    ],
-    "quote": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "verified": false,
-    "year": 2027,
-    "createdAt": "2026-11-26T00:19:17.610Z"
   },
   {
     "id": "ca-2027-0033",

@@ -90,7 +90,7 @@ export interface TrackGroupMeta {
 const TRACK_GROUP_CONFIGS: TrackGroupMeta[] = [
   {
     slug: "med",
-    regex: /의예|의대|의학과|의과대/,
+    regex: /(?<![한치수])(?:의예|의대|의학과|의과대)/,
     rawQuery: "의예",
     aliases: ["med", "medical", "의대", "의예과", "전국 의대", "의대 (의예과)"],
     profile: {
@@ -334,10 +334,19 @@ export function submissionMatchesEntity(
 ): boolean {
   const track = getTrackGroupBySlugOrName(entity.slug);
   if (track) {
-    const hay = `${s.registeredMajor || ""} ${s.review || ""} ${s.quote || ""} ${(
+    // Strip non-MD medical words when matching pure MD ("med") track so 한의예과/치의예과/수의예과 never leak in
+    const rawHay = `${s.registeredMajor || ""} ${s.review || ""} ${s.quote || ""} ${(
       s.admittedUniversities || []
     ).join(" ")}`;
-    return track.regex.test(hay);
+    if (track.slug === "med") {
+      const majorStr = s.registeredMajor || "";
+      if (/한의|치의|치예|치대|수의|약학|약대/.test(majorStr) && !/(?<![한치수])(?:의예|의대|의학과|의과대)/.test(`${s.review || ""} ${s.quote || ""}`)) {
+        return false;
+      }
+      const cleaned = rawHay.replace(/한의예과?|한의학과?|한의대|치의예과?|치의학과?|치과대학?|수의예과?|수의학과?|수의대/g, " ");
+      return track.regex.test(cleaned);
+    }
+    return track.regex.test(rawHay);
   }
   return Boolean(
     (s.admittedSlugs && s.admittedSlugs.includes(entity.slug)) ||

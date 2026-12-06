@@ -395,7 +395,12 @@ export default function RawDatasetExplorer() {
         ]
           .join(" ")
           .toLowerCase();
-        if (!hay.includes(q)) return false;
+        // Prevent pure Medical School queries ("의예", "의예과", "의대", "의학과") from falsely matching 한의예과/치의예과/수의예과
+        if (/^(?:의예|의예과|의대|의학과)$/.test(q)) {
+          if (!/(?<![한치수])(?:의예|의대|의학과|의과대)/.test(hay)) return false;
+        } else if (!hay.includes(q)) {
+          return false;
+        }
       }
 
       return true;

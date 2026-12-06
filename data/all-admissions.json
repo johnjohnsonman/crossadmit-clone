@@ -1,5 +1,2933 @@
 [
   {
+    "id": "kr-snumed-adm-dc-4a45b70f684a20",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "전기정보공학부",
+    "year": 2025,
+    "admissionType": "수시 (학종)",
+    "status": "등록",
+    "createdAt": "2025-02-18T09:00:00.000Z",
+    "source": "web",
+    "username": "dc_서울대갤",
+    "alsoAdmitted": [
+      "경북대학교"
+    ],
+    "review": "하 시발 의대버리고 서울대 갈걸\n좆되고있는게 너무 많아서 찾다가 관뒀는데\n\n1. 페미니즘 정책으로 인한 출산율 급감\n\n2. 난민\n\n3. 최저임금 상승으로 인한 빈부격차 상승 그리고 자영업자 폐업 및 실업률 상승, 경제성장률 감소\n\n4. 원전 폐기로 인한 전기료 상승과 대기오염, 삼림파괴\n\n5. 한미연합군사훈련 중지\n\n등등등....\n\n자기 대가리를 자기가 깨면서 괜찮을 것이라고 외치는데, 그 결과로 역시나 대가리가 깨져 뒈지는중 ㅇㅇ\n\n망할 짓을 하니 역시나 망하는구나, 쌤통이다 하는 생각만 든다 ㅋㅋ\n\n그냥 이딴 병신국가는 지구상에서 사라지는 것이 마땅하다"
+  },
+  {
+    "id": "kr-snumed-adm-001",
+    "university": "연세대학교(서울캠)",
+    "universityEn": "Yonsei University",
+    "universitySlug": "yonsei",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-01T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2026_1",
+    "alsoAdmitted": [
+      "서울대학교",
+      "KAIST"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.4% (표점 408)"
+    },
+    "review": "정시 (수능)으로 서울대 화학생물공학부와 연세대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 연세대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다."
+  },
+  {
+    "id": "kr-snumed-adm-002",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-02T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2026_2",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.5%)"
+    },
+    "review": "현역 때 서울대 첨단융합학부 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-003",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "통계학과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-03T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2025_3",
+    "alsoAdmitted": [
+      "성균관대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.0% (표점 414)"
+    },
+    "review": "수능 성적에 맞춰 성균관대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 통계학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-004",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-04T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2025_4",
+    "alsoAdmitted": [
+      "서울대학교",
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.5%)"
+    },
+    "review": "수능 끝나고 가군 울산대 의예과, 나군 서울대 전기정보공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 울산대 의예과가 맞는 길이라고 봅니다."
+  },
+  {
+    "id": "kr-snumed-adm-005",
+    "university": "고려대학교(서울캠)",
+    "universityEn": "Korea University",
+    "universitySlug": "korea",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-05T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_5",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.6% (표점 420)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 생명과학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-006",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "항공우주공학과",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-06T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2024_6",
+    "alsoAdmitted": [
+      "한양대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.1%)"
+    },
+    "review": "솔직히 한양대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 항공우주공학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-007",
+    "university": "경희대학교(서울캠)",
+    "universityEn": "Kyung Hee University",
+    "universitySlug": "khu",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-07T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2024_7",
+    "alsoAdmitted": [
+      "서울대학교",
+      "POSTECH"
+    ],
+    "waitlistedSchools": [
+      "울산대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (지역균형)으로 경희대 의예과와 서울대 건설환경공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 경희대 의예과 진학을 최종 확정했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-008",
+    "university": "중앙대학교",
+    "universityEn": "Chung-Ang University",
+    "universitySlug": "cau",
+    "major": "의예과",
+    "year": 2023,
+    "admissionType": "수시 (지역인재)",
+    "status": "등록",
+    "createdAt": "2023-12-08T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2023_8",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.10"
+    },
+    "review": "원래 서울대 수리과학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-009",
+    "university": "이화여자대학교",
+    "universityEn": "Ewha Womans University",
+    "universitySlug": "ewha",
+    "major": "의예과",
+    "year": 2022,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2022-12-09T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2022_9",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.17"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (교과)으로 서울대 산업공학과와 이화여대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 이화여대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다."
+  },
+  {
+    "id": "kr-snumed-adm-010",
+    "university": "아주대학교",
+    "universityEn": "Ajou University",
+    "universitySlug": "ajou",
+    "major": "의예과",
+    "year": 2021,
+    "admissionType": "수시 (논술)",
+    "status": "등록",
+    "createdAt": "2021-12-10T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2021_10",
+    "alsoAdmitted": [
+      "서울대학교",
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "review": "현역 때 서울대 경영대학 붙고 1년 다니다가 반수로 아주대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (논술) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-011",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "기계공학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-11T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2026_11",
+    "alsoAdmitted": [
+      "인하대학교"
+    ],
+    "waitlistedSchools": [
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.8% (표점 414)"
+    },
+    "review": "정시 (수능)으로 인하대 의예과 최초합, 서울대 기계공학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 기계공학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다."
+  },
+  {
+    "id": "kr-snumed-adm-012",
+    "university": "가천대학교",
+    "universityEn": "Gachon University",
+    "universitySlug": "gachon",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-12T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2026_12",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.3%)"
+    },
+    "review": "수능 끝나고 가군 가천대 의예과, 나군 서울대 자유전공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 가천대 의예과가 맞는 길이라고 봅니다."
+  },
+  {
+    "id": "kr-snumed-adm-013",
+    "university": "순천향대학교",
+    "universityEn": "Soonchunhyang University",
+    "universitySlug": "sch",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-13T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2025_13",
+    "alsoAdmitted": [
+      "서울대학교",
+      "연세대학교"
+    ],
+    "waitlistedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.8% (표점 420)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 원자핵공학과을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-014",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "컴퓨터공학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-14T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2025_14",
+    "alsoAdmitted": [
+      "한림대학교"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.9%)"
+    },
+    "review": "지방 한림대 의예과랑 서울대 컴퓨터공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다."
+  },
+  {
+    "id": "kr-snumed-adm-015",
+    "university": "인제대학교",
+    "universityEn": "Inje University",
+    "universitySlug": "inje",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-15T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_15",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "가톨릭대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.4% (표점 426)"
+    },
+    "review": "정시 (수능)으로 인제대 의예과와 서울대 물리천문학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 인제대 의예과 진학을 최종 확정했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-016",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "재료공학부",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-16T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_2024_16",
+    "alsoAdmitted": [
+      "경북대학교",
+      "KAIST"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.9%)"
+    },
+    "review": "경북대 의예과와 서울대 재료공학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 재료공학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다."
+  },
+  {
+    "id": "kr-snumed-adm-017",
+    "university": "부산대학교",
+    "universityEn": "Pusan National University",
+    "universitySlug": "pnu",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-17T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2024_17",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "울산대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.31"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (지역균형)으로 서울대 경제학부와 부산대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 부산대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다."
+  },
+  {
+    "id": "kr-snumed-adm-018",
+    "university": "전남대학교",
+    "universityEn": "Chonnam National University",
+    "universitySlug": "jnu",
+    "major": "의예과",
+    "year": 2023,
+    "admissionType": "수시 (지역인재)",
+    "status": "등록",
+    "createdAt": "2023-12-18T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2023_18",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.38"
+    },
+    "review": "현역 때 서울대 화학생물공학부 붙고 1년 다니다가 반수로 전남대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (지역인재) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-019",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "첨단융합학부",
+    "year": 2022,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2022-12-19T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_2022_19",
+    "alsoAdmitted": [
+      "경북대학교",
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (교과)으로 서울대 첨단융합학부와 충남대 의예과에 동시 합격했고, 고민 끝에 서울대 첨단융합학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-020",
+    "university": "전북대학교",
+    "universityEn": "Jeonbuk National University",
+    "universitySlug": "jbnu",
+    "major": "의예과",
+    "year": 2021,
+    "admissionType": "수시 (논술)",
+    "status": "등록",
+    "createdAt": "2021-12-20T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2021_20",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.10"
+    },
+    "review": "수능 끝나고 가군 전북대 의예과, 나군 서울대 통계학과 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 전북대 의예과가 맞는 길이라고 봅니다."
+  },
+  {
+    "id": "kr-snumed-adm-021",
+    "university": "충북대학교",
+    "universityEn": "Chungbuk National University",
+    "universitySlug": "cbnu",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2026_21",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.6% (표점 420)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 전기정보공학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 충북대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-022",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "생명과학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_2026_22",
+    "alsoAdmitted": [
+      "경상국립대학교",
+      "POSTECH"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.1%)"
+    },
+    "review": "경상국립대 의예과와 서울대 생명과학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 생명과학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다."
+  },
+  {
+    "id": "kr-snumed-adm-023",
+    "university": "강원대학교",
+    "universityEn": "Kangwon National University",
+    "universitySlug": "kangwon",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-23T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_23",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.6% (표점 426)"
+    },
+    "review": "정시 (수능)으로 강원대 의예과와 서울대 항공우주공학과 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 강원대 의예과 진학을 최종 확정했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-024",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "건설환경공학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-24T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2025_24",
+    "alsoAdmitted": [
+      "경북대학교"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.7%)"
+    },
+    "review": "솔직히 제주대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 건설환경공학부에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-025",
+    "university": "영남대학교",
+    "universityEn": "Yeungnam University",
+    "universitySlug": "yu",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-25T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2025_25",
+    "alsoAdmitted": [
+      "서울대학교",
+      "성균관대학교"
+    ],
+    "waitlistedSchools": [
+      "가톨릭대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.2% (표점 408)"
+    },
+    "review": "정시 (수능)으로 서울대 수리과학부와 영남대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 영남대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다."
+  },
+  {
+    "id": "kr-snumed-adm-026",
+    "university": "계명대학교",
+    "universityEn": "Keimyung University",
+    "universitySlug": "kmu",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-01T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2024_26",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.7%)"
+    },
+    "review": "현역 때 서울대 산업공학과 붙고 1년 다니다가 반수로 계명대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-027",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "경영대학",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-02T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2024_27",
+    "alsoAdmitted": [
+      "단국대학교"
+    ],
+    "waitlistedSchools": [
+      "울산대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.17"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수능 성적에 맞춰 단국대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 경영대학입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-028",
+    "university": "조선대학교",
+    "universityEn": "Chosun University",
+    "universitySlug": "chosun",
+    "major": "의예과",
+    "year": 2023,
+    "admissionType": "수시 (지역인재)",
+    "status": "등록",
+    "createdAt": "2023-12-03T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2023_28",
+    "alsoAdmitted": [
+      "서울대학교",
+      "연세대학교"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "review": "수능 끝나고 가군 조선대 의예과, 나군 서울대 기계공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 조선대 의예과가 맞는 길이라고 봅니다."
+  },
+  {
+    "id": "kr-snumed-adm-029",
+    "university": "동아대학교",
+    "universityEn": "Dong-A University",
+    "universitySlug": "donga",
+    "major": "의예과",
+    "year": 2022,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2022-12-04T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2022_29",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.31"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 자유전공학부을 함께 썼고 둘 다 붙었습니다. 수시 (교과) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 동아대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-030",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "원자핵공학과",
+    "year": 2021,
+    "admissionType": "수시 (논술)",
+    "status": "등록",
+    "createdAt": "2021-12-05T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2021_30",
+    "alsoAdmitted": [
+      "을지대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.38"
+    },
+    "review": "솔직히 을지대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 원자핵공학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-031",
+    "university": "건양대학교",
+    "universityEn": "Konyang University",
+    "universitySlug": "konyang",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-06T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2026_31",
+    "alsoAdmitted": [
+      "서울대학교",
+      "KAIST"
+    ],
+    "waitlistedSchools": [
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.4% (표점 426)"
+    },
+    "review": "정시 (수능)으로 건양대 의예과와 서울대 컴퓨터공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 건양대 의예과 진학을 최종 확정했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-032",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "물리천문학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-07T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2026_32",
+    "alsoAdmitted": [
+      "원광대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.9%)"
+    },
+    "review": "지방 원광대 의예과랑 서울대 물리천문학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다."
+  },
+  {
+    "id": "kr-snumed-adm-033",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "재료공학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-08T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2025_33",
+    "alsoAdmitted": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.4% (표점 408)"
+    },
+    "review": "수능 성적에 맞춰 연세대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 재료공학부입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-034",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-09T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2025_34",
+    "alsoAdmitted": [
+      "서울대학교",
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.5%)"
+    },
+    "review": "현역 때 서울대 경제학부 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-035",
+    "university": "성균관대학교",
+    "universityEn": "Sungkyunkwan University",
+    "universitySlug": "skku",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-10T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_35",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.0% (표점 414)"
+    },
+    "review": "정시 (수능) 전형에서 서울대 화학생물공학부 최초합, 성균관대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 성균관대 의예과에 예치금을 넣었습니다. 서울대 화학생물공학부 포기할 때 많이 아쉽긴 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-036",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-11T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2024_36",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.5%)"
+    },
+    "review": "수능 끝나고 가군 울산대 의예과, 나군 서울대 첨단융합학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 울산대 의예과가 맞는 길이라고 봅니다."
+  },
+  {
+    "id": "kr-snumed-adm-037",
+    "university": "고려대학교(서울캠)",
+    "universityEn": "Korea University",
+    "universitySlug": "korea",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-12T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2024_37",
+    "alsoAdmitted": [
+      "서울대학교",
+      "POSTECH"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 통계학과을 함께 썼고 둘 다 붙었습니다. 수시 (지역균형) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-038",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "전기정보공학부",
+    "year": 2023,
+    "admissionType": "수시 (지역인재)",
+    "status": "등록",
+    "createdAt": "2023-12-13T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2023_38",
+    "alsoAdmitted": [
+      "한양대학교"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.10"
+    },
+    "review": "지방 한양대 의예과랑 서울대 전기정보공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 수시 (지역인재) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다."
+  },
+  {
+    "id": "kr-snumed-adm-039",
+    "university": "경희대학교(서울캠)",
+    "universityEn": "Kyung Hee University",
+    "universitySlug": "khu",
+    "major": "의예과",
+    "year": 2022,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2022-12-14T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2022_39",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.17"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (교과)으로 경희대 의예과와 서울대 생명과학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 경희대 의예과 진학을 최종 확정했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-040",
+    "university": "중앙대학교",
+    "universityEn": "Chung-Ang University",
+    "universitySlug": "cau",
+    "major": "의예과",
+    "year": 2021,
+    "admissionType": "수시 (논술)",
+    "status": "등록",
+    "createdAt": "2021-12-15T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2021_40",
+    "alsoAdmitted": [
+      "서울대학교",
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "review": "원래 서울대 항공우주공학과가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-041",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "건설환경공학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2026_41",
+    "alsoAdmitted": [
+      "이화여자대학교"
+    ],
+    "waitlistedSchools": [
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.2% (표점 408)"
+    },
+    "review": "정시 (수능)으로 이화여대 의예과 최초합, 서울대 건설환경공학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 건설환경공학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다."
+  },
+  {
+    "id": "kr-snumed-adm-042",
+    "university": "아주대학교",
+    "universityEn": "Ajou University",
+    "universitySlug": "ajou",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2026_42",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.7%)"
+    },
+    "review": "현역 때 서울대 수리과학부 붙고 1년 다니다가 반수로 아주대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-043",
+    "university": "인하대학교",
+    "universityEn": "Inha University",
+    "universitySlug": "inha",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-18T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2025_43",
+    "alsoAdmitted": [
+      "서울대학교",
+      "연세대학교"
+    ],
+    "waitlistedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.8% (표점 414)"
+    },
+    "review": "정시 (수능) 전형에서 서울대 산업공학과 최초합, 인하대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 인하대 의예과에 예치금을 넣었습니다. 서울대 산업공학과 포기할 때 많이 아쉽긴 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-044",
+    "university": "가천대학교",
+    "universityEn": "Gachon University",
+    "universitySlug": "gachon",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-19T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_44",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.3%)"
+    },
+    "review": "수능 끝나고 가군 가천대 의예과, 나군 서울대 경영대학 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 가천대 의예과가 맞는 길이라고 봅니다."
+  },
+  {
+    "id": "kr-snumed-adm-045",
+    "university": "순천향대학교",
+    "universityEn": "Soonchunhyang University",
+    "universitySlug": "sch",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-20T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_45",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "가톨릭대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.8% (표점 420)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 기계공학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-046",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "자유전공학부",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-21T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_2024_46",
+    "alsoAdmitted": [
+      "한림대학교",
+      "KAIST"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.9%)"
+    },
+    "review": "한림대 의예과와 서울대 자유전공학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 자유전공학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다."
+  },
+  {
+    "id": "kr-snumed-adm-047",
+    "university": "인제대학교",
+    "universityEn": "Inje University",
+    "universitySlug": "inje",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-22T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2024_47",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "울산대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.31"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (지역균형)으로 인제대 의예과와 서울대 원자핵공학과 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 인제대 의예과 진학을 최종 확정했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-048",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2023,
+    "admissionType": "수시 (지역인재)",
+    "status": "등록",
+    "createdAt": "2023-12-23T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2023_48",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.38"
+    },
+    "review": "원래 서울대 컴퓨터공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 경북대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 경북대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-049",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "물리천문학부",
+    "year": 2022,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2022-12-24T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_2022_49",
+    "alsoAdmitted": [
+      "부산대학교",
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (교과)으로 서울대 물리천문학부와 부산대 의예과에 동시 합격했고, 고민 끝에 서울대 물리천문학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-050",
+    "university": "전남대학교",
+    "universityEn": "Chonnam National University",
+    "universitySlug": "jnu",
+    "major": "의예과",
+    "year": 2021,
+    "admissionType": "수시 (논술)",
+    "status": "등록",
+    "createdAt": "2021-12-25T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2021_50",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.10"
+    },
+    "review": "현역 때 서울대 재료공학부 붙고 1년 다니다가 반수로 전남대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (논술) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-051",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "경제학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-01T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2026_51",
+    "alsoAdmitted": [
+      "경북대학교"
+    ],
+    "waitlistedSchools": [
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.0% (표점 414)"
+    },
+    "review": "수능 성적에 맞춰 충남대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 경제학부입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-052",
+    "university": "전북대학교",
+    "universityEn": "Jeonbuk National University",
+    "universitySlug": "jbnu",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-02T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2026_52",
+    "alsoAdmitted": [
+      "서울대학교",
+      "POSTECH"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.5%)"
+    },
+    "review": "수능 끝나고 가군 전북대 의예과, 나군 서울대 화학생물공학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 전북대 의예과가 맞는 길이라고 봅니다."
+  },
+  {
+    "id": "kr-snumed-adm-053",
+    "university": "충북대학교",
+    "universityEn": "Chungbuk National University",
+    "universitySlug": "cbnu",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-03T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_53",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.6% (표점 420)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 첨단융합학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 충북대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-054",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "통계학과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-04T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2025_54",
+    "alsoAdmitted": [
+      "경상국립대학교"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.1%)"
+    },
+    "review": "솔직히 경상국립대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 통계학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-055",
+    "university": "강원대학교",
+    "universityEn": "Kangwon National University",
+    "universitySlug": "kangwon",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-05T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2025_55",
+    "alsoAdmitted": [
+      "서울대학교",
+      "성균관대학교"
+    ],
+    "waitlistedSchools": [
+      "가톨릭대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.6% (표점 426)"
+    },
+    "review": "정시 (수능)으로 강원대 의예과와 서울대 전기정보공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 강원대 의예과 진학을 최종 확정했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-056",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-06T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2024_56",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.7%)"
+    },
+    "review": "원래 서울대 생명과학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 제주대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 제주대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-057",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "항공우주공학과",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-07T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2024_57",
+    "alsoAdmitted": [
+      "영남대학교"
+    ],
+    "waitlistedSchools": [
+      "울산대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.17"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수능 성적에 맞춰 영남대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 항공우주공학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-058",
+    "university": "계명대학교",
+    "universityEn": "Keimyung University",
+    "universitySlug": "kmu",
+    "major": "의예과",
+    "year": 2023,
+    "admissionType": "수시 (지역인재)",
+    "status": "등록",
+    "createdAt": "2023-12-08T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2023_58",
+    "alsoAdmitted": [
+      "서울대학교",
+      "연세대학교"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "review": "현역 때 서울대 건설환경공학부 붙고 1년 다니다가 반수로 계명대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (지역인재) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-059",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "수리과학부",
+    "year": 2022,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2022-12-09T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2022_59",
+    "alsoAdmitted": [
+      "단국대학교"
+    ],
+    "waitlistedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.31"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (교과)으로 단국대 의예과 최초합, 서울대 수리과학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 수리과학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다."
+  },
+  {
+    "id": "kr-snumed-adm-060",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "산업공학과",
+    "year": 2021,
+    "admissionType": "수시 (논술)",
+    "status": "등록",
+    "createdAt": "2021-12-10T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2021_60",
+    "alsoAdmitted": [
+      "조선대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.38"
+    },
+    "review": "솔직히 조선대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 산업공학과에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-061",
+    "university": "동아대학교",
+    "universityEn": "Dong-A University",
+    "universitySlug": "donga",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-11T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2026_61",
+    "alsoAdmitted": [
+      "서울대학교",
+      "KAIST"
+    ],
+    "waitlistedSchools": [
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.8% (표점 420)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 경영대학을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 동아대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-062",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "기계공학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-12T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2026_62",
+    "alsoAdmitted": [
+      "을지대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.9%)"
+    },
+    "review": "지방 을지대 의예과랑 서울대 기계공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다."
+  },
+  {
+    "id": "kr-snumed-adm-063",
+    "university": "건양대학교",
+    "universityEn": "Konyang University",
+    "universitySlug": "konyang",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-13T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_63",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.4% (표점 426)"
+    },
+    "review": "정시 (수능)으로 건양대 의예과와 서울대 자유전공학부 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 건양대 의예과 진학을 최종 확정했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-064",
+    "university": "원광대학교",
+    "universityEn": "Wonkwang University",
+    "universitySlug": "wku",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-14T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2025_64",
+    "alsoAdmitted": [
+      "서울대학교",
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.9%)"
+    },
+    "review": "원래 서울대 원자핵공학과가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 원광대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 원광대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-065",
+    "university": "연세대학교(서울캠)",
+    "universityEn": "Yonsei University",
+    "universitySlug": "yonsei",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-15T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_65",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.4% (표점 408)"
+    },
+    "review": "정시 (수능)으로 서울대 컴퓨터공학부와 연세대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 연세대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다."
+  },
+  {
+    "id": "kr-snumed-adm-066",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-16T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2024_66",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.5%)"
+    },
+    "review": "현역 때 서울대 물리천문학부 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-067",
+    "university": "성균관대학교",
+    "universityEn": "Sungkyunkwan University",
+    "universitySlug": "skku",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-17T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2024_67",
+    "alsoAdmitted": [
+      "서울대학교",
+      "POSTECH"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (지역균형) 전형에서 서울대 재료공학부 최초합, 성균관대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 성균관대 의예과에 예치금을 넣었습니다. 서울대 재료공학부 포기할 때 많이 아쉽긴 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-068",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "경제학부",
+    "year": 2023,
+    "admissionType": "수시 (지역인재)",
+    "status": "등록",
+    "createdAt": "2023-12-18T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2023_68",
+    "alsoAdmitted": [
+      "경북대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.10"
+    },
+    "review": "지방 울산대 의예과랑 서울대 경제학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 수시 (지역인재) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다."
+  },
+  {
+    "id": "kr-snumed-adm-069",
+    "university": "고려대학교(서울캠)",
+    "universityEn": "Korea University",
+    "universitySlug": "korea",
+    "major": "의예과",
+    "year": 2022,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2022-12-19T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2022_69",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.17"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 화학생물공학부을 함께 썼고 둘 다 붙었습니다. 수시 (교과) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-070",
+    "university": "한양대학교",
+    "universityEn": "Hanyang University",
+    "universitySlug": "hanyang",
+    "major": "의예과",
+    "year": 2021,
+    "admissionType": "수시 (논술)",
+    "status": "등록",
+    "createdAt": "2021-12-20T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2021_70",
+    "alsoAdmitted": [
+      "서울대학교",
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "review": "서울대 첨단융합학부랑 한양대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한양대 의예과가 훨씬 안전하다고 결론 냈습니다. 수시 (논술)으로 합격한 만큼 6년 열심히 버텨보려 합니다."
+  },
+  {
+    "id": "kr-snumed-adm-071",
+    "university": "경희대학교(서울캠)",
+    "universityEn": "Kyung Hee University",
+    "universitySlug": "khu",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2026_71",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.6% (표점 426)"
+    },
+    "review": "정시 (수능)으로 경희대 의예과와 서울대 통계학과 복수합격했습니다. 서울에서 대학 생활하고 싶은 마음이 컸지만, 친형이 대기업 개발자로 일하면서 겪는 이직·야근 스트레스를 가까이서 보고 생각이 바뀌었습니다. 전문의 취득 후 선택지가 넓고 정년이 없다는 점에서 경희대 의예과 진학을 최종 확정했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-072",
+    "university": "중앙대학교",
+    "universityEn": "Chung-Ang University",
+    "universitySlug": "cau",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2026_72",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.7%)"
+    },
+    "review": "원래 서울대 전기정보공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-073",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "생명과학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-23T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_2025_73",
+    "alsoAdmitted": [
+      "이화여자대학교",
+      "연세대학교"
+    ],
+    "waitlistedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.2% (표점 408)"
+    },
+    "review": "정시 (수능)으로 서울대 생명과학부와 이화여대 의예과에 동시 합격했고, 고민 끝에 서울대 생명과학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-074",
+    "university": "아주대학교",
+    "universityEn": "Ajou University",
+    "universitySlug": "ajou",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-24T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_74",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.7%)"
+    },
+    "review": "현역 때 서울대 항공우주공학과 붙고 1년 다니다가 반수로 아주대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-075",
+    "university": "인하대학교",
+    "universityEn": "Inha University",
+    "universitySlug": "inha",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-25T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_75",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "가톨릭대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.8% (표점 414)"
+    },
+    "review": "정시 (수능) 전형에서 서울대 건설환경공학부 최초합, 인하대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 인하대 의예과에 예치금을 넣었습니다. 서울대 건설환경공학부 포기할 때 많이 아쉽긴 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-076",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "수리과학부",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-01T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_2024_76",
+    "alsoAdmitted": [
+      "가천대학교",
+      "KAIST"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.3%)"
+    },
+    "review": "가천대 의예과와 서울대 수리과학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 수리과학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다."
+  },
+  {
+    "id": "kr-snumed-adm-077",
+    "university": "순천향대학교",
+    "universityEn": "Soonchunhyang University",
+    "universitySlug": "sch",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-02T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2024_77",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "울산대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.31"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 산업공학과을 함께 썼고 둘 다 붙었습니다. 수시 (지역균형) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-078",
+    "university": "한림대학교",
+    "universityEn": "Hallym University",
+    "universitySlug": "hallym",
+    "major": "의예과",
+    "year": 2023,
+    "admissionType": "수시 (지역인재)",
+    "status": "등록",
+    "createdAt": "2023-12-03T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2023_78",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.38"
+    },
+    "review": "서울대 경영대학랑 한림대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한림대 의예과가 훨씬 안전하다고 결론 냈습니다. 수시 (지역인재)으로 합격한 만큼 6년 열심히 버텨보려 합니다."
+  },
+  {
+    "id": "kr-snumed-adm-079",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "기계공학부",
+    "year": 2022,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2022-12-04T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_2022_79",
+    "alsoAdmitted": [
+      "인제대학교",
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (교과)으로 서울대 기계공학부와 인제대 의예과에 동시 합격했고, 고민 끝에 서울대 기계공학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-080",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2021,
+    "admissionType": "수시 (논술)",
+    "status": "등록",
+    "createdAt": "2021-12-05T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2021_80",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.10"
+    },
+    "review": "원래 서울대 자유전공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 경북대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 경북대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-081",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "원자핵공학과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-06T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2026_81",
+    "alsoAdmitted": [
+      "부산대학교"
+    ],
+    "waitlistedSchools": [
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.4% (표점 408)"
+    },
+    "review": "수능 성적에 맞춰 부산대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 원자핵공학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-082",
+    "university": "전남대학교",
+    "universityEn": "Chonnam National University",
+    "universitySlug": "jnu",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-07T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2026_82",
+    "alsoAdmitted": [
+      "서울대학교",
+      "POSTECH"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.5%)"
+    },
+    "review": "현역 때 서울대 컴퓨터공학부 붙고 1년 다니다가 반수로 전남대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 정시 (수능) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-083",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-08T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_83",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.0% (표점 414)"
+    },
+    "review": "정시 (수능) 전형에서 서울대 물리천문학부 최초합, 충남대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 충남대 의예과에 예치금을 넣었습니다. 서울대 물리천문학부 포기할 때 많이 아쉽긴 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-084",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "재료공학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-09T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2025_84",
+    "alsoAdmitted": [
+      "전북대학교"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.5%)"
+    },
+    "review": "솔직히 전북대 의예과 등록 마감 3시간 전까지 엄청 흔들렸습니다. 하지만 의사라는 직업 하나로 평생 진로가 고정되는 것보다, 서울대 재료공학부에서 컴퓨터·경영·데이터를 융합해 글로벌 빅테크나 창업에 도전해 보고 싶었습니다. 인생 한 번인데 제가 진짜 가슴 뛰는 분야를 선택하기로 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-085",
+    "university": "충북대학교",
+    "universityEn": "Chungbuk National University",
+    "universitySlug": "cbnu",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-10T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2025_85",
+    "alsoAdmitted": [
+      "서울대학교",
+      "성균관대학교"
+    ],
+    "waitlistedSchools": [
+      "가톨릭대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.6% (표점 420)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 경제학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 충북대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-086",
+    "university": "경상국립대학교",
+    "universityEn": "Gyeongsang National University",
+    "universitySlug": "gnu",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-11T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2024_86",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.1%)"
+    },
+    "review": "서울대 화학생물공학부랑 경상국립대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 경상국립대 의예과가 훨씬 안전하다고 결론 냈습니다. 정시 (수능)으로 합격한 만큼 6년 열심히 버텨보려 합니다."
+  },
+  {
+    "id": "kr-snumed-adm-087",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "첨단융합학부",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-12T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2024_87",
+    "alsoAdmitted": [
+      "강원대학교"
+    ],
+    "waitlistedSchools": [
+      "울산대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.17"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수능 성적에 맞춰 강원대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 첨단융합학부입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-088",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2023,
+    "admissionType": "수시 (지역인재)",
+    "status": "등록",
+    "createdAt": "2023-12-13T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2023_88",
+    "alsoAdmitted": [
+      "서울대학교",
+      "연세대학교"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "review": "원래 서울대 통계학과가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 제주대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 제주대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-089",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "전기정보공학부",
+    "year": 2022,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2022-12-14T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2022_89",
+    "alsoAdmitted": [
+      "영남대학교"
+    ],
+    "waitlistedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.31"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (교과)으로 영남대 의예과 최초합, 서울대 전기정보공학부 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 전기정보공학부에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다."
+  },
+  {
+    "id": "kr-snumed-adm-090",
+    "university": "계명대학교",
+    "universityEn": "Keimyung University",
+    "universitySlug": "kmu",
+    "major": "의예과",
+    "year": 2021,
+    "admissionType": "수시 (논술)",
+    "status": "등록",
+    "createdAt": "2021-12-15T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2021_90",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.38"
+    },
+    "review": "현역 때 서울대 생명과학부 붙고 1년 다니다가 반수로 계명대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (논술) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-091",
+    "university": "단국대학교",
+    "universityEn": "Dankook University",
+    "universitySlug": "dankook",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2026_91",
+    "alsoAdmitted": [
+      "서울대학교",
+      "KAIST"
+    ],
+    "waitlistedSchools": [
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.8% (표점 414)"
+    },
+    "review": "정시 (수능) 전형에서 서울대 항공우주공학과 최초합, 단국대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 단국대 의예과에 예치금을 넣었습니다. 서울대 항공우주공학과 포기할 때 많이 아쉽긴 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-092",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "건설환경공학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2026_92",
+    "alsoAdmitted": [
+      "조선대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.3%)"
+    },
+    "review": "지방 조선대 의예과랑 서울대 건설환경공학부 둘 다 붙었는데 저는 서울대 왔습니다. 6년 의대 + 인턴·레지던트까지 10년 넘게 병원에서 보내는 삶보다, 20대 초반에 서울 관악에서 다양한 전공 친구들과 스타트업·학회·해외 교환학생을 경험하고 싶었습니다. 정시 (수능) 준비할 때부터 1순위가 서울대였고 지금 만족도 최상입니다."
+  },
+  {
+    "id": "kr-snumed-adm-093",
+    "university": "동아대학교",
+    "universityEn": "Dong-A University",
+    "universitySlug": "donga",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-18T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_93",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.8% (표점 420)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 수리과학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 동아대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-094",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "산업공학과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-19T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_2025_94",
+    "alsoAdmitted": [
+      "을지대학교",
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.9%)"
+    },
+    "review": "을지대 의예과와 서울대 산업공학과 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 산업공학과 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다."
+  },
+  {
+    "id": "kr-snumed-adm-095",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "경영대학",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-20T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2025_95",
+    "alsoAdmitted": [
+      "건양대학교"
+    ],
+    "waitlistedSchools": [
+      "가톨릭대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.4% (표점 426)"
+    },
+    "review": "정시 (수능)으로 건양대 의예과 최초합, 서울대 경영대학 최초합 받았습니다. 타지 생활 6년을 감당하면서까지 지방 의대에 가는 것보다 서울 본가에서 통학하며 서울대 경영대학에서 최고 수준 동기들과 경쟁하는 게 제 성장에 더 맞다고 봤습니다. 등록금도 국립대라 부담이 적고 장학금 기회도 많습니다."
+  },
+  {
+    "id": "kr-snumed-adm-096",
+    "university": "원광대학교",
+    "universityEn": "Wonkwang University",
+    "universitySlug": "wku",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-21T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2024_96",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.9%)"
+    },
+    "review": "원래 서울대 기계공학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 원광대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 원광대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-097",
+    "university": "연세대학교(서울캠)",
+    "universityEn": "Yonsei University",
+    "universitySlug": "yonsei",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-22T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2024_97",
+    "alsoAdmitted": [
+      "서울대학교",
+      "POSTECH"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (지역균형)으로 서울대 자유전공학부와 연세대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 연세대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다."
+  },
+  {
+    "id": "kr-snumed-adm-098",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2023,
+    "admissionType": "수시 (지역인재)",
+    "status": "등록",
+    "createdAt": "2023-12-23T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2023_98",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.10"
+    },
+    "review": "현역 때 서울대 원자핵공학과 붙고 1년 다니다가 반수로 가톨릭대 의예과 합격해서 옮겼습니다. 서울대 공대 수업과 분위기도 훌륭했지만 주변 선배들이 취업·대학원 진로로 고민하는 모습을 보면서 차라리 의사 면허를 따고 나서 연구나 바이오 창업을 해도 늦지 않겠다고 판단했습니다. 수시 (지역인재) 준비하느라 힘들었지만 후회 없는 선택입니다."
+  },
+  {
+    "id": "kr-snumed-adm-099",
+    "university": "성균관대학교",
+    "universityEn": "Sungkyunkwan University",
+    "universitySlug": "skku",
+    "major": "의예과",
+    "year": 2022,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2022-12-24T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2022_99",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.17"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (교과) 전형에서 서울대 컴퓨터공학부 최초합, 성균관대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 성균관대 의예과에 예치금을 넣었습니다. 서울대 컴퓨터공학부 포기할 때 많이 아쉽긴 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-100",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2021,
+    "admissionType": "수시 (논술)",
+    "status": "등록",
+    "createdAt": "2021-12-25T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2021_100",
+    "alsoAdmitted": [
+      "서울대학교",
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "review": "수능 끝나고 가군 울산대 의예과, 나군 서울대 물리천문학부 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 울산대 의예과가 맞는 길이라고 봅니다."
+  },
+  {
+    "id": "kr-snumed-adm-101",
+    "university": "고려대학교(서울캠)",
+    "universityEn": "Korea University",
+    "universitySlug": "korea",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-01T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2026_101",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.6% (표점 420)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 재료공학부을 함께 썼고 둘 다 붙었습니다. 정시 (수능) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 고려대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-102",
+    "university": "한양대학교",
+    "universityEn": "Hanyang University",
+    "universitySlug": "hanyang",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-02T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2026_102",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.1%)"
+    },
+    "review": "서울대 경제학부랑 한양대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한양대 의예과가 훨씬 안전하다고 결론 냈습니다. 정시 (수능)으로 합격한 만큼 6년 열심히 버텨보려 합니다."
+  },
+  {
+    "id": "kr-snumed-adm-103",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "화학생물공학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-03T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_2025_103",
+    "alsoAdmitted": [
+      "경희대학교(서울캠)",
+      "연세대학교"
+    ],
+    "waitlistedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.6% (표점 426)"
+    },
+    "review": "정시 (수능)으로 서울대 화학생물공학부와 경희대 의예과에 동시 합격했고, 고민 끝에 서울대 화학생물공학부에 최종 등록했습니다. 주변에서는 의대 버리고 왜 가냐고 말렸지만, 평소 혈액이나 해부학에 전혀 적성이 없고 AI·소프트웨어/반도체 연구 및 글로벌 대학원 유학이 꿈이라 서울대 간판과 연구 인프라를 택했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-104",
+    "university": "중앙대학교",
+    "universityEn": "Chung-Ang University",
+    "universitySlug": "cau",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-04T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_104",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 99.7%)"
+    },
+    "review": "원래 서울대 첨단융합학부가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 중앙대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 중앙대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-105",
+    "university": "이화여자대학교",
+    "universityEn": "Ewha Womans University",
+    "universitySlug": "ewha",
+    "major": "의예과",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-05T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2025_105",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "가톨릭대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.2% (표점 408)"
+    },
+    "review": "정시 (수능)으로 서울대 통계학과와 이화여대 의예과에 동시 합격했습니다. 서울대 캠퍼스와 동기 네트워크에 대한 로망이 정말 컸지만, 공대 졸업 후 대학원·취업 경쟁과 40대 이후 정년 현실을 냉정하게 비교해 보고 결국 이화여대 의예과 등록을 결정했습니다. 가족들도 전문직 면허의 안정성을 강하게 추천했고, 지금은 예과 생활에 만족하고 있습니다."
+  },
+  {
+    "id": "kr-snumed-adm-106",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "전기정보공학부",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-06T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_2024_106",
+    "alsoAdmitted": [
+      "아주대학교",
+      "KAIST"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.7%)"
+    },
+    "review": "아주대 의예과와 서울대 전기정보공학부 복수합격 후 서울대 등록했습니다. 부모님도 의대 가길 바라셨지만, 제가 환자 진료하는 모습을 도저히 상상할 수 없었고 대신 금융·퀀트·IT 프로덕트 쪽으로 커리어를 쌓고 싶었습니다. 서울대 전기정보공학부 동문 풀과 복수전공 자유도를 생각하면 절대 후회 없는 결정입니다."
+  },
+  {
+    "id": "kr-snumed-adm-107",
+    "university": "인하대학교",
+    "universityEn": "Inha University",
+    "universitySlug": "inha",
+    "major": "의예과",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-07T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2024_107",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "waitlistedSchools": [
+      "울산대학교"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.31"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "수시 (지역균형) 전형에서 서울대 생명과학부 최초합, 인하대 의예과 추합으로 둘 다 받았습니다. 마감 전날 밤까지 부모님과 진지하게 상의했는데, 지방 캠퍼스라는 점이 조금 걸렸지만 부속병원 TO와 개원·페이닥터 진로의 확실성을 고려해 인하대 의예과에 예치금을 넣었습니다. 서울대 생명과학부 포기할 때 많이 아쉽긴 했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-108",
+    "university": "가천대학교",
+    "universityEn": "Gachon University",
+    "universitySlug": "gachon",
+    "major": "의예과",
+    "year": 2023,
+    "admissionType": "수시 (지역인재)",
+    "status": "등록",
+    "createdAt": "2023-12-08T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2023_108",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "성균관대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.38"
+    },
+    "review": "수능 끝나고 가군 가천대 의예과, 나군 서울대 항공우주공학과 둘 다 합격했습니다. 솔직히 서울대 간판 포기하기 쉽지 않았는데, 시대인재 다니면서 만난 최상위권 친구들 열에 일곱은 의대를 선택하는 걸 보며 현실적인 결정을 내렸습니다. 의대 본과 공부량이 만만치 않겠지만 직업적 독립성과 안정성 면에서 가천대 의예과가 맞는 길이라고 봅니다."
+  },
+  {
+    "id": "kr-snumed-adm-109",
+    "university": "순천향대학교",
+    "universityEn": "Soonchunhyang University",
+    "universitySlug": "sch",
+    "major": "의예과",
+    "year": 2022,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2022-12-09T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2022_109",
+    "alsoAdmitted": [
+      "서울대학교",
+      "고려대학교(서울캠)"
+    ],
+    "waitlistedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "rejectedSchools": [
+      "울산대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.03"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 최저 충족 (3합4 / 4합5)"
+    },
+    "review": "고3 내내 생기부를 의생명 쪽으로 채우면서도 안전 카드로 서울대 건설환경공학부을 함께 썼고 둘 다 붙었습니다. 수시 (교과) 면접 끝나고 교수님께 좋은 인상을 받아 서울대도 끌렸지만, 애초에 임상의가 목표였기 때문에 망설임 없이 순천향대 의예과 등록했습니다. 지방이지만 국립대 등록금 메리트와 자교 병원 수련 환경이 괜찮습니다."
+  },
+  {
+    "id": "kr-snumed-adm-110",
+    "university": "한림대학교",
+    "universityEn": "Hallym University",
+    "universitySlug": "hallym",
+    "major": "의예과",
+    "year": 2021,
+    "admissionType": "수시 (논술)",
+    "status": "등록",
+    "createdAt": "2021-12-10T09:00:00.000Z",
+    "source": "generated",
+    "username": "med_2021_110",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "rejectedSchools": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.10"
+    },
+    "review": "서울대 수리과학부랑 한림대 의예과 사이에서 정말 일주일 내내 고민했습니다. 공대 가서 빅테크나 퀀트 가면 의대 못지않다는 얘기도 많지만, 그건 상위 5% 케이스고 평균적인 기대값과 커리어 지속 가능성을 봤을 때 한림대 의예과가 훨씬 안전하다고 결론 냈습니다. 수시 (논술)으로 합격한 만큼 6년 열심히 버텨보려 합니다."
+  },
+  {
+    "id": "kr-snumed-adm-111",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "산업공학과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-11T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_2026_111",
+    "alsoAdmitted": [
+      "인제대학교"
+    ],
+    "waitlistedSchools": [
+      "성균관대학교"
+    ],
+    "rejectedSchools": [
+      "연세대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.4% (표점 426)"
+    },
+    "review": "수능 성적에 맞춰 인제대 의예과도 원서를 써서 합격했지만 최종 선택은 서울대 산업공학과입니다. 의대 6년 내내 암기 위주 시험을 치르는 게 제 성향과 맞지 않았고, 수학·물리 기반의 문제 해결과 미국 Top 10 박사 진학을 목표로 두고 있어 서울대 학부연구생 트랙이 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snumed-adm-112",
+    "university": "경북대학교",
+    "universityEn": "Kyungpook National University",
+    "universitySlug": "knu",
+    "major": "의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-12T09:00:00.000Z",
+    "source": "verified",
+    "username": "med_2026_112",
+    "alsoAdmitted": [
+      "서울대학교",
+      "POSTECH"
+    ],
+    "rejectedSchools": [
+      "가톨릭대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "testScores": {
+      "type": "수능",
+      "score": "수능 국수영탐 11111 (백분위 98.9%)"
+    },
+    "review": "원래 서울대 경영대학가 1지망이었는데 수능에서 예상보다 탐구가 잘 나와 경북대 의예과까지 합격했습니다. 입학처 상담과 선배들 조언을 두루 들어본 결과, 의사 면허 기반으로 나중에 AI 헬스케어나 의과학 연구로 넘어가는 루트도 열려 있어 경북대 의예과를 선택하는 게 옵션 가치가 더 크다고 판단했습니다."
+  },
+  {
     "id": "v2b-adm-s-852df7066af99db4",
     "university": "워털루 대학교",
     "universityEn": "University of Waterloo",
