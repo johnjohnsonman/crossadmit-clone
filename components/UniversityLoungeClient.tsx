@@ -611,8 +611,8 @@ function UniversityLoungeDetailInner({
                         <div style={{ width: `${c.percentage2}%`, backgroundColor: c.color2 }} />
                       </div>
                       <div className="flex items-center justify-between text-[11px] font-black tabular">
-                        <span style={{ color: c.color1 }}>{c.percentage1}%</span>
-                        <span style={{ color: c.color2 }}>{c.percentage2}%</span>
+                        <span style={{ color: c.color1 }}>{c.percentage1.toFixed(1)}%</span>
+                        <span style={{ color: c.color2 }}>{c.percentage2.toFixed(1)}%</span>
                       </div>
                     </Link>
                   );

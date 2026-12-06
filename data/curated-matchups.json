@@ -18,10 +18,10 @@
     "leftTextDark": false,
     "rightTextDark": false,
     "publicGuessLeft": 74,
-    "baseLeftAll": 239,
-    "baseRightAll": 173,
-    "baseLeftVer": 115,
-    "baseRightVer": 74,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
     "title": {
       "ko": "의대 vs 서울대",
       "en": "Medical School vs SNU",
@@ -42,22 +42,16 @@
     },
     "subBreakdown": [
       {
-        "label": "서울대 컴퓨터공학부 vs 의대",
-        "leftPct": 51,
-        "rightPct": 49,
-        "n": 124
+        "label": "메이저·인서울 의대 vs 서울대 공대",
+        "leftPct": 81.4,
+        "rightPct": 18.6,
+        "n": 43
       },
       {
-        "label": "서울대 전기정보공학부 vs 의대",
-        "leftPct": 62,
-        "rightPct": 38,
-        "n": 158
-      },
-      {
-        "label": "서울대 화생공·기계공학부 vs 의대",
-        "leftPct": 68,
-        "rightPct": 32,
-        "n": 130
+        "label": "지거국·삼룡·지방 의대 vs 서울대",
+        "leftPct": 59.7,
+        "rightPct": 40.3,
+        "n": 72
       }
     ],
     "reasonsLeft": [
@@ -441,55 +435,55 @@
     ]
   },
   {
-    "id": "snu-vs-yonsei-intl",
-    "category": "koreaStudy",
-    "badge": "Study in Korea",
-    "tag": "외국인 유학 전형",
+    "id": "snu-vs-yonsei",
+    "category": "rival",
+    "badge": "🇰🇷 SKY 정점 비교",
+    "tag": "서울대 vs 연세대",
     "leftSlug": "snu",
     "rightSlug": "yonsei",
-    "leftName": "Seoul National University",
-    "rightName": "Yonsei University (UIC)",
-    "leftShort": "SNU",
-    "rightShort": "Yonsei UIC",
+    "leftName": "서울대학교",
+    "rightName": "연세대학교",
+    "leftShort": "서울대",
+    "rightShort": "연세대",
     "leftColor": "#38BDF8",
     "rightColor": "#FDE047",
     "leftTextDark": true,
     "rightTextDark": true,
-    "publicGuessLeft": 68,
-    "baseLeftAll": 184,
-    "baseRightAll": 144,
-    "baseLeftVer": 99,
-    "baseRightVer": 72,
+    "publicGuessLeft": 88,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
     "title": {
-      "ko": "서울대 vs 연세대 UIC (외국인 전형)",
-      "en": "SNU vs Yonsei UIC (Study in Korea)",
-      "zh": "首尔大学 vs 延世大学 UIC (韩国留学)",
-      "ja": "ソウル大学 vs 延世大学 UIC (韓国留学)"
+      "ko": "서울대학교 vs 연세대학교 복수합격 실제 선택률",
+      "en": "Seoul National University vs Yonsei University Cross-Admit",
+      "zh": "首尔大学 vs 延世大学 双录取真实选择率",
+      "ja": "ソウル大学 vs 延世大学 同時合格リアル選択率"
     },
     "subtitle": {
-      "ko": "한국 유학 외국인 동시합격자의 최종 선택 및 영어트랙 영향",
-      "en": "Enrollment choice among international dual admits in South Korea",
-      "zh": "韩国留学双录取学生的最终去向与全英文课程影响",
-      "ja": "ソウル大と延世大UICに同時合格した留学生の最終選択"
+      "ko": "서울대와 연세대에 동시 합격한 학생들의 실제 최종 등록 선택 데이터",
+      "en": "Actual enrollment decisions of students admitted to both SNU and Yonsei",
+      "zh": "同时被首尔大学与延世大学录取的申请者真实最终入读数据",
+      "ja": "ソウル大と延世大に同時合格した受験生の実際の進学選択データ"
     },
     "insight": {
-      "ko": "영어 전용 커리큘럼 영향으로 비한국어권 유학생은 연대 UIC 선택 비율이 55%입니다.",
-      "en": "Among non-Korean speakers, Yonsei UIC's 100% English track lifts its share to 55%.",
-      "zh": "对于非韩语母语申请者，延世 UIC 凭借全英文授课占比达 55%。",
-      "ja": "英語開講100%の強みにより非韓国語圏では延世UICが55%を占めます。"
+      "ko": "일반 학과 기준 서울대 압도적 우세(90%+). 연세대 선택은 연세대 의예과·시스템반도체 계약학과·UIC 전액장학 등 특수 트랙에 집중됩니다.",
+      "en": "SNU dominates overall (~85–90%+); Yonsei wins occur mainly in Yonsei Medical School, Samsung Semiconductor contract tracks, and UIC full scholarships.",
+      "zh": "普通专业首尔大占绝对优势（90%+），选择延世大学主要集中在延世医学院、半导体签约专业及UIC全奖项目。",
+      "ja": "一般学部ではソウル大が圧倒的優勢（90%超）。延世大選択は延世医学部・半導体契約学科・UIC全額奨学金などに集中します。"
     },
     "subBreakdown": [
       {
-        "label": "GKS Scholarship Holders",
-        "leftPct": 69,
-        "rightPct": 31,
-        "n": 142
+        "label": "인문·상경·일반 공대",
+        "leftPct": 93.2,
+        "rightPct": 6.8,
+        "n": 44
       },
       {
-        "label": "English-Only Track Applicants",
-        "leftPct": 45,
-        "rightPct": 55,
-        "n": 186
+        "label": "연대 의예과·계약학과 포함 전체",
+        "leftPct": 86,
+        "rightPct": 14,
+        "n": 50
       }
     ],
     "reasonsLeft": [
@@ -597,87 +591,6 @@
         "tags": [
           "장학금",
           "서울캠퍼스"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "semi-vs-snu",
-    "category": "contract",
-    "badge": "취업보장 vs 간판",
-    "tag": "계약학과 · 이공계",
-    "leftSlug": "yonsei",
-    "rightSlug": "snu",
-    "leftName": "연대 시스템반도체",
-    "rightName": "서울대 화생공·재료",
-    "leftShort": "연대 시반공",
-    "rightShort": "서울대 공대",
-    "leftColor": "#FDE047",
-    "rightColor": "#38BDF8",
-    "leftTextDark": true,
-    "rightTextDark": true,
-    "publicGuessLeft": 61,
-    "baseLeftAll": 121,
-    "baseRightAll": 153,
-    "baseLeftVer": 61,
-    "baseRightVer": 71,
-    "title": {
-      "ko": "연대 시스템반도체 vs 서울대 공대",
-      "en": "Yonsei Semiconductor (Samsung) vs SNU Eng.",
-      "zh": "延世三星半导体契约学科 vs 首尔大工科",
-      "ja": "延世サムスン半導体契約学科 vs ソウル大工学部"
-    },
-    "subtitle": {
-      "ko": "대기업 취업보장·전액장학금 계약학과와 서울대 일반공대 동시합격 비교",
-      "en": "Sponsored corporate-track degree with full tuition vs SNU Engineering",
-      "zh": "企业全额奖学金就业保障学科与首尔大普通工科选择对比",
-      "ja": "大企業就職保証・全額奨学金学科とソウル大工学部の比較"
-    },
-    "insight": {
-      "ko": "취업 보장 혜택에도 실제 복수합격자는 서울대 공대 선택이 56%로 앞섰습니다.",
-      "en": "Despite guaranteed employment, 56% of dual admits enrolled at SNU Engineering.",
-      "zh": "尽管有就业保障，仍有 56% 的双录取者最终选择首尔大工科。",
-      "ja": "就職保証がありつつも、実際のW合格者は56%がソウル大工学部を選択。"
-    },
-    "subBreakdown": [
-      {
-        "label": "삼성 계약학과 vs 서울대 공대",
-        "leftPct": 44,
-        "rightPct": 56,
-        "n": 180
-      },
-      {
-        "label": "하이닉스 계약학과 vs 서울대 자연대",
-        "leftPct": 52,
-        "rightPct": 48,
-        "n": 94
-      }
-    ],
-    "reasonsLeft": [
-      {
-        "id": "sm1",
-        "user": "semi_27",
-        "verified": true,
-        "also": "서울대 화생공",
-        "text": "전액 장학금과 졸업 후 진로 확정이라는 실리를 선택했습니다.",
-        "likes": 39,
-        "tags": [
-          "전액장학",
-          "취업보장"
-        ]
-      }
-    ],
-    "reasonsRight": [
-      {
-        "id": "sm2",
-        "user": "snu_grad27",
-        "verified": true,
-        "also": "연대 시반공",
-        "text": "해외 대학원 진학 및 연구 진로를 넓게 보고 서울대를 선택했습니다.",
-        "likes": 51,
-        "tags": [
-          "대학원",
-          "연구"
         ]
       }
     ]

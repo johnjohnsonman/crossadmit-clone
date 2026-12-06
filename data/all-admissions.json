@@ -1,5 +1,1041 @@
 [
   {
+    "id": "kr-snuyon-adm-001",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "경영대학",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-02T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ys_2026_1",
+    "alsoAdmitted": [
+      "연세대학교",
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.2%"
+    },
+    "review": "정시 (수능)으로 서울대 경영대학와 연세대 경영학과에 동시 합격해 서울대 등록했습니다. 연세대 신촌 캠퍼스 분위기와 송도 기숙사도 매력적이었지만, 국내 최고 수준 학문 인프라·동문 네트워크와 국립대 등록금 메리트까지 고려하면 서울대 경영대학를 포기할 이유가 없었습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-002",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "경제학부",
+    "year": 2026,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2026-12-03T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2026_2",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.09"
+    },
+    "review": "서울대 경제학부 최초합, 연세대 경제학부 최초합 받았고 바로 서울대 선택했습니다. 수시 (학종 일반) 준비할 때부터 1지망이 관악이었고, 졸업 후 대학원·로스쿨·금융권·빅테크 진출 아웃풋을 봐도 서울대 경제학부가 확실히 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-003",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "컴퓨터공학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-04T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2025_3",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.4%"
+    },
+    "review": "정시 (수능) 전형에서 서울대 컴퓨터공학부·연세대 컴퓨터과학과 둘 다 합격했습니다. 집에서 신촌이 조금 더 가깝긴 했지만 등록금이 절반 수준인 데다 복수전공·교환학생·연구 기회 폭이 넓어서 망설임 없이 서울대에 예치금 넣었습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-004",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "전기정보공학부",
+    "year": 2025,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2025-12-05T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ys_2025_4",
+    "alsoAdmitted": [
+      "연세대학교",
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.11"
+    },
+    "review": "연세대 전기전자공학부 장학 제안을 받아 잠깐 고민했지만 최종 선택은 서울대 전기정보공학부입니다. 학부 4년 동안 최고 수준 동기들과 어울리며 연구실·학회 활동을 하고 싶었고, 장기적인 브랜드 가치 면에서 서울대가 압도적이라고 봤습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-005",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "정치외교학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-06T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2025_5",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.6%"
+    },
+    "review": "수능 끝나고 가군 연세대 정치외교학과, 나군 서울대 정치외교학부 동시합격 후 서울대 진학 확정했습니다. 주변 선배·선생님 모두 서울대 추천하셨고, 직접 입학해 보니 커리큘럼 깊이와 학문적 자유도가 기대 이상입니다."
+  },
+  {
+    "id": "kr-snuyon-adm-006",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "기계공학부",
+    "year": 2024,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2024-12-07T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2024_6",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.13"
+    },
+    "review": "수시 (학종 일반)으로 서울대 기계공학부와 연세대 기계공학부에 동시 합격해 서울대 등록했습니다. 연세대 신촌 캠퍼스 분위기와 송도 기숙사도 매력적이었지만, 국내 최고 수준 학문 인프라·동문 네트워크와 국립대 등록금 메리트까지 고려하면 서울대 기계공학부를 포기할 이유가 없었습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-007",
+    "university": "연세대학교",
+    "universityEn": "Yonsei University",
+    "universitySlug": "yonsei",
+    "major": "시스템반도체공학과",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-08T09:00:00.000Z",
+    "source": "verified",
+    "username": "ys_2024_7",
+    "alsoAdmitted": [
+      "서울대학교",
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.8%"
+    },
+    "review": "정시 (수능)으로 서울대 자유전공학부와 연세대 시스템반도체공학과에 동시 합격했으나, 삼성전자 채용연계 + 4년 전액 등록금·학업장려금 조건과 확실한 대기업 취업 보장을 우선시해 연세대 시스템반도체공학과 등록을 결정했습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-008",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "화학생물공학부",
+    "year": 2023,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2023-12-09T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2023_8",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.15"
+    },
+    "review": "수시 (학종 일반) 전형에서 서울대 화학생물공학부·연세대 화공생명공학부 둘 다 합격했습니다. 집에서 신촌이 조금 더 가깝긴 했지만 등록금이 절반 수준인 데다 복수전공·교환학생·연구 기회 폭이 넓어서 망설임 없이 서울대에 예치금 넣었습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-009",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "수리과학부",
+    "year": 2022,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2022-02-10T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2022_9",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.0%"
+    },
+    "review": "연세대 수학과 장학 제안을 받아 잠깐 고민했지만 최종 선택은 서울대 수리과학부입니다. 학부 4년 동안 최고 수준 동기들과 어울리며 연구실·학회 활동을 하고 싶었고, 장기적인 브랜드 가치 면에서 서울대가 압도적이라고 봤습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-010",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "심리학과",
+    "year": 2026,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2026-12-11T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ys_2026_10",
+    "alsoAdmitted": [
+      "연세대학교",
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.17"
+    },
+    "review": "수능 끝나고 가군 연세대 심리학과, 나군 서울대 심리학과 동시합격 후 서울대 진학 확정했습니다. 주변 선배·선생님 모두 서울대 추천하셨고, 직접 입학해 보니 커리큘럼 깊이와 학문적 자유도가 기대 이상입니다."
+  },
+  {
+    "id": "kr-snuyon-adm-011",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "재료공학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-12T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2026_11",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.2%"
+    },
+    "review": "정시 (수능)으로 서울대 재료공학부와 연세대 신소재공학부에 동시 합격해 서울대 등록했습니다. 연세대 신촌 캠퍼스 분위기와 송도 기숙사도 매력적이었지만, 국내 최고 수준 학문 인프라·동문 네트워크와 국립대 등록금 메리트까지 고려하면 서울대 재료공학부를 포기할 이유가 없었습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-012",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "산업공학과",
+    "year": 2025,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2025-12-13T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2025_12",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.19"
+    },
+    "review": "서울대 산업공학과 최초합, 연세대 산업공학과 최초합 받았고 바로 서울대 선택했습니다. 수시 (학종 일반) 준비할 때부터 1지망이 관악이었고, 졸업 후 대학원·로스쿨·금융권·빅테크 진출 아웃풋을 봐도 서울대 산업공학과가 확실히 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-013",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "생명과학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-14T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ys_2025_13",
+    "alsoAdmitted": [
+      "연세대학교",
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.4%"
+    },
+    "review": "정시 (수능) 전형에서 서울대 생명과학부·연세대 시스템생물학과 둘 다 합격했습니다. 집에서 신촌이 조금 더 가깝긴 했지만 등록금이 절반 수준인 데다 복수전공·교환학생·연구 기회 폭이 넓어서 망설임 없이 서울대에 예치금 넣었습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-014",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "통계학과",
+    "year": 2025,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2025-12-15T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2025_14",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.21"
+    },
+    "review": "연세대 언더우드국제대학(UIC) 장학 제안을 받아 잠깐 고민했지만 최종 선택은 서울대 통계학과입니다. 학부 4년 동안 최고 수준 동기들과 어울리며 연구실·학회 활동을 하고 싶었고, 장기적인 브랜드 가치 면에서 서울대가 압도적이라고 봤습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-015",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "첨단융합학부",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-16T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2024_15",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.6%"
+    },
+    "review": "수능 끝나고 가군 연세대 경영학과, 나군 서울대 첨단융합학부 동시합격 후 서울대 진학 확정했습니다. 주변 선배·선생님 모두 서울대 추천하셨고, 직접 입학해 보니 커리큘럼 깊이와 학문적 자유도가 기대 이상입니다."
+  },
+  {
+    "id": "kr-snuyon-adm-016",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "물리천문학부",
+    "year": 2024,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2024-12-17T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ys_2024_16",
+    "alsoAdmitted": [
+      "연세대학교",
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.23"
+    },
+    "review": "수시 (지역균형)으로 서울대 물리천문학부와 연세대 경제학부에 동시 합격해 서울대 등록했습니다. 연세대 신촌 캠퍼스 분위기와 송도 기숙사도 매력적이었지만, 국내 최고 수준 학문 인프라·동문 네트워크와 국립대 등록금 메리트까지 고려하면 서울대 물리천문학부를 포기할 이유가 없었습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-017",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "경영대학",
+    "year": 2023,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2023-02-18T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2023_17",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.8%"
+    },
+    "review": "서울대 경영대학 최초합, 연세대 컴퓨터과학과 최초합 받았고 바로 서울대 선택했습니다. 정시 (수능) 준비할 때부터 1지망이 관악이었고, 졸업 후 대학원·로스쿨·금융권·빅테크 진출 아웃풋을 봐도 서울대 경영대학가 확실히 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-018",
+    "university": "연세대학교",
+    "universityEn": "Yonsei University",
+    "universitySlug": "yonsei",
+    "major": "언더우드국제대학(UIC)",
+    "year": 2022,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2022-12-19T09:00:00.000Z",
+    "source": "generated",
+    "username": "ys_2022_18",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.25"
+    },
+    "review": "서울대 경제학부와 연세대 언더우드국제대학(UIC) 동시합격 후 연세대 선택했습니다. 전 과목 영어 강의 환경과 해외 복수학위·전액 장학금 혜택이 제 글로벌 진로 계획과 더 잘 맞았습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-019",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "컴퓨터공학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-20T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ys_2026_19",
+    "alsoAdmitted": [
+      "연세대학교",
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.0%"
+    },
+    "review": "연세대 정치외교학과 장학 제안을 받아 잠깐 고민했지만 최종 선택은 서울대 컴퓨터공학부입니다. 학부 4년 동안 최고 수준 동기들과 어울리며 연구실·학회 활동을 하고 싶었고, 장기적인 브랜드 가치 면에서 서울대가 압도적이라고 봤습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-020",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "전기정보공학부",
+    "year": 2026,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2026-12-21T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2026_20",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.27"
+    },
+    "review": "수능 끝나고 가군 연세대 기계공학부, 나군 서울대 전기정보공학부 동시합격 후 서울대 진학 확정했습니다. 주변 선배·선생님 모두 서울대 추천하셨고, 직접 입학해 보니 커리큘럼 깊이와 학문적 자유도가 기대 이상입니다."
+  },
+  {
+    "id": "kr-snuyon-adm-021",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "정치외교학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-22T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2025_21",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.2%"
+    },
+    "review": "정시 (수능)으로 서울대 정치외교학부와 연세대 응용통계학과에 동시 합격해 서울대 등록했습니다. 연세대 신촌 캠퍼스 분위기와 송도 기숙사도 매력적이었지만, 국내 최고 수준 학문 인프라·동문 네트워크와 국립대 등록금 메리트까지 고려하면 서울대 정치외교학부를 포기할 이유가 없었습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-022",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "기계공학부",
+    "year": 2025,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2025-12-23T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ys_2025_22",
+    "alsoAdmitted": [
+      "연세대학교",
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.29"
+    },
+    "review": "서울대 기계공학부 최초합, 연세대 화공생명공학부 최초합 받았고 바로 서울대 선택했습니다. 수시 (지역균형) 준비할 때부터 1지망이 관악이었고, 졸업 후 대학원·로스쿨·금융권·빅테크 진출 아웃풋을 봐도 서울대 기계공학부가 확실히 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-023",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "자유전공학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-24T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2025_23",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 99.4%"
+    },
+    "review": "정시 (수능) 전형에서 서울대 자유전공학부·연세대 수학과 둘 다 합격했습니다. 집에서 신촌이 조금 더 가깝긴 했지만 등록금이 절반 수준인 데다 복수전공·교환학생·연구 기회 폭이 넓어서 망설임 없이 서울대에 예치금 넣었습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-024",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "화학생물공학부",
+    "year": 2024,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2024-12-25T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2024_24",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.31"
+    },
+    "review": "연세대 심리학과 장학 제안을 받아 잠깐 고민했지만 최종 선택은 서울대 화학생물공학부입니다. 학부 4년 동안 최고 수준 동기들과 어울리며 연구실·학회 활동을 하고 싶었고, 장기적인 브랜드 가치 면에서 서울대가 압도적이라고 봤습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-025",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "수리과학부",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-02T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ys_2024_25",
+    "alsoAdmitted": [
+      "연세대학교",
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.2%"
+    },
+    "review": "수능 끝나고 가군 연세대 신소재공학부, 나군 서울대 수리과학부 동시합격 후 서울대 진학 확정했습니다. 주변 선배·선생님 모두 서울대 추천하셨고, 직접 입학해 보니 커리큘럼 깊이와 학문적 자유도가 기대 이상입니다."
+  },
+  {
+    "id": "kr-snuyon-adm-026",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "심리학과",
+    "year": 2023,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2023-12-03T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2023_26",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.33"
+    },
+    "review": "수시 (학종 일반)으로 서울대 심리학과와 연세대 산업공학과에 동시 합격해 서울대 등록했습니다. 연세대 신촌 캠퍼스 분위기와 송도 기숙사도 매력적이었지만, 국내 최고 수준 학문 인프라·동문 네트워크와 국립대 등록금 메리트까지 고려하면 서울대 심리학과를 포기할 이유가 없었습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-027",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "재료공학부",
+    "year": 2022,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2022-02-04T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2022_27",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.4%"
+    },
+    "review": "서울대 재료공학부 최초합, 연세대 시스템생물학과 최초합 받았고 바로 서울대 선택했습니다. 정시 (수능) 준비할 때부터 1지망이 관악이었고, 졸업 후 대학원·로스쿨·금융권·빅테크 진출 아웃풋을 봐도 서울대 재료공학부가 확실히 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-028",
+    "university": "연세대학교",
+    "universityEn": "Yonsei University",
+    "universitySlug": "yonsei",
+    "major": "언더우드국제대학(UIC)",
+    "year": 2026,
+    "admissionType": "수시 (지역균형)",
+    "status": "등록",
+    "createdAt": "2026-12-05T09:00:00.000Z",
+    "source": "verified",
+    "username": "ys_2026_28",
+    "alsoAdmitted": [
+      "서울대학교",
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.35"
+    },
+    "review": "수시 (지역균형)으로 서울대 산업공학과와 연세대 언더우드국제대학(UIC)에 붙었는데, 서울대 희망 학과와 거리가 있는 과에 붙은 반면 연세대는 정확히 원하던 전공 + 성적우수 장학금 + 신촌 통학 편의성까지 겹쳐 연세대에 등록했습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-029",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "생명과학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-06T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2026_29",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.6%"
+    },
+    "review": "연세대 경영학과 장학 제안을 받아 잠깐 고민했지만 최종 선택은 서울대 생명과학부입니다. 학부 4년 동안 최고 수준 동기들과 어울리며 연구실·학회 활동을 하고 싶었고, 장기적인 브랜드 가치 면에서 서울대가 압도적이라고 봤습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-030",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "통계학과",
+    "year": 2025,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2025-12-07T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2025_30",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.09"
+    },
+    "review": "수능 끝나고 가군 연세대 경제학부, 나군 서울대 통계학과 동시합격 후 서울대 진학 확정했습니다. 주변 선배·선생님 모두 서울대 추천하셨고, 직접 입학해 보니 커리큘럼 깊이와 학문적 자유도가 기대 이상입니다."
+  },
+  {
+    "id": "kr-snuyon-adm-031",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "첨단융합학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-08T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ys_2025_31",
+    "alsoAdmitted": [
+      "연세대학교",
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.8%"
+    },
+    "review": "정시 (수능)으로 서울대 첨단융합학부와 연세대 컴퓨터과학과에 동시 합격해 서울대 등록했습니다. 연세대 신촌 캠퍼스 분위기와 송도 기숙사도 매력적이었지만, 국내 최고 수준 학문 인프라·동문 네트워크와 국립대 등록금 메리트까지 고려하면 서울대 첨단융합학부를 포기할 이유가 없었습니다."
+  },
+  {
+    "id": "kr-snuyon-adm-032",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "물리천문학부",
+    "year": 2025,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2025-12-09T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ys_2025_32",
+    "alsoAdmitted": [
+      "연세대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.11"
+    },
+    "review": "서울대 물리천문학부 최초합, 연세대 전기전자공학부 최초합 받았고 바로 서울대 선택했습니다. 수시 (학종 일반) 준비할 때부터 1지망이 관악이었고, 졸업 후 대학원·로스쿨·금융권·빅테크 진출 아웃풋을 봐도 서울대 물리천문학부가 확실히 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-001",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "전기정보공학부",
+    "year": 2026,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2026-12-03T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ku_2026_1",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.12"
+    },
+    "review": "수시 (학종 일반)으로 서울대 전기정보공학부와 고려대 경영대학 동시합격 후 서울대 최종 등록했습니다. 고려대 학풍과 선후배 문화도 좋지만 국립대 등록금과 서울대 전기정보공학부 연구·진로 풀을 고려해 주저 없이 서울대를 선택했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-002",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "정치외교학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-04T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ku_2026_2",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.1%"
+    },
+    "review": "서울대 정치외교학부·고려대 경제학과 복수합격했고 서울대 왔습니다. 정시 (수능) 준비 내내 목표가 서울대였고, 로스쿨·대학원·전문직 준비 인프라와 학비 부담 경감 측면에서 서울대가 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-003",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "기계공학부",
+    "year": 2025,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2025-12-05T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ku_2025_3",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.14"
+    },
+    "review": "가군 고려대 컴퓨터학과, 나군 서울대 기계공학부 모두 합격해 서울대 등록했습니다. 고려대도 훌륭하지만 원하는 세부 트랙과 교수진 규모를 비교해 보고 서울대 기계공학부로 결정했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-004",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "자유전공학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-06T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ku_2025_4",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.3%"
+    },
+    "review": "정시 (수능)으로 서울대 자유전공학부와 고려대 전기전자공학부 동시합격 후 서울대 최종 등록했습니다. 고려대 학풍과 선후배 문화도 좋지만 국립대 등록금과 서울대 자유전공학부 연구·진로 풀을 고려해 주저 없이 서울대를 선택했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-005",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "화학생물공학부",
+    "year": 2025,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2025-12-07T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ku_2025_5",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.16"
+    },
+    "review": "서울대 화학생물공학부·고려대 정치외교학과 복수합격했고 서울대 왔습니다. 수시 (학종 일반) 준비 내내 목표가 서울대였고, 로스쿨·대학원·전문직 준비 인프라와 학비 부담 경감 측면에서 서울대가 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-006",
+    "university": "고려대학교(서울캠)",
+    "universityEn": "Korea University",
+    "universitySlug": "korea",
+    "major": "반도체공학과",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-08T09:00:00.000Z",
+    "source": "generated",
+    "username": "ku_2024_6",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.5%"
+    },
+    "review": "정시 (수능)으로 서울대 수리과학부와 고려대 반도체공학과(SK하이닉스 계약학과) 동시합격했습니다. 4년 전액 장학금 + 졸업 후 반도체 대기업 채용 보장 조건이 매력적이라 현실적인 진로를 택해 고려대에 등록했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-007",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "심리학과",
+    "year": 2024,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2024-12-09T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ku_2024_7",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.18"
+    },
+    "review": "수시 (학종 일반)으로 서울대 심리학과와 고려대 통계학과 동시합격 후 서울대 최종 등록했습니다. 고려대 학풍과 선후배 문화도 좋지만 국립대 등록금과 서울대 심리학과 연구·진로 풀을 고려해 주저 없이 서울대를 선택했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-008",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "재료공학부",
+    "year": 2023,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2023-02-10T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ku_2023_8",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.7%"
+    },
+    "review": "서울대 재료공학부·고려대 화공생명공학과 복수합격했고 서울대 왔습니다. 정시 (수능) 준비 내내 목표가 서울대였고, 로스쿨·대학원·전문직 준비 인프라와 학비 부담 경감 측면에서 서울대가 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-009",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "산업공학과",
+    "year": 2022,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2022-12-11T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ku_2022_9",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.20"
+    },
+    "review": "가군 고려대 수학과, 나군 서울대 산업공학과 모두 합격해 서울대 등록했습니다. 고려대도 훌륭하지만 원하는 세부 트랙과 교수진 규모를 비교해 보고 서울대 산업공학과로 결정했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-010",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "생명과학부",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-12T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ku_2026_10",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 97.9%"
+    },
+    "review": "정시 (수능)으로 서울대 생명과학부와 고려대 심리학부 동시합격 후 서울대 최종 등록했습니다. 고려대 학풍과 선후배 문화도 좋지만 국립대 등록금과 서울대 생명과학부 연구·진로 풀을 고려해 주저 없이 서울대를 선택했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-011",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "통계학과",
+    "year": 2026,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2026-12-13T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ku_2026_11",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.22"
+    },
+    "review": "서울대 통계학과·고려대 신소재공학부 복수합격했고 서울대 왔습니다. 수시 (학종 일반) 준비 내내 목표가 서울대였고, 로스쿨·대학원·전문직 준비 인프라와 학비 부담 경감 측면에서 서울대가 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-012",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "첨단융합학부",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-14T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ku_2025_12",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.1%"
+    },
+    "review": "가군 고려대 산업경영공학부, 나군 서울대 첨단융합학부 모두 합격해 서울대 등록했습니다. 고려대도 훌륭하지만 원하는 세부 트랙과 교수진 규모를 비교해 보고 서울대 첨단융합학부로 결정했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-013",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "물리천문학부",
+    "year": 2025,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2025-12-15T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ku_2025_13",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.24"
+    },
+    "review": "수시 (학종 일반)으로 서울대 물리천문학부와 고려대 생명과학부 동시합격 후 서울대 최종 등록했습니다. 고려대 학풍과 선후배 문화도 좋지만 국립대 등록금과 서울대 물리천문학부 연구·진로 풀을 고려해 주저 없이 서울대를 선택했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-014",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "경영대학",
+    "year": 2025,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2025-02-16T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ku_2025_14",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.3%"
+    },
+    "review": "서울대 경영대학·고려대 데이터과학과 복수합격했고 서울대 왔습니다. 정시 (수능) 준비 내내 목표가 서울대였고, 로스쿨·대학원·전문직 준비 인프라와 학비 부담 경감 측면에서 서울대가 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-015",
+    "university": "고려대학교(서울캠)",
+    "universityEn": "Korea University",
+    "universitySlug": "korea",
+    "major": "사이버국방학과",
+    "year": 2024,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2024-12-17T09:00:00.000Z",
+    "source": "generated",
+    "username": "ku_2024_15",
+    "alsoAdmitted": [
+      "서울대학교"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.26"
+    },
+    "review": "서울대 경제학부와 고려대 사이버국방학과(사이버국방/계약 트랙) 동시합격 후 고려대 선택했습니다. 전액 장학금과 명확한 커리어 로드맵, 본가와 가까운 안암 통학 거리를 종합적으로 고려했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-016",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "컴퓨터공학부",
+    "year": 2024,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2024-02-18T09:00:00.000Z",
+    "source": "verified",
+    "username": "snu_ku_2024_16",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.5%"
+    },
+    "review": "정시 (수능)으로 서울대 컴퓨터공학부와 고려대 경제학과 동시합격 후 서울대 최종 등록했습니다. 고려대 학풍과 선후배 문화도 좋지만 국립대 등록금과 서울대 컴퓨터공학부 연구·진로 풀을 고려해 주저 없이 서울대를 선택했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-017",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "전기정보공학부",
+    "year": 2023,
+    "admissionType": "수시 (학종 일반)",
+    "status": "등록",
+    "createdAt": "2023-12-19T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ku_2023_17",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "gpa": {
+      "unweighted": "내신 1.28"
+    },
+    "review": "서울대 전기정보공학부·고려대 컴퓨터학과 복수합격했고 서울대 왔습니다. 수시 (학종 일반) 준비 내내 목표가 서울대였고, 로스쿨·대학원·전문직 준비 인프라와 학비 부담 경감 측면에서 서울대가 훨씬 유리하다고 판단했습니다."
+  },
+  {
+    "id": "kr-snuku-adm-018",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "정치외교학부",
+    "year": 2022,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2022-02-20T09:00:00.000Z",
+    "source": "generated",
+    "username": "snu_ku_2022_18",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "수능",
+      "score": "수능 백분위 98.7%"
+    },
+    "review": "가군 고려대 전기전자공학부, 나군 서울대 정치외교학부 모두 합격해 서울대 등록했습니다. 고려대도 훌륭하지만 원하는 세부 트랙과 교수진 규모를 비교해 보고 서울대 정치외교학부로 결정했습니다."
+  },
+  {
     "id": "kr-snumed-adm-dc-4a45b70f684a20",
     "university": "서울대학교",
     "universityEn": "Seoul National University",
@@ -178760,1954 +179796,6 @@
     "rejectedSchools": [
       "코넬 대학교"
     ]
-  },
-  {
-    "id": "adm-2027-0001",
-    "university": "서울대학교",
-    "universityEn": "Seoul National University",
-    "universitySlug": "snu",
-    "major": "컴퓨터공학부",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-12-01T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_1",
-    "alsoAdmitted": [
-      "경북대학교",
-      "영남대학교",
-      "KAIST"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.86/4.0"
-    },
-    "review": "AI 연구 및 전공 적성을 우선해 서울대 컴퓨터공학부 최종 등록을 결정했습니다.",
-    "likes": 6,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0002",
-    "university": "서울대학교",
-    "universityEn": "Seoul National University",
-    "universitySlug": "snu",
-    "major": "컴퓨터공학부",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-12-01T00:19:17.610Z",
-    "source": "verified",
-    "username": "class27_2",
-    "alsoAdmitted": [
-      "경북대학교",
-      "영남대학교",
-      "KAIST"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.87/4.0"
-    },
-    "review": "AI 연구 및 전공 적성을 우선해 서울대 컴퓨터공학부 최종 등록을 결정했습니다.",
-    "likes": 7,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0003",
-    "university": "서울대학교",
-    "universityEn": "Seoul National University",
-    "universitySlug": "snu",
-    "major": "컴퓨터공학부",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-30T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_3",
-    "alsoAdmitted": [
-      "경북대학교",
-      "영남대학교",
-      "KAIST"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.88/4.0"
-    },
-    "review": "AI 연구 및 전공 적성을 우선해 서울대 컴퓨터공학부 최종 등록을 결정했습니다.",
-    "likes": 8,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0004",
-    "university": "서울대학교",
-    "universityEn": "Seoul National University",
-    "universitySlug": "snu",
-    "major": "컴퓨터공학부",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-30T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_4",
-    "alsoAdmitted": [
-      "경북대학교",
-      "영남대학교",
-      "KAIST"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.89/4.0"
-    },
-    "review": "AI 연구 및 전공 적성을 우선해 서울대 컴퓨터공학부 최종 등록을 결정했습니다.",
-    "likes": 9,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0015",
-    "university": "경북대학교",
-    "universityEn": "Kyungpook National University",
-    "universitySlug": "knu",
-    "major": "의예과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-28T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_15",
-    "alsoAdmitted": [
-      "서울대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.85/4.0"
-    },
-    "review": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "likes": 20,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0016",
-    "university": "경북대학교",
-    "universityEn": "Kyungpook National University",
-    "universitySlug": "knu",
-    "major": "의예과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-28T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_16",
-    "alsoAdmitted": [
-      "서울대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.86/4.0"
-    },
-    "review": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "likes": 21,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0017",
-    "university": "경북대학교",
-    "universityEn": "Kyungpook National University",
-    "universitySlug": "knu",
-    "major": "의예과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-28T12:19:17.610Z",
-    "source": "verified",
-    "username": "class27_17",
-    "alsoAdmitted": [
-      "서울대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.87/4.0"
-    },
-    "review": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "likes": 22,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0018",
-    "university": "경북대학교",
-    "universityEn": "Kyungpook National University",
-    "universitySlug": "knu",
-    "major": "의예과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-28T08:19:17.610Z",
-    "source": "verified",
-    "username": "class27_18",
-    "alsoAdmitted": [
-      "서울대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.88/4.0"
-    },
-    "review": "전문직 진로 안정성을 고려해 의예과에 최종 등록했습니다.",
-    "likes": 23,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0033",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-25T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_33",
-    "alsoAdmitted": [
-      "고려대학교(서울캠)",
-      "성균관대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.88/4.0"
-    },
-    "review": "신촌 캠퍼스 인프라와 복수전공 제도를 고려해 연세대에 등록했습니다.",
-    "likes": 38,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0034",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-25T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_34",
-    "alsoAdmitted": [
-      "고려대학교(서울캠)",
-      "성균관대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.89/4.0"
-    },
-    "review": "신촌 캠퍼스 인프라와 복수전공 제도를 고려해 연세대에 등록했습니다.",
-    "likes": 39,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0035",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-25T12:19:17.610Z",
-    "source": "verified",
-    "username": "class27_35",
-    "alsoAdmitted": [
-      "고려대학교(서울캠)",
-      "성균관대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.90/4.0"
-    },
-    "review": "신촌 캠퍼스 인프라와 복수전공 제도를 고려해 연세대에 등록했습니다.",
-    "likes": 40,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0036",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-25T08:19:17.610Z",
-    "source": "verified",
-    "username": "class27_36",
-    "alsoAdmitted": [
-      "고려대학교(서울캠)",
-      "성균관대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.91/4.0"
-    },
-    "review": "신촌 캠퍼스 인프라와 복수전공 제도를 고려해 연세대에 등록했습니다.",
-    "likes": 41,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0049",
-    "university": "고려대학교(서울캠)",
-    "universityEn": "Korea University",
-    "universitySlug": "korea",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-23T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_49",
-    "alsoAdmitted": [
-      "연세대학교(서울캠)",
-      "서강대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.89/4.0"
-    },
-    "review": "장학 혜택과 1학년부터 서울 캠퍼스에서 생활할 수 있는 점이 결정적이었습니다.",
-    "likes": 9,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0050",
-    "university": "고려대학교(서울캠)",
-    "universityEn": "Korea University",
-    "universitySlug": "korea",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-23T00:19:17.610Z",
-    "source": "verified",
-    "username": "class27_50",
-    "alsoAdmitted": [
-      "연세대학교(서울캠)",
-      "서강대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.90/4.0"
-    },
-    "review": "장학 혜택과 1학년부터 서울 캠퍼스에서 생활할 수 있는 점이 결정적이었습니다.",
-    "likes": 10,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0051",
-    "university": "고려대학교(서울캠)",
-    "universityEn": "Korea University",
-    "universitySlug": "korea",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-22T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_51",
-    "alsoAdmitted": [
-      "연세대학교(서울캠)",
-      "서강대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.91/4.0"
-    },
-    "review": "장학 혜택과 1학년부터 서울 캠퍼스에서 생활할 수 있는 점이 결정적이었습니다.",
-    "likes": 11,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0052",
-    "university": "고려대학교(서울캠)",
-    "universityEn": "Korea University",
-    "universitySlug": "korea",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-22T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_52",
-    "alsoAdmitted": [
-      "연세대학교(서울캠)",
-      "서강대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.92/4.0"
-    },
-    "review": "장학 혜택과 1학년부터 서울 캠퍼스에서 생활할 수 있는 점이 결정적이었습니다.",
-    "likes": 12,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0064",
-    "university": "스탠포드 대학교",
-    "universityEn": "Stanford University",
-    "universitySlug": "stanford",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-20T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_64",
-    "alsoAdmitted": [
-      "하버드 대학교",
-      "MIT"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1520"
-    },
-    "gpa": {
-      "unweighted": "3.89/4.0"
-    },
-    "review": "Chose Stanford for AI research opportunities and West Coast tech ecosystem.",
-    "likes": 24,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0065",
-    "university": "스탠포드 대학교",
-    "universityEn": "Stanford University",
-    "universitySlug": "stanford",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-20T12:19:17.610Z",
-    "source": "verified",
-    "username": "class27_65",
-    "alsoAdmitted": [
-      "하버드 대학교",
-      "MIT"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1530"
-    },
-    "gpa": {
-      "unweighted": "3.90/4.0"
-    },
-    "review": "Chose Stanford for AI research opportunities and West Coast tech ecosystem.",
-    "likes": 25,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0066",
-    "university": "스탠포드 대학교",
-    "universityEn": "Stanford University",
-    "universitySlug": "stanford",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-20T08:19:17.610Z",
-    "source": "verified",
-    "username": "class27_66",
-    "alsoAdmitted": [
-      "하버드 대학교",
-      "MIT"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1540"
-    },
-    "gpa": {
-      "unweighted": "3.91/4.0"
-    },
-    "review": "Chose Stanford for AI research opportunities and West Coast tech ecosystem.",
-    "likes": 26,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0067",
-    "university": "스탠포드 대학교",
-    "universityEn": "Stanford University",
-    "universitySlug": "stanford",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-20T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_67",
-    "alsoAdmitted": [
-      "하버드 대학교",
-      "MIT"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1550"
-    },
-    "gpa": {
-      "unweighted": "3.92/4.0"
-    },
-    "review": "Chose Stanford for AI research opportunities and West Coast tech ecosystem.",
-    "likes": 27,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0080",
-    "university": "하버드 대학교",
-    "universityEn": "Harvard University",
-    "universitySlug": "harvard",
-    "major": "Economics",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-18T00:19:17.610Z",
-    "source": "verified",
-    "username": "class27_80",
-    "alsoAdmitted": [
-      "스탠포드 대학교",
-      "예일 대학교"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1540"
-    },
-    "gpa": {
-      "unweighted": "3.90/4.0"
-    },
-    "review": "Selected Harvard for economics faculty and East Coast policy/finance network.",
-    "likes": 40,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0081",
-    "university": "하버드 대학교",
-    "universityEn": "Harvard University",
-    "universitySlug": "harvard",
-    "major": "Economics",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-17T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_81",
-    "alsoAdmitted": [
-      "스탠포드 대학교",
-      "예일 대학교"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1550"
-    },
-    "gpa": {
-      "unweighted": "3.91/4.0"
-    },
-    "review": "Selected Harvard for economics faculty and East Coast policy/finance network.",
-    "likes": 41,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0082",
-    "university": "하버드 대학교",
-    "universityEn": "Harvard University",
-    "universitySlug": "harvard",
-    "major": "Economics",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-17T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_82",
-    "alsoAdmitted": [
-      "스탠포드 대학교",
-      "예일 대학교"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1560"
-    },
-    "gpa": {
-      "unweighted": "3.92/4.0"
-    },
-    "review": "Selected Harvard for economics faculty and East Coast policy/finance network.",
-    "likes": 42,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0083",
-    "university": "하버드 대학교",
-    "universityEn": "Harvard University",
-    "universitySlug": "harvard",
-    "major": "Economics",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-17T12:19:17.610Z",
-    "source": "verified",
-    "username": "class27_83",
-    "alsoAdmitted": [
-      "스탠포드 대학교",
-      "예일 대학교"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1570"
-    },
-    "gpa": {
-      "unweighted": "3.93/4.0"
-    },
-    "review": "Selected Harvard for economics faculty and East Coast policy/finance network.",
-    "likes": 43,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0094",
-    "university": "서울대학교",
-    "universityEn": "Seoul National University",
-    "universitySlug": "snu",
-    "major": "International Studies",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-15T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_94",
-    "alsoAdmitted": [
-      "연세대학교(서울캠)",
-      "고려대학교(서울캠)"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.89/4.0"
-    },
-    "review": "Received GKS scholarship and chose SNU for tuition value and research reputation.",
-    "likes": 9,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0095",
-    "university": "서울대학교",
-    "universityEn": "Seoul National University",
-    "universitySlug": "snu",
-    "major": "International Studies",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-15T12:19:17.610Z",
-    "source": "verified",
-    "username": "class27_95",
-    "alsoAdmitted": [
-      "연세대학교(서울캠)",
-      "고려대학교(서울캠)"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.90/4.0"
-    },
-    "review": "Received GKS scholarship and chose SNU for tuition value and research reputation.",
-    "likes": 10,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0096",
-    "university": "서울대학교",
-    "universityEn": "Seoul National University",
-    "universitySlug": "snu",
-    "major": "International Studies",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-15T08:19:17.610Z",
-    "source": "verified",
-    "username": "class27_96",
-    "alsoAdmitted": [
-      "연세대학교(서울캠)",
-      "고려대학교(서울캠)"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.91/4.0"
-    },
-    "review": "Received GKS scholarship and chose SNU for tuition value and research reputation.",
-    "likes": 11,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0097",
-    "university": "서울대학교",
-    "universityEn": "Seoul National University",
-    "universitySlug": "snu",
-    "major": "International Studies",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-15T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_97",
-    "alsoAdmitted": [
-      "연세대학교(서울캠)",
-      "고려대학교(서울캠)"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.92/4.0"
-    },
-    "review": "Received GKS scholarship and chose SNU for tuition value and research reputation.",
-    "likes": 12,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0106",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "Underwood Int'l College (UIC)",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-13T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_106",
-    "alsoAdmitted": [
-      "서울대학교",
-      "한양대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.86/4.0"
-    },
-    "review": "100% English curriculum at Yonsei UIC fit my study-in-Korea plan best.",
-    "likes": 21,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0107",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "Underwood Int'l College (UIC)",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-13T12:19:17.610Z",
-    "source": "verified",
-    "username": "class27_107",
-    "alsoAdmitted": [
-      "서울대학교",
-      "한양대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.87/4.0"
-    },
-    "review": "100% English curriculum at Yonsei UIC fit my study-in-Korea plan best.",
-    "likes": 22,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0108",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "Underwood Int'l College (UIC)",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-13T08:19:17.610Z",
-    "source": "verified",
-    "username": "class27_108",
-    "alsoAdmitted": [
-      "서울대학교",
-      "한양대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.88/4.0"
-    },
-    "review": "100% English curriculum at Yonsei UIC fit my study-in-Korea plan best.",
-    "likes": 23,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0109",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "Underwood Int'l College (UIC)",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-13T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_109",
-    "alsoAdmitted": [
-      "서울대학교",
-      "한양대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.89/4.0"
-    },
-    "review": "100% English curriculum at Yonsei UIC fit my study-in-Korea plan best.",
-    "likes": 24,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0117",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "시스템반도체공학과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-11T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_117",
-    "alsoAdmitted": [
-      "서울대학교",
-      "고려대학교(서울캠)"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.97/4.0"
-    },
-    "review": "전액 장학금과 졸업 후 진로 확정 조건을 고려해 시스템반도체공학과를 선택했습니다.",
-    "likes": 32,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0118",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "시스템반도체공학과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-11T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_118",
-    "alsoAdmitted": [
-      "서울대학교",
-      "고려대학교(서울캠)"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.98/4.0"
-    },
-    "review": "전액 장학금과 졸업 후 진로 확정 조건을 고려해 시스템반도체공학과를 선택했습니다.",
-    "likes": 33,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0119",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "시스템반도체공학과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-11T12:19:17.610Z",
-    "source": "verified",
-    "username": "class27_119",
-    "alsoAdmitted": [
-      "서울대학교",
-      "고려대학교(서울캠)"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.99/4.0"
-    },
-    "review": "전액 장학금과 졸업 후 진로 확정 조건을 고려해 시스템반도체공학과를 선택했습니다.",
-    "likes": 34,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0120",
-    "university": "연세대학교(서울캠)",
-    "universityEn": "Yonsei University",
-    "universitySlug": "yonsei",
-    "major": "시스템반도체공학과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-11T08:19:17.610Z",
-    "source": "verified",
-    "username": "class27_120",
-    "alsoAdmitted": [
-      "서울대학교",
-      "고려대학교(서울캠)"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.85/4.0"
-    },
-    "review": "전액 장학금과 졸업 후 진로 확정 조건을 고려해 시스템반도체공학과를 선택했습니다.",
-    "likes": 35,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0127",
-    "university": "KAIST",
-    "universityEn": "KAIST",
-    "universitySlug": "kaist",
-    "major": "전산학부",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-10T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_127",
-    "alsoAdmitted": [
-      "서울대학교",
-      "POSTECH"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.92/4.0"
-    },
-    "review": "무학과 입학의 자유도와 전액 장학·연구 중심 환경을 보고 KAIST를 선택했습니다.",
-    "likes": 42,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0128",
-    "university": "KAIST",
-    "universityEn": "KAIST",
-    "universitySlug": "kaist",
-    "major": "전산학부",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-10T00:19:17.610Z",
-    "source": "verified",
-    "username": "class27_128",
-    "alsoAdmitted": [
-      "서울대학교",
-      "POSTECH"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.93/4.0"
-    },
-    "review": "무학과 입학의 자유도와 전액 장학·연구 중심 환경을 보고 KAIST를 선택했습니다.",
-    "likes": 43,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0129",
-    "university": "KAIST",
-    "universityEn": "KAIST",
-    "universitySlug": "kaist",
-    "major": "전산학부",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-11-09T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_129",
-    "alsoAdmitted": [
-      "서울대학교",
-      "POSTECH"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.94/4.0"
-    },
-    "review": "무학과 입학의 자유도와 전액 장학·연구 중심 환경을 보고 KAIST를 선택했습니다.",
-    "likes": 44,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0130",
-    "university": "KAIST",
-    "universityEn": "KAIST",
-    "universitySlug": "kaist",
-    "major": "전산학부",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-11-09T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_130",
-    "alsoAdmitted": [
-      "서울대학교",
-      "POSTECH"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.95/4.0"
-    },
-    "review": "무학과 입학의 자유도와 전액 장학·연구 중심 환경을 보고 KAIST를 선택했습니다.",
-    "likes": 45,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0139",
-    "university": "UCLA",
-    "universityEn": "UCLA",
-    "universitySlug": "ucla",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-08T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_139",
-    "alsoAdmitted": [
-      "서던캘리포니아 대학교 (USC)",
-      "UC 버클리"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1570"
-    },
-    "gpa": {
-      "unweighted": "3.89/4.0"
-    },
-    "review": "In-state tuition value and Westwood campus life made UCLA my final choice.",
-    "likes": 9,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0140",
-    "university": "UCLA",
-    "universityEn": "UCLA",
-    "universitySlug": "ucla",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-08T00:19:17.610Z",
-    "source": "verified",
-    "username": "class27_140",
-    "alsoAdmitted": [
-      "서던캘리포니아 대학교 (USC)",
-      "UC 버클리"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1510"
-    },
-    "gpa": {
-      "unweighted": "3.90/4.0"
-    },
-    "review": "In-state tuition value and Westwood campus life made UCLA my final choice.",
-    "likes": 10,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0141",
-    "university": "UCLA",
-    "universityEn": "UCLA",
-    "universitySlug": "ucla",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-07T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_141",
-    "alsoAdmitted": [
-      "서던캘리포니아 대학교 (USC)",
-      "UC 버클리"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1520"
-    },
-    "gpa": {
-      "unweighted": "3.91/4.0"
-    },
-    "review": "In-state tuition value and Westwood campus life made UCLA my final choice.",
-    "likes": 11,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0142",
-    "university": "UCLA",
-    "universityEn": "UCLA",
-    "universitySlug": "ucla",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-07T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_142",
-    "alsoAdmitted": [
-      "서던캘리포니아 대학교 (USC)",
-      "UC 버클리"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1530"
-    },
-    "gpa": {
-      "unweighted": "3.92/4.0"
-    },
-    "review": "In-state tuition value and Westwood campus life made UCLA my final choice.",
-    "likes": 12,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0151",
-    "university": "칭화대학교",
-    "universityEn": "Tsinghua University",
-    "universitySlug": "tsinghua",
-    "major": "计算机系",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-06T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_151",
-    "alsoAdmitted": [
-      "베이징대학교",
-      "싱가포르국립대학교 (NUS)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1550"
-    },
-    "gpa": {
-      "unweighted": "3.86/4.0"
-    },
-    "review": "结合计算机科研资源与培养体系，最终选择入读清华大学。",
-    "likes": 21,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0152",
-    "university": "칭화대학교",
-    "universityEn": "Tsinghua University",
-    "universitySlug": "tsinghua",
-    "major": "计算机系",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-06T00:19:17.610Z",
-    "source": "verified",
-    "username": "class27_152",
-    "alsoAdmitted": [
-      "베이징대학교",
-      "싱가포르국립대학교 (NUS)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1560"
-    },
-    "gpa": {
-      "unweighted": "3.87/4.0"
-    },
-    "review": "结合计算机科研资源与培养体系，最终选择入读清华大学。",
-    "likes": 22,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0153",
-    "university": "칭화대학교",
-    "universityEn": "Tsinghua University",
-    "universitySlug": "tsinghua",
-    "major": "计算机系",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-05T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_153",
-    "alsoAdmitted": [
-      "베이징대학교",
-      "싱가포르국립대학교 (NUS)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1570"
-    },
-    "gpa": {
-      "unweighted": "3.88/4.0"
-    },
-    "review": "结合计算机科研资源与培养体系，最终选择入读清华大学。",
-    "likes": 23,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0154",
-    "university": "칭화대학교",
-    "universityEn": "Tsinghua University",
-    "universitySlug": "tsinghua",
-    "major": "计算机系",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-05T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_154",
-    "alsoAdmitted": [
-      "베이징대학교",
-      "싱가포르국립대학교 (NUS)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1510"
-    },
-    "gpa": {
-      "unweighted": "3.89/4.0"
-    },
-    "review": "结合计算机科研资源与培养体系，最终选择入读清华大学。",
-    "likes": 24,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0162",
-    "university": "도쿄대학교",
-    "universityEn": "University of Tokyo",
-    "universitySlug": "utokyo",
-    "major": "理科一類",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-04T08:19:17.610Z",
-    "source": "verified",
-    "username": "class27_162",
-    "alsoAdmitted": [
-      "교토대학교",
-      "와세다대학교"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1520"
-    },
-    "gpa": {
-      "unweighted": "3.97/4.0"
-    },
-    "review": "首都圏での研究環境と進振り制度を考慮し、東京大学へ進学しました。",
-    "likes": 32,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0163",
-    "university": "도쿄대학교",
-    "universityEn": "University of Tokyo",
-    "universitySlug": "utokyo",
-    "major": "理科一類",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-04T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_163",
-    "alsoAdmitted": [
-      "교토대학교",
-      "와세다대학교"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1530"
-    },
-    "gpa": {
-      "unweighted": "3.98/4.0"
-    },
-    "review": "首都圏での研究環境と進振り制度を考慮し、東京大学へ進学しました。",
-    "likes": 33,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0164",
-    "university": "도쿄대학교",
-    "universityEn": "University of Tokyo",
-    "universitySlug": "utokyo",
-    "major": "理科一類",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-04T00:19:17.610Z",
-    "source": "verified",
-    "username": "class27_164",
-    "alsoAdmitted": [
-      "교토대학교",
-      "와세다대학교"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1540"
-    },
-    "gpa": {
-      "unweighted": "3.99/4.0"
-    },
-    "review": "首都圏での研究環境と進振り制度を考慮し、東京大学へ進学しました。",
-    "likes": 34,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0165",
-    "university": "도쿄대학교",
-    "universityEn": "University of Tokyo",
-    "universitySlug": "utokyo",
-    "major": "理科一類",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-03T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_165",
-    "alsoAdmitted": [
-      "교토대학교",
-      "와세다대학교"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1550"
-    },
-    "gpa": {
-      "unweighted": "3.85/4.0"
-    },
-    "review": "首都圏での研究環境と進振り制度を考慮し、東京大学へ進学しました。",
-    "likes": 35,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0172",
-    "university": "옥스퍼드 대학교",
-    "universityEn": "University of Oxford",
-    "universitySlug": "oxford",
-    "major": "Economics",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-02T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_172",
-    "alsoAdmitted": [
-      "케임브리지 대학교",
-      "임페리얼 칼리지 런던"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1550"
-    },
-    "gpa": {
-      "unweighted": "3.92/4.0"
-    },
-    "review": "Oxford tutorial teaching system aligned closely with my academic interests.",
-    "likes": 42,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0173",
-    "university": "옥스퍼드 대학교",
-    "universityEn": "University of Oxford",
-    "universitySlug": "oxford",
-    "major": "Economics",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-02T12:19:17.610Z",
-    "source": "verified",
-    "username": "class27_173",
-    "alsoAdmitted": [
-      "케임브리지 대학교",
-      "임페리얼 칼리지 런던"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1560"
-    },
-    "gpa": {
-      "unweighted": "3.93/4.0"
-    },
-    "review": "Oxford tutorial teaching system aligned closely with my academic interests.",
-    "likes": 43,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0174",
-    "university": "옥스퍼드 대학교",
-    "universityEn": "University of Oxford",
-    "universitySlug": "oxford",
-    "major": "Economics",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-02T08:19:17.610Z",
-    "source": "verified",
-    "username": "class27_174",
-    "alsoAdmitted": [
-      "케임브리지 대학교",
-      "임페리얼 칼리지 런던"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1570"
-    },
-    "gpa": {
-      "unweighted": "3.94/4.0"
-    },
-    "review": "Oxford tutorial teaching system aligned closely with my academic interests.",
-    "likes": 44,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0175",
-    "university": "옥스퍼드 대학교",
-    "universityEn": "University of Oxford",
-    "universitySlug": "oxford",
-    "major": "Economics",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-02T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_175",
-    "alsoAdmitted": [
-      "케임브리지 대학교",
-      "임페리얼 칼리지 런던"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1510"
-    },
-    "gpa": {
-      "unweighted": "3.95/4.0"
-    },
-    "review": "Oxford tutorial teaching system aligned closely with my academic interests.",
-    "likes": 45,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0181",
-    "university": "싱가포르국립대학교 (NUS)",
-    "universityEn": "National University of Singapore",
-    "universitySlug": "nus",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-01T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_181",
-    "alsoAdmitted": [
-      "난양공과대학교 (NTU)",
-      "홍콩대학교 (HKU)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1570"
-    },
-    "gpa": {
-      "unweighted": "3.86/4.0"
-    },
-    "review": "Chose NUS for its CS program structure and regional industry links.",
-    "likes": 6,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0182",
-    "university": "싱가포르국립대학교 (NUS)",
-    "universityEn": "National University of Singapore",
-    "universitySlug": "nus",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-11-01T00:19:17.610Z",
-    "source": "verified",
-    "username": "class27_182",
-    "alsoAdmitted": [
-      "난양공과대학교 (NTU)",
-      "홍콩대학교 (HKU)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1510"
-    },
-    "gpa": {
-      "unweighted": "3.87/4.0"
-    },
-    "review": "Chose NUS for its CS program structure and regional industry links.",
-    "likes": 7,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0183",
-    "university": "싱가포르국립대학교 (NUS)",
-    "universityEn": "National University of Singapore",
-    "universitySlug": "nus",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-10-31T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_183",
-    "alsoAdmitted": [
-      "난양공과대학교 (NTU)",
-      "홍콩대학교 (HKU)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1520"
-    },
-    "gpa": {
-      "unweighted": "3.88/4.0"
-    },
-    "review": "Chose NUS for its CS program structure and regional industry links.",
-    "likes": 8,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0184",
-    "university": "싱가포르국립대학교 (NUS)",
-    "universityEn": "National University of Singapore",
-    "universitySlug": "nus",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-10-31T16:19:17.610Z",
-    "source": "verified",
-    "username": "class27_184",
-    "alsoAdmitted": [
-      "난양공과대학교 (NTU)",
-      "홍콩대학교 (HKU)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1530"
-    },
-    "gpa": {
-      "unweighted": "3.89/4.0"
-    },
-    "review": "Chose NUS for its CS program structure and regional industry links.",
-    "likes": 9,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0190",
-    "university": "성균관대학교",
-    "universityEn": "Sungkyunkwan University",
-    "universitySlug": "skku",
-    "major": "반도체시스템공학과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-10-30T16:19:17.610Z",
-    "source": "generated",
-    "username": "class27_190",
-    "alsoAdmitted": [
-      "서강대학교",
-      "한양대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.95/4.0"
-    },
-    "review": "장학 혜택과 기업 연계 커리큘럼을 보고 성균관대에 등록했습니다.",
-    "likes": 15,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0191",
-    "university": "성균관대학교",
-    "universityEn": "Sungkyunkwan University",
-    "universitySlug": "skku",
-    "major": "반도체시스템공학과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-10-30T12:19:17.610Z",
-    "source": "generated",
-    "username": "class27_191",
-    "alsoAdmitted": [
-      "서강대학교",
-      "한양대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.96/4.0"
-    },
-    "review": "장학 혜택과 기업 연계 커리큘럼을 보고 성균관대에 등록했습니다.",
-    "likes": 16,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0192",
-    "university": "성균관대학교",
-    "universityEn": "Sungkyunkwan University",
-    "universitySlug": "skku",
-    "major": "반도체시스템공학과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-10-30T08:19:17.610Z",
-    "source": "generated",
-    "username": "class27_192",
-    "alsoAdmitted": [
-      "서강대학교",
-      "한양대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.97/4.0"
-    },
-    "review": "장학 혜택과 기업 연계 커리큘럼을 보고 성균관대에 등록했습니다.",
-    "likes": 17,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0193",
-    "university": "성균관대학교",
-    "universityEn": "Sungkyunkwan University",
-    "universitySlug": "skku",
-    "major": "반도체시스템공학과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-10-30T04:19:17.610Z",
-    "source": "generated",
-    "username": "class27_193",
-    "alsoAdmitted": [
-      "서강대학교",
-      "한양대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.98/4.0"
-    },
-    "review": "장학 혜택과 기업 연계 커리큘럼을 보고 성균관대에 등록했습니다.",
-    "likes": 18,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0200",
-    "university": "중앙대학교",
-    "universityEn": "Chung-Ang University",
-    "universitySlug": "cau",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-10-29T00:19:17.610Z",
-    "source": "generated",
-    "username": "class27_200",
-    "alsoAdmitted": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교",
-      "서울시립대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.90/4.0"
-    },
-    "review": "전공 커리큘럼과 통학 거리를 함께 고려해 중앙대에 최종 등록했습니다.",
-    "likes": 25,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0201",
-    "university": "중앙대학교",
-    "universityEn": "Chung-Ang University",
-    "universitySlug": "cau",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-10-28T20:19:17.610Z",
-    "source": "generated",
-    "username": "class27_201",
-    "alsoAdmitted": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교",
-      "서울시립대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.91/4.0"
-    },
-    "review": "전공 커리큘럼과 통학 거리를 함께 고려해 중앙대에 최종 등록했습니다.",
-    "likes": 26,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0202",
-    "university": "중앙대학교",
-    "universityEn": "Chung-Ang University",
-    "universitySlug": "cau",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "정시",
-    "status": "등록",
-    "createdAt": "2026-10-28T16:19:17.610Z",
-    "source": "generated",
-    "username": "class27_202",
-    "alsoAdmitted": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교",
-      "서울시립대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "백분위 99.2"
-    },
-    "gpa": {
-      "unweighted": "3.92/4.0"
-    },
-    "review": "전공 커리큘럼과 통학 거리를 함께 고려해 중앙대에 최종 등록했습니다.",
-    "likes": 27,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0203",
-    "university": "중앙대학교",
-    "universityEn": "Chung-Ang University",
-    "universitySlug": "cau",
-    "major": "경영학과",
-    "year": 2027,
-    "admissionType": "수시",
-    "status": "등록",
-    "createdAt": "2026-10-28T12:19:17.610Z",
-    "source": "generated",
-    "username": "class27_203",
-    "alsoAdmitted": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교",
-      "서울시립대학교"
-    ],
-    "testScores": {
-      "type": "수능 / 학종",
-      "score": "내신 1.3"
-    },
-    "gpa": {
-      "unweighted": "3.93/4.0"
-    },
-    "review": "전공 커리큘럼과 통학 거리를 함께 고려해 중앙대에 최종 등록했습니다.",
-    "likes": 28,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0210",
-    "university": "워털루 대학교",
-    "universityEn": "University of Waterloo",
-    "universitySlug": "waterloo",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-10-27T08:19:17.610Z",
-    "source": "verified",
-    "username": "class27_210",
-    "alsoAdmitted": [
-      "토론토 대학교",
-      "브리티시컬럼비아 대학교 (UBC)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1510"
-    },
-    "gpa": {
-      "unweighted": "3.85/4.0"
-    },
-    "review": "Waterloo co-op work terms gave the strongest software engineering path.",
-    "likes": 35,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0211",
-    "university": "워털루 대학교",
-    "universityEn": "University of Waterloo",
-    "universitySlug": "waterloo",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-10-27T04:19:17.610Z",
-    "source": "verified",
-    "username": "class27_211",
-    "alsoAdmitted": [
-      "토론토 대학교",
-      "브리티시컬럼비아 대학교 (UBC)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1520"
-    },
-    "gpa": {
-      "unweighted": "3.86/4.0"
-    },
-    "review": "Waterloo co-op work terms gave the strongest software engineering path.",
-    "likes": 36,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0212",
-    "university": "워털루 대학교",
-    "universityEn": "University of Waterloo",
-    "universitySlug": "waterloo",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-10-27T00:19:17.610Z",
-    "source": "verified",
-    "username": "class27_212",
-    "alsoAdmitted": [
-      "토론토 대학교",
-      "브리티시컬럼비아 대학교 (UBC)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1530"
-    },
-    "gpa": {
-      "unweighted": "3.87/4.0"
-    },
-    "review": "Waterloo co-op work terms gave the strongest software engineering path.",
-    "likes": 37,
-    "comments": []
-  },
-  {
-    "id": "adm-2027-0213",
-    "university": "워털루 대학교",
-    "universityEn": "University of Waterloo",
-    "universitySlug": "waterloo",
-    "major": "Computer Science",
-    "year": 2027,
-    "admissionType": "Regular / Early",
-    "status": "등록",
-    "createdAt": "2026-10-26T20:19:17.610Z",
-    "source": "verified",
-    "username": "class27_213",
-    "alsoAdmitted": [
-      "토론토 대학교",
-      "브리티시컬럼비아 대학교 (UBC)"
-    ],
-    "testScores": {
-      "type": "SAT",
-      "score": "1540"
-    },
-    "gpa": {
-      "unweighted": "3.88/4.0"
-    },
-    "review": "Waterloo co-op work terms gave the strongest software engineering path.",
-    "likes": 38,
-    "comments": []
   },
   {
     "id": "legacy-adm-16",

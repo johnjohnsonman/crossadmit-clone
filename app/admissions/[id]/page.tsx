@@ -66,6 +66,8 @@ function findLinkedCrossAdmit(
   const candidates: string[] = [];
   if (admId.startsWith("pub-adm-")) candidates.push(`pub-${admId.slice(8)}`);
   if (admId.startsWith("kr-snumed-adm-")) candidates.push(`kr-snumed-${admId.slice(14)}`);
+  if (admId.startsWith("kr-snuyon-adm-")) candidates.push(`kr-snuyon-${admId.slice(14)}`);
+  if (admId.startsWith("kr-snuku-adm-")) candidates.push(`kr-snuku-${admId.slice(13)}`);
   if (admId.startsWith("kr-dc-adm-")) candidates.push(`kr-dc-${admId.slice(10)}`);
   if (admId.startsWith("legacy-adm-")) candidates.push(`legacy-ca-${admId.slice(11)}`);
   if (admId.startsWith("pub-kr-adm-")) candidates.push(`pub-kr-${admId.slice(11)}`);

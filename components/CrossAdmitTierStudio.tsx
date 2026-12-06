@@ -1200,7 +1200,7 @@ export default function CrossAdmitTierStudio() {
                             backgroundColor: leftCardUni.color,
                           }}
                         >
-                          {vsCardStats.leftPct}%
+                          {vsCardStats.leftPct.toFixed(1)}%
                         </div>
                         <div
                           className="flex items-center justify-center truncate px-2"
@@ -1209,7 +1209,7 @@ export default function CrossAdmitTierStudio() {
                             backgroundColor: rightCardUni.color,
                           }}
                         >
-                          {vsCardStats.rightPct}%
+                          {vsCardStats.rightPct.toFixed(1)}%
                         </div>
                       </>
                     )}

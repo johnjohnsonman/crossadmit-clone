@@ -545,11 +545,12 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
       }
     }
 
-    const chose1 = (verifiedOnly ? m.baseLeftVer : m.baseLeftAll) + extraLeft;
-    const chose2 = (verifiedOnly ? m.baseRightVer : m.baseRightAll) + extraRight;
+    const hasActual = extraLeft + extraRight > 0;
+    const chose1 = hasActual ? extraLeft : (verifiedOnly ? m.baseLeftVer : m.baseLeftAll);
+    const chose2 = hasActual ? extraRight : (verifiedOnly ? m.baseRightVer : m.baseRightAll);
     const total = chose1 + chose2;
-    const pct1 = total > 0 ? Math.round((chose1 / total) * 100) : 50;
-    const pct2 = 100 - pct1;
+    const pct1 = total > 0 ? Math.round((chose1 / total) * 1000) / 10 : 50.0;
+    const pct2 = total > 0 ? Number((100 - pct1).toFixed(1)) : 50.0;
     const ci1 = calcCI(pct1, total);
     const ci2 = calcCI(pct2, total);
 
@@ -628,8 +629,8 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
   for (const [key, st] of pairStats.entries()) {
     const decisive = st.chose1 + st.chose2;
     if (decisive < 2) continue;
-    const pct1 = Math.round((st.chose1 / decisive) * 100);
-    const pct2 = 100 - pct1;
+    const pct1 = Math.round((st.chose1 / decisive) * 1000) / 10;
+    const pct2 = Number((100 - pct1).toFixed(1));
     const ci1 = calcCI(pct1, decisive);
     const ci2 = calcCI(pct2, decisive);
     const p1 = st.slug1 ? uniBySlug.get(st.slug1) : undefined;

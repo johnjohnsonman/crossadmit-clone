@@ -237,6 +237,18 @@ function buildUnifiedRecords(
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
       }
+    } else if (s.id.startsWith("kr-snuyon-")) {
+      const candidate = `kr-snuyon-adm-${s.id.slice(10)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
+    } else if (s.id.startsWith("kr-snuku-")) {
+      const candidate = `kr-snuku-adm-${s.id.slice(9)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
     } else if (s.id.startsWith("kr-dc-")) {
       const candidate = `kr-dc-adm-${s.id.slice(6)}`;
       if (admById.has(candidate)) {

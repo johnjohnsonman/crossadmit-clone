@@ -144,7 +144,7 @@ export async function POST(request: Request) {
 
       const sbCa = await fetchAllIds("crossadmit_submissions");
       const staleCa = sbCa
-        .filter((r) => !validCaIds.has(r.id) && r.source !== "direct")
+        .filter((r) => !validCaIds.has(r.id) && (r.source !== "direct" || /^ca-2027-/.test(r.id)))
         .map((r) => r.id);
       for (let i = 0; i < staleCa.length; i += 200) {
         const { error } = await sb
@@ -157,7 +157,7 @@ export async function POST(request: Request) {
 
       const sbAdm = await fetchAllIds("admissions_records");
       const staleAdm = sbAdm
-        .filter((r) => !validAdmIds.has(r.id) && r.source !== "verified")
+        .filter((r) => !validAdmIds.has(r.id) && (r.source !== "verified" || /^adm-2027-/.test(r.id)))
         .map((r) => r.id);
       for (let i = 0; i < staleAdm.length; i += 200) {
         const { error } = await sb

@@ -303,7 +303,7 @@ export default function InteractiveVsHero({
             }`}
             style={{ color: leftWins ? leftUni.color : "#71717A" }}
           >
-            {stats.leftPct}%
+            {stats.leftPct.toFixed(1)}%
           </div>
 
           <div className="w-full pt-2 space-y-1.5 text-left">
@@ -369,7 +369,7 @@ export default function InteractiveVsHero({
             }`}
             style={{ color: !leftWins ? rightUni.color : "#71717A" }}
           >
-            {stats.rightPct}%
+            {stats.rightPct.toFixed(1)}%
           </div>
 
           <div className="w-full pt-2 space-y-1.5 text-left">
@@ -402,13 +402,13 @@ export default function InteractiveVsHero({
             className="flex items-center justify-start pl-4 text-white transition-all duration-300 truncate"
             style={{ width: `${stats.leftPct}%`, backgroundColor: leftUni.color }}
           >
-            {leftDisplayName} {stats.leftPct}%
+            {leftDisplayName} {stats.leftPct.toFixed(1)}%
           </div>
           <div
             className="flex items-center justify-end pr-4 text-white transition-all duration-300 truncate"
             style={{ width: `${stats.rightPct}%`, backgroundColor: rightUni.color }}
           >
-            {stats.rightPct}% {rightDisplayName}
+            {stats.rightPct.toFixed(1)}% {rightDisplayName}
           </div>
         </div>
 

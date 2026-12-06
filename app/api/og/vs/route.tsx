@@ -37,8 +37,8 @@ export async function GET(request: Request) {
 
     if (curated) {
       const flipped = curated.slug1 === rightUni.slug && curated.slug2 === leftUni.slug;
-      leftPct = flipped ? curated.percentage2 : curated.percentage1;
-      rightPct = 100 - leftPct;
+      leftPct = Number((flipped ? curated.percentage2 : curated.percentage1).toFixed(1));
+      rightPct = Number((100 - leftPct).toFixed(1));
       totalAdmitted = curated.totalAdmitted;
       badgeText = `SAMPLE n=${totalAdmitted.toLocaleString()} · 95% CI ${curated.ciMargin}`;
     } else {
@@ -51,7 +51,7 @@ export async function GET(request: Request) {
           s.admittedUniversities.includes(rightUni.name.ko);
         return hasL && hasR;
       });
-      if (subs.length >= 3) {
+      if (subs.length >= 1) {
         let choseLeft = 0;
         let choseRight = 0;
         for (const s of subs) {
@@ -60,15 +60,15 @@ export async function GET(request: Request) {
         }
         totalAdmitted = choseLeft + choseRight;
         if (totalAdmitted > 0) {
-          leftPct = Math.round((choseLeft / totalAdmitted) * 100);
-          rightPct = 100 - leftPct;
+          leftPct = Math.round((choseLeft / totalAdmitted) * 1000) / 10;
+          rightPct = Number((100 - leftPct).toFixed(1));
           badgeText = `DIRECT RECORDS n=${totalAdmitted.toLocaleString()}`;
         }
       } else {
         const diff = (leftUni.yieldRate - rightUni.yieldRate) / 10;
         const prob = 1 / (1 + Math.exp(-diff));
-        leftPct = Math.min(92, Math.max(8, Math.round(prob * 100)));
-        rightPct = 100 - leftPct;
+        leftPct = Math.min(92.0, Math.max(8.0, Math.round(prob * 1000) / 10));
+        rightPct = Number((100 - leftPct).toFixed(1));
       }
     }
   }
@@ -186,7 +186,7 @@ export async function GET(request: Request) {
                     lineHeight: 1,
                   }}
                 >
-                  {`${leftPct}%`}
+                  {`${leftPct.toFixed(1)}%`}
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -240,7 +240,7 @@ export async function GET(request: Request) {
                     lineHeight: 1,
                   }}
                 >
-                  {`${rightPct}%`}
+                  {`${rightPct.toFixed(1)}%`}
                 </div>
                 <div
                   style={{
@@ -293,7 +293,7 @@ export async function GET(request: Request) {
                 fontWeight: 900,
               }}
             >
-              {`${leftShort} ${leftPct}%`}
+              {`${leftShort} ${leftPct.toFixed(1)}%`}
             </div>
             <div
               style={{
@@ -308,7 +308,7 @@ export async function GET(request: Request) {
                 fontWeight: 900,
               }}
             >
-              {`${rightPct}% ${rightShort}`}
+              {`${rightPct.toFixed(1)}% ${rightShort}`}
             </div>
           </div>
         </div>

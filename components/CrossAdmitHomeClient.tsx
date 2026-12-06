@@ -246,10 +246,10 @@ export default function CrossAdmitHomeClient() {
                 <div className="space-y-2 pt-1">
                   <div className="flex justify-between text-sm font-black tabular gap-2">
                     <span className="truncate" style={{ color: c.percentage1 >= c.percentage2 ? u1?.color || "#111" : "#71717A" }}>
-                      {short1Display} {c.percentage1}%
+                      {short1Display} {c.percentage1.toFixed(1)}%
                     </span>
                     <span className="truncate text-right" style={{ color: c.percentage2 > c.percentage1 ? u2?.color || "#111" : "#71717A" }}>
-                      {c.percentage2}% {short2Display}
+                      {c.percentage2.toFixed(1)}% {short2Display}
                     </span>
                   </div>
                   <div className="h-3.5 rounded-full bg-stone-100 flex overflow-hidden">

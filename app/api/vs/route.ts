@@ -43,15 +43,31 @@ export async function GET(request: Request) {
     const allSubs = [...liveSubs, ...localSubs.filter((s) => !seenSubIds.has(s.id))];
     const subs = verifiedOnly ? allSubs.filter((s) => s.verified) : allSubs;
 
-    // 1. Check if a curated matchup directly matches this pair
+    // 1. Always compute exact direct choice stats from actual merged (local + live Supabase) submissions first!
+    const directMatchedSubs = subs.filter(
+      (s) =>
+        !/^(?:ca|adm)-2027-/.test(s.id) &&
+        submissionMatchesEntity(s, leftUni) &&
+        submissionMatchesEntity(s, rightUni)
+    );
+    let directChoseLeft = 0;
+    let directChoseRight = 0;
+    for (const s of directMatchedSubs) {
+      const side = resolveSubmissionChoiceSide(s, leftUni, rightUni);
+      if (side === "LEFT") directChoseLeft++;
+      else if (side === "RIGHT") directChoseRight++;
+    }
+    const directDecisiveTotal = directChoseLeft + directChoseRight;
+
+    // Check if a curated matchup exists for metadata (subBreakdown / curated reasons)
     const curated = comparisons.find(
       (c) =>
         (c.slug1 === leftUni.slug && c.slug2 === rightUni.slug) ||
         (c.slug1 === rightUni.slug && c.slug2 === leftUni.slug)
     );
 
-    let leftPct = 50;
-    let rightPct = 50;
+    let leftPct = 50.0;
+    let rightPct = 50.0;
     let totalAdmitted = 0;
     let choseLeft = 0;
     let choseRight = 0;
@@ -64,51 +80,44 @@ export async function GET(request: Request) {
 
     if (curated) {
       const flipped = curated.slug1 === rightUni.slug && curated.slug2 === leftUni.slug;
-      leftPct = flipped ? curated.percentage2 : curated.percentage1;
-      rightPct = 100 - leftPct;
-      choseLeft = flipped ? curated.choseUniversity2 : curated.choseUniversity1;
-      choseRight = flipped ? curated.choseUniversity1 : curated.choseUniversity2;
-      totalAdmitted = curated.totalAdmitted;
-      ciMargin = curated.ciMargin;
-      dataSource = curated.isCurated ? "curated" : "direct";
       matchedComparisonId = curated.id;
       subBreakdown = (curated.subBreakdown || []).map((b) =>
         flipped ? { ...b, leftPct: b.rightPct, rightPct: b.leftPct } : b
       );
       curatedReasonsLeftRaw = flipped ? curated.reasonsRight || [] : curated.reasonsLeft || [];
       curatedReasonsRightRaw = flipped ? curated.reasonsLeft || [] : curated.reasonsRight || [];
+    }
+
+    if (directDecisiveTotal > 0) {
+      // 100% truth-aligned to exact actual rows shown on screen (1 decimal place!)
+      choseLeft = directChoseLeft;
+      choseRight = directChoseRight;
+      totalAdmitted = directDecisiveTotal;
+      leftPct = Math.round((choseLeft / totalAdmitted) * 1000) / 10;
+      rightPct = Number((100 - leftPct).toFixed(1));
+      const margin =
+        Math.round(1.96 * Math.sqrt((leftPct * (100 - leftPct)) / totalAdmitted) * 10) / 10;
+      ciMargin = `±${margin.toFixed(1)}%`;
+      dataSource = curated?.isCurated ? "curated" : "direct";
+    } else if (curated && curated.totalAdmitted > 0) {
+      // Fallback to curated baseline ONLY when 0 direct submissions exist yet
+      const flipped = curated.slug1 === rightUni.slug && curated.slug2 === leftUni.slug;
+      leftPct = Number((flipped ? curated.percentage2 : curated.percentage1).toFixed(1));
+      rightPct = Number((100 - leftPct).toFixed(1));
+      choseLeft = flipped ? curated.choseUniversity2 : curated.choseUniversity1;
+      choseRight = flipped ? curated.choseUniversity1 : curated.choseUniversity2;
+      totalAdmitted = curated.totalAdmitted;
+      ciMargin = curated.ciMargin;
+      dataSource = "curated";
     } else {
-      // 2. Check direct submissions
-      const directSubs = subs.filter(
-        (s) => submissionMatchesEntity(s, leftUni) && submissionMatchesEntity(s, rightUni)
-      );
-
-      if (directSubs.length >= 3) {
-        for (const s of directSubs) {
-          const side = resolveSubmissionChoiceSide(s, leftUni, rightUni);
-          if (side === "LEFT") choseLeft++;
-          else if (side === "RIGHT") choseRight++;
-        }
-        totalAdmitted = choseLeft + choseRight;
-        if (totalAdmitted > 0) {
-          leftPct = Math.round((choseLeft / totalAdmitted) * 100);
-          rightPct = 100 - leftPct;
-          const margin =
-            Math.round(1.96 * Math.sqrt((leftPct * (100 - leftPct)) / totalAdmitted) * 10) / 10;
-          ciMargin = `±${margin}%`;
-          dataSource = "direct";
-        }
-      }
-
-      // 3. Fallback Bradley-Terry estimate from global yield rates (transparently labeled)
-      if (dataSource === "estimated") {
-        const diff = (leftUni.yieldRate - rightUni.yieldRate) / 10;
-        const prob = 1 / (1 + Math.exp(-diff));
-        leftPct = Math.min(92, Math.max(8, Math.round(prob * 100)));
-        rightPct = 100 - leftPct;
-        totalAdmitted = directSubs.length;
-        ciMargin = "Yield 모델 추정";
-      }
+      // Fallback Bradley-Terry estimate from global yield rates (1 decimal place, transparently labeled)
+      const diff = (leftUni.yieldRate - rightUni.yieldRate) / 10;
+      const prob = 1 / (1 + Math.exp(-diff));
+      leftPct = Math.min(92.0, Math.max(8.0, Math.round(prob * 1000) / 10));
+      rightPct = Number((100 - leftPct).toFixed(1));
+      totalAdmitted = 0;
+      ciMargin = "Yield 모델 추정";
+      dataSource = "estimated";
     }
 
     // Pull individual submissions for this pair (deduping legacy 2027 seed clones & prioritizing direct choices)
@@ -160,6 +169,12 @@ export async function GET(request: Request) {
       if (admIds.has(id)) return `/admissions/${id}`;
       if (id.startsWith("kr-snumed-") && admIds.has(`kr-snumed-adm-${id.slice(10)}`)) {
         return `/admissions/kr-snumed-adm-${id.slice(10)}`;
+      }
+      if (id.startsWith("kr-snuyon-") && admIds.has(`kr-snuyon-adm-${id.slice(10)}`)) {
+        return `/admissions/kr-snuyon-adm-${id.slice(10)}`;
+      }
+      if (id.startsWith("kr-snuku-") && admIds.has(`kr-snuku-adm-${id.slice(9)}`)) {
+        return `/admissions/kr-snuku-adm-${id.slice(9)}`;
       }
       if (id.startsWith("kr-dc-") && admIds.has(`kr-dc-adm-${id.slice(6)}`)) {
         return `/admissions/kr-dc-adm-${id.slice(6)}`;

@@ -521,7 +521,7 @@ export default function VsDetailClient({
                 className="text-5xl sm:text-6xl font-black tabular leading-none"
                 style={{ color: leftWins ? left.color : "#71717A" }}
               >
-                {stats.leftPct}%
+                {stats.leftPct.toFixed(1)}%
               </div>
               <div className="text-xs font-bold text-stone-500 mt-1.5">
                 {stats.choseLeft > 0 ? `${stats.choseLeft}명 선택` : "선택 비율"}
@@ -575,7 +575,7 @@ export default function VsDetailClient({
                 className="text-5xl sm:text-6xl font-black tabular leading-none"
                 style={{ color: !leftWins ? right.color : "#71717A" }}
               >
-                {stats.rightPct}%
+                {stats.rightPct.toFixed(1)}%
               </div>
               <div className="text-xs font-bold text-stone-500 mt-1.5">
                 {stats.choseRight > 0 ? `${stats.choseRight}명 선택` : "선택 비율"}
@@ -601,13 +601,13 @@ export default function VsDetailClient({
             className="flex items-center pl-4 text-white truncate"
             style={{ width: `${stats.leftPct}%`, backgroundColor: left.color }}
           >
-            {leftDisplay} {stats.leftPct}%
+            {leftDisplay} {stats.leftPct.toFixed(1)}%
           </div>
           <div
             className="flex items-center justify-end pr-4 text-white truncate"
             style={{ width: `${stats.rightPct}%`, backgroundColor: right.color }}
           >
-            {stats.rightPct}% {rightDisplay}
+            {stats.rightPct.toFixed(1)}% {rightDisplay}
           </div>
         </div>
 
