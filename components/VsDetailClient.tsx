@@ -110,7 +110,7 @@ export default function VsDetailClient({
   const [expandedRawId, setExpandedRawId] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/universities?compact=true&includeTracks=true")
+    fetch("/api/universities?mode=picker&includeTracks=true")
       .then((r) => r.json())
       .then((json) => {
         if (json.success) setAllUnis(json.universities || []);

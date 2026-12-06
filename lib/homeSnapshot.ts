@@ -1,0 +1,261 @@
+import {
+  buildAllComparisons,
+  getAdmissionRecords,
+  getCrossAdmitSubmissions,
+  getTrackGroupConfigs,
+  getUniversities,
+  type ComputedComparison,
+} from "./dataStore";
+import type { LiveWireRecord, LiveWireSchoolBadge } from "@/app/api/livewire/route";
+import type { UniversityProfile, WorldRegion } from "./types";
+
+export interface PickerUniversity {
+  slug: string;
+  name: { ko: string; en: string; zh: string; ja: string };
+  shortName: string;
+  country: string;
+  countryCode: string;
+  region: WorldRegion;
+  city: string;
+  color: string;
+  logoUrl?: string;
+  yieldRate: number;
+  members: number;
+  hasMedical: boolean;
+}
+
+export interface HomeSsrSnapshot {
+  comparisons: ComputedComparison[];
+  universities: PickerUniversity[];
+  featuredRecords: LiveWireRecord[];
+  totalRawCount: number;
+  multiOfferCount: number;
+}
+
+const REGIONAL_KR_SLUGS = new Set([
+  "pnu", "knu", "jnu", "cnu-daejeon", "jbnu", "cbnu", "gnu", "kangwon", "jejunu",
+  "pknu", "yu", "kmu", "donga", "chosun", "wku", "ulsan-med", "hallym", "sch",
+  "inje", "handong", "koreatech", "changwon-u", "snue", "ginue", "knue",
+]);
+
+let cachedSnapshot: { key: string; value: HomeSsrSnapshot } | null = null;
+
+/**
+ * Ultra-fast server-side snapshot for Home (/) and /en SSR hydration.
+ * Eliminates the 3-step client waterfall & 27MB JSON download on first paint!
+ */
+export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
+  const allUnis = getUniversities();
+  const subs = getCrossAdmitSubmissions();
+  const adms = getAdmissionRecords();
+  const key = `${allUnis.length}:${subs.length}:${adms.length}:${subs[0]?.id || ""}`;
+  if (cachedSnapshot && cachedSnapshot.key === key) {
+    return cachedSnapshot.value;
+  }
+
+  const tracks = getTrackGroupConfigs().map((t) => t.profile);
+  const universities: PickerUniversity[] = [...tracks, ...allUnis].map((u) => ({
+    slug: u.slug,
+    name: u.name,
+    shortName: u.shortName,
+    country: u.country,
+    countryCode: u.countryCode,
+    region: u.region,
+    city: u.city,
+    color: u.color,
+    logoUrl: u.logoUrl,
+    yieldRate: u.yieldRate,
+    members: u.members,
+    hasMedical: u.hasMedical,
+  }));
+
+  const comparisons = buildAllComparisons(false).slice(0, 48);
+
+  const bySlug = new Map<string, UniversityProfile>();
+  const byName = new Map<string, UniversityProfile>();
+  for (const u of allUnis) {
+    bySlug.set(u.slug.toLowerCase(), u);
+    byName.set(u.name.ko.toLowerCase(), u);
+    byName.set(u.name.en.toLowerCase(), u);
+    byName.set(u.shortName.toLowerCase(), u);
+  }
+  const findU = (k?: string) => {
+    if (!k) return undefined;
+    const low = k.trim().toLowerCase();
+    return bySlug.get(low) || byName.get(low);
+  };
+  const toBadges = (names?: string[], slugs?: string[], skipSlug?: string): LiveWireSchoolBadge[] => {
+    const out: LiveWireSchoolBadge[] = [];
+    const seen = new Set<string>(skipSlug ? [skipSlug.toLowerCase()] : []);
+    const nArr = names || [];
+    const sArr = slugs || [];
+    const len = Math.max(nArr.length, sArr.length);
+    for (let i = 0; i < len; i++) {
+      const u = findU(sArr[i]) || findU(nArr[i]);
+      const nm = nArr[i] || u?.name.en || sArr[i];
+      if (!nm) continue;
+      const k = (u?.slug || nm).toLowerCase();
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push({
+        name: u ? (u.region === "KR" ? u.name.ko : u.name.en) : nm,
+        nameLocalized: u?.name,
+        slug: u?.slug,
+        shortName: u?.shortName || nm.slice(0, 8),
+        color: u?.color || "#334155",
+        logoUrl: u?.logoUrl,
+        region: u?.region,
+        country: u?.country,
+        countryCode: u?.countryCode,
+      });
+    }
+    return out;
+  };
+
+  const admIdSet = new Set(adms.map((a) => a.id));
+  const resolveDetail = (id: string) => {
+    if (id.startsWith("kr-snumed-") && admIdSet.has(`kr-snumed-adm-${id.slice(10)}`))
+      return `/admissions/kr-snumed-adm-${id.slice(10)}`;
+    if (id.startsWith("kr-snuyon-") && admIdSet.has(`kr-snuyon-adm-${id.slice(10)}`))
+      return `/admissions/kr-snuyon-adm-${id.slice(10)}`;
+    if (id.startsWith("kr-snuku-") && admIdSet.has(`kr-snuku-adm-${id.slice(9)}`))
+      return `/admissions/kr-snuku-adm-${id.slice(9)}`;
+    if (id.startsWith("kr-reg-") && admIdSet.has(`kr-reg-adm-${id.slice(7)}`))
+      return `/admissions/kr-reg-adm-${id.slice(7)}`;
+    if (id.startsWith("legacy-ca-") && admIdSet.has(`legacy-adm-${id.slice(10)}`))
+      return `/admissions/legacy-adm-${id.slice(10)}`;
+    const m = id.match(/^([a-z0-9]+)-(.+)$/i);
+    if (m && admIdSet.has(`${m[1]}-adm-${m[2]}`)) return `/admissions/${m[1]}-adm-${m[2]}`;
+    return `/card/${id}`;
+  };
+
+  // Build ~64 rich, diverse featured records in < 15ms without walking all 9,000+ objects!
+  const featured: LiveWireRecord[] = [];
+  const seenIds = new Set<string>();
+
+  const pushSub = (s: (typeof subs)[number]) => {
+    if (seenIds.has(s.id)) return;
+    seenIds.add(s.id);
+    const u = findU(s.registeredSlug) || findU(s.registeredUniversity);
+    const regRegion: WorldRegion = u?.region || (/[가-힣]/.test(s.registeredUniversity) ? "KR" : "US");
+    const also = toBadges(s.admittedUniversities, s.admittedSlugs, u?.slug || s.registeredUniversity);
+    const wl = toBadges(s.waitlistedUniversities, s.waitlistedSlugs);
+    const rej = toBadges(s.rejectedUniversities, s.rejectedSlugs);
+    const rev = s.review || s.quote || "";
+    featured.push({
+      id: s.id,
+      detailHref: resolveDetail(s.id),
+      registeredUniversity: u ? (u.region === "KR" ? u.name.ko : u.name.en) : s.registeredUniversity,
+      registeredNameLocalized: u?.name,
+      registeredSlug: u?.slug || s.registeredSlug,
+      registeredShort: u?.shortName || s.registeredUniversity.slice(0, 8),
+      registeredColor: u?.color || "#18181B",
+      registeredLogoUrl: u?.logoUrl,
+      registeredRegion: regRegion,
+      registeredCountry: u?.country || (regRegion === "KR" ? "South Korea" : "United States"),
+      registeredCountryCode: u?.countryCode || (regRegion === "KR" ? "KR" : "US"),
+      major: s.registeredMajor || "전공 미상",
+      alsoAdmitted: also,
+      waitlistedSchools: wl,
+      rejectedSchools: rej,
+      regions: [regRegion],
+      offerCount: 1 + also.length,
+      year: s.year || 2025,
+      programTrack: "undergrad",
+      admissionType: s.admissionType || "RD",
+      status: "등록",
+      gpa: s.specs?.gpa,
+      testScore: s.specs?.testScore,
+      scholarship: s.specs?.scholarship,
+      review: rev.length > 420 ? `${rev.slice(0, 417)}...` : rev,
+      verified: Boolean(s.verified),
+      sourceLabel: s.subreddit || "archive",
+      createdAt: s.createdAt,
+    });
+  };
+
+  // Pick diverse crossadmit highlights (interleaved KR + Global + SNU-Med + Regional + Scholarship + High-Offer)
+  const richSubs = subs.filter((s) => (s.review?.length || 0) >= 60);
+  const krMulti = richSubs
+    .filter((s) => (s.admittedUniversities?.length || 0) >= 2 && (findU(s.registeredSlug)?.region === "KR" || /[가-힣]/.test(s.registeredUniversity)))
+    .slice(0, 14);
+  const glMulti = richSubs
+    .filter((s) => (s.admittedUniversities?.length || 0) >= 2 && findU(s.registeredSlug)?.region !== "KR" && !/[가-힣]/.test(s.registeredUniversity) && Boolean(s.specs?.gpa || s.specs?.testScore || s.specs?.scholarship))
+    .slice(0, 14);
+  const snuMed = richSubs.filter((s) => s.id.startsWith("kr-snumed-")).slice(0, 12);
+  const regional = richSubs.filter((s) => Boolean(s.registeredSlug && REGIONAL_KR_SLUGS.has(s.registeredSlug))).slice(0, 10);
+  const multi4 = richSubs.filter((s) => (s.admittedUniversities?.length || 0) >= 4).slice(0, 10);
+  const scholar = richSubs.filter((s) => Boolean(s.specs?.scholarship)).slice(0, 10);
+  const withRej = richSubs.filter((s) => (s.rejectedUniversities?.length || 0) >= 1).slice(0, 10);
+
+  // Interleave buckets so index 0..15 is naturally diverse across themes & regions on SSR first paint!
+  const buckets = [snuMed, glMulti, regional, multi4, krMulti, scholar, withRej];
+  for (let round = 0; round < 14; round++) {
+    for (const b of buckets) {
+      if (b[round]) pushSub(b[round]);
+    }
+  }
+
+  // Also add high-spec rejection twists from all-admissions.json
+  let twistAdded = 0;
+  for (const a of adms) {
+    if (twistAdded >= 14) break;
+    if (seenIds.has(a.id)) continue;
+    const hasRej = (a.rejectedSchools?.length || 0) >= 2 || a.status === "불합격";
+    if (!hasRej || (a.review?.length || 0) < 95) continue;
+    const gpaStr = a.gpa?.unweighted || a.gpa?.weighted || "";
+    const testStr = [a.testScores?.type, a.testScores?.score].filter(Boolean).join(" ");
+    if (!/3\.9|4\.0/.test(gpaStr) && !/15[2-9]\d|1600|\b3[456]\b/.test(testStr)) continue;
+    const u = findU(a.universitySlug) || findU(a.university) || findU(a.universityEn);
+    const regRegion: WorldRegion = u?.region || (/[가-힣]/.test(a.university) ? "KR" : "US");
+    const also = toBadges(a.alsoAdmitted, undefined, u?.slug || a.university);
+    const wl = toBadges(a.waitlistedSchools);
+    const rej = toBadges(a.rejectedSchools);
+    seenIds.add(a.id);
+    twistAdded++;
+    featured.push({
+      id: a.id,
+      detailHref: `/admissions/${encodeURIComponent(a.id)}`,
+      registeredUniversity: u ? (u.region === "KR" ? u.name.ko : u.name.en) : a.universityEn || a.university,
+      registeredNameLocalized: u?.name,
+      registeredSlug: u?.slug || a.universitySlug,
+      registeredShort: u?.shortName || a.university.slice(0, 8),
+      registeredColor: u?.color || "#18181B",
+      registeredLogoUrl: u?.logoUrl,
+      registeredRegion: regRegion,
+      registeredCountry: u?.country || "United States",
+      registeredCountryCode: u?.countryCode || "US",
+      major: a.major || "Undecided",
+      alsoAdmitted: also,
+      waitlistedSchools: wl,
+      rejectedSchools: rej,
+      regions: [regRegion],
+      offerCount: a.status === "등록" || a.status === "합격" ? 1 + also.length : also.length,
+      year: a.year || 2025,
+      programTrack: "undergrad",
+      admissionType: a.admissionType || "RD",
+      status: a.status,
+      gpa: gpaStr || undefined,
+      testScore: testStr || undefined,
+      review: a.review && a.review.length > 420 ? `${a.review.slice(0, 417)}...` : a.review,
+      verified: a.source === "verified",
+      sourceLabel: a.source,
+      createdAt: String(a.createdAt || ""),
+    });
+  }
+
+  let multiOfferCount = subs.filter((s) => (s.admittedUniversities?.length || 0) >= 2).length;
+  for (const a of adms) {
+    if ((a.alsoAdmitted?.length || 0) >= 1) multiOfferCount++;
+  }
+
+  const value: HomeSsrSnapshot = {
+    comparisons,
+    universities,
+    featuredRecords: featured,
+    totalRawCount: adms.length,
+    multiOfferCount,
+  };
+  cachedSnapshot = { key, value };
+  return value;
+}

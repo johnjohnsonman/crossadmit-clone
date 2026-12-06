@@ -4,6 +4,18 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   outputFileTracingIncludes: {
+    "/": [
+      "./data/all-admissions.json",
+      "./data/crossadmit.json",
+      "./data/curated-matchups.json",
+      "./data/universities.json",
+    ],
+    "/en": [
+      "./data/all-admissions.json",
+      "./data/crossadmit.json",
+      "./data/curated-matchups.json",
+      "./data/universities.json",
+    ],
     "/api/**/*": [
       "./data/all-admissions.json",
       "./data/crossadmit.json",

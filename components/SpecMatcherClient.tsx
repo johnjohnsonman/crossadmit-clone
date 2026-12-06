@@ -180,7 +180,7 @@ export default function SpecMatcherClient() {
   const [copiedMsg, setCopiedMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/universities?compact=true")
+    fetch("/api/universities?mode=picker")
       .then((r) => r.json())
       .then((d) => {
         if (d.success && Array.isArray(d.universities)) {

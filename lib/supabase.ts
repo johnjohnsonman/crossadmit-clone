@@ -51,10 +51,25 @@ export function getSupabasePublic(): SupabaseClient | null {
   return publicClient;
 }
 
-// Short TTL in-memory cache for live user submissions written to Supabase
-const CACHE_TTL_MS = 25_000;
+// In-memory cache for live user submissions written to Supabase (fast TTL + timeout guard)
+const CACHE_TTL_MS = 60_000;
+const SUPABASE_FAST_TIMEOUT_MS = 1200;
 let liveCaCache: { ts: number; rows: CrossAdmitSubmission[] } | null = null;
 let liveAdmCache: { ts: number; rows: AdmissionRecord[] } | null = null;
+
+async function withFastTimeout<T>(promise: PromiseLike<T>, fallback: T): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      Promise.resolve(promise),
+      new Promise<T>((resolve) => {
+        timer = setTimeout(() => resolve(fallback), SUPABASE_FAST_TIMEOUT_MS);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 
 export function invalidateSupabaseCaches() {
   liveCaCache = null;
@@ -249,21 +264,24 @@ export async function fetchLiveCrossAdmitsFromSupabase(): Promise<CrossAdmitSubm
   const sb = getSupabaseAdmin();
   if (!sb) return [];
   try {
-    // Pull user-submitted & recent records from Supabase to merge seamlessly with bundled JSON
-    const { data, error } = await sb
-      .from("crossadmit_submissions")
-      .select("payload")
-      .in("source", ["direct", "user"])
-      .order("created_at", { ascending: false })
-      .limit(500);
-    if (error || !data) return [];
-    const rows = data
-      .map((r) => r.payload as CrossAdmitSubmission)
+    // Pull recent direct/user submissions from Supabase with a 1.2s fast timeout so reads never stall
+    const result = await withFastTimeout<{ data: unknown; error: unknown }>(
+      sb
+        .from("crossadmit_submissions")
+        .select("payload")
+        .in("source", ["direct", "user"])
+        .order("created_at", { ascending: false })
+        .limit(120) as unknown as PromiseLike<{ data: unknown; error: unknown }>,
+      { data: null, error: { message: "timeout" } }
+    );
+    if (result.error || !result.data) return liveCaCache?.rows || [];
+    const rows = (result.data as Array<{ payload: CrossAdmitSubmission }>)
+      .map((r) => r.payload)
       .filter((p) => p && typeof p.id === "string");
     liveCaCache = { ts: Date.now(), rows };
     return rows;
   } catch {
-    return [];
+    return liveCaCache?.rows || [];
   }
 }
 
@@ -274,20 +292,23 @@ export async function fetchLiveAdmissionsFromSupabase(): Promise<AdmissionRecord
   const sb = getSupabaseAdmin();
   if (!sb) return [];
   try {
-    const { data, error } = await sb
-      .from("admissions_records")
-      .select("payload")
-      .in("source", ["verified", "user"])
-      .order("created_at", { ascending: false })
-      .limit(500);
-    if (error || !data) return [];
-    const rows = data
-      .map((r) => r.payload as AdmissionRecord)
+    const result = await withFastTimeout<{ data: unknown; error: unknown }>(
+      sb
+        .from("admissions_records")
+        .select("payload")
+        .in("source", ["verified", "user"])
+        .order("created_at", { ascending: false })
+        .limit(120) as unknown as PromiseLike<{ data: unknown; error: unknown }>,
+      { data: null, error: { message: "timeout" } }
+    );
+    if (result.error || !result.data) return liveAdmCache?.rows || [];
+    const rows = (result.data as Array<{ payload: AdmissionRecord }>)
+      .map((r) => r.payload)
       .filter((p) => p && typeof p.id === "string");
     liveAdmCache = { ts: Date.now(), rows };
     return rows;
   } catch {
-    return [];
+    return liveAdmCache?.rows || [];
   }
 }
 

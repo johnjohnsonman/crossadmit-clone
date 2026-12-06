@@ -350,32 +350,39 @@ export async function GET(request: Request) {
       relatedPairs.splice(6);
     }
 
-    return NextResponse.json({
-      success: true,
-      pairSlug: `${leftUni.slug}-vs-${rightUni.slug}`,
-      left: leftUni,
-      right: rightUni,
-      isTrackLeft: Boolean(leftTrack),
-      isTrackRight: Boolean(rightTrack),
-      rawPageHref,
-      stats: {
-        leftPct,
-        rightPct,
-        choseLeft,
-        choseRight,
-        totalAdmitted,
-        ciMargin,
-        dataSource,
-        matchedComparisonId,
+    return NextResponse.json(
+      {
+        success: true,
+        pairSlug: `${leftUni.slug}-vs-${rightUni.slug}`,
+        left: leftUni,
+        right: rightUni,
+        isTrackLeft: Boolean(leftTrack),
+        isTrackRight: Boolean(rightTrack),
+        rawPageHref,
+        stats: {
+          leftPct,
+          rightPct,
+          choseLeft,
+          choseRight,
+          totalAdmitted,
+          ciMargin,
+          dataSource,
+          matchedComparisonId,
+        },
+        subBreakdown,
+        reasonsLeft,
+        reasonsRight,
+        reasonsMeta,
+        pairSubmissions,
+        totalPairSubmissionsCount,
+        relatedPairs,
       },
-      subBreakdown,
-      reasonsLeft,
-      reasonsRight,
-      reasonsMeta,
-      pairSubmissions,
-      totalPairSubmissionsCount,
-      relatedPairs,
-    });
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (error) {
     console.error("[API /vs] Error:", error);
     return NextResponse.json({ success: false, error: "Failed to build comparison" }, { status: 500 });

@@ -15,26 +15,25 @@ import {
 import { useApp } from "./AppContext";
 import { pickText, formatUniversityName, formatShortLabel } from "@/lib/i18n";
 import InteractiveVsHero from "./InteractiveVsHero";
-import { FeaturedHeroCarousel, FeaturedDbShelf } from "./FeaturedDbCarousels";
+import { FeaturedHeroCarousel, FeaturedDbShelf, HeroSideDigest } from "./FeaturedDbCarousels";
 import UniversityEmblem from "./UniversityEmblem";
 import type { ComputedComparison } from "@/lib/dataStore";
-import type { UniversityNotice, WorldRegion } from "@/lib/types";
+import type { HomeSsrSnapshot, PickerUniversity } from "@/lib/homeSnapshot";
+import type { WorldRegion } from "@/lib/types";
 import type { LiveWireRecord } from "@/app/api/livewire/route";
 
-interface CompactUniversity {
-  slug: string;
-  name: { ko: string; en: string; zh: string; ja: string };
-  shortName: string;
-  country: string;
-  countryCode: string;
-  region: WorldRegion;
-  city: string;
-  color: string;
-  logoUrl?: string;
-  yieldRate: number;
-  members: number;
-  hasMedical: boolean;
-  topNotice: UniversityNotice | null;
+type CompactUniversity = PickerUniversity;
+
+function buildRecentMix(allRecs: LiveWireRecord[]): LiveWireRecord[] {
+  const multi = allRecs.filter((r) => r.offerCount >= 2);
+  const kr = multi.filter((r) => r.registeredRegion === "KR").slice(0, 4);
+  const gl = multi.filter((r) => r.registeredRegion !== "KR").slice(0, 4);
+  const mixed: LiveWireRecord[] = [];
+  for (let i = 0; i < 4; i++) {
+    if (kr[i]) mixed.push(kr[i]);
+    if (gl[i]) mixed.push(gl[i]);
+  }
+  return mixed;
 }
 
 const REGION_FLAG: Record<string, string> = {
@@ -52,26 +51,56 @@ const REGION_FLAG: Record<string, string> = {
   MEA: "🌍",
 };
 
-export default function CrossAdmitHomeClient() {
+export default function CrossAdmitHomeClient({
+  initialSnapshot,
+}: {
+  initialSnapshot?: HomeSsrSnapshot;
+}) {
   const { lang, verifiedOnly, toggleVerifiedOnly, t } = useApp();
-  const [comparisons, setComparisons] = useState<ComputedComparison[]>([]);
-  const [universities, setUniversities] = useState<CompactUniversity[]>([]);
-  const [allRawRecords, setAllRawRecords] = useState<LiveWireRecord[]>([]);
-  const [recentRaw, setRecentRaw] = useState<LiveWireRecord[]>([]);
-  const [totalRawCount, setTotalRawCount] = useState<number>(9095);
+  const [comparisons, setComparisons] = useState<ComputedComparison[]>(
+    () => initialSnapshot?.comparisons || []
+  );
+  const [universities, setUniversities] = useState<CompactUniversity[]>(
+    () => initialSnapshot?.universities || []
+  );
+  const [allRawRecords, setAllRawRecords] = useState<LiveWireRecord[]>(
+    () => initialSnapshot?.featuredRecords || []
+  );
+  const [recentRaw, setRecentRaw] = useState<LiveWireRecord[]>(() =>
+    initialSnapshot ? buildRecentMix(initialSnapshot.featuredRecords) : []
+  );
+  const [totalRawCount, setTotalRawCount] = useState<number>(
+    () => initialSnapshot?.totalRawCount || 9093
+  );
   const [category, setCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showAllVs, setShowAllVs] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(() => !initialSnapshot);
 
   useEffect(() => {
+    // If SSR snapshot already populated everything and user hasn't toggled verifiedOnly, skip redundant initial fetch!
+    if (initialSnapshot && !verifiedOnly) {
+      setComparisons(initialSnapshot.comparisons);
+      setLoading(false);
+      return;
+    }
+
     let active = true;
     const load = async () => {
       try {
+        if (initialSnapshot && verifiedOnly) {
+          // Only refetch verified comparisons (~18 KB) when user toggles verifiedOnly
+          const caRes = await fetch("/api/crossadmit?verified=true");
+          const caJson = await caRes.json();
+          if (!active) return;
+          if (caJson.success) setComparisons(caJson.comparisons || []);
+          return;
+        }
+        // Fallback when rendered without SSR snapshot: use lightweight endpoints (~250 KB total instead of 27 MB!)
         const [caRes, uniRes, rawRes] = await Promise.all([
           fetch(`/api/crossadmit?verified=${verifiedOnly ? "true" : "false"}`),
-          fetch("/api/universities?compact=true&includeTracks=true"),
-          fetch("/api/livewire"),
+          fetch("/api/universities?mode=picker&includeTracks=true"),
+          fetch("/api/livewire?mode=featured"),
         ]);
         const caJson = await caRes.json();
         const uniJson = await uniRes.json();
@@ -82,16 +111,8 @@ export default function CrossAdmitHomeClient() {
         if (rawJson.success) {
           const allRecs: LiveWireRecord[] = rawJson.records || [];
           setAllRawRecords(allRecs);
-          setTotalRawCount(rawJson.summary?.total || rawJson.stats?.ALL || allRecs.length || 9095);
-          const multi = allRecs.filter((r: LiveWireRecord) => r.offerCount >= 2);
-          const kr = multi.filter((r: LiveWireRecord) => r.registeredRegion === "KR").slice(0, 4);
-          const gl = multi.filter((r: LiveWireRecord) => r.registeredRegion !== "KR").slice(0, 4);
-          const mixed: LiveWireRecord[] = [];
-          for (let i = 0; i < 4; i++) {
-            if (kr[i]) mixed.push(kr[i]);
-            if (gl[i]) mixed.push(gl[i]);
-          }
-          setRecentRaw(mixed);
+          setTotalRawCount(rawJson.summary?.total || rawJson.stats?.ALL || allRecs.length || 9093);
+          setRecentRaw(buildRecentMix(allRecs));
         }
       } catch (err) {
         console.error("[Home] Load error:", err);
@@ -103,7 +124,7 @@ export default function CrossAdmitHomeClient() {
     return () => {
       active = false;
     };
-  }, [verifiedOnly]);
+  }, [verifiedOnly, initialSnapshot]);
 
   const uniBySlug = useMemo(
     () => new Map(universities.map((u) => [u.slug, u])),
@@ -141,8 +162,9 @@ export default function CrossAdmitHomeClient() {
         <div className="xl:col-span-8 flex flex-col">
           <InteractiveVsHero universities={universities} compact />
         </div>
-        <div className="xl:col-span-4 flex flex-col">
+        <div className="xl:col-span-4 flex flex-col gap-4">
           <FeaturedHeroCarousel records={allRawRecords} loading={loading} />
+          <HeroSideDigest comparisons={comparisons} totalRawCount={totalRawCount} />
         </div>
       </div>
 

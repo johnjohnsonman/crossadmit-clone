@@ -7,6 +7,7 @@ import { useApp } from "./AppContext";
 import { formatUniversityName } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
 import type { LiveWireRecord } from "@/app/api/livewire/route";
+import type { ComputedComparison } from "@/lib/dataStore";
 
 export type FeaturedTheme =
   | "all"
@@ -91,14 +92,15 @@ function getEditorialLabel(r: LiveWireRecord, isKo: boolean): string {
   return isKo ? "복수합격 선택" : "Cross-Admit";
 }
 
-function buildSpotlightDeck(records: LiveWireRecord[]): LiveWireRecord[] {
+function buildSpotlightDeck(records: LiveWireRecord[], randomize = true): LiveWireRecord[] {
   if (records.length === 0) return [];
-  const rich = records.filter((r) => (r.review?.length || 0) >= 85);
-  const snuMed = shuffleArray(rich.filter(isSnuVsMed)).slice(0, 4);
-  const twists = shuffleArray(rich.filter((r) => !isSnuVsMed(r) && isHighSpecTwist(r))).slice(0, 4);
-  const multi = shuffleArray(rich.filter((r) => r.offerCount >= 3 && Boolean(r.gpa || r.testScore))).slice(0, 4);
-  const regional = shuffleArray(rich.filter((r) => isKrRegional(r) && r.offerCount >= 2)).slice(0, 3);
-  const scholar = shuffleArray(rich.filter((r) => Boolean(r.scholarship) && r.offerCount >= 2)).slice(0, 3);
+  const order = <T,>(arr: T[]) => (randomize ? shuffleArray(arr) : arr);
+  const rich = records.filter((r) => (r.review?.length || 0) >= 70);
+  const snuMed = order(rich.filter(isSnuVsMed)).slice(0, 4);
+  const twists = order(rich.filter((r) => !isSnuVsMed(r) && isHighSpecTwist(r))).slice(0, 4);
+  const multi = order(rich.filter((r) => r.offerCount >= 3 && Boolean(r.gpa || r.testScore))).slice(0, 4);
+  const regional = order(rich.filter((r) => isKrRegional(r) && r.offerCount >= 2)).slice(0, 3);
+  const scholar = order(rich.filter((r) => Boolean(r.scholarship) && r.offerCount >= 2)).slice(0, 3);
 
   const seen = new Set<string>();
   const combined: LiveWireRecord[] = [];
@@ -109,6 +111,15 @@ function buildSpotlightDeck(records: LiveWireRecord[]): LiveWireRecord[] {
       if (item && !seen.has(item.id)) {
         seen.add(item.id);
         combined.push(item);
+      }
+    }
+  }
+  if (combined.length < 8) {
+    for (const item of rich) {
+      if (!seen.has(item.id)) {
+        seen.add(item.id);
+        combined.push(item);
+        if (combined.length >= 16) break;
       }
     }
   }
@@ -136,13 +147,15 @@ export function FeaturedHeroCarousel({
   const { lang } = useApp();
   const isKo = lang === "ko";
 
-  const [deck, setDeck] = useState<LiveWireRecord[]>([]);
+  const [deck, setDeck] = useState<LiveWireRecord[]>(() =>
+    buildSpotlightDeck(records, false)
+  );
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (records.length > 0 && deck.length === 0) {
-      setDeck(buildSpotlightDeck(records));
+      setDeck(buildSpotlightDeck(records, false));
       setIndex(0);
     }
   }, [records, deck.length]);
@@ -407,6 +420,107 @@ export function FeaturedHeroCarousel({
         </span>
       </div>
     </aside>
+  );
+}
+
+/**
+ * 1-B. Calm Editorial Companion Box below Hero Carousel (eliminates desktop right-column blank space)
+ */
+export function HeroSideDigest({
+  comparisons,
+  totalRawCount,
+}: {
+  comparisons: ComputedComparison[];
+  totalRawCount: number;
+}) {
+  const { lang } = useApp();
+  const isKo = lang === "ko";
+
+  const topPicks = useMemo(() => {
+    const preferredIds = isKo
+      ? ["med-vs-snu", "snu-vs-yonsei", "harvard-vs-stanford", "kaist-vs-snu"]
+      : ["harvard-vs-stanford", "oxford-vs-cambridge", "uc-berkeley-vs-ucla", "mit-vs-stanford"];
+    const byId = new Map(comparisons.map((c) => [c.id, c]));
+    const picked: ComputedComparison[] = [];
+    for (const id of preferredIds) {
+      const found = byId.get(id);
+      if (found && picked.length < 3) picked.push(found);
+    }
+    if (picked.length < 3) {
+      for (const c of comparisons) {
+        if (!picked.some((p) => p.id === c.id) && picked.length < 3) picked.push(c);
+      }
+    }
+    return picked;
+  }, [comparisons, isKo]);
+
+  return (
+    <div className="nb-box bg-white flex flex-col justify-between flex-1 overflow-hidden">
+      <div className="px-5 py-3 border-b border-stone-200 flex items-center justify-between bg-[#FAFAF9]">
+        <span className="text-[11px] font-black tracking-wider uppercase text-[#111111]">
+          {isKo ? "실시간 주요 VS" : "KEY MATCHUPS"}
+        </span>
+        <Link
+          href="/raw"
+          className="text-[11px] font-bold text-stone-500 hover:text-[#111111] tabular transition"
+        >
+          {totalRawCount.toLocaleString()} {isKo ? "건" : "rows"}
+        </Link>
+      </div>
+
+      <div className="divide-y divide-stone-100">
+        {topPicks.map((c) => {
+          const href = c.slug1 && c.slug2 ? `/vs/${c.slug1}-vs-${c.slug2}` : `/crossadmit/${c.id}`;
+          return (
+            <Link
+              key={c.id}
+              href={href}
+              className="block px-5 py-3 hover:bg-[#FAFAF9] transition group"
+            >
+              <div className="flex items-center justify-between gap-2 text-xs font-black text-[#111111]">
+                <span className="truncate group-hover:underline">
+                  {c.short1} vs {c.short2}
+                </span>
+                <span className="text-[11px] font-bold text-stone-500 tabular shrink-0">
+                  {c.percentage1.toFixed(1)}% : {c.percentage2.toFixed(1)}%
+                </span>
+              </div>
+              <div className="mt-1.5 h-1.5 w-full rounded-full bg-stone-200 overflow-hidden flex">
+                <div
+                  className="h-full bg-[#18181B]"
+                  style={{ width: `${c.percentage1}%` }}
+                />
+                <div
+                  className="h-full bg-[#FDE047]"
+                  style={{ width: `${c.percentage2}%` }}
+                />
+              </div>
+              <div className="mt-1 flex items-center justify-between text-[10px] font-semibold text-stone-400 tabular">
+                <span>{c.tag}</span>
+                <span>n={c.totalAdmitted.toLocaleString()}</span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+
+      <Link
+        href="/match"
+        className="px-5 py-3.5 border-t border-stone-200 bg-[#FAFAF9] hover:bg-[#FEF9C3]/60 transition flex items-center justify-between gap-3 group"
+      >
+        <div className="min-w-0">
+          <div className="text-xs font-black text-[#111111]">
+            {isKo ? "내 스펙 유사 지원자 매칭" : "Match Your Applicant Profile"}
+          </div>
+          <div className="text-[11px] font-medium text-stone-500 truncate">
+            {isKo
+              ? "GPA · 내신 · SAT/수능으로 비슷한 합격·불합격 사례 비교"
+              : "Compare similar GPA & test profiles across real decisions"}
+          </div>
+        </div>
+        <ArrowRight className="w-4 h-4 text-stone-500 group-hover:text-[#111111] group-hover:translate-x-0.5 transition shrink-0" />
+      </Link>
+    </div>
   );
 }
 

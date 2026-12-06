@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import CrossAdmitHomeClient from "@/components/CrossAdmitHomeClient";
+import { buildHomeSsrSnapshot } from "@/lib/homeSnapshot";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "CrossAdmit | Global Revealed Preference University Comparison & Rankings",
@@ -24,5 +27,6 @@ export const metadata: Metadata = {
 };
 
 export default function EnglishHomePage() {
-  return <CrossAdmitHomeClient />;
+  const snapshot = buildHomeSsrSnapshot();
+  return <CrossAdmitHomeClient initialSnapshot={snapshot} />;
 }

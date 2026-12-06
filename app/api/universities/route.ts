@@ -10,6 +10,7 @@ export async function GET(request: Request) {
     const englishTrack = searchParams.get("englishTrack") === "true";
     const hasMedical = searchParams.get("hasMedical") === "true";
     const compact = searchParams.get("compact") === "true";
+    const mode = searchParams.get("mode") || "";
     const includeTracks = searchParams.get("includeTracks") === "true";
 
     let list = includeTracks
@@ -42,43 +43,65 @@ export async function GET(request: Request) {
       );
     }
 
-    const payload = compact
-      ? list.map((u) => ({
-          slug: u.slug,
-          name: u.name,
-          shortName: u.shortName,
-          country: u.country,
-          countryCode: u.countryCode,
-          region: u.region,
-          city: u.city,
-          lat: u.lat,
-          lng: u.lng,
-          color: u.color,
-          type: u.type,
-          hasMedical: u.hasMedical,
-          studyInKorea: u.studyInKorea,
-          yieldRate: u.yieldRate,
-          members: u.members,
-          logoUrl: u.logoUrl,
-          coverPhotoUrl: u.coverPhotoUrl,
-          coverGradient: u.coverGradient,
-          majors: u.majors,
-          topNotice: u.notices[0] || null,
-          counts: {
-            notices: u.notices.length,
-            news: u.news.length,
-            gallery: u.gallery.length,
-            youtube: u.youtube.length,
-            free: u.freePosts.length,
-          },
-        }))
-      : list;
+    const payload =
+      mode === "picker"
+        ? list.map((u) => ({
+            slug: u.slug,
+            name: u.name,
+            shortName: u.shortName,
+            country: u.country,
+            countryCode: u.countryCode,
+            region: u.region,
+            city: u.city,
+            color: u.color,
+            hasMedical: u.hasMedical,
+            yieldRate: u.yieldRate,
+            members: u.members,
+            logoUrl: u.logoUrl,
+          }))
+        : compact
+        ? list.map((u) => ({
+            slug: u.slug,
+            name: u.name,
+            shortName: u.shortName,
+            country: u.country,
+            countryCode: u.countryCode,
+            region: u.region,
+            city: u.city,
+            lat: u.lat,
+            lng: u.lng,
+            color: u.color,
+            type: u.type,
+            hasMedical: u.hasMedical,
+            studyInKorea: u.studyInKorea,
+            yieldRate: u.yieldRate,
+            members: u.members,
+            logoUrl: u.logoUrl,
+            coverPhotoUrl: u.coverPhotoUrl,
+            coverGradient: u.coverGradient,
+            topNotice: u.notices[0] || null,
+            counts: {
+              notices: u.notices.length,
+              news: u.news.length,
+              gallery: u.gallery.length,
+              youtube: u.youtube.length,
+              free: u.freePosts.length,
+            },
+          }))
+        : list;
 
-    return NextResponse.json({
-      success: true,
-      total: payload.length,
-      universities: payload,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        total: payload.length,
+        universities: payload,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        },
+      }
+    );
   } catch (error) {
     console.error("[API /universities] Error:", error);
     return NextResponse.json({ success: false, error: "Failed to load universities" }, { status: 500 });

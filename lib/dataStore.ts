@@ -498,9 +498,17 @@ function calcCI(pct: number, total: number): { min: number; max: number; margin:
   };
 }
 
+const COMPARISONS_MEM_CACHE = new Map<string, { key: string; value: ComputedComparison[] }>();
+
 export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComparison[] {
   const curated = getCuratedMatchups();
   const allSubmissions = getCrossAdmitSubmissions();
+  const cacheTag = verifiedOnly ? "ver" : "all";
+  const cacheKey = `${curated.length}:${allSubmissions.length}:${allSubmissions[0]?.id || ""}`;
+  const hit = COMPARISONS_MEM_CACHE.get(cacheTag);
+  if (hit && hit.key === cacheKey) {
+    return hit.value;
+  }
   const submissions = verifiedOnly ? allSubmissions.filter((s) => s.verified) : allSubmissions;
   const universities = getUniversities();
   const uniByName = new Map<string, UniversityProfile>();
@@ -683,5 +691,6 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
     });
   }
 
+  COMPARISONS_MEM_CACHE.set(cacheTag, { key: cacheKey, value: results });
   return results;
 }

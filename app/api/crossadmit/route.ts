@@ -76,14 +76,21 @@ export async function GET(request: Request) {
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
       .slice(0, 12);
 
-    return NextResponse.json({
-      success: true,
-      comparisons,
-      totalSubmissions: submissions.length,
-      verifiedSubmissions: submissions.filter((s) => s.verified).length,
-      totalUniversities: universities.length,
-      recentSubmissions,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        comparisons,
+        totalSubmissions: submissions.length,
+        verifiedSubmissions: submissions.filter((s) => s.verified).length,
+        totalUniversities: universities.length,
+        recentSubmissions,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (error) {
     console.error("[API /crossadmit GET] Error:", error);
     return NextResponse.json({ success: false, error: "Failed to load crossadmit stats" }, { status: 500 });

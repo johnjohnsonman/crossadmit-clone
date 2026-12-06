@@ -137,7 +137,7 @@ export default function CrossAdmitTierStudio() {
   const shortsCardRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    fetch("/api/universities?compact=true&includeTracks=true")
+    fetch("/api/universities?mode=picker&includeTracks=true")
       .then((r) => r.json())
       .then((json) => {
         if (json.success && Array.isArray(json.universities)) {
@@ -147,7 +147,7 @@ export default function CrossAdmitTierStudio() {
       .finally(() => setLoading(false));
 
     // Fetch real spec-rich multi-offer records for TikTok #stats 2-slide quiz generator
-    fetch("/api/livewire?limit=60&multiOnly=true&specsOnly=true")
+    fetch("/api/livewire?mode=featured")
       .then((r) => r.json())
       .then((json) => {
         const list = (json.records || json.items || []) as LiveStatsSample[];
