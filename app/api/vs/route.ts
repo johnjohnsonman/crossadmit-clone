@@ -176,6 +176,9 @@ export async function GET(request: Request) {
       if (id.startsWith("kr-snuku-") && admIds.has(`kr-snuku-adm-${id.slice(9)}`)) {
         return `/admissions/kr-snuku-adm-${id.slice(9)}`;
       }
+      if (id.startsWith("kr-reg-") && admIds.has(`kr-reg-adm-${id.slice(7)}`)) {
+        return `/admissions/kr-reg-adm-${id.slice(7)}`;
+      }
       if (id.startsWith("kr-dc-") && admIds.has(`kr-dc-adm-${id.slice(6)}`)) {
         return `/admissions/kr-dc-adm-${id.slice(6)}`;
       }

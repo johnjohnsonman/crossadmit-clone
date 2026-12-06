@@ -177,6 +177,7 @@ export default function RawDatasetExplorer() {
   const [schoolFacets, setSchoolFacets] = useState<LiveWireSchoolFacet[]>([]);
   const [regionCounts, setRegionCounts] = useState<Record<string, number>>({});
   const [admissionTypeFacets, setAdmissionTypeFacets] = useState<AdmissionTypeFacet[]>([]);
+  const [majorFacets, setMajorFacets] = useState<AdmissionTypeFacet[]>([]);
   const [summary, setSummary] = useState<SummaryStats | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -222,6 +223,7 @@ export default function RawDatasetExplorer() {
   );
   const [yearFilter, setYearFilter] = useState<string>(searchParams.get("year") || "ALL");
   const [typeFilter, setTypeFilter] = useState<string>(searchParams.get("type") || "ALL");
+  const [majorFilter, setMajorFilter] = useState<string>(searchParams.get("major") || "ALL");
   const [specsOnly, setSpecsOnly] = useState<boolean>(searchParams.get("specs") === "1");
   const [reviewOnly, setReviewOnly] = useState<boolean>(searchParams.get("review") === "1");
   const [scholarshipOnly, setScholarshipOnly] = useState<boolean>(false);
@@ -249,6 +251,7 @@ export default function RawDatasetExplorer() {
           setSchoolFacets(json.schoolFacets || []);
           setRegionCounts(json.regionCounts || {});
           setAdmissionTypeFacets(json.admissionTypeFacets || []);
+          setMajorFacets(json.majorFacets || []);
           setSummary(json.summary || null);
         }
       })
@@ -370,6 +373,11 @@ export default function RawDatasetExplorer() {
       }
 
       if (typeFilter !== "ALL" && r.admissionType !== typeFilter) return false;
+      if (majorFilter !== "ALL") {
+        const cat = r.majorCategory || "";
+        const mLow = (r.major || "").toLowerCase();
+        if (cat !== majorFilter && !mLow.includes(majorFilter.toLowerCase())) return false;
+      }
       if (specsOnly && !r.gpa && !r.testScore && !r.scholarship) return false;
       if (reviewOnly && !r.review) return false;
       if (scholarshipOnly && !r.scholarship) return false;
@@ -413,6 +421,7 @@ export default function RawDatasetExplorer() {
     outcomeFilter,
     yearFilter,
     typeFilter,
+    majorFilter,
     specsOnly,
     reviewOnly,
     scholarshipOnly,
@@ -566,6 +575,7 @@ export default function RawDatasetExplorer() {
     outcomeFilter,
     yearFilter,
     typeFilter,
+    majorFilter,
     specsOnly,
     reviewOnly,
     scholarshipOnly,
@@ -599,6 +609,7 @@ export default function RawDatasetExplorer() {
     setOutcomeFilter("ALL");
     setYearFilter("ALL");
     setTypeFilter("ALL");
+    setMajorFilter("ALL");
     setSpecsOnly(false);
     setReviewOnly(false);
     setScholarshipOnly(false);
@@ -693,6 +704,7 @@ export default function RawDatasetExplorer() {
       if (outcomeFilter !== "ALL") params.set("outcome", outcomeFilter);
       if (yearFilter !== "ALL") params.set("year", yearFilter);
       if (typeFilter !== "ALL") params.set("type", typeFilter);
+      if (majorFilter !== "ALL") params.set("major", majorFilter);
       if (specsOnly) params.set("specs", "1");
       if (reviewOnly) params.set("review", "1");
       if (query.trim()) params.set("q", query.trim());
@@ -713,6 +725,7 @@ export default function RawDatasetExplorer() {
     outcomeFilter !== "ALL" ||
     yearFilter !== "ALL" ||
     typeFilter !== "ALL" ||
+    majorFilter !== "ALL" ||
     specsOnly ||
     reviewOnly ||
     scholarshipOnly ||
@@ -1034,6 +1047,21 @@ export default function RawDatasetExplorer() {
                 {admissionTypeFacets.map((t) => (
                   <option key={t.label} value={t.label}>
                     {t.label} ({t.count})
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={majorFilter}
+                onChange={(e) => setMajorFilter(e.target.value)}
+                className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold max-w-[195px]"
+              >
+                <option value="ALL">
+                  {lang === "ko" ? "전체 학과·전공" : lang === "zh" ? "全部专业" : lang === "ja" ? "全学部・専攻" : "All Majors"}
+                </option>
+                {majorFacets.map((m) => (
+                  <option key={m.label} value={m.label}>
+                    {m.label} ({m.count.toLocaleString()})
                   </option>
                 ))}
               </select>

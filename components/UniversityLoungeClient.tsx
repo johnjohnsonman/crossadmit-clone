@@ -1520,18 +1520,34 @@ function UniversityLoungeDetailInner({
             )}
 
             <div className="nb-box bg-white p-4 space-y-2.5">
-              <h3 className="text-xs font-black text-[#111111]">
-                주요 학과 ({university.majors.length})
-              </h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-black text-[#111111]">
+                  주요 학과 ({university.majors.length})
+                </h3>
+                <span className="text-[10px] font-bold text-stone-400">클릭 시 학과별 합격 DB</span>
+              </div>
               <div className="flex flex-wrap gap-1.5">
-                {university.majors.map((m) => (
-                  <span
-                    key={m.name}
-                    className="rounded-md text-xs font-bold bg-[#FAFAF9] border border-stone-200 px-2 py-1 text-stone-700"
-                  >
-                    {lang === "ko" ? m.name : m.nameEn}
-                  </span>
-                ))}
+                {university.majors.map((m) => {
+                  const trackDot =
+                    m.track === "medical"
+                      ? "bg-emerald-500"
+                      : m.track === "stem"
+                      ? "bg-sky-500"
+                      : m.track === "business"
+                      ? "bg-amber-500"
+                      : "bg-violet-500";
+                  const searchTerm = lang === "ko" ? m.name.replace(/\(.*\)/g, "").trim() : m.nameEn;
+                  return (
+                    <Link
+                      key={m.name}
+                      href={`/raw?school=${encodeURIComponent(university.slug)}&q=${encodeURIComponent(searchTerm)}`}
+                      className="inline-flex items-center gap-1.5 rounded-md text-xs font-bold bg-[#FAFAF9] hover:bg-[#FEF9C3] border border-stone-200 hover:border-[#18181B] px-2 py-1 text-stone-700 hover:text-[#111111] transition"
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${trackDot}`} />
+                      <span>{lang === "ko" ? m.name : m.nameEn}</span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
 

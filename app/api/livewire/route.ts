@@ -70,6 +70,7 @@ export interface LiveWireRecord {
   registeredLat?: number;
   registeredLng?: number;
   major: string;
+  majorCategory?: string;
   alsoAdmitted: LiveWireSchoolBadge[];
   waitlistedSchools: LiveWireSchoolBadge[];
   rejectedSchools: LiveWireSchoolBadge[];
@@ -90,6 +91,29 @@ export interface LiveWireRecord {
   verified: boolean;
   sourceLabel: string;
   createdAt: string;
+}
+
+function classifyMajorCategory(major?: string): string {
+  const m = (major || "").trim();
+  if (!m || /전공\s*미상|undecided|unknown|general|미정/i.test(m)) return "기타/전공 미상";
+  if (/한의예|한의학|한의대/i.test(m)) return "한의예·한의학";
+  if (/치의예|치의학|치대/i.test(m)) return "치의예·치의학";
+  if (/수의예|수의학|수의대|veterinary/i.test(m)) return "수의예·수의학";
+  if (/약학|약대|pharmacy|pharmd/i.test(m)) return "약학·약대";
+  if (/(?<![한치수])(?:의예|의대|의학과|의과대)|pre-?med|medicine|\bmd\b/i.test(m)) return "의예·의학";
+  if (/간호|nursing|보건|public health|health/i.test(m)) return "간호·보건";
+  if (/컴퓨터|컴공|전산|소프트웨어|인공지능|데이터|정보통신|사이버|computer|software|\bcs\b|eecs|data\s*science|\bai\b|informatics/i.test(m)) return "컴퓨터·SW·AI";
+  if (/전기|전자|반도체|통신|로봇|electrical|electronic|\bece\b|semiconductor/i.test(m)) return "전기·전자·반도체";
+  if (/기계|항공|우주|조선|해양|산업공|메카트로닉스|mechanical|aerospace|industrial|naval|ocean/i.test(m)) return "기계·항공·산업";
+  if (/화학공|화생공|신소재|재료|건축|토목|건설|환경|에너지|원자핵|chemical|materials|civil|architecture|engineering/i.test(m)) return "화공·신소재·건축";
+  if (/생명|생물|바이오|뇌과학|biology|biochem|neuroscience|biomedical|bioeng/i.test(m)) return "생명·바이오";
+  if (/수학|수리|통계|물리|화학|math|stat|physics|chemistry|actuarial/i.test(m)) return "수학·통계·자연과학";
+  if (/경영|경제|금융|회계|무역|물류|business|econ|finance|mba|accounting|management|marketing|commerce/i.test(m)) return "경영·경제·금융";
+  if (/법학|로스쿨|law|\bjd\b|legal/i.test(m)) return "법학·로스쿨";
+  if (/교육|사범|초등|education/i.test(m)) return "교육·사범·교대";
+  if (/심리|정치|외교|행정|사회|철학|사학|국문|영문|언어|국제|미디어|언론|자유전공|psych|poli|international|policy|history|philosophy|english|comm|journalism|sociology/i.test(m)) return "인문·사회·정치·심리";
+  if (/디자인|미술|음악|영상|연극|예술|art|design|music|film|theater/i.test(m)) return "예술·디자인·미디어";
+  return "기타/전공 미상";
 }
 
 function classifyTrack(
@@ -152,6 +176,7 @@ function buildUnifiedRecords(
   schoolFacets: LiveWireSchoolFacet[];
   regionCounts: Record<string, number>;
   admissionTypeFacets: Array<{ label: string; count: number }>;
+  majorFacets: Array<{ label: string; count: number }>;
   topPairs: Array<{ pairSlug: string; leftShort: string; rightShort: string; leftName: string; rightName: string; count: number }>;
 } {
   const universities = getUniversities();
@@ -249,6 +274,12 @@ function buildUnifiedRecords(
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
       }
+    } else if (s.id.startsWith("kr-reg-")) {
+      const candidate = `kr-reg-adm-${s.id.slice(7)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
     } else if (s.id.startsWith("kr-dc-")) {
       const candidate = `kr-dc-adm-${s.id.slice(6)}`;
       if (admById.has(candidate)) {
@@ -310,6 +341,7 @@ function buildUnifiedRecords(
       registeredLat: regUni?.lat,
       registeredLng: regUni?.lng,
       major,
+      majorCategory: classifyMajorCategory(major),
       alsoAdmitted: alsoList,
       waitlistedSchools: waitlistedList,
       rejectedSchools: rejectedList,
@@ -388,6 +420,7 @@ function buildUnifiedRecords(
       registeredLat: regUni?.lat,
       registeredLng: regUni?.lng,
       major: a.major || "전공 미상",
+      majorCategory: classifyMajorCategory(a.major),
       alsoAdmitted: alsoList,
       waitlistedSchools: waitlistedList,
       rejectedSchools: rejectedList,
@@ -456,6 +489,7 @@ function buildUnifiedRecords(
   };
   const pairCounts = new Map<string, { pairSlug: string; leftShort: string; rightShort: string; leftName: string; rightName: string; count: number }>();
   const admissionTypeMap = new Map<string, number>();
+  const majorCategoryMap = new Map<string, number>();
 
   const touchFacet = (
     u: UniversityProfile,
@@ -496,6 +530,9 @@ function buildUnifiedRecords(
   for (const r of records) {
     if (r.admissionType && r.admissionType !== "-") {
       admissionTypeMap.set(r.admissionType, (admissionTypeMap.get(r.admissionType) || 0) + 1);
+    }
+    if (r.majorCategory && r.majorCategory !== "기타/전공 미상") {
+      majorCategoryMap.set(r.majorCategory, (majorCategoryMap.get(r.majorCategory) || 0) + 1);
     }
     for (const reg of r.regions) {
       regionCounts[reg] = (regionCounts[reg] || 0) + 1;
@@ -571,8 +608,11 @@ function buildUnifiedRecords(
     .map(([label, count]) => ({ label, count }))
     .sort((a, b) => b.count - a.count)
     .slice(0, 30);
+  const majorFacets = Array.from(majorCategoryMap.entries())
+    .map(([label, count]) => ({ label, count }))
+    .sort((a, b) => b.count - a.count);
 
-  return { records, schoolFacets, regionCounts, admissionTypeFacets, topPairs };
+  return { records, schoolFacets, regionCounts, admissionTypeFacets, majorFacets, topPairs };
 }
 
 let cachedPayload: {
@@ -599,7 +639,7 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const mode = searchParams.get("mode") || "full";
 
-    const { records, schoolFacets, regionCounts, admissionTypeFacets, topPairs } =
+    const { records, schoolFacets, regionCounts, admissionTypeFacets, majorFacets, topPairs } =
       await getUnifiedRecordsCached();
 
     if (mode === "ticker") {
@@ -748,6 +788,7 @@ export async function GET(request: Request) {
       regionCounts,
       schoolFacets,
       admissionTypeFacets,
+      majorFacets,
       topPairs,
       records,
     });
