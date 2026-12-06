@@ -161,7 +161,29 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
   }
 
   const coAdmittedSchools = offerSchools.filter((s) => !s.isEnrolled);
-  const totalOfferCount = offerSchools.length;
+  const isRejectedStatus = record.status === "불합격";
+  const isWaitlistStatus = record.status === "대기";
+  const isPositiveStatus = !isRejectedStatus && !isWaitlistStatus;
+  const totalOfferCount = isPositiveStatus ? offerSchools.length : 0;
+
+  const waitlistedResolved = Array.from(
+    new Set([...(record.waitlistedSchools || []), ...(linkedCross?.waitlistedUniversities || [])])
+  ).map((name) => {
+    const u = findUni(name);
+    return {
+      name: u ? (u.region === "KR" ? u.name.ko : u.name.en) : name,
+      slug: u?.slug,
+    };
+  });
+  const rejectedResolved = Array.from(
+    new Set([...(record.rejectedSchools || []), ...(linkedCross?.rejectedUniversities || [])])
+  ).map((name) => {
+    const u = findUni(name);
+    return {
+      name: u ? (u.region === "KR" ? u.name.ko : u.name.en) : name,
+      slug: u?.slug,
+    };
+  });
 
   const username = record.username || "익명";
   const testScores = record.testScores;
@@ -279,7 +301,15 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
             {/* Dark Status Ribbon */}
             <div className="bg-[#18181B] text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                {totalOfferCount >= 2 ? (
+                {isRejectedStatus ? (
+                  <span className="inline-flex items-center gap-1 rounded-md bg-rose-500 text-white px-2.5 py-0.5 text-xs font-black">
+                    <span>✕ 불합격 기록</span>
+                  </span>
+                ) : isWaitlistStatus ? (
+                  <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 text-[#111111] px-2.5 py-0.5 text-xs font-black">
+                    <span>⏳ 대기 (WL) 기록</span>
+                  </span>
+                ) : totalOfferCount >= 2 ? (
                   <span className="inline-flex items-center gap-1 rounded-md bg-[#FDE047] text-[#111111] px-2.5 py-0.5 text-xs font-black">
                     <Trophy className="w-3.5 h-3.5" />
                     <span>{totalOfferCount}관왕 복수합격</span>
@@ -316,9 +346,25 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
 
                 <div className="flex-1 min-w-0 space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#18181B] text-[#FDE047] px-2.5 py-0.5 text-[11px] font-black">
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-black ${
+                        isRejectedStatus
+                          ? "bg-rose-600 text-white"
+                          : isWaitlistStatus
+                          ? "bg-amber-500 text-white"
+                          : "bg-[#18181B] text-[#FDE047]"
+                      }`}
+                    >
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>{record.status === "등록" ? "최종 등록 대학" : "합격 대학"}</span>
+                      <span>
+                        {record.status === "등록"
+                          ? "최종 등록 대학"
+                          : isRejectedStatus
+                          ? "지원 불합격 대학"
+                          : isWaitlistStatus
+                          ? "지원 대기 (WL) 대학"
+                          : "합격 대학"}
+                      </span>
                     </span>
                     {scholarshipEntry && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#A3E635] border border-[#18181B] text-[#111111] px-2.5 py-0.5 text-[11px] font-black">
@@ -369,7 +415,11 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-amber-500" />
                   <h2 className="text-base sm:text-lg font-black text-[#111111]">
-                    {totalOfferCount >= 2
+                    {isRejectedStatus
+                      ? "지원 결과 (불합격)"
+                      : isWaitlistStatus
+                      ? "지원 결과 (대기 / Deferred)"
+                      : totalOfferCount >= 2
                       ? `동시 합격한 전체 대학 (${totalOfferCount}개교)`
                       : "합격 대학"}
                   </h2>
@@ -455,6 +505,61 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
                   );
                 })}
               </div>
+
+              {(waitlistedResolved.length > 0 || rejectedResolved.length > 0) && (
+                <div className="pt-4 border-t border-stone-200 space-y-2.5">
+                  {waitlistedResolved.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs font-black text-amber-800 mr-1">
+                        ⏳ 대기 / Deferred ({waitlistedResolved.length}):
+                      </span>
+                      {waitlistedResolved.map((w) =>
+                        w.slug ? (
+                          <Link
+                            key={`wl-${w.name}`}
+                            href={`/raw?school=${encodeURIComponent(w.slug)}`}
+                            className="rounded-md bg-amber-50 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 text-xs font-bold text-amber-900"
+                          >
+                            {w.name}
+                          </Link>
+                        ) : (
+                          <span
+                            key={`wl-${w.name}`}
+                            className="rounded-md bg-amber-50 border border-amber-300 px-2.5 py-1 text-xs font-bold text-amber-900"
+                          >
+                            {w.name}
+                          </span>
+                        )
+                      )}
+                    </div>
+                  )}
+                  {rejectedResolved.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs font-black text-rose-700 mr-1">
+                        ✕ 불합격 ({rejectedResolved.length}):
+                      </span>
+                      {rejectedResolved.map((j) =>
+                        j.slug ? (
+                          <Link
+                            key={`rej-${j.name}`}
+                            href={`/raw?school=${encodeURIComponent(j.slug)}`}
+                            className="rounded-md bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1 text-xs font-bold text-rose-800"
+                          >
+                            {j.name}
+                          </Link>
+                        ) : (
+                          <span
+                            key={`rej-${j.name}`}
+                            className="rounded-md bg-rose-50 border border-rose-200 px-2.5 py-1 text-xs font-bold text-rose-800"
+                          >
+                            {j.name}
+                          </span>
+                        )
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* 3. SPECS, SCORES, ACTIVITIES & REVIEW */}

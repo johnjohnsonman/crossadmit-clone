@@ -46,9 +46,11 @@ export interface LiveWireSchoolFacet {
   city: string;
   lat: number;
   lng: number;
-  count: number;
+  count: number; // Total applied (enrolled + admitted + waitlisted + rejected)
   enrolledCount: number;
   alsoAdmittedCount: number;
+  waitlistedCount: number;
+  rejectedCount: number;
   yieldRate: number;
   coverPhotoUrl?: string;
 }
@@ -69,12 +71,14 @@ export interface LiveWireRecord {
   registeredLng?: number;
   major: string;
   alsoAdmitted: LiveWireSchoolBadge[];
+  waitlistedSchools: LiveWireSchoolBadge[];
+  rejectedSchools: LiveWireSchoolBadge[];
   regions: WorldRegion[];
   offerCount: number;
   year: number;
   programTrack: ProgramTrack;
   admissionType: string;
-  status: "등록" | "합격";
+  status: "등록" | "합격" | "대기" | "불합격";
   gpa?: string;
   testScore?: string;
   testCategory?: TestCategory;
@@ -179,6 +183,41 @@ function buildUnifiedRecords(
   const records: LiveWireRecord[] = [];
   const consumedAdmIds = new Set<string>();
 
+  const toBadgeList = (
+    names: string[] | undefined,
+    slugs: string[] | undefined,
+    excludeKeys: Set<string>,
+    regionSet: Set<WorldRegion>
+  ): LiveWireSchoolBadge[] => {
+    const out: LiveWireSchoolBadge[] = [];
+    const seen = new Set<string>(excludeKeys);
+    const list = names || [];
+    const slugList = slugs || [];
+    for (let i = 0; i < list.length; i++) {
+      const nm = list[i];
+      const sl = slugList[i];
+      const u = findUni(sl, bySlug, byName) || findUni(nm, bySlug, byName);
+      const dedupKey = (u?.slug || nm).toLowerCase();
+      if (seen.has(dedupKey)) continue;
+      seen.add(dedupKey);
+      if (u?.region) regionSet.add(u.region);
+      out.push({
+        name: u ? (u.region === "KR" ? u.name.ko : u.name.en) : nm,
+        nameLocalized: u?.name,
+        slug: u?.slug,
+        shortName: u?.shortName || nm.slice(0, 8),
+        color: u?.color || "#334155",
+        logoUrl: u?.logoUrl,
+        region: u?.region,
+        country: u?.country,
+        countryCode: u?.countryCode,
+        lat: u?.lat,
+        lng: u?.lng,
+      });
+    }
+    return out;
+  };
+
   // 1. Multi-offer records from crossadmit.json
   for (const s of crossSubs) {
     const regUni =
@@ -186,13 +225,7 @@ function buildUnifiedRecords(
       findUni(s.registeredUniversity, bySlug, byName);
 
     let linkedAdmId: string | undefined;
-    if (s.id.startsWith("pub-")) {
-      const candidate = `pub-adm-${s.id.slice(4)}`;
-      if (admById.has(candidate)) {
-        linkedAdmId = candidate;
-        consumedAdmIds.add(candidate);
-      }
-    } else if (s.id.startsWith("legacy-ca-")) {
+    if (s.id.startsWith("legacy-ca-")) {
       const candidate = `legacy-adm-${s.id.slice(10)}`;
       if (admById.has(candidate)) {
         linkedAdmId = candidate;
@@ -210,89 +243,31 @@ function buildUnifiedRecords(
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
       }
-    } else if (s.id.startsWith("intl-")) {
-      const candidate = `intl-adm-${s.id.slice(5)}`;
-      if (admById.has(candidate)) {
-        linkedAdmId = candidate;
-        consumedAdmIds.add(candidate);
-      }
-    } else if (s.id.startsWith("w4-")) {
-      const candidate = `w4-adm-${s.id.slice(3)}`;
-      if (admById.has(candidate)) {
-        linkedAdmId = candidate;
-        consumedAdmIds.add(candidate);
-      }
-    } else if (s.id.startsWith("m5-")) {
-      const candidate = `m5-adm-${s.id.slice(3)}`;
-      if (admById.has(candidate)) {
-        linkedAdmId = candidate;
-        consumedAdmIds.add(candidate);
-      }
-    } else if (s.id.startsWith("g7-")) {
-      const candidate = `g7-adm-${s.id.slice(3)}`;
-      if (admById.has(candidate)) {
-        linkedAdmId = candidate;
-        consumedAdmIds.add(candidate);
-      }
-    } else if (s.id.startsWith("g8-")) {
-      const candidate = `g8-adm-${s.id.slice(3)}`;
-      if (admById.has(candidate)) {
-        linkedAdmId = candidate;
-        consumedAdmIds.add(candidate);
-      }
-    } else if (s.id.startsWith("g9-")) {
-      const candidate = `g9-adm-${s.id.slice(3)}`;
-      if (admById.has(candidate)) {
-        linkedAdmId = candidate;
-        consumedAdmIds.add(candidate);
-      }
-    } else if (s.id.startsWith("g10-")) {
-      const candidate = `g10-adm-${s.id.slice(4)}`;
-      if (admById.has(candidate)) {
-        linkedAdmId = candidate;
-        consumedAdmIds.add(candidate);
-      }
-    } else if (s.id.startsWith("g11-")) {
-      const candidate = `g11-adm-${s.id.slice(4)}`;
-      if (admById.has(candidate)) {
-        linkedAdmId = candidate;
-        consumedAdmIds.add(candidate);
+    } else {
+      const m = s.id.match(/^([a-z0-9]+)-(.+)$/i);
+      if (m) {
+        const candidate = `${m[1]}-adm-${m[2]}`;
+        if (admById.has(candidate)) {
+          linkedAdmId = candidate;
+          consumedAdmIds.add(candidate);
+        }
       }
     }
 
-    const alsoList: LiveWireSchoolBadge[] = [];
-    const seenAlso = new Set<string>();
     const regKey = (regUni?.slug || s.registeredUniversity).toLowerCase();
-    seenAlso.add(regKey);
-
-    const rawAdmitted = s.admittedUniversities || [];
-    const rawSlugs = s.admittedSlugs || [];
     const regionSet = new Set<WorldRegion>();
     const regRegion: WorldRegion = regUni?.region || (/[가-힣]/.test(s.registeredUniversity) ? "KR" : "US");
     regionSet.add(regRegion);
 
-    for (let i = 0; i < rawAdmitted.length; i++) {
-      const aName = rawAdmitted[i];
-      const aSlug = rawSlugs[i];
-      const u = findUni(aSlug, bySlug, byName) || findUni(aName, bySlug, byName);
-      const dedupKey = (u?.slug || aName).toLowerCase();
-      if (seenAlso.has(dedupKey)) continue;
-      seenAlso.add(dedupKey);
-      if (u?.region) regionSet.add(u.region);
-      alsoList.push({
-        name: u ? (u.region === "KR" ? u.name.ko : u.name.en) : aName,
-        nameLocalized: u?.name,
-        slug: u?.slug,
-        shortName: u?.shortName || aName.slice(0, 8),
-        color: u?.color || "#334155",
-        logoUrl: u?.logoUrl,
-        region: u?.region,
-        country: u?.country,
-        countryCode: u?.countryCode,
-        lat: u?.lat,
-        lng: u?.lng,
-      });
-    }
+    const alsoList = toBadgeList(s.admittedUniversities, s.admittedSlugs, new Set([regKey]), regionSet);
+    const admittedKeys = new Set<string>([regKey, ...alsoList.map((b) => (b.slug || b.name).toLowerCase())]);
+    const waitlistedList = toBadgeList(s.waitlistedUniversities, s.waitlistedSlugs, admittedKeys, regionSet);
+    const rejectedList = toBadgeList(
+      s.rejectedUniversities,
+      s.rejectedSlugs,
+      new Set([...admittedKeys, ...waitlistedList.map((b) => (b.slug || b.name).toLowerCase())]),
+      regionSet
+    );
 
     const offerCount = 1 + alsoList.length;
     const admissionType = s.admissionType || (regRegion === "KR" ? "수시/정시" : "RD / Regular");
@@ -318,6 +293,8 @@ function buildUnifiedRecords(
       registeredLng: regUni?.lng,
       major,
       alsoAdmitted: alsoList,
+      waitlistedSchools: waitlistedList,
+      rejectedSchools: rejectedList,
       regions: Array.from(regionSet),
       offerCount,
       year: s.year || 2025,
@@ -349,29 +326,25 @@ function buildUnifiedRecords(
 
     const regRegion: WorldRegion = regUni?.region || (/[가-힣]/.test(a.university) ? "KR" : "US");
     const regionSet = new Set<WorldRegion>([regRegion]);
+    const primaryKey = (regUni?.slug || a.university).toLowerCase();
 
-    const alsoList: LiveWireSchoolBadge[] = [];
-    const seenAlso = new Set<string>([(regUni?.slug || a.university).toLowerCase()]);
-    for (const otherName of a.alsoAdmitted || []) {
-      const u = findUni(otherName, bySlug, byName);
-      const key = (u?.slug || otherName).toLowerCase();
-      if (seenAlso.has(key)) continue;
-      seenAlso.add(key);
-      if (u?.region) regionSet.add(u.region);
-      alsoList.push({
-        name: u ? (u.region === "KR" ? u.name.ko : u.name.en) : otherName,
-        nameLocalized: u?.name,
-        slug: u?.slug,
-        shortName: u?.shortName || otherName.slice(0, 8),
-        color: u?.color || "#334155",
-        logoUrl: u?.logoUrl,
-        region: u?.region,
-        country: u?.country,
-        countryCode: u?.countryCode,
-        lat: u?.lat,
-        lng: u?.lng,
-      });
-    }
+    const recStatus: "등록" | "합격" | "대기" | "불합격" =
+      a.status === "등록" || a.status === "대기" || a.status === "불합격" ? a.status : "합격";
+    const isPositivePrimary = recStatus === "등록" || recStatus === "합격";
+
+    const alsoList = isPositivePrimary
+      ? toBadgeList(a.alsoAdmitted, undefined, new Set([primaryKey]), regionSet)
+      : [];
+    const admittedKeys = isPositivePrimary
+      ? new Set<string>([primaryKey, ...alsoList.map((b) => (b.slug || b.name).toLowerCase())])
+      : new Set<string>();
+    const waitlistedList = toBadgeList(a.waitlistedSchools, undefined, admittedKeys, regionSet);
+    const rejectedList = toBadgeList(
+      a.rejectedSchools,
+      undefined,
+      new Set([...admittedKeys, ...waitlistedList.map((b) => (b.slug || b.name).toLowerCase())]),
+      regionSet
+    );
 
     const scholarshipSkill = (a.specialSkills || []).find((sk) =>
       /(?:grant|scholarship|full ride|full tuition|gks|\$\d)/i.test(sk)
@@ -398,12 +371,14 @@ function buildUnifiedRecords(
       registeredLng: regUni?.lng,
       major: a.major || "전공 미상",
       alsoAdmitted: alsoList,
+      waitlistedSchools: waitlistedList,
+      rejectedSchools: rejectedList,
       regions: Array.from(regionSet),
-      offerCount: 1 + alsoList.length,
+      offerCount: isPositivePrimary ? 1 + alsoList.length : 0,
       year: a.year || 2024,
       programTrack: classifyTrack(a.admissionType || "", a.major || "", regRegion),
       admissionType: a.admissionType || "-",
-      status: a.status === "등록" ? "등록" : "합격",
+      status: recStatus,
       gpa: a.gpa?.unweighted,
       testScore: a.testScores?.score,
       testCategory: classifyTestCategory(a.testScores?.score, apIb),
@@ -464,7 +439,10 @@ function buildUnifiedRecords(
   const pairCounts = new Map<string, { pairSlug: string; leftShort: string; rightShort: string; leftName: string; rightName: string; count: number }>();
   const admissionTypeMap = new Map<string, number>();
 
-  const touchFacet = (u: UniversityProfile, isEnrolled: boolean) => {
+  const touchFacet = (
+    u: UniversityProfile,
+    role: "enrolled" | "admitted" | "waitlisted" | "rejected"
+  ) => {
     let cur = schoolCounts.get(u.slug);
     if (!cur) {
       cur = {
@@ -483,14 +461,18 @@ function buildUnifiedRecords(
         count: 0,
         enrolledCount: 0,
         alsoAdmittedCount: 0,
+        waitlistedCount: 0,
+        rejectedCount: 0,
         yieldRate: u.yieldRate,
         coverPhotoUrl: u.coverPhotoUrl,
       };
       schoolCounts.set(u.slug, cur);
     }
     cur.count++;
-    if (isEnrolled) cur.enrolledCount++;
-    else cur.alsoAdmittedCount++;
+    if (role === "enrolled") cur.enrolledCount++;
+    else if (role === "admitted") cur.alsoAdmittedCount++;
+    else if (role === "waitlisted") cur.waitlistedCount++;
+    else cur.rejectedCount++;
   };
 
   for (const r of records) {
@@ -500,16 +482,31 @@ function buildUnifiedRecords(
     for (const reg of r.regions) {
       regionCounts[reg] = (regionCounts[reg] || 0) + 1;
     }
+    const touchedInRow = new Set<string>();
     if (r.registeredSlug) {
       const u = bySlug.get(r.registeredSlug);
-      if (u) touchFacet(u, true);
+      if (u) {
+        const primaryRole =
+          r.status === "등록"
+            ? "enrolled"
+            : r.status === "합격"
+            ? "admitted"
+            : r.status === "대기"
+            ? "waitlisted"
+            : "rejected";
+        touchFacet(u, primaryRole);
+        touchedInRow.add(u.slug);
+      }
     }
     for (const a of r.alsoAdmitted) {
-      if (a.slug) {
+      if (a.slug && !touchedInRow.has(a.slug)) {
         const u = bySlug.get(a.slug);
-        if (u) touchFacet(u, false);
+        if (u) {
+          touchFacet(u, "admitted");
+          touchedInRow.add(u.slug);
+        }
       }
-      if (r.registeredSlug && a.slug && r.registeredSlug !== a.slug) {
+      if (r.registeredSlug && a.slug && r.registeredSlug !== a.slug && (r.status === "등록" || r.status === "합격")) {
         const [s1, s2] = [r.registeredSlug, a.slug].sort();
         const key = `${s1}-vs-${s2}`;
         const u1 = bySlug.get(s1);
@@ -525,6 +522,24 @@ function buildUnifiedRecords(
           };
           pc.count++;
           pairCounts.set(key, pc);
+        }
+      }
+    }
+    for (const w of r.waitlistedSchools) {
+      if (w.slug && !touchedInRow.has(w.slug)) {
+        const u = bySlug.get(w.slug);
+        if (u) {
+          touchFacet(u, "waitlisted");
+          touchedInRow.add(u.slug);
+        }
+      }
+    }
+    for (const j of r.rejectedSchools) {
+      if (j.slug && !touchedInRow.has(j.slug)) {
+        const u = bySlug.get(j.slug);
+        if (u) {
+          touchFacet(u, "rejected");
+          touchedInRow.add(u.slug);
         }
       }
     }
@@ -631,7 +646,9 @@ export async function GET(request: Request) {
       const matched = records.filter(
         (r) =>
           r.registeredSlug?.toLowerCase() === schoolParam ||
-          r.alsoAdmitted.some((a) => a.slug?.toLowerCase() === schoolParam)
+          r.alsoAdmitted.some((a) => a.slug?.toLowerCase() === schoolParam) ||
+          r.waitlistedSchools.some((w) => w.slug?.toLowerCase() === schoolParam) ||
+          r.rejectedSchools.some((j) => j.slug?.toLowerCase() === schoolParam)
       );
       const facetMap = new Map(schoolFacets.map((f) => [f.slug.toLowerCase(), f]));
       let enrolled = 0;
@@ -707,6 +724,8 @@ export async function GET(request: Request) {
         withSpecs: records.filter((r) => Boolean(r.gpa || r.testScore)).length,
         withReview: records.filter((r) => Boolean(r.review)).length,
         withScholarship: records.filter((r) => Boolean(r.scholarship)).length,
+        withRejected: records.filter((r) => r.status === "불합격" || r.rejectedSchools.length > 0).length,
+        withWaitlisted: records.filter((r) => r.status === "대기" || r.waitlistedSchools.length > 0).length,
       },
       regionCounts,
       schoolFacets,

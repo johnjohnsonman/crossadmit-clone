@@ -64,6 +64,19 @@ async function main() {
   await syncTarget(secret, "crossadmit", caCount, 1200);
   await syncTarget(secret, "admissions", admCount, 2000);
 
+  // Prune any stale/contaminated archive IDs no longer in clean local JSON
+  const pruneRes = await fetch("https://www.crossadmit.com/api/admin/sync-supabase", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-admin-secret": secret,
+    },
+    body: JSON.stringify({ target: "prune-stale" }),
+    signal: AbortSignal.timeout(55000),
+  });
+  const pruneJson = await pruneRes.json();
+  console.log("[Prod Sync] prune-stale:", JSON.stringify(pruneJson.synced || pruneJson));
+
   const healthRes = await fetch("https://www.crossadmit.com/api/admin/sync-supabase");
   const health = await healthRes.json();
   console.log(JSON.stringify({ status: "ok", health }, null, 2));

@@ -56,7 +56,7 @@ export default function CrossAdmitHomeClient() {
   const [comparisons, setComparisons] = useState<ComputedComparison[]>([]);
   const [universities, setUniversities] = useState<CompactUniversity[]>([]);
   const [recentRaw, setRecentRaw] = useState<LiveWireRecord[]>([]);
-  const [totalRawCount, setTotalRawCount] = useState<number>(17297);
+  const [totalRawCount, setTotalRawCount] = useState<number>(8205);
   const [category, setCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showAllVs, setShowAllVs] = useState<boolean>(false);

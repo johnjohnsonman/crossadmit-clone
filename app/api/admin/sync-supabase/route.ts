@@ -119,6 +119,56 @@ export async function POST(request: Request) {
       results.admissions_records = admRows.length;
     }
 
+    if (target === "prune-stale") {
+      // Remove stale/pruned archive IDs from Supabase while strictly preserving live user submissions
+      const validCaIds = new Set(getCrossAdmitSubmissions().map((c) => c.id));
+      const validAdmIds = new Set(getAdmissionRecords().map((a) => a.id));
+
+      const fetchAllIds = async (table: "crossadmit_submissions" | "admissions_records") => {
+        const rows: Array<{ id: string; source?: string | null }> = [];
+        let from = 0;
+        const page = 1000;
+        while (true) {
+          const { data, error } = await sb
+            .from(table)
+            .select("id, source")
+            .range(from, from + page - 1);
+          if (error) throw new Error(`fetch ${table} ids: ${error.message}`);
+          if (!data || data.length === 0) break;
+          rows.push(...(data as Array<{ id: string; source?: string | null }>));
+          if (data.length < page) break;
+          from += page;
+        }
+        return rows;
+      };
+
+      const sbCa = await fetchAllIds("crossadmit_submissions");
+      const staleCa = sbCa
+        .filter((r) => !validCaIds.has(r.id) && r.source !== "direct")
+        .map((r) => r.id);
+      for (let i = 0; i < staleCa.length; i += 200) {
+        const { error } = await sb
+          .from("crossadmit_submissions")
+          .delete()
+          .in("id", staleCa.slice(i, i + 200));
+        if (error) throw new Error(`prune crossadmit: ${error.message}`);
+      }
+      results.pruned_crossadmit = staleCa.length;
+
+      const sbAdm = await fetchAllIds("admissions_records");
+      const staleAdm = sbAdm
+        .filter((r) => !validAdmIds.has(r.id) && r.source !== "verified")
+        .map((r) => r.id);
+      for (let i = 0; i < staleAdm.length; i += 200) {
+        const { error } = await sb
+          .from("admissions_records")
+          .delete()
+          .in("id", staleAdm.slice(i, i + 200));
+        if (error) throw new Error(`prune admissions: ${error.message}`);
+      }
+      results.pruned_admissions = staleAdm.length;
+    }
+
     invalidateSupabaseCaches();
     const health = await checkSupabaseHealth();
 
