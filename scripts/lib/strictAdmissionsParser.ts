@@ -598,11 +598,16 @@ export function parseAdmissionPostStrict(
         }
       }
 
-      // "<School> (accepted / admitted / offer / $$$)"
+      // "<School> (accepted / admitted / offer / bread / $$$)"
       for (const h of matchUniversitiesOrdered(clause, rules, subreddit)) {
-        const immediateSuffix = clause.slice(h.end, h.end + 26).split(/[,;]|\band\b/i)[0];
+        const immediateSuffix = clause.slice(h.end, h.end + 34).split(/[,;]|\band\b/i)[0];
         if (
-          /^\s*[\(\-–:]?\s*(?:accepted|admitted|offer|admit|committed|attending|enrolled|deposited|firmed)\b/i.test(immediateSuffix) &&
+          /^\s*(?:[\(\-–:]\s*)?(?:(?:[A-Za-z&/]+\s+){0,2})?(?:accepted|admitted|conditional\s+offer|unconditional\s+offer|offer\s+received|offer\b|admit\b|committed|attending|enrolled|deposited|firmed|baked\s+bread|bread\b)/i.test(
+            immediateSuffix
+          ) &&
+          !/\b(?:no\s+offer|waiting\s+for\s+(?:an?\s+)?offer|hope\s+for\s+(?:an?\s+)?offer|want\s+(?:an?\s+)?offer|burnt\s+bread)\b/i.test(
+            clause
+          ) &&
           !INLINE_REJECT_RX.test(immediateSuffix) &&
           !INLINE_WAITLIST_RX.test(immediateSuffix)
         ) {
