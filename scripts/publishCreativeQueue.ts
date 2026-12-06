@@ -51,6 +51,19 @@ export const CREATIVE_QUEUE: QueueItem[] = [
   { id: "princeton-vs-stanford-campus-editorial-en", format: "campus-editorial", pair: "princeton-vs-stanford", lang: "en", igMode: "reel" },
   { id: "sogang-vs-skku-student-receipts-ko", format: "student-receipts", pair: "sogang-vs-skku", lang: "ko", igMode: "reel" },
   { id: "duke-vs-stanford-student-receipts-en", format: "student-receipts", pair: "duke-vs-stanford", lang: "en", igMode: "reel" },
+  // Wave 3 Global + East Asia + Ivy Debate Expansion (+12 high-controversy matchups)
+  { id: "harvard-vs-stanford-swiss-debate-en", format: "swiss-debate", pair: "harvard-vs-stanford", lang: "en", igMode: "reel" },
+  { id: "mit-vs-harvard-campus-editorial-en", format: "campus-editorial", pair: "mit-vs-harvard", lang: "en", igMode: "reel" },
+  { id: "yale-vs-princeton-swiss-debate-en", format: "swiss-debate", pair: "yale-vs-princeton", lang: "en", igMode: "reel" },
+  { id: "snu-vs-korea-swiss-debate-ko", format: "swiss-debate", pair: "snu-vs-korea", lang: "ko", igMode: "reel" },
+  { id: "kaist-vs-postech-campus-editorial-ko", format: "campus-editorial", pair: "kaist-vs-postech", lang: "ko", igMode: "reel" },
+  { id: "utokyo-vs-kyoto-campus-editorial-en", format: "campus-editorial", pair: "utokyo-vs-kyoto", lang: "en", igMode: "reel" },
+  { id: "waseda-vs-keio-swiss-debate-en", format: "swiss-debate", pair: "waseda-vs-keio", lang: "en", igMode: "reel" },
+  { id: "tsinghua-vs-peking-campus-editorial-en", format: "campus-editorial", pair: "tsinghua-vs-peking", lang: "en", igMode: "reel" },
+  { id: "cmu-vs-mit-student-receipts-en", format: "student-receipts", pair: "cmu-vs-mit", lang: "en", igMode: "reel" },
+  { id: "imperial-vs-ucl-swiss-debate-en", format: "swiss-debate", pair: "imperial-vs-ucl", lang: "en", igMode: "reel" },
+  { id: "cornell-vs-brown-student-receipts-en", format: "student-receipts", pair: "cornell-vs-brown", lang: "en", igMode: "reel" },
+  { id: "ucla-vs-ucsd-swiss-debate-en", format: "swiss-debate", pair: "ucla-vs-ucsd", lang: "en", igMode: "reel" },
 ];
 
 interface PublishedRecord {

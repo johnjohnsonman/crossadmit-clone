@@ -21,11 +21,18 @@ const nextConfig = {
       "./data/curated-matchups.json",
       "./data/universities.json",
     ],
+    "/univ/**/*": [
+      "./data/all-admissions.json",
+      "./data/crossadmit.json",
+      "./data/curated-matchups.json",
+      "./data/universities.json",
+    ],
     "/card/**/*": [
       "./data/crossadmit.json",
       "./data/universities.json",
     ],
     "/sitemap.xml": [
+      "./data/all-admissions.json",
       "./data/crossadmit.json",
       "./data/curated-matchups.json",
       "./data/universities.json",
@@ -78,6 +85,11 @@ const nextConfig = {
       { source: "/results/:path*", destination: "/raw", permanent: true },
       { source: "/ko", destination: "/", permanent: true },
       { source: "/kr", destination: "/", permanent: true },
+      { source: "/univ", destination: "/lounge", permanent: true },
+      { source: "/matcher", destination: "/match", permanent: true },
+      { source: "/chance", destination: "/match", permanent: true },
+      { source: "/chanceme", destination: "/match", permanent: true },
+      { source: "/stats", destination: "/rankings", permanent: true },
     ];
   },
 };

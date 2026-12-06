@@ -38,6 +38,7 @@ export interface UIStrings {
   nav: {
     home: string;
     raw: string;
+    match?: string;
     rankings: string;
     tier: string;
     map: string;
@@ -343,6 +344,7 @@ const KO: UIStrings = {
   nav: {
     home: "대학 비교 (VS)",
     raw: "로우 데이터",
+    match: "스펙 매칭",
     rankings: "글로벌 랭킹",
     tier: "티어표·월드컵",
     map: "대학 지도",
@@ -664,6 +666,7 @@ const EN: UIStrings = {
   nav: {
     home: "Compare (VS)",
     raw: "Raw Dataset",
+    match: "Spec Match",
     rankings: "Rankings",
     tier: "Tiers & Bracket",
     map: "World Map",
@@ -985,6 +988,7 @@ const ZH: UIStrings = {
   nav: {
     home: "大学对比 (VS)",
     raw: "原始录取库",
+    match: "背景匹配",
     rankings: "全球偏好榜",
     tier: "梯度榜·世界杯",
     map: "世界大学地图",
@@ -1306,6 +1310,7 @@ const JA: UIStrings = {
   nav: {
     home: "大学比較 (VS)",
     raw: "生データDB",
+    match: "スペック比較",
     rankings: "世界ランキング",
     tier: "ティア表・W杯",
     map: "世界大学マップ",

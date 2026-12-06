@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Trophy,
   Award,
+  Target,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import LiveDecisionTicker from "./LiveDecisionTicker";
@@ -36,6 +37,12 @@ export default function Navbar() {
       label: t.nav.raw,
       icon: Database,
       match: (p: string) => p.startsWith("/raw") || p.startsWith("/admissions"),
+    },
+    {
+      href: "/match",
+      label: t.nav.match || "스펙 매칭",
+      icon: Target,
+      match: (p: string) => p.startsWith("/match"),
     },
     {
       href: "/rankings",

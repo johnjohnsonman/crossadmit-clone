@@ -4,6 +4,7 @@ import {
   getCuratedMatchups,
   buildAllComparisons,
   getTrackGroupConfigs,
+  getAdmissionRecords,
 } from "@/lib/dataStore";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
+    { url: `${baseUrl}/match`, lastModified: now, changeFrequency: "daily", priority: 0.97 },
     { url: `${baseUrl}/rankings`, lastModified: now, changeFrequency: "daily", priority: 0.96 },
     { url: `${baseUrl}/en`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: `${baseUrl}/raw`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
@@ -219,5 +221,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: p.priority,
   }));
 
-  return [...staticRoutes, ...matchRoutes, ...uniRoutes, ...vsRoutes];
+  // 5. All verified admissions/waitlist/rejection profiles (/admissions/[id]) for high-intent long-tail SEO
+  const admissionRoutes: MetadataRoute.Sitemap = getAdmissionRecords()
+    .slice(0, 15000)
+    .map((r) => {
+      const hasSpecs = Boolean(r.gpa?.unweighted || r.gpa?.weighted || r.testScores?.score);
+      const hasLongReview = (r.review?.length || 0) >= 200;
+      const isRich =
+        hasSpecs ||
+        hasLongReview ||
+        (r.alsoAdmitted?.length || 0) > 0 ||
+        (r.rejectedSchools?.length || 0) > 0;
+      return {
+        url: `${baseUrl}/admissions/${encodeURIComponent(r.id)}`,
+        lastModified: now,
+        changeFrequency: "monthly" as const,
+        priority: isRich ? 0.76 : 0.66,
+      };
+    });
+
+  return [...staticRoutes, ...matchRoutes, ...uniRoutes, ...vsRoutes, ...admissionRoutes];
 }

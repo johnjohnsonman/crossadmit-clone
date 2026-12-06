@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -79,6 +80,72 @@ function formatTestScore(type?: string, score?: string): string {
   if (!t) return s;
   if (s.toLowerCase().startsWith(t.toLowerCase())) return s;
   return `${t} ${s}`;
+}
+
+const BASE_URL = "https://www.crossadmit.com";
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const resolvedParams = await Promise.resolve(params);
+  const record = getAdmissionRecords().find((r) => r.id === resolvedParams.id);
+  if (!record) {
+    return {
+      title: "Admissions Profile | CrossAdmit",
+      description: "Verified global university admissions, waitlist, and rejection profile.",
+    };
+  }
+
+  const school = record.universityEn || record.university;
+  const statusLabel =
+    record.status === "불합격"
+      ? "Rejected / 불합격"
+      : record.status === "대기"
+      ? "Waitlisted / 대기"
+      : record.status === "등록"
+      ? "Enrolled / 최종 등록"
+      : "Admitted / 합격";
+
+  const specParts: string[] = [];
+  const gpaVal = record.gpa?.unweighted || record.gpa?.weighted;
+  if (gpaVal) specParts.push(`GPA ${gpaVal}`);
+  const testStr = formatTestScore(record.testScores?.type, record.testScores?.score);
+  if (testStr) specParts.push(testStr);
+  const specSummary = specParts.length > 0 ? ` · ${specParts.join(" · ")}` : "";
+
+  const alsoCount = record.alsoAdmitted?.length || 0;
+  const rejCount = record.rejectedSchools?.length || 0;
+  const extraCountText =
+    alsoCount > 0 || rejCount > 0
+      ? ` (+${alsoCount} admitted, ${rejCount} rejected)`
+      : "";
+
+  const title = `${school} ${record.major} (${record.year}) ${statusLabel}${specSummary} | CrossAdmit`;
+  const reviewSnippet = record.review
+    ? record.review.replace(/\s+/g, " ").slice(0, 150)
+    : `${school} ${record.major} (${record.admissionType}) actual applicant profile${extraCountText}.`;
+  const canonicalUrl = `${BASE_URL}/admissions/${encodeURIComponent(record.id)}`;
+
+  return {
+    title,
+    description: `${school} (${record.university}) ${record.major} ${statusLabel}${specSummary}${extraCountText}. ${reviewSnippet}`,
+    alternates: { canonical: canonicalUrl },
+    keywords: [
+      school,
+      record.university,
+      record.major,
+      `${school} ${record.major}`,
+      `${school} admissions stats`,
+      `${school} ${record.status === "불합격" ? "rejected" : "accepted"}`,
+      `${record.university} 합격 스펙`,
+      "crossadmit",
+    ].filter(Boolean),
+    openGraph: {
+      title,
+      description: reviewSnippet,
+      url: canonicalUrl,
+      siteName: "CrossAdmit",
+      type: "article",
+    },
+  };
 }
 
 export default async function AdmissionDetailPage({ params }: PageProps) {
