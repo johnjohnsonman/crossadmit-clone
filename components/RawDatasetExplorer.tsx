@@ -537,6 +537,9 @@ export default function RawDatasetExplorer() {
           if (a.id === submittedId) return -1;
           if (b.id === submittedId) return 1;
         }
+        const uA = a.isUserSubmitted || a.id.startsWith("user-ca-") ? 1 : 0;
+        const uB = b.isUserSubmitted || b.id.startsWith("user-ca-") ? 1 : 0;
+        if (uB !== uA) return uB - uA;
         const tA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
         const tB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
         if (tB !== tA) return tB - tA;

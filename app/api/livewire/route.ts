@@ -90,6 +90,7 @@ export interface LiveWireRecord {
   review?: string;
   reasonTags?: string[];
   verified: boolean;
+  isUserSubmitted?: boolean;
   sourceLabel: string;
   createdAt: string;
 }
@@ -210,6 +211,16 @@ function buildUnifiedRecords(
 
   const records: LiveWireRecord[] = [];
   const consumedAdmIds = new Set<string>();
+  const nowMs = Date.now();
+  const sanitizeCreatedAt = (raw: string | Date | undefined, isUser: boolean): string => {
+    const str = typeof raw === "string" ? raw : raw instanceof Date ? raw.toISOString() : "2025-03-01T00:00:00.000Z";
+    if (isUser) return str;
+    const ms = new Date(str).getTime();
+    if (!Number.isFinite(ms) || ms > nowMs) {
+      return "2026-03-15T09:00:00.000Z";
+    }
+    return str;
+  };
 
   const toBadgeList = (
     names: string[] | undefined,
@@ -260,10 +271,14 @@ function buildUnifiedRecords(
         consumedAdmIds.add(candidate);
       }
     } else if (s.id.startsWith("ca-")) {
-      const candidate = `adm-${s.id.slice(3)}`;
-      if (admById.has(candidate)) {
-        linkedAdmId = candidate;
-        consumedAdmIds.add(candidate);
+      const c1 = `adm-${s.id}`;
+      const c2 = `adm-${s.id.slice(3)}`;
+      if (admById.has(c1)) {
+        linkedAdmId = c1;
+        consumedAdmIds.add(c1);
+      } else if (admById.has(c2)) {
+        linkedAdmId = c2;
+        consumedAdmIds.add(c2);
       }
     } else if (s.id.startsWith("legacy-ca-")) {
       const candidate = `legacy-adm-${s.id.slice(10)}`;
@@ -375,8 +390,12 @@ function buildUnifiedRecords(
       review: s.review || (s.quote && !s.quote.includes("공개 입시 아카이브") ? s.quote : undefined),
       reasonTags: s.reasonTags,
       verified: Boolean(s.verified),
+      isUserSubmitted: seenCrossIds.has(s.id) || s.id.startsWith("user-ca-"),
       sourceLabel: s.subreddit || (s.id.startsWith("legacy-") ? "CrossAdmit Archive" : "Direct DB"),
-      createdAt: s.createdAt,
+      createdAt: sanitizeCreatedAt(
+        s.createdAt,
+        seenCrossIds.has(s.id) || s.id.startsWith("user-ca-")
+      ),
     });
   }
 
@@ -453,8 +472,12 @@ function buildUnifiedRecords(
       extracurriculars: (a.specialSkills || []).filter((sk) => sk !== scholarshipSkill).slice(0, 4),
       review: a.review && a.review.trim().length >= 12 ? a.review.trim() : undefined,
       verified: a.source === "verified",
+      isUserSubmitted: seenAdmIds.has(a.id) || a.id.startsWith("user-adm-") || a.source === "user",
       sourceLabel: a.id.startsWith("legacy-") ? "CrossAdmit Archive" : "Global Archive",
-      createdAt: typeof a.createdAt === "string" ? a.createdAt : new Date(a.createdAt).toISOString(),
+      createdAt: sanitizeCreatedAt(
+        a.createdAt,
+        seenAdmIds.has(a.id) || a.id.startsWith("user-adm-") || a.source === "user"
+      ),
     });
   }
 
@@ -462,7 +485,7 @@ function buildUnifiedRecords(
   const dedupedRecords: LiveWireRecord[] = [];
   const seenTemplateKeys = new Set<string>();
   for (const r of records) {
-    const isTemplateSeed = /^(?:ca|adm)-2027-/.test(r.id);
+    const isTemplateSeed = !r.isUserSubmitted && /^(?:ca|adm)-2027-/.test(r.id);
     if (isTemplateSeed) {
       const key = `${r.registeredSlug || r.registeredUniversity}|${r.major}|${(r.review || "").slice(0, 40)}`;
       if (seenTemplateKeys.has(key)) continue;
@@ -474,8 +497,8 @@ function buildUnifiedRecords(
   records.push(...dedupedRecords);
 
   records.sort((a, b) => {
-    const isSeedA = /^(?:ca|adm)-2027-/.test(a.id) ? 1 : 0;
-    const isSeedB = /^(?:ca|adm)-2027-/.test(b.id) ? 1 : 0;
+    const isSeedA = !a.isUserSubmitted && /^(?:ca|adm)-2027-/.test(a.id) ? 1 : 0;
+    const isSeedB = !b.isUserSubmitted && /^(?:ca|adm)-2027-/.test(b.id) ? 1 : 0;
     if (isSeedA !== isSeedB) return isSeedA - isSeedB;
 
     const score = (r: LiveWireRecord) =>
