@@ -18,6 +18,7 @@ import { formatUniversityName, formatShortLabel } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
 import type { Lang, LocalizedText, WorldRegion } from "@/lib/types";
+import type { HomeRegion } from "@/app/api/geo/route";
 
 interface VsStatsResult {
   leftPct: number;
@@ -124,14 +125,141 @@ function getQuickPresets(lang: Lang): Array<{ label: string; left: string; right
   ];
 }
 
+function getRegionDefaultPair(region: HomeRegion | undefined, lang: Lang): [string, string] {
+  if (region === "KR") return ["snu", "yonsei"];
+  if (region === "US") return ["harvard", "stanford"];
+  if (region === "UK") return ["oxford", "cambridge"];
+  if (region === "JP") return ["utokyo", "kyoto"];
+  if (region === "CN") return ["tsinghua", "peking"];
+  if (region === "IN") return ["iit-bombay", "iit-delhi"];
+  if (region === "LATAM") return ["usp", "unicamp"];
+  if (region === "MEA") return ["koc", "metu"];
+  if (region === "ASIA") return ["nus", "ntu-sg"];
+  if (region === "EU") return ["eth-zurich", "epfl"];
+  return getDefaultPair(lang);
+}
+
+function getRegionQuickPresets(
+  region: HomeRegion | undefined,
+  lang: Lang
+): Array<{ label: string; left: string; right: string }> {
+  if (region === "US") {
+    return [
+      { label: "Harvard vs Stanford", left: "harvard", right: "stanford" },
+      { label: "MIT vs Stanford", left: "mit", right: "stanford" },
+      { label: "UC Berkeley vs UCLA", left: "uc-berkeley", right: "ucla" },
+      { label: "Columbia vs UPenn", left: "columbia", right: "upenn" },
+      { label: "Duke vs Northwestern", left: "duke", right: "northwestern" },
+      { label: "CMU vs MIT", left: "cmu", right: "mit" },
+      { label: "UCLA vs USC", left: "ucla", right: "usc" },
+      { label: "UMich vs UT Austin", left: "umich", right: "ut-austin" },
+    ];
+  }
+  if (region === "UK") {
+    return [
+      { label: "Oxford vs Cambridge", left: "oxford", right: "cambridge" },
+      { label: "Imperial vs UCL", left: "imperial", right: "ucl" },
+      { label: "LSE vs UCL", left: "lse", right: "ucl" },
+      { label: "Oxford vs LSE", left: "oxford", right: "lse" },
+      { label: "Edinburgh vs KCL", left: "edinburgh", right: "kcl" },
+      { label: "Warwick vs Manchester", left: "warwick", right: "manchester" },
+    ];
+  }
+  if (region === "JP") {
+    return [
+      { label: lang === "ko" ? "도쿄대 vs 교토대" : "UTokyo vs Kyoto", left: "utokyo", right: "kyoto" },
+      { label: lang === "ko" ? "와세다 vs 게이오" : "Waseda vs Keio", left: "waseda", right: "keio" },
+      { label: lang === "ko" ? "오사카대 vs 도호쿠대" : "Osaka vs Tohoku", left: "osaka", right: "tohoku" },
+      { label: lang === "ko" ? "히토쓰바시 vs 게이오" : "Hitotsubashi vs Keio", left: "hitotsubashi", right: "keio" },
+      { label: lang === "ko" ? "나고야대 vs 규슈대" : "Nagoya vs Kyushu", left: "nagoya", right: "kyushu" },
+      { label: lang === "ko" ? "도쿄대 vs 서울대" : "UTokyo vs SNU", left: "utokyo", right: "snu" },
+    ];
+  }
+  if (region === "CN") {
+    return [
+      { label: lang === "ko" ? "칭화대 vs 베이징대" : "Tsinghua vs Peking", left: "tsinghua", right: "peking" },
+      { label: lang === "ko" ? "푸단대 vs 상하이교통대" : "Fudan vs SJTU", left: "fudan", right: "sjtu" },
+      { label: lang === "ko" ? "저장대 vs 중과대" : "ZJU vs USTC", left: "zju", right: "ustc" },
+      { label: lang === "ko" ? "홍콩대 vs 홍콩과기대" : "HKU vs HKUST", left: "hku", right: "hkust" },
+      { label: lang === "ko" ? "연세대 vs 고려대 (한국유학)" : "Yonsei vs Korea U", left: "yonsei", right: "korea" },
+      { label: lang === "ko" ? "칭화대 vs 도쿄대" : "Tsinghua vs UTokyo", left: "tsinghua", right: "utokyo" },
+    ];
+  }
+  if (region === "IN") {
+    return [
+      { label: "IIT Bombay vs IIT Delhi", left: "iit-bombay", right: "iit-delhi" },
+      { label: "IIT Madras vs IIT Kanpur", left: "iit-madras", right: "iit-kanpur" },
+      { label: "IISc vs IIT Bombay", left: "iisc", right: "iit-bombay" },
+      { label: "BITS Pilani vs IIIT Hyderabad", left: "bits-pilani", right: "iiit-hyderabad" },
+      { label: "BITS Pilani vs NIT Trichy", left: "bits-pilani", right: "nit-trichy" },
+      { label: "Delhi Univ vs Ashoka", left: "delhi-univ", right: "ashoka" },
+    ];
+  }
+  if (region === "LATAM") {
+    return [
+      { label: "USP vs UNICAMP", left: "usp", right: "unicamp" },
+      { label: "USP vs FGV", left: "usp", right: "fgv" },
+      { label: "UNAM vs Tec de Monterrey", left: "unam", right: "tec-monterrey" },
+      { label: "ITAM vs UNAM", left: "itam", right: "unam" },
+      { label: "UC Chile vs UChile", left: "uc-chile", right: "uchile" },
+      { label: "Uniandes vs UNAL", left: "uniandes", right: "unal" },
+      { label: "UBA vs UTDT", left: "uba", right: "utdt" },
+    ];
+  }
+  if (region === "MEA") {
+    return [
+      { label: "Koç vs METU", left: "koc", right: "metu" },
+      { label: "NYU Abu Dhabi vs Khalifa", left: "nyu-abudhabi", right: "khalifa" },
+      { label: "KAUST vs KFUPM", left: "kaust", right: "kfupm" },
+      { label: "KFUPM vs KSU", left: "kfupm", right: "ksu-sa" },
+      { label: "Technion vs Tel Aviv", left: "technion", right: "tel-aviv" },
+      { label: "UCT vs Wits", left: "uct", right: "wits" },
+    ];
+  }
+  if (region === "ASIA") {
+    return [
+      { label: "NUS vs NTU", left: "nus", right: "ntu-sg" },
+      { label: "HKU vs HKUST", left: "hku", right: "hkust" },
+      { label: "HKU vs CUHK", left: "hku", right: "cuhk" },
+      { label: "NTU Taiwan vs NTHU", left: "ntu-tw", right: "nthu-tw" },
+      { label: "NYCU vs NTHU", left: "nycu-tw", right: "nthu-tw" },
+      { label: "SNU vs NUS", left: "snu", right: "nus" },
+    ];
+  }
+  if (region === "EU") {
+    return [
+      { label: "ETH Zurich vs EPFL", left: "eth-zurich", right: "epfl" },
+      { label: "ETH Zurich vs TUM", left: "eth-zurich", right: "tum" },
+      { label: "TUM vs LMU Munich", left: "tum", right: "lmu" },
+      { label: "Sorbonne vs Polytechnique", left: "sorbonne", right: "polytechnique" },
+      { label: "ETH Zurich vs MIT", left: "eth-zurich", right: "mit" },
+    ];
+  }
+  if (region === "KR") {
+    return [
+      { label: "의대 vs 서울대", left: "med", right: "snu" },
+      { label: "약대 vs 서울대", left: "pharm", right: "snu" },
+      { label: "서울대 vs 연세대", left: "snu", right: "yonsei" },
+      { label: "연세대 vs 고려대", left: "yonsei", right: "korea" },
+      { label: "KAIST vs 서울대", left: "kaist", right: "snu" },
+      { label: "서강대 vs 성균관대", left: "sogang", right: "skku" },
+      { label: "서울예대 vs 동아방송예대", left: "seoularts", right: "dima" },
+      { label: "부산대 vs 경북대", left: "pnu", right: "knu" },
+    ];
+  }
+  return getQuickPresets(lang);
+}
+
 export default function InteractiveVsHero({
   universities,
   compact = false,
   externalPair,
+  selectedRegion,
 }: {
   universities: AutocompleteUniversity[];
   compact?: boolean;
   externalPair?: { left: string; right: string; nonce: number } | null;
+  selectedRegion?: HomeRegion;
 }) {
   const { lang, verifiedOnly, t } = useApp();
   const [leftSlug, setLeftSlug] = useState<string>("snu");
@@ -154,10 +282,10 @@ export default function InteractiveVsHero({
   const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    const [dLeft, dRight] = getDefaultPair(lang);
+    const [dLeft, dRight] = getRegionDefaultPair(selectedRegion, lang);
     setLeftSlug(dLeft);
     setRightSlug(dRight);
-  }, [lang]);
+  }, [lang, selectedRegion]);
 
   useEffect(() => {
     if (externalPair && externalPair.left && externalPair.right && externalPair.left !== externalPair.right) {
@@ -249,8 +377,8 @@ export default function InteractiveVsHero({
   const rightDisplayName = formatUniversityName(rightUni.name, lang, rightUni.countryCode);
   const leftShortDisplay = formatShortLabel(leftUni.shortName, lang);
   const rightShortDisplay = formatShortLabel(rightUni.shortName, lang);
-  const realCount = Math.max(1037, universities.length - 5);
-  const presets = getQuickPresets(lang);
+  const realCount = Math.max(1142, universities.length - 5);
+  const presets = getRegionQuickPresets(selectedRegion, lang);
 
   return (
     <section

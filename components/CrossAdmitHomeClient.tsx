@@ -21,6 +21,36 @@ import type { ComputedComparison } from "@/lib/dataStore";
 import type { HomeSsrSnapshot, PickerUniversity } from "@/lib/homeSnapshot";
 import type { WorldRegion } from "@/lib/types";
 import type { LiveWireRecord } from "@/app/api/livewire/route";
+import type { HomeRegion } from "@/app/api/geo/route";
+
+const HOME_REGIONS: Array<{
+  id: HomeRegion;
+  flag: string;
+  labelKo: string;
+  labelEn: string;
+}> = [
+  { id: "KR", flag: "🇰🇷", labelKo: "한국", labelEn: "Korea" },
+  { id: "US", flag: "🇺🇸", labelKo: "미국·캐나다", labelEn: "US / CA" },
+  { id: "JP", flag: "🇯🇵", labelKo: "일본", labelEn: "Japan" },
+  { id: "CN", flag: "🇨🇳", labelKo: "중국", labelEn: "China" },
+  { id: "UK", flag: "🇬🇧", labelKo: "영국", labelEn: "UK" },
+  { id: "IN", flag: "🇮🇳", labelKo: "인도", labelEn: "India" },
+  { id: "LATAM", flag: "🌎", labelKo: "남미", labelEn: "LatAm" },
+  { id: "MEA", flag: "🌍", labelKo: "중동·아프리카", labelEn: "Middle East & Africa" },
+  { id: "ASIA", flag: "🌏", labelKo: "아시아·태평양", labelEn: "Asia-Pacific" },
+  { id: "EU", flag: "🇪🇺", labelKo: "유럽", labelEn: "Europe" },
+  { id: "ALL", flag: "🌐", labelKo: "글로벌 전체", labelEn: "All Global" },
+];
+
+const VALID_HOME_REGIONS = new Set<string>(HOME_REGIONS.map((r) => r.id));
+
+function regionMatches(uniRegion: WorldRegion | undefined, selected: HomeRegion): boolean {
+  if (selected === "ALL") return true;
+  if (!uniRegion) return false;
+  if (selected === "US") return uniRegion === "US" || uniRegion === "CA";
+  if (selected === "ASIA") return uniRegion === "ASIA" || uniRegion === "AU";
+  return uniRegion === selected;
+}
 
 type CompactUniversity = PickerUniversity;
 
@@ -76,6 +106,52 @@ export default function CrossAdmitHomeClient({
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showAllVs, setShowAllVs] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(() => !initialSnapshot);
+  const [selectedRegion, setSelectedRegion] = useState<HomeRegion>(() =>
+    lang === "ko" ? "KR" : "ALL"
+  );
+  const [autoGeoCountry, setAutoGeoCountry] = useState<string | null>(null);
+
+  // Initialize Region from URL (?region=...) -> saved user preference -> Vercel Geo IP auto-detection
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const paramReg = (params.get("region") || "").toUpperCase();
+    if (VALID_HOME_REGIONS.has(paramReg)) {
+      setSelectedRegion(paramReg as HomeRegion);
+      return;
+    }
+    const saved = window.localStorage.getItem("crossadmit_home_region");
+    if (saved && VALID_HOME_REGIONS.has(saved)) {
+      setSelectedRegion(saved as HomeRegion);
+      return;
+    }
+    // Auto-detect visitor country via Vercel edge header (/api/geo)
+    fetch("/api/geo")
+      .then((r) => r.json())
+      .then((geo) => {
+        const reg = geo?.region as HomeRegion | undefined;
+        const cc = geo?.countryCode as string | null;
+        if (cc) setAutoGeoCountry(cc);
+        if (reg && VALID_HOME_REGIONS.has(reg) && reg !== "ALL") {
+          // If Korean visitor on /, stays KR; if overseas visitor on /en or non-KR IP, auto-tailor!
+          if (lang !== "ko" || reg !== "KR") {
+            setSelectedRegion(reg);
+          }
+        }
+      })
+      .catch(() => {});
+  }, [lang]);
+
+  const handleSelectRegion = (reg: HomeRegion) => {
+    setSelectedRegion(reg);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("crossadmit_home_region", reg);
+      const url = new URL(window.location.href);
+      if (reg === "ALL") url.searchParams.delete("region");
+      else url.searchParams.set("region", reg);
+      window.history.replaceState({}, "", url.toString());
+    }
+  };
 
   useEffect(() => {
     // If SSR snapshot already populated everything and user hasn't toggled verifiedOnly, skip redundant initial fetch!
@@ -131,9 +207,42 @@ export default function CrossAdmitHomeClient({
     [universities]
   );
 
+  // Scope featured records & comparisons to the selected Country/Region (with graceful global fallback)
+  const regionRecords = useMemo(() => {
+    if (selectedRegion === "ALL") return allRawRecords;
+    const matched = allRawRecords.filter(
+      (r) =>
+        regionMatches(r.registeredRegion, selectedRegion) ||
+        r.alsoAdmitted.some((a) => regionMatches(a.region, selectedRegion))
+    );
+    return matched.length >= 2 ? matched : allRawRecords;
+  }, [allRawRecords, selectedRegion]);
+
+  const regionRecentRaw = useMemo(() => {
+    if (selectedRegion === "ALL") return recentRaw;
+    const matched = regionRecords.filter((r) => r.offerCount >= 2).slice(0, 8);
+    return matched.length >= 2 ? matched : recentRaw;
+  }, [regionRecords, recentRaw, selectedRegion]);
+
+  const regionComparisons = useMemo(() => {
+    if (selectedRegion === "ALL") return comparisons;
+    const inRegion: ComputedComparison[] = [];
+    const rest: ComputedComparison[] = [];
+    for (const c of comparisons) {
+      const r1 = c.slug1 ? uniBySlug.get(c.slug1)?.region : undefined;
+      const r2 = c.slug2 ? uniBySlug.get(c.slug2)?.region : undefined;
+      if (regionMatches(r1, selectedRegion) || regionMatches(r2, selectedRegion)) {
+        inRegion.push(c);
+      } else {
+        rest.push(c);
+      }
+    }
+    return inRegion.length >= 2 ? [...inRegion, ...rest] : comparisons;
+  }, [comparisons, selectedRegion, uniBySlug]);
+
   const filteredComparisons = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return comparisons.filter((c) => {
+    return regionComparisons.filter((c) => {
       if (!c.isCurated && (c.percentage1 === 100 || c.percentage2 === 100)) return false;
       if (category !== "all" && c.category !== category) return false;
       if (!q) return true;
@@ -147,25 +256,69 @@ export default function CrossAdmitHomeClient({
         c.tag.toLowerCase().includes(q)
       );
     });
-  }, [comparisons, category, searchQuery]);
+  }, [regionComparisons, category, searchQuery]);
 
   const visibleComparisons = showAllVs
     ? filteredComparisons
     : filteredComparisons.slice(0, 12);
 
   const catKeys = ["all", "medical", "global", "koreaStudy", "rival", "contract"] as const;
+  const activeRegionMeta = HOME_REGIONS.find((r) => r.id === selectedRegion) || HOME_REGIONS[0];
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-10">
+    <main className="max-w-7xl mx-auto px-4 py-5 sm:py-7 space-y-8 sm:space-y-10">
+      {/* 0. INDEPENDENT COUNTRY / REGION SWITCHER (Separated from Language) */}
+      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white border-2 border-[#18181B] rounded-xl px-3.5 py-2.5 shadow-[3px_3px_0px_0px_#18181B]">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+          <span className="shrink-0 text-[11px] font-black uppercase tracking-wider text-stone-500 pr-1 border-r border-stone-200">
+            {lang === "ko" ? "국가·권역" : "Region"}
+          </span>
+          {HOME_REGIONS.map((r) => {
+            const active = selectedRegion === r.id;
+            return (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => handleSelectRegion(r.id)}
+                className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black transition cursor-pointer border ${
+                  active
+                    ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                    : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-[#FEF9C3] hover:text-[#111111]"
+                }`}
+              >
+                <span>{r.flag}</span>
+                <span>{lang === "ko" ? r.labelKo : r.labelEn}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="shrink-0 hidden lg:flex items-center gap-1.5 text-[11px] font-bold text-stone-500">
+          <span>
+            {lang === "ko"
+              ? `${activeRegionMeta.flag} ${activeRegionMeta.labelKo} 중심 보기`
+              : `${activeRegionMeta.flag} Viewing ${activeRegionMeta.labelEn}`}
+          </span>
+          {autoGeoCountry && (
+            <span className="px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 font-black text-[10px]">
+              GEO:{autoGeoCountry}
+            </span>
+          )}
+        </div>
+      </section>
+
       {/* 1. CORE HERO: Interactive VS Comparator (Left) + Calm Editorial Random Featured Carousel (Right) */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
         <div className="xl:col-span-8 flex flex-col">
-          <InteractiveVsHero universities={universities} compact />
+          <InteractiveVsHero
+            universities={universities}
+            compact
+            selectedRegion={selectedRegion}
+          />
         </div>
         <div className="xl:col-span-4 flex flex-col gap-4">
-          <FeaturedHeroCarousel records={allRawRecords} loading={loading} />
+          <FeaturedHeroCarousel records={regionRecords} loading={loading} />
           <HeroSideDigest
-            comparisons={comparisons}
+            comparisons={regionComparisons}
             universities={universities}
             totalRawCount={totalRawCount}
           />
@@ -173,7 +326,7 @@ export default function CrossAdmitHomeClient({
       </div>
 
       {/* 2. FEATURED DB HORIZONTAL CAROUSEL (Curated / Random Shuffled Real Decisions) */}
-      <FeaturedDbShelf records={allRawRecords} totalCount={totalRawCount} />
+      <FeaturedDbShelf records={regionRecords} totalCount={totalRawCount} />
 
       {/* 3. CORE PRODUCT: Focused CrossAdmit VS Grid */}
       <section className="space-y-4">
@@ -365,7 +518,7 @@ export default function CrossAdmitHomeClient({
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-200 font-mono">
-              {recentRaw.map((r) => (
+              {regionRecentRaw.map((r) => (
                 <tr key={r.id} className="hover:bg-[#FFFBEB] transition">
                   <td className="px-3 py-2.5 font-bold tabular whitespace-nowrap">{r.year}</td>
                   <td className="px-3 py-2.5 whitespace-nowrap font-sans font-bold">

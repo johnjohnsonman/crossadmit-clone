@@ -27,6 +27,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/admissions`, lastModified: now, changeFrequency: "daily", priority: 0.85 },
     { url: `${baseUrl}/verify`, lastModified: now, changeFrequency: "monthly", priority: 0.75 },
     { url: `${baseUrl}/card`, lastModified: now, changeFrequency: "weekly", priority: 0.75 },
+    { url: `${baseUrl}/llms.txt`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    // Regional discovery hubs for global search & GEO
+    { url: `${baseUrl}/en?region=US`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/en?region=UK`, lastModified: now, changeFrequency: "daily", priority: 0.88 },
+    { url: `${baseUrl}/en?region=IN`, lastModified: now, changeFrequency: "daily", priority: 0.88 },
+    { url: `${baseUrl}/en?region=LATAM`, lastModified: now, changeFrequency: "daily", priority: 0.88 },
+    { url: `${baseUrl}/en?region=MEA`, lastModified: now, changeFrequency: "daily", priority: 0.88 },
+    { url: `${baseUrl}/en?region=ASIA`, lastModified: now, changeFrequency: "daily", priority: 0.88 },
+    { url: `${baseUrl}/en?region=EU`, lastModified: now, changeFrequency: "daily", priority: 0.88 },
+    { url: `${baseUrl}/?region=JP`, lastModified: now, changeFrequency: "daily", priority: 0.88 },
+    { url: `${baseUrl}/?region=CN`, lastModified: now, changeFrequency: "daily", priority: 0.88 },
   ];
 
   const universities = getUniversities();
@@ -174,15 +185,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["anu", "uq"],
     // Latin America
     ["usp", "unicamp"],
+    ["usp", "fgv"],
     ["usp", "unam"],
     ["unam", "tec-monterrey"],
+    ["itam", "unam"],
     ["uc-chile", "uchile"],
+    ["uba", "utdt"],
     ["uba", "usp"],
     ["uniandes", "unal"],
     // Middle East & Africa
+    ["koc", "metu"],
+    ["nyu-abudhabi", "khalifa"],
+    ["kaust", "kfupm"],
+    ["kfupm", "ksu-sa"],
     ["technion", "tel-aviv"],
     ["kaust", "nyu-abudhabi"],
     ["uct", "wits"],
+    // Korea Regional, Arts & Special Rivals
+    ["seoularts", "dima"],
+    ["chungkang", "kaywon"],
+    ["khu-global-campus", "hufs"],
+    ["inhatc", "dongyang"],
+    ["nonghyup-u", "uos"],
+    ["pnu", "knu"],
+    // India Extra
+    ["delhi-univ", "ashoka"],
   ];
 
   for (const [a, b] of marqueePairs) {

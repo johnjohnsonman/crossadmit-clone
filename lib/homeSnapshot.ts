@@ -69,7 +69,26 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     hasMedical: u.hasMedical,
   }));
 
-  const comparisons = buildAllComparisons(false).slice(0, 48);
+  const allComparisons = buildAllComparisons(false);
+  const topComp = allComparisons.slice(0, 72);
+  const seenCompId = new Set(topComp.map((c) => c.id));
+  // Guarantee non-KR global regions (LATAM, MEA, IN, ASIA, JP, CN, UK, EU) have comparisons in the SSR snapshot
+  const uniRegionBySlug = new Map(allUnis.map((u) => [u.slug, u.region]));
+  const perRegionCompCount = new Map<string, number>();
+  for (const c of allComparisons.slice(72)) {
+    if (seenCompId.has(c.id)) continue;
+    const r1 = c.slug1 ? uniRegionBySlug.get(c.slug1) : undefined;
+    const r2 = c.slug2 ? uniRegionBySlug.get(c.slug2) : undefined;
+    const reg = r1 && r1 !== "KR" && r1 !== "US" ? r1 : r2 && r2 !== "KR" && r2 !== "US" ? r2 : null;
+    if (!reg) continue;
+    const cnt = perRegionCompCount.get(reg) || 0;
+    if (cnt >= 10) continue;
+    perRegionCompCount.set(reg, cnt + 1);
+    topComp.push(c);
+    seenCompId.add(c.id);
+    if (topComp.length >= 140) break;
+  }
+  const comparisons = topComp;
 
   const bySlug = new Map<string, UniversityProfile>();
   const byName = new Map<string, UniversityProfile>();
@@ -189,6 +208,14 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   const multi4 = richSubs.filter((s) => (s.admittedUniversities?.length || 0) >= 4).slice(0, 10);
   const scholar = richSubs.filter((s) => Boolean(s.specs?.scholarship)).slice(0, 10);
   const withRej = richSubs.filter((s) => (s.rejectedUniversities?.length || 0) >= 1).slice(0, 10);
+  const latamSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "LATAM").slice(0, 8);
+  const meaSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "MEA").slice(0, 8);
+  const inSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "IN").slice(0, 8);
+  const asiaSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "ASIA").slice(0, 8);
+  const jpSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "JP").slice(0, 8);
+  const cnSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "CN").slice(0, 8);
+  const ukSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "UK").slice(0, 8);
+  const euSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "EU").slice(0, 8);
 
   // Interleave buckets so index 0..15 is naturally diverse across themes & regions on SSR first paint!
   const buckets = [snuMed, glMulti, regional, multi4, krMulti, scholar, withRej];
@@ -196,6 +223,10 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     for (const b of buckets) {
       if (b[round]) pushSub(b[round]);
     }
+  }
+  // Ensure every global region (LATAM, MEA, IN, ASIA, JP, CN, UK, EU) has instant records on region switch!
+  for (const regBucket of [latamSubs, meaSubs, inSubs, asiaSubs, jpSubs, cnSubs, ukSubs, euSubs]) {
+    for (const s of regBucket) pushSub(s);
   }
 
   // Also add high-spec rejection twists from all-admissions.json

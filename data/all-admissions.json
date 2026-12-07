@@ -311749,5 +311749,1113 @@
     "review": "제주관광대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
     "likes": 2,
     "comments": []
+  },
+  {
+    "id": "gl-w3-adm-001",
+    "university": "상파울루 대학교 (USP)",
+    "universityEn": "University of São Paulo (USP)",
+    "universitySlug": "usp",
+    "major": "Computer Science",
+    "year": 2026,
+    "admissionType": "FUVEST",
+    "status": "등록",
+    "createdAt": "2026-03-12T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_usp_26",
+    "alsoAdmitted": [
+      "캄피나스 주립대학교 (UNICAMP)",
+      "상파울루 주립대학교 (UNESP)",
+      "리우데자네이루 연방대학교 (UFRJ)"
+    ],
+    "testScores": {
+      "type": "FUVEST",
+      "score": "FUVEST Top 1% · ENEM 828"
+    },
+    "review": "Passed both USP (IME) and UNICAMP for Computer Science. Chose USP in São Paulo for direct access to Faria Lima fintech/tech internships and the largest alumni network in Brazil.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-002",
+    "university": "상파울루 대학교 (USP)",
+    "universityEn": "University of São Paulo (USP)",
+    "universitySlug": "usp",
+    "major": "Electrical Engineering",
+    "year": 2026,
+    "admissionType": "FUVEST",
+    "status": "등록",
+    "createdAt": "2026-03-11T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_usp_26",
+    "alsoAdmitted": [
+      "캄피나스 주립대학교 (UNICAMP)",
+      "미나스제라이스 연방대학교 (UFMG)"
+    ],
+    "testScores": {
+      "type": "FUVEST",
+      "score": "FUVEST Poli · ENEM 815"
+    },
+    "review": "Poli-USP's double-degree agreements with French Grandes Écoles (École Polytechnique, CentraleSupélec) and consulting recruiting made USP my clear #1 over UNICAMP.",
+    "likes": 5,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-003",
+    "university": "캄피나스 주립대학교 (UNICAMP)",
+    "universityEn": "University of Campinas (UNICAMP)",
+    "universitySlug": "unicamp",
+    "major": "Computer Engineering",
+    "year": 2026,
+    "admissionType": "COMVEST",
+    "status": "등록",
+    "createdAt": "2026-03-10T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_unicamp_26",
+    "alsoAdmitted": [
+      "상파울루 대학교 (USP)",
+      "상파울루 주립대학교 (UNESP)"
+    ],
+    "testScores": {
+      "type": "COMVEST",
+      "score": "COMVEST Top 2% · ENEM 812"
+    },
+    "review": "Picked UNICAMP over USP for Computer Engineering: Barão Geraldo campus life is safer and more affordable than São Paulo, and UNICAMP's IC research lab output in AI is unmatched.",
+    "likes": 6,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-004",
+    "university": "상파울루 대학교 (USP)",
+    "universityEn": "University of São Paulo (USP)",
+    "universitySlug": "usp",
+    "major": "Economics",
+    "year": 2025,
+    "admissionType": "FUVEST",
+    "status": "등록",
+    "createdAt": "2026-03-09T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_usp_26",
+    "alsoAdmitted": [
+      "제툴리우 바르가스 재단 (FGV)",
+      "리우 가톨릭 대학교 (PUC-Rio)"
+    ],
+    "testScores": {
+      "type": "FUVEST",
+      "score": "FUVEST FEA · ENEM 804"
+    },
+    "review": "Admitted to FEA-USP (tuition-free) and FGV EESP. Choosing USP saved over R$250k in tuition while keeping identical investment banking placement in São Paulo.",
+    "likes": 7,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-005",
+    "university": "제툴리우 바르가스 재단 (FGV)",
+    "universityEn": "Fundação Getulio Vargas (FGV)",
+    "universitySlug": "fgv",
+    "major": "Economics & Finance",
+    "year": 2026,
+    "admissionType": "Vestibular FGV",
+    "status": "등록",
+    "createdAt": "2026-03-08T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_fgv_26",
+    "alsoAdmitted": [
+      "상파울루 대학교 (USP)",
+      "리우 가톨릭 대학교 (PUC-Rio)"
+    ],
+    "testScores": {
+      "type": "Vestibular FGV",
+      "score": "FGV Merit 100% Scholarship"
+    },
+    "specialSkills": [
+      "🏆 FGV 100% Merit Scholarship"
+    ],
+    "review": "Received a full merit scholarship at FGV EESP; smaller class sizes, English quant seminars, and direct IB/PE recruiting beat FEA-USP for my goals.",
+    "likes": 8,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-006",
+    "university": "상파울루 대학교 (USP)",
+    "universityEn": "University of São Paulo (USP)",
+    "universitySlug": "usp",
+    "major": "Medicine",
+    "year": 2026,
+    "admissionType": "FUVEST",
+    "status": "등록",
+    "createdAt": "2026-03-07T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_usp_26",
+    "alsoAdmitted": [
+      "리우데자네이루 연방대학교 (UFRJ)",
+      "미나스제라이스 연방대학교 (UFMG)",
+      "캄피나스 주립대학교 (UNICAMP)"
+    ],
+    "testScores": {
+      "type": "FUVEST",
+      "score": "FUVEST Pinheiros · ENEM 846"
+    },
+    "review": "FMUSP (Hospital das Clínicas) is the top medical center in Latin America—once I cleared FUVEST for Pinheiros, I immediately declined UNICAMP and UFRJ.",
+    "likes": 9,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-007",
+    "university": "몬테레이 공과대학교 (Tec)",
+    "universityEn": "Tecnológico de Monterrey",
+    "universitySlug": "tec-monterrey",
+    "major": "Computer Science & Technology",
+    "year": 2026,
+    "admissionType": "Admisión Tec",
+    "status": "등록",
+    "createdAt": "2026-03-06T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_tecmonterrey_26",
+    "alsoAdmitted": [
+      "멕시코 국립자치대학교 (UNAM)",
+      "멕시코 국립폴리테크닉 (IPN)",
+      "멕시코 자치공과대학교 (ITAM)"
+    ],
+    "testScores": {
+      "type": "Admisión Tec",
+      "score": "PAA 1510 · 70% Beca Talento Académico"
+    },
+    "specialSkills": [
+      "🏆 70% Beca Talento Académico"
+    ],
+    "review": "Con la beca de talento académico del 70%, el Tec de Monterrey campus Monterrey ofrece convenios directos con empresas tech de EE.UU. y una red de emprendimiento superior a UNAM e IPN.",
+    "likes": 10,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-008",
+    "university": "멕시코 국립자치대학교 (UNAM)",
+    "universityEn": "National Autonomous University of Mexico",
+    "universitySlug": "unam",
+    "major": "Physics & Mathematics",
+    "year": 2026,
+    "admissionType": "Examen UNAM",
+    "status": "등록",
+    "createdAt": "2026-03-05T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_unam_26",
+    "alsoAdmitted": [
+      "몬테레이 공과대학교 (Tec)",
+      "멕시코 국립폴리테크닉 (IPN)",
+      "메트로폴리탄 자치대학교 (UAM)"
+    ],
+    "testScores": {
+      "type": "Examen UNAM",
+      "score": "114/120 aciertos UNAM"
+    },
+    "review": "Elegí la Facultad de Ciencias de la UNAM sobre el Tec de Monterrey porque quiero hacer investigación pura y doctorado en el extranjero, además de ser pública y líder en ciencia en México.",
+    "likes": 11,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-009",
+    "university": "멕시코 자치공과대학교 (ITAM)",
+    "universityEn": "Instituto Tecnológico Autónomo de México",
+    "universitySlug": "itam",
+    "major": "Economics",
+    "year": 2025,
+    "admissionType": "Admisión ITAM",
+    "status": "등록",
+    "createdAt": "2026-03-04T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_itam_26",
+    "alsoAdmitted": [
+      "멕시코 국립자치대학교 (UNAM)",
+      "몬테레이 공과대학교 (Tec)"
+    ],
+    "testScores": {
+      "type": "Admisión ITAM",
+      "score": "PAA 1540 · Beca Excelencia"
+    },
+    "review": "Para Economía y Finanzas en Ciudad de México, el rigor matemático del ITAM y su colocación en Banxico, McKinsey y Wall Street me convencieron frente al Tec y la UNAM.",
+    "likes": 12,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-010",
+    "university": "칠레 가톨릭 대학교 (UC Chile)",
+    "universityEn": "Pontificia Universidad Católica de Chile",
+    "universitySlug": "uc-chile",
+    "major": "Civil Engineering",
+    "year": 2026,
+    "admissionType": "PAES Chile",
+    "status": "등록",
+    "createdAt": "2026-03-03T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_ucchile_26",
+    "alsoAdmitted": [
+      "칠레 대학교",
+      "콘셉시온 대학교"
+    ],
+    "testScores": {
+      "type": "PAES Chile",
+      "score": "PAES M1 985 · M2 940 · NEM 7.0"
+    },
+    "review": "Quedé en Ingeniería Civil en la UC y en Beauchef (UChile). Elegí la Pontificia Universidad Católica por el currículum flexible (Major/Minor), infraestructura en San Joaquín y empleabilidad.",
+    "likes": 13,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-011",
+    "university": "칠레 대학교",
+    "universityEn": "Universidad de Chile",
+    "universitySlug": "uchile",
+    "major": "Medicine",
+    "year": 2026,
+    "admissionType": "PAES Chile",
+    "status": "등록",
+    "createdAt": "2026-03-02T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_uchile_26",
+    "alsoAdmitted": [
+      "칠레 가톨릭 대학교 (UC Chile)",
+      "콘셉시온 대학교"
+    ],
+    "testScores": {
+      "type": "PAES Chile",
+      "score": "PAES 962 ponderado"
+    },
+    "review": "Elegí Medicina en la Universidad de Chile por su tradición en salud pública, rotaciones clínicas en el Hospital Clínico J.J. Aguirre y diversidad estudiantil.",
+    "likes": 14,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-012",
+    "university": "로스안데스 대학교",
+    "universityEn": "Universidad de los Andes",
+    "universitySlug": "uniandes",
+    "major": "Industrial Engineering",
+    "year": 2026,
+    "admissionType": "ICFES Saber 11",
+    "status": "등록",
+    "createdAt": "2026-03-01T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_uniandes_26",
+    "alsoAdmitted": [
+      "콜롬비아 국립대학교"
+    ],
+    "testScores": {
+      "type": "ICFES Saber 11",
+      "score": "ICFES 428/500 · Quiero Estudiar"
+    },
+    "specialSkills": [
+      "🏆 Beca Quiero Estudiar"
+    ],
+    "review": "Con la beca Quiero Estudiar en Los Andes pude elegir Uniandes sobre la Nacional por sus dobles programas, laboratorios y conexiones con consultoras internacionales.",
+    "likes": 15,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-013",
+    "university": "콜롬비아 국립대학교",
+    "universityEn": "Universidad Nacional de Colombia",
+    "universitySlug": "unal",
+    "major": "Systems & Computer Engineering",
+    "year": 2025,
+    "admissionType": "Examen UNAL",
+    "status": "등록",
+    "createdAt": "2026-02-28T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_unal_26",
+    "alsoAdmitted": [
+      "로스안데스 대학교"
+    ],
+    "testScores": {
+      "type": "Examen UNAL",
+      "score": "Puntaje UNAL 890 · ICFES 415"
+    },
+    "review": "La Universidad Nacional de Colombia tiene el nivel técnico más exigente del país en ingeniería y sin endeudamiento de matrícula frente a universidades privadas.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-014",
+    "university": "부에노스아이레스 대학교 (UBA)",
+    "universityEn": "Universidad de Buenos Aires (UBA)",
+    "universitySlug": "uba",
+    "major": "Computer Science",
+    "year": 2026,
+    "admissionType": "CBC UBA",
+    "status": "등록",
+    "createdAt": "2026-02-27T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_uba_26",
+    "alsoAdmitted": [
+      "토르쿠아토 디 텔라 대학교",
+      "라플라타 국립대학교 (UNLP)"
+    ],
+    "testScores": {
+      "type": "CBC UBA",
+      "score": "Promedio 9.4 · OIA Medalist"
+    },
+    "review": "Exactas UBA (Ciencias de la Computación) tiene prestigio mundial en algoritmos e investigación y es gratuita; varios egresados van directo a Google, Meta y doctorados en EE.UU.",
+    "likes": 5,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-015",
+    "university": "토르쿠아토 디 텔라 대학교",
+    "universityEn": "Universidad Torcuato Di Tella",
+    "universitySlug": "utdt",
+    "major": "Economics & Business",
+    "year": 2026,
+    "admissionType": "Admisión Di Tella",
+    "status": "등록",
+    "createdAt": "2026-02-26T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_utdt_26",
+    "alsoAdmitted": [
+      "부에노스아이레스 대학교 (UBA)"
+    ],
+    "testScores": {
+      "type": "Admisión Di Tella",
+      "score": "Beca Mérito 75%"
+    },
+    "specialSkills": [
+      "🏆 75% Merit Scholarship"
+    ],
+    "review": "Elegí la Torcuato Di Tella sobre la UBA por la graduación en tiempo y forma, profesores con PhD de EE.UU. y el acceso directo a finanzas corporativas.",
+    "likes": 6,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-016",
+    "university": "NYU 아부다비",
+    "universityEn": "NYU Abu Dhabi",
+    "universitySlug": "nyu-abudhabi",
+    "major": "Computer Science & Economics",
+    "year": 2026,
+    "admissionType": "ED / Global Admission",
+    "status": "등록",
+    "createdAt": "2026-02-25T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_nyuabudhabi_26",
+    "alsoAdmitted": [
+      "칼리파 대학교",
+      "샤르자 아메리칸 대학교",
+      "뉴욕 대학교 (NYU)"
+    ],
+    "testScores": {
+      "type": "ED / Global Admission",
+      "score": "SAT 1530 · IB 43/45"
+    },
+    "specialSkills": [
+      "🏆 Full Ride (Tuition + Housing + Flights)"
+    ],
+    "review": "NYU Abu Dhabi offered a full-ride scholarship covering tuition, housing, flights, and study-away semesters in New York and London—impossible to turn down over Khalifa and AUS.",
+    "likes": 7,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-017",
+    "university": "칼리파 대학교",
+    "universityEn": "Khalifa University",
+    "universitySlug": "khalifa",
+    "major": "Aerospace & Robotics Engineering",
+    "year": 2026,
+    "admissionType": "Direct Admission",
+    "status": "등록",
+    "createdAt": "2026-02-24T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_khalifa_26",
+    "alsoAdmitted": [
+      "아랍에미리트 대학교 (UAEU)",
+      "샤르자 아메리칸 대학교"
+    ],
+    "testScores": {
+      "type": "Direct Admission",
+      "score": "EmSAT Math 1925 · 98.5% HS"
+    },
+    "specialSkills": [
+      "🏆 Full Tuition Scholarship"
+    ],
+    "review": "Khalifa University is the #1 STEM research university in the UAE with massive robotics/AI lab funding and full tuition waivers for high-achieving engineering students.",
+    "likes": 8,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-018",
+    "university": "킹압둘라 과학기술대학교 (KAUST)",
+    "universityEn": "King Abdullah University of Science and Technology",
+    "universitySlug": "kaust",
+    "major": "AI & Computer Science (MS/PhD)",
+    "year": 2026,
+    "admissionType": "Graduate Fellowship",
+    "status": "등록",
+    "createdAt": "2026-02-23T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_kaust_26",
+    "alsoAdmitted": [
+      "킹파흐드 석유광물대학교 (KFUPM)",
+      "킹사우드 대학교",
+      "취리히 연방공과대학 (ETH)"
+    ],
+    "testScores": {
+      "type": "Graduate Fellowship",
+      "score": "GPA 3.92 · GRE 332 · 2 Pubs"
+    },
+    "specialSkills": [
+      "🏆 KAUST Full Fellowship"
+    ],
+    "review": "The KAUST Fellowship covers full tuition, housing on the Red Sea campus, and a generous living stipend alongside world-class supercomputing clusters.",
+    "likes": 9,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-019",
+    "university": "킹파흐드 석유광물대학교 (KFUPM)",
+    "universityEn": "King Fahd University of Petroleum & Minerals",
+    "universitySlug": "kfupm",
+    "major": "Computer Science & Engineering",
+    "year": 2026,
+    "admissionType": "Qudurat & Tahsili",
+    "status": "등록",
+    "createdAt": "2026-02-22T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_kfupm_26",
+    "alsoAdmitted": [
+      "킹사우드 대학교",
+      "킹 압둘아지즈 대학교",
+      "카타르 대학교"
+    ],
+    "testScores": {
+      "type": "Qudurat & Tahsili",
+      "score": "Qudurat 99 · Tahsili 98"
+    },
+    "review": "KFUPM is the undisputed top engineering university in Saudi Arabia and the GCC—direct recruiting from Saudi Aramco, SABIC, and global tech firms made it my immediate choice.",
+    "likes": 10,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-020",
+    "university": "코치 대학교",
+    "universityEn": "Koç University",
+    "universitySlug": "koc",
+    "major": "Computer Engineering",
+    "year": 2026,
+    "admissionType": "YKS Sayısal",
+    "status": "등록",
+    "createdAt": "2026-02-21T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_koc_26",
+    "alsoAdmitted": [
+      "중동공과대학교 (METU)",
+      "칼리파 대학교"
+    ],
+    "testScores": {
+      "type": "YKS Sayısal",
+      "score": "YKS Sayısal Top 150 · Full Scholarship"
+    },
+    "specialSkills": [
+      "🏆 100% Merit Scholarship + Dorm"
+    ],
+    "review": "With a 100% Anatolian Scholarship at Koç University, the US-style research faculty, double-major freedom, and direct PhD/Big Tech placement in Europe and the US won over METU.",
+    "likes": 11,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-021",
+    "university": "중동공과대학교 (METU)",
+    "universityEn": "Middle East Technical University",
+    "universitySlug": "metu",
+    "major": "Electrical & Electronics Engineering",
+    "year": 2026,
+    "admissionType": "YKS Sayısal",
+    "status": "등록",
+    "createdAt": "2026-03-12T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_metu_26",
+    "alsoAdmitted": [
+      "코치 대학교"
+    ],
+    "testScores": {
+      "type": "YKS Sayısal",
+      "score": "YKS Sayısal Top 600"
+    },
+    "review": "ODTÜ (METU) has Turkey's strongest engineering alumni culture, 100% English instruction, and an unmatched campus spirit in Ankara—chose METU over private options.",
+    "likes": 12,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-022",
+    "university": "테크니온 이스라엘 공과대학교",
+    "universityEn": "Technion – Israel Institute of Technology",
+    "universitySlug": "technion",
+    "major": "Computer Science",
+    "year": 2026,
+    "admissionType": "Bagrut & Psychometric",
+    "status": "등록",
+    "createdAt": "2026-03-11T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_technion_26",
+    "alsoAdmitted": [
+      "텔아비브 대학교",
+      "예루살렘 히브리 대학교"
+    ],
+    "testScores": {
+      "type": "Bagrut & Psychometric",
+      "score": "Psychometric 752 · Bagrut 115"
+    },
+    "review": "For deep-tech, hardware, and CS startups, Technion's engineering depth and alumni founders across Israel and Silicon Valley made it my #1 pick over Tel Aviv University.",
+    "likes": 13,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-023",
+    "university": "텔아비브 대학교",
+    "universityEn": "Tel Aviv University",
+    "universitySlug": "tel-aviv",
+    "major": "CS & Economics",
+    "year": 2025,
+    "admissionType": "Bagrut & Psychometric",
+    "status": "등록",
+    "createdAt": "2026-03-10T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_telaviv_26",
+    "alsoAdmitted": [
+      "테크니온 이스라엘 공과대학교",
+      "예루살렘 히브리 대학교"
+    ],
+    "testScores": {
+      "type": "Bagrut & Psychometric",
+      "score": "Psychometric 740 · Bagrut 113"
+    },
+    "review": "Chose Tel Aviv University over Technion because living in Tel Aviv let me work part-time at a Series B AI startup from sophomore year.",
+    "likes": 14,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-024",
+    "university": "케이프타운 대학교 (UCT)",
+    "universityEn": "University of Cape Town",
+    "universitySlug": "uct",
+    "major": "Actuarial Science & CS",
+    "year": 2026,
+    "admissionType": "NSC Matric",
+    "status": "등록",
+    "createdAt": "2026-03-09T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_uct_26",
+    "alsoAdmitted": [
+      "비트바테르스란트 대학교 (Wits)",
+      "스텔렌보스 대학교"
+    ],
+    "testScores": {
+      "type": "NSC Matric",
+      "score": "94% Matric Avg · 7 Distinctions"
+    },
+    "review": "University of Cape Town is Africa's highest-ranked university globally with strong international recognition in actuarial science and finance, plus Cape Town campus life.",
+    "likes": 15,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-025",
+    "university": "비트바테르스란트 대학교 (Wits)",
+    "universityEn": "University of the Witwatersrand",
+    "universitySlug": "wits",
+    "major": "Medicine (MBBCh)",
+    "year": 2025,
+    "admissionType": "NSC Matric",
+    "status": "등록",
+    "createdAt": "2026-03-08T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_wits_26",
+    "alsoAdmitted": [
+      "케이프타운 대학교 (UCT)",
+      "스텔렌보스 대학교"
+    ],
+    "testScores": {
+      "type": "NSC Matric",
+      "score": "93% Matric Avg · Wits Clinical"
+    },
+    "review": "Chose Wits over UCT for clinical exposure across Johannesburg's major academic hospitals and staying close to family.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-026",
+    "university": "인도공과대학교 봄베이 (IIT Bombay)",
+    "universityEn": "IIT Bombay",
+    "universitySlug": "iit-bombay",
+    "major": "Computer Science & Engineering",
+    "year": 2026,
+    "admissionType": "JEE Advanced",
+    "status": "등록",
+    "createdAt": "2026-03-07T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_iitbombay_26",
+    "alsoAdmitted": [
+      "인도공과대학교 델리 (IIT Delhi)",
+      "인도공과대학교 마드라스 (IIT Madras)",
+      "인도과학원 (IISc 벵갈루루)"
+    ],
+    "testScores": {
+      "type": "JEE Advanced",
+      "score": "JEE Advanced AIR 42"
+    },
+    "review": "IIT Bombay CSE is the dream for almost every top-50 JEE ranker—Powai campus culture, Mood Indigo, quant/HFT placements (Jane Street, Quadeye), and startup founder network.",
+    "likes": 5,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-027",
+    "university": "인도공과대학교 봄베이 (IIT Bombay)",
+    "universityEn": "IIT Bombay",
+    "universitySlug": "iit-bombay",
+    "major": "Electrical Engineering",
+    "year": 2026,
+    "admissionType": "JEE Advanced",
+    "status": "등록",
+    "createdAt": "2026-03-06T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_iitbombay_26",
+    "alsoAdmitted": [
+      "인도공과대학교 델리 (IIT Delhi)",
+      "인도공과대학교 칸푸르 (IIT Kanpur)"
+    ],
+    "testScores": {
+      "type": "JEE Advanced",
+      "score": "JEE Advanced AIR 310"
+    },
+    "review": "Picked IIT Bombay EE over IIT Delhi EE and IIT Kanpur CSE/EE mainly for Mumbai's finance/tech exposure and flexible minor options.",
+    "likes": 6,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-028",
+    "university": "인도공과대학교 델리 (IIT Delhi)",
+    "universityEn": "IIT Delhi",
+    "universitySlug": "iit-delhi",
+    "major": "Computer Science & Engineering",
+    "year": 2026,
+    "admissionType": "JEE Advanced",
+    "status": "등록",
+    "createdAt": "2026-03-05T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_iitdelhi_26",
+    "alsoAdmitted": [
+      "인도공과대학교 봄베이 (IIT Bombay)",
+      "인도공과대학교 마드라스 (IIT Madras)",
+      "인도공과대학교 칸푸르 (IIT Kanpur)"
+    ],
+    "testScores": {
+      "type": "JEE Advanced",
+      "score": "JEE Advanced AIR 88"
+    },
+    "review": "Chose IIT Delhi CSE because Delhi-NCR is India's biggest startup hub (Zomato, Flipkart founders) and closer to home in North India while offering identical Day 1 placements to IITB.",
+    "likes": 7,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-029",
+    "university": "인도공과대학교 마드라스 (IIT Madras)",
+    "universityEn": "IIT Madras",
+    "universitySlug": "iit-madras",
+    "major": "Computer Science & Engineering",
+    "year": 2026,
+    "admissionType": "JEE Advanced",
+    "status": "등록",
+    "createdAt": "2026-03-04T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_iitmadras_26",
+    "alsoAdmitted": [
+      "인도공과대학교 칸푸르 (IIT Kanpur)",
+      "인도공과대학교 카라그푸르 (IIT KGP)",
+      "인도공과대학교 루르키 (IIT Roorkee)"
+    ],
+    "testScores": {
+      "type": "JEE Advanced",
+      "score": "JEE Advanced AIR 145"
+    },
+    "review": "IIT Madras has ranked #1 NIRF for years running, with the IITM Research Park right on campus and an incredible AI/deep-tech faculty.",
+    "likes": 8,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-030",
+    "university": "인도과학원 (IISc 벵갈루루)",
+    "universityEn": "Indian Institute of Science (IISc)",
+    "universitySlug": "iisc",
+    "major": "B.S. Research (Mathematics & Computing)",
+    "year": 2026,
+    "admissionType": "JEE Advanced / IAT",
+    "status": "등록",
+    "createdAt": "2026-03-03T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_iisc_26",
+    "alsoAdmitted": [
+      "인도공과대학교 봄베이 (IIT Bombay)",
+      "인도공과대학교 마드라스 (IIT Madras)"
+    ],
+    "testScores": {
+      "type": "JEE Advanced / IAT",
+      "score": "JEE Advanced AIR 215"
+    },
+    "review": "Wanted a pure research & AI PhD trajectory rather than standard B.Tech placements—IISc Bengaluru's faculty-to-student ratio and global PhD admits are in a league of their own.",
+    "likes": 9,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-031",
+    "university": "비츠 필라니 (BITS Pilani)",
+    "universityEn": "BITS Pilani",
+    "universitySlug": "bits-pilani",
+    "major": "Computer Science",
+    "year": 2026,
+    "admissionType": "BITSAT",
+    "status": "등록",
+    "createdAt": "2026-03-02T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_bitspilani_26",
+    "alsoAdmitted": [
+      "NIT 티루치라팔리",
+      "NIT 카르나타카 (수라트칼)",
+      "인도공과대학교 구와하티 (IITG)"
+    ],
+    "testScores": {
+      "type": "BITSAT",
+      "score": "BITSAT 342/390 · JEE Main 99.6%"
+    },
+    "review": "Picked BITS Pilani CSE over NIT Trichy CSE and lower-branch IITs: zero-attendance flexibility, Practice School 6-month industry internships, and elite startup alumni.",
+    "likes": 10,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-032",
+    "university": "IIIT 하이데라바드",
+    "universityEn": "IIIT Hyderabad",
+    "universitySlug": "iiit-hyderabad",
+    "major": "Computer Science & Engineering",
+    "year": 2026,
+    "admissionType": "JEE Main / UGEE",
+    "status": "등록",
+    "createdAt": "2026-03-01T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_iiithyderabad_26",
+    "alsoAdmitted": [
+      "비츠 필라니 (BITS Pilani)",
+      "NIT 티루치라팔리",
+      "인도공과대학교 루르키 (IIT Roorkee)"
+    ],
+    "testScores": {
+      "type": "JEE Main / UGEE",
+      "score": "JEE Main 99.92%ile"
+    },
+    "review": "If you're 100% sure about coding, ICPC, and AI research from Semester 1 without wasting a year on chemistry/workshop courses, IIIT Hyderabad CSE beats almost everywhere.",
+    "likes": 11,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-033",
+    "university": "델리 대학교 (DU)",
+    "universityEn": "University of Delhi",
+    "universitySlug": "delhi-univ",
+    "major": "Economics (SRCC / St. Stephen's)",
+    "year": 2026,
+    "admissionType": "CUET UG",
+    "status": "등록",
+    "createdAt": "2026-02-28T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_delhiuniv_26",
+    "alsoAdmitted": [
+      "아쇼카 대학교"
+    ],
+    "testScores": {
+      "type": "CUET UG",
+      "score": "CUET 796/800"
+    },
+    "review": "Admitted to both DU North Campus (SRCC) and Ashoka University. SRCC's ROI, legendary finance/consulting societies, and negligible fees made DU the clear decision.",
+    "likes": 12,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-034",
+    "university": "싱가포르국립대학교 (NUS)",
+    "universityEn": "National University of Singapore",
+    "universitySlug": "nus",
+    "major": "Computer Science",
+    "year": 2026,
+    "admissionType": "A-Levels / IB",
+    "status": "등록",
+    "createdAt": "2026-02-27T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_nus_26",
+    "alsoAdmitted": [
+      "난양공과대학교 (NTU)",
+      "싱가포르 경영대학교 (SMU)",
+      "홍콩대학교 (HKU)"
+    ],
+    "testScores": {
+      "type": "A-Levels / IB",
+      "score": "IB 44/45 · 90 RP"
+    },
+    "review": "Chose NUS School of Computing over NTU and HKU for NOC (NUS Overseas Colleges) Silicon Valley internships and stronger Big Tech/quant recruiting in Singapore.",
+    "likes": 13,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-035",
+    "university": "난양공과대학교 (NTU)",
+    "universityEn": "Nanyang Technological University",
+    "universitySlug": "ntu-sg",
+    "major": "Data Science & AI",
+    "year": 2026,
+    "admissionType": "A-Levels / Scholarship",
+    "status": "등록",
+    "createdAt": "2026-02-26T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_ntusg_26",
+    "alsoAdmitted": [
+      "싱가포르국립대학교 (NUS)",
+      "싱가포르 경영대학교 (SMU)"
+    ],
+    "testScores": {
+      "type": "A-Levels / Scholarship",
+      "score": "IB 43/45 · Nanyang Scholarship"
+    },
+    "specialSkills": [
+      "🏆 Nanyang Scholarship (Full Tuition + Allowance)"
+    ],
+    "review": "NTU awarded me the Nanyang Scholarship (full tuition + living allowance + travel grant), which tipped the scale decisively over unfunded NUS.",
+    "likes": 14,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-036",
+    "university": "홍콩대학교 (HKU)",
+    "universityEn": "University of Hong Kong",
+    "universitySlug": "hku",
+    "major": "Quantitative Finance (QFin)",
+    "year": 2026,
+    "admissionType": "IB / HKDSE",
+    "status": "등록",
+    "createdAt": "2026-02-25T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_hku_26",
+    "alsoAdmitted": [
+      "홍콩과기대학교 (HKUST)",
+      "홍콩중문대학교 (CUHK)"
+    ],
+    "testScores": {
+      "type": "IB / HKDSE",
+      "score": "IB 44/45 · DSE 5**x5"
+    },
+    "review": "HKU QFin's proximity to Central Hong Kong investment banks and strongest international brand made me pick HKU over HKUST QFin and CUHK.",
+    "likes": 15,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-037",
+    "university": "홍콩과기대학교 (HKUST)",
+    "universityEn": "HKUST",
+    "universitySlug": "hkust",
+    "major": "Computer Science & AI",
+    "year": 2026,
+    "admissionType": "IB / International",
+    "status": "등록",
+    "createdAt": "2026-02-24T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_hkust_26",
+    "alsoAdmitted": [
+      "홍콩대학교 (HKU)",
+      "홍콩중문대학교 (CUHK)"
+    ],
+    "testScores": {
+      "type": "IB / International",
+      "score": "IB 43/45 · Full Tuition Award"
+    },
+    "specialSkills": [
+      "🏆 HKUST Full Tuition Entrance Scholarship"
+    ],
+    "review": "HKUST's engineering/CS research ranking, Clear Water Bay campus, and full tuition entrance scholarship won me over from HKU.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-038",
+    "university": "국립타이완대학교",
+    "universityEn": "National Taiwan University",
+    "universitySlug": "ntu-tw",
+    "major": "Electrical Engineering (電機系)",
+    "year": 2026,
+    "admissionType": "GSAT 學測",
+    "status": "등록",
+    "createdAt": "2026-02-23T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_ntutw_26",
+    "alsoAdmitted": [
+      "국립청화대학교 (대만)",
+      "국립양명교통대학교 (대만)"
+    ],
+    "testScores": {
+      "type": "GSAT 學測",
+      "score": "學測 60/60 滿級分"
+    },
+    "review": "台大電機(NTU EE)擁有台灣最強的半導體與AI研究資源，加上台北生活機能與台積電/NVIDIA/Google實習機會，同時錄取清大交大後毫不猶豫選擇台大。",
+    "likes": 5,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-039",
+    "university": "국립양명교통대학교 (대만)",
+    "universityEn": "National Yang Ming Chiao Tung University",
+    "universitySlug": "nycu-tw",
+    "major": "Computer Science (資工系)",
+    "year": 2026,
+    "admissionType": "GSAT 學測",
+    "status": "등록",
+    "createdAt": "2026-02-22T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_nycutw_26",
+    "alsoAdmitted": [
+      "국립청화대학교 (대만)",
+      "국립성공대학교 (대만)"
+    ],
+    "testScores": {
+      "type": "GSAT 學測",
+      "score": "學測 58/60"
+    },
+    "review": "陽明交大(NYCU)緊鄰新竹科學園區，聯發科與台積電產學合作最密切，資工系實務氛圍濃厚，因此在清大與交大間選擇了交大。",
+    "likes": 6,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-040",
+    "university": "연세대학교(서울캠)",
+    "universityEn": "Yonsei University",
+    "universitySlug": "yonsei",
+    "major": "Underwood International College (UIC) / 경영학",
+    "year": 2026,
+    "admissionType": "외국인 특별전형 (Study in Korea)",
+    "status": "등록",
+    "createdAt": "2026-02-21T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_yonsei_26",
+    "alsoAdmitted": [
+      "고려대학교(서울캠)",
+      "성균관대학교",
+      "한양대학교"
+    ],
+    "testScores": {
+      "type": "외국인 특별전형 (Study in Korea)",
+      "score": "TOPIK 6급 · IELTS 7.5 · 高考一本线+"
+    },
+    "review": "同时拿到了延世大学、高丽大学和成均馆大学的外国人本科录取。延世UIC全英文授课体系非常成熟，新村地段方便且对国际学生奖学金友好，最终选择了延世大学！",
+    "likes": 7,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-041",
+    "university": "고려대학교(서울캠)",
+    "universityEn": "Korea University",
+    "universitySlug": "korea",
+    "major": "Media & Communication (미디어학부)",
+    "year": 2026,
+    "admissionType": "외국인 특별전형 (Study in Korea)",
+    "status": "등록",
+    "createdAt": "2026-03-12T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_korea_26",
+    "alsoAdmitted": [
+      "연세대학교(서울캠)",
+      "성균관대학교",
+      "중앙대학교"
+    ],
+    "testScores": {
+      "type": "외국인 특별전형 (Study in Korea)",
+      "score": "TOPIK 6급 · GKS-U Scholar"
+    },
+    "specialSkills": [
+      "🏆 Korea Univ. Global Leader Scholarship"
+    ],
+    "review": "延世和高丽都录取了，高丽大学给的外国人入学全额奖学金(Global Leader)加上安岩校区浓郁的校园氛围和传媒口碑，让我最终选择了高丽大学。",
+    "likes": 8,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-042",
+    "university": "성균관대학교",
+    "universityEn": "Sungkyunkwan University",
+    "universitySlug": "skku",
+    "major": "Global Economics / Computer Science",
+    "year": 2026,
+    "admissionType": "외국인 특별전형 (Study in Korea)",
+    "status": "등록",
+    "createdAt": "2026-03-11T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_skku_26",
+    "alsoAdmitted": [
+      "한양대학교",
+      "경희대학교(서울캠)",
+      "중앙대학교"
+    ],
+    "testScores": {
+      "type": "외국인 특별전형 (Study in Korea)",
+      "score": "TOPIK 6급 · SAT 1450"
+    },
+    "review": "成均馆大学对国际生提供三星背景的理工与商科资源，QS排名高、回国认证度强，而且水原/首尔双校区奖学金比例高，对比汉阳和庆熙后选择了成均馆。",
+    "likes": 9,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-043",
+    "university": "서울대학교",
+    "universityEn": "Seoul National University",
+    "universitySlug": "snu",
+    "major": "Computer Science & Engineering",
+    "year": 2026,
+    "admissionType": "외국인 특별전형 (GKS-U)",
+    "status": "등록",
+    "createdAt": "2026-03-10T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_snu_26",
+    "alsoAdmitted": [
+      "연세대학교(서울캠)",
+      "고려대학교(서울캠)",
+      "KAIST"
+    ],
+    "testScores": {
+      "type": "외국인 특별전형 (GKS-U)",
+      "score": "TOPIK 6급 · EJU / IB 42"
+    },
+    "specialSkills": [
+      "🏆 GKS Korean Government Scholarship"
+    ],
+    "review": "韓国留学でソウル大学・延世大学・高麗大学の3校に合格しました。ソウル大は国立で学費が圧倒的に安く、AI研究室のレベルと世界的な知名度が決め手になりました。",
+    "likes": 10,
+    "comments": []
+  },
+  {
+    "id": "gl-w3-adm-044",
+    "university": "한양대학교",
+    "universityEn": "Hanyang University",
+    "universitySlug": "hanyang",
+    "major": "Software & AI Engineering",
+    "year": 2026,
+    "admissionType": "외국인 특별전형 (Study in Korea)",
+    "status": "등록",
+    "createdAt": "2026-03-09T10:00:00.000Z",
+    "source": "verified",
+    "username": "gl_hanyang_26",
+    "alsoAdmitted": [
+      "경희대학교(서울캠)",
+      "중앙대학교",
+      "건국대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "외국인 특별전형 (Study in Korea)",
+      "score": "TOPIK 5급 · GPA 3.85"
+    },
+    "specialSkills": [
+      "🏆 50% International Tuition Waiver"
+    ],
+    "review": "Chose Hanyang University over Kyung Hee and Chung-Ang for Software Engineering: Wangsimni Seoul campus location, strong practical engineering reputation, and 50% TOPIK scholarship.",
+    "likes": 11,
+    "comments": []
   }
 ]
