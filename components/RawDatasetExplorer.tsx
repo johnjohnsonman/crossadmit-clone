@@ -229,10 +229,17 @@ export default function RawDatasetExplorer() {
   const [scholarshipOnly, setScholarshipOnly] = useState<boolean>(false);
   const [query, setQuery] = useState<string>(searchParams.get("q") || "");
 
+  const submittedIdParam = searchParams.get("submitted");
+  const [submittedId, setSubmittedId] = useState<string | null>(submittedIdParam);
+
   // Sorting & viewing modes
-  const [sortBy, setSortBy] = useState<"rich" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc">("rich");
+  const initialSort =
+    searchParams.get("sort") === "latest" || Boolean(submittedIdParam) ? "latest" : "rich";
+  const [sortBy, setSortBy] = useState<
+    "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc"
+  >(initialSort);
   const [expandAllReviews, setExpandAllReviews] = useState<boolean>(false);
-  const [expandedRowId, setExpandedRowId] = useState<string | null>(null);
+  const [expandedRowId, setExpandedRowId] = useState<string | null>(submittedIdParam);
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_BATCH);
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
   const [copiedUrl, setCopiedUrl] = useState<boolean>(false);
@@ -242,7 +249,10 @@ export default function RawDatasetExplorer() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/livewire")
+    const livewireUrl = submittedIdParam
+      ? `/api/livewire?fresh=1&t=${Date.now()}`
+      : "/api/livewire";
+    fetch(livewireUrl)
       .then((r) => r.json())
       .then((json) => {
         if (!active) return;
@@ -261,7 +271,7 @@ export default function RawDatasetExplorer() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [submittedIdParam]);
 
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 500);
@@ -521,6 +531,18 @@ export default function RawDatasetExplorer() {
       return true;
     });
 
+    if (sortBy === "latest") {
+      return [...list].sort((a, b) => {
+        if (submittedId) {
+          if (a.id === submittedId) return -1;
+          if (b.id === submittedId) return 1;
+        }
+        const tA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const tB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        if (tB !== tA) return tB - tA;
+        return b.year - a.year;
+      });
+    }
     if (sortBy === "year_desc") {
       return [...list].sort((a, b) => b.year - a.year || b.offerCount - a.offerCount);
     }
@@ -556,6 +578,7 @@ export default function RawDatasetExplorer() {
     singleRoleFilter,
     pairChoiceSide,
     sortBy,
+    submittedId,
   ]);
 
   // Show ALL immediately if <= 300 rows; otherwise start at 150 + auto infinite scroll
@@ -1334,6 +1357,43 @@ export default function RawDatasetExplorer() {
           )}
         </div>
 
+        {/* Submitted confirmation banner (clean, no card studio clutter) */}
+        {submittedId && (
+          <div className="px-4 py-3 bg-[#FEF9C3] border-b border-stone-300 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs font-black text-[#111111]">
+              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#18181B] text-[#FDE047] text-[11px]">
+                ✓
+              </span>
+              <span>
+                {lang === "ko"
+                  ? "방금 등록한 입시 기록이 로우 데이터셋 최신순 최상단에 반영되었습니다."
+                  : "Your new admission record is now live at the top of the dataset."}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 text-xs">
+              {(() => {
+                const subRec = records.find((r) => r.id === submittedId);
+                return subRec?.registeredSlug ? (
+                  <Link
+                    href={`/univ/${subRec.registeredSlug}`}
+                    className="rounded-md border border-[#18181B] bg-white hover:bg-stone-100 px-2.5 py-1 font-black text-[#111111]"
+                  >
+                    {subRec.registeredShort} {lang === "ko" ? "라운지 →" : "Lounge →"}
+                  </Link>
+                ) : null;
+              })()}
+              <button
+                type="button"
+                onClick={() => setSubmittedId(null)}
+                className="text-stone-500 hover:text-[#111111] font-black px-1.5 cursor-pointer"
+                aria-label="Dismiss banner"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Status Bar */}
         <div className="px-4 py-2 bg-white border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-stone-500">
           <div className="flex flex-wrap items-center gap-2">
@@ -1362,11 +1422,12 @@ export default function RawDatasetExplorer() {
               value={sortBy}
               onChange={(e) =>
                 setSortBy(
-                  e.target.value as "rich" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc"
+                  e.target.value as "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc"
                 )
               }
               className="rounded border border-stone-300 bg-white px-2 py-0.5 text-[11px] font-black text-stone-700"
             >
+              <option value="latest">{lang === "ko" ? "최신 등록순" : "Latest Submitted"}</option>
               <option value="rich">{t.raw.sortRich}</option>
               <option value="year_desc">{t.raw.sortYearDesc}</option>
               <option value="year_asc">{t.raw.sortYearAsc}</option>
@@ -1461,7 +1522,13 @@ export default function RawDatasetExplorer() {
                         }`}
                       >
                         <td className="py-2.5 px-3 text-right font-mono text-[11px] text-stone-400 align-top tabular">
-                          {idx + 1}
+                          {submittedId && row.id === submittedId ? (
+                            <span className="inline-block rounded bg-[#18181B] text-[#FDE047] px-1.5 py-0.5 text-[10px] font-black">
+                              NEW
+                            </span>
+                          ) : (
+                            idx + 1
+                          )}
                         </td>
                         <td className="py-2.5 px-2.5 font-black tabular text-stone-800 align-top whitespace-nowrap">
                           {row.year}

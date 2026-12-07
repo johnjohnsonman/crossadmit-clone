@@ -147,7 +147,7 @@ export async function POST(request: Request) {
       : [];
 
     const newSubmission: CrossAdmitSubmission = {
-      id: `ca-2027-${Date.now().toString(36)}`,
+      id: `user-ca-${Date.now().toString(36)}`,
       admittedUniversities,
       registeredUniversity,
       admittedSlugs: resolvedSlugs,
@@ -169,7 +169,7 @@ export async function POST(request: Request) {
     // Also mirror into all-admissions.json for the Admissions DB
     const regUni = byName.get(registeredUniversity) || byEn.get(registeredUniversity);
     const newAdmRecord: AdmissionRecord = {
-      id: `adm-${newSubmission.id}`,
+      id: `user-adm-${newSubmission.id.replace(/^user-ca-/, "")}`,
       university: regUni?.name.ko || registeredUniversity,
       universityEn: regUni?.name.en || registeredUniversity,
       universitySlug: regUni?.slug,
@@ -178,8 +178,8 @@ export async function POST(request: Request) {
       admissionType: regUni?.region === "KR" ? "수시/정시" : "Global Admission",
       status: "등록",
       createdAt: newSubmission.createdAt,
-      source: newSubmission.verified ? "verified" : "web",
-      username: "class27_member",
+      source: newSubmission.verified ? "verified" : "user",
+      username: "member_2027",
       alsoAdmitted: admittedUniversities.filter((u: string) => u !== registeredUniversity),
       review: cleanQuote || undefined,
       likes: 1,

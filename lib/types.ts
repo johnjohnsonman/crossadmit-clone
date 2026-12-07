@@ -273,7 +273,7 @@ export interface AdmissionRecord {
   admissionType: string;
   status: "합격" | "등록" | "대기" | "불합격";
   createdAt: Date | string;
-  source: "web" | "generated" | "verified";
+  source: "web" | "generated" | "verified" | "user";
   username?: string;
   alsoAdmitted?: string[];
   waitlistedSchools?: string[];

@@ -176,7 +176,7 @@ function RegisterFlowInner() {
       });
       const json = await res.json();
       if (json.success && json.id) {
-        router.push(`/card/${encodeURIComponent(json.id)}?new=1`);
+        router.push(`/raw?sort=latest&submitted=${encodeURIComponent(json.id)}`);
       } else {
         setErrorMsg(json.error || "저장에 실패했습니다. 다시 시도해 주세요.");
       }
@@ -197,7 +197,7 @@ function RegisterFlowInner() {
           </span>
           <h1 className="text-2xl font-black mt-1">복수합격 선택 기록하기</h1>
           <p className="text-xs font-bold text-[#111111]/80 mt-0.5">
-            약 15초 만에 2027 입시 통계에 기여하고 깔끔한 개인 입시 기록 카드를 받으세요.
+            등록 완료 즉시 로우 데이터셋 최신순 최상단과 대학 VS 통계에 실시간 반영됩니다.
           </p>
         </div>
 
@@ -438,7 +438,7 @@ function RegisterFlowInner() {
           <div>
             <h2 className="text-lg font-black">STEP 3. 후배들을 위한 간단한 선택 사유 (선택사항)</h2>
             <p className="text-xs font-semibold text-stone-600 mt-0.5">
-              기록 완료 즉시 3종 스킨의 &apos;2027 입시 기록 카드&apos;가 생성됩니다.
+              등록 완료 시 로우 데이터셋 최신순 최상단에서 방금 남긴 기록을 바로 확인하실 수 있습니다.
             </p>
           </div>
 
@@ -546,19 +546,11 @@ function RegisterFlowInner() {
               onClick={handleSubmit}
               className="nb-btn bg-[#111111] text-[#FDE047] px-6 py-3 text-sm font-black cursor-pointer"
             >
-              {submitting ? "기록 저장 중..." : "기록 완료 및 입시 기록 카드 보기 →"}
+              {submitting ? "기록 저장 중..." : "기록 완료하고 로우 데이터에서 보기 →"}
             </button>
           </div>
         </section>
       )}
-
-      <div className="text-center text-xs font-bold text-stone-500">
-        이미 저장된 샘플 카드를 먼저 보시려면{" "}
-        <Link href="/card" className="underline text-[#111111]">
-          입시 기록 카드 스튜디오
-        </Link>
-        로 이동하세요.
-      </div>
     </main>
   );
 }

@@ -60,7 +60,7 @@ async function main() {
 
   console.log(`Starting chunked Supabase prod sync: unis=${uCount}, ca=${caCount}, adm=${admCount}`);
 
-  await syncTarget(secret, "universities", uCount, 450);
+  await syncTarget(secret, "universities", uCount, 200);
   await syncTarget(secret, "crossadmit", caCount, 1200);
   await syncTarget(secret, "admissions", admCount, 2000);
 

@@ -57,13 +57,17 @@ const SUPABASE_FAST_TIMEOUT_MS = 1200;
 let liveCaCache: { ts: number; rows: CrossAdmitSubmission[] } | null = null;
 let liveAdmCache: { ts: number; rows: AdmissionRecord[] } | null = null;
 
-async function withFastTimeout<T>(promise: PromiseLike<T>, fallback: T): Promise<T> {
+async function withFastTimeout<T>(
+  promise: PromiseLike<T>,
+  fallback: T,
+  timeoutMs = SUPABASE_FAST_TIMEOUT_MS
+): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     return await Promise.race([
       Promise.resolve(promise),
       new Promise<T>((resolve) => {
-        timer = setTimeout(() => resolve(fallback), SUPABASE_FAST_TIMEOUT_MS);
+        timer = setTimeout(() => resolve(fallback), timeoutMs);
       }),
     ]);
   } finally {
@@ -257,14 +261,16 @@ export async function insertUniversityPostToSupabase(params: {
   }
 }
 
-export async function fetchLiveCrossAdmitsFromSupabase(): Promise<CrossAdmitSubmission[]> {
-  if (liveCaCache && Date.now() - liveCaCache.ts < CACHE_TTL_MS) {
+export async function fetchLiveCrossAdmitsFromSupabase(
+  forceFresh = false
+): Promise<CrossAdmitSubmission[]> {
+  if (!forceFresh && liveCaCache && Date.now() - liveCaCache.ts < CACHE_TTL_MS) {
     return liveCaCache.rows;
   }
   const sb = getSupabaseAdmin();
   if (!sb) return [];
   try {
-    // Pull recent direct/user submissions from Supabase with a 1.2s fast timeout so reads never stall
+    // Pull recent direct/user submissions from Supabase with fast timeout so reads never stall
     const result = await withFastTimeout<{ data: unknown; error: unknown }>(
       sb
         .from("crossadmit_submissions")
@@ -272,7 +278,8 @@ export async function fetchLiveCrossAdmitsFromSupabase(): Promise<CrossAdmitSubm
         .in("source", ["direct", "user"])
         .order("created_at", { ascending: false })
         .limit(120) as unknown as PromiseLike<{ data: unknown; error: unknown }>,
-      { data: null, error: { message: "timeout" } }
+      { data: null, error: { message: "timeout" } },
+      forceFresh ? 4000 : SUPABASE_FAST_TIMEOUT_MS
     );
     if (result.error || !result.data) return liveCaCache?.rows || [];
     const rows = (result.data as Array<{ payload: CrossAdmitSubmission }>)
@@ -285,8 +292,10 @@ export async function fetchLiveCrossAdmitsFromSupabase(): Promise<CrossAdmitSubm
   }
 }
 
-export async function fetchLiveAdmissionsFromSupabase(): Promise<AdmissionRecord[]> {
-  if (liveAdmCache && Date.now() - liveAdmCache.ts < CACHE_TTL_MS) {
+export async function fetchLiveAdmissionsFromSupabase(
+  forceFresh = false
+): Promise<AdmissionRecord[]> {
+  if (!forceFresh && liveAdmCache && Date.now() - liveAdmCache.ts < CACHE_TTL_MS) {
     return liveAdmCache.rows;
   }
   const sb = getSupabaseAdmin();
@@ -299,7 +308,8 @@ export async function fetchLiveAdmissionsFromSupabase(): Promise<AdmissionRecord
         .in("source", ["verified", "user"])
         .order("created_at", { ascending: false })
         .limit(120) as unknown as PromiseLike<{ data: unknown; error: unknown }>,
-      { data: null, error: { message: "timeout" } }
+      { data: null, error: { message: "timeout" } },
+      forceFresh ? 4000 : SUPABASE_FAST_TIMEOUT_MS
     );
     if (result.error || !result.data) return liveAdmCache?.rows || [];
     const rows = (result.data as Array<{ payload: AdmissionRecord }>)

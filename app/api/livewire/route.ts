@@ -253,7 +253,19 @@ function buildUnifiedRecords(
       findUni(s.registeredUniversity, bySlug, byName);
 
     let linkedAdmId: string | undefined;
-    if (s.id.startsWith("legacy-ca-")) {
+    if (s.id.startsWith("user-ca-")) {
+      const candidate = `user-adm-${s.id.slice(8)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
+    } else if (s.id.startsWith("ca-")) {
+      const candidate = `adm-${s.id.slice(3)}`;
+      if (admById.has(candidate)) {
+        linkedAdmId = candidate;
+        consumedAdmIds.add(candidate);
+      }
+    } else if (s.id.startsWith("legacy-ca-")) {
       const candidate = `legacy-adm-${s.id.slice(10)}`;
       if (admById.has(candidate)) {
         linkedAdmId = candidate;
@@ -669,14 +681,14 @@ function selectFeaturedRecords(records: LiveWireRecord[]): LiveWireRecord[] {
   return out;
 }
 
-async function getUnifiedRecordsCached() {
+async function getUnifiedRecordsCached(forceFresh = false) {
   const now = Date.now();
-  if (cachedPayload && now - cachedPayload.at < 60_000) {
+  if (!forceFresh && cachedPayload && now - cachedPayload.at < 60_000) {
     return cachedPayload.data;
   }
   const [liveCa, liveAdm] = await Promise.all([
-    fetchLiveCrossAdmitsFromSupabase(),
-    fetchLiveAdmissionsFromSupabase(),
+    fetchLiveCrossAdmitsFromSupabase(forceFresh),
+    fetchLiveAdmissionsFromSupabase(forceFresh),
   ]);
   const data = buildUnifiedRecords(liveCa, liveAdm);
   cachedPayload = { at: now, data };
@@ -687,6 +699,10 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const mode = searchParams.get("mode") || "full";
+    const forceFresh = searchParams.get("fresh") === "1";
+    const respHeaders = forceFresh
+      ? { "Cache-Control": "no-store, max-age=0" }
+      : CDN_HEADERS;
 
     // Ultra-fast path (<15ms cold, <1ms warm): ticker & featured bypass building all 9,000+ unified rows!
     if (mode === "ticker") {
@@ -766,7 +782,7 @@ export async function GET(request: Request) {
     }
 
     const { records, schoolFacets, regionCounts, admissionTypeFacets, majorFacets, topPairs } =
-      await getUnifiedRecordsCached();
+      await getUnifiedRecordsCached(forceFresh);
 
     const schoolParam = (searchParams.get("school") || "").trim().toLowerCase();
     if (schoolParam) {
@@ -865,7 +881,7 @@ export async function GET(request: Request) {
         topPairs,
         records,
       },
-      { headers: CDN_HEADERS }
+      { headers: respHeaders }
     );
   } catch (err) {
     console.error("[GET /api/livewire]", err);
