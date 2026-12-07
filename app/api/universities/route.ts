@@ -59,6 +59,21 @@ export async function GET(request: Request) {
             members: u.members,
             logoUrl: u.logoUrl,
           }))
+        : mode === "register"
+        ? list.map((u) => ({
+            slug: u.slug,
+            name: u.name,
+            shortName: u.shortName,
+            country: u.country,
+            region: u.region,
+            city: u.city,
+            color: u.color,
+            logoUrl: u.logoUrl,
+            majors: (u.majors || []).map((m) => ({
+              name: m.name,
+              nameEn: m.nameEn,
+            })),
+          }))
         : compact
         ? list.map((u) => ({
             slug: u.slug,

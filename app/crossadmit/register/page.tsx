@@ -42,27 +42,34 @@ function RegisterFlowInner() {
 
   useEffect(() => {
     const load = async () => {
-      const res = await fetch("/api/universities?compact=true");
-      const data = await res.json();
-      if (data.success && Array.isArray(data.universities)) {
-        const list: RegisterUni[] = data.universities;
-        setUniversities(list);
+      try {
+        const res = await fetch("/api/universities?mode=register");
+        const data = await res.json();
+        if (data.success && Array.isArray(data.universities)) {
+          const list: RegisterUni[] = data.universities.map((u: RegisterUni) => ({
+            ...u,
+            majors: Array.isArray(u.majors) ? u.majors : [],
+          }));
+          setUniversities(list);
 
-        const leftParam = searchParams.get("left");
-        const rightParam = searchParams.get("right");
-        if (leftParam && rightParam) {
-          const l = list.find((u) => u.slug === leftParam);
-          const r = list.find((u) => u.slug === rightParam);
-          if (l && r) {
-            setSelectedSlugs([l.slug, r.slug]);
-            setSelectedMajors({
-              [l.slug]: l.majors[0]?.name || "전공",
-              [r.slug]: r.majors[0]?.name || "전공",
-            });
-            setEnrolledSlug(l.slug);
-            setStep(2);
+          const leftParam = searchParams.get("left");
+          const rightParam = searchParams.get("right");
+          if (leftParam && rightParam) {
+            const l = list.find((u) => u.slug === leftParam);
+            const r = list.find((u) => u.slug === rightParam);
+            if (l && r) {
+              setSelectedSlugs([l.slug, r.slug]);
+              setSelectedMajors({
+                [l.slug]: l.majors?.[0]?.name || "전공",
+                [r.slug]: r.majors?.[0]?.name || "전공",
+              });
+              setEnrolledSlug(l.slug);
+              setStep(2);
+            }
           }
         }
+      } catch (err) {
+        console.error("[Register] Load error:", err);
       }
     };
     load();
@@ -108,7 +115,7 @@ function RegisterFlowInner() {
       if (!selectedMajors[u.slug]) {
         setSelectedMajors((prev) => ({
           ...prev,
-          [u.slug]: u.majors[0]?.name || "전공",
+          [u.slug]: u.majors?.[0]?.name || "전공",
         }));
       }
       if (!enrolledSlug) setEnrolledSlug(u.slug);
@@ -142,7 +149,7 @@ function RegisterFlowInner() {
       const admittedUniversities = selectedList.map((u) => u.name.ko);
       const admittedMajors: Record<string, string> = {};
       selectedList.forEach((u) => {
-        admittedMajors[u.name.ko] = selectedMajors[u.slug] || u.majors[0]?.name || "전공";
+        admittedMajors[u.name.ko] = selectedMajors[u.slug] || u.majors?.[0]?.name || "전공";
       });
 
       const res = await fetch("/api/crossadmit", {
@@ -267,7 +274,7 @@ function RegisterFlowInner() {
             <div>
               <h2 className="text-lg font-black">STEP 1. 합격한 대학과 학과를 선택해 주세요 (2~6개)</h2>
               <p className="text-xs font-semibold text-stone-500">
-                전 세계 48개국 410개 수록 대학 중에서 검색해 담을 수 있습니다.
+                전 세계 120개국 {universities.length.toLocaleString() || "1,037"}개 수록 대학 중에서 검색해 담을 수 있습니다.
               </p>
             </div>
             <span className="bg-[#A3E635] border-2 border-[#111111] px-3 py-1 text-xs font-black tabular">
@@ -298,15 +305,18 @@ function RegisterFlowInner() {
                       </button>
                     </div>
                     <select
-                      value={selectedMajors[u.slug] || u.majors[0]?.name || ""}
+                      value={selectedMajors[u.slug] || u.majors?.[0]?.name || "자유전공"}
                       onChange={(e) =>
                         setSelectedMajors((prev) => ({ ...prev, [u.slug]: e.target.value }))
                       }
                       className="border border-[#111111] bg-[#FFFBEB] px-2 py-1 text-xs font-bold"
                     >
-                      {u.majors.map((m) => (
-                        <option key={m.name} value={m.name}>
-                          {lang === "ko" ? m.name : m.nameEn}
+                      {(u.majors && u.majors.length > 0
+                        ? u.majors
+                        : [{ name: "자유전공", nameEn: "Undecided" }]
+                      ).map((m, idx) => (
+                        <option key={`${m.name}-${idx}`} value={m.name}>
+                          {lang === "ko" ? m.name : m.nameEn || m.name}
                         </option>
                       ))}
                     </select>
@@ -334,7 +344,7 @@ function RegisterFlowInner() {
                 onChange={(e) => setRegionFilter(e.target.value)}
                 className="border-[2.5px] border-[#111111] bg-white px-3 py-2 text-xs font-black"
               >
-                <option value="ALL">전 세계 (400+)</option>
+                <option value="ALL">전 세계 ({universities.length.toLocaleString() || "1,037"})</option>
                 <option value="KR">🇰🇷 한국</option>
                 <option value="US">🇺🇸 미국</option>
                 <option value="UK">🇬🇧 영국</option>
@@ -434,7 +444,7 @@ function RegisterFlowInner() {
                   </div>
                   <div className="text-lg font-black mt-2">{pickText(u.name, lang)}</div>
                   <div className="text-xs font-bold text-stone-700 mt-0.5">
-                    {selectedMajors[u.slug] || u.majors[0]?.name}
+                    {selectedMajors[u.slug] || u.majors?.[0]?.name || "자유전공"}
                   </div>
                 </button>
               );
