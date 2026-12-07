@@ -309044,5 +309044,2710 @@
     ],
     "likes": 2,
     "comments": []
+  },
+  {
+    "id": "kr-w2-adm-001",
+    "university": "경희대학교(국제캠)",
+    "universityEn": "Kyung Hee University (Global Campus)",
+    "universitySlug": "khu-global-campus",
+    "major": "소프트웨어융합학과",
+    "year": 2026,
+    "admissionType": "수시 (학종)",
+    "status": "등록",
+    "createdAt": "2026-02-28T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_khuglobalcampus_26",
+    "alsoAdmitted": [
+      "한국외국어대학교",
+      "단국대학교",
+      "아주대학교"
+    ],
+    "testScores": {
+      "type": "수시 (학종)",
+      "score": "내신 2.1등급"
+    },
+    "review": "경희대 국제캠은 이원화 캠퍼스라 서울캠과 본분교 구분이 없고, SW중심대학 지원과 영통 캠퍼스 공대 인프라가 탄탄해서 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-002",
+    "university": "경희대학교(국제캠)",
+    "universityEn": "Kyung Hee University (Global Campus)",
+    "universitySlug": "khu-global-campus",
+    "major": "전자공학과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-24T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_khuglobalcampus_26",
+    "alsoAdmitted": [
+      "인하대학교",
+      "숭실대학교",
+      "세종대학교"
+    ],
+    "testScores": {
+      "type": "정시 (수능)",
+      "score": "수능 백분위 90.4%"
+    },
+    "review": "수원·용인권 삼성전자·반도체 클러스터 접근성이 좋고 경희대 공대 아웃풋이 확실해서 경희대 국제캠 전자공 선택했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-003",
+    "university": "중앙대학교(다빈치캠)",
+    "universityEn": "Chung-Ang University (Da Vinci Campus)",
+    "universitySlug": "cau-davinci",
+    "major": "시스템생명공학과",
+    "year": 2026,
+    "admissionType": "수시 (학종)",
+    "status": "등록",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_caudavinci_26",
+    "alsoAdmitted": [
+      "단국대학교",
+      "광운대학교",
+      "명지대학교"
+    ],
+    "testScores": {
+      "type": "수시 (학종)",
+      "score": "내신 2.4등급"
+    },
+    "review": "중앙대 다빈치캠 생명·바이오 계열 연구실과 서울캠 복수전공 제도를 보고 고민 끝에 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-004",
+    "university": "단국대학교(천안캠)",
+    "universityEn": "Dankook University (Cheonan Campus)",
+    "universitySlug": "dankook-cheonan",
+    "major": "치의예과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-20T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_dankookcheonan_26",
+    "alsoAdmitted": [
+      "원광대학교",
+      "조선대학교"
+    ],
+    "testScores": {
+      "type": "정시 (수능)",
+      "score": "수능 백분위 98.2%"
+    },
+    "review": "단국대 치대는 수도권 접근성과 부속 치과병원 수련 환경이 좋아서 지방 치대들과 비교 후 최종 선택했습니다.",
+    "likes": 5,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-005",
+    "university": "단국대학교(천안캠)",
+    "universityEn": "Dankook University (Cheonan Campus)",
+    "universitySlug": "dankook-cheonan",
+    "major": "약학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-18T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_dankookcheonan_26",
+    "alsoAdmitted": [
+      "충남대학교",
+      "순천향대학교",
+      "충북대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 1.35등급"
+    },
+    "review": "천안 KTX·수도권 전철 통학이 가능하고 단국대 약대 국시 합격률이 안정적이라 등록했습니다.",
+    "likes": 6,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-006",
+    "university": "홍익대학교(세종캠)",
+    "universityEn": "Hongik University (Sejong Campus)",
+    "universitySlug": "hongik-sejong",
+    "major": "게임소프트웨어전공",
+    "year": 2026,
+    "admissionType": "수시 (학종)",
+    "status": "등록",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_hongiksejong_26",
+    "alsoAdmitted": [
+      "상명대학교(천안캠)",
+      "호서대학교",
+      "청주대학교"
+    ],
+    "testScores": {
+      "type": "수시 (학종)",
+      "score": "내신 2.9등급"
+    },
+    "review": "홍익대 세종캠 게임학부는 그래픽·프로그래밍 협업 프로젝트와 게임사 취업 라인이 확실해서 망설임 없이 선택했습니다.",
+    "likes": 7,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-007",
+    "university": "홍익대학교(세종캠)",
+    "universityEn": "Hongik University (Sejong Campus)",
+    "universitySlug": "hongik-sejong",
+    "major": "디자인컨버전스학부",
+    "year": 2026,
+    "admissionType": "수시 (미술우수자)",
+    "status": "등록",
+    "createdAt": "2026-02-15T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_hongiksejong_26",
+    "alsoAdmitted": [
+      "건국대학교 글로컬캠퍼스",
+      "동국대학교 WISE캠퍼스",
+      "상명대학교(천안캠)"
+    ],
+    "testScores": {
+      "type": "수시 (미술우수자)",
+      "score": "내신 2.7등급 · 비실기"
+    },
+    "review": "비실기 미술우수자 전형으로 합격했고 홍대 디자인 커리큘럼과 포트폴리오 퀄리티 보고 세종캠 등록했습니다.",
+    "likes": 8,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-008",
+    "university": "상명대학교(천안캠)",
+    "universityEn": "Sangmyung University (Cheonan Campus)",
+    "universitySlug": "sangmyung-cheonan",
+    "major": "디지털만화영상전공",
+    "year": 2026,
+    "admissionType": "수시 (실기)",
+    "status": "등록",
+    "createdAt": "2026-03-10T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_sangmyungcheonan_26",
+    "alsoAdmitted": [
+      "청강문화산업대학교",
+      "호서대학교",
+      "백석대학교"
+    ],
+    "testScores": {
+      "type": "수시 (실기)",
+      "score": "내신 3.4등급 · 실기 우수"
+    },
+    "review": "상명대 만화·영상 쪽 선배 네트워크와 4년제 학사 커리큘럼이 좋아서 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-009",
+    "university": "명지대학교(자연캠)",
+    "universityEn": "Myongji University (Natural Science Campus)",
+    "universitySlug": "myongji-yongin",
+    "major": "반도체공학과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-03-09T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_myongjiyongin_26",
+    "alsoAdmitted": [
+      "한국공학대학교",
+      "수원대학교",
+      "강남대학교"
+    ],
+    "testScores": {
+      "type": "정시 (수능)",
+      "score": "수능 백분위 82.5%"
+    },
+    "review": "용인 반도체 메가클러스터 바로 옆이라 산학 연계 프로젝트가 많고 공대 기숙사 배정도 수월해서 명지대 자연캠 선택했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-010",
+    "university": "서울예술대학교",
+    "universityEn": "Seoul Institute of the Arts",
+    "universitySlug": "seoularts",
+    "major": "실용음악전공",
+    "year": 2026,
+    "admissionType": "수시 (실기)",
+    "status": "등록",
+    "createdAt": "2026-02-26T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_seoularts_26",
+    "alsoAdmitted": [
+      "동아방송예술대학교",
+      "호원대학교",
+      "경희대학교(국제캠)"
+    ],
+    "testScores": {
+      "type": "수시 (실기)",
+      "score": "실기 98% · 보컬/작곡"
+    },
+    "review": "실용음악 지망생에게 서울예대는 상징성과 동문 프로듀서 네트워크가 압도적이라 4년제 동시합격 포기하고 서울예대 갔습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-011",
+    "university": "서울예술대학교",
+    "universityEn": "Seoul Institute of the Arts",
+    "universitySlug": "seoularts",
+    "major": "방송영상전공",
+    "year": 2026,
+    "admissionType": "정시 (실기)",
+    "status": "등록",
+    "createdAt": "2026-02-23T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_seoularts_26",
+    "alsoAdmitted": [
+      "중앙대학교(다빈치캠)",
+      "동아방송예술대학교",
+      "계원예술대학교"
+    ],
+    "testScores": {
+      "type": "정시 (실기)",
+      "score": "실기+면접 우수"
+    },
+    "review": "현장 장비 지원과 PD·촬영감독 출신 동문 라인이 탄탄해서 방송영상은 무조건 서울예대로 결정했습니다.",
+    "likes": 5,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-012",
+    "university": "동아방송예술대학교",
+    "universityEn": "Dong-Ah Institute of Media and Arts",
+    "universitySlug": "dima",
+    "major": "방송기술계열",
+    "year": 2026,
+    "admissionType": "수시 (실기)",
+    "status": "등록",
+    "createdAt": "2026-03-07T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_dima_26",
+    "alsoAdmitted": [
+      "호원대학교",
+      "백석대학교",
+      "한성대학교"
+    ],
+    "testScores": {
+      "type": "수시 (실기)",
+      "score": "내신 3.8등급 · 실기"
+    },
+    "review": "실제 방송국 수준 스튜디오랑 음향·중계차 실습 장비가 국내 최고 수준이라 동아방송예대 선택했습니다.",
+    "likes": 6,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-013",
+    "university": "호원대학교",
+    "universityEn": "Howon University",
+    "universitySlug": "howon",
+    "major": "실용음악학부",
+    "year": 2026,
+    "admissionType": "수시 (실기)",
+    "status": "등록",
+    "createdAt": "2026-03-06T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_howon_26",
+    "alsoAdmitted": [
+      "동아방송예술대학교",
+      "추계예술대학교",
+      "수원대학교"
+    ],
+    "testScores": {
+      "type": "수시 (실기)",
+      "score": "실기 100% · 기타전공"
+    },
+    "review": "호원대 실음과는 4년제 학위에다 현업 세션·보컬 선배들이 엄청 많아서 실기 합격하자마자 바로 등록했습니다.",
+    "likes": 7,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-014",
+    "university": "청강문화산업대학교",
+    "universityEn": "Chungkang College of Cultural Industries",
+    "universitySlug": "chungkang",
+    "major": "웹툰만화콘텐츠전공",
+    "year": 2026,
+    "admissionType": "수시 (실기)",
+    "status": "등록",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_chungkang_26",
+    "alsoAdmitted": [
+      "상명대학교(천안캠)",
+      "계원예술대학교",
+      "공주대학교"
+    ],
+    "testScores": {
+      "type": "수시 (실기)",
+      "score": "실기 최상위 · 포트폴리오"
+    },
+    "review": "네이버·카카오 웹툰 데뷔 작가 비율이 압도적이고 커리큘럼이 100% 현업 중심이라 4년제 버리고 청강대 등록했습니다.",
+    "likes": 8,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-015",
+    "university": "계원예술대학교",
+    "universityEn": "Kaywon University of Art and Design",
+    "universitySlug": "kaywon",
+    "major": "디지털미디어디자인과",
+    "year": 2026,
+    "admissionType": "수시 (면접/포트폴리오)",
+    "status": "등록",
+    "createdAt": "2026-03-05T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kaywon_26",
+    "alsoAdmitted": [
+      "청강문화산업대학교",
+      "인덕대학교",
+      "신구대학교"
+    ],
+    "testScores": {
+      "type": "수시 (면접/포트폴리오)",
+      "score": "내신 3.5등급"
+    },
+    "review": "의왕 캠퍼스가 수도권 통학권이고 UI/UX·영상·모션그래픽 작업 환경이 좋아서 계원예대 선택했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-016",
+    "university": "인하공업전문대학",
+    "universityEn": "Inha Technical College",
+    "universitySlug": "inhatc",
+    "major": "항공운항과",
+    "year": 2026,
+    "admissionType": "수시 (면접)",
+    "status": "등록",
+    "createdAt": "2026-02-19T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_inhatc_26",
+    "alsoAdmitted": [
+      "한서대학교",
+      "연성대학교",
+      "수원대학교"
+    ],
+    "testScores": {
+      "type": "수시 (면접)",
+      "score": "내신 3.2등급 · 면접 우수"
+    },
+    "review": "대한항공·아시아나 객실승무원 취업 실적에서 인하공전 항공운항과 브랜드가 워낙 확실해서 바로 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-017",
+    "university": "인하공업전문대학",
+    "universityEn": "Inha Technical College",
+    "universitySlug": "inhatc",
+    "major": "기계공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-03-03T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_inhatc_26",
+    "alsoAdmitted": [
+      "동양미래대학교",
+      "대림대학교",
+      "한국공학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.4등급"
+    },
+    "review": "대기업 생산기술·설비 직군 취업률이 4년제 중위권보다 훨씬 높고 2~3년 안에 빠르게 취업하려고 인하공전 선택했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-018",
+    "university": "동양미래대학교",
+    "universityEn": "Dongyang Mirae University",
+    "universitySlug": "dongyang",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-03-01T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_dongyang_26",
+    "alsoAdmitted": [
+      "명지전문대학",
+      "서일대학교",
+      "인덕대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.6등급"
+    },
+    "review": "구로디지털단지 바로 근처라 IT 실습·취업 연계가 좋고 서울권 통학이 편해서 동양미래대 등록했습니다.",
+    "likes": 5,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-019",
+    "university": "한양여자대학교",
+    "universityEn": "Hanyang Women's University",
+    "universitySlug": "hywoman",
+    "major": "치위생과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-28T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_hywoman_26",
+    "alsoAdmitted": [
+      "배화여자대학교",
+      "숭의여자대학교",
+      "명지전문대학"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 2.8등급"
+    },
+    "review": "서울 왕십리 캠퍼스 입지가 좋고 한양여대 보건·디자인 계열 취업률이 안정적이라 최종 등록했습니다.",
+    "likes": 6,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-020",
+    "university": "영진전문대학교",
+    "universityEn": "Yeungjin University",
+    "universitySlug": "yju",
+    "major": "컴퓨터정보계열",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_yju_26",
+    "alsoAdmitted": [
+      "대구대학교",
+      "대구가톨릭대학교",
+      "경일대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.3등급"
+    },
+    "review": "일본 IT 대기업·국내 대기업 주문식 협약반 취업 실적이 워낙 확실해서 지방 4년제 대신 영진전문대 선택했습니다.",
+    "likes": 7,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-021",
+    "university": "영진전문대학교",
+    "universityEn": "Yeungjin University",
+    "universitySlug": "yju",
+    "major": "반도체전자계열",
+    "year": 2026,
+    "admissionType": "수시 (면접)",
+    "status": "등록",
+    "createdAt": "2026-02-27T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_yju_26",
+    "alsoAdmitted": [
+      "대구보건대학교",
+      "동의과학대학교",
+      "계명대학교"
+    ],
+    "testScores": {
+      "type": "수시 (면접)",
+      "score": "내신 3.5등급"
+    },
+    "review": "SK하이닉스·삼성전자 설비엔지니어 취업 선배가 많고 기숙사 지원이 잘 되어 있어 등록했습니다.",
+    "likes": 8,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-022",
+    "university": "농협대학교",
+    "universityEn": "NongHyup University",
+    "universitySlug": "nonghyup-u",
+    "major": "협동조합경영과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-25T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_nonghyupu_26",
+    "alsoAdmitted": [
+      "서울시립대학교",
+      "건국대학교(서울캠)",
+      "동국대학교(서울캠)"
+    ],
+    "testScores": {
+      "type": "정시 (수능)",
+      "score": "수능 백분위 92.8%"
+    },
+    "review": "지역농협·중앙회 취업 안정성과 등록금·기숙사 혜택이 압도적이라 인서울 상위권 대학과 고민 끝에 농협대 선택했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-023",
+    "university": "한국농수산대학교",
+    "universityEn": "Korea National University of Agriculture and Fisheries",
+    "universitySlug": "af-kr",
+    "major": "스마트팜전공",
+    "year": 2026,
+    "admissionType": "수시 (특별전형)",
+    "status": "등록",
+    "createdAt": "2026-03-08T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_afkr_26",
+    "alsoAdmitted": [
+      "전북대학교",
+      "충북대학교",
+      "한경국립대학교"
+    ],
+    "testScores": {
+      "type": "수시 (특별전형)",
+      "score": "내신 2.9등급 · 면접"
+    },
+    "review": "등록금·기숙사·식비 전액 국비 지원에 해외 실습까지 제공되고 영농 창업 지원이 탄탄해서 한농대 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-024",
+    "university": "서울여자간호대학교",
+    "universityEn": "Seoul Women's College of Nursing",
+    "universitySlug": "snjc",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "정시 (수능)",
+    "status": "등록",
+    "createdAt": "2026-02-14T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_snjc_26",
+    "alsoAdmitted": [
+      "삼육보건대학교",
+      "을지대학교",
+      "가천대학교"
+    ],
+    "testScores": {
+      "type": "정시 (수능)",
+      "score": "수능 백분위 86.2%"
+    },
+    "review": "서울 서대문구 위치에 빅5 대학병원 취업률이 꾸준히 높아서 간호 단일 전공 집중하려고 서울여간대 선택했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-025",
+    "university": "삼육보건대학교",
+    "universityEn": "Sahmyook Health University",
+    "universitySlug": "sammyung-h",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-25T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_sammyungh_26",
+    "alsoAdmitted": [
+      "한양여자대학교",
+      "배화여자대학교",
+      "경복대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 2.4등급"
+    },
+    "review": "서울 동대문구 통학 가능하고 삼육서울병원 연계 실습이 강점이라 최종 등록했습니다.",
+    "likes": 5,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-026",
+    "university": "대구보건대학교",
+    "universityEn": "Daegu Health College",
+    "universitySlug": "dhc",
+    "major": "방사선학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-23T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_dhc_26",
+    "alsoAdmitted": [
+      "대구한의대학교",
+      "대구대학교",
+      "김천대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.1등급"
+    },
+    "review": "대구·경북 보건계열 국시 합격률과 대형병원 취업 네트워크가 탄탄해서 대구보건대 등록했습니다.",
+    "likes": 6,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-027",
+    "university": "대전보건대학교",
+    "universityEn": "Daejeon Health University",
+    "universitySlug": "hit-kr",
+    "major": "물리치료학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_hitkr_26",
+    "alsoAdmitted": [
+      "대전대학교",
+      "우송정보대학",
+      "건양대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 2.9등급"
+    },
+    "review": "대전 지역 보건계열 전통이 길고 실습 병원이 다양해서 대전보건대 물리치료학과 선택했습니다.",
+    "likes": 7,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-028",
+    "university": "울산과학대학교",
+    "universityEn": "Ulsan College",
+    "universitySlug": "uc-kr",
+    "major": "반도체전자과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-03-02T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_uckr_26",
+    "alsoAdmitted": [
+      "울산대학교",
+      "동의과학대학교",
+      "경남정보대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.2등급"
+    },
+    "review": "현대중공업·현대차·울산 석유화학단지 대기업 취업 연계가 압도적이라 울산과학대 선택했습니다.",
+    "likes": 8,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-029",
+    "university": "부산가톨릭대학교",
+    "universityEn": "Catholic University of Pusan",
+    "universitySlug": "cup-kr",
+    "major": "임상병리학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_cupkr_26",
+    "alsoAdmitted": [
+      "고신대학교",
+      "동의대학교",
+      "동명대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.0등급"
+    },
+    "review": "부산 지역 보건·의료 특화 4년제라 대학병원 실습과 국시 대비 커리큘럼이 체계적이라 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-030",
+    "university": "동양대학교",
+    "universityEn": "Dongyang University",
+    "universitySlug": "dyu-kr",
+    "major": "철도운전제어학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-20T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_dyukr_26",
+    "alsoAdmitted": [
+      "국립한국교통대학교",
+      "송원대학교",
+      "경일대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.4등급"
+    },
+    "review": "코레일·도시철도 기관사 면허 취득 교육기관이 교내에 있어서 철도 공기업 준비하려고 동양대 선택했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-031",
+    "university": "한세대학교",
+    "universityEn": "Hansei University",
+    "universitySlug": "hansei",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-19T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_hansei_26",
+    "alsoAdmitted": [
+      "성결대학교",
+      "안양대학교",
+      "협성대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 2.6등급"
+    },
+    "review": "경기도 군포 1호선 당정역 도보 통학이 가능하고 간호학과 국시 합격률이 높아서 한세대 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-032",
+    "university": "중부대학교",
+    "universityEn": "Joongbu University",
+    "universitySlug": "joongbu",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-18T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_joongbu_26",
+    "alsoAdmitted": [
+      "대진대학교",
+      "신한대학교",
+      "평택대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "고양 창의캠퍼스가 수도권 통학권이고 장학금 조건이 좋아서 중부대 선택했습니다.",
+    "likes": 5,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-033",
+    "university": "광주대학교",
+    "universityEn": "Gwangju University",
+    "universitySlug": "gwangju-u",
+    "major": "사회복지학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_gwangjuu_26",
+    "alsoAdmitted": [
+      "호남대학교",
+      "송원대학교",
+      "남부대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.9등급"
+    },
+    "review": "광주 시내 접근성이 좋고 장학금 및 기숙사 지원이 넉넉해서 광주대 등록했습니다.",
+    "likes": 6,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-034",
+    "university": "광주여자대학교",
+    "universityEn": "Kwangju Women's University",
+    "universitySlug": "kwu-gj",
+    "major": "항공서비스학과",
+    "year": 2026,
+    "admissionType": "수시 (면접)",
+    "status": "등록",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kwugj_26",
+    "alsoAdmitted": [
+      "호남대학교",
+      "남부대학교",
+      "초당대학교"
+    ],
+    "testScores": {
+      "type": "수시 (면접)",
+      "score": "내신 3.6등급 · 면접"
+    },
+    "review": "호남권 항공서비스 학과 중 승무원 합격 실적이 가장 꾸준히 나와서 광주여대 선택했습니다.",
+    "likes": 7,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-035",
+    "university": "초당대학교",
+    "universityEn": "Chodang University",
+    "universitySlug": "cdu-kr",
+    "major": "항공운항학과",
+    "year": 2026,
+    "admissionType": "수시 (면접)",
+    "status": "등록",
+    "createdAt": "2026-02-15T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_cdukr_26",
+    "alsoAdmitted": [
+      "극동대학교",
+      "경운대학교",
+      "한서대학교"
+    ],
+    "testScores": {
+      "type": "수시 (면접)",
+      "score": "내신 3.3등급"
+    },
+    "review": "무안국제공항 인접 비행교육원 실습 여건이 좋고 조종사 면장 취득 커리큘럼이 체계적이라 초당대 등록했습니다.",
+    "likes": 8,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-036",
+    "university": "한양사이버대학교",
+    "universityEn": "Hanyang Cyber University",
+    "universitySlug": "hycu",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "일반편입/신입",
+    "status": "등록",
+    "createdAt": "2026-02-24T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_hycu_26",
+    "alsoAdmitted": [
+      "경희사이버대학교",
+      "서울사이버대학교",
+      "고려사이버대학교"
+    ],
+    "testScores": {
+      "type": "일반편입/신입",
+      "score": "재직자 전형"
+    },
+    "review": "직장 다니면서 학위와 개발 커리큘럼을 병행하려고 강의 퀄리티와 대학원 연계가 좋은 한양사이버대 선택했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-037",
+    "university": "한국방송통신대학교",
+    "universityEn": "Korea National Open University",
+    "universitySlug": "knou",
+    "major": "컴퓨터과학과",
+    "year": 2026,
+    "admissionType": "신입/편입",
+    "status": "등록",
+    "createdAt": "2026-02-14T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_knou_26",
+    "alsoAdmitted": [
+      "한양사이버대학교",
+      "서울사이버대학교",
+      "경희사이버대학교"
+    ],
+    "testScores": {
+      "type": "신입/편입",
+      "score": "국립 원격대학"
+    },
+    "review": "한 학기 등록금이 30만원대라 가성비가 압도적이고 국립대 학사 학위라 방통대 선택했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-038",
+    "university": "연성대학교",
+    "universityEn": "Yeonsung University",
+    "universitySlug": "yeonsung",
+    "major": "항공서비스과",
+    "year": 2026,
+    "admissionType": "수시 (면접)",
+    "status": "등록",
+    "createdAt": "2026-03-10T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_yeonsung_26",
+    "alsoAdmitted": [
+      "대림대학교",
+      "부천대학교",
+      "신구대학교"
+    ],
+    "testScores": {
+      "type": "수시 (면접)",
+      "score": "내신 3.4등급 · 면접"
+    },
+    "review": "안양역 통학 편하고 항공·호텔 계열 실습실이 최신식이라 연성대 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-039",
+    "university": "신구대학교",
+    "universityEn": "Shingu College",
+    "universitySlug": "shingu",
+    "major": "물리치료학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-03-09T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_shingu_26",
+    "alsoAdmitted": [
+      "동서울대학교",
+      "대림대학교",
+      "유한대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 2.9등급"
+    },
+    "review": "성남 분당권 접근성이 좋고 보건계열 국시 합격률이 안정적이라 신구대 선택했습니다.",
+    "likes": 5,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-040",
+    "university": "장로회신학대학교",
+    "universityEn": "Presbyterian University and Theological Seminary",
+    "universitySlug": "puts",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (면접)",
+    "status": "등록",
+    "createdAt": "2026-03-08T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_puts_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "감리교신학대학교",
+      "서울신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (면접)",
+      "score": "내신 3.1등급"
+    },
+    "review": "광진구 아차산 캠퍼스 분위기랑 장신대 학풍·신대원 진학 트랙이 탄탄해서 최종 등록했습니다.",
+    "likes": 6,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-041",
+    "university": "나사렛대학교",
+    "universityEn": "Korea Nazarene University",
+    "universitySlug": "kornu",
+    "major": "특수교육과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-03-07T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kornu_26",
+    "alsoAdmitted": [
+      "백석대학교",
+      "선문대학교",
+      "남서울대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 2.7등급"
+    },
+    "review": "재활복지·특수교육 특성화 대학으로 임용 합격 실적이 좋아서 나사렛대 선택했습니다.",
+    "likes": 7,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-adm-042",
+    "university": "제주한라대학교",
+    "universityEn": "Cheju Halla University",
+    "universitySlug": "chu-jeju",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-03-06T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_chujeju_26",
+    "alsoAdmitted": [
+      "제주대학교",
+      "제주관광대학교",
+      "제주국제대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 2.8등급"
+    },
+    "review": "제주 한라병원 연계 실습과 4년제 간호학사 과정이 안정적이라 제주한라대 선택했습니다.",
+    "likes": 8,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-001",
+    "university": "강원대학교(삼척캠)",
+    "universityEn": "Kangwon National University (Samcheok Campus)",
+    "universitySlug": "kangwon-samcheok",
+    "major": "소방방재학부",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kangwonsamcheok_26",
+    "alsoAdmitted": [
+      "단국대학교",
+      "한국외국어대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "강원대학교(삼척캠) 소방방재학부 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-002",
+    "university": "예원예술대학교",
+    "universityEn": "Yewon Arts University",
+    "universitySlug": "yewon",
+    "major": "실용음악학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_yewon_26",
+    "alsoAdmitted": [
+      "서울예술대학교",
+      "동아방송예술대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "예원예술대학교 실용음악학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-003",
+    "university": "대구예술대학교",
+    "universityEn": "Daegu Arts University",
+    "universitySlug": "dgau",
+    "major": "웹툰전공",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-18T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_dgau_26",
+    "alsoAdmitted": [
+      "서울예술대학교",
+      "동아방송예술대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "대구예술대학교 웹툰전공 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-004",
+    "university": "한국폴리텍대학",
+    "universityEn": "Korea Polytechnics",
+    "universitySlug": "kopo",
+    "major": "반도체시스템과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-19T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kopo_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "한국폴리텍대학 반도체시스템과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-005",
+    "university": "경희사이버대학교",
+    "universityEn": "Kyung Hee Cyber University",
+    "universitySlug": "khcu",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "신입/편입",
+    "status": "등록",
+    "createdAt": "2026-02-20T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_khcu_26",
+    "alsoAdmitted": [
+      "한양사이버대학교",
+      "서울사이버대학교"
+    ],
+    "testScores": {
+      "type": "신입/편입",
+      "score": "재직자·일반 전형"
+    },
+    "review": "경희사이버대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-006",
+    "university": "서울사이버대학교",
+    "universityEn": "Seoul Cyber University",
+    "universitySlug": "iscu",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "신입/편입",
+    "status": "등록",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_iscu_26",
+    "alsoAdmitted": [
+      "한양사이버대학교",
+      "경희사이버대학교"
+    ],
+    "testScores": {
+      "type": "신입/편입",
+      "score": "재직자·일반 전형"
+    },
+    "review": "서울사이버대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-007",
+    "university": "고려사이버대학교",
+    "universityEn": "Cyber University of Korea",
+    "universitySlug": "cuk-cyber",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "신입/편입",
+    "status": "등록",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_cukcyber_26",
+    "alsoAdmitted": [
+      "한양사이버대학교",
+      "경희사이버대학교"
+    ],
+    "testScores": {
+      "type": "신입/편입",
+      "score": "재직자·일반 전형"
+    },
+    "review": "고려사이버대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-008",
+    "university": "협성대학교",
+    "universityEn": "Hyupsung University",
+    "universitySlug": "uhs",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-23T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_uhs_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "협성대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-009",
+    "university": "평택대학교",
+    "universityEn": "Pyeongtaek University",
+    "universitySlug": "ptu-kr",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-24T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_ptukr_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "평택대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-010",
+    "university": "강서대학교",
+    "universityEn": "Gangseo University",
+    "universitySlug": "gangseo-u",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-25T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_gangseou_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "강서대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-011",
+    "university": "화성의과학대학교",
+    "universityEn": "Hwaseong Medi-Science University",
+    "universitySlug": "hsu-kr",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-26T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_hsukr_26",
+    "alsoAdmitted": [
+      "대구보건대학교",
+      "대전보건대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.1등급"
+    },
+    "review": "화성의과학대학교 간호학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-012",
+    "university": "인천가톨릭대학교",
+    "universityEn": "Incheon Catholic University",
+    "universitySlug": "iccu",
+    "major": "회화과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-15T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_iccu_26",
+    "alsoAdmitted": [
+      "서울예술대학교",
+      "동아방송예술대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "인천가톨릭대학교 회화과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-013",
+    "university": "한국성서대학교",
+    "universityEn": "Korean Bible University",
+    "universitySlug": "bible",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_bible_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "한국성서대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-014",
+    "university": "감리교신학대학교",
+    "universityEn": "Methodist Theological University",
+    "universitySlug": "mtu-kr",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_mtukr_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "감리교신학대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-015",
+    "university": "서울신학대학교",
+    "universityEn": "Seoul Theological University",
+    "universitySlug": "stu-kr",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-18T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_stukr_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "서울신학대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-016",
+    "university": "서울한영대학교",
+    "universityEn": "Seoul Hanyoung University",
+    "universitySlug": "shyu",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-19T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_shyu_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "서울한영대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-017",
+    "university": "아신대학교",
+    "universityEn": "ACTS University",
+    "universitySlug": "acts-kr",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-20T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_actskr_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "아신대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-018",
+    "university": "루터대학교",
+    "universityEn": "Luther University",
+    "universitySlug": "ltu-kr",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_ltukr_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "루터대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-019",
+    "university": "칼빈대학교",
+    "universityEn": "Calvin University (Korea)",
+    "universitySlug": "calvin-kr",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_calvinkr_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "칼빈대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-020",
+    "university": "서울장신대학교",
+    "universityEn": "Seoul Jangsin University",
+    "universitySlug": "sjs",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-23T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_sjs_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "서울장신대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-021",
+    "university": "한라대학교",
+    "universityEn": "Halla University",
+    "universitySlug": "halla",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-24T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_halla_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "한라대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-022",
+    "university": "청운대학교",
+    "universityEn": "Chungwoon University",
+    "universitySlug": "chungwoon",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-25T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_chungwoon_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "청운대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-023",
+    "university": "극동대학교",
+    "universityEn": "Far East University",
+    "universitySlug": "kdu-kr",
+    "major": "항공운항학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-26T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kdukr_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "극동대학교 항공운항학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-024",
+    "university": "중원대학교",
+    "universityEn": "Jungwon University",
+    "universitySlug": "jwu",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-15T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_jwu_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "중원대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-025",
+    "university": "유원대학교",
+    "universityEn": "U1 University",
+    "universitySlug": "u1-kr",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_u1kr_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "유원대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-026",
+    "university": "가톨릭꽃동네대학교",
+    "universityEn": "Catholic Kkottongnae University",
+    "universitySlug": "kkot",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kkot_26",
+    "alsoAdmitted": [
+      "대구보건대학교",
+      "대전보건대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.1등급"
+    },
+    "review": "가톨릭꽃동네대학교 간호학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-027",
+    "university": "금강대학교",
+    "universityEn": "Geumgang University",
+    "universitySlug": "ggu-kr",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-18T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_ggukr_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "금강대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-028",
+    "university": "한국침례신학대학교",
+    "universityEn": "Korea Baptist Theological University",
+    "universitySlug": "kbtus",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-19T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kbtus_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "한국침례신학대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-029",
+    "university": "대전신학대학교",
+    "universityEn": "Daejeon Theological University",
+    "universitySlug": "daejeon-theo",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-20T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_daejeontheo_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "대전신학대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-030",
+    "university": "동명대학교",
+    "universityEn": "Tongmyong University",
+    "universitySlug": "tu-kr",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_tukr_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "동명대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-031",
+    "university": "영산대학교",
+    "universityEn": "Youngsan University",
+    "universitySlug": "ysu-kr",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_ysukr_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "영산대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-032",
+    "university": "경일대학교",
+    "universityEn": "Kyungil University",
+    "universitySlug": "kiu-kr",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-23T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kiukr_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "경일대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-033",
+    "university": "경운대학교",
+    "universityEn": "Kyungwoon University",
+    "universitySlug": "ikw",
+    "major": "항공운항학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-24T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_ikw_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "경운대학교 항공운항학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-034",
+    "university": "김천대학교",
+    "universityEn": "Gimcheon University",
+    "universitySlug": "gimcheon",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-25T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_gimcheon_26",
+    "alsoAdmitted": [
+      "대구보건대학교",
+      "대전보건대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.1등급"
+    },
+    "review": "김천대학교 간호학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-035",
+    "university": "위덕대학교",
+    "universityEn": "Uiduk University",
+    "universitySlug": "uu-kr",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-26T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_uukr_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "위덕대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-036",
+    "university": "대신대학교",
+    "universityEn": "Daeshin University",
+    "universitySlug": "daeshin",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-15T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_daeshin_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "대신대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-037",
+    "university": "부산장신대학교",
+    "universityEn": "Busan Presbyterian University",
+    "universitySlug": "bpu-kr",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_bpukr_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "부산장신대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-038",
+    "university": "창신대학교",
+    "universityEn": "Changshin University",
+    "universitySlug": "cs-kr",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_cskr_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "창신대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-039",
+    "university": "가야대학교",
+    "universityEn": "Kaya University",
+    "universitySlug": "kaya",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-18T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kaya_26",
+    "alsoAdmitted": [
+      "대구보건대학교",
+      "대전보건대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.1등급"
+    },
+    "review": "가야대학교 간호학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-040",
+    "university": "남부대학교",
+    "universityEn": "Nambu University",
+    "universitySlug": "nambu",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-19T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_nambu_26",
+    "alsoAdmitted": [
+      "대구보건대학교",
+      "대전보건대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.1등급"
+    },
+    "review": "남부대학교 간호학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-041",
+    "university": "송원대학교",
+    "universityEn": "Songwon University",
+    "universitySlug": "songwon",
+    "major": "철도운전경영학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-20T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_songwon_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "송원대학교 철도운전경영학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-042",
+    "university": "예수대학교",
+    "universityEn": "Jesus University",
+    "universitySlug": "jesus-u",
+    "major": "간호학부",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_jesusu_26",
+    "alsoAdmitted": [
+      "대구보건대학교",
+      "대전보건대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.1등급"
+    },
+    "review": "예수대학교 간호학부 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-043",
+    "university": "한일장신대학교",
+    "universityEn": "Hanil University",
+    "universitySlug": "hanil",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_hanil_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "한일장신대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-044",
+    "university": "세한대학교",
+    "universityEn": "Sehan University",
+    "universitySlug": "sehan",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-23T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_sehan_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "세한대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-045",
+    "university": "목포가톨릭대학교",
+    "universityEn": "Mokpo Catholic University",
+    "universitySlug": "mcu-kr",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-24T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_mcukr_26",
+    "alsoAdmitted": [
+      "대구보건대학교",
+      "대전보건대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.1등급"
+    },
+    "review": "목포가톨릭대학교 간호학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-046",
+    "university": "광주가톨릭대학교",
+    "universityEn": "Gwangju Catholic University",
+    "universitySlug": "kjcatholic",
+    "major": "신학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-25T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kjcatholic_26",
+    "alsoAdmitted": [
+      "총신대학교",
+      "장로회신학대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "광주가톨릭대학교 신학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-047",
+    "university": "제주국제대학교",
+    "universityEn": "Jeju International University",
+    "universitySlug": "jeju-intl",
+    "major": "컴퓨터공학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-26T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_jejuintl_26",
+    "alsoAdmitted": [
+      "한남대학교",
+      "대전대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "제주국제대학교 컴퓨터공학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-048",
+    "university": "명지전문대학",
+    "universityEn": "Myongji College",
+    "universitySlug": "mjc",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-15T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_mjc_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "명지전문대학 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-049",
+    "university": "배화여자대학교",
+    "universityEn": "Baewha Women's University",
+    "universitySlug": "baewha",
+    "major": "유아교육과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_baewha_26",
+    "alsoAdmitted": [
+      "한양여자대학교",
+      "숭의여자대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "배화여자대학교 유아교육과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-050",
+    "university": "숭의여자대학교",
+    "universityEn": "Soongeui Women's College",
+    "universitySlug": "sewc",
+    "major": "유아교육과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_sewc_26",
+    "alsoAdmitted": [
+      "한양여자대학교",
+      "배화여자대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "숭의여자대학교 유아교육과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-051",
+    "university": "서일대학교",
+    "universityEn": "Seoil University",
+    "universitySlug": "seoil",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-18T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_seoil_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "서일대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-052",
+    "university": "인덕대학교",
+    "universityEn": "Induk University",
+    "universitySlug": "induk",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-19T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_induk_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "인덕대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-053",
+    "university": "대림대학교",
+    "universityEn": "Daelim University",
+    "universitySlug": "daelim",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-20T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_daelim_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "대림대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-054",
+    "university": "부천대학교",
+    "universityEn": "Bucheon University",
+    "universitySlug": "bc-kr",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_bckr_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "부천대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-055",
+    "university": "유한대학교",
+    "universityEn": "Yuhan University",
+    "universitySlug": "yuhan",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_yuhan_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "유한대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-056",
+    "university": "동서울대학교",
+    "universityEn": "Dong Seoul University",
+    "universitySlug": "du-kr",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-23T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_dukr_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "동서울대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-057",
+    "university": "경복대학교",
+    "universityEn": "Kyungbok University",
+    "universitySlug": "kbu-namyangju",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-24T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kbunamyangju_26",
+    "alsoAdmitted": [
+      "대구보건대학교",
+      "대전보건대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.1등급"
+    },
+    "review": "경복대학교 간호학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-058",
+    "university": "수원과학대학교",
+    "universityEn": "Suwon Science College",
+    "universitySlug": "ssc",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-25T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_ssc_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "수원과학대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-059",
+    "university": "오산대학교",
+    "universityEn": "Osan University",
+    "universitySlug": "osan-u",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-26T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_osanu_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "오산대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-060",
+    "university": "경민대학교",
+    "universityEn": "Kyungmin University",
+    "universitySlug": "kyungmin",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-15T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kyungmin_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "경민대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-061",
+    "university": "용인예술과학대학교",
+    "universityEn": "Yong-In Arts & Science University",
+    "universitySlug": "ysc-kr",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_ysckr_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "용인예술과학대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-062",
+    "university": "재능대학교",
+    "universityEn": "JEI University",
+    "universitySlug": "jeiu",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_jeiu_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "재능대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-063",
+    "university": "경인여자대학교",
+    "universityEn": "Kyung-in Women's University",
+    "universitySlug": "kiwu",
+    "major": "유아교육과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-18T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kiwu_26",
+    "alsoAdmitted": [
+      "한양여자대학교",
+      "배화여자대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "경인여자대학교 유아교육과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-064",
+    "university": "백석문화대학교",
+    "universityEn": "Baekseok Culture University",
+    "universitySlug": "bscu",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-19T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_bscu_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "백석문화대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-065",
+    "university": "우송정보대학",
+    "universityEn": "Woosong College",
+    "universitySlug": "wsi-kr",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-20T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_wsikr_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "우송정보대학 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-066",
+    "university": "동의과학대학교",
+    "universityEn": "Dong-Eui Institute of Technology",
+    "universitySlug": "dit-kr",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_ditkr_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "동의과학대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 3,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-067",
+    "university": "경남정보대학교",
+    "universityEn": "Kyungnam College of Information & Technology",
+    "universitySlug": "kit-kr",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_kitkr_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "경남정보대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 4,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-068",
+    "university": "광주보건대학교",
+    "universityEn": "Gwangju Health University",
+    "universitySlug": "ghu-kr",
+    "major": "간호학과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-23T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_ghukr_26",
+    "alsoAdmitted": [
+      "대구보건대학교",
+      "대전보건대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.1등급"
+    },
+    "review": "광주보건대학교 간호학과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 1,
+    "comments": []
+  },
+  {
+    "id": "kr-w2-cov-069",
+    "university": "제주관광대학교",
+    "universityEn": "Jeju Tourism University",
+    "universitySlug": "jtu-jeju",
+    "major": "컴퓨터소프트웨어과",
+    "year": 2026,
+    "admissionType": "수시 (교과)",
+    "status": "등록",
+    "createdAt": "2026-02-24T09:00:00.000Z",
+    "source": "verified",
+    "username": "kr_jtujeju_26",
+    "alsoAdmitted": [
+      "인하공업전문대학",
+      "동양미래대학교"
+    ],
+    "testScores": {
+      "type": "수시 (교과)",
+      "score": "내신 3.7등급"
+    },
+    "review": "제주관광대학교 컴퓨터소프트웨어과 합격 후 통학 거리·장학금·학과 실무 커리큘럼을 비교해 최종 등록했습니다.",
+    "likes": 2,
+    "comments": []
   }
 ]

@@ -9,11 +9,11 @@ import { AppProvider } from "@/components/AppContext";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.crossadmit.com"),
   title: {
-    default: "CrossAdmit | 전 세계 120개국 1,037개 대학 동시합격 선호도(Cross-Admit) · 랭킹 · 합격 DB",
+    default: "CrossAdmit | 전 세계 120개국 1,142개 대학 동시합격 선호도(Cross-Admit) · 랭킹 · 합격 DB",
     template: "%s | CrossAdmit",
   },
   description:
-    "두 대학에 동시 합격했을 때 학생들이 실제로 어느 대학에 등록하는지(Cross-Admit Revealed Preference)를 확인하세요. 전 세계 120개국 1,037개 대학(한국 147·일본 130·중국 118·미국 171개교 등) 비교, 글로벌 선호도 랭킹, 실제 합격 DB, 대학별 라운지를 제공합니다.",
+    "두 대학에 동시 합격했을 때 학생들이 실제로 어느 대학에 등록하는지(Cross-Admit Revealed Preference)를 확인하세요. 전 세계 120개국 1,142개 대학(한국 252·일본 130·중국 118·미국 171개교 등) 비교, 글로벌 선호도 랭킹, 실제 합격 DB, 대학별 라운지를 제공합니다.",
   alternates: {
     canonical: "https://www.crossadmit.com",
     languages: {
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     siteName: "CrossAdmit Global DB",
     title: "CrossAdmit | Global Revealed Preference University Rankings & Admissions DB",
     description:
-      "Compare real Cross-Admit enrollment preference across 1,037 global universities in 120 countries — where dual-admitted students actually enroll.",
+      "Compare real Cross-Admit enrollment preference across 1,142 global universities in 120 countries — where dual-admitted students actually enroll.",
     images: [{ url: "/api/og/card", width: 1200, height: 630, alt: "CrossAdmit Global DB" }],
   },
   robots: {

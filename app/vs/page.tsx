@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "대학 비교 (VS) | CrossAdmit",
     description:
-      "전 세계 1,037개 대학 동시합격자들의 실제 최종 선택 비율을 자유롭게 비교하세요.",
+      "전 세계 1,142개 대학 동시합격자들의 실제 최종 선택 비율을 자유롭게 비교하세요.",
     url: "https://www.crossadmit.com/vs",
     siteName: "CrossAdmit",
     type: "website",

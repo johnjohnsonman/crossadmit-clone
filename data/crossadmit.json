@@ -62682,5 +62682,1640 @@
     },
     "review": "$160,000 Grant I'm a chef, currently running a food-based social enterprise around racial justice. I want to work at a progressive food business after I graduate, so Berkeley was my dream school.$140,000 Grant$40,000 Grant",
     "admissionType": "Round 2"
+  },
+  {
+    "id": "kr-w2-ca-001",
+    "admittedUniversities": [
+      "경희대학교(국제캠)",
+      "한국외국어대학교",
+      "단국대학교",
+      "아주대학교"
+    ],
+    "admittedSlugs": [
+      "khu-global-campus",
+      "hufs",
+      "dankook",
+      "ajou"
+    ],
+    "registeredUniversity": "경희대학교(국제캠)",
+    "registeredSlug": "khu-global-campus",
+    "registeredMajor": "소프트웨어융합학과",
+    "admittedMajors": {
+      "경희대학교(국제캠)": "소프트웨어융합학과",
+      "한국외국어대학교": "소프트웨어융합학과",
+      "단국대학교": "소프트웨어융합학과",
+      "아주대학교": "소프트웨어융합학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "경희대 국제캠은 이원화 캠퍼스라 서울캠과 본분교 구분이 없고, SW중심대학 지원과 영통 캠퍼스 공대 인프라가 탄탄해서 최종 등록했습니다.",
+    "review": "경희대 국제캠은 이원화 캠퍼스라 서울캠과 본분교 구분이 없고, SW중심대학 지원과 영통 캠퍼스 공대 인프라가 탄탄해서 최종 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-28T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.1등급"
+    },
+    "admissionType": "수시 (학종)"
+  },
+  {
+    "id": "kr-w2-ca-002",
+    "admittedUniversities": [
+      "경희대학교(국제캠)",
+      "인하대학교",
+      "숭실대학교",
+      "세종대학교"
+    ],
+    "admittedSlugs": [
+      "khu-global-campus",
+      "inha",
+      "soongsil",
+      "sejong"
+    ],
+    "registeredUniversity": "경희대학교(국제캠)",
+    "registeredSlug": "khu-global-campus",
+    "registeredMajor": "전자공학과",
+    "admittedMajors": {
+      "경희대학교(국제캠)": "전자공학과",
+      "인하대학교": "전자공학과",
+      "숭실대학교": "전자공학과",
+      "세종대학교": "전자공학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "수원·용인권 삼성전자·반도체 클러스터 접근성이 좋고 경희대 공대 아웃풋이 확실해서 경희대 국제캠 전자공 선택했습니다.",
+    "review": "수원·용인권 삼성전자·반도체 클러스터 접근성이 좋고 경희대 공대 아웃풋이 확실해서 경희대 국제캠 전자공 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-24T09:00:00.000Z",
+    "specs": {
+      "testScore": "수능 백분위 90.4%"
+    },
+    "admissionType": "정시 (수능)"
+  },
+  {
+    "id": "kr-w2-ca-003",
+    "admittedUniversities": [
+      "중앙대학교(다빈치캠)",
+      "단국대학교",
+      "광운대학교",
+      "명지대학교"
+    ],
+    "admittedSlugs": [
+      "cau-davinci",
+      "dankook",
+      "kwangwoon",
+      "myongji"
+    ],
+    "registeredUniversity": "중앙대학교(다빈치캠)",
+    "registeredSlug": "cau-davinci",
+    "registeredMajor": "시스템생명공학과",
+    "admittedMajors": {
+      "중앙대학교(다빈치캠)": "시스템생명공학과",
+      "단국대학교": "시스템생명공학과",
+      "광운대학교": "시스템생명공학과",
+      "명지대학교": "시스템생명공학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "중앙대 다빈치캠 생명·바이오 계열 연구실과 서울캠 복수전공 제도를 보고 고민 끝에 등록했습니다.",
+    "review": "중앙대 다빈치캠 생명·바이오 계열 연구실과 서울캠 복수전공 제도를 보고 고민 끝에 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.4등급"
+    },
+    "admissionType": "수시 (학종)"
+  },
+  {
+    "id": "kr-w2-ca-004",
+    "admittedUniversities": [
+      "단국대학교(천안캠)",
+      "원광대학교",
+      "조선대학교"
+    ],
+    "admittedSlugs": [
+      "dankook-cheonan",
+      "wku",
+      "chosun"
+    ],
+    "registeredUniversity": "단국대학교(천안캠)",
+    "registeredSlug": "dankook-cheonan",
+    "registeredMajor": "치의예과",
+    "admittedMajors": {
+      "단국대학교(천안캠)": "치의예과",
+      "원광대학교": "치의예과",
+      "조선대학교": "치의예과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "단국대 치대는 수도권 접근성과 부속 치과병원 수련 환경이 좋아서 지방 치대들과 비교 후 최종 선택했습니다.",
+    "review": "단국대 치대는 수도권 접근성과 부속 치과병원 수련 환경이 좋아서 지방 치대들과 비교 후 최종 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-20T09:00:00.000Z",
+    "specs": {
+      "testScore": "수능 백분위 98.2%"
+    },
+    "admissionType": "정시 (수능)"
+  },
+  {
+    "id": "kr-w2-ca-005",
+    "admittedUniversities": [
+      "단국대학교(천안캠)",
+      "충남대학교",
+      "순천향대학교",
+      "충북대학교"
+    ],
+    "admittedSlugs": [
+      "dankook-cheonan",
+      "cnu-daejeon",
+      "sch",
+      "cbnu"
+    ],
+    "registeredUniversity": "단국대학교(천안캠)",
+    "registeredSlug": "dankook-cheonan",
+    "registeredMajor": "약학과",
+    "admittedMajors": {
+      "단국대학교(천안캠)": "약학과",
+      "충남대학교": "약학과",
+      "순천향대학교": "약학과",
+      "충북대학교": "약학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "천안 KTX·수도권 전철 통학이 가능하고 단국대 약대 국시 합격률이 안정적이라 등록했습니다.",
+    "review": "천안 KTX·수도권 전철 통학이 가능하고 단국대 약대 국시 합격률이 안정적이라 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-18T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 1.35등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-006",
+    "admittedUniversities": [
+      "홍익대학교(세종캠)",
+      "상명대학교(천안캠)",
+      "호서대학교",
+      "청주대학교"
+    ],
+    "admittedSlugs": [
+      "hongik-sejong",
+      "sangmyung-cheonan",
+      "hoseo",
+      "cju-kr"
+    ],
+    "registeredUniversity": "홍익대학교(세종캠)",
+    "registeredSlug": "hongik-sejong",
+    "registeredMajor": "게임소프트웨어전공",
+    "admittedMajors": {
+      "홍익대학교(세종캠)": "게임소프트웨어전공",
+      "상명대학교(천안캠)": "게임소프트웨어전공",
+      "호서대학교": "게임소프트웨어전공",
+      "청주대학교": "게임소프트웨어전공"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "홍익대 세종캠 게임학부는 그래픽·프로그래밍 협업 프로젝트와 게임사 취업 라인이 확실해서 망설임 없이 선택했습니다.",
+    "review": "홍익대 세종캠 게임학부는 그래픽·프로그래밍 협업 프로젝트와 게임사 취업 라인이 확실해서 망설임 없이 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.9등급"
+    },
+    "admissionType": "수시 (학종)"
+  },
+  {
+    "id": "kr-w2-ca-007",
+    "admittedUniversities": [
+      "홍익대학교(세종캠)",
+      "건국대학교 글로컬캠퍼스",
+      "동국대학교 WISE캠퍼스",
+      "상명대학교(천안캠)"
+    ],
+    "admittedSlugs": [
+      "hongik-sejong",
+      "konkuk-glocal",
+      "dongguk-wise",
+      "sangmyung-cheonan"
+    ],
+    "registeredUniversity": "홍익대학교(세종캠)",
+    "registeredSlug": "hongik-sejong",
+    "registeredMajor": "디자인컨버전스학부",
+    "admittedMajors": {
+      "홍익대학교(세종캠)": "디자인컨버전스학부",
+      "건국대학교 글로컬캠퍼스": "디자인컨버전스학부",
+      "동국대학교 WISE캠퍼스": "디자인컨버전스학부",
+      "상명대학교(천안캠)": "디자인컨버전스학부"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "비실기 미술우수자 전형으로 합격했고 홍대 디자인 커리큘럼과 포트폴리오 퀄리티 보고 세종캠 등록했습니다.",
+    "review": "비실기 미술우수자 전형으로 합격했고 홍대 디자인 커리큘럼과 포트폴리오 퀄리티 보고 세종캠 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-15T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.7등급 · 비실기"
+    },
+    "admissionType": "수시 (미술우수자)"
+  },
+  {
+    "id": "kr-w2-ca-008",
+    "admittedUniversities": [
+      "상명대학교(천안캠)",
+      "청강문화산업대학교",
+      "호서대학교",
+      "백석대학교"
+    ],
+    "admittedSlugs": [
+      "sangmyung-cheonan",
+      "chungkang",
+      "hoseo",
+      "baekseok"
+    ],
+    "registeredUniversity": "상명대학교(천안캠)",
+    "registeredSlug": "sangmyung-cheonan",
+    "registeredMajor": "디지털만화영상전공",
+    "admittedMajors": {
+      "상명대학교(천안캠)": "디지털만화영상전공",
+      "청강문화산업대학교": "디지털만화영상전공",
+      "호서대학교": "디지털만화영상전공",
+      "백석대학교": "디지털만화영상전공"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "상명대 만화·영상 쪽 선배 네트워크와 4년제 학사 커리큘럼이 좋아서 최종 등록했습니다.",
+    "review": "상명대 만화·영상 쪽 선배 네트워크와 4년제 학사 커리큘럼이 좋아서 최종 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-10T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.4등급 · 실기 우수"
+    },
+    "admissionType": "수시 (실기)"
+  },
+  {
+    "id": "kr-w2-ca-009",
+    "admittedUniversities": [
+      "명지대학교(자연캠)",
+      "한국공학대학교",
+      "수원대학교",
+      "강남대학교"
+    ],
+    "admittedSlugs": [
+      "myongji-yongin",
+      "tukorea",
+      "suwon-u",
+      "kangnam-u"
+    ],
+    "registeredUniversity": "명지대학교(자연캠)",
+    "registeredSlug": "myongji-yongin",
+    "registeredMajor": "반도체공학과",
+    "admittedMajors": {
+      "명지대학교(자연캠)": "반도체공학과",
+      "한국공학대학교": "반도체공학과",
+      "수원대학교": "반도체공학과",
+      "강남대학교": "반도체공학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "용인 반도체 메가클러스터 바로 옆이라 산학 연계 프로젝트가 많고 공대 기숙사 배정도 수월해서 명지대 자연캠 선택했습니다.",
+    "review": "용인 반도체 메가클러스터 바로 옆이라 산학 연계 프로젝트가 많고 공대 기숙사 배정도 수월해서 명지대 자연캠 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-09T09:00:00.000Z",
+    "specs": {
+      "testScore": "수능 백분위 82.5%"
+    },
+    "admissionType": "정시 (수능)"
+  },
+  {
+    "id": "kr-w2-ca-010",
+    "admittedUniversities": [
+      "서울예술대학교",
+      "동아방송예술대학교",
+      "호원대학교",
+      "경희대학교(국제캠)"
+    ],
+    "admittedSlugs": [
+      "seoularts",
+      "dima",
+      "howon",
+      "khu-global-campus"
+    ],
+    "registeredUniversity": "서울예술대학교",
+    "registeredSlug": "seoularts",
+    "registeredMajor": "실용음악전공",
+    "admittedMajors": {
+      "서울예술대학교": "실용음악전공",
+      "동아방송예술대학교": "실용음악전공",
+      "호원대학교": "실용음악전공",
+      "경희대학교(국제캠)": "실용음악전공"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "실용음악 지망생에게 서울예대는 상징성과 동문 프로듀서 네트워크가 압도적이라 4년제 동시합격 포기하고 서울예대 갔습니다.",
+    "review": "실용음악 지망생에게 서울예대는 상징성과 동문 프로듀서 네트워크가 압도적이라 4년제 동시합격 포기하고 서울예대 갔습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-26T09:00:00.000Z",
+    "specs": {
+      "testScore": "실기 98% · 보컬/작곡"
+    },
+    "admissionType": "수시 (실기)"
+  },
+  {
+    "id": "kr-w2-ca-011",
+    "admittedUniversities": [
+      "서울예술대학교",
+      "중앙대학교(다빈치캠)",
+      "동아방송예술대학교",
+      "계원예술대학교"
+    ],
+    "admittedSlugs": [
+      "seoularts",
+      "cau-davinci",
+      "dima",
+      "kaywon"
+    ],
+    "registeredUniversity": "서울예술대학교",
+    "registeredSlug": "seoularts",
+    "registeredMajor": "방송영상전공",
+    "admittedMajors": {
+      "서울예술대학교": "방송영상전공",
+      "중앙대학교(다빈치캠)": "방송영상전공",
+      "동아방송예술대학교": "방송영상전공",
+      "계원예술대학교": "방송영상전공"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "현장 장비 지원과 PD·촬영감독 출신 동문 라인이 탄탄해서 방송영상은 무조건 서울예대로 결정했습니다.",
+    "review": "현장 장비 지원과 PD·촬영감독 출신 동문 라인이 탄탄해서 방송영상은 무조건 서울예대로 결정했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-23T09:00:00.000Z",
+    "specs": {
+      "testScore": "실기+면접 우수"
+    },
+    "admissionType": "정시 (실기)"
+  },
+  {
+    "id": "kr-w2-ca-012",
+    "admittedUniversities": [
+      "동아방송예술대학교",
+      "호원대학교",
+      "백석대학교",
+      "한성대학교"
+    ],
+    "admittedSlugs": [
+      "dima",
+      "howon",
+      "baekseok",
+      "hansung"
+    ],
+    "registeredUniversity": "동아방송예술대학교",
+    "registeredSlug": "dima",
+    "registeredMajor": "방송기술계열",
+    "admittedMajors": {
+      "동아방송예술대학교": "방송기술계열",
+      "호원대학교": "방송기술계열",
+      "백석대학교": "방송기술계열",
+      "한성대학교": "방송기술계열"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "실제 방송국 수준 스튜디오랑 음향·중계차 실습 장비가 국내 최고 수준이라 동아방송예대 선택했습니다.",
+    "review": "실제 방송국 수준 스튜디오랑 음향·중계차 실습 장비가 국내 최고 수준이라 동아방송예대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-07T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.8등급 · 실기"
+    },
+    "admissionType": "수시 (실기)"
+  },
+  {
+    "id": "kr-w2-ca-013",
+    "admittedUniversities": [
+      "호원대학교",
+      "동아방송예술대학교",
+      "추계예술대학교",
+      "수원대학교"
+    ],
+    "admittedSlugs": [
+      "howon",
+      "dima",
+      "chugye",
+      "suwon-u"
+    ],
+    "registeredUniversity": "호원대학교",
+    "registeredSlug": "howon",
+    "registeredMajor": "실용음악학부",
+    "admittedMajors": {
+      "호원대학교": "실용음악학부",
+      "동아방송예술대학교": "실용음악학부",
+      "추계예술대학교": "실용음악학부",
+      "수원대학교": "실용음악학부"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "호원대 실음과는 4년제 학위에다 현업 세션·보컬 선배들이 엄청 많아서 실기 합격하자마자 바로 등록했습니다.",
+    "review": "호원대 실음과는 4년제 학위에다 현업 세션·보컬 선배들이 엄청 많아서 실기 합격하자마자 바로 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-06T09:00:00.000Z",
+    "specs": {
+      "testScore": "실기 100% · 기타전공"
+    },
+    "admissionType": "수시 (실기)"
+  },
+  {
+    "id": "kr-w2-ca-014",
+    "admittedUniversities": [
+      "청강문화산업대학교",
+      "상명대학교(천안캠)",
+      "계원예술대학교",
+      "공주대학교"
+    ],
+    "admittedSlugs": [
+      "chungkang",
+      "sangmyung-cheonan",
+      "kaywon",
+      "kongju"
+    ],
+    "registeredUniversity": "청강문화산업대학교",
+    "registeredSlug": "chungkang",
+    "registeredMajor": "웹툰만화콘텐츠전공",
+    "admittedMajors": {
+      "청강문화산업대학교": "웹툰만화콘텐츠전공",
+      "상명대학교(천안캠)": "웹툰만화콘텐츠전공",
+      "계원예술대학교": "웹툰만화콘텐츠전공",
+      "공주대학교": "웹툰만화콘텐츠전공"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "네이버·카카오 웹툰 데뷔 작가 비율이 압도적이고 커리큘럼이 100% 현업 중심이라 4년제 버리고 청강대 등록했습니다.",
+    "review": "네이버·카카오 웹툰 데뷔 작가 비율이 압도적이고 커리큘럼이 100% 현업 중심이라 4년제 버리고 청강대 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "specs": {
+      "testScore": "실기 최상위 · 포트폴리오"
+    },
+    "admissionType": "수시 (실기)"
+  },
+  {
+    "id": "kr-w2-ca-015",
+    "admittedUniversities": [
+      "계원예술대학교",
+      "청강문화산업대학교",
+      "인덕대학교",
+      "신구대학교"
+    ],
+    "admittedSlugs": [
+      "kaywon",
+      "chungkang",
+      "induk",
+      "shingu"
+    ],
+    "registeredUniversity": "계원예술대학교",
+    "registeredSlug": "kaywon",
+    "registeredMajor": "디지털미디어디자인과",
+    "admittedMajors": {
+      "계원예술대학교": "디지털미디어디자인과",
+      "청강문화산업대학교": "디지털미디어디자인과",
+      "인덕대학교": "디지털미디어디자인과",
+      "신구대학교": "디지털미디어디자인과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "의왕 캠퍼스가 수도권 통학권이고 UI/UX·영상·모션그래픽 작업 환경이 좋아서 계원예대 선택했습니다.",
+    "review": "의왕 캠퍼스가 수도권 통학권이고 UI/UX·영상·모션그래픽 작업 환경이 좋아서 계원예대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-05T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.5등급"
+    },
+    "admissionType": "수시 (면접/포트폴리오)"
+  },
+  {
+    "id": "kr-w2-ca-016",
+    "admittedUniversities": [
+      "인하공업전문대학",
+      "한서대학교",
+      "연성대학교",
+      "수원대학교"
+    ],
+    "admittedSlugs": [
+      "inhatc",
+      "hanseo",
+      "yeonsung",
+      "suwon-u"
+    ],
+    "registeredUniversity": "인하공업전문대학",
+    "registeredSlug": "inhatc",
+    "registeredMajor": "항공운항과",
+    "admittedMajors": {
+      "인하공업전문대학": "항공운항과",
+      "한서대학교": "항공운항과",
+      "연성대학교": "항공운항과",
+      "수원대학교": "항공운항과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "대한항공·아시아나 객실승무원 취업 실적에서 인하공전 항공운항과 브랜드가 워낙 확실해서 바로 등록했습니다.",
+    "review": "대한항공·아시아나 객실승무원 취업 실적에서 인하공전 항공운항과 브랜드가 워낙 확실해서 바로 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-19T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.2등급 · 면접 우수"
+    },
+    "admissionType": "수시 (면접)"
+  },
+  {
+    "id": "kr-w2-ca-017",
+    "admittedUniversities": [
+      "인하공업전문대학",
+      "동양미래대학교",
+      "대림대학교",
+      "한국공학대학교"
+    ],
+    "admittedSlugs": [
+      "inhatc",
+      "dongyang",
+      "daelim",
+      "tukorea"
+    ],
+    "registeredUniversity": "인하공업전문대학",
+    "registeredSlug": "inhatc",
+    "registeredMajor": "기계공학과",
+    "admittedMajors": {
+      "인하공업전문대학": "기계공학과",
+      "동양미래대학교": "기계공학과",
+      "대림대학교": "기계공학과",
+      "한국공학대학교": "기계공학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "대기업 생산기술·설비 직군 취업률이 4년제 중위권보다 훨씬 높고 2~3년 안에 빠르게 취업하려고 인하공전 선택했습니다.",
+    "review": "대기업 생산기술·설비 직군 취업률이 4년제 중위권보다 훨씬 높고 2~3년 안에 빠르게 취업하려고 인하공전 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-03T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.4등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-018",
+    "admittedUniversities": [
+      "동양미래대학교",
+      "명지전문대학",
+      "서일대학교",
+      "인덕대학교"
+    ],
+    "admittedSlugs": [
+      "dongyang",
+      "mjc",
+      "seoil",
+      "induk"
+    ],
+    "registeredUniversity": "동양미래대학교",
+    "registeredSlug": "dongyang",
+    "registeredMajor": "컴퓨터소프트웨어과",
+    "admittedMajors": {
+      "동양미래대학교": "컴퓨터소프트웨어과",
+      "명지전문대학": "컴퓨터소프트웨어과",
+      "서일대학교": "컴퓨터소프트웨어과",
+      "인덕대학교": "컴퓨터소프트웨어과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "구로디지털단지 바로 근처라 IT 실습·취업 연계가 좋고 서울권 통학이 편해서 동양미래대 등록했습니다.",
+    "review": "구로디지털단지 바로 근처라 IT 실습·취업 연계가 좋고 서울권 통학이 편해서 동양미래대 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-01T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.6등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-019",
+    "admittedUniversities": [
+      "한양여자대학교",
+      "배화여자대학교",
+      "숭의여자대학교",
+      "명지전문대학"
+    ],
+    "admittedSlugs": [
+      "hywoman",
+      "baewha",
+      "sewc",
+      "mjc"
+    ],
+    "registeredUniversity": "한양여자대학교",
+    "registeredSlug": "hywoman",
+    "registeredMajor": "치위생과",
+    "admittedMajors": {
+      "한양여자대학교": "치위생과",
+      "배화여자대학교": "치위생과",
+      "숭의여자대학교": "치위생과",
+      "명지전문대학": "치위생과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "서울 왕십리 캠퍼스 입지가 좋고 한양여대 보건·디자인 계열 취업률이 안정적이라 최종 등록했습니다.",
+    "review": "서울 왕십리 캠퍼스 입지가 좋고 한양여대 보건·디자인 계열 취업률이 안정적이라 최종 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-28T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.8등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-020",
+    "admittedUniversities": [
+      "영진전문대학교",
+      "대구대학교",
+      "대구가톨릭대학교",
+      "경일대학교"
+    ],
+    "admittedSlugs": [
+      "yju",
+      "daegu-u",
+      "cu-kr",
+      "kiu-kr"
+    ],
+    "registeredUniversity": "영진전문대학교",
+    "registeredSlug": "yju",
+    "registeredMajor": "컴퓨터정보계열",
+    "admittedMajors": {
+      "영진전문대학교": "컴퓨터정보계열",
+      "대구대학교": "컴퓨터정보계열",
+      "대구가톨릭대학교": "컴퓨터정보계열",
+      "경일대학교": "컴퓨터정보계열"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "일본 IT 대기업·국내 대기업 주문식 협약반 취업 실적이 워낙 확실해서 지방 4년제 대신 영진전문대 선택했습니다.",
+    "review": "일본 IT 대기업·국내 대기업 주문식 협약반 취업 실적이 워낙 확실해서 지방 4년제 대신 영진전문대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.3등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-021",
+    "admittedUniversities": [
+      "영진전문대학교",
+      "대구보건대학교",
+      "동의과학대학교",
+      "계명대학교"
+    ],
+    "admittedSlugs": [
+      "yju",
+      "dhc",
+      "dit-kr",
+      "kmu"
+    ],
+    "registeredUniversity": "영진전문대학교",
+    "registeredSlug": "yju",
+    "registeredMajor": "반도체전자계열",
+    "admittedMajors": {
+      "영진전문대학교": "반도체전자계열",
+      "대구보건대학교": "반도체전자계열",
+      "동의과학대학교": "반도체전자계열",
+      "계명대학교": "반도체전자계열"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "SK하이닉스·삼성전자 설비엔지니어 취업 선배가 많고 기숙사 지원이 잘 되어 있어 등록했습니다.",
+    "review": "SK하이닉스·삼성전자 설비엔지니어 취업 선배가 많고 기숙사 지원이 잘 되어 있어 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-27T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.5등급"
+    },
+    "admissionType": "수시 (면접)"
+  },
+  {
+    "id": "kr-w2-ca-022",
+    "admittedUniversities": [
+      "농협대학교",
+      "서울시립대학교",
+      "건국대학교(서울캠)",
+      "동국대학교(서울캠)"
+    ],
+    "admittedSlugs": [
+      "nonghyup-u",
+      "uos",
+      "konkuk",
+      "dongguk"
+    ],
+    "registeredUniversity": "농협대학교",
+    "registeredSlug": "nonghyup-u",
+    "registeredMajor": "협동조합경영과",
+    "admittedMajors": {
+      "농협대학교": "협동조합경영과",
+      "서울시립대학교": "협동조합경영과",
+      "건국대학교(서울캠)": "협동조합경영과",
+      "동국대학교(서울캠)": "협동조합경영과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "지역농협·중앙회 취업 안정성과 등록금·기숙사 혜택이 압도적이라 인서울 상위권 대학과 고민 끝에 농협대 선택했습니다.",
+    "review": "지역농협·중앙회 취업 안정성과 등록금·기숙사 혜택이 압도적이라 인서울 상위권 대학과 고민 끝에 농협대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-25T09:00:00.000Z",
+    "specs": {
+      "testScore": "수능 백분위 92.8%"
+    },
+    "admissionType": "정시 (수능)"
+  },
+  {
+    "id": "kr-w2-ca-023",
+    "admittedUniversities": [
+      "한국농수산대학교",
+      "전북대학교",
+      "충북대학교",
+      "한경국립대학교"
+    ],
+    "admittedSlugs": [
+      "af-kr",
+      "jbnu",
+      "cbnu",
+      "hknu"
+    ],
+    "registeredUniversity": "한국농수산대학교",
+    "registeredSlug": "af-kr",
+    "registeredMajor": "스마트팜전공",
+    "admittedMajors": {
+      "한국농수산대학교": "스마트팜전공",
+      "전북대학교": "스마트팜전공",
+      "충북대학교": "스마트팜전공",
+      "한경국립대학교": "스마트팜전공"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "등록금·기숙사·식비 전액 국비 지원에 해외 실습까지 제공되고 영농 창업 지원이 탄탄해서 한농대 등록했습니다.",
+    "review": "등록금·기숙사·식비 전액 국비 지원에 해외 실습까지 제공되고 영농 창업 지원이 탄탄해서 한농대 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-08T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.9등급 · 면접"
+    },
+    "admissionType": "수시 (특별전형)"
+  },
+  {
+    "id": "kr-w2-ca-024",
+    "admittedUniversities": [
+      "서울여자간호대학교",
+      "삼육보건대학교",
+      "을지대학교",
+      "가천대학교"
+    ],
+    "admittedSlugs": [
+      "snjc",
+      "sammyung-h",
+      "eulji",
+      "gachon"
+    ],
+    "registeredUniversity": "서울여자간호대학교",
+    "registeredSlug": "snjc",
+    "registeredMajor": "간호학과",
+    "admittedMajors": {
+      "서울여자간호대학교": "간호학과",
+      "삼육보건대학교": "간호학과",
+      "을지대학교": "간호학과",
+      "가천대학교": "간호학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "서울 서대문구 위치에 빅5 대학병원 취업률이 꾸준히 높아서 간호 단일 전공 집중하려고 서울여간대 선택했습니다.",
+    "review": "서울 서대문구 위치에 빅5 대학병원 취업률이 꾸준히 높아서 간호 단일 전공 집중하려고 서울여간대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-14T09:00:00.000Z",
+    "specs": {
+      "testScore": "수능 백분위 86.2%"
+    },
+    "admissionType": "정시 (수능)"
+  },
+  {
+    "id": "kr-w2-ca-025",
+    "admittedUniversities": [
+      "삼육보건대학교",
+      "한양여자대학교",
+      "배화여자대학교",
+      "경복대학교"
+    ],
+    "admittedSlugs": [
+      "sammyung-h",
+      "hywoman",
+      "baewha",
+      "kbu-namyangju"
+    ],
+    "registeredUniversity": "삼육보건대학교",
+    "registeredSlug": "sammyung-h",
+    "registeredMajor": "간호학과",
+    "admittedMajors": {
+      "삼육보건대학교": "간호학과",
+      "한양여자대학교": "간호학과",
+      "배화여자대학교": "간호학과",
+      "경복대학교": "간호학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "서울 동대문구 통학 가능하고 삼육서울병원 연계 실습이 강점이라 최종 등록했습니다.",
+    "review": "서울 동대문구 통학 가능하고 삼육서울병원 연계 실습이 강점이라 최종 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-25T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.4등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-026",
+    "admittedUniversities": [
+      "대구보건대학교",
+      "대구한의대학교",
+      "대구대학교",
+      "김천대학교"
+    ],
+    "admittedSlugs": [
+      "dhc",
+      "dhu-kr",
+      "daegu-u",
+      "gimcheon"
+    ],
+    "registeredUniversity": "대구보건대학교",
+    "registeredSlug": "dhc",
+    "registeredMajor": "방사선학과",
+    "admittedMajors": {
+      "대구보건대학교": "방사선학과",
+      "대구한의대학교": "방사선학과",
+      "대구대학교": "방사선학과",
+      "김천대학교": "방사선학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "대구·경북 보건계열 국시 합격률과 대형병원 취업 네트워크가 탄탄해서 대구보건대 등록했습니다.",
+    "review": "대구·경북 보건계열 국시 합격률과 대형병원 취업 네트워크가 탄탄해서 대구보건대 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-23T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.1등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-027",
+    "admittedUniversities": [
+      "대전보건대학교",
+      "대전대학교",
+      "우송정보대학",
+      "건양대학교"
+    ],
+    "admittedSlugs": [
+      "hit-kr",
+      "dju",
+      "wsi-kr",
+      "konyang"
+    ],
+    "registeredUniversity": "대전보건대학교",
+    "registeredSlug": "hit-kr",
+    "registeredMajor": "물리치료학과",
+    "admittedMajors": {
+      "대전보건대학교": "물리치료학과",
+      "대전대학교": "물리치료학과",
+      "우송정보대학": "물리치료학과",
+      "건양대학교": "물리치료학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "대전 지역 보건계열 전통이 길고 실습 병원이 다양해서 대전보건대 물리치료학과 선택했습니다.",
+    "review": "대전 지역 보건계열 전통이 길고 실습 병원이 다양해서 대전보건대 물리치료학과 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-22T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.9등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-028",
+    "admittedUniversities": [
+      "울산과학대학교",
+      "울산대학교",
+      "동의과학대학교",
+      "경남정보대학교"
+    ],
+    "admittedSlugs": [
+      "uc-kr",
+      "ulsan-med",
+      "dit-kr",
+      "kit-kr"
+    ],
+    "registeredUniversity": "울산과학대학교",
+    "registeredSlug": "uc-kr",
+    "registeredMajor": "반도체전자과",
+    "admittedMajors": {
+      "울산과학대학교": "반도체전자과",
+      "울산대학교": "반도체전자과",
+      "동의과학대학교": "반도체전자과",
+      "경남정보대학교": "반도체전자과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "현대중공업·현대차·울산 석유화학단지 대기업 취업 연계가 압도적이라 울산과학대 선택했습니다.",
+    "review": "현대중공업·현대차·울산 석유화학단지 대기업 취업 연계가 압도적이라 울산과학대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-02T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.2등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-029",
+    "admittedUniversities": [
+      "부산가톨릭대학교",
+      "고신대학교",
+      "동의대학교",
+      "동명대학교"
+    ],
+    "admittedSlugs": [
+      "cup-kr",
+      "kosin",
+      "deu",
+      "tu-kr"
+    ],
+    "registeredUniversity": "부산가톨릭대학교",
+    "registeredSlug": "cup-kr",
+    "registeredMajor": "임상병리학과",
+    "admittedMajors": {
+      "부산가톨릭대학교": "임상병리학과",
+      "고신대학교": "임상병리학과",
+      "동의대학교": "임상병리학과",
+      "동명대학교": "임상병리학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "부산 지역 보건·의료 특화 4년제라 대학병원 실습과 국시 대비 커리큘럼이 체계적이라 등록했습니다.",
+    "review": "부산 지역 보건·의료 특화 4년제라 대학병원 실습과 국시 대비 커리큘럼이 체계적이라 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-21T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.0등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-030",
+    "admittedUniversities": [
+      "동양대학교",
+      "국립한국교통대학교",
+      "송원대학교",
+      "경일대학교"
+    ],
+    "admittedSlugs": [
+      "dyu-kr",
+      "ut-kr",
+      "songwon",
+      "kiu-kr"
+    ],
+    "registeredUniversity": "동양대학교",
+    "registeredSlug": "dyu-kr",
+    "registeredMajor": "철도운전제어학과",
+    "admittedMajors": {
+      "동양대학교": "철도운전제어학과",
+      "국립한국교통대학교": "철도운전제어학과",
+      "송원대학교": "철도운전제어학과",
+      "경일대학교": "철도운전제어학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "코레일·도시철도 기관사 면허 취득 교육기관이 교내에 있어서 철도 공기업 준비하려고 동양대 선택했습니다.",
+    "review": "코레일·도시철도 기관사 면허 취득 교육기관이 교내에 있어서 철도 공기업 준비하려고 동양대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-20T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.4등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-031",
+    "admittedUniversities": [
+      "한세대학교",
+      "성결대학교",
+      "안양대학교",
+      "협성대학교"
+    ],
+    "admittedSlugs": [
+      "hansei",
+      "sungkyul",
+      "anyang-u",
+      "uhs"
+    ],
+    "registeredUniversity": "한세대학교",
+    "registeredSlug": "hansei",
+    "registeredMajor": "간호학과",
+    "admittedMajors": {
+      "한세대학교": "간호학과",
+      "성결대학교": "간호학과",
+      "안양대학교": "간호학과",
+      "협성대학교": "간호학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "경기도 군포 1호선 당정역 도보 통학이 가능하고 간호학과 국시 합격률이 높아서 한세대 등록했습니다.",
+    "review": "경기도 군포 1호선 당정역 도보 통학이 가능하고 간호학과 국시 합격률이 높아서 한세대 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-19T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.6등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-032",
+    "admittedUniversities": [
+      "중부대학교",
+      "대진대학교",
+      "신한대학교",
+      "평택대학교"
+    ],
+    "admittedSlugs": [
+      "joongbu",
+      "daejin",
+      "shinhan-u",
+      "ptu-kr"
+    ],
+    "registeredUniversity": "중부대학교",
+    "registeredSlug": "joongbu",
+    "registeredMajor": "컴퓨터공학과",
+    "admittedMajors": {
+      "중부대학교": "컴퓨터공학과",
+      "대진대학교": "컴퓨터공학과",
+      "신한대학교": "컴퓨터공학과",
+      "평택대학교": "컴퓨터공학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "고양 창의캠퍼스가 수도권 통학권이고 장학금 조건이 좋아서 중부대 선택했습니다.",
+    "review": "고양 창의캠퍼스가 수도권 통학권이고 장학금 조건이 좋아서 중부대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-18T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.7등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-033",
+    "admittedUniversities": [
+      "광주대학교",
+      "호남대학교",
+      "송원대학교",
+      "남부대학교"
+    ],
+    "admittedSlugs": [
+      "gwangju-u",
+      "honam-u",
+      "songwon",
+      "nambu"
+    ],
+    "registeredUniversity": "광주대학교",
+    "registeredSlug": "gwangju-u",
+    "registeredMajor": "사회복지학과",
+    "admittedMajors": {
+      "광주대학교": "사회복지학과",
+      "호남대학교": "사회복지학과",
+      "송원대학교": "사회복지학과",
+      "남부대학교": "사회복지학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "광주 시내 접근성이 좋고 장학금 및 기숙사 지원이 넉넉해서 광주대 등록했습니다.",
+    "review": "광주 시내 접근성이 좋고 장학금 및 기숙사 지원이 넉넉해서 광주대 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-17T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.9등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-034",
+    "admittedUniversities": [
+      "광주여자대학교",
+      "호남대학교",
+      "남부대학교",
+      "초당대학교"
+    ],
+    "admittedSlugs": [
+      "kwu-gj",
+      "honam-u",
+      "nambu",
+      "cdu-kr"
+    ],
+    "registeredUniversity": "광주여자대학교",
+    "registeredSlug": "kwu-gj",
+    "registeredMajor": "항공서비스학과",
+    "admittedMajors": {
+      "광주여자대학교": "항공서비스학과",
+      "호남대학교": "항공서비스학과",
+      "남부대학교": "항공서비스학과",
+      "초당대학교": "항공서비스학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "호남권 항공서비스 학과 중 승무원 합격 실적이 가장 꾸준히 나와서 광주여대 선택했습니다.",
+    "review": "호남권 항공서비스 학과 중 승무원 합격 실적이 가장 꾸준히 나와서 광주여대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.6등급 · 면접"
+    },
+    "admissionType": "수시 (면접)"
+  },
+  {
+    "id": "kr-w2-ca-035",
+    "admittedUniversities": [
+      "초당대학교",
+      "극동대학교",
+      "경운대학교",
+      "한서대학교"
+    ],
+    "admittedSlugs": [
+      "cdu-kr",
+      "kdu-kr",
+      "ikw",
+      "hanseo"
+    ],
+    "registeredUniversity": "초당대학교",
+    "registeredSlug": "cdu-kr",
+    "registeredMajor": "항공운항학과",
+    "admittedMajors": {
+      "초당대학교": "항공운항학과",
+      "극동대학교": "항공운항학과",
+      "경운대학교": "항공운항학과",
+      "한서대학교": "항공운항학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "무안국제공항 인접 비행교육원 실습 여건이 좋고 조종사 면장 취득 커리큘럼이 체계적이라 초당대 등록했습니다.",
+    "review": "무안국제공항 인접 비행교육원 실습 여건이 좋고 조종사 면장 취득 커리큘럼이 체계적이라 초당대 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-15T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.3등급"
+    },
+    "admissionType": "수시 (면접)"
+  },
+  {
+    "id": "kr-w2-ca-036",
+    "admittedUniversities": [
+      "한양사이버대학교",
+      "경희사이버대학교",
+      "서울사이버대학교",
+      "고려사이버대학교"
+    ],
+    "admittedSlugs": [
+      "hycu",
+      "khcu",
+      "iscu",
+      "cuk-cyber"
+    ],
+    "registeredUniversity": "한양사이버대학교",
+    "registeredSlug": "hycu",
+    "registeredMajor": "컴퓨터공학과",
+    "admittedMajors": {
+      "한양사이버대학교": "컴퓨터공학과",
+      "경희사이버대학교": "컴퓨터공학과",
+      "서울사이버대학교": "컴퓨터공학과",
+      "고려사이버대학교": "컴퓨터공학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "직장 다니면서 학위와 개발 커리큘럼을 병행하려고 강의 퀄리티와 대학원 연계가 좋은 한양사이버대 선택했습니다.",
+    "review": "직장 다니면서 학위와 개발 커리큘럼을 병행하려고 강의 퀄리티와 대학원 연계가 좋은 한양사이버대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-24T09:00:00.000Z",
+    "specs": {
+      "testScore": "재직자 전형"
+    },
+    "admissionType": "일반편입/신입"
+  },
+  {
+    "id": "kr-w2-ca-037",
+    "admittedUniversities": [
+      "한국방송통신대학교",
+      "한양사이버대학교",
+      "서울사이버대학교",
+      "경희사이버대학교"
+    ],
+    "admittedSlugs": [
+      "knou",
+      "hycu",
+      "iscu",
+      "khcu"
+    ],
+    "registeredUniversity": "한국방송통신대학교",
+    "registeredSlug": "knou",
+    "registeredMajor": "컴퓨터과학과",
+    "admittedMajors": {
+      "한국방송통신대학교": "컴퓨터과학과",
+      "한양사이버대학교": "컴퓨터과학과",
+      "서울사이버대학교": "컴퓨터과학과",
+      "경희사이버대학교": "컴퓨터과학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "한 학기 등록금이 30만원대라 가성비가 압도적이고 국립대 학사 학위라 방통대 선택했습니다.",
+    "review": "한 학기 등록금이 30만원대라 가성비가 압도적이고 국립대 학사 학위라 방통대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-02-14T09:00:00.000Z",
+    "specs": {
+      "testScore": "국립 원격대학"
+    },
+    "admissionType": "신입/편입"
+  },
+  {
+    "id": "kr-w2-ca-038",
+    "admittedUniversities": [
+      "연성대학교",
+      "대림대학교",
+      "부천대학교",
+      "신구대학교"
+    ],
+    "admittedSlugs": [
+      "yeonsung",
+      "daelim",
+      "bc-kr",
+      "shingu"
+    ],
+    "registeredUniversity": "연성대학교",
+    "registeredSlug": "yeonsung",
+    "registeredMajor": "항공서비스과",
+    "admittedMajors": {
+      "연성대학교": "항공서비스과",
+      "대림대학교": "항공서비스과",
+      "부천대학교": "항공서비스과",
+      "신구대학교": "항공서비스과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "안양역 통학 편하고 항공·호텔 계열 실습실이 최신식이라 연성대 최종 등록했습니다.",
+    "review": "안양역 통학 편하고 항공·호텔 계열 실습실이 최신식이라 연성대 최종 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-10T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.4등급 · 면접"
+    },
+    "admissionType": "수시 (면접)"
+  },
+  {
+    "id": "kr-w2-ca-039",
+    "admittedUniversities": [
+      "신구대학교",
+      "동서울대학교",
+      "대림대학교",
+      "유한대학교"
+    ],
+    "admittedSlugs": [
+      "shingu",
+      "du-kr",
+      "daelim",
+      "yuhan"
+    ],
+    "registeredUniversity": "신구대학교",
+    "registeredSlug": "shingu",
+    "registeredMajor": "물리치료학과",
+    "admittedMajors": {
+      "신구대학교": "물리치료학과",
+      "동서울대학교": "물리치료학과",
+      "대림대학교": "물리치료학과",
+      "유한대학교": "물리치료학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "성남 분당권 접근성이 좋고 보건계열 국시 합격률이 안정적이라 신구대 선택했습니다.",
+    "review": "성남 분당권 접근성이 좋고 보건계열 국시 합격률이 안정적이라 신구대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-09T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.9등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-040",
+    "admittedUniversities": [
+      "장로회신학대학교",
+      "총신대학교",
+      "감리교신학대학교",
+      "서울신학대학교"
+    ],
+    "admittedSlugs": [
+      "puts",
+      "chongshin",
+      "mtu-kr",
+      "stu-kr"
+    ],
+    "registeredUniversity": "장로회신학대학교",
+    "registeredSlug": "puts",
+    "registeredMajor": "신학과",
+    "admittedMajors": {
+      "장로회신학대학교": "신학과",
+      "총신대학교": "신학과",
+      "감리교신학대학교": "신학과",
+      "서울신학대학교": "신학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "광진구 아차산 캠퍼스 분위기랑 장신대 학풍·신대원 진학 트랙이 탄탄해서 최종 등록했습니다.",
+    "review": "광진구 아차산 캠퍼스 분위기랑 장신대 학풍·신대원 진학 트랙이 탄탄해서 최종 등록했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-08T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 3.1등급"
+    },
+    "admissionType": "수시 (면접)"
+  },
+  {
+    "id": "kr-w2-ca-041",
+    "admittedUniversities": [
+      "나사렛대학교",
+      "백석대학교",
+      "선문대학교",
+      "남서울대학교"
+    ],
+    "admittedSlugs": [
+      "kornu",
+      "baekseok",
+      "sunmoon",
+      "nsu-kr"
+    ],
+    "registeredUniversity": "나사렛대학교",
+    "registeredSlug": "kornu",
+    "registeredMajor": "특수교육과",
+    "admittedMajors": {
+      "나사렛대학교": "특수교육과",
+      "백석대학교": "특수교육과",
+      "선문대학교": "특수교육과",
+      "남서울대학교": "특수교육과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "재활복지·특수교육 특성화 대학으로 임용 합격 실적이 좋아서 나사렛대 선택했습니다.",
+    "review": "재활복지·특수교육 특성화 대학으로 임용 합격 실적이 좋아서 나사렛대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-07T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.7등급"
+    },
+    "admissionType": "수시 (교과)"
+  },
+  {
+    "id": "kr-w2-ca-042",
+    "admittedUniversities": [
+      "제주한라대학교",
+      "제주대학교",
+      "제주관광대학교",
+      "제주국제대학교"
+    ],
+    "admittedSlugs": [
+      "chu-jeju",
+      "jejunu",
+      "jtu-jeju",
+      "jeju-intl"
+    ],
+    "registeredUniversity": "제주한라대학교",
+    "registeredSlug": "chu-jeju",
+    "registeredMajor": "간호학과",
+    "admittedMajors": {
+      "제주한라대학교": "간호학과",
+      "제주대학교": "간호학과",
+      "제주관광대학교": "간호학과",
+      "제주국제대학교": "간호학과"
+    },
+    "reasonTags": [
+      "취업·실무",
+      "전공 적합성",
+      "캠퍼스 입지"
+    ],
+    "quote": "제주 한라병원 연계 실습과 4년제 간호학사 과정이 안정적이라 제주한라대 선택했습니다.",
+    "review": "제주 한라병원 연계 실습과 4년제 간호학사 과정이 안정적이라 제주한라대 선택했습니다.",
+    "verified": true,
+    "year": 2026,
+    "source": "direct",
+    "createdAt": "2026-03-06T09:00:00.000Z",
+    "specs": {
+      "testScore": "내신 2.8등급"
+    },
+    "admissionType": "수시 (교과)"
   }
 ]

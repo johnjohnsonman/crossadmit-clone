@@ -534,7 +534,7 @@ export default function SpecMatcherClient() {
           {/* Target School Searchable Dropdown */}
           <div className="lg:col-span-4 relative">
             <label className="block text-[11px] font-black text-stone-500 mb-1">
-              {isKo ? "목표 대학 (선택 · 1,037개 대학)" : "Target University (Optional)"}
+              {isKo ? "목표 대학 (선택 · 1,142개 대학)" : "Target University (Optional)"}
             </label>
             <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
