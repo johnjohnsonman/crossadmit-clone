@@ -14,17 +14,25 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/api/", "/admin/", "/_next/", "/private/"],
       },
-      // Traditional Search Engines (Google, Naver Yeti, Bing)
+      // Traditional Search Engines
       { userAgent: "Googlebot", ...allowAllPublic },
       { userAgent: "Yeti", ...allowAllPublic },
       { userAgent: "Bingbot", ...allowAllPublic },
-      // AI Search & GEO Crawlers (OpenAI, Perplexity, Anthropic, Google AI)
+      { userAgent: "Applebot", ...allowAllPublic },
+      // Tier-1 AI Search & Citation Bots
       { userAgent: "OAI-SearchBot", ...allowAllPublic },
-      { userAgent: "GPTBot", ...allowAllPublic },
       { userAgent: "ChatGPT-User", ...allowAllPublic },
       { userAgent: "PerplexityBot", ...allowAllPublic },
+      { userAgent: "Perplexity-User", ...allowAllPublic },
+      { userAgent: "Claude-SearchBot", ...allowAllPublic },
+      { userAgent: "Claude-User", ...allowAllPublic },
+      // Tier-2 AI Grounding & Ecosystem Bots
+      { userAgent: "GPTBot", ...allowAllPublic },
       { userAgent: "ClaudeBot", ...allowAllPublic },
       { userAgent: "Google-Extended", ...allowAllPublic },
+      { userAgent: "Applebot-Extended", ...allowAllPublic },
+      { userAgent: "DuckAssistBot", ...allowAllPublic },
+      { userAgent: "YouBot", ...allowAllPublic },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
     host: baseUrl,

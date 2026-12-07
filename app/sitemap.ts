@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/map`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/lounge`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
     { url: `${baseUrl}/videos`, lastModified: now, changeFrequency: "daily", priority: 0.93 },
+    { url: `${baseUrl}/youtube`, lastModified: now, changeFrequency: "daily", priority: 0.94 },
     { url: `${baseUrl}/study-in-korea`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
     { url: `${baseUrl}/study-in-korea?lang=zh`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/study-in-korea?lang=ja`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
@@ -32,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/verify`, lastModified: now, changeFrequency: "monthly", priority: 0.75 },
     { url: `${baseUrl}/card`, lastModified: now, changeFrequency: "weekly", priority: 0.75 },
     { url: `${baseUrl}/llms.txt`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${baseUrl}/llms-full.txt`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     // Regional discovery hubs for global search & GEO
     { url: `${baseUrl}/en?region=US`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/en?region=UK`, lastModified: now, changeFrequency: "daily", priority: 0.88 },

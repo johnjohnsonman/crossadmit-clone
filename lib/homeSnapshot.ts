@@ -88,7 +88,12 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     seenCompId.add(c.id);
     if (topComp.length >= 140) break;
   }
-  const comparisons = topComp;
+  const comparisons: ComputedComparison[] = topComp.map((c) => ({
+    ...c,
+    reasonsLeft: [],
+    reasonsRight: [],
+    subBreakdown: [],
+  }));
 
   const bySlug = new Map<string, UniversityProfile>();
   const byName = new Map<string, UniversityProfile>();

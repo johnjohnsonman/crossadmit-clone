@@ -104,17 +104,12 @@ export default function UniversityVideosPage() {
         views: v.views || "YouTube",
         viewsNum: parseNumericViews(v.views),
         topic,
-        tag: v.tag || "공식 채널",
         univSlug: u.slug,
-        univName: u.name,
-        univShort: u.shortName,
-        univRegion: u.region,
-        univCountryCode: u.countryCode,
-        univColor: u.color,
-        univLogoUrl: u.logoUrl,
       });
     }
   }
+
+  const uniRegionBySlug = new Map(uniSummaries.map((u) => [u.slug, u.region]));
 
   uniSummaries.sort((a, b) => {
     const krA = a.region === "KR" ? 1 : 0;
@@ -135,8 +130,10 @@ export default function UniversityVideosPage() {
     official: 1,
   };
   videos.sort((a, b) => {
-    const scoreA = TOPIC_BOOST[a.topic] * 100 + Math.log10(Math.max(10, a.viewsNum)) * 20 + (a.univRegion === "KR" ? 15 : 0);
-    const scoreB = TOPIC_BOOST[b.topic] * 100 + Math.log10(Math.max(10, b.viewsNum)) * 20 + (b.univRegion === "KR" ? 15 : 0);
+    const krA = uniRegionBySlug.get(a.univSlug) === "KR" ? 15 : 0;
+    const krB = uniRegionBySlug.get(b.univSlug) === "KR" ? 15 : 0;
+    const scoreA = TOPIC_BOOST[a.topic] * 100 + Math.log10(Math.max(10, a.viewsNum)) * 20 + krA;
+    const scoreB = TOPIC_BOOST[b.topic] * 100 + Math.log10(Math.max(10, b.viewsNum)) * 20 + krB;
     return scoreB - scoreA;
   });
 

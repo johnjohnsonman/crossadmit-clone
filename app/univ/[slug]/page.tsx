@@ -57,8 +57,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonicalUrl = `${BASE_URL}/univ/${encodeURIComponent(uni.slug)}`;
   const isKr = uni.region === "KR";
   const title = isKr
-    ? `${uni.name.ko} 라운지 · 자유게시판 · 공지사항 · 합격/불합격 스펙 DB | CrossAdmit`
-    : `${uni.name.en} (${uni.name.ko}) Lounge · Admissions Results, Notices & Cross-Admit | CrossAdmit`;
+    ? `${uni.name.ko} 라운지 · 자유게시판 · 공지사항 · 합격/불합격 스펙 DB`
+    : `${uni.name.en} (${uni.name.ko}) Lounge · Admissions Results, Notices & Cross-Admit`;
 
   const description = isKr
     ? `${uni.name.ko}(${uni.name.en}) 자유게시판, 학교 공식 공지사항, 실제 합격·대기·불합격 스펙 데이터와 복수합격 선택률(${uni.yieldRate}%)을 한곳에서 확인하세요.`

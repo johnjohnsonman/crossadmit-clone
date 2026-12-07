@@ -41,8 +41,10 @@ export interface AggregatedUniversityVideo {
   views: string;
   viewsNum: number;
   topic: VideoTopicKey;
-  tag: string;
   univSlug: string;
+}
+
+interface HydratedUniversityVideo extends AggregatedUniversityVideo {
   univName: LocalizedText;
   univShort: string;
   univRegion: WorldRegion;
@@ -130,12 +132,31 @@ export default function UniversityVideosClient({
   const [viewMode, setViewMode] = useState<"grid" | "byUniv">("grid");
   const [visibleCount, setVisibleCount] = useState<number>(36);
   const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
-  const [activeVideo, setActiveVideo] = useState<AggregatedUniversityVideo | null>(null);
+  const [activeVideo, setActiveVideo] = useState<HydratedUniversityVideo | null>(null);
 
   const uniBySlug = useMemo(
     () => new Map(universities.map((u) => [u.slug, u])),
     [universities]
   );
+
+  // Hydrate university metadata on the client in O(n) to keep SSR HTML ~4x lighter
+  const hydratedVideos = useMemo<HydratedUniversityVideo[]>(() => {
+    const out: HydratedUniversityVideo[] = [];
+    for (const v of videos) {
+      const u = uniBySlug.get(v.univSlug);
+      if (!u) continue;
+      out.push({
+        ...v,
+        univName: u.name,
+        univShort: u.shortName,
+        univRegion: u.region,
+        univCountryCode: u.countryCode,
+        univColor: u.color,
+        univLogoUrl: u.logoUrl,
+      });
+    }
+    return out;
+  }, [videos, uniBySlug]);
 
   // Honor ?univ=, ?region=, ?topic= URL params
   useEffect(() => {
@@ -175,19 +196,19 @@ export default function UniversityVideosClient({
 
   // Counts per region
   const regionCounts = useMemo(() => {
-    const out: Record<string, number> = { ALL: videos.length };
+    const out: Record<string, number> = { ALL: hydratedVideos.length };
     for (const tab of REGION_TABS) {
       if (tab.id === "ALL") continue;
-      out[tab.id] = videos.filter((v) => matchesRegion(v.univRegion, tab.id)).length;
+      out[tab.id] = hydratedVideos.filter((v) => matchesRegion(v.univRegion, tab.id)).length;
     }
     return out;
-  }, [videos]);
+  }, [hydratedVideos]);
 
   // Base videos filtered by Region + Selected Universities + Search (used for live Topic counts)
   const preTopicVideos = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const uSet = new Set(selectedUnivs);
-    return videos.filter((v) => {
+    return hydratedVideos.filter((v) => {
       if (!matchesRegion(v.univRegion, regionTab)) return false;
       if (uSet.size > 0 && !uSet.has(v.univSlug)) return false;
       if (!q) return true;
@@ -199,7 +220,7 @@ export default function UniversityVideosClient({
         v.univShort.toLowerCase().includes(q)
       );
     });
-  }, [videos, regionTab, selectedUnivs, searchQuery]);
+  }, [hydratedVideos, regionTab, selectedUnivs, searchQuery]);
 
   // Live topic counts
   const topicCounts = useMemo(() => {
@@ -254,7 +275,7 @@ export default function UniversityVideosClient({
   const groupedByUniv = useMemo(() => {
     const map = new Map<
       string,
-      { uni: VideoUniversitySummary; list: AggregatedUniversityVideo[] }
+      { uni: VideoUniversitySummary; list: HydratedUniversityVideo[] }
     >();
     for (const v of filteredVideos) {
       const uni = uniBySlug.get(v.univSlug);
@@ -277,10 +298,10 @@ export default function UniversityVideosClient({
   // Related videos in the same university for the modal player
   const modalRelated = useMemo(() => {
     if (!activeVideo) return [];
-    return videos
+    return hydratedVideos
       .filter((v) => v.univSlug === activeVideo.univSlug && v.youtubeId !== activeVideo.youtubeId)
       .slice(0, 6);
-  }, [activeVideo, videos]);
+  }, [activeVideo, hydratedVideos]);
 
   const primarySelectedUni =
     selectedUnivs.length === 1 ? uniBySlug.get(selectedUnivs[0]) : undefined;
@@ -349,15 +370,15 @@ export default function UniversityVideosClient({
           </div>
         </div>
 
-        {/* Quick Topic Strip right inside Hero for 1-click access */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-stone-800">
+        {/* Quick Topic Strip right inside Hero (clean wrap, zero awkward right-edge clipping) */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-stone-800">
           <button
             type="button"
             onClick={() => {
               setSelectedTopics([]);
               setVisibleCount(36);
             }}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-black transition cursor-pointer ${
+            className={`rounded-full px-3 py-1.5 text-xs font-black transition cursor-pointer ${
               selectedTopics.length === 0
                 ? "bg-[#FDE047] text-[#18181B]"
                 : "bg-stone-800 text-stone-200 hover:bg-stone-700"
@@ -373,7 +394,7 @@ export default function UniversityVideosClient({
                 key={tp.id}
                 type="button"
                 onClick={() => toggleTopic(tp.id)}
-                className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-black transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-black transition cursor-pointer ${
                   active
                     ? "bg-[#DC2626] text-white ring-2 ring-white/50"
                     : "bg-stone-800 text-stone-200 hover:bg-stone-700"
@@ -392,7 +413,7 @@ export default function UniversityVideosClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* LEFT SIDEBAR: MULTI-FACET FILTERS */}
         <aside
-          className={`lg:col-span-3 space-y-4 lg:sticky lg:top-24 ${
+          className={`lg:col-span-3 space-y-4 lg:sticky lg:top-[116px] lg:max-h-[calc(100vh-132px)] lg:overflow-y-auto lg:pr-1 ${
             mobileFilterOpen ? "block" : "hidden lg:block"
           }`}
         >
@@ -701,7 +722,7 @@ export default function UniversityVideosClient({
           {viewMode === "grid" && (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                {displayedVideos.map((v) => {
+                {displayedVideos.map((v, idx) => {
                   const tpMeta = TOPIC_BY_ID[v.topic] || TOPIC_BY_ID.official;
                   return (
                     <article
@@ -719,7 +740,8 @@ export default function UniversityVideosClient({
                           <img
                             src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
                             alt={v.title}
-                            loading="lazy"
+                            loading={idx < 12 ? "eager" : "lazy"}
+                            decoding="async"
                             className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                           />
                           <div className="absolute inset-0 bg-black/15 group-hover:bg-black/35 transition flex items-center justify-center">

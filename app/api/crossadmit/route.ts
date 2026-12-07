@@ -13,6 +13,7 @@ import {
   upsertAdmissionToSupabase,
 } from "@/lib/supabase";
 import type { CrossAdmitSubmission, AdmissionRecord } from "@/lib/types";
+import { sanitizeUserText, sanitizeStringArray, sanitizeRecordMap } from "@/lib/security";
 
 export async function GET(request: Request) {
   try {
@@ -141,24 +142,27 @@ export async function POST(request: Request) {
       byEn.get(registeredUniversity)?.slug ||
       registeredUniversity;
 
-    const cleanQuote = typeof quote === "string" ? quote.trim().slice(0, 240) : "";
-    const cleanTags = Array.isArray(reasonTags)
-      ? reasonTags.map((t: unknown) => String(t).trim().slice(0, 30)).filter(Boolean).slice(0, 5)
-      : [];
+    const cleanQuote = sanitizeUserText(quote, 240);
+    const cleanTags = sanitizeStringArray(reasonTags, 5, 30);
+    const cleanMajors = sanitizeRecordMap(admittedMajors, 10, 80);
+    const cleanRegMajor = sanitizeUserText(
+      registeredMajor || cleanMajors[registeredUniversity] || "",
+      80
+    );
 
     const newSubmission: CrossAdmitSubmission = {
       id: `user-ca-${Date.now().toString(36)}`,
-      admittedUniversities,
-      registeredUniversity,
-      admittedSlugs: resolvedSlugs,
-      registeredSlug: resolvedRegSlug,
-      admittedMajors: admittedMajors || {},
-      registeredMajor: registeredMajor || (admittedMajors && admittedMajors[registeredUniversity]) || "",
+      admittedUniversities: sanitizeStringArray(admittedUniversities, 10, 100),
+      registeredUniversity: sanitizeUserText(registeredUniversity, 100),
+      admittedSlugs: sanitizeStringArray(resolvedSlugs, 10, 80),
+      registeredSlug: sanitizeUserText(resolvedRegSlug, 80),
+      admittedMajors: cleanMajors,
+      registeredMajor: cleanRegMajor,
       reasonTags: cleanTags,
       quote: cleanQuote,
       review: cleanQuote || undefined,
       verified: Boolean(verified),
-      year: typeof year === "number" ? year : 2027,
+      year: typeof year === "number" && year >= 2015 && year <= 2030 ? year : 2027,
       source: "direct",
       createdAt: new Date().toISOString(),
     };

@@ -264,8 +264,8 @@ function buildUnifiedRecords(
       findUni(s.registeredUniversity, bySlug, byName);
 
     let linkedAdmId: string | undefined;
-    if (s.id.startsWith("user-ca-")) {
-      const candidate = `user-adm-${s.id.slice(8)}`;
+    if (s.id.includes("-ca-")) {
+      const candidate = s.id.replace("-ca-", "-adm-");
       if (admById.has(candidate)) {
         linkedAdmId = candidate;
         consumedAdmIds.add(candidate);
