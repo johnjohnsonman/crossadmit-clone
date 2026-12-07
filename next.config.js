@@ -55,6 +55,28 @@ const nextConfig = {
       "./data/curated-matchups.json",
       "./data/universities.json",
     ],
+    "/videos": [
+      "./data/universities.json",
+    ],
+    "/youtube": [
+      "./data/universities.json",
+    ],
+    "/llms.txt": [
+      "./data/all-admissions.json",
+      "./data/crossadmit.json",
+      "./data/curated-matchups.json",
+      "./data/universities.json",
+    ],
+    "/study-in-korea": [
+      "./data/all-admissions.json",
+      "./data/crossadmit.json",
+      "./data/curated-matchups.json",
+      "./data/universities.json",
+    ],
+    "/api/cron/youtube": [
+      "./data/universities.json",
+      "./data/youtube-channels.json",
+    ],
   },
   images: {
     unoptimized: true,
@@ -86,8 +108,6 @@ const nextConfig = {
       { source: "/submit/:path*", destination: "/crossadmit/register", permanent: true },
       { source: "/mentors", destination: "/lounge", permanent: true },
       { source: "/mentors/:path*", destination: "/lounge", permanent: true },
-      { source: "/videos", destination: "/lounge", permanent: true },
-      { source: "/videos/:path*", destination: "/lounge", permanent: true },
       { source: "/r/:category", destination: "/raw", permanent: true },
       { source: "/r/:category/:slug", destination: "/raw", permanent: true },
       { source: "/search", destination: "/rankings", permanent: true },

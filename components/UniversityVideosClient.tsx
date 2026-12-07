@@ -12,12 +12,25 @@ import {
   LayoutGrid,
   List,
   PlaySquare,
-  RefreshCw,
+  SlidersHorizontal,
+  RotateCcw,
+  Shuffle,
+  Check,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { formatUniversityName } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
 import type { LocalizedText, WorldRegion } from "@/lib/types";
+
+export type VideoTopicKey =
+  | "tour"
+  | "admissions"
+  | "vlog"
+  | "abroad"
+  | "academic"
+  | "culture"
+  | "career"
+  | "official";
 
 export interface AggregatedUniversityVideo {
   id: string;
@@ -26,6 +39,8 @@ export interface AggregatedUniversityVideo {
   channel: string;
   duration: string;
   views: string;
+  viewsNum: number;
+  topic: VideoTopicKey;
   tag: string;
   univSlug: string;
   univName: LocalizedText;
@@ -50,27 +65,43 @@ export interface VideoUniversitySummary {
   yieldRate: number;
 }
 
+const TOPIC_META: Array<{
+  id: VideoTopicKey;
+  emoji: string;
+  ko: string;
+  en: string;
+  badgeClass: string;
+}> = [
+  { id: "tour", emoji: "🏫", ko: "캠퍼스 투어", en: "Campus Tour", badgeClass: "bg-emerald-600 text-white" },
+  { id: "admissions", emoji: "🎓", ko: "합격·입시·스펙", en: "Admissions & Stats", badgeClass: "bg-blue-600 text-white" },
+  { id: "vlog", emoji: "🎥", ko: "재학생 브이로그", en: "Student Vlog", badgeClass: "bg-amber-500 text-[#111111]" },
+  { id: "abroad", emoji: "✈️", ko: "유학·장학금", en: "Study Abroad & GKS", badgeClass: "bg-violet-600 text-white" },
+  { id: "culture", emoji: "🎉", ko: "축제·동아리·응원", en: "Festivals & Culture", badgeClass: "bg-rose-600 text-white" },
+  { id: "academic", emoji: "📚", ko: "학과·전공·강의", en: "Majors & Lectures", badgeClass: "bg-cyan-700 text-white" },
+  { id: "career", emoji: "💼", ko: "졸업·취업·진로", en: "Career & Alumni", badgeClass: "bg-teal-700 text-white" },
+  { id: "official", emoji: "📢", ko: "공식 채널 하이라이트", en: "Official Channel", badgeClass: "bg-stone-800 text-[#FDE047]" },
+];
+
+const TOPIC_BY_ID = Object.fromEntries(TOPIC_META.map((t) => [t.id, t])) as Record<
+  VideoTopicKey,
+  (typeof TOPIC_META)[number]
+>;
+
 const REGION_TABS = [
-  { id: "ALL", flag: "🌐", ko: "전체", en: "All" },
+  { id: "ALL", flag: "🌐", ko: "글로벌 전체", en: "All Global" },
   { id: "KR", flag: "🇰🇷", ko: "한국", en: "Korea" },
-  { id: "US", flag: "🇺🇸", ko: "미국·캐나다", en: "US/CA" },
+  { id: "US", flag: "🇺🇸", ko: "미국·캐나다", en: "US / CA" },
   { id: "UK", flag: "🇬🇧", ko: "영국", en: "UK" },
   { id: "JP", flag: "🇯🇵", ko: "일본", en: "Japan" },
   { id: "CN", flag: "🇨🇳", ko: "중국", en: "China" },
   { id: "IN", flag: "🇮🇳", ko: "인도", en: "India" },
   { id: "LATAM", flag: "🌎", ko: "남미", en: "LatAm" },
-  { id: "MEA", flag: "🌍", ko: "중동·아프리카", en: "MEA" },
-  { id: "ASIA", flag: "🌏", ko: "아시아·태평양", en: "Asia-Pac" },
+  { id: "MEA", flag: "🌍", ko: "중동·아프리카", en: "Middle East & Africa" },
+  { id: "ASIA", flag: "🌏", ko: "아시아·태평양", en: "Asia-Pacific" },
   { id: "EU", flag: "🇪🇺", ko: "유럽", en: "Europe" },
 ] as const;
 
-const TAG_TABS = [
-  { id: "ALL", ko: "전체 영상", en: "All Videos" },
-  { id: "캠퍼스 투어", ko: "캠퍼스 투어", en: "Campus Tour" },
-  { id: "합격·입시", ko: "합격·입시", en: "Admissions" },
-  { id: "재학생 브이로그", ko: "재학생 브이로그", en: "Student Vlog" },
-  { id: "공식 채널", ko: "공식 채널", en: "Official" },
-] as const;
+type SortMode = "recommended" | "views" | "univ" | "shuffle";
 
 function matchesRegion(reg: WorldRegion, tab: string): boolean {
   if (tab === "ALL") return true;
@@ -90,33 +121,75 @@ export default function UniversityVideosClient({
   const isKo = lang === "ko";
 
   const [regionTab, setRegionTab] = useState<string>("ALL");
-  const [tagTab, setTagTab] = useState<string>("ALL");
-  const [selectedUniv, setSelectedUniv] = useState<string>("");
+  const [selectedTopics, setSelectedTopics] = useState<VideoTopicKey[]>([]);
+  const [selectedUnivs, setSelectedUnivs] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [univFilterSearch, setUnivFilterSearch] = useState<string>("");
+  const [sortMode, setSortMode] = useState<SortMode>("recommended");
+  const [shuffleSeed, setShuffleSeed] = useState<number>(1);
   const [viewMode, setViewMode] = useState<"grid" | "byUniv">("grid");
   const [visibleCount, setVisibleCount] = useState<number>(36);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
   const [activeVideo, setActiveVideo] = useState<AggregatedUniversityVideo | null>(null);
 
-  // Honor ?univ= and ?region= URL parameters on mount
+  const uniBySlug = useMemo(
+    () => new Map(universities.map((u) => [u.slug, u])),
+    [universities]
+  );
+
+  // Honor ?univ=, ?region=, ?topic= URL params
   useEffect(() => {
     if (typeof window === "undefined") return;
     const p = new URLSearchParams(window.location.search);
     const u = p.get("univ");
     const r = (p.get("region") || "").toUpperCase();
-    if (u) setSelectedUniv(u);
+    const tp = p.get("topic") as VideoTopicKey | null;
+    if (u) setSelectedUnivs(u.split(",").filter(Boolean));
     if (r && REGION_TABS.some((t) => t.id === r)) setRegionTab(r);
+    if (tp && TOPIC_BY_ID[tp]) setSelectedTopics([tp]);
   }, []);
 
-  const filteredUnis = useMemo(() => {
-    return universities.filter((u) => matchesRegion(u.region, regionTab));
-  }, [universities, regionTab]);
+  const toggleTopic = (t: VideoTopicKey) => {
+    setSelectedTopics((prev) =>
+      prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]
+    );
+    setVisibleCount(36);
+  };
 
-  const filteredVideos = useMemo(() => {
+  const toggleUniv = (slug: string) => {
+    setSelectedUnivs((prev) =>
+      prev.includes(slug) ? prev.filter((x) => x !== slug) : [...prev, slug]
+    );
+    setVisibleCount(36);
+  };
+
+  const resetAllFilters = () => {
+    setRegionTab("ALL");
+    setSelectedTopics([]);
+    setSelectedUnivs([]);
+    setSearchQuery("");
+    setUnivFilterSearch("");
+    setSortMode("recommended");
+    setVisibleCount(36);
+  };
+
+  // Counts per region
+  const regionCounts = useMemo(() => {
+    const out: Record<string, number> = { ALL: videos.length };
+    for (const tab of REGION_TABS) {
+      if (tab.id === "ALL") continue;
+      out[tab.id] = videos.filter((v) => matchesRegion(v.univRegion, tab.id)).length;
+    }
+    return out;
+  }, [videos]);
+
+  // Base videos filtered by Region + Selected Universities + Search (used for live Topic counts)
+  const preTopicVideos = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
+    const uSet = new Set(selectedUnivs);
     return videos.filter((v) => {
       if (!matchesRegion(v.univRegion, regionTab)) return false;
-      if (tagTab !== "ALL" && v.tag !== tagTab) return false;
-      if (selectedUniv && v.univSlug !== selectedUniv) return false;
+      if (uSet.size > 0 && !uSet.has(v.univSlug)) return false;
       if (!q) return true;
       return (
         v.title.toLowerCase().includes(q) ||
@@ -126,425 +199,738 @@ export default function UniversityVideosClient({
         v.univShort.toLowerCase().includes(q)
       );
     });
-  }, [videos, regionTab, tagTab, selectedUniv, searchQuery]);
+  }, [videos, regionTab, selectedUnivs, searchQuery]);
+
+  // Live topic counts
+  const topicCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const v of preTopicVideos) {
+      map[v.topic] = (map[v.topic] || 0) + 1;
+    }
+    return map;
+  }, [preTopicVideos]);
+
+  // Sidebar university list filtered by active region + sidebar search
+  const sidebarUnis = useMemo(() => {
+    const q = univFilterSearch.trim().toLowerCase();
+    return universities.filter((u) => {
+      if (!matchesRegion(u.region, regionTab)) return false;
+      if (!q) return true;
+      return (
+        u.name.ko.toLowerCase().includes(q) ||
+        u.name.en.toLowerCase().includes(q) ||
+        u.shortName.toLowerCase().includes(q) ||
+        u.city.toLowerCase().includes(q)
+      );
+    });
+  }, [universities, regionTab, univFilterSearch]);
+
+  // Final filtered & sorted videos
+  const filteredVideos = useMemo(() => {
+    const tSet = new Set(selectedTopics);
+    const list =
+      tSet.size === 0
+        ? preTopicVideos
+        : preTopicVideos.filter((v) => tSet.has(v.topic));
+
+    if (sortMode === "views") {
+      return [...list].sort((a, b) => b.viewsNum - a.viewsNum);
+    }
+    if (sortMode === "univ") {
+      return [...list].sort((a, b) =>
+        a.univName.ko.localeCompare(b.univName.ko, isKo ? "ko" : "en")
+      );
+    }
+    if (sortMode === "shuffle") {
+      return [...list].sort((a, b) => {
+        const hA = ((a.youtubeId.charCodeAt(0) * 31 + a.youtubeId.charCodeAt(3) * 17 + shuffleSeed * 97) % 997);
+        const hB = ((b.youtubeId.charCodeAt(0) * 31 + b.youtubeId.charCodeAt(3) * 17 + shuffleSeed * 97) % 997);
+        return hA - hB;
+      });
+    }
+    return list;
+  }, [preTopicVideos, selectedTopics, sortMode, shuffleSeed, isKo]);
 
   const groupedByUniv = useMemo(() => {
     const map = new Map<
       string,
       { uni: VideoUniversitySummary; list: AggregatedUniversityVideo[] }
     >();
-    const uniMap = new Map(universities.map((u) => [u.slug, u]));
     for (const v of filteredVideos) {
-      const uni = uniMap.get(v.univSlug);
+      const uni = uniBySlug.get(v.univSlug);
       if (!uni) continue;
       const cur = map.get(v.univSlug) || { uni, list: [] };
       cur.list.push(v);
       map.set(v.univSlug, cur);
     }
     return Array.from(map.values());
-  }, [filteredVideos, universities]);
+  }, [filteredVideos, uniBySlug]);
 
   const displayedVideos = filteredVideos.slice(0, visibleCount);
   const displayedGroups = groupedByUniv.slice(0, 24);
+  const hasAnyFilter =
+    regionTab !== "ALL" ||
+    selectedTopics.length > 0 ||
+    selectedUnivs.length > 0 ||
+    searchQuery.trim().length > 0;
+
+  // Related videos in the same university for the modal player
+  const modalRelated = useMemo(() => {
+    if (!activeVideo) return [];
+    return videos
+      .filter((v) => v.univSlug === activeVideo.univSlug && v.youtubeId !== activeVideo.youtubeId)
+      .slice(0, 6);
+  }, [activeVideo, videos]);
+
+  const primarySelectedUni =
+    selectedUnivs.length === 1 ? uniBySlug.get(selectedUnivs[0]) : undefined;
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <section className="nb-box bg-white p-5 sm:p-7 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 bg-[#DC2626] text-white rounded-md px-2.5 py-0.5 text-xs font-black">
+    <main className="max-w-7xl mx-auto px-4 py-5 sm:py-7 space-y-5">
+      {/* 1. COMPACT YOUTUBE ARCHIVE HEADER */}
+      <section className="nb-box bg-[#18181B] text-white p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 bg-[#DC2626] text-white rounded-md px-2.5 py-0.5 text-[11px] font-black tracking-wide">
               <PlaySquare className="w-3.5 h-3.5" />
-              <span>UNIVERSITY VIDEO ARCHIVE · AUTO-UPDATED DAILY</span>
+              <span>YOUTUBE ARCHIVE · {videos.length.toLocaleString()} VIDEOS · {universities.length} UNIVERSITIES</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
               {isKo
-                ? "전 세계 대학별 유튜브 영상 모아보기"
-                : "Global University YouTube Archive"}
+                ? "대학별 유튜브 영상 아카이브"
+                : "University YouTube Video Hub"}
             </h1>
-            <p className="text-xs sm:text-sm font-semibold text-stone-600 max-w-2xl">
+            <p className="text-xs sm:text-sm text-stone-300 font-medium">
               {isKo
-                ? `총 ${universities.length.toLocaleString()}개 대학의 공식 캠퍼스 투어·입시 안내·재학생 브이로그 ${videos.length.toLocaleString()}편을 한곳에서 바로 재생하고, 매일 자동으로 최신 영상이 업데이트됩니다.`
-                : `Watch ${videos.length.toLocaleString()} curated official campus tours, admissions videos, and student vlogs across ${universities.length.toLocaleString()} universities worldwide — automatically refreshed daily.`}
+                ? "주제별(캠퍼스 투어·합격 후기·브이로그·유학·축제) + 대학별 멀티 필터로 원하는 대학 유튜브만 골라 썸네일로 바로 보고 재생하세요."
+                : "Filter real university YouTube videos by topic (campus tours, admissions, student vlogs, study abroad) and compare multiple schools side-by-side."}
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setViewMode("grid")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-black border-2 cursor-pointer transition ${
-                viewMode === "grid"
-                  ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                  : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
-              }`}
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              <span>{isKo ? "영상 피드" : "Video Grid"}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("byUniv")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-black border-2 cursor-pointer transition ${
-                viewMode === "byUniv"
-                  ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                  : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
-              }`}
-            >
-              <List className="w-3.5 h-3.5" />
-              <span>{isKo ? "대학별 모아보기" : "By University"}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Region Filter Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
-          {REGION_TABS.map((tab) => {
-            const active = regionTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  setRegionTab(tab.id);
-                  setSelectedUniv("");
+          {/* Search + View Toggle */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:w-[460px]">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
                   setVisibleCount(36);
                 }}
-                className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-black border cursor-pointer transition ${
-                  active
-                    ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                    : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-[#FEF9C3]"
-                }`}
-              >
-                <span>{tab.flag}</span>
-                <span>{isKo ? tab.ko : tab.en}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Search + Tag Filters + University Selector */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 pt-1">
-          <div className="md:col-span-5 relative">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setVisibleCount(36);
-              }}
-              placeholder={
-                isKo
-                  ? "대학명, 영상 제목, 채널명 검색 (예: 서울대, 연세대, MIT, 캠퍼스 투어)"
-                  : "Search university, video title, or channel..."
-              }
-              className="w-full rounded-lg border-2 border-[#18181B] bg-white pl-9 pr-8 py-2 text-xs font-bold focus:outline-none focus:bg-[#FEF9C3]"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-800 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-
-          <div className="md:col-span-4">
-            <select
-              value={selectedUniv}
-              onChange={(e) => {
-                setSelectedUniv(e.target.value);
-                setVisibleCount(36);
-              }}
-              className="w-full rounded-lg border-2 border-[#18181B] bg-white px-3 py-2 text-xs font-black focus:outline-none focus:bg-[#FEF9C3]"
-            >
-              <option value="">
-                {isKo
-                  ? `전체 대학 (${filteredUnis.length}개교)`
-                  : `All Universities (${filteredUnis.length})`}
-              </option>
-              {filteredUnis.map((u) => (
-                <option key={u.slug} value={u.slug}>
-                  {formatUniversityName(u.name, lang, u.countryCode)} ({u.videoCount})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="md:col-span-3 flex items-center gap-1 overflow-x-auto no-scrollbar">
-            {TAG_TABS.map((t) => {
-              const active = tagTab === t.id;
-              return (
+                placeholder={
+                  isKo
+                    ? "대학명·주제·채널 검색 (예: 연세대, 캠퍼스 투어, 유학)"
+                    : "Search university, topic, or channel..."
+                }
+                className="w-full rounded-lg border-2 border-stone-600 bg-stone-900 text-white placeholder:text-stone-400 pl-9 pr-8 py-2 text-xs font-bold focus:outline-none focus:border-[#FDE047]"
+              />
+              {searchQuery && (
                 <button
-                  key={t.id}
                   type="button"
-                  onClick={() => {
-                    setTagTab(t.id);
-                    setVisibleCount(36);
-                  }}
-                  className={`shrink-0 rounded-lg px-2.5 py-2 text-[11px] font-black border cursor-pointer transition ${
-                    active
-                      ? "bg-[#FDE047] text-[#18181B] border-[#18181B]"
-                      : "bg-white text-stone-600 border-stone-200 hover:bg-stone-100"
-                  }`}
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white cursor-pointer"
                 >
-                  {isKo ? t.ko : t.en}
+                  <X className="w-4 h-4" />
                 </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Quick University Emblem Chips (Top 16 in active region) */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
-          {selectedUniv && (
+              )}
+            </div>
             <button
               type="button"
-              onClick={() => setSelectedUniv("")}
-              className="shrink-0 inline-flex items-center gap-1 rounded-full bg-stone-200 text-stone-800 px-2.5 py-1 text-[11px] font-black cursor-pointer hover:bg-stone-300"
+              onClick={() => setMobileFilterOpen((o) => !o)}
+              className="lg:hidden inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#FDE047] text-[#18181B] px-3 py-2 text-xs font-black cursor-pointer"
             >
-              <RefreshCw className="w-3 h-3" />
-              <span>{isKo ? "선택 해제" : "Clear"}</span>
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>
+                {isKo ? "주제·대학 필터" : "Filters"}
+                {hasAnyFilter ? ` (${selectedTopics.length + selectedUnivs.length + (regionTab !== "ALL" ? 1 : 0)})` : ""}
+              </span>
             </button>
-          )}
-          {filteredUnis.slice(0, 18).map((u) => {
-            const active = selectedUniv === u.slug;
+          </div>
+        </div>
+
+        {/* Quick Topic Strip right inside Hero for 1-click access */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-stone-800">
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedTopics([]);
+              setVisibleCount(36);
+            }}
+            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-black transition cursor-pointer ${
+              selectedTopics.length === 0
+                ? "bg-[#FDE047] text-[#18181B]"
+                : "bg-stone-800 text-stone-200 hover:bg-stone-700"
+            }`}
+          >
+            🎬 {isKo ? "전체 주제" : "All Topics"} ({preTopicVideos.length.toLocaleString()})
+          </button>
+          {TOPIC_META.map((tp) => {
+            const active = selectedTopics.includes(tp.id);
+            const cnt = topicCounts[tp.id] || 0;
             return (
               <button
-                key={u.slug}
+                key={tp.id}
                 type="button"
-                onClick={() => setSelectedUniv(active ? "" : u.slug)}
-                className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold border cursor-pointer transition ${
+                onClick={() => toggleTopic(tp.id)}
+                className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-black transition cursor-pointer ${
                   active
-                    ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                    : "bg-white text-stone-700 border-stone-200 hover:border-[#18181B]"
+                    ? "bg-[#DC2626] text-white ring-2 ring-white/50"
+                    : "bg-stone-800 text-stone-200 hover:bg-stone-700"
                 }`}
               >
-                <UniversityEmblem
-                  shortName={u.shortName}
-                  color={u.color}
-                  logoUrl={u.logoUrl}
-                  countryCode={u.countryCode}
-                  size="xs"
-                />
-                <span>{u.region === "KR" && isKo ? u.name.ko : u.shortName}</span>
-                <span className="text-[10px] opacity-70">{u.videoCount}</span>
+                <span>{tp.emoji}</span>
+                <span>{isKo ? tp.ko : tp.en}</span>
+                <span className="text-[10px] opacity-75">({cnt})</span>
               </button>
             );
           })}
         </div>
       </section>
 
-      {/* Result Counter */}
-      <div className="flex items-center justify-between text-xs font-bold text-stone-600 px-1">
-        <span>
-          {isKo
-            ? `검색 결과: ${filteredVideos.length.toLocaleString()}개 영상 (${groupedByUniv.length.toLocaleString()}개 대학)`
-            : `Showing ${filteredVideos.length.toLocaleString()} videos across ${groupedByUniv.length.toLocaleString()} universities`}
-        </span>
-      </div>
-
-      {/* GRID VIEW */}
-      {viewMode === "grid" && (
-        <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {displayedVideos.map((v) => (
-              <article
-                key={v.id}
-                className="nb-box bg-white overflow-hidden flex flex-col justify-between group"
-              >
+      {/* 2. MAIN WORKSPACE: LEFT STICKY POWER FILTER SIDEBAR + RIGHT YOUTUBE THUMBNAIL FEED */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* LEFT SIDEBAR: MULTI-FACET FILTERS */}
+        <aside
+          className={`lg:col-span-3 space-y-4 lg:sticky lg:top-24 ${
+            mobileFilterOpen ? "block" : "hidden lg:block"
+          }`}
+        >
+          {/* Active Filter Reset Header */}
+          <div className="nb-box bg-white p-4 space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-stone-200">
+              <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-stone-800">
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>{isKo ? "강력 필터" : "Power Filters"}</span>
+              </div>
+              {hasAnyFilter && (
                 <button
                   type="button"
-                  onClick={() => setActiveVideo(v)}
-                  className="text-left cursor-pointer"
+                  onClick={resetAllFilters}
+                  className="inline-flex items-center gap-1 text-[11px] font-black text-rose-600 hover:underline cursor-pointer"
                 >
-                  <div className="relative aspect-video bg-stone-900 overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
-                      alt={v.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                    />
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition flex items-center justify-center">
-                      <span className="w-12 h-12 rounded-full bg-[#DC2626] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
-                        <Play className="w-5 h-5 fill-current ml-0.5" />
-                      </span>
-                    </div>
-                    <span className="absolute top-2 left-2 rounded bg-[#18181B]/85 text-[#FDE047] px-2 py-0.5 text-[10px] font-black">
-                      {v.tag}
-                    </span>
-                    <span className="absolute bottom-2 right-2 rounded bg-black/80 text-white px-1.5 py-0.5 text-[10px] font-bold">
-                      {v.views} · {v.duration}
-                    </span>
-                  </div>
-
-                  <div className="p-3.5 space-y-2">
-                    <div className="flex items-center gap-2">
-                      <UniversityEmblem
-                        shortName={v.univShort}
-                        color={v.univColor}
-                        logoUrl={v.univLogoUrl}
-                        countryCode={v.univCountryCode}
-                        size="xs"
-                      />
-                      <span className="text-[11px] font-black text-stone-700 truncate">
-                        {formatUniversityName(v.univName, lang, v.univCountryCode)}
-                      </span>
-                    </div>
-                    <h2 className="text-sm font-black leading-snug line-clamp-2 text-[#111111] group-hover:underline">
-                      {v.title}
-                    </h2>
-                    <div className="text-[11px] font-semibold text-stone-500 truncate">
-                      {v.channel}
-                    </div>
-                  </div>
+                  <RotateCcw className="w-3 h-3" />
+                  <span>{isKo ? "초기화" : "Reset"}</span>
                 </button>
+              )}
+            </div>
 
-                <div className="px-3.5 py-2.5 border-t border-stone-100 bg-stone-50/70 flex items-center justify-between text-[11px] font-bold">
-                  <Link
-                    href={`/univ/${v.univSlug}`}
-                    className="text-stone-600 hover:text-[#111111] inline-flex items-center gap-1"
-                  >
-                    <Building2 className="w-3.5 h-3.5" />
-                    <span>{isKo ? "대학 라운지" : "Lounge"}</span>
-                  </Link>
+            {/* A. Region / Country Filter */}
+            <div className="space-y-2">
+              <div className="text-[11px] font-black text-stone-500 uppercase">
+                {isKo ? "1. 국가 · 권역" : "1. Region / Country"}
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {REGION_TABS.map((r) => {
+                  const active = regionTab === r.id;
+                  const cnt = regionCounts[r.id] || 0;
+                  return (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => {
+                        setRegionTab(r.id);
+                        setVisibleCount(36);
+                      }}
+                      className={`flex items-center justify-between rounded-lg px-2 py-1.5 text-[11px] font-bold border cursor-pointer transition ${
+                        active
+                          ? "bg-[#18181B] text-[#FDE047] border-[#18181B] font-black"
+                          : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-[#FEF9C3]"
+                      }`}
+                    >
+                      <span className="truncate">
+                        {r.flag} {isKo ? r.ko : r.en}
+                      </span>
+                      <span className="text-[10px] opacity-75 ml-1">{cnt}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* B. Multi-Select Topic Filter */}
+            <div className="space-y-2 pt-2 border-t border-stone-200">
+              <div className="text-[11px] font-black text-stone-500 uppercase">
+                {isKo ? "2. 주제별 (중복 선택 가능)" : "2. Topics (Multi-select)"}
+              </div>
+              <div className="space-y-1">
+                {TOPIC_META.map((tp) => {
+                  const active = selectedTopics.includes(tp.id);
+                  const cnt = topicCounts[tp.id] || 0;
+                  return (
+                    <button
+                      key={tp.id}
+                      type="button"
+                      onClick={() => toggleTopic(tp.id)}
+                      className={`w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-bold border cursor-pointer transition ${
+                        active
+                          ? "bg-[#FEF9C3] border-[#18181B] text-[#111111] font-black"
+                          : "bg-white border-stone-200 text-stone-700 hover:bg-stone-50"
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-1.5 truncate">
+                        <span
+                          className={`w-4 h-4 rounded flex items-center justify-center border ${
+                            active
+                              ? "bg-[#18181B] border-[#18181B] text-[#FDE047]"
+                              : "border-stone-300 bg-white"
+                          }`}
+                        >
+                          {active && <Check className="w-3 h-3" />}
+                        </span>
+                        <span>{tp.emoji}</span>
+                        <span className="truncate">{isKo ? tp.ko : tp.en}</span>
+                      </span>
+                      <span className="text-[11px] font-black text-stone-500">{cnt}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* C. Multi-Select University Filter with Live Search */}
+            <div className="space-y-2 pt-2 border-t border-stone-200">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-black text-stone-500 uppercase">
+                  {isKo
+                    ? `3. 대학별 선택 (${sidebarUnis.length}개교)`
+                    : `3. Universities (${sidebarUnis.length})`}
+                </span>
+                {selectedUnivs.length > 0 && (
                   <button
                     type="button"
-                    onClick={() => setActiveVideo(v)}
-                    className="text-[#DC2626] font-black inline-flex items-center gap-1 cursor-pointer hover:underline"
+                    onClick={() => setSelectedUnivs([])}
+                    className="text-[10px] font-black text-rose-600 hover:underline cursor-pointer"
                   >
-                    <Play className="w-3 h-3 fill-current" />
-                    <span>{isKo ? "바로 재생" : "Play"}</span>
+                    {isKo ? `${selectedUnivs.length}개 해제` : `Clear ${selectedUnivs.length}`}
                   </button>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {filteredVideos.length > visibleCount && (
-            <div className="flex justify-center pt-2">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((c) => c + 36)}
-                className="nb-btn bg-[#FDE047] text-[#18181B] px-6 py-2.5 text-sm font-black cursor-pointer"
-              >
-                {isKo
-                  ? `영상 더 보기 (${visibleCount} / ${filteredVideos.length.toLocaleString()})`
-                  : `Load More Videos (${visibleCount} / ${filteredVideos.length.toLocaleString()})`}
-              </button>
-            </div>
-          )}
-        </>
-      )}
-
-      {/* GROUPED BY UNIVERSITY VIEW */}
-      {viewMode === "byUniv" && (
-        <div className="space-y-5">
-          {displayedGroups.map(({ uni, list }) => (
-            <section key={uni.slug} className="nb-box bg-white p-4 sm:p-5 space-y-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-200">
-                <div className="flex items-center gap-2.5">
-                  <UniversityEmblem
-                    shortName={uni.shortName}
-                    color={uni.color}
-                    logoUrl={uni.logoUrl}
-                    countryCode={uni.countryCode}
-                    size="sm"
-                  />
-                  <div>
-                    <h2 className="text-base font-black">
-                      {formatUniversityName(uni.name, lang, uni.countryCode)}
-                    </h2>
-                    <div className="text-[11px] font-semibold text-stone-500">
-                      {uni.city}, {uni.country} · {list.length}
-                      {isKo ? "개 영상" : " videos"}
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Link
-                    href={`/univ/${uni.slug}`}
-                    className="rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-bold hover:bg-stone-100 inline-flex items-center gap-1"
-                  >
-                    <Building2 className="w-3.5 h-3.5" />
-                    <span>{isKo ? "라운지" : "Lounge"}</span>
-                  </Link>
-                  <Link
-                    href={`/raw?schools=${encodeURIComponent(uni.slug)}`}
-                    className="rounded-lg border border-[#18181B] bg-[#FEF9C3] px-2.5 py-1 text-xs font-black hover:bg-[#FDE047] inline-flex items-center gap-1"
-                  >
-                    <BarChart3 className="w-3.5 h-3.5" />
-                    <span>{isKo ? "합격 데이터" : "Admissions DB"}</span>
-                  </Link>
-                </div>
+                )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {list.slice(0, 8).map((v) => (
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <input
+                  type="text"
+                  value={univFilterSearch}
+                  onChange={(e) => setUnivFilterSearch(e.target.value)}
+                  placeholder={isKo ? "대학 검색 (예: 서울대, MIT, 도쿄대)" : "Filter universities..."}
+                  className="w-full rounded-lg border border-stone-300 bg-stone-50 pl-8 pr-7 py-1.5 text-xs font-bold focus:outline-none focus:bg-white focus:border-[#18181B]"
+                />
+                {univFilterSearch && (
                   <button
-                    key={v.id}
                     type="button"
-                    onClick={() => setActiveVideo(v)}
-                    className="text-left rounded-xl border border-stone-200 overflow-hidden hover:border-[#18181B] transition group cursor-pointer bg-stone-50"
+                    onClick={() => setUnivFilterSearch("")}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-800 cursor-pointer"
                   >
-                    <div className="relative aspect-video bg-stone-900">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
-                        alt={v.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                      <span className="absolute bottom-1.5 right-1.5 rounded bg-black/80 text-white px-1.5 py-0.5 text-[10px] font-bold">
-                        {v.views}
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="max-h-72 overflow-y-auto space-y-1 pr-1">
+                {sidebarUnis.slice(0, 120).map((u) => {
+                  const active = selectedUnivs.includes(u.slug);
+                  return (
+                    <button
+                      key={u.slug}
+                      type="button"
+                      onClick={() => toggleUniv(u.slug)}
+                      className={`w-full flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs font-bold border cursor-pointer transition ${
+                        active
+                          ? "bg-[#18181B] text-[#FDE047] border-[#18181B] font-black"
+                          : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50"
+                      }`}
+                    >
+                      <span className="flex items-center gap-1.5 min-w-0">
+                        <UniversityEmblem
+                          shortName={u.shortName}
+                          color={u.color}
+                          logoUrl={u.logoUrl}
+                          countryCode={u.countryCode}
+                          size="xs"
+                        />
+                        <span className="truncate">
+                          {formatUniversityName(u.name, lang, u.countryCode)}
+                        </span>
                       </span>
-                    </div>
-                    <div className="p-2.5 space-y-1">
-                      <div className="text-[10px] font-black text-stone-500">{v.tag}</div>
-                      <div className="text-xs font-black line-clamp-2 group-hover:underline">
-                        {v.title}
-                      </div>
-                    </div>
+                      <span className="shrink-0 text-[10px] font-black opacity-75">
+                        {u.videoCount}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        {/* RIGHT MAIN CONTENT: TOOLBAR + THUMBNAIL GRID */}
+        <section className="lg:col-span-9 space-y-4">
+          {/* Toolbar: Result count + Sort + View Mode */}
+          <div className="nb-box bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-black text-[#111111]">
+                {isKo
+                  ? `영상 ${filteredVideos.length.toLocaleString()}편`
+                  : `${filteredVideos.length.toLocaleString()} Videos`}
+              </span>
+              <span className="text-xs font-bold text-stone-500">
+                ({groupedByUniv.length.toLocaleString()}
+                {isKo ? "개 대학" : " schools"})
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={sortMode}
+                onChange={(e) => {
+                  const next = e.target.value as SortMode;
+                  setSortMode(next);
+                  if (next === "shuffle") setShuffleSeed((s) => s + 1);
+                }}
+                className="rounded-lg border-2 border-[#18181B] bg-white px-2.5 py-1.5 text-xs font-black focus:outline-none"
+              >
+                <option value="recommended">{isKo ? "추천순 (투어·입시·브이로그 우선)" : "Recommended"}</option>
+                <option value="views">{isKo ? "조회수 인기순" : "Most Viewed"}</option>
+                <option value="univ">{isKo ? "대학 이름순" : "By University Name"}</option>
+                <option value="shuffle">{isKo ? "랜덤 셔플" : "Random Shuffle"}</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSortMode("shuffle");
+                  setShuffleSeed((s) => s + 1);
+                }}
+                className="rounded-lg border border-stone-300 bg-stone-50 hover:bg-[#FEF9C3] px-2.5 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+                title={isKo ? "영상 랜덤 섞기" : "Shuffle"}
+              >
+                <Shuffle className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{isKo ? "섞기" : "Shuffle"}</span>
+              </button>
+
+              <div className="inline-flex rounded-lg border-2 border-[#18181B] overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("grid")}
+                  className={`px-2.5 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer ${
+                    viewMode === "grid"
+                      ? "bg-[#18181B] text-[#FDE047]"
+                      : "bg-white text-stone-700 hover:bg-stone-100"
+                  }`}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <span>{isKo ? "썸네일" : "Grid"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("byUniv")}
+                  className={`px-2.5 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer ${
+                    viewMode === "byUniv"
+                      ? "bg-[#18181B] text-[#FDE047]"
+                      : "bg-white text-stone-700 hover:bg-stone-100"
+                  }`}
+                >
+                  <List className="w-3.5 h-3.5" />
+                  <span>{isKo ? "대학별" : "By School"}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Active Selected Filter Pills + Direct YouTube Search Shortcuts */}
+          {(selectedUnivs.length > 0 || selectedTopics.length > 0) && (
+            <div className="bg-[#FEF9C3]/70 border-2 border-[#18181B] rounded-xl p-3 space-y-2.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {selectedUnivs.map((slug) => {
+                  const u = uniBySlug.get(slug);
+                  return (
+                    <button
+                      key={slug}
+                      type="button"
+                      onClick={() => toggleUniv(slug)}
+                      className="inline-flex items-center gap-1 rounded-full bg-[#18181B] text-[#FDE047] px-2.5 py-1 text-[11px] font-black cursor-pointer"
+                    >
+                      <span>{u ? formatUniversityName(u.name, lang, u.countryCode) : slug}</span>
+                      <X className="w-3 h-3" />
+                    </button>
+                  );
+                })}
+                {selectedTopics.map((tp) => (
+                  <button
+                    key={tp}
+                    type="button"
+                    onClick={() => toggleTopic(tp)}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#DC2626] text-white px-2.5 py-1 text-[11px] font-black cursor-pointer"
+                  >
+                    <span>
+                      {TOPIC_BY_ID[tp].emoji} {isKo ? TOPIC_BY_ID[tp].ko : TOPIC_BY_ID[tp].en}
+                    </span>
+                    <X className="w-3 h-3" />
                   </button>
                 ))}
               </div>
-            </section>
-          ))}
-        </div>
-      )}
 
-      {filteredVideos.length === 0 && (
-        <div className="nb-box bg-white p-10 text-center space-y-2">
-          <div className="text-sm font-black">
-            {isKo ? "조건에 맞는 영상이 없습니다." : "No matching university videos found."}
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setRegionTab("ALL");
-              setTagTab("ALL");
-              setSelectedUniv("");
-              setSearchQuery("");
-            }}
-            className="nb-btn bg-[#FDE047] text-[#18181B] px-4 py-1.5 text-xs font-black cursor-pointer"
-          >
-            {isKo ? "필터 초기화" : "Reset Filters"}
-          </button>
-        </div>
-      )}
+              {primarySelectedUni && (
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-stone-300/70 text-[11px]">
+                  <span className="font-black text-stone-700">
+                    {isKo ? "YouTube 바로 검색:" : "More on YouTube:"}
+                  </span>
+                  {[
+                    { label: isKo ? "캠퍼스 투어" : "Campus Tour", q: isKo ? `${primarySelectedUni.name.ko} 캠퍼스 투어` : `${primarySelectedUni.name.en} campus tour` },
+                    { label: isKo ? "합격 후기·입결" : "Admissions Stats", q: isKo ? `${primarySelectedUni.name.ko} 합격 후기` : `${primarySelectedUni.name.en} admissions stats` },
+                    { label: isKo ? "재학생 브이로그" : "Student Vlog", q: isKo ? `${primarySelectedUni.name.ko} 브이로그` : `${primarySelectedUni.name.en} day in the life vlog` },
+                  ].map((s) => (
+                    <a
+                      key={s.label}
+                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(s.q)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-md bg-white border border-stone-300 hover:border-[#18181B] px-2 py-0.5 font-bold text-stone-700"
+                    >
+                      <span>{s.label}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
-      {/* INLINE YOUTUBE PLAYER MODAL */}
+          {/* THUMBNAIL GRID VIEW */}
+          {viewMode === "grid" && (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                {displayedVideos.map((v) => {
+                  const tpMeta = TOPIC_BY_ID[v.topic] || TOPIC_BY_ID.official;
+                  return (
+                    <article
+                      key={v.id}
+                      className="nb-box bg-white overflow-hidden flex flex-col justify-between group"
+                    >
+                      <div>
+                        {/* Clickable HD Thumbnail */}
+                        <button
+                          type="button"
+                          onClick={() => setActiveVideo(v)}
+                          className="relative block w-full aspect-video bg-stone-900 overflow-hidden cursor-pointer"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
+                            alt={v.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                          />
+                          <div className="absolute inset-0 bg-black/15 group-hover:bg-black/35 transition flex items-center justify-center">
+                            <span className="w-12 h-12 rounded-full bg-[#DC2626]/95 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                              <Play className="w-5 h-5 fill-current ml-0.5" />
+                            </span>
+                          </div>
+                          <span
+                            className={`absolute top-2 left-2 rounded-md px-2 py-0.5 text-[10px] font-black shadow ${tpMeta.badgeClass}`}
+                          >
+                            {tpMeta.emoji} {isKo ? tpMeta.ko : tpMeta.en}
+                          </span>
+                          <span className="absolute bottom-2 right-2 rounded bg-black/85 text-white px-1.5 py-0.5 text-[10px] font-bold">
+                            {v.views} · {v.duration}
+                          </span>
+                        </button>
+
+                        {/* Meta Info */}
+                        <div className="p-3.5 space-y-2">
+                          <button
+                            type="button"
+                            onClick={() => toggleUniv(v.univSlug)}
+                            className="flex items-center gap-2 max-w-full hover:underline cursor-pointer"
+                            title={isKo ? "이 대학 영상만 필터링" : "Filter by this university"}
+                          >
+                            <UniversityEmblem
+                              shortName={v.univShort}
+                              color={v.univColor}
+                              logoUrl={v.univLogoUrl}
+                              countryCode={v.univCountryCode}
+                              size="xs"
+                            />
+                            <span className="text-[11px] font-black text-stone-800 truncate">
+                              {formatUniversityName(v.univName, lang, v.univCountryCode)}
+                            </span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => setActiveVideo(v)}
+                            className="text-left block w-full cursor-pointer"
+                          >
+                            <h2 className="text-[13px] font-black leading-snug line-clamp-2 text-[#111111] group-hover:text-[#DC2626] transition">
+                              {v.title}
+                            </h2>
+                          </button>
+
+                          <div className="text-[11px] font-semibold text-stone-500 truncate">
+                            {v.channel}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Bottom Action Bar */}
+                      <div className="px-3.5 py-2 border-t border-stone-100 bg-stone-50 flex items-center justify-between gap-2 text-[11px] font-bold">
+                        <div className="flex items-center gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => setActiveVideo(v)}
+                            className="text-[#DC2626] font-black inline-flex items-center gap-1 cursor-pointer hover:underline"
+                          >
+                            <Play className="w-3 h-3 fill-current" />
+                            <span>{isKo ? "바로 재생" : "Play"}</span>
+                          </button>
+                          <a
+                            href={`https://www.youtube.com/watch?v=${v.youtubeId}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-stone-600 hover:text-[#111111] inline-flex items-center gap-0.5"
+                          >
+                            <span>YouTube</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        </div>
+                        <Link
+                          href={`/univ/${v.univSlug}`}
+                          className="text-stone-500 hover:text-[#111111] inline-flex items-center gap-1"
+                        >
+                          <Building2 className="w-3 h-3" />
+                          <span>{isKo ? "라운지" : "Lounge"}</span>
+                        </Link>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {filteredVideos.length > visibleCount && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((c) => c + 36)}
+                    className="nb-btn bg-[#FDE047] text-[#18181B] px-6 py-2.5 text-sm font-black cursor-pointer"
+                  >
+                    {isKo
+                      ? `유튜브 영상 더 보기 (${visibleCount} / ${filteredVideos.length.toLocaleString()}편)`
+                      : `Load More Videos (${visibleCount} / ${filteredVideos.length.toLocaleString()})`}
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* GROUPED BY UNIVERSITY VIEW */}
+          {viewMode === "byUniv" && (
+            <div className="space-y-5">
+              {displayedGroups.map(({ uni, list }) => (
+                <section key={uni.slug} className="nb-box bg-white p-4 sm:p-5 space-y-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-200">
+                    <div className="flex items-center gap-2.5">
+                      <UniversityEmblem
+                        shortName={uni.shortName}
+                        color={uni.color}
+                        logoUrl={uni.logoUrl}
+                        countryCode={uni.countryCode}
+                        size="sm"
+                      />
+                      <div>
+                        <h2 className="text-base font-black">
+                          {formatUniversityName(uni.name, lang, uni.countryCode)}
+                        </h2>
+                        <div className="text-[11px] font-semibold text-stone-500">
+                          {uni.city}, {uni.country} · {list.length}
+                          {isKo ? "편" : " videos"}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Link
+                        href={`/univ/${uni.slug}`}
+                        className="rounded-lg border border-stone-300 px-2.5 py-1 text-xs font-bold hover:bg-stone-100 inline-flex items-center gap-1"
+                      >
+                        <Building2 className="w-3.5 h-3.5" />
+                        <span>{isKo ? "라운지" : "Lounge"}</span>
+                      </Link>
+                      <Link
+                        href={`/raw?schools=${encodeURIComponent(uni.slug)}`}
+                        className="rounded-lg border border-[#18181B] bg-[#FEF9C3] px-2.5 py-1 text-xs font-black hover:bg-[#FDE047] inline-flex items-center gap-1"
+                      >
+                        <BarChart3 className="w-3.5 h-3.5" />
+                        <span>{isKo ? "합격 DB" : "Raw DB"}</span>
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                    {list.slice(0, 8).map((v) => {
+                      const tpMeta = TOPIC_BY_ID[v.topic] || TOPIC_BY_ID.official;
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => setActiveVideo(v)}
+                          className="text-left rounded-xl border border-stone-200 overflow-hidden hover:border-[#18181B] transition group cursor-pointer bg-stone-50"
+                        >
+                          <div className="relative aspect-video bg-stone-900">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
+                              alt={v.title}
+                              loading="lazy"
+                              className="w-full h-full object-cover"
+                            />
+                            <span className={`absolute top-1.5 left-1.5 rounded px-1.5 py-0.5 text-[9.5px] font-black ${tpMeta.badgeClass}`}>
+                              {tpMeta.emoji} {isKo ? tpMeta.ko : tpMeta.en}
+                            </span>
+                            <span className="absolute bottom-1.5 right-1.5 rounded bg-black/85 text-white px-1.5 py-0.5 text-[10px] font-bold">
+                              {v.views}
+                            </span>
+                          </div>
+                          <div className="p-2.5">
+                            <div className="text-xs font-black line-clamp-2 group-hover:text-[#DC2626]">
+                              {v.title}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              ))}
+            </div>
+          )}
+
+          {filteredVideos.length === 0 && (
+            <div className="nb-box bg-white p-10 text-center space-y-3">
+              <div className="text-sm font-black">
+                {isKo
+                  ? "선택한 필터 조건에 맞는 유튜브 영상이 없습니다."
+                  : "No YouTube videos match your current filters."}
+              </div>
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="nb-btn bg-[#FDE047] text-[#18181B] px-4 py-1.5 text-xs font-black cursor-pointer"
+              >
+                {isKo ? "모든 필터 초기화" : "Reset All Filters"}
+              </button>
+            </div>
+          )}
+        </section>
+      </div>
+
+      {/* 3. INLINE YOUTUBE THEATER PLAYER MODAL + SAME-SCHOOL PLAYLIST */}
       {activeVideo && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="w-full max-w-4xl bg-white rounded-2xl border-2 border-[#18181B] overflow-hidden shadow-2xl"
+            className="w-full max-w-4xl bg-white rounded-2xl border-2 border-[#18181B] overflow-hidden shadow-2xl my-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-4 py-3 bg-[#18181B] text-white flex items-center justify-between gap-3">
@@ -580,35 +966,67 @@ export default function UniversityVideosClient({
               />
             </div>
 
-            <div className="p-4 flex flex-wrap items-center justify-between gap-3 bg-stone-50">
-              <div className="text-xs font-bold text-stone-600">
-                {activeVideo.channel} · {activeVideo.views} · {activeVideo.tag}
+            <div className="p-4 space-y-3 bg-stone-50">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs font-bold text-stone-600">
+                  {activeVideo.channel} · {activeVideo.views} · {activeVideo.duration}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    href={`/univ/${activeVideo.univSlug}`}
+                    className="rounded-lg border-2 border-[#18181B] bg-white px-3 py-1.5 text-xs font-black hover:bg-stone-100 inline-flex items-center gap-1"
+                  >
+                    <Building2 className="w-3.5 h-3.5" />
+                    <span>{isKo ? "대학 라운지" : "Lounge"}</span>
+                  </Link>
+                  <Link
+                    href={`/raw?schools=${encodeURIComponent(activeVideo.univSlug)}`}
+                    className="rounded-lg border-2 border-[#18181B] bg-[#FDE047] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+                  >
+                    <BarChart3 className="w-3.5 h-3.5" />
+                    <span>{isKo ? "실제 합격 DB" : "Admissions DB"}</span>
+                  </Link>
+                  <a
+                    href={`https://www.youtube.com/watch?v=${activeVideo.youtubeId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-stone-700 hover:bg-stone-100 inline-flex items-center gap-1"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>YouTube</span>
+                  </a>
+                </div>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <Link
-                  href={`/univ/${activeVideo.univSlug}`}
-                  className="rounded-lg border-2 border-[#18181B] bg-white px-3 py-1.5 text-xs font-black hover:bg-stone-100 inline-flex items-center gap-1"
-                >
-                  <Building2 className="w-3.5 h-3.5" />
-                  <span>{isKo ? "대학 라운지 가기" : "University Lounge"}</span>
-                </Link>
-                <Link
-                  href={`/raw?schools=${encodeURIComponent(activeVideo.univSlug)}`}
-                  className="rounded-lg border-2 border-[#18181B] bg-[#FDE047] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
-                >
-                  <BarChart3 className="w-3.5 h-3.5" />
-                  <span>{isKo ? "실제 합격 데이터" : "Admissions Data"}</span>
-                </Link>
-                <a
-                  href={`https://www.youtube.com/watch?v=${activeVideo.youtubeId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-stone-700 hover:bg-stone-100 inline-flex items-center gap-1"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>YouTube</span>
-                </a>
-              </div>
+
+              {modalRelated.length > 0 && (
+                <div className="pt-2.5 border-t border-stone-200 space-y-2">
+                  <div className="text-[11px] font-black text-stone-500">
+                    {isKo
+                      ? `${formatUniversityName(activeVideo.univName, lang, activeVideo.univCountryCode)} 다른 영상 바로 보기`
+                      : `More from ${formatUniversityName(activeVideo.univName, lang, activeVideo.univCountryCode)}`}
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {modalRelated.slice(0, 3).map((rv) => (
+                      <button
+                        key={rv.id}
+                        type="button"
+                        onClick={() => setActiveVideo(rv)}
+                        className="flex items-center gap-2 rounded-lg border border-stone-200 bg-white hover:border-[#18181B] p-1.5 text-left cursor-pointer"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={`https://i.ytimg.com/vi/${rv.youtubeId}/default.jpg`}
+                          alt={rv.title}
+                          className="w-14 h-10 object-cover rounded shrink-0"
+                        />
+                        <span className="text-[11px] font-bold line-clamp-2 leading-tight">
+                          {rv.title}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -64,10 +64,10 @@ export default function Navbar() {
       match: (p: string) => p.startsWith("/map"),
     },
     {
-      href: "/videos",
-      label: lang === "ko" ? "대학 영상" : "Videos",
+      href: "/youtube",
+      label: lang === "ko" ? "대학 유튜브" : "YouTube",
       icon: PlaySquare,
-      match: (p: string) => p.startsWith("/videos"),
+      match: (p: string) => p.startsWith("/videos") || p.startsWith("/youtube"),
     },
     {
       href: "/lounge",
