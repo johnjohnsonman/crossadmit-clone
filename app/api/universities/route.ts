@@ -43,6 +43,33 @@ export async function GET(request: Request) {
       );
     }
 
+    if (mode === "majors") {
+      const slugsParam = (searchParams.get("slugs") || "")
+        .split(",")
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean)
+        .slice(0, 12);
+      const slugSet = new Set(slugsParam);
+      const majorsBySlug: Record<string, Array<{ name: string; nameEn: string; track: string }>> = {};
+      for (const u of list) {
+        if (slugSet.has(u.slug.toLowerCase())) {
+          majorsBySlug[u.slug] = (u.majors || []).map((m) => ({
+            name: m.name,
+            nameEn: m.nameEn,
+            track: m.track,
+          }));
+        }
+      }
+      return NextResponse.json(
+        { success: true, majorsBySlug },
+        {
+          headers: {
+            "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+          },
+        }
+      );
+    }
+
     const payload =
       mode === "picker"
         ? list.map((u) => ({
@@ -69,13 +96,6 @@ export async function GET(request: Request) {
             city: u.city,
             color: u.color,
             logoUrl: u.logoUrl,
-            majors: (u.majors || []).map((m) => ({
-              name: m.name,
-              nameEn: m.nameEn,
-              nameJa: m.nameJa,
-              nameZh: m.nameZh,
-              track: m.track,
-            })),
           }))
         : compact
         ? list.map((u) => ({

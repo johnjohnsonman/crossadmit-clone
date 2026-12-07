@@ -181,6 +181,24 @@ export const MULTILINGUAL_MAJOR_CATALOG: MultilingualMajorEntry[] = [
   { name: "전통건축·문화재보존학과", nameEn: "Traditional Architecture & Heritage Conservation", nameJa: "文化財保存学科", nameZh: "文物保护与传统建筑系", track: "arts", category: "특수·국방·항공·해양", aliases: ["문화재", "전통건축", "전통미술", "heritage", "conservation"] },
   { name: "철도운전·시스템공학과", nameEn: "Railway Systems & Operations Engineering", nameJa: "鉄道システム工学科", nameZh: "铁道工程系", track: "stem", category: "특수·국방·항공·해양", aliases: ["철도", "철도운전", "철도경영", "railway"] },
   { name: "수산생명의학과", nameEn: "Aquatic Life Medicine", nameJa: "水産生命医学科", nameZh: "水产医学系", track: "medical", category: "특수·국방·항공·해양", aliases: ["수산", "수산생명", "수산질병", "aquatic"] },
+
+  // === 12. 글로벌·영미·유럽·대학원 특화 전공 (PPE, MBA, JD, MPP, Quant, etc.) ===
+  { name: "철학·정치·경제학(PPE)", nameEn: "Philosophy, Politics & Economics (PPE)", nameJa: "哲学・政治学・経済学(PPE)", nameZh: "哲学、政治学与经济学(PPE)", track: "humanities", category: "사회·법정·미디어", aliases: ["ppe", "oxford ppe", "정치철학경제"] },
+  { name: "MBA (경영학 석사)", nameEn: "MBA (Master of Business Administration)", nameJa: "MBA（経営学修士）", nameZh: "工商管理硕士 (MBA)", track: "business", category: "경영·경제·금융", aliases: ["mba", "경영전문대학원", "executive mba"] },
+  { name: "로스쿨 (JD / LLB)", nameEn: "Law (JD / LLB / LLM)", nameJa: "法科大学院 (JD / LLB)", nameZh: "法学博士/学士 (JD / LLB)", track: "law", category: "사회·법정·미디어", aliases: ["jd", "llb", "llm", "법학전문대학원", "로스쿨", "law school"] },
+  { name: "공공정책학 (MPP/MPA)", nameEn: "Public Policy (MPP / MPA)", nameJa: "公共政策学 (MPP / MPA)", nameZh: "公共政策学 (MPP / MPA)", track: "humanities", category: "사회·법정·미디어", aliases: ["mpp", "mpa", "공공정책", "국제개발", "public policy"] },
+  { name: "금융공학·퀀트", nameEn: "Financial Engineering & Quantitative Finance", nameJa: "金融工学・クオンツ", nameZh: "金融工程与量化金融", track: "business", category: "경영·경제·금융", aliases: ["mfe", "quant", "금융공학", "퀀트", "계량경제", "econometrics", "actuarial", "보험계리"] },
+  { name: "공급망·물류경영학", nameEn: "Supply Chain & Operations Management", nameJa: "サプライチェーン・物流経営学", nameZh: "供应链与运营管理", track: "business", category: "경영·경제·금융", aliases: ["scm", "supply chain", "operations", "물류경영", "공급망"] },
+  { name: "마케팅학", nameEn: "Marketing", nameJa: "マーケティング学科", nameZh: "市场营销系", track: "business", category: "경영·경제·금융", aliases: ["마케팅", "marketing", "브랜드", "디지털마케팅"] },
+  { name: "자연과학통합(Natural Sciences)", nameEn: "Natural Sciences", nameJa: "自然科学部", nameZh: "自然科学综合专业", track: "stem", category: "자연과학·생명", aliases: ["natsci", "natural sciences", "자연과학", "이학부", "理学部"] },
+  { name: "응용수학·계산과학", nameEn: "Applied Mathematics & Computational Science", nameJa: "応用数学・計算科学", nameZh: "应用数学与计算科学", track: "stem", category: "자연과학·생명", aliases: ["applied math", "computational", "응용수학", "계산과학", "수리통계"] },
+  { name: "심볼릭시스템·인지과학", nameEn: "Symbolic Systems & Cognitive Science", nameJa: "認知科学・シンボリックシステム", nameZh: "认知科学与符号系统", track: "stem", category: "IT·컴퓨터·AI", aliases: ["symsys", "symbolic systems", "cognitive science", "인지과학"] },
+  { name: "전기·컴퓨터공학(EECS)", nameEn: "Electrical Engineering & Computer Sciences (EECS)", nameJa: "電気電子・情報工学 (EECS)", nameZh: "电子工程与计算机科学 (EECS)", track: "stem", category: "IT·컴퓨터·AI", aliases: ["eecs", "ece", "course 6", "전기컴퓨터공학"] },
+  { name: "공중보건학 (MPH / Public Health)", nameEn: "Public Health (MPH / Global Health)", nameJa: "公衆衛生学 (MPH)", nameZh: "公共卫生学 (MPH)", track: "medical", category: "의약·보건·간호", aliases: ["mph", "global health", "epidemiology", "공중보건", "역학"] },
+  { name: "동아시아학·지역학", nameEn: "East Asian & Area Studies", nameJa: "東アジア・地域研究学科", nameZh: "东亚研究与区域研究系", track: "intl", category: "인문·어문·철학", aliases: ["east asian", "asian studies", "area studies", "동아시아학", "지역학", "국제교양"] },
+  { name: "비교문학·고전학", nameEn: "Comparative Literature & Classics", nameJa: "比較文学・古典学科", nameZh: "比较文学与古典学系", track: "humanities", category: "인문·어문·철학", aliases: ["classics", "comparative literature", "비교문학", "고전학", "서양고전"] },
+  { name: "미술사·큐레이터학", nameEn: "Art History & Curatorial Studies", nameJa: "美術史学科", nameZh: "艺术史与策展系", track: "arts", category: "예체능·디자인", aliases: ["art history", "미술사", "예술경영", "큐레이터", "arts management"] },
+  { name: "환경과학·지속가능성학", nameEn: "Environmental Science & Sustainability", nameJa: "環境科学・サステナビリティ学科", nameZh: "环境科学与可持续发展系", track: "stem", category: "자연과학·생명", aliases: ["sustainability", "environmental studies", "기후변화", "환경과학", "지속가능"] },
 ];
 
 // Fast normalized lookup index from Korean/English major names -> MultilingualMajorEntry

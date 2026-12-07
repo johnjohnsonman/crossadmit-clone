@@ -16,10 +16,10 @@ interface MajorAutocompleteProps {
 }
 
 /**
- * Fast, multilingual typing-search major combobox (KO / EN / JA / ZH + Korean/English abbreviations).
+ * IME-safe, multilingual typing-search major combobox (KO / EN / JA / ZH + Korean/English abbreviations).
+ * - Immune to Korean/Japanese/Chinese IME compositionend race conditions on click
  * - Prioritizes this university's actual opened majors first
- * - Falls back to full 105+ multilingual catalog
- * - Always offers 1-click custom major input if user types a niche/new department name!
+ * - Always allows 1-click custom major registration or direct typing
  */
 export default function MajorAutocomplete({
   value,
@@ -34,27 +34,32 @@ export default function MajorAutocomplete({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState(value || "");
   const [activeIdx, setActiveIdx] = useState(0);
+  const [confirmed, setConfirmed] = useState(Boolean(value));
   const containerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const lastSelectTsRef = useRef<number>(0);
 
   useEffect(() => {
     setQuery(value || "");
+    if (value) setConfirmed(true);
   }, [value]);
 
   useEffect(() => {
-    const onDocClick = (e: MouseEvent) => {
+    const onDocPointerDown = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
-        // Commit typed value if custom allowed and non-empty
-        if (allowCustom && query.trim() && query.trim() !== value) {
-          onChange(query.trim());
-        } else {
+        const trimmedNow = (inputRef.current?.value ?? query).trim();
+        if (allowCustom && trimmedNow) {
+          if (trimmedNow !== value) onChange(trimmedNow);
+          setQuery(trimmedNow);
+          setConfirmed(true);
+        } else if (!trimmedNow) {
           setQuery(value || "");
         }
       }
     };
-    document.addEventListener("mousedown", onDocClick);
-    return () => document.removeEventListener("mousedown", onDocClick);
+    document.addEventListener("mousedown", onDocPointerDown);
+    return () => document.removeEventListener("mousedown", onDocPointerDown);
   }, [allowCustom, onChange, query, value]);
 
   const results = useMemo(
@@ -76,13 +81,21 @@ export default function MajorAutocomplete({
 
   const showCustomOption = allowCustom && trimmed.length >= 2 && !hasExact;
 
-  const handleSelect = (val: string) => {
-    onChange(val);
-    setQuery(val);
+  const commitSelection = (val: string) => {
+    const clean = val.trim();
+    if (!clean) return;
+    // Stamp selection time BEFORE blur so any Korean/Japanese/Chinese IME compositionend flush is ignored
+    lastSelectTsRef.current = Date.now();
+    onChange(clean);
+    setQuery(clean);
+    setConfirmed(true);
     setOpen(false);
+    inputRef.current?.blur();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    // Ignore Enter while Korean/JP/ZH IME is mid-composition
+    if (e.nativeEvent.isComposing) return;
     const total = results.length + (showCustomOption ? 1 : 0);
     if (!open && (e.key === "ArrowDown" || e.key === "Enter")) {
       setOpen(true);
@@ -97,13 +110,16 @@ export default function MajorAutocomplete({
     } else if (e.key === "Enter") {
       e.preventDefault();
       if (activeIdx < results.length && results[activeIdx]) {
-        handleSelect(results[activeIdx].value);
+        commitSelection(results[activeIdx].value);
       } else if (showCustomOption) {
-        handleSelect(trimmed);
+        commitSelection(trimmed);
+      } else if (allowCustom && trimmed) {
+        commitSelection(trimmed);
       }
     } else if (e.key === "Escape") {
       setOpen(false);
       setQuery(value || "");
+      inputRef.current?.blur();
     }
   };
 
@@ -120,7 +136,11 @@ export default function MajorAutocomplete({
   return (
     <div ref={containerRef} className="relative w-full">
       <div className="relative flex items-center">
-        <Search className="w-3.5 h-3.5 absolute left-2.5 text-stone-400 pointer-events-none" />
+        {confirmed && !open && query ? (
+          <Check className="w-3.5 h-3.5 absolute left-2.5 text-emerald-600 pointer-events-none" />
+        ) : (
+          <Search className="w-3.5 h-3.5 absolute left-2.5 text-stone-400 pointer-events-none" />
+        )}
         <input
           ref={inputRef}
           type="text"
@@ -130,22 +150,34 @@ export default function MajorAutocomplete({
             setActiveIdx(0);
           }}
           onChange={(e) => {
-            setQuery(e.target.value);
+            // Ignore late Korean/JP/ZH IME flush right after an explicit option click
+            if (Date.now() - lastSelectTsRef.current < 160) return;
+            const next = e.target.value;
+            setQuery(next);
+            setConfirmed(false);
+            if (allowCustom) {
+              onChange(next.trim());
+            }
             setOpen(true);
             setActiveIdx(0);
           }}
           onKeyDown={handleKeyDown}
           placeholder={defaultPlaceholder}
-          className={`w-full border border-[#111111] bg-[#FFFBEB] focus:bg-white focus:outline-none pl-7 pr-7 font-bold text-[#111111] placeholder:text-stone-400 ${
-            compact ? "py-1 text-xs" : "py-2 text-xs sm:text-sm rounded-lg"
-          }`}
+          className={`w-full border bg-[#FFFBEB] focus:bg-white focus:outline-none pl-7 pr-7 font-bold text-[#111111] placeholder:text-stone-400 transition ${
+            confirmed && !open && query
+              ? "border-emerald-600 bg-emerald-50/40"
+              : "border-[#111111]"
+          } ${compact ? "py-1.5 text-xs" : "py-2 text-xs sm:text-sm rounded-lg"}`}
         />
         {query && (
           <button
             type="button"
             tabIndex={-1}
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => {
+              lastSelectTsRef.current = 0;
               setQuery("");
+              setConfirmed(false);
               onChange("");
               setOpen(true);
               inputRef.current?.focus();
@@ -179,7 +211,11 @@ export default function MajorAutocomplete({
                 type="button"
                 onMouseDown={(e) => {
                   e.preventDefault();
-                  handleSelect(item.value);
+                }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  commitSelection(item.value);
                 }}
                 onMouseEnter={() => setActiveIdx(idx)}
                 className={`w-full text-left px-2.5 py-2 flex items-center justify-between gap-2 text-xs transition cursor-pointer border-b border-stone-50 last:border-b-0 ${
@@ -221,7 +257,11 @@ export default function MajorAutocomplete({
               type="button"
               onMouseDown={(e) => {
                 e.preventDefault();
-                handleSelect(trimmed);
+              }}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                commitSelection(trimmed);
               }}
               className={`w-full text-left px-2.5 py-2.5 flex items-center gap-1.5 text-xs font-black text-[#111111] bg-[#FAFAF9] hover:bg-[#FEF9C3] border-t border-stone-200 cursor-pointer ${
                 activeIdx === results.length ? "bg-[#FEF9C3]" : ""

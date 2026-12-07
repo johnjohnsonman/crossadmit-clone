@@ -26,15 +26,13 @@ function RegisterFlowInner() {
   const { lang, verifiedUniversity, t } = useApp();
 
   const [universities, setUniversities] = useState<RegisterUni[]>([]);
+  const [majorsBySlug, setMajorsBySlug] = useState<Record<string, UniversityMajor[]>>({});
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [regionFilter, setRegionFilter] = useState<string>("ALL");
   const [search, setSearch] = useState<string>("");
-  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(["snu", "yonsei"]);
-  const [selectedMajors, setSelectedMajors] = useState<Record<string, string>>({
-    snu: "컴퓨터공학부",
-    yonsei: "경영학과",
-  });
-  const [enrolledSlug, setEnrolledSlug] = useState<string>("snu");
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
+  const [selectedMajors, setSelectedMajors] = useState<Record<string, string>>({});
+  const [enrolledSlug, setEnrolledSlug] = useState<string>("");
   const [reasonTags, setReasonTags] = useState<string[]>([]);
   const [quote, setQuote] = useState<string>("");
   const [verified, setVerified] = useState<boolean>(true);
@@ -60,12 +58,8 @@ function RegisterFlowInner() {
             const r = list.find((u) => u.slug === rightParam);
             if (l && r) {
               setSelectedSlugs([l.slug, r.slug]);
-              setSelectedMajors({
-                [l.slug]: l.majors?.[0]?.name || "전공",
-                [r.slug]: r.majors?.[0]?.name || "전공",
-              });
               setEnrolledSlug(l.slug);
-              setStep(2);
+              setStep(1);
             }
           }
         }
@@ -75,6 +69,23 @@ function RegisterFlowInner() {
     };
     load();
   }, [searchParams]);
+
+  // On-demand fast majors fetch for selected universities only (~6 KB, <20ms)
+  useEffect(() => {
+    const missing = selectedSlugs.filter((s) => !majorsBySlug[s]);
+    if (missing.length === 0) return;
+    let active = true;
+    fetch(`/api/universities?mode=majors&slugs=${encodeURIComponent(missing.join(","))}`)
+      .then((r) => r.json())
+      .then((json) => {
+        if (!active || !json.success || !json.majorsBySlug) return;
+        setMajorsBySlug((prev) => ({ ...prev, ...json.majorsBySlug }));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [selectedSlugs, majorsBySlug]);
 
   const uniMap = useMemo(() => new Map(universities.map((u) => [u.slug, u])), [universities]);
 
@@ -113,21 +124,14 @@ function RegisterFlowInner() {
         return;
       }
       setSelectedSlugs([...selectedSlugs, u.slug]);
-      if (!selectedMajors[u.slug]) {
+      if (selectedMajors[u.slug] === undefined) {
         setSelectedMajors((prev) => ({
           ...prev,
-          [u.slug]: u.majors?.[0]?.name || "전공",
+          [u.slug]: "",
         }));
       }
       if (!enrolledSlug) setEnrolledSlug(u.slug);
     }
-  };
-
-  const applyPreset = (slugs: string[], enrolled: string, majors: Record<string, string>) => {
-    setSelectedSlugs(slugs);
-    setEnrolledSlug(enrolled);
-    setSelectedMajors(majors);
-    setErrorMsg("");
   };
 
   const toggleReason = (chip: string) => {
@@ -150,7 +154,8 @@ function RegisterFlowInner() {
       const admittedUniversities = selectedList.map((u) => u.name.ko);
       const admittedMajors: Record<string, string> = {};
       selectedList.forEach((u) => {
-        admittedMajors[u.name.ko] = selectedMajors[u.slug] || u.majors?.[0]?.name || "전공";
+        const schoolMajors = majorsBySlug[u.slug] || u.majors || [];
+        admittedMajors[u.name.ko] = selectedMajors[u.slug]?.trim() || schoolMajors[0]?.name || "자유전공";
       });
 
       const res = await fetch("/api/crossadmit", {
@@ -218,50 +223,6 @@ function RegisterFlowInner() {
         </div>
       </div>
 
-      {/* Quick Presets */}
-      <div className="flex flex-wrap items-center gap-2 text-xs font-black">
-        <span className="text-stone-600">빠른 예시 선택:</span>
-        <button
-          type="button"
-          onClick={() =>
-            applyPreset(["snu", "knu", "kaist"], "snu", {
-              snu: "컴퓨터공학부",
-              knu: "의예과",
-              kaist: "전산학부",
-            })
-          }
-          className="nb-btn bg-white px-2.5 py-1 cursor-pointer"
-        >
-          서울대·의예·KAIST
-        </button>
-        <button
-          type="button"
-          onClick={() =>
-            applyPreset(["yonsei", "korea", "skku"], "yonsei", {
-              yonsei: "경영학과",
-              korea: "경영학과",
-              skku: "경영학과",
-            })
-          }
-          className="nb-btn bg-white px-2.5 py-1 cursor-pointer"
-        >
-          연세대·고려대·성균관대
-        </button>
-        <button
-          type="button"
-          onClick={() =>
-            applyPreset(["stanford", "harvard", "mit"], "stanford", {
-              stanford: "Computer Science",
-              harvard: "Economics",
-              mit: "EECS",
-            })
-          }
-          className="nb-btn bg-white px-2.5 py-1 cursor-pointer"
-        >
-          Stanford · Harvard · MIT
-        </button>
-      </div>
-
       {errorMsg && (
         <div className="nb-box-sm bg-[#FF4D8D] text-white px-4 py-2.5 text-xs font-black">
           {errorMsg}
@@ -311,11 +272,11 @@ function RegisterFlowInner() {
                       </button>
                     </div>
                     <MajorAutocomplete
-                      value={selectedMajors[u.slug] ?? (u.majors?.[0]?.name || "")}
+                      value={selectedMajors[u.slug] ?? ""}
                       onChange={(nextMajor) =>
                         setSelectedMajors((prev) => ({ ...prev, [u.slug]: nextMajor }))
                       }
-                      schoolMajors={u.majors}
+                      schoolMajors={majorsBySlug[u.slug] || u.majors || []}
                       compact
                       allowCustom
                     />
