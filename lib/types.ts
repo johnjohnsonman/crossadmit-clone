@@ -40,6 +40,8 @@ export type WorldRegion =
 export interface UniversityMajor {
   name: string;
   nameEn: string;
+  nameJa?: string;
+  nameZh?: string;
   track: MajorTrack;
 }
 

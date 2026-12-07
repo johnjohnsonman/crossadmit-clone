@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
+import MajorAutocomplete from "@/components/MajorAutocomplete";
 import { formatUniversityName } from "@/lib/i18n";
 
 interface CompactUni {
@@ -663,17 +664,16 @@ export default function SpecMatcherClient() {
             </div>
           </div>
 
-          {/* Major */}
+          {/* Major (Multilingual Searchable Autocomplete) */}
           <div className="lg:col-span-2">
             <label className="block text-[11px] font-black text-stone-500 mb-1">
-              {isKo ? "희망 전공" : "Intended Major"}
+              {isKo ? "희망 전공 (다국어 검색)" : "Intended Major"}
             </label>
-            <input
-              type="text"
+            <MajorAutocomplete
               value={major}
-              onChange={(e) => setMajor(e.target.value)}
-              placeholder="CS, Econ, 의예..."
-              className="w-full rounded-lg border-2 border-stone-300 focus:border-[#18181B] px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none"
+              onChange={(val) => setMajor(val)}
+              placeholder={isKo ? "컴공, 의예, CS, 情報..." : "CS, Econ, 컴공, 医学..."}
+              allowCustom
             />
           </div>
         </div>
@@ -713,7 +713,7 @@ export default function SpecMatcherClient() {
           >
             {loading
               ? isKo
-                ? "8,205건 매칭 중..."
+                ? "13,100+건 매칭 중..."
                 : "Matching..."
               : isKo
               ? "🎯 유사 스펙 합격·불합격자 찾기"

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Search, CheckCircle2, ArrowRight, ArrowLeft } from "lucide-react";
 import { useApp } from "@/components/AppContext";
+import MajorAutocomplete from "@/components/MajorAutocomplete";
 import { pickText } from "@/lib/i18n";
 import type { UniversityMajor, WorldRegion } from "@/lib/types";
 
@@ -282,9 +283,14 @@ function RegisterFlowInner() {
             </span>
           </div>
 
-          {/* Selected Slots with Major Selectors */}
+          {/* Selected Slots with Multilingual Searchable Major Autocomplete */}
           <div className="bg-[#FFFBEB] border-[2.5px] border-dashed border-[#111111] p-4 space-y-2.5">
-            <div className="text-xs font-black">내 합격 대학 목록 ({selectedList.length})</div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs font-black">내 합격 대학 목록 ({selectedList.length})</div>
+              <span className="text-[11px] font-semibold text-stone-500">
+                학과명을 한국어·영어·일본어·중국어·줄임말(예: 컴공, 전전, CS)로 검색하거나 직접 입력할 수 있습니다.
+              </span>
+            </div>
             {selectedList.length === 0 ? (
               <p className="text-xs text-stone-500 font-semibold">아래에서 2개 이상 대학을 선택해 주세요.</p>
             ) : (
@@ -304,22 +310,15 @@ function RegisterFlowInner() {
                         ✕
                       </button>
                     </div>
-                    <select
-                      value={selectedMajors[u.slug] || u.majors?.[0]?.name || "자유전공"}
-                      onChange={(e) =>
-                        setSelectedMajors((prev) => ({ ...prev, [u.slug]: e.target.value }))
+                    <MajorAutocomplete
+                      value={selectedMajors[u.slug] ?? (u.majors?.[0]?.name || "")}
+                      onChange={(nextMajor) =>
+                        setSelectedMajors((prev) => ({ ...prev, [u.slug]: nextMajor }))
                       }
-                      className="border border-[#111111] bg-[#FFFBEB] px-2 py-1 text-xs font-bold"
-                    >
-                      {(u.majors && u.majors.length > 0
-                        ? u.majors
-                        : [{ name: "자유전공", nameEn: "Undecided" }]
-                      ).map((m, idx) => (
-                        <option key={`${m.name}-${idx}`} value={m.name}>
-                          {lang === "ko" ? m.name : m.nameEn || m.name}
-                        </option>
-                      ))}
-                    </select>
+                      schoolMajors={u.majors}
+                      compact
+                      allowCustom
+                    />
                   </div>
                 ))}
               </div>

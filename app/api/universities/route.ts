@@ -72,6 +72,9 @@ export async function GET(request: Request) {
             majors: (u.majors || []).map((m) => ({
               name: m.name,
               nameEn: m.nameEn,
+              nameJa: m.nameJa,
+              nameZh: m.nameZh,
+              track: m.track,
             })),
           }))
         : compact
