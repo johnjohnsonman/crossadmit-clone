@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import StudyInKoreaClient, {
   type StudyInKoreaComparison,
+  type StudyInKoreaUniversity,
 } from "@/components/StudyInKoreaClient";
 import { getUniversities, buildAllComparisons } from "@/lib/dataStore";
 
@@ -74,9 +75,20 @@ export async function generateMetadata({
 
 export default function StudyInKoreaPage() {
   const allUnis = getUniversities();
-  const krUnis = allUnis
+  const krUnis: StudyInKoreaUniversity[] = allUnis
     .filter((u) => u.region === "KR")
-    .sort((a, b) => b.yieldRate - a.yieldRate);
+    .sort((a, b) => b.yieldRate - a.yieldRate)
+    .map((u) => ({
+      slug: u.slug,
+      name: u.name,
+      shortName: u.shortName,
+      city: u.city,
+      type: u.type,
+      color: u.color,
+      logoUrl: u.logoUrl,
+      yieldRate: u.yieldRate,
+      studyInKorea: u.studyInKorea,
+    }));
 
   const uniBySlug = new Map(allUnis.map((u) => [u.slug, u]));
   const comparisons = buildAllComparisons(false);

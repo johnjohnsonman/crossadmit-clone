@@ -21,7 +21,19 @@ import {
 import { useApp } from "./AppContext";
 import { pickText } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
-import type { CoreLang, UniversityProfile } from "@/lib/types";
+import type { CoreLang, LocalizedText, StudyInKoreaInfo } from "@/lib/types";
+
+export interface StudyInKoreaUniversity {
+  slug: string;
+  name: LocalizedText;
+  shortName: string;
+  city: string;
+  type: string;
+  color: string;
+  logoUrl?: string;
+  yieldRate: number;
+  studyInKorea?: StudyInKoreaInfo;
+}
 
 export interface StudyInKoreaComparison {
   pairSlug: string;
@@ -176,7 +188,7 @@ export default function StudyInKoreaClient({
   universities,
   featuredComparisons,
 }: {
-  universities: UniversityProfile[];
+  universities: StudyInKoreaUniversity[];
   featuredComparisons: StudyInKoreaComparison[];
 }) {
   const { lang } = useApp();
