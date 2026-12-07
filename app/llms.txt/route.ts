@@ -57,7 +57,8 @@ export async function GET() {
 - Interactive VS Arena: https://www.crossadmit.com/vs
 - Raw Admissions Dataset Explorer: https://www.crossadmit.com/raw
 - Global Cross-Admit Rankings: https://www.crossadmit.com/rankings
-- Study in Korea Hub (International Applicants): https://www.crossadmit.com/study-in-korea
+- University YouTube Video Archive (400+ Universities, Auto-Updated Daily): https://www.crossadmit.com/videos
+- Study in Korea Hub (International Applicants — EN/ZH/JA/VI/KO): https://www.crossadmit.com/study-in-korea | https://www.crossadmit.com/study-in-korea?lang=zh | https://www.crossadmit.com/study-in-korea?lang=ja | https://www.crossadmit.com/study-in-korea?lang=vi
 - University Tier List & World Cup: https://www.crossadmit.com/tier
 - Global Campus Map: https://www.crossadmit.com/map
 - Submit Your Cross-Admit Record: https://www.crossadmit.com/crossadmit/register

@@ -73,15 +73,19 @@ function getServerPairSummary(leftSlug: string, rightSlug: string) {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ pair: string }>;
+  searchParams: Promise<{ lang?: string }>;
 }): Promise<Metadata> {
   const { pair } = await params;
+  const sp = await searchParams;
+  const reqLang = (sp?.lang || "").toLowerCase();
   const [lSlug, rSlug] = parsePairSlug(pair);
   const summary = getServerPairSummary(lSlug, rSlug);
 
   if (!summary) {
-    return { title: "University Cross-Admit Comparison | CrossAdmit" };
+    return { title: "University Cross-Admit Comparison" };
   }
 
   const { left, right, leftPct, rightPct, totalAdmitted, dataSource } = summary;
@@ -89,27 +93,59 @@ export async function generateMetadata({
   const canonicalUrl = `${BASE_URL}/vs/${encodeURIComponent(left.slug)}-vs-${encodeURIComponent(right.slug)}`;
   const ogUrl = `${BASE_URL}/api/og/vs?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(right.slug)}`;
 
-  const statTagKo =
-    dataSource !== "estimated" && totalAdmitted > 0
-      ? `실측 선택률 ${left.name.ko} ${leftPct}% vs ${right.name.ko} ${rightPct}% (n=${totalAdmitted}). `
-      : `추정 선호도 ${left.name.ko} ${leftPct}% vs ${right.name.ko} ${rightPct}%. `;
-  const statTagEn =
-    dataSource !== "estimated" && totalAdmitted > 0
-      ? `Observed Cross-Admit preference: ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}% (n=${totalAdmitted}). `
-      : `Estimated Cross-Admit preference: ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `;
+  const sampleStr = totalAdmitted > 0 && dataSource !== "estimated" ? ` (n=${totalAdmitted})` : "";
+  const effectiveLang = reqLang || (bothKr ? "ko" : "en");
 
-  const title = bothKr
-    ? `${left.name.ko} vs ${right.name.ko} 동시합격 선택률 (${leftPct}% vs ${rightPct}%) · 스펙 비교 | CrossAdmit`
-    : `${left.name.en} vs ${right.name.en} Cross-Admit (${leftPct}% vs ${rightPct}%) & Admissions Stats | CrossAdmit`;
+  let title: string;
+  let description: string;
 
-  const description = bothKr
-    ? `${statTagKo}${left.name.ko}와 ${right.name.ko}에 동시 합격한 학생들의 실제 등록 선택 비율, 합격자 스펙·선택 사유, 공식 입시 통계를 비교하세요.`
-    : `${statTagEn}Compare where dual-admitted students actually enroll between ${left.name.en} and ${right.name.en}, decision drivers, scholarships, and verified applicant reviews.`;
+  if (effectiveLang === "zh") {
+    title = `${left.name.zh} vs ${right.name.zh} 双录取选择率 (${leftPct}% vs ${rightPct}%) 与真实申请对比`;
+    description = `真实双录取统计${sampleStr}：同时被${left.name.zh}与${right.name.zh}录取的学生中，${leftPct}%选择${left.name.zh}，${rightPct}%选择${right.name.zh}。查看奖学金、录取背景、韩国/海外留学对比。`;
+  } else if (effectiveLang === "ja") {
+    title = `${left.name.ja} vs ${right.name.ja} W合格進学率 (${leftPct}% vs ${rightPct}%)・入試比較`;
+    description = `実際のW合格データ${sampleStr}：${left.name.ja} ${leftPct}% vs ${right.name.ja} ${rightPct}%。奨学金・学費・合格者の選択理由とスペックを比較。`;
+  } else if (effectiveLang === "es") {
+    title = `${left.name.en} vs ${right.name.en}: ¿Cuál eligen los admitidos? (${leftPct}% vs ${rightPct}%)`;
+    description = `Preferencia revelada Cross-Admit${sampleStr}: ${leftPct}% elige ${left.name.en} y ${rightPct}% elige ${right.name.en}. Compara becas, requisitos y reseñas reales de admitidos.`;
+  } else if (effectiveLang === "pt") {
+    title = `${left.name.en} vs ${right.name.en}: Qual os aprovados escolhem? (${leftPct}% vs ${rightPct}%)`;
+    description = `Dados reais de dupla aprovação${sampleStr}: ${leftPct}% escolhem ${left.name.en} contra ${rightPct}% em ${right.name.en}. Veja bolsas, notas e relatos reais.`;
+  } else if (effectiveLang === "vi") {
+    title = `So sánh ${left.name.en} vs ${right.name.en}: Tỷ lệ chọn nhập học (${leftPct}% vs ${rightPct}%)`;
+    description = `Thống kê Cross-Admit thực tế${sampleStr}: ${leftPct}% chọn ${left.name.en}, ${rightPct}% chọn ${right.name.en}. Xem học bổng, hồ sơ trúng tuyển và review sinh viên.`;
+  } else if (effectiveLang === "ko") {
+    title = `${left.name.ko} vs ${right.name.ko} 동시합격 선택률 (${leftPct}% vs ${rightPct}%) · 스펙 비교`;
+    description = `${
+      dataSource !== "estimated" && totalAdmitted > 0
+        ? `실측 선택률 ${left.name.ko} ${leftPct}% vs ${right.name.ko} ${rightPct}% (n=${totalAdmitted}). `
+        : `추정 선호도 ${left.name.ko} ${leftPct}% vs ${right.name.ko} ${rightPct}%. `
+    }${left.name.ko}와 ${right.name.ko}에 동시 합격한 학생들의 실제 등록 선택 비율, 합격자 스펙·선택 사유, 공식 입시 통계를 비교하세요.`;
+  } else {
+    title = `${left.name.en} vs ${right.name.en} Cross-Admit (${leftPct}% vs ${rightPct}%) & Admissions Stats`;
+    description = `${
+      dataSource !== "estimated" && totalAdmitted > 0
+        ? `Observed Cross-Admit preference: ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}% (n=${totalAdmitted}). `
+        : `Estimated Cross-Admit preference: ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+    }Compare where dual-admitted students actually enroll between ${left.name.en} and ${right.name.en}, decision drivers, scholarships, and verified applicant reviews.`;
+  }
 
   return {
     title,
     description,
-    alternates: { canonical: canonicalUrl },
+    alternates: {
+      canonical: canonicalUrl,
+      languages: {
+        ko: `${canonicalUrl}?lang=ko`,
+        en: `${canonicalUrl}?lang=en`,
+        zh: `${canonicalUrl}?lang=zh`,
+        ja: `${canonicalUrl}?lang=ja`,
+        es: `${canonicalUrl}?lang=es`,
+        pt: `${canonicalUrl}?lang=pt`,
+        vi: `${canonicalUrl}?lang=vi`,
+        "x-default": canonicalUrl,
+      },
+    },
     keywords: [
       `${left.name.en} vs ${right.name.en}`,
       `${left.name.en} vs ${right.name.en} cross admit`,

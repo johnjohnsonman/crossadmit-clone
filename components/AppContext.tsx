@@ -41,10 +41,17 @@ export function AppProvider({
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("crossadmit_lang");
-      if (isSupportedLang(saved) && initialLang === "ko") {
-        setLangState(saved);
-        document.documentElement.lang = saved;
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      if (isSupportedLang(urlLang)) {
+        setLangState(urlLang);
+        window.localStorage.setItem("crossadmit_lang", urlLang);
+        document.documentElement.lang = urlLang;
+      } else {
+        const saved = window.localStorage.getItem("crossadmit_lang");
+        if (isSupportedLang(saved) && initialLang === "ko") {
+          setLangState(saved);
+          document.documentElement.lang = saved;
+        }
       }
       const savedVerify = window.localStorage.getItem("crossadmit_verified_uni");
       if (savedVerify) {

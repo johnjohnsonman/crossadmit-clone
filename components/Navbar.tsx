@@ -15,6 +15,7 @@ import {
   Trophy,
   Award,
   Target,
+  PlaySquare,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import LiveDecisionTicker from "./LiveDecisionTicker";
@@ -22,7 +23,7 @@ import LanguageDropdown from "./LanguageDropdown";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { verifiedUniversity, t } = useApp();
+  const { lang, verifiedUniversity, t } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
@@ -61,6 +62,12 @@ export default function Navbar() {
       label: t.nav.map,
       icon: Map,
       match: (p: string) => p.startsWith("/map"),
+    },
+    {
+      href: "/videos",
+      label: lang === "ko" ? "대학 영상" : "Videos",
+      icon: PlaySquare,
+      match: (p: string) => p.startsWith("/videos"),
     },
     {
       href: "/lounge",

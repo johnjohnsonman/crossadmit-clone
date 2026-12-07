@@ -1507,10 +1507,10 @@
         "title": "우리는 왜 200년 전 염세주의 철학자에게 위로받을까? | 서울대 박찬국 교수 | 샤로잡다 시즌2 (ENG CC)",
         "channel": "서울대학교 Seoul National University",
         "duration": "2026",
-        "views": "359.0K",
+        "views": "366.9K",
         "tag": "공식 채널",
         "youtubeId": "i5y-6p-rKAo",
-        "searchQuery": "Seoul National University campus tour student life",
+        "searchQuery": "Seoul National University campus tour",
         "bg": "#1D4ED8"
       },
       {
@@ -1518,10 +1518,10 @@
         "title": "반도체 호황, 방심하면 안 되는 이유 | 서울대 황철성 석좌교수 | 샤로잡다 시즌2 (ENG CC)",
         "channel": "서울대학교 Seoul National University",
         "duration": "2026",
-        "views": "200.5K",
+        "views": "201.2K",
         "tag": "공식 채널",
         "youtubeId": "SpscigQ7FvA",
-        "searchQuery": "Seoul National University campus tour student life",
+        "searchQuery": "Seoul National University campus tour",
         "bg": "#1D4ED8"
       },
       {
@@ -1529,10 +1529,10 @@
         "title": "인구가 줄어드는 시대, 빈집은 어떻게 해결할까? | 서울대 박윤미 교수 | 샤로잡다 시즌2 (ENG CC)",
         "channel": "서울대학교 Seoul National University",
         "duration": "2026",
-        "views": "93.3K",
+        "views": "93.7K",
         "tag": "공식 채널",
         "youtubeId": "5Xm-1UrBTgc",
-        "searchQuery": "Seoul National University campus tour student life",
+        "searchQuery": "Seoul National University campus tour",
         "bg": "#1D4ED8"
       },
       {
@@ -1540,21 +1540,21 @@
         "title": "'평생 직장이 사라졌다' 2030 청년 일자리 현실 | 서울대 권현지 교수 | 샤로잡다 시즌2 (ENG CC)",
         "channel": "서울대학교 Seoul National University",
         "duration": "2026",
-        "views": "91.8K",
+        "views": "92.3K",
         "tag": "공식 채널",
         "youtubeId": "g7koumQiEr0",
-        "searchQuery": "Seoul National University campus tour student life",
+        "searchQuery": "Seoul National University campus tour",
         "bg": "#1D4ED8"
       },
       {
-        "id": "snu-ytoff-hbxlGTpXfnY-4",
-        "title": "우리는 왜 타인의 고통을 쉽게 판단할까? | 서울대 김승섭 교수 | 샤로잡다 시즌2 (ENG CC)",
+        "id": "snu-ytoff-hZa2nNDKbvc-4",
+        "title": "[샤로잡다 몰아보기] 👉🏻 우리에게 여전히 문학이 필요한 이유",
         "channel": "서울대학교 Seoul National University",
         "duration": "2026",
-        "views": "38.0K",
+        "views": "86.6K",
         "tag": "공식 채널",
-        "youtubeId": "hbxlGTpXfnY",
-        "searchQuery": "Seoul National University campus tour student life",
+        "youtubeId": "hZa2nNDKbvc",
+        "searchQuery": "Seoul National University campus tour",
         "bg": "#1D4ED8"
       },
       {
@@ -1562,10 +1562,32 @@
         "title": "[샤로잡다 몰아보기] 👉🏻 AI 제대로 쓰는 법부터 좋은 질문을 만드는 법까지",
         "channel": "서울대학교 Seoul National University",
         "duration": "2026",
-        "views": "38.0K",
+        "views": "40.3K",
         "tag": "공식 채널",
         "youtubeId": "7B1mIsrrNg0",
-        "searchQuery": "Seoul National University campus tour student life",
+        "searchQuery": "Seoul National University campus tour",
+        "bg": "#1D4ED8"
+      },
+      {
+        "id": "snu-ytoff-hbxlGTpXfnY-6",
+        "title": "우리는 왜 타인의 고통을 쉽게 판단할까? | 서울대 김승섭 교수 | 샤로잡다 시즌2 (ENG CC)",
+        "channel": "서울대학교 Seoul National University",
+        "duration": "2026",
+        "views": "39.4K",
+        "tag": "공식 채널",
+        "youtubeId": "hbxlGTpXfnY",
+        "searchQuery": "Seoul National University campus tour",
+        "bg": "#1D4ED8"
+      },
+      {
+        "id": "snu-ytoff-CuSj8IAUeJ4-7",
+        "title": "교수님의 학부생 시절은 어땠을까? 동아리방에서 찾은 30년 전 사진첩 속 이야기 | 농경제사회학부 문정훈 교수 | 응답하라 서울대",
+        "channel": "서울대학교 Seoul National University",
+        "duration": "2026",
+        "views": "10.6K",
+        "tag": "공식 채널",
+        "youtubeId": "CuSj8IAUeJ4",
+        "searchQuery": "Seoul National University campus tour",
         "bg": "#1D4ED8"
       }
     ],
@@ -3246,34 +3268,92 @@
     ],
     "youtube": [
       {
-        "id": "yonsei-yt1",
-        "title": "Yonsei University Official Campus Tour (4K Walking Guide)",
-        "channel": "Yonsei Official",
-        "duration": "11:42",
-        "views": "104K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "Yonsei University official campus tour",
-        "bg": "linear-gradient(135deg, #003876 0%, #1E293B 100%)"
+        "id": "yonsei-ytoff-wWgnAYEk5ts-0",
+        "title": "⏳🦅그 시절 연세는 어땠을까? 연세대 출신 교수님이 들려주는 과거와 현재의 캠퍼스 이야기✨💙",
+        "channel": "연세대학교 Yonsei University",
+        "duration": "2026",
+        "views": "5.3K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "wWgnAYEk5ts",
+        "searchQuery": "Yonsei University campus tour",
+        "bg": "#003876"
       },
       {
-        "id": "yonsei-yt2",
-        "title": "A Day in My Life at Yonsei University — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "55K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "Yonsei University student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
+        "id": "yonsei-ytoff-Da8iVTnXJVM-1",
+        "title": "'금단의 땅' 조선에 기독교가 빨리 퍼진 뜻밖의 비결? 연세대 설립자가 주목한 것",
+        "channel": "연세대학교 Yonsei University",
+        "duration": "2026",
+        "views": "75.2K",
+        "tag": "공식 채널",
+        "youtubeId": "Da8iVTnXJVM",
+        "searchQuery": "Yonsei University campus tour",
+        "bg": "#003876"
       },
       {
-        "id": "yonsei-yt3",
-        "title": "Yonsei University Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "45K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "Yonsei University admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "yonsei-ytoff-dBibmbHr-JQ-2",
+        "title": "조선에 온 서양 선교사, 연세대학교의 뿌리가 되다",
+        "channel": "연세대학교 Yonsei University",
+        "duration": "2026",
+        "views": "33.8K",
+        "tag": "공식 채널",
+        "youtubeId": "dBibmbHr-JQ",
+        "searchQuery": "Yonsei University campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "yonsei-ytoff-oUQalDQtLdQ-3",
+        "title": "[MV] 연세대학교 승리의 응원가 '원시림' | 2026 ver | 아카라카 | 정기연고전 미리보기",
+        "channel": "연세대학교 Yonsei University",
+        "duration": "2026",
+        "views": "17.6K",
+        "tag": "공식 채널",
+        "youtubeId": "oUQalDQtLdQ",
+        "searchQuery": "Yonsei University campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "yonsei-ytoff-DJW18c1smiQ-4",
+        "title": "[2026 정기 연고전] 축구 하이라이트",
+        "channel": "연세대학교 Yonsei University",
+        "duration": "2026",
+        "views": "8.7K",
+        "tag": "공식 채널",
+        "youtubeId": "DJW18c1smiQ",
+        "searchQuery": "Yonsei University campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "yonsei-ytoff-6Rj26XEH7pM-5",
+        "title": "2026년 정기연고전 Recap💙🎥",
+        "channel": "연세대학교 Yonsei University",
+        "duration": "2026",
+        "views": "8.6K",
+        "tag": "공식 채널",
+        "youtubeId": "6Rj26XEH7pM",
+        "searchQuery": "Yonsei University campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "yonsei-ytoff-V1nYEfMVu5E-6",
+        "title": "연세인들의 자존심을 건 퀴즈 대결🔥 〈도전! 연세대 방석퀴즈쇼〉🦅💡",
+        "channel": "연세대학교 Yonsei University",
+        "duration": "2026",
+        "views": "4.4K",
+        "tag": "공식 채널",
+        "youtubeId": "V1nYEfMVu5E",
+        "searchQuery": "Yonsei University campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "yonsei-ytoff-jccRZ1V5sKY-7",
+        "title": "2026년 하반기 연고대 합동응원전 Recap💙🎥",
+        "channel": "연세대학교 Yonsei University",
+        "duration": "2026",
+        "views": "3.2K",
+        "tag": "공식 채널",
+        "youtubeId": "jccRZ1V5sKY",
+        "searchQuery": "Yonsei University campus tour",
+        "bg": "#003876"
       }
     ],
     "freePosts": [
@@ -6076,10 +6156,10 @@
         "title": "(4K) 2026 KAIST 국문 공식 홍보영상 / 2026 Promotional Video of KAIST (4min)",
         "channel": "KAIST",
         "duration": "2026",
-        "views": "5.8K",
+        "views": "6.1K",
         "tag": "공식 채널",
         "youtubeId": "EGVMrZ1hi4Q",
-        "searchQuery": "KAIST campus tour student life",
+        "searchQuery": "KAIST campus tour",
         "bg": "#0369A1"
       },
       {
@@ -6087,10 +6167,10 @@
         "title": "(4K) 2026 KAIST 영문 공식 홍보영상 / 2026 Promotional Video of KAIST (English Version) (4min)",
         "channel": "KAIST",
         "duration": "2026",
-        "views": "204",
+        "views": "1.0K",
         "tag": "공식 채널",
         "youtubeId": "DQijHXGdquQ",
-        "searchQuery": "KAIST campus tour student life",
+        "searchQuery": "KAIST campus tour",
         "bg": "#0369A1"
       },
       {
@@ -6098,10 +6178,10 @@
         "title": "11학번 모태솔로 선배가 후배들과 연애 토론하면 생기는 일 | 공대생이지만 연애는 하고 싶어 [ENG SUB]",
         "channel": "KAIST",
         "duration": "2026",
-        "views": "378.9K",
+        "views": "386.9K",
         "tag": "공식 채널",
         "youtubeId": "kamIC9Vb3DQ",
-        "searchQuery": "KAIST campus tour student life",
+        "searchQuery": "KAIST campus tour",
         "bg": "#0369A1"
       },
       {
@@ -6112,7 +6192,7 @@
         "views": "20.0K",
         "tag": "공식 채널",
         "youtubeId": "w7b5O6So87A",
-        "searchQuery": "KAIST campus tour student life",
+        "searchQuery": "KAIST campus tour",
         "bg": "#0369A1"
       },
       {
@@ -6123,7 +6203,7 @@
         "views": "18.9K",
         "tag": "공식 채널",
         "youtubeId": "2GwjOSw2En0",
-        "searchQuery": "KAIST campus tour student life",
+        "searchQuery": "KAIST campus tour",
         "bg": "#0369A1"
       },
       {
@@ -6131,10 +6211,32 @@
         "title": "잠자는 동안 뇌에서는 무슨 일이 벌어질까?😴 꿀잠이 중요한 이유 | KAIST 김재경 교수 [ENG SUB]",
         "channel": "KAIST",
         "duration": "2026",
-        "views": "12.4K",
+        "views": "12.5K",
         "tag": "공식 채널",
         "youtubeId": "SQKwpWnThdA",
-        "searchQuery": "KAIST campus tour student life",
+        "searchQuery": "KAIST campus tour",
+        "bg": "#0369A1"
+      },
+      {
+        "id": "kaist-ytoff-e9tyuacEAgk-6",
+        "title": "요즘 날씨, 예전 같지 않은 진짜 이유🌦️기후위기 시대, 우리의 대응은? | KAIST 김형준 교수 [ENG SUB]",
+        "channel": "KAIST",
+        "duration": "2026",
+        "views": "9.0K",
+        "tag": "공식 채널",
+        "youtubeId": "e9tyuacEAgk",
+        "searchQuery": "KAIST campus tour",
+        "bg": "#0369A1"
+      },
+      {
+        "id": "kaist-ytoff-zgDf7yCFQ4M-7",
+        "title": "#이벤트 플라스틱, 분리배출하면 끝일까?♻️ 지구를 살리는 과학 | KAIST 명재욱 교수",
+        "channel": "KAIST",
+        "duration": "2026",
+        "views": "2.7K",
+        "tag": "공식 채널",
+        "youtubeId": "zgDf7yCFQ4M",
+        "searchQuery": "KAIST campus tour",
         "bg": "#0369A1"
       }
     ],
@@ -7145,34 +7247,92 @@
     ],
     "youtube": [
       {
-        "id": "postech-yt1",
-        "title": "POSTECH Official Campus Tour (4K Walking Guide)",
-        "channel": "POSTECH Official",
-        "duration": "11:42",
-        "views": "161K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "POSTECH official campus tour",
-        "bg": "linear-gradient(135deg, #BE185D 0%, #0F172A 100%)"
+        "id": "postech-ytoff-ME_NozKVV6A-0",
+        "title": "카페 사장님들만 몰래 쓰는 개꿀템? ☕️ #Shorts #카페창업 #매장관리 #디지털메뉴보드 #사장님필수템",
+        "channel": "주식회사포스텍",
+        "duration": "2026",
+        "views": "2.0K",
+        "tag": "공식 채널",
+        "youtubeId": "ME_NozKVV6A",
+        "searchQuery": "POSTECH campus tour",
+        "bg": "#BE185D"
       },
       {
-        "id": "postech-yt2",
-        "title": "A Day in My Life at POSTECH — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "94K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "POSTECH student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
+        "id": "postech-ytoff-BUhipcIVOtg-1",
+        "title": "디지털 메뉴/광고 메뉴보드 커머스윙 COMMERCEWING",
+        "channel": "주식회사포스텍",
+        "duration": "2026",
+        "views": "64",
+        "tag": "공식 채널",
+        "youtubeId": "BUhipcIVOtg",
+        "searchQuery": "POSTECH campus tour",
+        "bg": "#BE185D"
       },
       {
-        "id": "postech-yt3",
-        "title": "POSTECH Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "66K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "POSTECH admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "postech-ytoff-46xubyEupT4-2",
+        "title": "[윙플레이어] 디지털 교회소식 알림판 영상",
+        "channel": "주식회사포스텍",
+        "duration": "2026",
+        "views": "25",
+        "tag": "공식 채널",
+        "youtubeId": "46xubyEupT4",
+        "searchQuery": "POSTECH campus tour",
+        "bg": "#BE185D"
+      },
+      {
+        "id": "postech-ytoff-ULH7gOEUtt4-3",
+        "title": "실시간 반영! 커머스윙 데이터베이스(DB) 화면 송출 완벽 가이드",
+        "channel": "주식회사포스텍",
+        "duration": "2026",
+        "views": "18",
+        "tag": "공식 채널",
+        "youtubeId": "ULH7gOEUtt4",
+        "searchQuery": "POSTECH campus tour",
+        "bg": "#BE185D"
+      },
+      {
+        "id": "postech-ytoff-MR_9hir5CEs-4",
+        "title": "[초보필독] 커머스윙 시작하기: 로그인부터 접속까지",
+        "channel": "주식회사포스텍",
+        "duration": "2026",
+        "views": "17",
+        "tag": "공식 채널",
+        "youtubeId": "MR_9hir5CEs",
+        "searchQuery": "POSTECH campus tour",
+        "bg": "#BE185D"
+      },
+      {
+        "id": "postech-ytoff-8Yhkwt0es8A-5",
+        "title": "PC 한 대로 수십 대의 사이니지를 한 번에! 커머스윙 멀티 템플릿 관리법",
+        "channel": "주식회사포스텍",
+        "duration": "2026",
+        "views": "14",
+        "tag": "공식 채널",
+        "youtubeId": "8Yhkwt0es8A",
+        "searchQuery": "POSTECH campus tour",
+        "bg": "#BE185D"
+      },
+      {
+        "id": "postech-ytoff-9MQYM4WG4Zc-6",
+        "title": "글씨체만 바꿔도 매장 분위기가 달라져요! 커머스윙 폰트 스타일 변경법",
+        "channel": "주식회사포스텍",
+        "duration": "2026",
+        "views": "12",
+        "tag": "공식 채널",
+        "youtubeId": "9MQYM4WG4Zc",
+        "searchQuery": "POSTECH campus tour",
+        "bg": "#BE185D"
+      },
+      {
+        "id": "postech-ytoff-OYNjGJhtadc-7",
+        "title": "시즌별 메뉴판 교체 고민 끝! 커머스윙 최신 템플릿 활용법",
+        "channel": "주식회사포스텍",
+        "duration": "2026",
+        "views": "11",
+        "tag": "공식 채널",
+        "youtubeId": "OYNjGJhtadc",
+        "searchQuery": "POSTECH campus tour",
+        "bg": "#BE185D"
       }
     ],
     "freePosts": [
@@ -11943,34 +12103,92 @@
     ],
     "youtube": [
       {
-        "id": "hanyang-yt1",
-        "title": "Hanyang University Official Campus Tour (4K Walking Guide)",
-        "channel": "Hanyang Official",
-        "duration": "11:42",
-        "views": "218K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "Hanyang University official campus tour",
-        "bg": "linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%)"
+        "id": "hanyang-ytoff-FfWrkmB2dCo-0",
+        "title": "시계열분석 13강",
+        "channel": "OCW-HYU",
+        "duration": "2021",
+        "views": "2.9K",
+        "tag": "공식 채널",
+        "youtubeId": "FfWrkmB2dCo",
+        "searchQuery": "Hanyang University campus tour",
+        "bg": "#1E40AF"
       },
       {
-        "id": "hanyang-yt2",
-        "title": "A Day in My Life at Hanyang University — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "133K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "Hanyang University student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
+        "id": "hanyang-ytoff-pQQXsQWlOI8-1",
+        "title": "Materials for Batteries and Fuel Cells, Lecture 8-4",
+        "channel": "OCW-HYU",
+        "duration": "2021",
+        "views": "2.2K",
+        "tag": "공식 채널",
+        "youtubeId": "pQQXsQWlOI8",
+        "searchQuery": "Hanyang University campus tour",
+        "bg": "#1E40AF"
       },
       {
-        "id": "hanyang-yt3",
-        "title": "Hanyang University Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "87K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "Hanyang University admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "hanyang-ytoff-UYmdGBTgELs-2",
+        "title": "20140502외과학 8강 장기이식",
+        "channel": "OCW-HYU",
+        "duration": "2021",
+        "views": "610",
+        "tag": "공식 채널",
+        "youtubeId": "UYmdGBTgELs",
+        "searchQuery": "Hanyang University campus tour",
+        "bg": "#1E40AF"
+      },
+      {
+        "id": "hanyang-ytoff-IWGJIchRB70-3",
+        "title": "'스마트'하게 입다 - 스마트폰 패션 어플리케이션의 현재와 미래",
+        "channel": "OCW-HYU",
+        "duration": "2021",
+        "views": "528",
+        "tag": "공식 채널",
+        "youtubeId": "IWGJIchRB70",
+        "searchQuery": "Hanyang University campus tour",
+        "bg": "#1E40AF"
+      },
+      {
+        "id": "hanyang-ytoff-fi3ok89gSeM-4",
+        "title": "정책학개론 25강",
+        "channel": "OCW-HYU",
+        "duration": "2021",
+        "views": "518",
+        "tag": "공식 채널",
+        "youtubeId": "fi3ok89gSeM",
+        "searchQuery": "Hanyang University campus tour",
+        "bg": "#1E40AF"
+      },
+      {
+        "id": "hanyang-ytoff-KqlEuOaasGU-5",
+        "title": "20140411외과학 6강 양성 유방 질환의 임상적 접근과 치료",
+        "channel": "OCW-HYU",
+        "duration": "2021",
+        "views": "446",
+        "tag": "공식 채널",
+        "youtubeId": "KqlEuOaasGU",
+        "searchQuery": "Hanyang University campus tour",
+        "bg": "#1E40AF"
+      },
+      {
+        "id": "hanyang-ytoff-deplYKGXiDc-6",
+        "title": "생명과학입문 12강",
+        "channel": "OCW-HYU",
+        "duration": "2021",
+        "views": "423",
+        "tag": "공식 채널",
+        "youtubeId": "deplYKGXiDc",
+        "searchQuery": "Hanyang University campus tour",
+        "bg": "#1E40AF"
+      },
+      {
+        "id": "hanyang-ytoff-AW3flWFaGKk-7",
+        "title": "20140516금융공학 18강",
+        "channel": "OCW-HYU",
+        "duration": "2021",
+        "views": "420",
+        "tag": "공식 채널",
+        "youtubeId": "AW3flWFaGKk",
+        "searchQuery": "Hanyang University campus tour",
+        "bg": "#1E40AF"
       }
     ],
     "freePosts": [
@@ -13303,34 +13521,92 @@
     ],
     "youtube": [
       {
-        "id": "catholic-med-yt1",
-        "title": "Catholic University of Korea Official Campus Tour (4K Walking Guide)",
-        "channel": "CUK Med Official",
-        "duration": "11:42",
-        "views": "237K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "Catholic University of Korea official campus tour",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #0F172A 100%)"
+        "id": "catholic-med-ytoff-zI2lxT0cATo-0",
+        "title": "[CUK-TV] 2026 동아리 축제 '다맛제'",
+        "channel": "가톨릭대학교 The Catholic University of Korea",
+        "duration": "2026",
+        "views": "763",
+        "tag": "공식 채널",
+        "youtubeId": "zI2lxT0cATo",
+        "searchQuery": "Catholic University of Korea campus tour",
+        "bg": "#0F766E"
       },
       {
-        "id": "catholic-med-yt2",
-        "title": "A Day in My Life at Catholic University of Korea — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "146K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "Catholic University of Korea student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
+        "id": "catholic-med-ytoff-4_o6CnPQSto-1",
+        "title": "[ 수능 D-100 응원영상 ] Smile Boy - 이승기 치어리딩 ｜ 가톨릭대학교 CUK프렌즈 X 화랑응원단",
+        "channel": "가톨릭대학교 The Catholic University of Korea",
+        "duration": "2026",
+        "views": "6.4K",
+        "tag": "공식 채널",
+        "youtubeId": "4_o6CnPQSto",
+        "searchQuery": "Catholic University of Korea campus tour",
+        "bg": "#0F766E"
       },
       {
-        "id": "catholic-med-yt3",
-        "title": "Catholic University of Korea Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "94K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "Catholic University of Korea admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "catholic-med-ytoff-IFC6yMFAP6g-2",
+        "title": "[가톨릭대학교] 2026년 제21기 국제봉사단 \"라오스에 심은 사랑의 씨앗\"",
+        "channel": "가톨릭대학교 The Catholic University of Korea",
+        "duration": "2026",
+        "views": "1.4K",
+        "tag": "공식 채널",
+        "youtubeId": "IFC6yMFAP6g",
+        "searchQuery": "Catholic University of Korea campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "catholic-med-ytoff-blTIKbUKQhA-3",
+        "title": "[CUK TV] 2026학년도 가톨릭대학교 아우름제",
+        "channel": "가톨릭대학교 The Catholic University of Korea",
+        "duration": "2026",
+        "views": "1.2K",
+        "tag": "공식 채널",
+        "youtubeId": "blTIKbUKQhA",
+        "searchQuery": "Catholic University of Korea campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "catholic-med-ytoff-_YCjqmjSyUQ-4",
+        "title": "[CUK TV] 2026년 가을 가톨릭대학교 학위수여식",
+        "channel": "가톨릭대학교 The Catholic University of Korea",
+        "duration": "2026",
+        "views": "817",
+        "tag": "공식 채널",
+        "youtubeId": "_YCjqmjSyUQ",
+        "searchQuery": "Catholic University of Korea campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "catholic-med-ytoff-FrmRBRAffzw-5",
+        "title": "[CUK TV] 2026학년도 1학기 개강미사",
+        "channel": "가톨릭대학교 The Catholic University of Korea",
+        "duration": "2026",
+        "views": "621",
+        "tag": "공식 채널",
+        "youtubeId": "FrmRBRAffzw",
+        "searchQuery": "Catholic University of Korea campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "catholic-med-ytoff-1puADBl9lqM-6",
+        "title": "[CUK TV] 2026학년도 2학기 개강미사",
+        "channel": "가톨릭대학교 The Catholic University of Korea",
+        "duration": "2026",
+        "views": "595",
+        "tag": "공식 채널",
+        "youtubeId": "1puADBl9lqM",
+        "searchQuery": "Catholic University of Korea campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "catholic-med-ytoff-XXgocxlGFPo-7",
+        "title": "2026 산티아고 순례길 해외문화탐방 스케치",
+        "channel": "가톨릭대학교 The Catholic University of Korea",
+        "duration": "2026",
+        "views": "520",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "XXgocxlGFPo",
+        "searchQuery": "Catholic University of Korea campus tour",
+        "bg": "#0F766E"
       }
     ],
     "freePosts": [
@@ -16331,34 +16607,92 @@
     ],
     "youtube": [
       {
-        "id": "cau-yt1",
-        "title": "Chung-Ang University Official Campus Tour (4K Walking Guide)",
-        "channel": "CAU Official",
-        "duration": "11:42",
-        "views": "275K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "Chung-Ang University official campus tour",
-        "bg": "linear-gradient(135deg, #2563EB 0%, #111827 100%)"
+        "id": "cau-ytoff-JayiuVSAmNo-0",
+        "title": "2026 범중앙인한마당 RE:PLAY | 다빈치캠퍼스 축제 스케치",
+        "channel": "중앙대학교",
+        "duration": "2026",
+        "views": "1.2K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "JayiuVSAmNo",
+        "searchQuery": "Chung-Ang University campus tour",
+        "bg": "#2563EB"
       },
       {
-        "id": "cau-yt2",
-        "title": "A Day in My Life at Chung-Ang University — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "172K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "Chung-Ang University student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
+        "id": "cau-ytoff-1I4sPyR5IKs-1",
+        "title": "[중앙사랑과 함께하는 실외 캠퍼스투어 - Another Day of Sun]",
+        "channel": "중앙대학교",
+        "duration": "2026",
+        "views": "3.5K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "1I4sPyR5IKs",
+        "searchQuery": "Chung-Ang University campus tour",
+        "bg": "#2563EB"
       },
       {
-        "id": "cau-yt3",
-        "title": "Chung-Ang University Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "108K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "Chung-Ang University admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "cau-ytoff-68HIC1JCI7A-2",
+        "title": "[중앙사랑과 함께하는 2026년도 하계 오픈 캠퍼스투어]",
+        "channel": "중앙대학교",
+        "duration": "2026",
+        "views": "3.1K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "68HIC1JCI7A",
+        "searchQuery": "Chung-Ang University campus tour",
+        "bg": "#2563EB"
+      },
+      {
+        "id": "cau-ytoff-JbuekHdyjBg-3",
+        "title": "예비과목? 그게뭔데. | 26-2 수강신청 브이로그",
+        "channel": "중앙대학교",
+        "duration": "2026",
+        "views": "2.4K",
+        "tag": "재학생 브이로그",
+        "youtubeId": "JbuekHdyjBg",
+        "searchQuery": "Chung-Ang University campus tour",
+        "bg": "#2563EB"
+      },
+      {
+        "id": "cau-ytoff-kib7KjLPErE-4",
+        "title": "[MV] 다시 돌아오지 않을 지금 I Lost Kings - When We Were Young I 중앙대학교 공식 홍보대사 중앙사랑",
+        "channel": "중앙대학교",
+        "duration": "2026",
+        "views": "2.0K",
+        "tag": "공식 채널",
+        "youtubeId": "kib7KjLPErE",
+        "searchQuery": "Chung-Ang University campus tour",
+        "bg": "#2563EB"
+      },
+      {
+        "id": "cau-ytoff-IIsK0j-gNRY-5",
+        "title": "[새내기에게 해주고 싶은 말] #중앙대학교 #중앙사랑 #홍보대사 #새내기 #26학번",
+        "channel": "중앙대학교",
+        "duration": "2026",
+        "views": "1.8K",
+        "tag": "공식 채널",
+        "youtubeId": "IIsK0j-gNRY",
+        "searchQuery": "Chung-Ang University campus tour",
+        "bg": "#2563EB"
+      },
+      {
+        "id": "cau-ytoff-s5dObiMIXbE-6",
+        "title": "[중앙대학교 공식 홍보대사 중앙사랑 35기 모집 홍보 영상]",
+        "channel": "중앙대학교",
+        "duration": "2026",
+        "views": "1.2K",
+        "tag": "합격·입시",
+        "youtubeId": "s5dObiMIXbE",
+        "searchQuery": "Chung-Ang University campus tour",
+        "bg": "#2563EB"
+      },
+      {
+        "id": "cau-ytoff-0AQJQLawzhk-7",
+        "title": "[하계 오픈캠퍼스투어 후기 영상]",
+        "channel": "중앙대학교",
+        "duration": "2026",
+        "views": "706",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "0AQJQLawzhk",
+        "searchQuery": "Chung-Ang University campus tour",
+        "bg": "#2563EB"
       }
     ],
     "freePosts": [
@@ -17940,34 +18274,26 @@
     ],
     "youtube": [
       {
-        "id": "khu-yt1",
-        "title": "Kyung Hee University Official Campus Tour (4K Walking Guide)",
-        "channel": "KHU Official",
-        "duration": "11:42",
-        "views": "294K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "Kyung Hee University official campus tour",
-        "bg": "linear-gradient(135deg, #7F1D1D 0%, #1E3A8A 100%)"
+        "id": "khu-ytoff-4wbZIOnzjro-0",
+        "title": "Review 2009 Kyung Hee University",
+        "channel": "KyungHeeUniversity",
+        "duration": "2010",
+        "views": "345",
+        "tag": "공식 채널",
+        "youtubeId": "4wbZIOnzjro",
+        "searchQuery": "Kyung Hee University campus tour",
+        "bg": "#7F1D1D"
       },
       {
-        "id": "khu-yt2",
-        "title": "A Day in My Life at Kyung Hee University — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "185K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "Kyung Hee University student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
-      },
-      {
-        "id": "khu-yt3",
-        "title": "Kyung Hee University Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "115K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "Kyung Hee University admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "khu-ytoff-SrBwp1Nt594-1",
+        "title": "2010 Global Collaborative at Kyung HEE",
+        "channel": "KyungHeeUniversity",
+        "duration": "2010",
+        "views": "165",
+        "tag": "공식 채널",
+        "youtubeId": "SrBwp1Nt594",
+        "searchQuery": "Kyung Hee University campus tour",
+        "bg": "#7F1D1D"
       }
     ],
     "freePosts": [
@@ -22450,25 +22776,25 @@
     ],
     "youtube": [
       {
-        "id": "ewha-ytoff-d5rneqXGUdc-0",
+        "id": "ewha-ytoff-YaUE3YsPvkM-0",
+        "title": "[이화라이프] 누구에엉 - 졸업스냅 브이로그",
+        "channel": "ewhauniv",
+        "duration": "2026",
+        "views": "2.0K",
+        "tag": "재학생 브이로그",
+        "youtubeId": "YaUE3YsPvkM",
+        "searchQuery": "Ewha Womans University campus tour",
+        "bg": "#047857"
+      },
+      {
+        "id": "ewha-ytoff-d5rneqXGUdc-1",
         "title": "초록빛 캠퍼스 길목, \"좋은 소식 하나 놓고 가세요\" 💚",
         "channel": "ewhauniv",
         "duration": "2026",
         "views": "5.5K",
         "tag": "캠퍼스 투어",
         "youtubeId": "d5rneqXGUdc",
-        "searchQuery": "Ewha Womans University campus tour student life",
-        "bg": "#047857"
-      },
-      {
-        "id": "ewha-ytoff-YaUE3YsPvkM-1",
-        "title": "[이화라이프] 누구에엉 - 졸업스냅 브이로그",
-        "channel": "ewhauniv",
-        "duration": "2026",
-        "views": "1.8K",
-        "tag": "재학생 브이로그",
-        "youtubeId": "YaUE3YsPvkM",
-        "searchQuery": "Ewha Womans University campus tour student life",
+        "searchQuery": "Ewha Womans University campus tour",
         "bg": "#047857"
       },
       {
@@ -22476,10 +22802,10 @@
         "title": "[이화라이프] Good Luck! 수험생 여러분들의 꿈이 다 이뤄질 거에요!",
         "channel": "ewhauniv",
         "duration": "2026",
-        "views": "41.0K",
+        "views": "41.3K",
         "tag": "공식 채널",
         "youtubeId": "IL0fOJe_QG8",
-        "searchQuery": "Ewha Womans University campus tour student life",
+        "searchQuery": "Ewha Womans University campus tour",
         "bg": "#047857"
       },
       {
@@ -22490,7 +22816,7 @@
         "views": "4.0K",
         "tag": "공식 채널",
         "youtubeId": "wW4_Z_Mnc6M",
-        "searchQuery": "Ewha Womans University campus tour student life",
+        "searchQuery": "Ewha Womans University campus tour",
         "bg": "#047857"
       },
       {
@@ -22498,10 +22824,10 @@
         "title": "📢이화가 미래의 벗들을 응원해! 💚",
         "channel": "ewhauniv",
         "duration": "2026",
-        "views": "3.9K",
+        "views": "4.0K",
         "tag": "공식 채널",
         "youtubeId": "8hCRnZ0gTn0",
-        "searchQuery": "Ewha Womans University campus tour student life",
+        "searchQuery": "Ewha Womans University campus tour",
         "bg": "#047857"
       },
       {
@@ -22509,10 +22835,32 @@
         "title": "[이화라이프] 스젱 - 프랑스에서 느끼는 이화여대 1교시의 맛",
         "channel": "ewhauniv",
         "duration": "2026",
-        "views": "3.4K",
+        "views": "3.5K",
         "tag": "공식 채널",
         "youtubeId": "nI-WIvAmewg",
-        "searchQuery": "Ewha Womans University campus tour student life",
+        "searchQuery": "Ewha Womans University campus tour",
+        "bg": "#047857"
+      },
+      {
+        "id": "ewha-ytoff-b4tgQvnrNW4-6",
+        "title": "[이화라이프] 스젱 - 이대생의 방과 후 나홀로 파리",
+        "channel": "ewhauniv",
+        "duration": "2026",
+        "views": "3.2K",
+        "tag": "공식 채널",
+        "youtubeId": "b4tgQvnrNW4",
+        "searchQuery": "Ewha Womans University campus tour",
+        "bg": "#047857"
+      },
+      {
+        "id": "ewha-ytoff-ScApUNg929g-7",
+        "title": "[이화라이프] 채코드 - 헤이영. 이대생들 지갑 절대 지켜!",
+        "channel": "ewhauniv",
+        "duration": "2026",
+        "views": "2.9K",
+        "tag": "공식 채널",
+        "youtubeId": "ScApUNg929g",
+        "searchQuery": "Ewha Womans University campus tour",
         "bg": "#047857"
       }
     ],
@@ -24126,34 +24474,15 @@
     ],
     "youtube": [
       {
-        "id": "konkuk-yt1",
-        "title": "Konkuk University Official Campus Tour (4K Walking Guide)",
-        "channel": "Konkuk Official",
-        "duration": "11:42",
-        "views": "370K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "Konkuk University official campus tour",
-        "bg": "linear-gradient(135deg, #166534 0%, #1E3A8A 100%)"
-      },
-      {
-        "id": "konkuk-yt2",
-        "title": "A Day in My Life at Konkuk University — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "57K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "Konkuk University student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
-      },
-      {
-        "id": "konkuk-yt3",
-        "title": "Konkuk University Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "143K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "Konkuk University admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "konkuk-ytoff-5Jgyz8kgevg-0",
+        "title": "건국대학교",
+        "channel": "KonkukUniversity",
+        "duration": "2014",
+        "views": "23.3K",
+        "tag": "공식 채널",
+        "youtubeId": "5Jgyz8kgevg",
+        "searchQuery": "Konkuk University campus tour",
+        "bg": "#166534"
       }
     ],
     "freePosts": [
@@ -27054,10 +27383,10 @@
         "title": "[홍익대학교 홍보대사단 홍아람 13기 소개영상🎬]",
         "channel": "홍익대학교 _ Hongik University",
         "duration": "2026",
-        "views": "788",
+        "views": "793",
         "tag": "공식 채널",
         "youtubeId": "qp_9HCMCLa4",
-        "searchQuery": "Hongik University campus tour student life",
+        "searchQuery": "Hongik University campus tour",
         "bg": "#1D4ED8"
       },
       {
@@ -27065,10 +27394,10 @@
         "title": "공연예술대학원 홍보영상",
         "channel": "홍익대학교 _ Hongik University",
         "duration": "2026",
-        "views": "403",
+        "views": "408",
         "tag": "공식 채널",
         "youtubeId": "0oUT1Xp0KT8",
-        "searchQuery": "Hongik University campus tour student life",
+        "searchQuery": "Hongik University campus tour",
         "bg": "#1D4ED8"
       },
       {
@@ -27076,10 +27405,10 @@
         "title": "2027학년도 홍익대학교 미술활동보고서 작성안내(지원자)",
         "channel": "홍익대학교 _ Hongik University",
         "duration": "2026",
-        "views": "6.5K",
+        "views": "6.6K",
         "tag": "공식 채널",
         "youtubeId": "Bp48sWSUcsY",
-        "searchQuery": "Hongik University campus tour student life",
+        "searchQuery": "Hongik University campus tour",
         "bg": "#1D4ED8"
       },
       {
@@ -27090,7 +27419,7 @@
         "views": "5.9K",
         "tag": "공식 채널",
         "youtubeId": "yUsMnvbkaSI",
-        "searchQuery": "Hongik University campus tour student life",
+        "searchQuery": "Hongik University campus tour",
         "bg": "#1D4ED8"
       },
       {
@@ -27101,7 +27430,7 @@
         "views": "2.2K",
         "tag": "공식 채널",
         "youtubeId": "cV73xuZxfks",
-        "searchQuery": "Hongik University campus tour student life",
+        "searchQuery": "Hongik University campus tour",
         "bg": "#1D4ED8"
       },
       {
@@ -27109,10 +27438,32 @@
         "title": "홍익대학교 개교 80주년 비전 선포식",
         "channel": "홍익대학교 _ Hongik University",
         "duration": "2026",
-        "views": "1.6K",
+        "views": "1.7K",
         "tag": "공식 채널",
         "youtubeId": "qk1e5g2Rvjc",
-        "searchQuery": "Hongik University campus tour student life",
+        "searchQuery": "Hongik University campus tour",
+        "bg": "#1D4ED8"
+      },
+      {
+        "id": "hongik-ytoff-MXsu8X4FAXY-6",
+        "title": "2027학년도 홍익대학교 인문‧자연계열 전형 안내",
+        "channel": "홍익대학교 _ Hongik University",
+        "duration": "2026",
+        "views": "1.6K",
+        "tag": "합격·입시",
+        "youtubeId": "MXsu8X4FAXY",
+        "searchQuery": "Hongik University campus tour",
+        "bg": "#1D4ED8"
+      },
+      {
+        "id": "hongik-ytoff-Ily3lAnGBXQ-7",
+        "title": "2027학년도 홍익대학교 미술계열 전형 안내(공연예술 포함)",
+        "channel": "홍익대학교 _ Hongik University",
+        "duration": "2026",
+        "views": "1.2K",
+        "tag": "합격·입시",
+        "youtubeId": "Ily3lAnGBXQ",
+        "searchQuery": "Hongik University campus tour",
         "bg": "#1D4ED8"
       }
     ],
@@ -28582,34 +28933,48 @@
     ],
     "youtube": [
       {
-        "id": "knu-yt1",
-        "title": "Kyungpook National University Official Campus Tour (4K Walking Guide)",
-        "channel": "KNU Official",
-        "duration": "11:42",
-        "views": "87K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "Kyungpook National University official campus tour",
-        "bg": "linear-gradient(135deg, #B91C1C 0%, #111827 100%)"
+        "id": "knu-ytoff-9O_AuflRA1Y-0",
+        "title": "خطوات تسجيل مقررات الفصل الصيفي وسداد الرسوم عبر بوابة الخدمات الطلابية",
+        "channel": "القناه الرسمية لجامعة كفرالشيخ الأهلية",
+        "duration": "2026",
+        "views": "4.3K",
+        "tag": "공식 채널",
+        "youtubeId": "9O_AuflRA1Y",
+        "searchQuery": "Kyungpook National University campus tour",
+        "bg": "#B91C1C"
       },
       {
-        "id": "knu-yt2",
-        "title": "A Day in My Life at Kyungpook National University — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "96K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "Kyungpook National University student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
+        "id": "knu-ytoff-dMvo42ZjAa8-1",
+        "title": "بوابة الخدمات الطلابية MYU (إعادة تعيين كلمة المرور)",
+        "channel": "القناه الرسمية لجامعة كفرالشيخ الأهلية",
+        "duration": "2026",
+        "views": "1.9K",
+        "tag": "공식 채널",
+        "youtubeId": "dMvo42ZjAa8",
+        "searchQuery": "Kyungpook National University campus tour",
+        "bg": "#B91C1C"
       },
       {
-        "id": "knu-yt3",
-        "title": "Kyungpook National University Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "44K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "Kyungpook National University admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "knu-ytoff-jYyn6wbXWiU-2",
+        "title": "تفعيل حساب مايكروسوفت وربطه بوسائل الأمان (Microsoft Authenticator)",
+        "channel": "القناه الرسمية لجامعة كفرالشيخ الأهلية",
+        "duration": "2026",
+        "views": "1.7K",
+        "tag": "공식 채널",
+        "youtubeId": "jYyn6wbXWiU",
+        "searchQuery": "Kyungpook National University campus tour",
+        "bg": "#B91C1C"
+      },
+      {
+        "id": "knu-ytoff-pkpYeo0n01Y-3",
+        "title": "شرح تفصيلي لسداد الرسوم ومعوقات السداد للطلاب المرشحين للالتحاق بالجامعة",
+        "channel": "القناه الرسمية لجامعة كفرالشيخ الأهلية",
+        "duration": "2026",
+        "views": "194",
+        "tag": "공식 채널",
+        "youtubeId": "pkpYeo0n01Y",
+        "searchQuery": "Kyungpook National University campus tour",
+        "bg": "#B91C1C"
       }
     ],
     "freePosts": [
@@ -31553,34 +31918,92 @@
     ],
     "youtube": [
       {
-        "id": "yu-yt1",
-        "title": "Yeungnam University Official Campus Tour (4K Walking Guide)",
-        "channel": "YU Official",
-        "duration": "11:42",
-        "views": "125K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "Yeungnam University official campus tour",
-        "bg": "linear-gradient(135deg, #0D9488 0%, #0F172A 100%)"
+        "id": "yu-ytoff-Yr2X8vgJlY8-0",
+        "title": "인간 각도기",
+        "channel": "오H",
+        "duration": "2023",
+        "views": "112",
+        "tag": "공식 채널",
+        "youtubeId": "Yr2X8vgJlY8",
+        "searchQuery": "Yeungnam University campus tour",
+        "bg": "#0D9488"
       },
       {
-        "id": "yu-yt2",
-        "title": "A Day in My Life at Yeungnam University — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "122K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "Yeungnam University student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
+        "id": "yu-ytoff-ro3bLNoH1eQ-1",
+        "title": "Total War WARHAMMER III   Immortal Empires",
+        "channel": "오H",
+        "duration": "2024",
+        "views": "98",
+        "tag": "공식 채널",
+        "youtubeId": "ro3bLNoH1eQ",
+        "searchQuery": "Yeungnam University campus tour",
+        "bg": "#0D9488"
       },
       {
-        "id": "yu-yt3",
-        "title": "Yeungnam University Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "58K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "Yeungnam University admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "yu-ytoff-khQP9OA5gHA-2",
+        "title": "코리안 로빈훗",
+        "channel": "오H",
+        "duration": "2023",
+        "views": "27",
+        "tag": "공식 채널",
+        "youtubeId": "khQP9OA5gHA",
+        "searchQuery": "Yeungnam University campus tour",
+        "bg": "#0D9488"
+      },
+      {
+        "id": "yu-ytoff-CnaNDKVSkw4-3",
+        "title": "안두인런",
+        "channel": "오H",
+        "duration": "2025",
+        "views": "24",
+        "tag": "공식 채널",
+        "youtubeId": "CnaNDKVSkw4",
+        "searchQuery": "Yeungnam University campus tour",
+        "bg": "#0D9488"
+      },
+      {
+        "id": "yu-ytoff--r3S4pEQSJc-4",
+        "title": "코리안 로빈훗 2",
+        "channel": "오H",
+        "duration": "2023",
+        "views": "16",
+        "tag": "공식 채널",
+        "youtubeId": "-r3S4pEQSJc",
+        "searchQuery": "Yeungnam University campus tour",
+        "bg": "#0D9488"
+      },
+      {
+        "id": "yu-ytoff-TSOG3FDpHAs-5",
+        "title": "2021 07 17  대회 3경기 영원의전쟁터",
+        "channel": "오H",
+        "duration": "2023",
+        "views": "16",
+        "tag": "공식 채널",
+        "youtubeId": "TSOG3FDpHAs",
+        "searchQuery": "Yeungnam University campus tour",
+        "bg": "#0D9488"
+      },
+      {
+        "id": "yu-ytoff-x9kYH5_VXa8-6",
+        "title": "꼴찌의 반란",
+        "channel": "오H",
+        "duration": "2023",
+        "views": "15",
+        "tag": "공식 채널",
+        "youtubeId": "x9kYH5_VXa8",
+        "searchQuery": "Yeungnam University campus tour",
+        "bg": "#0D9488"
+      },
+      {
+        "id": "yu-ytoff-aBntREA0lw8-7",
+        "title": "Ai vs Human",
+        "channel": "오H",
+        "duration": "2024",
+        "views": "13",
+        "tag": "공식 채널",
+        "youtubeId": "aBntREA0lw8",
+        "searchQuery": "Yeungnam University campus tour",
+        "bg": "#0D9488"
       }
     ],
     "freePosts": [
@@ -32520,34 +32943,92 @@
     ],
     "youtube": [
       {
-        "id": "unist-yt1",
-        "title": "UNIST Official Campus Tour (4K Walking Guide)",
-        "channel": "UNIST Official",
-        "duration": "11:42",
-        "views": "144K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "UNIST official campus tour",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #1E293B 100%)"
+        "id": "unist-ytoff-nLN0yB_aj8w-0",
+        "title": "UNIST 에너지화학공학과 이현욱 교수, 이차전지 유공 부총리 표창",
+        "channel": "UNIST",
+        "duration": "2026",
+        "views": "1.4K",
+        "tag": "공식 채널",
+        "youtubeId": "nLN0yB_aj8w",
+        "searchQuery": "UNIST campus tour",
+        "bg": "#1E3A8A"
       },
       {
-        "id": "unist-yt2",
-        "title": "A Day in My Life at UNIST — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "135K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "UNIST student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
+        "id": "unist-ytoff-8m16ZHVw-b0-1",
+        "title": "UNIST 에너지화학공학과 장지욱 교수, 부총리 겸 과기정통부 장관 표창 수상",
+        "channel": "UNIST",
+        "duration": "2026",
+        "views": "803",
+        "tag": "공식 채널",
+        "youtubeId": "8m16ZHVw-b0",
+        "searchQuery": "UNIST campus tour",
+        "bg": "#1E3A8A"
       },
       {
-        "id": "unist-yt3",
-        "title": "UNIST Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "65K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "UNIST admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "unist-ytoff-oPIr5G9Dnec-2",
+        "title": "\"대학원, 더 가까이!\"..UNIST, 대학원 토크 콘서트 성료",
+        "channel": "UNIST",
+        "duration": "2026",
+        "views": "1.4K",
+        "tag": "공식 채널",
+        "youtubeId": "oPIr5G9Dnec",
+        "searchQuery": "UNIST campus tour",
+        "bg": "#1E3A8A"
+      },
+      {
+        "id": "unist-ytoff-YBpEEGKcZ90-3",
+        "title": "UNIST 베트남 동문이 모교 알린다… ‘유학 인연’을 ‘과학기술 외교’로",
+        "channel": "UNIST",
+        "duration": "2026",
+        "views": "1.3K",
+        "tag": "공식 채널",
+        "youtubeId": "YBpEEGKcZ90",
+        "searchQuery": "UNIST campus tour",
+        "bg": "#1E3A8A"
+      },
+      {
+        "id": "unist-ytoff-AiVlzFCkIhE-4",
+        "title": "[SNS 서포터즈] POV You Chose UNIST",
+        "channel": "UNIST",
+        "duration": "2026",
+        "views": "1.2K",
+        "tag": "공식 채널",
+        "youtubeId": "AiVlzFCkIhE",
+        "searchQuery": "UNIST campus tour",
+        "bg": "#1E3A8A"
+      },
+      {
+        "id": "unist-ytoff-hi9CEDhMO9Q-5",
+        "title": "UNIST, 부울경 AI 혁신역량 결집했다 “대한민국 산업 대전환 선도”",
+        "channel": "UNIST",
+        "duration": "2026",
+        "views": "1.2K",
+        "tag": "공식 채널",
+        "youtubeId": "hi9CEDhMO9Q",
+        "searchQuery": "UNIST campus tour",
+        "bg": "#1E3A8A"
+      },
+      {
+        "id": "unist-ytoff-Df0jMu7qhaY-6",
+        "title": "UNIST 해외봉사단, '월드프렌즈코리아 IT 봉사단' 성과공모전 2개 부문 수상",
+        "channel": "UNIST",
+        "duration": "2026",
+        "views": "977",
+        "tag": "공식 채널",
+        "youtubeId": "Df0jMu7qhaY",
+        "searchQuery": "UNIST campus tour",
+        "bg": "#1E3A8A"
+      },
+      {
+        "id": "unist-ytoff-dysl7OOrxtk-7",
+        "title": "UNIST, 4년 연속 '지역사회공헌 인정기관' 선정",
+        "channel": "UNIST",
+        "duration": "2026",
+        "views": "774",
+        "tag": "공식 채널",
+        "youtubeId": "dysl7OOrxtk",
+        "searchQuery": "UNIST campus tour",
+        "bg": "#1E3A8A"
       }
     ],
     "freePosts": [
@@ -45743,34 +46224,48 @@
     ],
     "youtube": [
       {
-        "id": "kookmin-yt1",
-        "title": "Kookmin University Official Campus Tour (4K Walking Guide)",
-        "channel": "Kookmin Official",
-        "duration": "11:42",
-        "views": "334K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "Kookmin University official campus tour",
-        "bg": "linear-gradient(135deg, #334155 0%, #1E3A8A 100%)"
+        "id": "kookmin-ytoff-ozwKeVn6qv8-0",
+        "title": "Storydale 2002 demo Edited",
+        "channel": "Peter Lee",
+        "duration": "2022",
+        "views": "92",
+        "tag": "공식 채널",
+        "youtubeId": "ozwKeVn6qv8",
+        "searchQuery": "Kookmin University campus tour",
+        "bg": "#334155"
       },
       {
-        "id": "kookmin-yt2",
-        "title": "A Day in My Life at Kookmin University — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "85K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "Kookmin University student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
+        "id": "kookmin-ytoff-kx4zLjGF4mc-1",
+        "title": "Carl Sagan Pale Blue Dot",
+        "channel": "Peter Lee",
+        "duration": "2025",
+        "views": "130",
+        "tag": "공식 채널",
+        "youtubeId": "kx4zLjGF4mc",
+        "searchQuery": "Kookmin University campus tour",
+        "bg": "#334155"
       },
       {
-        "id": "kookmin-yt3",
-        "title": "Kookmin University Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "135K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "Kookmin University admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "kookmin-ytoff-eIheVJ2uMgc-2",
+        "title": "LG Boy and Butterfly Test 2001",
+        "channel": "Peter Lee",
+        "duration": "2022",
+        "views": "76",
+        "tag": "공식 채널",
+        "youtubeId": "eIheVJ2uMgc",
+        "searchQuery": "Kookmin University campus tour",
+        "bg": "#334155"
+      },
+      {
+        "id": "kookmin-ytoff-SAd5pg1rblQ-3",
+        "title": "The Collective FireGiant Moves",
+        "channel": "Peter Lee",
+        "duration": "2022",
+        "views": "56",
+        "tag": "공식 채널",
+        "youtubeId": "SAd5pg1rblQ",
+        "searchQuery": "Kookmin University campus tour",
+        "bg": "#334155"
       }
     ],
     "freePosts": [
@@ -48442,34 +48937,92 @@
     ],
     "youtube": [
       {
-        "id": "sejong-yt1",
-        "title": "Sejong University Official Campus Tour (4K Walking Guide)",
-        "channel": "Sejong Official",
-        "duration": "11:42",
-        "views": "372K",
-        "tag": "공식 캠퍼스 투어",
-        "searchQuery": "Sejong University official campus tour",
-        "bg": "linear-gradient(135deg, #991B1B 0%, #1E293B 100%)"
+        "id": "sejong-ytoff-6-SVpvkiGDE-0",
+        "title": "Sejong Boyz (1) Spring Festival Seoul (May 14, 2009)",
+        "channel": "sejonguniversity",
+        "duration": "2009",
+        "views": "725",
+        "tag": "공식 채널",
+        "youtubeId": "6-SVpvkiGDE",
+        "searchQuery": "Sejong University campus tour",
+        "bg": "#991B1B"
       },
       {
-        "id": "sejong-yt2",
-        "title": "A Day in My Life at Sejong University — International Student Vlog (Dorm, Food, Classes)",
-        "channel": "Study in Korea Log",
-        "duration": "13:18",
-        "views": "111K",
-        "tag": "유학생 브이로그",
-        "searchQuery": "Sejong University student day in my life vlog",
-        "bg": "linear-gradient(135deg, #0F766E 0%, #111111 100%)"
+        "id": "sejong-ytoff-bd8bYtB33ug-1",
+        "title": "Sejong Boyz (2) Spring Festival Seoul (May 14, 2009)",
+        "channel": "sejonguniversity",
+        "duration": "2009",
+        "views": "242",
+        "tag": "공식 채널",
+        "youtubeId": "bd8bYtB33ug",
+        "searchQuery": "Sejong University campus tour",
+        "bg": "#991B1B"
       },
       {
-        "id": "sejong-yt3",
-        "title": "Sejong University Admissions & Scholarship Overview (2027 Applicants)",
-        "channel": "Global Admissions Archive",
-        "duration": "09:25",
-        "views": "149K",
-        "tag": "입시·장학 안내",
-        "searchQuery": "Sejong University admissions scholarship guide",
-        "bg": "linear-gradient(135deg, #1E3A8A 0%, #111111 100%)"
+        "id": "sejong-ytoff-uGwAfuX1rGA-2",
+        "title": "Sejong Boyz (5) Spring Festival Seoul (May 14, 2009)",
+        "channel": "sejonguniversity",
+        "duration": "2009",
+        "views": "211",
+        "tag": "공식 채널",
+        "youtubeId": "uGwAfuX1rGA",
+        "searchQuery": "Sejong University campus tour",
+        "bg": "#991B1B"
+      },
+      {
+        "id": "sejong-ytoff-K_Cn6ZsFWx8-3",
+        "title": "Sejong Boyz (4) Spring Festival Seoul (May 14, 2009)",
+        "channel": "sejonguniversity",
+        "duration": "2009",
+        "views": "210",
+        "tag": "공식 채널",
+        "youtubeId": "K_Cn6ZsFWx8",
+        "searchQuery": "Sejong University campus tour",
+        "bg": "#991B1B"
+      },
+      {
+        "id": "sejong-ytoff-Nzm5qmiLNCg-4",
+        "title": "Sejong Boyz (3) Spring Festival Seoul (May 14, 2009)",
+        "channel": "sejonguniversity",
+        "duration": "2009",
+        "views": "149",
+        "tag": "공식 채널",
+        "youtubeId": "Nzm5qmiLNCg",
+        "searchQuery": "Sejong University campus tour",
+        "bg": "#991B1B"
+      },
+      {
+        "id": "sejong-ytoff-cBKK4j3UNYM-5",
+        "title": "Sejong Boyz 2013 \"Race Is On (those) Country Roads\"",
+        "channel": "sejonguniversity",
+        "duration": "2013",
+        "views": "104",
+        "tag": "공식 채널",
+        "youtubeId": "cBKK4j3UNYM",
+        "searchQuery": "Sejong University campus tour",
+        "bg": "#991B1B"
+      },
+      {
+        "id": "sejong-ytoff-Tie-MeiyifI-6",
+        "title": "Sejong Boyz 2013 \"I Want U 2 Want ME\"",
+        "channel": "sejonguniversity",
+        "duration": "2013",
+        "views": "102",
+        "tag": "공식 채널",
+        "youtubeId": "Tie-MeiyifI",
+        "searchQuery": "Sejong University campus tour",
+        "bg": "#991B1B"
+      },
+      {
+        "id": "sejong-ytoff-Lnz79J5mIPg-7",
+        "title": "DSCN1564",
+        "channel": "sejonguniversity",
+        "duration": "2011",
+        "views": "99",
+        "tag": "공식 채널",
+        "youtubeId": "Lnz79J5mIPg",
+        "searchQuery": "Sejong University campus tour",
+        "bg": "#991B1B"
       }
     ],
     "freePosts": [
@@ -124568,13 +125121,91 @@
     ],
     "youtube": [
       {
-        "id": "dongduk-yt-1",
-        "title": "동덕여자대학교 캠퍼스 투어 & 학과 소개",
-        "channel": "동덕여대 공식/재학생",
-        "duration": "09:20",
-        "views": "1.8만",
-        "tag": "캠퍼스 투어",
-        "searchQuery": "동덕여자대학교 캠퍼스 투어 입시",
+        "id": "dongduk-ytoff-vqx9q1s41Es-0",
+        "title": "[동덕여대 홍보대사 동그라미] 솜 퀴즈 온 더 블럭 《서동명 교수님 편》",
+        "channel": "동덕여자대학교 - Dongduk Women's University",
+        "duration": "2026",
+        "views": "1.1K",
+        "tag": "공식 채널",
+        "youtubeId": "vqx9q1s41Es",
+        "searchQuery": "Dongduk Women's University campus tour",
+        "bg": "#8B1538"
+      },
+      {
+        "id": "dongduk-ytoff-M9gj_xSwee4-1",
+        "title": "2026 2학기채용공고에 다 있다: 자소서부터 직무분석까지_재학생",
+        "channel": "동덕여자대학교 - Dongduk Women's University",
+        "duration": "2026",
+        "views": "67",
+        "tag": "재학생 브이로그",
+        "youtubeId": "M9gj_xSwee4",
+        "searchQuery": "Dongduk Women's University campus tour",
+        "bg": "#8B1538"
+      },
+      {
+        "id": "dongduk-ytoff-U_XHmExqAWA-2",
+        "title": "2027 수능, 수험생 여러분들을 응원합니다!🍀",
+        "channel": "동덕여자대학교 - Dongduk Women's University",
+        "duration": "2026",
+        "views": "653",
+        "tag": "공식 채널",
+        "youtubeId": "U_XHmExqAWA",
+        "searchQuery": "Dongduk Women's University campus tour",
+        "bg": "#8B1538"
+      },
+      {
+        "id": "dongduk-ytoff-9lRV_P_effk-3",
+        "title": "2027 수능 #최초합하겠어 🍀🍀",
+        "channel": "동덕여자대학교 - Dongduk Women's University",
+        "duration": "2026",
+        "views": "628",
+        "tag": "공식 채널",
+        "youtubeId": "9lRV_P_effk",
+        "searchQuery": "Dongduk Women's University campus tour",
+        "bg": "#8B1538"
+      },
+      {
+        "id": "dongduk-ytoff-t1RMTKI9OS0-4",
+        "title": "2026-2 리더십-코칭 워크숍",
+        "channel": "동덕여자대학교 - Dongduk Women's University",
+        "duration": "2026",
+        "views": "237",
+        "tag": "공식 채널",
+        "youtubeId": "t1RMTKI9OS0",
+        "searchQuery": "Dongduk Women's University campus tour",
+        "bg": "#8B1538"
+      },
+      {
+        "id": "dongduk-ytoff-sG7M_yuL5Eg-5",
+        "title": "2026년 4차 인권특강",
+        "channel": "동덕여자대학교 - Dongduk Women's University",
+        "duration": "2026",
+        "views": "211",
+        "tag": "공식 채널",
+        "youtubeId": "sG7M_yuL5Eg",
+        "searchQuery": "Dongduk Women's University campus tour",
+        "bg": "#8B1538"
+      },
+      {
+        "id": "dongduk-ytoff-HNS7FJeLhAQ-6",
+        "title": "취업연계 중점대학 2026동계인턴",
+        "channel": "동덕여자대학교 - Dongduk Women's University",
+        "duration": "2026",
+        "views": "165",
+        "tag": "공식 채널",
+        "youtubeId": "HNS7FJeLhAQ",
+        "searchQuery": "Dongduk Women's University campus tour",
+        "bg": "#8B1538"
+      },
+      {
+        "id": "dongduk-ytoff-yR0Y0MFIx_I-7",
+        "title": "동덕스타트업데이 「2026 창업클리닉 Ⅳ」",
+        "channel": "동덕여자대학교 - Dongduk Women's University",
+        "duration": "2026",
+        "views": "90",
+        "tag": "공식 채널",
+        "youtubeId": "yR0Y0MFIx_I",
+        "searchQuery": "Dongduk Women's University campus tour",
         "bg": "#8B1538"
       }
     ],
@@ -125817,13 +126448,91 @@
     ],
     "youtube": [
       {
-        "id": "seoultech-yt-1",
-        "title": "서울과학기술대학교 캠퍼스 투어 & 학과 소개",
-        "channel": "서울과기대 공식/재학생",
-        "duration": "09:20",
-        "views": "1.8만",
-        "tag": "캠퍼스 투어",
-        "searchQuery": "서울과학기술대학교 캠퍼스 투어 입시",
+        "id": "seoultech-ytoff-slLUoIgvH3c-0",
+        "title": "📝서울과기대 전공별 시험공부 방법🤓",
+        "channel": "서울과학기술대학교",
+        "duration": "2026",
+        "views": "588",
+        "tag": "공식 채널",
+        "youtubeId": "slLUoIgvH3c",
+        "searchQuery": "Seoul National Univ. of Science & Technology campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "seoultech-ytoff-MFF_vBn0ln8-1",
+        "title": "[서울과기대 가을 미니콘서트] 고희안 트리오 - 인생의 회전목마 🎹",
+        "channel": "서울과학기술대학교",
+        "duration": "2026",
+        "views": "3.7K",
+        "tag": "공식 채널",
+        "youtubeId": "MFF_vBn0ln8",
+        "searchQuery": "Seoul National Univ. of Science & Technology campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "seoultech-ytoff-GIQIEVgC4AE-2",
+        "title": "[ST필름 4편] 단풍 물든 가을 미니콘서트에 일회용 카메라를 들고 갔더니? ✨",
+        "channel": "서울과학기술대학교",
+        "duration": "2026",
+        "views": "2.4K",
+        "tag": "공식 채널",
+        "youtubeId": "GIQIEVgC4AE",
+        "searchQuery": "Seoul National Univ. of Science & Technology campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "seoultech-ytoff-9sZ-10uJsGE-3",
+        "title": "[서울과기대 가을 미니콘서트] 유령서점 - 별의 피가 흐르는 아이들 🍁",
+        "channel": "서울과학기술대학교",
+        "duration": "2026",
+        "views": "2.4K",
+        "tag": "공식 채널",
+        "youtubeId": "9sZ-10uJsGE",
+        "searchQuery": "Seoul National Univ. of Science & Technology campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "seoultech-ytoff-ge9Len--rCc-4",
+        "title": "📸 2027 서울과기대 수시 논술고사 현장!",
+        "channel": "서울과학기술대학교",
+        "duration": "2026",
+        "views": "2.0K",
+        "tag": "합격·입시",
+        "youtubeId": "ge9Len--rCc",
+        "searchQuery": "Seoul National Univ. of Science & Technology campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "seoultech-ytoff-NwwmlXG2BkQ-5",
+        "title": "[서울과기대 가을 미니콘서트] 정예원 - Lemon Tree 🍋",
+        "channel": "서울과학기술대학교",
+        "duration": "2026",
+        "views": "1.9K",
+        "tag": "공식 채널",
+        "youtubeId": "NwwmlXG2BkQ",
+        "searchQuery": "Seoul National Univ. of Science & Technology campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "seoultech-ytoff-FCJmwC06wzI-6",
+        "title": "[바깥의 서사] 여섯 번째 이야기 김진영 동문 편",
+        "channel": "서울과학기술대학교",
+        "duration": "2026",
+        "views": "1.8K",
+        "tag": "공식 채널",
+        "youtubeId": "FCJmwC06wzI",
+        "searchQuery": "Seoul National Univ. of Science & Technology campus tour",
+        "bg": "#003876"
+      },
+      {
+        "id": "seoultech-ytoff-Q4nEUeGjTnM-7",
+        "title": "🥶 이불 밖은 위험해! 겨울 아침 등교 전쟁!",
+        "channel": "서울과학기술대학교",
+        "duration": "2026",
+        "views": "1.8K",
+        "tag": "공식 채널",
+        "youtubeId": "Q4nEUeGjTnM",
+        "searchQuery": "Seoul National Univ. of Science & Technology campus tour",
         "bg": "#003876"
       }
     ],
@@ -128428,13 +129137,14 @@
     ],
     "youtube": [
       {
-        "id": "gachon-yt-1",
-        "title": "가천대학교 캠퍼스 투어 & 학과 소개",
-        "channel": "가천대 공식/재학생",
-        "duration": "09:20",
-        "views": "1.8만",
-        "tag": "캠퍼스 투어",
-        "searchQuery": "가천대학교 캠퍼스 투어 입시",
+        "id": "gachon-ytoff-knn2ntyyTPc-0",
+        "title": "가천의과학대학교 Gachon University of Medicine and Science",
+        "channel": "GachonUniversity",
+        "duration": "2011",
+        "views": "3.0K",
+        "tag": "공식 채널",
+        "youtubeId": "knn2ntyyTPc",
+        "searchQuery": "Gachon University campus tour",
         "bg": "#004B8D"
       }
     ],
@@ -131048,47 +131758,47 @@
     ],
     "youtube": [
       {
-        "id": "myongji-ytoff-VtNNrepeGwQ-0",
+        "id": "myongji-ytoff-e5a8Fdt5Bhs-0",
+        "title": "[홍보대사 새빛모리] 2026학년도 자연캠퍼스 봉사대축제 현장",
+        "channel": "MYONGJI UNIVERSITY명지대학교",
+        "duration": "2026",
+        "views": "1.4K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "e5a8Fdt5Bhs",
+        "searchQuery": "Myongji University campus tour",
+        "bg": "#002B5C"
+      },
+      {
+        "id": "myongji-ytoff-VtNNrepeGwQ-1",
         "title": "[홍보대사 새빛모리] 2026-2학기 명지대학교 공식 홍보대사 새빛모리 소개영상",
         "channel": "MYONGJI UNIVERSITY명지대학교",
         "duration": "2026",
         "views": "5.0K",
         "tag": "공식 채널",
         "youtubeId": "VtNNrepeGwQ",
-        "searchQuery": "Myongji University campus tour student life",
+        "searchQuery": "Myongji University campus tour",
         "bg": "#002B5C"
       },
       {
-        "id": "myongji-ytoff-k7f2JEWVvSI-1",
+        "id": "myongji-ytoff-k7f2JEWVvSI-2",
         "title": "[홍보대사 새빛모리] 마리와 함께 가고 싶은 대학 이름 대기~!!",
         "channel": "MYONGJI UNIVERSITY명지대학교",
         "duration": "2026",
-        "views": "3.9K",
+        "views": "4.0K",
         "tag": "공식 채널",
         "youtubeId": "k7f2JEWVvSI",
-        "searchQuery": "Myongji University campus tour student life",
+        "searchQuery": "Myongji University campus tour",
         "bg": "#002B5C"
       },
       {
-        "id": "myongji-ytoff-jbC0BgbnheI-2",
+        "id": "myongji-ytoff-jbC0BgbnheI-3",
         "title": "빛나는 우리의 하이라이트 ｜ 2026 명지대학교 인문캠퍼스 소동제 'HIGHLIGHT'",
         "channel": "MYONGJI UNIVERSITY명지대학교",
         "duration": "2026",
-        "views": "3.0K",
+        "views": "3.1K",
         "tag": "캠퍼스 투어",
         "youtubeId": "jbC0BgbnheI",
-        "searchQuery": "Myongji University campus tour student life",
-        "bg": "#002B5C"
-      },
-      {
-        "id": "myongji-ytoff-cUVchUR64L8-3",
-        "title": "[홍보대사 새빛모리] 명지대학교 인문캠퍼스 백마소동제 with 새빛모리",
-        "channel": "MYONGJI UNIVERSITY명지대학교",
-        "duration": "2026",
-        "views": "2.9K",
-        "tag": "캠퍼스 투어",
-        "youtubeId": "cUVchUR64L8",
-        "searchQuery": "Myongji University campus tour student life",
+        "searchQuery": "Myongji University campus tour",
         "bg": "#002B5C"
       },
       {
@@ -131099,7 +131809,7 @@
         "views": "2.1K",
         "tag": "공식 채널",
         "youtubeId": "FbP7jwUCpwg",
-        "searchQuery": "Myongji University campus tour student life",
+        "searchQuery": "Myongji University campus tour",
         "bg": "#002B5C"
       },
       {
@@ -131110,7 +131820,29 @@
         "views": "2.0K",
         "tag": "캠퍼스 투어",
         "youtubeId": "R-L5Z6PABM8",
-        "searchQuery": "Myongji University campus tour student life",
+        "searchQuery": "Myongji University campus tour",
+        "bg": "#002B5C"
+      },
+      {
+        "id": "myongji-ytoff-_NvMKduJ6MU-6",
+        "title": "당신의 청춘은? | 2026 명지대학교 자연캠퍼스 MAJESTY FESTIVAL",
+        "channel": "MYONGJI UNIVERSITY명지대학교",
+        "duration": "2026",
+        "views": "2.0K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "_NvMKduJ6MU",
+        "searchQuery": "Myongji University campus tour",
+        "bg": "#002B5C"
+      },
+      {
+        "id": "myongji-ytoff-xariAFrcOZQ-7",
+        "title": "[명지대학교 홍보기자단] 지도만 보고 자연캠퍼스 가다가 길 잃었습니다..",
+        "channel": "MYONGJI UNIVERSITY명지대학교",
+        "duration": "2026",
+        "views": "1.7K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "xariAFrcOZQ",
+        "searchQuery": "Myongji University campus tour",
         "bg": "#002B5C"
       }
     ],
@@ -132348,13 +133080,91 @@
     ],
     "youtube": [
       {
-        "id": "sangmyung-yt-1",
-        "title": "상명대학교 캠퍼스 투어 & 학과 소개",
-        "channel": "상명대 공식/재학생",
-        "duration": "09:20",
-        "views": "1.8만",
+        "id": "sangmyung-ytoff-hLv2x1Yo7W8-0",
+        "title": "중간고사를 준비하는 천안캠퍼스 슴우들을 위해 솔찬이가 알려주는 교내 공부 스팟!",
+        "channel": "상명대학교",
+        "duration": "2026",
+        "views": "2.8K",
         "tag": "캠퍼스 투어",
-        "searchQuery": "상명대학교 캠퍼스 투어 입시",
+        "youtubeId": "hLv2x1Yo7W8",
+        "searchQuery": "Sangmyung University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "sangmyung-ytoff-NpNaNvvgAkU-1",
+        "title": "Hi 스뮤! Welcome to 글로벌 상명인의 밤",
+        "channel": "상명대학교",
+        "duration": "2026",
+        "views": "1.1K",
+        "tag": "공식 채널",
+        "youtubeId": "NpNaNvvgAkU",
+        "searchQuery": "Sangmyung University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "sangmyung-ytoff-HZePEyIO6nc-2",
+        "title": "2027학년도 상명대학교 천안캠퍼스 신입학 설명회",
+        "channel": "상명대학교",
+        "duration": "2026",
+        "views": "979",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "HZePEyIO6nc",
+        "searchQuery": "Sangmyung University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "sangmyung-ytoff-78RjEGiAe20-3",
+        "title": "가을이 내려앉은 서울캠퍼스에서 수뭉이가 보내는 어느 하루🦌🍁",
+        "channel": "상명대학교",
+        "duration": "2026",
+        "views": "337",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "78RjEGiAe20",
+        "searchQuery": "Sangmyung University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "sangmyung-ytoff-w9H4Pn1evAM-4",
+        "title": "전통조명 만들기🏮",
+        "channel": "상명대학교",
+        "duration": "2026",
+        "views": "2.0K",
+        "tag": "공식 채널",
+        "youtubeId": "w9H4Pn1evAM",
+        "searchQuery": "Sangmyung University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "sangmyung-ytoff-_X30upjgcXY-5",
+        "title": "끝이 아닌, 새로운 시작의 순간",
+        "channel": "상명대학교",
+        "duration": "2026",
+        "views": "1.8K",
+        "tag": "공식 채널",
+        "youtubeId": "_X30upjgcXY",
+        "searchQuery": "Sangmyung University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "sangmyung-ytoff-8Vg36LQTG18-6",
+        "title": "상명수련원 ASMR",
+        "channel": "상명대학교",
+        "duration": "2026",
+        "views": "1.7K",
+        "tag": "공식 채널",
+        "youtubeId": "8Vg36LQTG18",
+        "searchQuery": "Sangmyung University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "sangmyung-ytoff-Ee8sCiQC-Vs-7",
+        "title": "종이 한 장이 놀이가 되는 순간!",
+        "channel": "상명대학교",
+        "duration": "2026",
+        "views": "1.7K",
+        "tag": "공식 채널",
+        "youtubeId": "Ee8sCiQC-Vs",
+        "searchQuery": "Sangmyung University campus tour",
         "bg": "#1B365D"
       }
     ],
@@ -140238,13 +141048,91 @@
     ],
     "youtube": [
       {
-        "id": "gnu-yt-1",
-        "title": "경상국립대학교 캠퍼스 투어 & 학과 소개",
-        "channel": "경상국립대 공식/재학생",
-        "duration": "09:20",
-        "views": "1.8만",
+        "id": "gnu-ytoff-JvevxMCv5C0-0",
+        "title": "경상국립대학교 캠퍼스 곳곳이가을로 깊어지는 11월.",
+        "channel": "경상국립대학교 Gyeongsang National University",
+        "duration": "2026",
+        "views": "1.9K",
         "tag": "캠퍼스 투어",
-        "searchQuery": "경상국립대학교 캠퍼스 투어 입시",
+        "youtubeId": "JvevxMCv5C0",
+        "searchQuery": "Gyeongsang National University campus tour",
+        "bg": "#004EA2"
+      },
+      {
+        "id": "gnu-ytoff-ddhUXR5XiwE-1",
+        "title": "GNU 이슈 포커스🔍 61화ㅣ경상국립대 그린바이오‘계약학과’ 첫 발...산학협력 주도",
+        "channel": "경상국립대학교 Gyeongsang National University",
+        "duration": "2026",
+        "views": "1.0K",
+        "tag": "공식 채널",
+        "youtubeId": "ddhUXR5XiwE",
+        "searchQuery": "Gyeongsang National University campus tour",
+        "bg": "#004EA2"
+      },
+      {
+        "id": "gnu-ytoff-eV7Qw84xNrA-2",
+        "title": "GNU 개척나래로 널 체포하겠어!",
+        "channel": "경상국립대학교 Gyeongsang National University",
+        "duration": "2026",
+        "views": "3.7K",
+        "tag": "공식 채널",
+        "youtubeId": "eV7Qw84xNrA",
+        "searchQuery": "Gyeongsang National University campus tour",
+        "bg": "#004EA2"
+      },
+      {
+        "id": "gnu-ytoff-EMor3e4x22c-3",
+        "title": "경상국립대 합격하는 주파수",
+        "channel": "경상국립대학교 Gyeongsang National University",
+        "duration": "2026",
+        "views": "3.0K",
+        "tag": "공식 채널",
+        "youtubeId": "EMor3e4x22c",
+        "searchQuery": "Gyeongsang National University campus tour",
+        "bg": "#004EA2"
+      },
+      {
+        "id": "gnu-ytoff-pOwj5811R80-4",
+        "title": "2026 제 2회 국제 우주항공 심포지엄",
+        "channel": "경상국립대학교 Gyeongsang National University",
+        "duration": "2026",
+        "views": "2.5K",
+        "tag": "공식 채널",
+        "youtubeId": "pOwj5811R80",
+        "searchQuery": "Gyeongsang National University campus tour",
+        "bg": "#004EA2"
+      },
+      {
+        "id": "gnu-ytoff-xGmeADJP17E-5",
+        "title": "[경상국립대학교] 수능 D-7일 하트를 받아줘💕",
+        "channel": "경상국립대학교 Gyeongsang National University",
+        "duration": "2026",
+        "views": "2.1K",
+        "tag": "공식 채널",
+        "youtubeId": "xGmeADJP17E",
+        "searchQuery": "Gyeongsang National University campus tour",
+        "bg": "#004EA2"
+      },
+      {
+        "id": "gnu-ytoff-a_ElscbSPeM-6",
+        "title": "경상국립대학교 개교 78주년🎉",
+        "channel": "경상국립대학교 Gyeongsang National University",
+        "duration": "2026",
+        "views": "2.0K",
+        "tag": "공식 채널",
+        "youtubeId": "a_ElscbSPeM",
+        "searchQuery": "Gyeongsang National University campus tour",
+        "bg": "#004EA2"
+      },
+      {
+        "id": "gnu-ytoff-2ktliBmifBU-7",
+        "title": "가을로 물든 GNU🍂",
+        "channel": "경상국립대학교 Gyeongsang National University",
+        "duration": "2026",
+        "views": "1.7K",
+        "tag": "공식 채널",
+        "youtubeId": "2ktliBmifBU",
+        "searchQuery": "Gyeongsang National University campus tour",
         "bg": "#004EA2"
       }
     ],
@@ -150383,13 +151271,91 @@
     ],
     "youtube": [
       {
-        "id": "handong-yt-1",
-        "title": "한동대학교 캠퍼스 투어 & 학과 소개",
-        "channel": "한동대 공식/재학생",
-        "duration": "09:20",
-        "views": "1.8만",
-        "tag": "캠퍼스 투어",
-        "searchQuery": "한동대학교 캠퍼스 투어 입시",
+        "id": "handong-ytoff-K8E1iczW47U-0",
+        "title": "Handong Global University Goes 100% Online! ⚡️ | Spring 2027 Admissions",
+        "channel": "Handong Global University",
+        "duration": "2026",
+        "views": "108",
+        "tag": "합격·입시",
+        "youtubeId": "K8E1iczW47U",
+        "searchQuery": "Handong Global University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "handong-ytoff-SgG336vvD_g-1",
+        "title": "26 GRP홍보영상",
+        "channel": "Handong Global University",
+        "duration": "2026",
+        "views": "101",
+        "tag": "공식 채널",
+        "youtubeId": "SgG336vvD_g",
+        "searchQuery": "Handong Global University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "handong-ytoff-jG6O_c9VoCY-2",
+        "title": "Don’t Come to Handong. Unless You’re Ready for This.,,,",
+        "channel": "Handong Global University",
+        "duration": "2026",
+        "views": "593",
+        "tag": "공식 채널",
+        "youtubeId": "jG6O_c9VoCY",
+        "searchQuery": "Handong Global University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "handong-ytoff-FFwQHWDwDLQ-3",
+        "title": "I Thought Choosing Handong Was a Mistake",
+        "channel": "Handong Global University",
+        "duration": "2026",
+        "views": "315",
+        "tag": "공식 채널",
+        "youtubeId": "FFwQHWDwDLQ",
+        "searchQuery": "Handong Global University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "handong-ytoff-IqjJY1QKJHo-4",
+        "title": "Everyone Thought I Was Crazy",
+        "channel": "Handong Global University",
+        "duration": "2026",
+        "views": "311",
+        "tag": "공식 채널",
+        "youtubeId": "IqjJY1QKJHo",
+        "searchQuery": "Handong Global University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "handong-ytoff-q_PRs8aRxIQ-5",
+        "title": "Dear Future Handong Students!",
+        "channel": "Handong Global University",
+        "duration": "2026",
+        "views": "295",
+        "tag": "재학생 브이로그",
+        "youtubeId": "q_PRs8aRxIQ",
+        "searchQuery": "Handong Global University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "handong-ytoff-ed8md_myeKE-6",
+        "title": "2026 HLS Closing Video",
+        "channel": "Handong Global University",
+        "duration": "2026",
+        "views": "166",
+        "tag": "공식 채널",
+        "youtubeId": "ed8md_myeKE",
+        "searchQuery": "Handong Global University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "handong-ytoff-a8tNwwXocAE-7",
+        "title": "GRP캄보디아 성과 영상",
+        "channel": "Handong Global University",
+        "duration": "2026",
+        "views": "139",
+        "tag": "공식 채널",
+        "youtubeId": "a8tNwwXocAE",
+        "searchQuery": "Handong Global University campus tour",
         "bg": "#003B71"
       }
     ],
@@ -156847,13 +157813,91 @@
     ],
     "youtube": [
       {
-        "id": "sangji-yt-1",
-        "title": "상지대학교 캠퍼스 투어 & 학과 소개",
-        "channel": "상지대 공식/재학생",
-        "duration": "09:20",
-        "views": "1.8만",
-        "tag": "캠퍼스 투어",
-        "searchQuery": "상지대학교 캠퍼스 투어 입시",
+        "id": "sangji-ytoff-uu9sokiQ1ro-0",
+        "title": "상지대 홍보대사가 말아주는 업사이드다운 챌린지 (feat. 소축제 낭만동화)",
+        "channel": "상지대학교",
+        "duration": "2026",
+        "views": "2.2K",
+        "tag": "공식 채널",
+        "youtubeId": "uu9sokiQ1ro",
+        "searchQuery": "Sangji University campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "sangji-ytoff-I7c3_Wc8Cjo-1",
+        "title": "홍보대사가 직접 다녀온 SJU 전공 페스티벌!✨",
+        "channel": "상지대학교",
+        "duration": "2026",
+        "views": "392",
+        "tag": "공식 채널",
+        "youtubeId": "I7c3_Wc8Cjo",
+        "searchQuery": "Sangji University campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "sangji-ytoff-Hh-s-8o6aYA-2",
+        "title": "[상지대학교] 꿈을 향한 탐색의 순간들 | SJU 전공 페스티벌 현장 아카이브🎬",
+        "channel": "상지대학교",
+        "duration": "2026",
+        "views": "355",
+        "tag": "공식 채널",
+        "youtubeId": "Hh-s-8o6aYA",
+        "searchQuery": "Sangji University campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "sangji-ytoff-KZzsOK6GgPc-3",
+        "title": "#shorts 이벤트 전과 후 상지나래의 모습 공개",
+        "channel": "상지대학교",
+        "duration": "2026",
+        "views": "1.7K",
+        "tag": "공식 채널",
+        "youtubeId": "KZzsOK6GgPc",
+        "searchQuery": "Sangji University campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "sangji-ytoff-Rz2KMyWD8To-4",
+        "title": "#shorts 댄싱카니발 2년 연속 대상 상지대학교",
+        "channel": "상지대학교",
+        "duration": "2026",
+        "views": "1.6K",
+        "tag": "공식 채널",
+        "youtubeId": "Rz2KMyWD8To",
+        "searchQuery": "Sangji University campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "sangji-ytoff-w7AlP4BkYH0-5",
+        "title": "#shorts 소프트볼 전국대회 3관왕 상지대학교 소프트볼팀",
+        "channel": "상지대학교",
+        "duration": "2026",
+        "views": "1.6K",
+        "tag": "공식 채널",
+        "youtubeId": "w7AlP4BkYH0",
+        "searchQuery": "Sangji University campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "sangji-ytoff-Esc_b_WROkk-6",
+        "title": "[상지대학교] 원주 댄싱카니발 2년 연속 대상 수상🎉",
+        "channel": "상지대학교",
+        "duration": "2026",
+        "views": "1.0K",
+        "tag": "공식 채널",
+        "youtubeId": "Esc_b_WROkk",
+        "searchQuery": "Sangji University campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "sangji-ytoff-vcKBskI6p-U-7",
+        "title": "[상지대학교] 두 여대생이 뇌정지 온 이유",
+        "channel": "상지대학교",
+        "duration": "2026",
+        "views": "1.0K",
+        "tag": "공식 채널",
+        "youtubeId": "vcKBskI6p-U",
+        "searchQuery": "Sangji University campus tour",
         "bg": "#005BAC"
       }
     ],
@@ -160976,13 +162020,91 @@
     ],
     "youtube": [
       {
-        "id": "kosin-yt-1",
-        "title": "고신대학교 캠퍼스 투어 & 학과 소개",
-        "channel": "고신대 공식/재학생",
-        "duration": "09:20",
-        "views": "1.8만",
-        "tag": "캠퍼스 투어",
-        "searchQuery": "고신대학교 캠퍼스 투어 입시",
+        "id": "kosin-ytoff-2FS8m2j-bMQ-0",
+        "title": "가고 싶은 대학 이름 대기!",
+        "channel": "dynamickosin 고신대학교 입학처",
+        "duration": "2026",
+        "views": "1.7K",
+        "tag": "공식 채널",
+        "youtubeId": "2FS8m2j-bMQ",
+        "searchQuery": "Kosin University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "kosin-ytoff-KGV49lKY4Lg-1",
+        "title": "고신대 면접 에티켓 | 끝났다고 순간이동하지 마세요",
+        "channel": "dynamickosin 고신대학교 입학처",
+        "duration": "2026",
+        "views": "1.7K",
+        "tag": "공식 채널",
+        "youtubeId": "KGV49lKY4Lg",
+        "searchQuery": "Kosin University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "kosin-ytoff-KkZUzF3i4U4-2",
+        "title": "고신대 면접 에티켓 | 완벽한 사람은 어디에도 없어",
+        "channel": "dynamickosin 고신대학교 입학처",
+        "duration": "2026",
+        "views": "1.4K",
+        "tag": "공식 채널",
+        "youtubeId": "KkZUzF3i4U4",
+        "searchQuery": "Kosin University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "kosin-ytoff-jqCxvulelTg-3",
+        "title": "고신대 면접 에티켓 | 거짓말은 점점 커집니다",
+        "channel": "dynamickosin 고신대학교 입학처",
+        "duration": "2026",
+        "views": "1.4K",
+        "tag": "공식 채널",
+        "youtubeId": "jqCxvulelTg",
+        "searchQuery": "Kosin University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "kosin-ytoff-a5BclKExDI4-4",
+        "title": "고신대 면접 에티켓 | 눈을 못보고 시선이 바쁘면 안돼요",
+        "channel": "dynamickosin 고신대학교 입학처",
+        "duration": "2026",
+        "views": "1.3K",
+        "tag": "공식 채널",
+        "youtubeId": "a5BclKExDI4",
+        "searchQuery": "Kosin University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "kosin-ytoff-MbbhS-Zcqp0-5",
+        "title": "고신대 면접 에티켓 | 여기는 패션쇼장이 아닙니",
+        "channel": "dynamickosin 고신대학교 입학처",
+        "duration": "2026",
+        "views": "1.3K",
+        "tag": "공식 채널",
+        "youtubeId": "MbbhS-Zcqp0",
+        "searchQuery": "Kosin University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "kosin-ytoff-hcKVhYRX3Io-6",
+        "title": "고신대 면접 에티켓 | '그리고'를 계속 붙이면 곤란해",
+        "channel": "dynamickosin 고신대학교 입학처",
+        "duration": "2026",
+        "views": "1.3K",
+        "tag": "공식 채널",
+        "youtubeId": "hcKVhYRX3Io",
+        "searchQuery": "Kosin University campus tour",
+        "bg": "#1B365D"
+      },
+      {
+        "id": "kosin-ytoff-yT_wQR1xXl8-7",
+        "title": "정시요강 가져가~",
+        "channel": "dynamickosin 고신대학교 입학처",
+        "duration": "2026",
+        "views": "1.3K",
+        "tag": "합격·입시",
+        "youtubeId": "yT_wQR1xXl8",
+        "searchQuery": "Kosin University campus tour",
         "bg": "#1B365D"
       }
     ],
@@ -163589,10 +164711,10 @@
         "title": "국시 공부 중에 창업 대회 나가는 사람? | 차대 약대형 브이로그",
         "channel": "차의과학대학교",
         "duration": "2026",
-        "views": "3.4K",
+        "views": "4.7K",
         "tag": "재학생 브이로그",
         "youtubeId": "K29c4URkYR8",
-        "searchQuery": "CHA University campus tour student life",
+        "searchQuery": "CHA University campus tour",
         "bg": "#005BAC"
       },
       {
@@ -163603,7 +164725,7 @@
         "views": "13.6K",
         "tag": "공식 채널",
         "youtubeId": "ATyZrrGph9M",
-        "searchQuery": "CHA University campus tour student life",
+        "searchQuery": "CHA University campus tour",
         "bg": "#005BAC"
       },
       {
@@ -163612,42 +164734,64 @@
         "channel": "차의과학대학교",
         "duration": "2026",
         "views": "10.7K",
-        "tag": "공식 채널",
+        "tag": "합격·입시",
         "youtubeId": "uJMtOgkqD2c",
-        "searchQuery": "CHA University campus tour student life",
+        "searchQuery": "CHA University campus tour",
         "bg": "#005BAC"
       },
       {
-        "id": "cha-ytoff-gGAzbE2Wmc4-3",
+        "id": "cha-ytoff-n7NOV6FNfHU-3",
+        "title": "임상할까, 상담할까? 둘 다 배운 졸업생 7인의 이야기 | 차 의과학대학교 임상상담심리대학원",
+        "channel": "차의과학대학교",
+        "duration": "2026",
+        "views": "674",
+        "tag": "공식 채널",
+        "youtubeId": "n7NOV6FNfHU",
+        "searchQuery": "CHA University campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "cha-ytoff-uAw-J6Jv0IE-4",
+        "title": "의대 안 나와도 의학과 박사 가능할까? 중국 연수 다녀온 연구원의 솔직 인터뷰 (feat. 해외 어학연수)",
+        "channel": "차의과학대학교",
+        "duration": "2026",
+        "views": "572",
+        "tag": "공식 채널",
+        "youtubeId": "uAw-J6Jv0IE",
+        "searchQuery": "CHA University campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "cha-ytoff-H2rsBKWPh38-5",
+        "title": "한의학 전공 후 다시 의전원에 진학한 이유? 차 의과학대 의전원생의 솔직 인터뷰",
+        "channel": "차의과학대학교",
+        "duration": "2026",
+        "views": "322",
+        "tag": "공식 채널",
+        "youtubeId": "H2rsBKWPh38",
+        "searchQuery": "CHA University campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "cha-ytoff-zAnwsC9pXzU-6",
+        "title": "졸업생 사은사 I 2026학년도 하계 대학원 학위수여식",
+        "channel": "차의과학대학교",
+        "duration": "2026",
+        "views": "222",
+        "tag": "공식 채널",
+        "youtubeId": "zAnwsC9pXzU",
+        "searchQuery": "CHA University campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "cha-ytoff-gGAzbE2Wmc4-7",
         "title": "자대병원 유무가 얼마나 중요한지 감도 안 옴 #자대병원 #대학원 #임상심리 #상담",
         "channel": "차의과학대학교",
         "duration": "2026",
-        "views": "2.7K",
+        "views": "2.8K",
         "tag": "공식 채널",
         "youtubeId": "gGAzbE2Wmc4",
-        "searchQuery": "CHA University campus tour student life",
-        "bg": "#005BAC"
-      },
-      {
-        "id": "cha-ytoff-aEGJCwbjMzk-4",
-        "title": "[진로역량] 학생부교과전형 모의면접 시뮬레이션",
-        "channel": "차의과학대학교",
-        "duration": "2026",
-        "views": "1.8K",
-        "tag": "공식 채널",
-        "youtubeId": "aEGJCwbjMzk",
-        "searchQuery": "CHA University campus tour student life",
-        "bg": "#005BAC"
-      },
-      {
-        "id": "cha-ytoff-qM4fP2JECjU-5",
-        "title": "[인성] 학생부교과전형 모의면접 시뮬레이션",
-        "channel": "차의과학대학교",
-        "duration": "2026",
-        "views": "1.1K",
-        "tag": "공식 채널",
-        "youtubeId": "qM4fP2JECjU",
-        "searchQuery": "CHA University campus tour student life",
+        "searchQuery": "CHA University campus tour",
         "bg": "#005BAC"
       }
     ],
@@ -724138,13 +725282,91 @@
     ],
     "youtube": [
       {
-        "id": "knsu-yt1",
-        "title": "Korea National Sport University Campus Tour & Student Life",
-        "channel": "한국체대 Campus",
-        "duration": "Campus Tour",
-        "views": "YouTube",
-        "tag": "Tour",
-        "searchQuery": "한국체육대학교 캠퍼스 투어 브이로그",
+        "id": "knsu-ytoff-i9hHfAD9uxQ-0",
+        "title": "[2026 제10회 KNSB 방송제] 아바타 소개팅: 한국체대편",
+        "channel": "한국체육대학교 방송국 KNSB",
+        "duration": "2026",
+        "views": "362",
+        "tag": "공식 채널",
+        "youtubeId": "i9hHfAD9uxQ",
+        "searchQuery": "Korea National Sport University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "knsu-ytoff-rGRB4dtt19k-1",
+        "title": "[KNSB NEWS] 10월 넷째 주 소식",
+        "channel": "한국체육대학교 방송국 KNSB",
+        "duration": "2026",
+        "views": "1.2K",
+        "tag": "공식 채널",
+        "youtubeId": "rGRB4dtt19k",
+        "searchQuery": "Korea National Sport University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "knsu-ytoff-71hhsnxvZ-k-2",
+        "title": "[KNSB NEWS] 10월 셋째 주 소식",
+        "channel": "한국체육대학교 방송국 KNSB",
+        "duration": "2026",
+        "views": "513",
+        "tag": "공식 채널",
+        "youtubeId": "71hhsnxvZ-k",
+        "searchQuery": "Korea National Sport University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "knsu-ytoff-SvSxSRaiYiI-3",
+        "title": "[제2회 연합 체육대회 “한용전 2026”: 마선호 특별 러닝타임]",
+        "channel": "한국체육대학교 방송국 KNSB",
+        "duration": "2026",
+        "views": "452",
+        "tag": "공식 채널",
+        "youtubeId": "SvSxSRaiYiI",
+        "searchQuery": "Korea National Sport University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "knsu-ytoff-RapQMAeMnXM-4",
+        "title": "[KNSB LIVE] 제49대 총학생회장단 선거 공청회",
+        "channel": "한국체육대학교 방송국 KNSB",
+        "duration": "2026",
+        "views": "417",
+        "tag": "공식 채널",
+        "youtubeId": "RapQMAeMnXM",
+        "searchQuery": "Korea National Sport University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "knsu-ytoff-l1gjz0ovKMY-5",
+        "title": "[KNSB NEWS] 10월 둘째 주 소식",
+        "channel": "한국체육대학교 방송국 KNSB",
+        "duration": "2026",
+        "views": "321",
+        "tag": "공식 채널",
+        "youtubeId": "l1gjz0ovKMY",
+        "searchQuery": "Korea National Sport University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "knsu-ytoff-IJgndPdGFLE-6",
+        "title": "[KNSB NEWS] 제20회 아이치·나고야 하계 아시안게임 폐막",
+        "channel": "한국체육대학교 방송국 KNSB",
+        "duration": "2026",
+        "views": "234",
+        "tag": "공식 채널",
+        "youtubeId": "IJgndPdGFLE",
+        "searchQuery": "Korea National Sport University campus tour",
+        "bg": "#003B71"
+      },
+      {
+        "id": "knsu-ytoff-UIFDWBYyKdY-7",
+        "title": "[KNSB NEWS] 10월 첫째 주 소식",
+        "channel": "한국체육대학교 방송국 KNSB",
+        "duration": "2026",
+        "views": "186",
+        "tag": "공식 채널",
+        "youtubeId": "UIFDWBYyKdY",
+        "searchQuery": "Korea National Sport University campus tour",
         "bg": "#003B71"
       }
     ],
@@ -916375,7 +917597,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "cau-davinci-ytoff-1ubZbBd1WN8-0",
+        "title": "2026 중앙대학교 공식 홍보동영상_국문 2026. 06. 17",
+        "channel": "중앙대학교 히스토리",
+        "duration": "2026",
+        "views": "2.0K",
+        "tag": "공식 채널",
+        "youtubeId": "1ubZbBd1WN8",
+        "searchQuery": "Chung-Ang University (Da Vinci Campus) campus tour",
+        "bg": "#004C97"
+      },
+      {
+        "id": "cau-davinci-ytoff-N8TYPIhruf8-1",
+        "title": "2026 중앙대학교 공식 홍보동영상_중문 2026. 06. 17",
+        "channel": "중앙대학교 히스토리",
+        "duration": "2026",
+        "views": "106",
+        "tag": "공식 채널",
+        "youtubeId": "N8TYPIhruf8",
+        "searchQuery": "Chung-Ang University (Da Vinci Campus) campus tour",
+        "bg": "#004C97"
+      },
+      {
+        "id": "cau-davinci-ytoff-VBFd7LCog9w-2",
+        "title": "2026 중앙대학교 공식 홍보동영상_영문 2026. 06. 17",
+        "channel": "중앙대학교 히스토리",
+        "duration": "2026",
+        "views": "65",
+        "tag": "공식 채널",
+        "youtubeId": "VBFd7LCog9w",
+        "searchQuery": "Chung-Ang University (Da Vinci Campus) campus tour",
+        "bg": "#004C97"
+      },
+      {
+        "id": "cau-davinci-ytoff-pXvJlP5Wp2M-3",
+        "title": "두산과 함께하는 중앙대학교 [라 보엠] 2026. 11. 13",
+        "channel": "중앙대학교 히스토리",
+        "duration": "2026",
+        "views": "2.9K",
+        "tag": "공식 채널",
+        "youtubeId": "pXvJlP5Wp2M",
+        "searchQuery": "Chung-Ang University (Da Vinci Campus) campus tour",
+        "bg": "#004C97"
+      },
+      {
+        "id": "cau-davinci-ytoff-PIHH26HxBsY-4",
+        "title": "주한중국대사 초청특강  2026. 11. 25",
+        "channel": "중앙대학교 히스토리",
+        "duration": "2026",
+        "views": "413",
+        "tag": "공식 채널",
+        "youtubeId": "PIHH26HxBsY",
+        "searchQuery": "Chung-Ang University (Da Vinci Campus) campus tour",
+        "bg": "#004C97"
+      },
+      {
+        "id": "cau-davinci-ytoff-IELFqSBaWmk-5",
+        "title": "2026학년도 2월 일반대학원, 명예박사 학위수여식 2026.02.13",
+        "channel": "중앙대학교 히스토리",
+        "duration": "2026",
+        "views": "305",
+        "tag": "공식 채널",
+        "youtubeId": "IELFqSBaWmk",
+        "searchQuery": "Chung-Ang University (Da Vinci Campus) campus tour",
+        "bg": "#004C97"
+      },
+      {
+        "id": "cau-davinci-ytoff-GO_Sn6on66M-6",
+        "title": "205관 신축공사 기공식 2026.03.25",
+        "channel": "중앙대학교 히스토리",
+        "duration": "2026",
+        "views": "172",
+        "tag": "공식 채널",
+        "youtubeId": "GO_Sn6on66M",
+        "searchQuery": "Chung-Ang University (Da Vinci Campus) campus tour",
+        "bg": "#004C97"
+      },
+      {
+        "id": "cau-davinci-ytoff-UzVqYbA7A0c-7",
+        "title": "2026학년도 2월 특수대학원 학위수여식 2026.02.13",
+        "channel": "중앙대학교 히스토리",
+        "duration": "2026",
+        "views": "138",
+        "tag": "공식 채널",
+        "youtubeId": "UzVqYbA7A0c",
+        "searchQuery": "Chung-Ang University (Da Vinci Campus) campus tour",
+        "bg": "#004C97"
+      }
+    ],
     "lifeQA": [
       {
         "id": "cau-davinci-qa1",
@@ -919494,7 +920805,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "dima-ytoff-jrRJLIglXG8-0",
+        "title": "DIMA 보컬과 입시 5개월 걸린 선배가 전해주는 입시 이야기",
+        "channel": "동아방송예술대학교 [DIMA]",
+        "duration": "2026",
+        "views": "2.0K",
+        "tag": "합격·입시",
+        "youtubeId": "jrRJLIglXG8",
+        "searchQuery": "Dong-Ah Institute of Media and Arts campus tour",
+        "bg": "#F37021"
+      },
+      {
+        "id": "dima-ytoff-SKiHQawX-7w-1",
+        "title": "[재학생 인터뷰] DIMA 뮤지컬과 실제로 어때요? 💬",
+        "channel": "동아방송예술대학교 [DIMA]",
+        "duration": "2026",
+        "views": "1.3K",
+        "tag": "재학생 브이로그",
+        "youtubeId": "SKiHQawX-7w",
+        "searchQuery": "Dong-Ah Institute of Media and Arts campus tour",
+        "bg": "#F37021"
+      },
+      {
+        "id": "dima-ytoff-yspnKNVhvcw-2",
+        "title": "[재학생 인터뷰] DIMA 보컬과 실제로 어때요? 💬",
+        "channel": "동아방송예술대학교 [DIMA]",
+        "duration": "2026",
+        "views": "844",
+        "tag": "재학생 브이로그",
+        "youtubeId": "yspnKNVhvcw",
+        "searchQuery": "Dong-Ah Institute of Media and Arts campus tour",
+        "bg": "#F37021"
+      },
+      {
+        "id": "dima-ytoff-S_4iqZ4WrSc-3",
+        "title": "DIMA 뮤지컬과 선배가 직접 들려주는 입시 꿀팁",
+        "channel": "동아방송예술대학교 [DIMA]",
+        "duration": "2026",
+        "views": "719",
+        "tag": "합격·입시",
+        "youtubeId": "S_4iqZ4WrSc",
+        "searchQuery": "Dong-Ah Institute of Media and Arts campus tour",
+        "bg": "#F37021"
+      },
+      {
+        "id": "dima-ytoff-DaxjBP46HAc-4",
+        "title": "[재학생 인터뷰] DIMA 기악과 실제로 어때요? 💬",
+        "channel": "동아방송예술대학교 [DIMA]",
+        "duration": "2026",
+        "views": "235",
+        "tag": "재학생 브이로그",
+        "youtubeId": "DaxjBP46HAc",
+        "searchQuery": "Dong-Ah Institute of Media and Arts campus tour",
+        "bg": "#F37021"
+      },
+      {
+        "id": "dima-ytoff-wh7FkRjBSsI-5",
+        "title": "기안장2에 출연한 패션과 선배가 들려주는 예대 일상!",
+        "channel": "동아방송예술대학교 [DIMA]",
+        "duration": "2026",
+        "views": "2.0K",
+        "tag": "재학생 브이로그",
+        "youtubeId": "wh7FkRjBSsI",
+        "searchQuery": "Dong-Ah Institute of Media and Arts campus tour",
+        "bg": "#F37021"
+      },
+      {
+        "id": "dima-ytoff-MJb7tAKSZDI-6",
+        "title": "음향을 좋아하고 공부하는 사람이라면? DIMA!",
+        "channel": "동아방송예술대학교 [DIMA]",
+        "duration": "2026",
+        "views": "1.5K",
+        "tag": "공식 채널",
+        "youtubeId": "MJb7tAKSZDI",
+        "searchQuery": "Dong-Ah Institute of Media and Arts campus tour",
+        "bg": "#F37021"
+      },
+      {
+        "id": "dima-ytoff-XYIfYPq_zyU-7",
+        "title": "동아방송예술대학교 방송콘텐츠제작과 다큐멘터리「호흡  순천만, 사람과 숨쉬다」",
+        "channel": "동아방송예술대학교 [DIMA]",
+        "duration": "2026",
+        "views": "910",
+        "tag": "공식 채널",
+        "youtubeId": "XYIfYPq_zyU",
+        "searchQuery": "Dong-Ah Institute of Media and Arts campus tour",
+        "bg": "#F37021"
+      }
+    ],
     "lifeQA": [
       {
         "id": "dima-qa1",
@@ -920535,7 +921935,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "kaywon-ytoff-0UddUyWRre0-0",
+        "title": "계원예대 사텍 합격 주파수📡",
+        "channel": "계원예술대학교 KAYWON UNIVERSITY OF ART&DESIGN",
+        "duration": "2026",
+        "views": "1.5K",
+        "tag": "합격·입시",
+        "youtubeId": "0UddUyWRre0",
+        "searchQuery": "Kaywon University of Art and Design campus tour",
+        "bg": "#111827"
+      },
+      {
+        "id": "kaywon-ytoff-UglisgIa_w8-1",
+        "title": "제2회 2027학년도 예술·디자인 분야 전문대학 연합 입학 박람회",
+        "channel": "계원예술대학교 KAYWON UNIVERSITY OF ART&DESIGN",
+        "duration": "2026",
+        "views": "135",
+        "tag": "합격·입시",
+        "youtubeId": "UglisgIa_w8",
+        "searchQuery": "Kaywon University of Art and Design campus tour",
+        "bg": "#111827"
+      },
+      {
+        "id": "kaywon-ytoff-EBDGBduaD-Y-2",
+        "title": "선배 밥 사주세요, 학식은 어때?",
+        "channel": "계원예술대학교 KAYWON UNIVERSITY OF ART&DESIGN",
+        "duration": "2026",
+        "views": "2.9K",
+        "tag": "재학생 브이로그",
+        "youtubeId": "EBDGBduaD-Y",
+        "searchQuery": "Kaywon University of Art and Design campus tour",
+        "bg": "#111827"
+      },
+      {
+        "id": "kaywon-ytoff-CD92O3QSo-U-3",
+        "title": "프랑스에서 돌아와 스물다섯에 다시 신입생이 된 이유👀",
+        "channel": "계원예술대학교 KAYWON UNIVERSITY OF ART&DESIGN",
+        "duration": "2026",
+        "views": "2.6K",
+        "tag": "공식 채널",
+        "youtubeId": "CD92O3QSo-U",
+        "searchQuery": "Kaywon University of Art and Design campus tour",
+        "bg": "#111827"
+      },
+      {
+        "id": "kaywon-ytoff-WmJG3Ha05UE-4",
+        "title": "계원예대 스프디 학생, 레드닷 Best of the Best 수상🏆",
+        "channel": "계원예술대학교 KAYWON UNIVERSITY OF ART&DESIGN",
+        "duration": "2026",
+        "views": "1.7K",
+        "tag": "공식 채널",
+        "youtubeId": "WmJG3Ha05UE",
+        "searchQuery": "Kaywon University of Art and Design campus tour",
+        "bg": "#111827"
+      },
+      {
+        "id": "kaywon-ytoff-s2QXGKX1bpA-5",
+        "title": "올해도 감다살! 계원예대 졸전 굿즈🧣",
+        "channel": "계원예술대학교 KAYWON UNIVERSITY OF ART&DESIGN",
+        "duration": "2026",
+        "views": "1.6K",
+        "tag": "공식 채널",
+        "youtubeId": "s2QXGKX1bpA",
+        "searchQuery": "Kaywon University of Art and Design campus tour",
+        "bg": "#111827"
+      },
+      {
+        "id": "kaywon-ytoff-i3eoDyy0eaY-6",
+        "title": "계원예대 졸전 시작 전 vs 끝난 후",
+        "channel": "계원예술대학교 KAYWON UNIVERSITY OF ART&DESIGN",
+        "duration": "2026",
+        "views": "1.4K",
+        "tag": "공식 채널",
+        "youtubeId": "i3eoDyy0eaY",
+        "searchQuery": "Kaywon University of Art and Design campus tour",
+        "bg": "#111827"
+      },
+      {
+        "id": "kaywon-ytoff-Nf2sUPnZNdE-7",
+        "title": "세계 3대 광고제 D&AD 상 받은 계원예대 동아리",
+        "channel": "계원예술대학교 KAYWON UNIVERSITY OF ART&DESIGN",
+        "duration": "2026",
+        "views": "1.4K",
+        "tag": "공식 채널",
+        "youtubeId": "Nf2sUPnZNdE",
+        "searchQuery": "Kaywon University of Art and Design campus tour",
+        "bg": "#111827"
+      }
+    ],
     "lifeQA": [
       {
         "id": "kaywon-qa1",
@@ -921577,7 +923066,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "chungkang-ytoff-nhlV2nqEjtI-0",
+        "title": "fgs media playback 1 1 0",
+        "channel": "Chung Kang",
+        "duration": "2026",
+        "views": "63",
+        "tag": "공식 채널",
+        "youtubeId": "nhlV2nqEjtI",
+        "searchQuery": "Chungkang College of Cultural Industries campus tour",
+        "bg": "#00A651"
+      },
+      {
+        "id": "chungkang-ytoff-wSMNEQkCC8s-1",
+        "title": "Jordan Ngata Touchdown",
+        "channel": "Chung Kang",
+        "duration": "2026",
+        "views": "11",
+        "tag": "공식 채널",
+        "youtubeId": "wSMNEQkCC8s",
+        "searchQuery": "Chungkang College of Cultural Industries campus tour",
+        "bg": "#00A651"
+      },
+      {
+        "id": "chungkang-ytoff-GrdV1M6dIWE-2",
+        "title": "Jordan Ngata Touchdown",
+        "channel": "Chung Kang",
+        "duration": "2026",
+        "views": "11",
+        "tag": "공식 채널",
+        "youtubeId": "GrdV1M6dIWE",
+        "searchQuery": "Chungkang College of Cultural Industries campus tour",
+        "bg": "#00A651"
+      },
+      {
+        "id": "chungkang-ytoff-kqYWFKUvYoM-3",
+        "title": "Quilt of Days: a whole life, one patch per week",
+        "channel": "Chung Kang",
+        "duration": "2026",
+        "views": "Official",
+        "tag": "공식 채널",
+        "youtubeId": "kqYWFKUvYoM",
+        "searchQuery": "Chungkang College of Cultural Industries campus tour",
+        "bg": "#00A651"
+      },
+      {
+        "id": "chungkang-ytoff-XBRgZW3hHOw-4",
+        "title": "Message in the Wind",
+        "channel": "Chung Kang",
+        "duration": "2026",
+        "views": "5",
+        "tag": "공식 채널",
+        "youtubeId": "XBRgZW3hHOw",
+        "searchQuery": "Chungkang College of Cultural Industries campus tour",
+        "bg": "#00A651"
+      },
+      {
+        "id": "chungkang-ytoff-K7_p5GYlkD4-5",
+        "title": "Jordan Ngata Touchdown",
+        "channel": "Chung Kang",
+        "duration": "2026",
+        "views": "2",
+        "tag": "공식 채널",
+        "youtubeId": "K7_p5GYlkD4",
+        "searchQuery": "Chungkang College of Cultural Industries campus tour",
+        "bg": "#00A651"
+      },
+      {
+        "id": "chungkang-ytoff-w460ixN1Ouw-6",
+        "title": "Jordan Ngata Touchdown",
+        "channel": "Chung Kang",
+        "duration": "2026",
+        "views": "2",
+        "tag": "공식 채널",
+        "youtubeId": "w460ixN1Ouw",
+        "searchQuery": "Chungkang College of Cultural Industries campus tour",
+        "bg": "#00A651"
+      },
+      {
+        "id": "chungkang-ytoff-oG8Gddoki40-7",
+        "title": "Jordan Ngata Touchdown",
+        "channel": "Chung Kang",
+        "duration": "2026",
+        "views": "3",
+        "tag": "공식 채널",
+        "youtubeId": "oG8Gddoki40",
+        "searchQuery": "Chungkang College of Cultural Industries campus tour",
+        "bg": "#00A651"
+      }
+    ],
     "lifeQA": [
       {
         "id": "chungkang-qa1",
@@ -926695,7 +928273,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "af-kr-ytoff-pBnTRKhcJqg-0",
+        "title": "🎥한농대생은 축제 때 뭐 하고 놀까? 홍현기의 한농제 브이로그💚",
+        "channel": "한국농수산대학교",
+        "duration": "2026",
+        "views": "235",
+        "tag": "재학생 브이로그",
+        "youtubeId": "pBnTRKhcJqg",
+        "searchQuery": "Korea National University of Agriculture and Fisheries campus tour",
+        "bg": "#15803D"
+      },
+      {
+        "id": "af-kr-ytoff-lFlyrCQzH9I-1",
+        "title": "[한온 찬욱의 채소전공 월요일 일과 VLOG 🌿]",
+        "channel": "한국농수산대학교",
+        "duration": "2026",
+        "views": "120",
+        "tag": "재학생 브이로그",
+        "youtubeId": "lFlyrCQzH9I",
+        "searchQuery": "Korea National University of Agriculture and Fisheries campus tour",
+        "bg": "#15803D"
+      },
+      {
+        "id": "af-kr-ytoff-MT7D0Be7DIg-2",
+        "title": "청년과 농수산업의 미래를 여는 대학, 한국농수산대학교 홍보영상",
+        "channel": "한국농수산대학교",
+        "duration": "2026",
+        "views": "6",
+        "tag": "공식 채널",
+        "youtubeId": "MT7D0Be7DIg",
+        "searchQuery": "Korea National University of Agriculture and Fisheries campus tour",
+        "bg": "#15803D"
+      },
+      {
+        "id": "af-kr-ytoff-DR--YZYqvTg-3",
+        "title": "Upside Down 👏 #한농대 #한국농수산대학교 #화훼전공",
+        "channel": "한국농수산대학교",
+        "duration": "2026",
+        "views": "1.5K",
+        "tag": "공식 채널",
+        "youtubeId": "DR--YZYqvTg",
+        "searchQuery": "Korea National University of Agriculture and Fisheries campus tour",
+        "bg": "#15803D"
+      },
+      {
+        "id": "af-kr-ytoff-H0hOoGwOkeg-4",
+        "title": "온리유~😉🧡 #한농대 #한국농수산대학교 #화훼전공",
+        "channel": "한국농수산대학교",
+        "duration": "2026",
+        "views": "1.2K",
+        "tag": "공식 채널",
+        "youtubeId": "H0hOoGwOkeg",
+        "searchQuery": "Korea National University of Agriculture and Fisheries campus tour",
+        "bg": "#15803D"
+      },
+      {
+        "id": "af-kr-ytoff-utftPFj98Ts-5",
+        "title": "한농대 이재훈 졸업생 인터뷰 : 내가 한농대를 선택한 이유!",
+        "channel": "한국농수산대학교",
+        "duration": "2026",
+        "views": "655",
+        "tag": "공식 채널",
+        "youtubeId": "utftPFj98Ts",
+        "searchQuery": "Korea National University of Agriculture and Fisheries campus tour",
+        "bg": "#15803D"
+      },
+      {
+        "id": "af-kr-ytoff-e5CA9Nzr4vo-6",
+        "title": "✈️과수전공 3학년이 직접 다녀온 한농대 해외연수.zip🌏",
+        "channel": "한국농수산대학교",
+        "duration": "2026",
+        "views": "280",
+        "tag": "공식 채널",
+        "youtubeId": "e5CA9Nzr4vo",
+        "searchQuery": "Korea National University of Agriculture and Fisheries campus tour",
+        "bg": "#15803D"
+      },
+      {
+        "id": "af-kr-ytoff-a4Nwb2sso0g-7",
+        "title": "💐신민아·정정아의 전공템부터 일상템까지! 왓츠인마이백 EP.1🌾",
+        "channel": "한국농수산대학교",
+        "duration": "2026",
+        "views": "222",
+        "tag": "재학생 브이로그",
+        "youtubeId": "a4Nwb2sso0g",
+        "searchQuery": "Korea National University of Agriculture and Fisheries campus tour",
+        "bg": "#15803D"
+      }
+    ],
     "lifeQA": [
       {
         "id": "af-kr-qa1",
@@ -928740,7 +930407,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "kopo-ytoff-u9Uwg9mWSbA-0",
+        "title": "한국폴리텍대학 2026년 재학생  해외인턴십 설명회",
+        "channel": "한국폴리텍대학",
+        "duration": "2026",
+        "views": "843",
+        "tag": "재학생 브이로그",
+        "youtubeId": "u9Uwg9mWSbA",
+        "searchQuery": "Korea Polytechnics campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "kopo-ytoff-718ntL0lVlQ-1",
+        "title": "🎓 ‘한국’이고 싶은 당신에게 🚀",
+        "channel": "한국폴리텍대학",
+        "duration": "2026",
+        "views": "2.4M",
+        "tag": "공식 채널",
+        "youtubeId": "718ntL0lVlQ",
+        "searchQuery": "Korea Polytechnics campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "kopo-ytoff-s9nfNwNjxhE-2",
+        "title": "조선시대에 이게 된다고?! 놀고 먹던 백수의 취업 도전기(ft. 전문기술과정)",
+        "channel": "한국폴리텍대학",
+        "duration": "2026",
+        "views": "8.0K",
+        "tag": "공식 채널",
+        "youtubeId": "s9nfNwNjxhE",
+        "searchQuery": "Korea Polytechnics campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "kopo-ytoff-TgHbcjITY_M-3",
+        "title": "형제가 알려주는 폴리텍 대학 취업 현실🔥",
+        "channel": "한국폴리텍대학",
+        "duration": "2026",
+        "views": "1.9K",
+        "tag": "공식 채널",
+        "youtubeId": "TgHbcjITY_M",
+        "searchQuery": "Korea Polytechnics campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "kopo-ytoff-tQgzi8Yp4es-4",
+        "title": "빨리 폴리텍 수시 2차 지원하러 가야 한다고!! 😫⚡",
+        "channel": "한국폴리텍대학",
+        "duration": "2026",
+        "views": "1.6K",
+        "tag": "합격·입시",
+        "youtubeId": "tQgzi8Yp4es",
+        "searchQuery": "Korea Polytechnics campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "kopo-ytoff-ZraNnZmrnK0-5",
+        "title": "POV. 국가기술자격 시험을 하루 앞둔 대학생의 시점 🫠📵",
+        "channel": "한국폴리텍대학",
+        "duration": "2026",
+        "views": "1.5K",
+        "tag": "재학생 브이로그",
+        "youtubeId": "ZraNnZmrnK0",
+        "searchQuery": "Korea Polytechnics campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "kopo-ytoff-qP4bUqm5N4U-6",
+        "title": "🎬 내셔널 고학번 그래픽 💡",
+        "channel": "한국폴리텍대학",
+        "duration": "2026",
+        "views": "1.5K",
+        "tag": "공식 채널",
+        "youtubeId": "qP4bUqm5N4U",
+        "searchQuery": "Korea Polytechnics campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "kopo-ytoff-PVl6DI5N_F4-7",
+        "title": "🍫 11월 11일부터 시작된, 한국폴리텍대학 수시 2차 모집! 🎓✨",
+        "channel": "한국폴리텍대학",
+        "duration": "2026",
+        "views": "1.4K",
+        "tag": "합격·입시",
+        "youtubeId": "PVl6DI5N_F4",
+        "searchQuery": "Korea Polytechnics campus tour",
+        "bg": "#005BAC"
+      }
+    ],
     "lifeQA": [
       {
         "id": "kopo-qa1",
@@ -929734,7 +931490,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "hycu-ytoff-hzO7-Bmy1hw-0",
+        "title": "Gemini로 만드는 학교 홍보 AI 팀원",
+        "channel": "HYCU AI 교육센터",
+        "duration": "2026",
+        "views": "44",
+        "tag": "공식 채널",
+        "youtubeId": "hzO7-Bmy1hw",
+        "searchQuery": "Hanyang Cyber University campus tour",
+        "bg": "#0E4A84"
+      },
+      {
+        "id": "hycu-ytoff-qTXYaKniIUY-1",
+        "title": "구글 제미나이 사용방법 (AI 릴레이 교육 1)",
+        "channel": "HYCU AI 교육센터",
+        "duration": "2026",
+        "views": "359",
+        "tag": "공식 채널",
+        "youtubeId": "qTXYaKniIUY",
+        "searchQuery": "Hanyang Cyber University campus tour",
+        "bg": "#0E4A84"
+      },
+      {
+        "id": "hycu-ytoff-ibunns2wmrE-2",
+        "title": "CHAT GPT 업무 활용 PPT·엑셀· 홈페이지 제작 (AI 릴레이 교육 2)",
+        "channel": "HYCU AI 교육센터",
+        "duration": "2026",
+        "views": "163",
+        "tag": "공식 채널",
+        "youtubeId": "ibunns2wmrE",
+        "searchQuery": "Hanyang Cyber University campus tour",
+        "bg": "#0E4A84"
+      },
+      {
+        "id": "hycu-ytoff-NzTYFVeM4zE-3",
+        "title": "Workspace studio로 반복 업무 맡기기",
+        "channel": "HYCU AI 교육센터",
+        "duration": "2026",
+        "views": "162",
+        "tag": "공식 채널",
+        "youtubeId": "NzTYFVeM4zE",
+        "searchQuery": "Hanyang Cyber University campus tour",
+        "bg": "#0E4A84"
+      },
+      {
+        "id": "hycu-ytoff-thf4f_rlSW4-4",
+        "title": "클로드(Claude) ​기본 활용 교육​",
+        "channel": "HYCU AI 교육센터",
+        "duration": "2026",
+        "views": "161",
+        "tag": "공식 채널",
+        "youtubeId": "thf4f_rlSW4",
+        "searchQuery": "Hanyang Cyber University campus tour",
+        "bg": "#0E4A84"
+      },
+      {
+        "id": "hycu-ytoff-aoVJnnHErGo-5",
+        "title": "부서에서 사용하는 에이전트 개발하고 사용하기(2)",
+        "channel": "HYCU AI 교육센터",
+        "duration": "2026",
+        "views": "149",
+        "tag": "공식 채널",
+        "youtubeId": "aoVJnnHErGo",
+        "searchQuery": "Hanyang Cyber University campus tour",
+        "bg": "#0E4A84"
+      },
+      {
+        "id": "hycu-ytoff-PMxJWRZHA54-6",
+        "title": "CHAT GPT 기본 활용 교육",
+        "channel": "HYCU AI 교육센터",
+        "duration": "2026",
+        "views": "115",
+        "tag": "공식 채널",
+        "youtubeId": "PMxJWRZHA54",
+        "searchQuery": "Hanyang Cyber University campus tour",
+        "bg": "#0E4A84"
+      },
+      {
+        "id": "hycu-ytoff-e4jbDfuA0vw-7",
+        "title": "Claude 업무 활용 및 엑셀·업무 도구 제작(AI 릴레이 교육 5)",
+        "channel": "HYCU AI 교육센터",
+        "duration": "2026",
+        "views": "110",
+        "tag": "공식 채널",
+        "youtubeId": "e4jbDfuA0vw",
+        "searchQuery": "Hanyang Cyber University campus tour",
+        "bg": "#0E4A84"
+      }
+    ],
     "lifeQA": [
       {
         "id": "hycu-qa1",
@@ -930728,7 +932573,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "khcu-ytoff-e8nJWkkBbmM-0",
+        "title": "경희사이버대학교 미디어영상홍보학과 2026학년도 2학기 신·편입생 모집",
+        "channel": "경희사이버대학교",
+        "duration": "2026",
+        "views": "474",
+        "tag": "합격·입시",
+        "youtubeId": "e8nJWkkBbmM",
+        "searchQuery": "Kyung Hee Cyber University campus tour",
+        "bg": "#9D2235"
+      },
+      {
+        "id": "khcu-ytoff-g_ABwvGm5CU-1",
+        "title": "경희사이버대학교 미디어영상홍보학과 2026학년도 2학기 신·편입생 모집!",
+        "channel": "경희사이버대학교",
+        "duration": "2026",
+        "views": "393",
+        "tag": "합격·입시",
+        "youtubeId": "g_ABwvGm5CU",
+        "searchQuery": "Kyung Hee Cyber University campus tour",
+        "bg": "#9D2235"
+      },
+      {
+        "id": "khcu-ytoff-Rw5ho_zjjWU-2",
+        "title": "경희사이버대학교 미디어영상홍보학과 2026학년도 2학기 신·편입생 모집중💡",
+        "channel": "경희사이버대학교",
+        "duration": "2026",
+        "views": "332",
+        "tag": "합격·입시",
+        "youtubeId": "Rw5ho_zjjWU",
+        "searchQuery": "Kyung Hee Cyber University campus tour",
+        "bg": "#9D2235"
+      },
+      {
+        "id": "khcu-ytoff-xxqjoqaVHCA-3",
+        "title": "AI로 만들고, 콘텐츠로 소통하다 | 경희사이버대학교 미디어영상홍보학과",
+        "channel": "경희사이버대학교",
+        "duration": "2026",
+        "views": "186",
+        "tag": "공식 채널",
+        "youtubeId": "xxqjoqaVHCA",
+        "searchQuery": "Kyung Hee Cyber University campus tour",
+        "bg": "#9D2235"
+      },
+      {
+        "id": "khcu-ytoff-eKAwzwKtd5w-4",
+        "title": "경희사이버대학교 2026학년도 후기 온라인 입학식🎉🎉",
+        "channel": "경희사이버대학교",
+        "duration": "2026",
+        "views": "2.4K",
+        "tag": "합격·입시",
+        "youtubeId": "eKAwzwKtd5w",
+        "searchQuery": "Kyung Hee Cyber University campus tour",
+        "bg": "#9D2235"
+      },
+      {
+        "id": "khcu-ytoff-IPveZwH9JuE-5",
+        "title": "[경희사이버대학교] 🔑 2026-2학기 입학설명회 : 궁금증 ㄱ에서 ㅎ까지 모두 해결",
+        "channel": "경희사이버대학교",
+        "duration": "2026",
+        "views": "728",
+        "tag": "합격·입시",
+        "youtubeId": "IPveZwH9JuE",
+        "searchQuery": "Kyung Hee Cyber University campus tour",
+        "bg": "#9D2235"
+      },
+      {
+        "id": "khcu-ytoff-9cQrwW35KoQ-6",
+        "title": "[경희사이버대학교] 예비입학생을 위한 '가치 나눔' 김상욱 교수 특강",
+        "channel": "경희사이버대학교",
+        "duration": "2026",
+        "views": "344",
+        "tag": "합격·입시",
+        "youtubeId": "9cQrwW35KoQ",
+        "searchQuery": "Kyung Hee Cyber University campus tour",
+        "bg": "#9D2235"
+      },
+      {
+        "id": "khcu-ytoff-Ggbn6VaSscE-7",
+        "title": "🌸 경희사이버대학교 축제 「ON: 우리의 봄」 스케치 🌸",
+        "channel": "경희사이버대학교",
+        "duration": "2026",
+        "views": "197",
+        "tag": "공식 채널",
+        "youtubeId": "Ggbn6VaSscE",
+        "searchQuery": "Kyung Hee Cyber University campus tour",
+        "bg": "#9D2235"
+      }
+    ],
     "lifeQA": [
       {
         "id": "khcu-qa1",
@@ -932716,7 +934650,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "cuk-cyber-ytoff-HutbsvNC1vI-0",
+        "title": "고려사이버대학교 신입학 일반전형 안내",
+        "channel": "고려사이버대학교",
+        "duration": "2026",
+        "views": "369",
+        "tag": "합격·입시",
+        "youtubeId": "HutbsvNC1vI",
+        "searchQuery": "Cyber University of Korea campus tour",
+        "bg": "#862633"
+      },
+      {
+        "id": "cuk-cyber-ytoff-H7kzB5F-UQE-1",
+        "title": "고려사이버대학교 일반 편입학 전형 안내",
+        "channel": "고려사이버대학교",
+        "duration": "2026",
+        "views": "240",
+        "tag": "합격·입시",
+        "youtubeId": "H7kzB5F-UQE",
+        "searchQuery": "Cyber University of Korea campus tour",
+        "bg": "#862633"
+      },
+      {
+        "id": "cuk-cyber-ytoff-nGVrQrpuNdU-2",
+        "title": "2027학년도 1학기 고려사이버대학교 입학안내",
+        "channel": "고려사이버대학교",
+        "duration": "2026",
+        "views": "209",
+        "tag": "합격·입시",
+        "youtubeId": "nGVrQrpuNdU",
+        "searchQuery": "Cyber University of Korea campus tour",
+        "bg": "#862633"
+      },
+      {
+        "id": "cuk-cyber-ytoff-NI0-FuRNESU-3",
+        "title": "고려사이버대학교 학사 편 입학 전형 안내",
+        "channel": "고려사이버대학교",
+        "duration": "2026",
+        "views": "161",
+        "tag": "합격·입시",
+        "youtubeId": "NI0-FuRNESU",
+        "searchQuery": "Cyber University of Korea campus tour",
+        "bg": "#862633"
+      },
+      {
+        "id": "cuk-cyber-ytoff-1bao3akQHzA-4",
+        "title": "고려사이버대학교 실용외국어학부를 소개합니다",
+        "channel": "고려사이버대학교",
+        "duration": "2026",
+        "views": "82",
+        "tag": "공식 채널",
+        "youtubeId": "1bao3akQHzA",
+        "searchQuery": "Cyber University of Korea campus tour",
+        "bg": "#862633"
+      },
+      {
+        "id": "cuk-cyber-ytoff-mLst8nhX1NE-5",
+        "title": "합격 후 해야 할 일",
+        "channel": "고려사이버대학교",
+        "duration": "2026",
+        "views": "76",
+        "tag": "합격·입시",
+        "youtubeId": "mLst8nhX1NE",
+        "searchQuery": "Cyber University of Korea campus tour",
+        "bg": "#862633"
+      },
+      {
+        "id": "cuk-cyber-ytoff-Z4aZKtDAo9w-6",
+        "title": "고려사이버대학교 정보관리보안학부를 소개합니다",
+        "channel": "고려사이버대학교",
+        "duration": "2026",
+        "views": "70",
+        "tag": "공식 채널",
+        "youtubeId": "Z4aZKtDAo9w",
+        "searchQuery": "Cyber University of Korea campus tour",
+        "bg": "#862633"
+      },
+      {
+        "id": "cuk-cyber-ytoff-Fncc8839zK4-7",
+        "title": "고려사이버대학교 전기전자공학부를 소개합니다",
+        "channel": "고려사이버대학교",
+        "duration": "2026",
+        "views": "70",
+        "tag": "공식 채널",
+        "youtubeId": "Fncc8839zK4",
+        "searchQuery": "Cyber University of Korea campus tour",
+        "bg": "#862633"
+      }
+    ],
     "lifeQA": [
       {
         "id": "cuk-cyber-qa1",
@@ -986828,7 +988851,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "baewha-ytoff-UWOqGwzzYZs-0",
+        "title": "📢💙 배화 패밀리 뉴스 「배패뉴」‼️EP.08 소프트웨어공학과 👩🏻‍💻💻✨ #배화여자대학교 #배화여대 #소프트웨어공학과 #소프트웨어공학 #코르티스 #코르티스패러디 #redred",
+        "channel": "배화여자대학교_Baewha Women's Univ.",
+        "duration": "2026",
+        "views": "828",
+        "tag": "공식 채널",
+        "youtubeId": "UWOqGwzzYZs",
+        "searchQuery": "Baewha Women's University campus tour",
+        "bg": "#6B21A8"
+      },
+      {
+        "id": "baewha-ytoff-Mf_wsisEi9Q-1",
+        "title": "2026 배화여자대학교 캡스톤디자인 | 스마트IT학과(現 컴퓨터공학과)👩🏻‍💻💙 #배화여자대학교 #배화여대 #스마트it학과 #컴퓨터공학과 #캡스톤디자인 #졸업작품",
+        "channel": "배화여자대학교_Baewha Women's Univ.",
+        "duration": "2026",
+        "views": "284",
+        "tag": "공식 채널",
+        "youtubeId": "Mf_wsisEi9Q",
+        "searchQuery": "Baewha Women's University campus tour",
+        "bg": "#6B21A8"
+      },
+      {
+        "id": "baewha-ytoff-yl79KKS3gSM-2",
+        "title": "🎨 2026 패션산업학과 졸업작품전시회👗💙「RE: IMAGINE」✨ #배화여자대학교 #배화여대 #패션산업학과 #패션산업 #패션디자인과 #패션디자인 #fashion #졸업전시",
+        "channel": "배화여자대학교_Baewha Women's Univ.",
+        "duration": "2026",
+        "views": "229",
+        "tag": "공식 채널",
+        "youtubeId": "yl79KKS3gSM",
+        "searchQuery": "Baewha Women's University campus tour",
+        "bg": "#6B21A8"
+      },
+      {
+        "id": "baewha-ytoff-VYPVLBVOMz0-3",
+        "title": "🥗2026 배화여자대학교 캡스톤디자인 | 조리학과👩🏻‍🍳💚「미래식생활을 위한 푸드디자인」✨#배화여자대학교 #배화여대 #조리학과 #k푸드 #외식조리디저트 #졸업전시 #캡스톤디자인",
+        "channel": "배화여자대학교_Baewha Women's Univ.",
+        "duration": "2026",
+        "views": "122",
+        "tag": "재학생 브이로그",
+        "youtubeId": "VYPVLBVOMz0",
+        "searchQuery": "Baewha Women's University campus tour",
+        "bg": "#6B21A8"
+      },
+      {
+        "id": "baewha-ytoff-AuLbiKhlivE-4",
+        "title": "2027학년도 자유전공학과",
+        "channel": "배화여자대학교_Baewha Women's Univ.",
+        "duration": "2026",
+        "views": "109",
+        "tag": "공식 채널",
+        "youtubeId": "AuLbiKhlivE",
+        "searchQuery": "Baewha Women's University campus tour",
+        "bg": "#6B21A8"
+      },
+      {
+        "id": "baewha-ytoff-jUTwaII3DkQ-5",
+        "title": "2026 배화여자대학교 캡스톤디자인 | 글로벌호텔관광과 ✈️🌎💙  #배화여자대학교 #배화여대  #캡스톤디자인 #졸업작품 #글로벌호텔관광과 #관광학과 #관광과 #호텔관광",
+        "channel": "배화여자대학교_Baewha Women's Univ.",
+        "duration": "2026",
+        "views": "106",
+        "tag": "공식 채널",
+        "youtubeId": "jUTwaII3DkQ",
+        "searchQuery": "Baewha Women's University campus tour",
+        "bg": "#6B21A8"
+      },
+      {
+        "id": "baewha-ytoff-19Xt-Wtd0sQ-6",
+        "title": "2026 배화여자대학교 캡스톤디자인 | 소프트웨어공학과👩🏻‍💻💙 #배화여자대학교 #배화여대  #캡스톤디자인 #졸업작품 #소프트웨어공학과 #소프트웨어공학 #sw공학 #it공학",
+        "channel": "배화여자대학교_Baewha Women's Univ.",
+        "duration": "2026",
+        "views": "104",
+        "tag": "공식 채널",
+        "youtubeId": "19Xt-Wtd0sQ",
+        "searchQuery": "Baewha Women's University campus tour",
+        "bg": "#6B21A8"
+      },
+      {
+        "id": "baewha-ytoff--PqHOroZlmc-7",
+        "title": "2027학년도 학사학위 전공심화과정 안내",
+        "channel": "배화여자대학교_Baewha Women's Univ.",
+        "duration": "2026",
+        "views": "102",
+        "tag": "공식 채널",
+        "youtubeId": "-PqHOroZlmc",
+        "searchQuery": "Baewha Women's University campus tour",
+        "bg": "#6B21A8"
+      }
+    ],
     "lifeQA": [
       {
         "id": "baewha-qa1",
@@ -989870,7 +991982,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "induk-ytoff-_KVii3fabIE-0",
+        "title": "단추 상점 홍보 프로젝트",
+        "channel": "인덕대학교",
+        "duration": "2026",
+        "views": "236",
+        "tag": "공식 채널",
+        "youtubeId": "_KVii3fabIE",
+        "searchQuery": "Induk University campus tour",
+        "bg": "#004A8F"
+      },
+      {
+        "id": "induk-ytoff-QTzQqKxdd3s-1",
+        "title": "인덕대학교 2026학년도 정시 모집",
+        "channel": "인덕대학교",
+        "duration": "2025",
+        "views": "254.4K",
+        "tag": "합격·입시",
+        "youtubeId": "QTzQqKxdd3s",
+        "searchQuery": "Induk University campus tour",
+        "bg": "#004A8F"
+      },
+      {
+        "id": "induk-ytoff-1WFRBeufpiY-2",
+        "title": "2027학년도 인덕대학교 수시모집 안내",
+        "channel": "인덕대학교",
+        "duration": "2026",
+        "views": "165.4K",
+        "tag": "합격·입시",
+        "youtubeId": "1WFRBeufpiY",
+        "searchQuery": "Induk University campus tour",
+        "bg": "#004A8F"
+      },
+      {
+        "id": "induk-ytoff-_pGBLNI_lik-3",
+        "title": "2027학년도 인덕대학교 수시2차 신입생 모집",
+        "channel": "인덕대학교",
+        "duration": "2026",
+        "views": "83.5K",
+        "tag": "합격·입시",
+        "youtubeId": "_pGBLNI_lik",
+        "searchQuery": "Induk University campus tour",
+        "bg": "#004A8F"
+      },
+      {
+        "id": "induk-ytoff-3uhd2ARmpdM-4",
+        "title": "인덕대학교 2026학년도 수시 2차 신입생 모집 안내",
+        "channel": "인덕대학교",
+        "duration": "2025",
+        "views": "55.4K",
+        "tag": "합격·입시",
+        "youtubeId": "3uhd2ARmpdM",
+        "searchQuery": "Induk University campus tour",
+        "bg": "#004A8F"
+      },
+      {
+        "id": "induk-ytoff-vclL8Hd83WI-5",
+        "title": "2027학년도 인덕대학교 신입생 모집 안내",
+        "channel": "인덕대학교",
+        "duration": "2026",
+        "views": "651",
+        "tag": "합격·입시",
+        "youtubeId": "vclL8Hd83WI",
+        "searchQuery": "Induk University campus tour",
+        "bg": "#004A8F"
+      },
+      {
+        "id": "induk-ytoff-I2kjOCnLpLA-6",
+        "title": "[교양·비교과 서포터즈] 통합학생역량개발시스템(LENS) 취업?😯",
+        "channel": "인덕대학교",
+        "duration": "2025",
+        "views": "408",
+        "tag": "공식 채널",
+        "youtubeId": "I2kjOCnLpLA",
+        "searchQuery": "Induk University campus tour",
+        "bg": "#004A8F"
+      },
+      {
+        "id": "induk-ytoff-S8jKMH4iu8k-7",
+        "title": "인덕대학교 2026학년도 수시1차 모집",
+        "channel": "인덕대학교",
+        "duration": "2025",
+        "views": "380",
+        "tag": "합격·입시",
+        "youtubeId": "S8jKMH4iu8k",
+        "searchQuery": "Induk University campus tour",
+        "bg": "#004A8F"
+      }
+    ],
     "lifeQA": [
       {
         "id": "induk-qa1",
@@ -990903,7 +993104,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "sammyung-h-ytoff--IC46m18hzY-0",
+        "title": "삼육보건대학교 2027입시홍보 #shorts #삼육보건대학교",
+        "channel": "삼육보건대학교 SAHMYOOK HEALTH UNIVERSITY",
+        "duration": "2026",
+        "views": "212.3K",
+        "tag": "합격·입시",
+        "youtubeId": "-IC46m18hzY",
+        "searchQuery": "Sahmyook Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "sammyung-h-ytoff-BPzRUSqSiWw-1",
+        "title": "삼육보건대학교 스포츠과학과 #shorts #삼육보건대학교 #스포츠과학과 #sports",
+        "channel": "삼육보건대학교 SAHMYOOK HEALTH UNIVERSITY",
+        "duration": "2026",
+        "views": "94.1K",
+        "tag": "공식 채널",
+        "youtubeId": "BPzRUSqSiWw",
+        "searchQuery": "Sahmyook Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "sammyung-h-ytoff-RwmD8hVbaY4-2",
+        "title": "사회복지과 홍보 영상 5조",
+        "channel": "삼육보건대학교 SAHMYOOK HEALTH UNIVERSITY",
+        "duration": "2025",
+        "views": "283",
+        "tag": "공식 채널",
+        "youtubeId": "RwmD8hVbaY4",
+        "searchQuery": "Sahmyook Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "sammyung-h-ytoff-3-uUErmohZ0-3",
+        "title": "사회복지과 홍보 영상 6조",
+        "channel": "삼육보건대학교 SAHMYOOK HEALTH UNIVERSITY",
+        "duration": "2025",
+        "views": "233",
+        "tag": "공식 채널",
+        "youtubeId": "3-uUErmohZ0",
+        "searchQuery": "Sahmyook Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "sammyung-h-ytoff-kp6uBDRKG7k-4",
+        "title": "사회복지과 홍보 영상 8조",
+        "channel": "삼육보건대학교 SAHMYOOK HEALTH UNIVERSITY",
+        "duration": "2025",
+        "views": "201",
+        "tag": "공식 채널",
+        "youtubeId": "kp6uBDRKG7k",
+        "searchQuery": "Sahmyook Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "sammyung-h-ytoff-BwHAoqNM1wA-5",
+        "title": "사회복지과 홍보 영상 7조",
+        "channel": "삼육보건대학교 SAHMYOOK HEALTH UNIVERSITY",
+        "duration": "2025",
+        "views": "185",
+        "tag": "공식 채널",
+        "youtubeId": "BwHAoqNM1wA",
+        "searchQuery": "Sahmyook Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "sammyung-h-ytoff-VX9wltBCnZQ-6",
+        "title": "스포츠과학과 실기시험 가이드영상",
+        "channel": "삼육보건대학교 SAHMYOOK HEALTH UNIVERSITY",
+        "duration": "2026",
+        "views": "963",
+        "tag": "공식 채널",
+        "youtubeId": "VX9wltBCnZQ",
+        "searchQuery": "Sahmyook Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "sammyung-h-ytoff-LBmhqO0NsP0-7",
+        "title": "삼육보건대학교 스포츠과학과2  AI영상 by 주범철",
+        "channel": "삼육보건대학교 SAHMYOOK HEALTH UNIVERSITY",
+        "duration": "2026",
+        "views": "72",
+        "tag": "공식 채널",
+        "youtubeId": "LBmhqO0NsP0",
+        "searchQuery": "Sahmyook Health University campus tour",
+        "bg": "#0F766E"
+      }
+    ],
     "lifeQA": [
       {
         "id": "sammyung-h-qa1",
@@ -999062,7 +1001352,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "kbu-namyangju-ytoff-RzR2mD1Hsu8-0",
+        "title": "경복대학교 전문기술석사 입학설명회",
+        "channel": "경복대학교",
+        "duration": "2026",
+        "views": "904",
+        "tag": "합격·입시",
+        "youtubeId": "RzR2mD1Hsu8",
+        "searchQuery": "Kyungbok University campus tour",
+        "bg": "#0F4C81"
+      },
+      {
+        "id": "kbu-namyangju-ytoff-mXaqPHQf4hI-1",
+        "title": "[경복대학교] 잠재력을 전문가로! │ 경복대학교 홍보영상",
+        "channel": "경복대학교",
+        "duration": "2026",
+        "views": "625",
+        "tag": "공식 채널",
+        "youtubeId": "mXaqPHQf4hI",
+        "searchQuery": "Kyungbok University campus tour",
+        "bg": "#0F4C81"
+      },
+      {
+        "id": "kbu-namyangju-ytoff-SmSPeux-Vsc-2",
+        "title": "[KBU] Turning potential into expertise! │ 경복대학교 홍보영상 Eng.ver",
+        "channel": "경복대학교",
+        "duration": "2026",
+        "views": "115",
+        "tag": "공식 채널",
+        "youtubeId": "SmSPeux-Vsc",
+        "searchQuery": "Kyungbok University campus tour",
+        "bg": "#0F4C81"
+      },
+      {
+        "id": "kbu-namyangju-ytoff-BK8hYwVeLBA-3",
+        "title": "[경복대학교] 제31회 간호학과 나이팅게일 선서식",
+        "channel": "경복대학교",
+        "duration": "2026",
+        "views": "1.1K",
+        "tag": "공식 채널",
+        "youtubeId": "BK8hYwVeLBA",
+        "searchQuery": "Kyungbok University campus tour",
+        "bg": "#0F4C81"
+      },
+      {
+        "id": "kbu-namyangju-ytoff-YmV69cdtl6A-4",
+        "title": "강의실에서 잠깐 졸았을 뿐인데… 검색 기록이 왜 이래? 👀💤",
+        "channel": "경복대학교",
+        "duration": "2026",
+        "views": "1.6K",
+        "tag": "공식 채널",
+        "youtubeId": "YmV69cdtl6A",
+        "searchQuery": "Kyungbok University campus tour",
+        "bg": "#0F4C81"
+      },
+      {
+        "id": "kbu-namyangju-ytoff-51jlwDHqnpA-5",
+        "title": "🍀 수험생 여러분, 정말 고생 많으셨습니다! 💗",
+        "channel": "경복대학교",
+        "duration": "2026",
+        "views": "1.4K",
+        "tag": "공식 채널",
+        "youtubeId": "51jlwDHqnpA",
+        "searchQuery": "Kyungbok University campus tour",
+        "bg": "#0F4C81"
+      },
+      {
+        "id": "kbu-namyangju-ytoff-h0enDH-CHDc-6",
+        "title": "🎓 하루 동안 미리 만나보는 대학생활!",
+        "channel": "경복대학교",
+        "duration": "2026",
+        "views": "1.3K",
+        "tag": "재학생 브이로그",
+        "youtubeId": "h0enDH-CHDc",
+        "searchQuery": "Kyungbok University campus tour",
+        "bg": "#0F4C81"
+      },
+      {
+        "id": "kbu-namyangju-ytoff-8HaJ1Zy0hsM-7",
+        "title": "🍀 수험생 여러분, 행운을 충전할 시간! 🍀",
+        "channel": "경복대학교",
+        "duration": "2026",
+        "views": "541",
+        "tag": "공식 채널",
+        "youtubeId": "8HaJ1Zy0hsM",
+        "searchQuery": "Kyungbok University campus tour",
+        "bg": "#0F4C81"
+      }
+    ],
     "lifeQA": [
       {
         "id": "kbu-namyangju-qa1",
@@ -1000076,7 +1002455,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "ssc-ytoff-DPA9-PfuA-o-0",
+        "title": "[수원과학대학교] 2025 비마축제 VLOG 🎉 with. 미디어센터",
+        "channel": "수원과학대학교",
+        "duration": "2025",
+        "views": "2.5K",
+        "tag": "재학생 브이로그",
+        "youtubeId": "DPA9-PfuA-o",
+        "searchQuery": "Suwon Science College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "ssc-ytoff-riYvN-oCEBc-1",
+        "title": "안녕하세요! 앞으로 수원과학대학교 미디어센터 활동 많이 기대해주세요~🎥😆 #대학교 #수원과학대학교 #봄 #shorts #홍보대사 #ssc",
+        "channel": "수원과학대학교",
+        "duration": "2025",
+        "views": "5.2K",
+        "tag": "공식 채널",
+        "youtubeId": "riYvN-oCEBc",
+        "searchQuery": "Suwon Science College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "ssc-ytoff-i8JtIi4yegU-2",
+        "title": "캠퍼스 순간이동🏃🏻‍♀️‍➡️😆 #대학교 #봄 #수원과학대학교 #대학생활 #shorts #캠퍼스투어",
+        "channel": "수원과학대학교",
+        "duration": "2025",
+        "views": "4.6K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "i8JtIi4yegU",
+        "searchQuery": "Suwon Science College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "ssc-ytoff-3PYOAgAOS0o-3",
+        "title": "캠퍼스에 꽃이 왔어요~🌸 #shorts #수원과학대학교 #봄사랑벚꽃말고 #벚꽃 #봄 #대학교",
+        "channel": "수원과학대학교",
+        "duration": "2025",
+        "views": "2.9K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "3PYOAgAOS0o",
+        "searchQuery": "Suwon Science College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "ssc-ytoff-Fc7kubEjT08-4",
+        "title": "[수원과학대학교] 캠퍼스 1분 둘러보기 미디어아트 ver.",
+        "channel": "수원과학대학교",
+        "duration": "2025",
+        "views": "1.2K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "Fc7kubEjT08",
+        "searchQuery": "Suwon Science College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "ssc-ytoff-_3Zg9qWrYdA-5",
+        "title": "[수원과학대학교] S`카페 소개🧁☕️",
+        "channel": "수원과학대학교",
+        "duration": "2025",
+        "views": "754",
+        "tag": "공식 채널",
+        "youtubeId": "_3Zg9qWrYdA",
+        "searchQuery": "Suwon Science College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "ssc-ytoff-9AO84tffaIc-6",
+        "title": "[수원과학대학교] 비스트로 VLOG 💛 with. 미디어센터",
+        "channel": "수원과학대학교",
+        "duration": "2025",
+        "views": "610",
+        "tag": "재학생 브이로그",
+        "youtubeId": "9AO84tffaIc",
+        "searchQuery": "Suwon Science College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "ssc-ytoff--4idy-iZnyM-7",
+        "title": "로꼬와 함께하는 수과대 축제~",
+        "channel": "수원과학대학교",
+        "duration": "2026",
+        "views": "3.3K",
+        "tag": "공식 채널",
+        "youtubeId": "-4idy-iZnyM",
+        "searchQuery": "Suwon Science College campus tour",
+        "bg": "#005BAC"
+      }
+    ],
     "lifeQA": [
       {
         "id": "ssc-qa1",
@@ -1008210,7 +1010678,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "hit-kr-ytoff-pWrmIykFp_8-0",
+        "title": "그때의 캠퍼스, 오늘의 우리 | 제3회 대전보건대학교 사진&숏폼 공모전 수상작",
+        "channel": "대전보건대학교",
+        "duration": "2026",
+        "views": "352",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "pWrmIykFp_8",
+        "searchQuery": "Daejeon Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "hit-kr-ytoff-E6UbkdcxOC0-1",
+        "title": "너를 깨우는 플러스(+)ㅣ2027학년도 대전보건대학교 신입생 모집 #대전보건대학교 #수시2차",
+        "channel": "대전보건대학교",
+        "duration": "2026",
+        "views": "60.7K",
+        "tag": "합격·입시",
+        "youtubeId": "E6UbkdcxOC0",
+        "searchQuery": "Daejeon Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "hit-kr-ytoff-ZcfoL_1kthI-2",
+        "title": "동물을 좋아하던 내가, 동물병원에서 일하기까지 🐾 | 대전보건대학교 반려동물과 졸업생 인터뷰",
+        "channel": "대전보건대학교",
+        "duration": "2026",
+        "views": "267",
+        "tag": "공식 채널",
+        "youtubeId": "ZcfoL_1kthI",
+        "searchQuery": "Daejeon Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "hit-kr-ytoff-ql6qOoBuOGk-3",
+        "title": "대전보건대 보건이, 2026 캐릭터 어워즈 대상 수상",
+        "channel": "대전보건대학교",
+        "duration": "2026",
+        "views": "276",
+        "tag": "공식 채널",
+        "youtubeId": "ql6qOoBuOGk",
+        "searchQuery": "Daejeon Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "hit-kr-ytoff-N2esKco8Pbw-4",
+        "title": "2026년 앵커사업 대전형 청년취업 창직과정",
+        "channel": "대전보건대학교",
+        "duration": "2026",
+        "views": "261",
+        "tag": "합격·입시",
+        "youtubeId": "N2esKco8Pbw",
+        "searchQuery": "Daejeon Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "hit-kr-ytoff-UT9KrXAcy5k-5",
+        "title": "2026학년도 Glocal Derby 한달빛리그",
+        "channel": "대전보건대학교",
+        "duration": "2026",
+        "views": "250",
+        "tag": "공식 채널",
+        "youtubeId": "UT9KrXAcy5k",
+        "searchQuery": "Daejeon Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "hit-kr-ytoff-cZd78bU3rEc-6",
+        "title": "대전보건대 한달빛 글로컬 축구대회 현장",
+        "channel": "대전보건대학교",
+        "duration": "2026",
+        "views": "194",
+        "tag": "공식 채널",
+        "youtubeId": "cZd78bU3rEc",
+        "searchQuery": "Daejeon Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "hit-kr-ytoff-6VIQLt-RXps-7",
+        "title": "대전보건대 국민체력100 대전중구체력인증센터 개소",
+        "channel": "대전보건대학교",
+        "duration": "2026",
+        "views": "186",
+        "tag": "공식 채널",
+        "youtubeId": "6VIQLt-RXps",
+        "searchQuery": "Daejeon Health University campus tour",
+        "bg": "#0F766E"
+      }
+    ],
     "lifeQA": [
       {
         "id": "hit-kr-qa1",
@@ -1013320,7 +1015877,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "uc-kr-ytoff-Zoow1Q62HA0-0",
+        "title": "필름에 담은 가을, 서부캠퍼스 🍂",
+        "channel": "울산과학대학교 TV",
+        "duration": "2026",
+        "views": "74",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "Zoow1Q62HA0",
+        "searchQuery": "Ulsan College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "uc-kr-ytoff-ZFLyQVCT9z4-1",
+        "title": "2026학년도 동계 계절학기 수강신청 안내",
+        "channel": "울산과학대학교 TV",
+        "duration": "2026",
+        "views": "1.3K",
+        "tag": "공식 채널",
+        "youtubeId": "ZFLyQVCT9z4",
+        "searchQuery": "Ulsan College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "uc-kr-ytoff-4RHxE8XEod4-2",
+        "title": "2026 지산학 FESTIVAL 개최 안내 🚀",
+        "channel": "울산과학대학교 TV",
+        "duration": "2026",
+        "views": "1.3K",
+        "tag": "공식 채널",
+        "youtubeId": "4RHxE8XEod4",
+        "searchQuery": "Ulsan College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "uc-kr-ytoff-TRcnJYJICjE-3",
+        "title": "Runnin‘ on, 울산과학대 향해 달리는 중 🏃‍♀️💨",
+        "channel": "울산과학대학교 TV",
+        "duration": "2026",
+        "views": "1.2K",
+        "tag": "공식 채널",
+        "youtubeId": "TRcnJYJICjE",
+        "searchQuery": "Ulsan College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "uc-kr-ytoff-_SfCkkzDH9k-4",
+        "title": "D-DAY! 수시2차 원서 접수는 오늘까지! 🔥",
+        "channel": "울산과학대학교 TV",
+        "duration": "2026",
+        "views": "1.2K",
+        "tag": "합격·입시",
+        "youtubeId": "_SfCkkzDH9k",
+        "searchQuery": "Ulsan College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "uc-kr-ytoff-2OggKSeAe-Q-5",
+        "title": "🎶 POV : 마음은 이미 무룡제에 🎉",
+        "channel": "울산과학대학교 TV",
+        "duration": "2026",
+        "views": "1.1K",
+        "tag": "공식 채널",
+        "youtubeId": "2OggKSeAe-Q",
+        "searchQuery": "Ulsan College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "uc-kr-ytoff-il7ZlbjhmJM-6",
+        "title": "🎶 POV : 무룡제 롤러코스터 탑승 완🎢💕",
+        "channel": "울산과학대학교 TV",
+        "duration": "2026",
+        "views": "233",
+        "tag": "공식 채널",
+        "youtubeId": "il7ZlbjhmJM",
+        "searchQuery": "Ulsan College campus tour",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "uc-kr-ytoff-UUI4GsHzkRU-7",
+        "title": "2026 제4회 진로숏폼영상공모전[작품상-대송고등학교]",
+        "channel": "울산과학대학교 TV",
+        "duration": "2026",
+        "views": "212",
+        "tag": "공식 채널",
+        "youtubeId": "UUI4GsHzkRU",
+        "searchQuery": "Ulsan College campus tour",
+        "bg": "#005BAC"
+      }
+    ],
     "lifeQA": [
       {
         "id": "uc-kr-qa1",
@@ -1014353,7 +1016999,96 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "ghu-kr-ytoff-RuRK7yZNG5s-0",
+        "title": "베리타스 클래스_심현석 교수(입학처장)",
+        "channel": "광주보건대학교",
+        "duration": "2026",
+        "views": "150",
+        "tag": "합격·입시",
+        "youtubeId": "RuRK7yZNG5s",
+        "searchQuery": "Gwangju Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "ghu-kr-ytoff-EamWC0Y8oSI-1",
+        "title": "광주보건대학교 중독재활복지학과",
+        "channel": "광주보건대학교",
+        "duration": "2026",
+        "views": "415",
+        "tag": "공식 채널",
+        "youtubeId": "EamWC0Y8oSI",
+        "searchQuery": "Gwangju Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "ghu-kr-ytoff-TviZLbUN3CI-2",
+        "title": "유아교육학과 2학년의 하루 2",
+        "channel": "광주보건대학교",
+        "duration": "2026",
+        "views": "390",
+        "tag": "재학생 브이로그",
+        "youtubeId": "TviZLbUN3CI",
+        "searchQuery": "Gwangju Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "ghu-kr-ytoff-35Pi0Al-S7g-3",
+        "title": "0.9%로 살자_보건행정학과 박준 교수님",
+        "channel": "광주보건대학교",
+        "duration": "2025",
+        "views": "340",
+        "tag": "공식 채널",
+        "youtubeId": "35Pi0Al-S7g",
+        "searchQuery": "Gwangju Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "ghu-kr-ytoff-zom175xksOc-4",
+        "title": "대학생이 알아야할 Google Gemini꿀팁-유아교육학과 오세경교수님",
+        "channel": "광주보건대학교",
+        "duration": "2025",
+        "views": "308",
+        "tag": "공식 채널",
+        "youtubeId": "zom175xksOc",
+        "searchQuery": "Gwangju Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "ghu-kr-ytoff-b2lno6c5K9I-5",
+        "title": "2025년 광주보건대학교 서원축전1",
+        "channel": "광주보건대학교",
+        "duration": "2025",
+        "views": "3.6K",
+        "tag": "공식 채널",
+        "youtubeId": "b2lno6c5K9I",
+        "searchQuery": "Gwangju Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "ghu-kr-ytoff-i44KPrytlGQ-6",
+        "title": "2025년 광주보건대학교 서원축전",
+        "channel": "광주보건대학교",
+        "duration": "2025",
+        "views": "2.0K",
+        "tag": "공식 채널",
+        "youtubeId": "i44KPrytlGQ",
+        "searchQuery": "Gwangju Health University campus tour",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "ghu-kr-ytoff-xTsuWjlQh5w-7",
+        "title": "광주보건대학교 총장님과의 대담",
+        "channel": "광주보건대학교",
+        "duration": "2025",
+        "views": "462",
+        "tag": "공식 채널",
+        "youtubeId": "xTsuWjlQh5w",
+        "searchQuery": "Gwangju Health University campus tour",
+        "bg": "#0F766E"
+      }
+    ],
     "lifeQA": [
       {
         "id": "ghu-kr-qa1",
