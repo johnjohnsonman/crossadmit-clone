@@ -8,6 +8,7 @@ import { formatUniversityName } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
 import type { LiveWireRecord } from "@/app/api/livewire/route";
 import type { ComputedComparison } from "@/lib/dataStore";
+import type { PickerUniversity } from "@/lib/homeSnapshot";
 
 export type FeaturedTheme =
   | "all"
@@ -394,8 +395,52 @@ export function FeaturedHeroCarousel({
         </div>
       </div>
 
+      {/* Up-Next compact queue (3 clickable records so the Featured DB box is dense & scannable) */}
+      {deck.length > 1 && (
+        <div className="border-t border-stone-200 divide-y divide-stone-100 bg-white">
+          <div className="px-4 py-1.5 bg-[#FAFAF9] text-[10px] font-black tracking-wider uppercase text-stone-400">
+            {isKo ? "다음 추천 기록" : "UP NEXT"}
+          </div>
+          {[1, 2, 3].map((offset) => {
+            const targetIdx = (index + offset) % deck.length;
+            const item = deck[targetIdx];
+            if (!item) return null;
+            const nm = item.registeredNameLocalized
+              ? formatUniversityName(item.registeredNameLocalized, lang, item.registeredRegion)
+              : item.registeredUniversity;
+            return (
+              <button
+                key={`${item.id}-${offset}`}
+                type="button"
+                onClick={() => setIndex(targetIdx)}
+                className="w-full text-left px-4 py-2 hover:bg-[#FAFAF9] transition flex items-center gap-2.5 cursor-pointer group"
+              >
+                <UniversityEmblem
+                  shortName={item.registeredShort}
+                  color={item.registeredColor}
+                  logoUrl={item.registeredLogoUrl}
+                  countryCode={item.registeredCountryCode}
+                  size="xs"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-black text-[#111111] truncate group-hover:underline">
+                    {nm}
+                  </div>
+                  <div className="text-[10px] font-semibold text-stone-500 truncate">
+                    {item.major} · {item.year}
+                  </div>
+                </div>
+                <span className="text-[10px] font-bold text-stone-500 bg-stone-100 px-1.5 py-0.5 rounded shrink-0">
+                  {getEditorialLabel(item, isKo)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Minimal dot indicators */}
-      <div className="px-5 py-2.5 border-t border-stone-100 flex items-center justify-between bg-[#FAFAF9]">
+      <div className="px-5 py-2.5 border-t border-stone-200 flex items-center justify-between bg-[#FAFAF9]">
         <div className="flex items-center gap-1">
           {deck.slice(0, 10).map((item, i) => (
             <button
@@ -424,80 +469,130 @@ export function FeaturedHeroCarousel({
 }
 
 /**
- * 1-B. Calm Editorial Companion Box below Hero Carousel (eliminates desktop right-column blank space)
+ * 1-B. Dense Editorial Key Matchups Panel below Hero Carousel (packed top-to-bottom, zero dead whitespace)
  */
 export function HeroSideDigest({
   comparisons,
+  universities = [],
   totalRawCount,
 }: {
   comparisons: ComputedComparison[];
+  universities?: PickerUniversity[];
   totalRawCount: number;
 }) {
   const { lang } = useApp();
   const isKo = lang === "ko";
 
+  const uniBySlug = useMemo(
+    () => new Map(universities.map((u) => [u.slug, u])),
+    [universities]
+  );
+
   const topPicks = useMemo(() => {
     const preferredIds = isKo
-      ? ["med-vs-snu", "snu-vs-yonsei", "harvard-vs-stanford", "kaist-vs-snu"]
-      : ["harvard-vs-stanford", "oxford-vs-cambridge", "uc-berkeley-vs-ucla", "mit-vs-stanford"];
+      ? [
+          "med-vs-snu",
+          "snu-vs-yonsei",
+          "yonsei-vs-korea",
+          "kaist-vs-snu",
+          "pharm-vs-snu",
+          "harvard-vs-stanford",
+          "oxford-vs-cambridge",
+          "ucla-vs-usc",
+          "utokyo-vs-kyoto",
+        ]
+      : [
+          "harvard-vs-stanford",
+          "oxford-vs-cambridge",
+          "uc-berkeley-vs-ucla",
+          "mit-vs-stanford",
+          "ucla-vs-usc",
+          "med-vs-snu",
+          "snu-vs-yonsei",
+          "utokyo-vs-kyoto",
+          "tsinghua-vs-peking",
+        ];
     const byId = new Map(comparisons.map((c) => [c.id, c]));
     const picked: ComputedComparison[] = [];
     for (const id of preferredIds) {
       const found = byId.get(id);
-      if (found && picked.length < 3) picked.push(found);
+      if (found && picked.length < 8) picked.push(found);
     }
-    if (picked.length < 3) {
+    if (picked.length < 8) {
       for (const c of comparisons) {
-        if (!picked.some((p) => p.id === c.id) && picked.length < 3) picked.push(c);
+        if (!picked.some((p) => p.id === c.id) && picked.length < 8) picked.push(c);
       }
     }
     return picked;
   }, [comparisons, isKo]);
 
   return (
-    <div className="nb-box bg-white flex flex-col justify-between flex-1 overflow-hidden">
-      <div className="px-5 py-3 border-b border-stone-200 flex items-center justify-between bg-[#FAFAF9]">
+    <div className="nb-box bg-white flex flex-col flex-1 overflow-hidden">
+      <div className="px-4 py-2.5 border-b border-stone-200 flex items-center justify-between bg-[#FAFAF9]">
         <span className="text-[11px] font-black tracking-wider uppercase text-[#111111]">
-          {isKo ? "실시간 주요 VS" : "KEY MATCHUPS"}
+          {isKo ? "실시간 주요 VS TOP 8" : "KEY MATCHUPS TOP 8"}
         </span>
         <Link
           href="/raw"
           className="text-[11px] font-bold text-stone-500 hover:text-[#111111] tabular transition"
         >
-          {totalRawCount.toLocaleString()} {isKo ? "건" : "rows"}
+          {totalRawCount.toLocaleString()} {isKo ? "건" : "rows"} →
         </Link>
       </div>
 
-      <div className="divide-y divide-stone-100">
+      <div className="divide-y divide-stone-100 flex-1 flex flex-col">
         {topPicks.map((c) => {
           const href = c.slug1 && c.slug2 ? `/vs/${c.slug1}-vs-${c.slug2}` : `/crossadmit/${c.id}`;
+          const u1 = c.slug1 ? uniBySlug.get(c.slug1) : undefined;
+          const u2 = c.slug2 ? uniBySlug.get(c.slug2) : undefined;
           return (
             <Link
               key={c.id}
               href={href}
-              className="block px-5 py-3 hover:bg-[#FAFAF9] transition group"
+              className="flex-1 flex flex-col justify-center px-4 py-2 hover:bg-[#FAFAF9] transition group"
             >
               <div className="flex items-center justify-between gap-2 text-xs font-black text-[#111111]">
-                <span className="truncate group-hover:underline">
-                  {c.short1} vs {c.short2}
+                <span className="flex items-center gap-1.5 min-w-0">
+                  {u1 && (
+                    <UniversityEmblem
+                      shortName={u1.shortName}
+                      color={u1.color}
+                      logoUrl={u1.logoUrl}
+                      size="xs"
+                      className="!w-5 !h-5 !p-0.5"
+                    />
+                  )}
+                  <span className="truncate group-hover:underline">
+                    {c.short1} vs {c.short2}
+                  </span>
+                  {u2 && (
+                    <UniversityEmblem
+                      shortName={u2.shortName}
+                      color={u2.color}
+                      logoUrl={u2.logoUrl}
+                      size="xs"
+                      className="!w-5 !h-5 !p-0.5"
+                    />
+                  )}
                 </span>
-                <span className="text-[11px] font-bold text-stone-500 tabular shrink-0">
+                <span className="text-[11px] font-black text-stone-700 tabular shrink-0">
                   {c.percentage1.toFixed(1)}% : {c.percentage2.toFixed(1)}%
                 </span>
               </div>
-              <div className="mt-1.5 h-1.5 w-full rounded-full bg-stone-200 overflow-hidden flex">
-                <div
-                  className="h-full bg-[#18181B]"
-                  style={{ width: `${c.percentage1}%` }}
-                />
-                <div
-                  className="h-full bg-[#FDE047]"
-                  style={{ width: `${c.percentage2}%` }}
-                />
-              </div>
-              <div className="mt-1 flex items-center justify-between text-[10px] font-semibold text-stone-400 tabular">
-                <span>{c.tag}</span>
-                <span>n={c.totalAdmitted.toLocaleString()}</span>
+              <div className="mt-1.5 flex items-center gap-2">
+                <div className="h-1.5 flex-1 rounded-full bg-stone-200 overflow-hidden flex">
+                  <div
+                    className="h-full bg-[#18181B]"
+                    style={{ width: `${c.percentage1}%` }}
+                  />
+                  <div
+                    className="h-full bg-[#FDE047]"
+                    style={{ width: `${c.percentage2}%` }}
+                  />
+                </div>
+                <span className="text-[10px] font-semibold text-stone-400 tabular shrink-0">
+                  n={c.totalAdmitted.toLocaleString()}
+                </span>
               </div>
             </Link>
           );
@@ -506,7 +601,7 @@ export function HeroSideDigest({
 
       <Link
         href="/match"
-        className="px-5 py-3.5 border-t border-stone-200 bg-[#FAFAF9] hover:bg-[#FEF9C3]/60 transition flex items-center justify-between gap-3 group"
+        className="px-4 py-3 border-t border-stone-200 bg-[#FAFAF9] hover:bg-[#FEF9C3]/60 transition flex items-center justify-between gap-3 group"
       >
         <div className="min-w-0">
           <div className="text-xs font-black text-[#111111]">

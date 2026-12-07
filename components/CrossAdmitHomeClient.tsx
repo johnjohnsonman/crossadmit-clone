@@ -164,7 +164,11 @@ export default function CrossAdmitHomeClient({
         </div>
         <div className="xl:col-span-4 flex flex-col gap-4">
           <FeaturedHeroCarousel records={allRawRecords} loading={loading} />
-          <HeroSideDigest comparisons={comparisons} totalRawCount={totalRawCount} />
+          <HeroSideDigest
+            comparisons={comparisons}
+            universities={universities}
+            totalRawCount={totalRawCount}
+          />
         </div>
       </div>
 
