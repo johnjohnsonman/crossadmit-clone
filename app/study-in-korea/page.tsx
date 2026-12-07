@@ -114,6 +114,9 @@ export default function StudyInKoreaPage() {
         leftPct = Math.min(92, Math.max(8, Math.round((1 / (1 + Math.exp(-diff))) * 100)));
       }
 
+      const cleanLeft = Number(leftPct.toFixed(1));
+      const cleanRight = Number((100 - cleanLeft).toFixed(1));
+
       return {
         pairSlug: `${left.slug}-vs-${right.slug}`,
         leftSlug: left.slug,
@@ -124,8 +127,8 @@ export default function StudyInKoreaPage() {
         rightShort: right.shortName,
         leftColor: left.color,
         rightColor: right.color,
-        leftPct,
-        rightPct: 100 - leftPct,
+        leftPct: cleanLeft,
+        rightPct: cleanRight,
         totalAdmitted,
       };
     })

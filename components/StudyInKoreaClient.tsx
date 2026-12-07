@@ -7,14 +7,16 @@ import {
   Search,
   Globe2,
   Award,
-  Stethoscope,
   MapPin,
   Building2,
   ArrowRight,
-  Bell,
   LayoutGrid,
   Table2,
-  ExternalLink,
+  PlaySquare,
+  BarChart3,
+  Database,
+  ChevronDown,
+  X,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { pickText } from "@/lib/i18n";
@@ -36,6 +38,35 @@ export interface StudyInKoreaComparison {
   totalAdmitted: number;
 }
 
+type TrackTab = "top" | "english" | "gks" | "seoul" | "all";
+
+const TOP_INTL_SLUGS = new Set([
+  "snu",
+  "yonsei",
+  "korea",
+  "kaist",
+  "postech",
+  "skku",
+  "sogang",
+  "hanyang",
+  "cau",
+  "khu",
+  "hufs",
+  "uos",
+  "ewha",
+  "konkuk",
+  "dongguk",
+  "hongik",
+  "unist",
+  "gist",
+  "pnu",
+  "knu",
+  "karts",
+  "seoularts",
+  "ajou",
+  "inha",
+]);
+
 const COPY: Record<
   CoreLang,
   {
@@ -43,82 +74,103 @@ const COPY: Record<
     title: string;
     subtitle: string;
     searchPlaceholder: string;
-    englishOnly: string;
-    gksOnly: string;
-    medOnly: string;
-    seoulOnly: string;
     compareHeading: string;
-    calendarHeading: string;
+    compareAllBtn: string;
     directoryHeading: string;
     openLounge: string;
     compareVsSnu: string;
+    loadMore: string;
+    tabs: Record<TrackTab, string>;
+    quickMenuTitle: string;
   }
 > = {
   ko: {
-    badge: "STUDY IN KOREA · 2027 GLOBAL ARCHIVE",
-    title: "한국 유학 대학 통합 데이터베이스 (Study in Korea)",
+    badge: "STUDY IN KOREA · 2027 HUB",
+    title: "한국 유학 핵심 가이드 & 대학 비교",
     subtitle:
-      "국내 주요 72개 대학의 영어트랙, GKS 정부초청장학금, TOPIK 요건, 등록금 범위, 외국인 전형 공지 D-Day와 실제 동시합격 선택 통계를 한곳에서 비교하세요.",
-    searchPlaceholder: "대학명(한/영/중/일) 또는 도시 검색...",
-    englishOnly: "영어트랙 운영",
-    gksOnly: "GKS 장학 가능",
-    medOnly: "의과대학 보유",
-    seoulOnly: "서울 소재",
-    compareHeading: "한국 주요 대학 복수합격 비교 (Cross-Admit)",
-    calendarHeading: "다가오는 외국인·GKS 입학 공지 D-Day",
-    directoryHeading: "한국 주요 대학 비교 디렉토리",
-    openLounge: "라운지 이동",
-    compareVsSnu: "서울대와 비교",
+      "복잡하게 흩어진 정보를 한눈에 압축했습니다. 영어트랙·GKS 장학금·TOPIK 요건·실제 동시합격 선택률·유튜브 캠퍼스 투어까지 관심 있는 메뉴만 골라 바로 확인하세요.",
+    searchPlaceholder: "원하는 한국 대학 검색 (예: 연세대, KAIST, 성균관대, 서울예대)...",
+    compareHeading: "유학생 인기 대학 VS 선택률 TOP 6",
+    compareAllBtn: "전체 대학 자유 VS 비교 →",
+    directoryHeading: "관심 트랙별 한국 대학 모아보기",
+    openLounge: "상세·라운지",
+    compareVsSnu: "VS 비교",
+    loadMore: "대학 더 보기",
+    tabs: {
+      top: "⭐ 유학 인기 TOP",
+      english: "🇬🇧 영어트랙",
+      gks: "🏆 GKS 장학",
+      seoul: "🏙️ 서울 소재",
+      all: "🔍 전체 대학",
+    },
+    quickMenuTitle: "관심 있는 메뉴로 바로 이동",
   },
   en: {
-    badge: "STUDY IN KOREA · 2027 GLOBAL ARCHIVE",
-    title: "Study in Korea University Database & Cross-Admit Hub",
+    badge: "STUDY IN KOREA · 2027 HUB",
+    title: "Study in Korea — Quick Hub & University Comparison",
     subtitle:
-      "Compare 72 major Korean universities by English-taught tracks, GKS scholarship availability, TOPIK requirements, tuition range, official international admission D-Day notices, and real cross-admit enrollment stats.",
-    searchPlaceholder: "Search Korean university or city...",
-    englishOnly: "English Track",
-    gksOnly: "GKS Scholarship",
-    medOnly: "Medical School",
-    seoulOnly: "Seoul Campus",
-    compareHeading: "Popular Korean Cross-Admit Matchups",
-    calendarHeading: "Upcoming International Admission & GKS D-Day",
-    directoryHeading: "Korean University Directory",
-    openLounge: "Open Lounge",
-    compareVsSnu: "Compare vs SNU",
+      "Compare top Korean universities by English-taught tracks, GKS scholarships, TOPIK requirements, real Cross-Admit enrollment stats, and campus YouTube tours — without endless scrolling.",
+    searchPlaceholder: "Search Korean university (e.g. Yonsei, KAIST, SNU, SKKU)...",
+    compareHeading: "Top 6 Korean Cross-Admit Matchups",
+    compareAllBtn: "Compare Any Korean Universities →",
+    directoryHeading: "Browse Korean Universities by Track",
+    openLounge: "Details",
+    compareVsSnu: "VS Stats",
+    loadMore: "Show More Universities",
+    tabs: {
+      top: "⭐ Top for Int'l",
+      english: "🇬🇧 English Track",
+      gks: "🏆 GKS Scholarship",
+      seoul: "🏙️ Seoul Campuses",
+      all: "🔍 All Universities",
+    },
+    quickMenuTitle: "Jump to What You Need",
   },
   zh: {
-    badge: "韩国留学 · 2027 全球数据库",
-    title: "韩国留学名校数据库与双录取对比中心",
+    badge: "韩国留学 · 2027 精选中心",
+    title: "韩国留学核心指南与名校对比",
     subtitle:
-      "一站式对比 36 所韩国主要大学的英文授课项目、GKS 韩国政府奖学金、TOPIK 要求、学费范围、外国人招生公告 D-Day 及真实双录取选择统计。",
-    searchPlaceholder: "搜索韩国大学名称或城市...",
-    englishOnly: "英文授课项目",
-    gksOnly: "支持 GKS 奖学金",
-    medOnly: "设有医学院",
-    seoulOnly: "首尔地区",
-    compareHeading: "韩国热门名校双录取对比 (Cross-Admit)",
-    calendarHeading: "近期外国人招生及 GKS 奖学金日程",
-    directoryHeading: "韩国主要大学对比目录",
-    openLounge: "进入校园社区",
-    compareVsSnu: "与首尔大对比",
+      "精简核心信息：按英文授课项目、GKS韩国政府奖学金、TOPIK要求、真实双录取选择率及校园视频分类筛选，点击感兴趣的项目即可深入查看。",
+    searchPlaceholder: "搜索韩国大学（如：延世、高丽、成均馆、首尔大）...",
+    compareHeading: "热门韩国名校双录取选择率 TOP 6",
+    compareAllBtn: "自由对比任意韩国大学 →",
+    directoryHeading: "按留学方向筛选韩国大学",
+    openLounge: "查看详情",
+    compareVsSnu: "双录取对比",
+    loadMore: "展开更多大学",
+    tabs: {
+      top: "⭐ 热门名校",
+      english: "🇬🇧 英文授课",
+      gks: "🏆 GKS奖学金",
+      seoul: "🏙️ 首尔地区",
+      all: "🔍 全部大学",
+    },
+    quickMenuTitle: "快速进入感兴趣栏目",
   },
   ja: {
-    badge: "韓国留学 · 2027 グローバルDB",
-    title: "韓国留学 大学データベース & 併願進学比較ハブ",
+    badge: "韓国留学 · 2027 ガイドハブ",
+    title: "韓国留学ガイド & 人気大学比較ハブ",
     subtitle:
-      "韓国主要36大学の英語トラック、GKS政府奨学金、TOPIK要件、学費目安、外国人特別選考D-Dayお知らせ、実際の同時合格選択統計を一括比較できます。",
-    searchPlaceholder: "韓国の大学名または都市を検索...",
-    englishOnly: "英語トラックあり",
-    gksOnly: "GKS奨学金対応",
-    medOnly: "医学部あり",
-    seoulOnly: "ソウル所在",
-    compareHeading: "韓国主要大学の同時合格比較 (Cross-Admit)",
-    calendarHeading: "直近の外国人選考・GKS奨学金 D-Day",
-    directoryHeading: "韓国主要大学ディレクトリ",
-    openLounge: "ラウンジへ",
-    compareVsSnu: "ソウル大と比較",
+      "英語トラック・GKS奨学金・TOPIK要件・実際のW合格進学率・キャンパス動画まで、知りたい項目だけをコンパクトに比較できます。",
+    searchPlaceholder: "韓国の大学を検索（例：延世、高麗、ソウル大、KAIST）...",
+    compareHeading: "韓国人気大学 W合格進学率 TOP 6",
+    compareAllBtn: "韓国大学を自由に比較 →",
+    directoryHeading: "目的別・韓国大学ピックアップ",
+    openLounge: "詳細を見る",
+    compareVsSnu: "VS比較",
+    loadMore: "さらに表示",
+    tabs: {
+      top: "⭐ 留学人気TOP",
+      english: "🇬🇧 英語トラック",
+      gks: "🏆 GKS奨学金",
+      seoul: "🏙️ ソウル所在",
+      all: "🔍 全大学",
+    },
+    quickMenuTitle: "気になるメニューへ移動",
   },
 };
+
+const INITIAL_SHOW = 12;
 
 export default function StudyInKoreaClient({
   universities,
@@ -129,423 +181,448 @@ export default function StudyInKoreaClient({
 }) {
   const { lang } = useApp();
   const copy = (COPY as Record<string, typeof COPY.en>)[lang] || COPY.en;
+  const isKo = lang === "ko";
 
+  const [trackTab, setTrackTab] = useState<TrackTab>("top");
   const [search, setSearch] = useState("");
-  const [englishOnly, setEnglishOnly] = useState(false);
-  const [gksOnly, setGksOnly] = useState(false);
-  const [medOnly, setMedOnly] = useState(false);
-  const [seoulOnly, setSeoulOnly] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_SHOW);
 
   const stats = useMemo(() => {
     const englishCount = universities.filter((u) => u.studyInKorea?.englishTrack).length;
     const gksCount = universities.filter((u) => u.studyInKorea?.gksAvailable).length;
-    const medCount = universities.filter((u) => u.hasMedical).length;
-    return { total: universities.length, englishCount, gksCount, medCount };
+    const seoulCount = universities.filter(
+      (u) => u.city.toLowerCase().includes("seoul") || u.city.includes("서울")
+    ).length;
+    return { total: universities.length, englishCount, gksCount, seoulCount };
   }, [universities]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return universities.filter((u) => {
-      if (englishOnly && !u.studyInKorea?.englishTrack) return false;
-      if (gksOnly && !u.studyInKorea?.gksAvailable) return false;
-      if (medOnly && !u.hasMedical) return false;
-      if (seoulOnly && !u.city.toLowerCase().includes("seoul") && !u.city.includes("서울")) {
-        return false;
-      }
-      if (!q) return true;
-      return (
+    // If user types a search query, search across ALL 252 universities automatically
+    const pool = q
+      ? universities
+      : universities.filter((u) => {
+          if (trackTab === "top") {
+            return TOP_INTL_SLUGS.has(u.slug) || Boolean(u.studyInKorea?.englishTrack);
+          }
+          if (trackTab === "english") return Boolean(u.studyInKorea?.englishTrack);
+          if (trackTab === "gks") return Boolean(u.studyInKorea?.gksAvailable);
+          if (trackTab === "seoul") {
+            return u.city.toLowerCase().includes("seoul") || u.city.includes("서울");
+          }
+          return true;
+        });
+
+    if (!q) return pool;
+    return pool.filter(
+      (u) =>
         u.name.ko.toLowerCase().includes(q) ||
         u.name.en.toLowerCase().includes(q) ||
         u.name.zh.toLowerCase().includes(q) ||
         u.name.ja.toLowerCase().includes(q) ||
         u.shortName.toLowerCase().includes(q) ||
         u.city.toLowerCase().includes(q)
-      );
-    });
-  }, [universities, search, englishOnly, gksOnly, medOnly, seoulOnly]);
+    );
+  }, [universities, search, trackTab]);
 
-  const upcomingNotices = useMemo(() => {
-    return universities
-      .flatMap((u) =>
-        u.notices.slice(0, 1).map((n) => ({
-          uniSlug: u.slug,
-          uniShort: u.shortName,
-          uniName: u.name,
-          uniColor: u.color,
-          notice: n,
-        }))
-      )
-      .slice(0, 8);
-  }, [universities]);
+  const visibleUnis = filtered.slice(0, visibleCount);
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-8">
-      {/* 1. Hero Banner */}
-      <section className="nb-box bg-[#FDE047] p-6 sm:p-8 space-y-5">
+    <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-7">
+      {/* 1. COMPACT HERO + 4 ACTIONABLE HUB SHORTCUTS */}
+      <section className="nb-box bg-white p-5 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="bg-[#111111] text-[#A3E635] px-2.5 py-1 text-xs font-black inline-flex items-center gap-1.5">
+          <span className="bg-[#18181B] text-[#FDE047] rounded-md px-2.5 py-1 text-xs font-black inline-flex items-center gap-1.5">
             <GraduationCap className="w-3.5 h-3.5" />
             <span>{copy.badge}</span>
           </span>
-          <div className="flex items-center gap-2">
-            <Link
-              href="/map?filter=studyInKorea"
-              className="nb-btn bg-white px-3 py-1 text-xs font-black inline-flex items-center gap-1"
-            >
-              <MapPin className="w-3.5 h-3.5" />
-              <span>한국 대학 지도 보기</span>
-            </Link>
-            <Link
-              href="/verify"
-              className="nb-btn bg-[#A3E635] px-3 py-1 text-xs font-black"
-            >
-              .ac.kr 학교 인증
-            </Link>
-          </div>
+          <span className="text-xs font-bold text-stone-500">
+            {stats.total} {isKo ? "개 한국 대학 수록" : "Korean Universities"} ·{" "}
+            {isKo ? `영어트랙 ${stats.englishCount}곳 · GKS ${stats.gksCount}곳` : `${stats.englishCount} English Tracks · ${stats.gksCount} GKS`}
+          </span>
         </div>
 
-        <div className="space-y-2 max-w-4xl">
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight">{copy.title}</h1>
-          <p className="text-xs sm:text-sm font-semibold text-stone-800 leading-relaxed">
+        <div className="space-y-2 max-w-3xl">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">{copy.title}</h1>
+          <p className="text-xs sm:text-sm font-medium text-stone-600 leading-relaxed">
             {copy.subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div className="nb-box-sm bg-white p-3.5">
-            <div className="text-[11px] font-black text-stone-500 uppercase">Korean Universities</div>
-            <div className="text-2xl sm:text-3xl font-black tabular mt-1">{stats.total}개교</div>
-          </div>
-          <div className="nb-box-sm bg-white p-3.5">
-            <div className="text-[11px] font-black text-stone-500 uppercase">English Track</div>
-            <div className="text-2xl sm:text-3xl font-black tabular mt-1 text-blue-700">
-              {stats.englishCount}개교
+        {/* 4 Clean Hub Shortcut Cards ("관심 있는 메뉴 → 더 자세히 보기") */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <Link
+            href="/vs"
+            className="rounded-xl border-2 border-[#18181B] bg-[#FEF9C3] hover:bg-[#FDE047] p-4 transition flex flex-col justify-between gap-2"
+          >
+            <div className="flex items-center justify-between">
+              <BarChart3 className="w-5 h-5 text-[#18181B]" />
+              <ArrowRight className="w-4 h-4 text-[#18181B]" />
             </div>
-          </div>
-          <div className="nb-box-sm bg-white p-3.5">
-            <div className="text-[11px] font-black text-stone-500 uppercase">GKS Scholarship</div>
-            <div className="text-2xl sm:text-3xl font-black tabular mt-1 text-emerald-700">
-              {stats.gksCount}개교
+            <div>
+              <div className="text-sm font-black">
+                {isKo ? "한국 대학 VS 비교" : "Korean Univ. VS Arena"}
+              </div>
+              <div className="text-[11px] font-semibold text-stone-700 mt-0.5">
+                {isKo ? "연대 vs 고대·서성한 실제 선택률" : "Real dual-admit enrollment splits"}
+              </div>
             </div>
-          </div>
-          <div className="nb-box-sm bg-white p-3.5">
-            <div className="text-[11px] font-black text-stone-500 uppercase">Medical Schools</div>
-            <div className="text-2xl sm:text-3xl font-black tabular mt-1 text-rose-700">
-              {stats.medCount}개교
+          </Link>
+
+          <Link
+            href="/youtube?region=KR&topic=abroad"
+            className="rounded-xl border-2 border-[#18181B] bg-white hover:bg-stone-50 p-4 transition flex flex-col justify-between gap-2"
+          >
+            <div className="flex items-center justify-between">
+              <PlaySquare className="w-5 h-5 text-[#DC2626]" />
+              <ArrowRight className="w-4 h-4 text-stone-500" />
             </div>
-          </div>
+            <div>
+              <div className="text-sm font-black">
+                {isKo ? "한국유학 · 캠퍼스 유튜브" : "Korea Campus YouTube"}
+              </div>
+              <div className="text-[11px] font-semibold text-stone-600 mt-0.5">
+                {isKo ? "중문·일문·영문 유학 브이로그 & 투어" : "Campus tours, GKS & student vlogs"}
+              </div>
+            </div>
+          </Link>
+
+          <Link
+            href="/raw?region=KR"
+            className="rounded-xl border-2 border-[#18181B] bg-white hover:bg-stone-50 p-4 transition flex flex-col justify-between gap-2"
+          >
+            <div className="flex items-center justify-between">
+              <Database className="w-5 h-5 text-blue-700" />
+              <ArrowRight className="w-4 h-4 text-stone-500" />
+            </div>
+            <div>
+              <div className="text-sm font-black">
+                {isKo ? "한국 합격 로우 데이터" : "Korea Admissions Raw DB"}
+              </div>
+              <div className="text-[11px] font-semibold text-stone-600 mt-0.5">
+                {isKo ? "TOPIK·장학금·실제 합격 후기 검색" : "Search TOPIK, specs & real reviews"}
+              </div>
+            </div>
+          </Link>
+
+          <Link
+            href="/map?filter=studyInKorea"
+            className="rounded-xl border-2 border-[#18181B] bg-white hover:bg-stone-50 p-4 transition flex flex-col justify-between gap-2"
+          >
+            <div className="flex items-center justify-between">
+              <MapPin className="w-5 h-5 text-emerald-700" />
+              <ArrowRight className="w-4 h-4 text-stone-500" />
+            </div>
+            <div>
+              <div className="text-sm font-black">
+                {isKo ? "한국 캠퍼스 지도 탐색" : "Interactive Korea Map"}
+              </div>
+              <div className="text-[11px] font-semibold text-stone-600 mt-0.5">
+                {isKo ? "서울·지방 캠퍼스 위치 한눈에 보기" : "Explore Seoul & regional campuses"}
+              </div>
+            </div>
+          </Link>
         </div>
       </section>
 
-      {/* 2. Featured Study in Korea Cross-Admit Matchups */}
+      {/* 2. TOP 6 CROSS-ADMIT MATCHUPS (FIXED CLEAN PERCENTAGES) */}
       {featuredComparisons.length > 0 && (
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg sm:text-xl font-black">{copy.compareHeading}</h2>
-            <Link href="/" className="text-xs font-black underline">
-              전체 108개교 자유 비교 →
+            <h2 className="text-lg sm:text-xl font-black tracking-tight">
+              {copy.compareHeading}
+            </h2>
+            <Link href="/vs" className="text-xs font-black text-stone-700 hover:text-[#111111] underline">
+              {copy.compareAllBtn}
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {featuredComparisons.map((c) => (
-              <Link
-                key={c.pairSlug}
-                href={`/vs/${c.pairSlug}`}
-                className="nb-box-sm bg-white p-4 space-y-3 hover:-translate-y-0.5 transition block"
-              >
-                <div className="flex items-center justify-between text-xs font-black">
-                  <span className="truncate">{pickText(c.leftName, lang)}</span>
-                  <span className="bg-[#111111] text-[#FDE047] px-1.5 py-0.5 mx-2 shrink-0">VS</span>
-                  <span className="truncate text-right">{pickText(c.rightName, lang)}</span>
-                </div>
-                <div className="h-6 border-2 border-[#111111] flex text-xs font-black tabular overflow-hidden">
-                  <div
-                    className="flex items-center pl-2 text-white"
-                    style={{ width: `${c.leftPct}%`, backgroundColor: c.leftColor }}
-                  >
-                    {c.leftPct}%
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {featuredComparisons.map((c) => {
+              const lPct = Number(c.leftPct.toFixed(1));
+              const rPct = Number((100 - lPct).toFixed(1));
+              return (
+                <Link
+                  key={c.pairSlug}
+                  href={`/vs/${c.pairSlug}`}
+                  className="nb-box-sm bg-white p-4 space-y-2.5 hover:-translate-y-0.5 transition block"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs font-black">
+                    <span className="truncate">{pickText(c.leftName, lang)}</span>
+                    <span className="bg-[#18181B] text-[#FDE047] rounded px-1.5 py-0.5 text-[10px] shrink-0">
+                      VS
+                    </span>
+                    <span className="truncate text-right">{pickText(c.rightName, lang)}</span>
                   </div>
-                  <div
-                    className="flex items-center justify-end pr-2 text-white"
-                    style={{ width: `${c.rightPct}%`, backgroundColor: c.rightColor }}
-                  >
-                    {c.rightPct}%
+
+                  {/* Clean percentage numbers above the bar so narrow slices NEVER clip */}
+                  <div className="flex items-center justify-between text-sm font-black tabular">
+                    <span style={{ color: c.leftColor }}>{lPct.toFixed(1)}%</span>
+                    <span style={{ color: c.rightColor }}>{rPct.toFixed(1)}%</span>
                   </div>
-                </div>
-                <div className="flex items-center justify-between text-[11px] font-bold text-stone-500">
-                  <span>
-                    {c.totalAdmitted > 0
-                      ? `표본 n=${c.totalAdmitted.toLocaleString()}`
-                      : "Yield 모델 기준"}
-                  </span>
-                  <span className="text-[#111111] font-black inline-flex items-center gap-0.5">
-                    상세 비교 <ArrowRight className="w-3 h-3" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+
+                  <div className="h-3 rounded-full border border-[#18181B] bg-stone-100 flex overflow-hidden">
+                    <div
+                      style={{ width: `${lPct}%`, backgroundColor: c.leftColor }}
+                      className="h-full"
+                    />
+                    <div
+                      style={{ width: `${rPct}%`, backgroundColor: c.rightColor }}
+                      className="h-full"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] font-bold text-stone-500 pt-0.5">
+                    <span>
+                      {c.totalAdmitted > 0
+                        ? `n=${c.totalAdmitted.toLocaleString()}`
+                        : isKo
+                        ? "선호도 모델"
+                        : "Yield Model"}
+                    </span>
+                    <span className="text-[#18181B] font-black inline-flex items-center gap-0.5">
+                      {isKo ? "자세히 보기" : "Details"} <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}
 
-      {/* 3. Upcoming D-Day Notice Strip */}
-      <section className="nb-box bg-white p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-[2.5px] border-[#111111] pb-3">
-          <h2 className="text-base sm:text-lg font-black flex items-center gap-2">
-            <Bell className="w-4 h-4" />
-            <span>{copy.calendarHeading}</span>
-          </h2>
-          <span className="text-xs font-bold text-stone-500">4개국어 자동 요약 (KR/EN/ZH/JA)</span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {upcomingNotices.map((item) => (
-            <Link
-              key={`${item.uniSlug}-${item.notice.id}`}
-              href={`/univ/${item.uniSlug}`}
-              className="border-2 border-[#111111] bg-[#FFFBEB] hover:bg-[#FEF9C3] p-3 space-y-2 transition block"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className="px-2 py-0.5 text-[11px] font-black text-white border border-[#111111]"
-                  style={{ backgroundColor: item.uniColor }}
-                >
-                  {item.uniShort}
-                </span>
-                <span className="bg-[#111111] text-[#FDE047] px-2 py-0.5 text-[11px] font-black">
-                  {item.notice.dday || "상시"}
-                </span>
-              </div>
-              <div className="text-xs font-black leading-snug line-clamp-2">
-                {pickText(item.notice.title, lang)}
-              </div>
-              <div className="text-[11px] font-bold text-stone-500">{item.notice.date}</div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. Filterable 36-University Directory */}
-      <section className="space-y-4">
-        <div className="nb-box bg-white p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-base sm:text-lg font-black">
-              {copy.directoryHeading} ({filtered.length}/{universities.length})
+      {/* 3. COMPACT CURATED DIRECTORY (TOP 12 DEFAULT + TRACK TABS + LOAD MORE) */}
+      <section className="nb-box bg-white p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg sm:text-xl font-black tracking-tight">
+              {copy.directoryHeading}
             </h2>
-            <div className="flex items-center gap-1.5">
+            <p className="text-xs font-semibold text-stone-500">
+              {isKo
+                ? `현재 조건 ${filtered.length}개교 중 ${visibleUnis.length}개교 표시 — 원하는 트랙을 고르거나 대학명을 검색하세요.`
+                : `Showing ${visibleUnis.length} of ${filtered.length} universities — pick a track or search below.`}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1 sm:w-64">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setVisibleCount(INITIAL_SHOW);
+                }}
+                placeholder={copy.searchPlaceholder}
+                className="w-full rounded-lg border-2 border-[#18181B] bg-white pl-8 pr-7 py-1.5 text-xs font-bold focus:outline-none focus:bg-[#FEF9C3]"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-800 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            <div className="inline-flex rounded-lg border-2 border-[#18181B] overflow-hidden shrink-0">
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
-                className={`nb-btn px-3 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer ${
-                  viewMode === "grid" ? "bg-[#111111] text-[#FDE047]" : "bg-white"
+                className={`px-2.5 py-1.5 text-xs font-black cursor-pointer ${
+                  viewMode === "grid" ? "bg-[#18181B] text-[#FDE047]" : "bg-white text-stone-700"
                 }`}
+                title="Grid"
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
-                <span>카드</span>
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("table")}
-                className={`nb-btn px-3 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer ${
-                  viewMode === "table" ? "bg-[#111111] text-[#FDE047]" : "bg-white"
+                className={`px-2.5 py-1.5 text-xs font-black cursor-pointer ${
+                  viewMode === "table" ? "bg-[#18181B] text-[#FDE047]" : "bg-white text-stone-700"
                 }`}
+                title="Table"
               >
                 <Table2 className="w-3.5 h-3.5" />
-                <span>비교표</span>
               </button>
             </div>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 min-w-[220px]">
-              <Search className="w-4 h-4 text-stone-500 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={copy.searchPlaceholder}
-                className="w-full border-2 border-[#111111] pl-9 pr-3 py-2 text-xs font-bold bg-[#FFFBEB] focus:outline-none focus:bg-[#FEF9C3]"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setEnglishOnly((v) => !v)}
-              className={`nb-btn px-3 py-2 text-xs font-black inline-flex items-center gap-1 cursor-pointer ${
-                englishOnly ? "bg-[#38BDF8] text-[#111111]" : "bg-white"
-              }`}
-            >
-              <Globe2 className="w-3.5 h-3.5" />
-              <span>{copy.englishOnly}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setGksOnly((v) => !v)}
-              className={`nb-btn px-3 py-2 text-xs font-black inline-flex items-center gap-1 cursor-pointer ${
-                gksOnly ? "bg-[#A3E635] text-[#111111]" : "bg-white"
-              }`}
-            >
-              <Award className="w-3.5 h-3.5" />
-              <span>{copy.gksOnly}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMedOnly((v) => !v)}
-              className={`nb-btn px-3 py-2 text-xs font-black inline-flex items-center gap-1 cursor-pointer ${
-                medOnly ? "bg-[#FDE047] text-[#111111]" : "bg-white"
-              }`}
-            >
-              <Stethoscope className="w-3.5 h-3.5" />
-              <span>{copy.medOnly}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSeoulOnly((v) => !v)}
-              className={`nb-btn px-3 py-2 text-xs font-black inline-flex items-center gap-1 cursor-pointer ${
-                seoulOnly ? "bg-[#111111] text-[#FDE047]" : "bg-white"
-              }`}
-            >
-              <MapPin className="w-3.5 h-3.5" />
-              <span>{copy.seoulOnly}</span>
-            </button>
-          </div>
         </div>
 
-        {viewMode === "grid" ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filtered.map((u) => (
-              <div key={u.slug} className="nb-box bg-white p-4 flex flex-col justify-between gap-4">
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <UniversityEmblem
-                        shortName={u.shortName}
-                        color={u.color}
-                        logoUrl={u.logoUrl}
-                        countryCode={u.countryCode}
-                        size="sm"
-                      />
-                      <div className="min-w-0">
-                        <h3 className="text-sm font-black truncate">{pickText(u.name, lang)}</h3>
-                        <div className="text-[11px] font-bold text-stone-500">
-                          {u.city} · {u.type}
-                        </div>
+        {/* Track Filter Tabs */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          {(["top", "english", "gks", "seoul", "all"] as TrackTab[]).map((tab) => {
+            const active = !search && trackTab === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => {
+                  setTrackTab(tab);
+                  setSearch("");
+                  setVisibleCount(INITIAL_SHOW);
+                }}
+                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-black border cursor-pointer transition ${
+                  active
+                    ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                    : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-[#FEF9C3]"
+                }`}
+              >
+                {copy.tabs[tab]}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* GRID VIEW (Compact 12-card slice by default) */}
+        {viewMode === "grid" && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {visibleUnis.map((u) => (
+              <div
+                key={u.slug}
+                className="rounded-xl border-2 border-stone-200 hover:border-[#18181B] bg-stone-50/50 p-4 flex flex-col justify-between gap-3 transition"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <UniversityEmblem
+                      shortName={u.shortName}
+                      color={u.color}
+                      logoUrl={u.logoUrl}
+                      countryCode="KR"
+                      size="sm"
+                    />
+                    <div className="min-w-0">
+                      <div className="text-sm font-black truncate">
+                        {pickText(u.name, lang)}
+                      </div>
+                      <div className="text-[11px] font-semibold text-stone-500 truncate">
+                        {u.city} · {u.type}
                       </div>
                     </div>
-                    <span className="bg-[#FFFBEB] border border-[#111111] px-2 py-0.5 text-[11px] font-black shrink-0">
-                      Yield {u.yieldRate}%
-                    </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-1 text-[10.5px] font-black">
                     {u.studyInKorea?.englishTrack && (
-                      <span className="bg-[#38BDF8]/30 border border-[#111111] px-2 py-0.5 text-[11px] font-black">
-                        English Track
+                      <span className="rounded bg-blue-100 text-blue-800 px-2 py-0.5 inline-flex items-center gap-1">
+                        <Globe2 className="w-3 h-3" /> English Track
                       </span>
                     )}
                     {u.studyInKorea?.gksAvailable && (
-                      <span className="bg-[#A3E635]/50 border border-[#111111] px-2 py-0.5 text-[11px] font-black">
-                        GKS 장학
+                      <span className="rounded bg-emerald-100 text-emerald-800 px-2 py-0.5 inline-flex items-center gap-1">
+                        <Award className="w-3 h-3" /> GKS
                       </span>
                     )}
-                    {u.hasMedical && (
-                      <span className="bg-[#FDE047] border border-[#111111] px-2 py-0.5 text-[11px] font-black">
-                        Medical
+                    {u.studyInKorea?.topikRequirement && (
+                      <span className="rounded bg-stone-200 text-stone-700 px-2 py-0.5">
+                        {u.studyInKorea.topikRequirement}
                       </span>
                     )}
                   </div>
 
-                  {u.studyInKorea && (
-                    <div className="bg-[#FFFBEB] border-2 border-[#111111] p-2.5 text-[11px] font-semibold space-y-1">
-                      <div>
-                        <span className="font-black">TOPIK:</span> {u.studyInKorea.topikRequirement}
-                      </div>
-                      <div>
-                        <span className="font-black">등록금:</span> {u.studyInKorea.tuitionSummary}
-                      </div>
+                  {u.studyInKorea?.tuitionSummary && (
+                    <div className="text-[11px] font-semibold text-stone-600 line-clamp-1">
+                      {isKo ? "등록금: " : "Tuition: "}
+                      {u.studyInKorea.tuitionSummary}
                     </div>
                   )}
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-2 border-t-2 border-stone-200">
+                <div className="flex items-center gap-2 pt-2 border-t border-stone-200">
                   <Link
                     href={`/univ/${u.slug}`}
-                    className="nb-btn bg-[#FDE047] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1 flex-1 justify-center"
+                    className="flex-1 text-center rounded-lg bg-[#18181B] text-[#FDE047] hover:bg-stone-800 py-1.5 text-xs font-black inline-flex items-center justify-center gap-1 transition"
                   >
                     <Building2 className="w-3.5 h-3.5" />
                     <span>{copy.openLounge}</span>
                   </Link>
-                  {u.slug !== "snu" && (
-                    <Link
-                      href={`/vs/snu-vs-${u.slug}`}
-                      className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
-                    >
-                      <span>{copy.compareVsSnu}</span>
-                    </Link>
-                  )}
+                  <Link
+                    href={u.slug === "snu" ? "/vs/snu-vs-yonsei" : `/vs/snu-vs-${u.slug}`}
+                    className="rounded-lg border border-stone-300 bg-white hover:bg-[#FEF9C3] px-3 py-1.5 text-xs font-black transition"
+                  >
+                    {copy.compareVsSnu}
+                  </Link>
                 </div>
               </div>
             ))}
           </div>
-        ) : (
-          <div className="nb-box bg-white overflow-x-auto">
+        )}
+
+        {/* COMPACT COMPARISON TABLE VIEW */}
+        {viewMode === "table" && (
+          <div className="overflow-x-auto border border-stone-200 rounded-xl">
             <table className="w-full text-xs border-collapse">
               <thead>
-                <tr className="bg-[#111111] text-[#FDE047]">
-                  <th className="text-left p-3 font-black">대학명</th>
-                  <th className="text-left p-3 font-black">도시 / 구분</th>
-                  <th className="text-left p-3 font-black">English / GKS</th>
-                  <th className="text-left p-3 font-black">TOPIK 요건</th>
-                  <th className="text-left p-3 font-black">참고 등록금</th>
-                  <th className="text-left p-3 font-black">공지 마감</th>
-                  <th className="text-right p-3 font-black">바로가기</th>
+                <tr className="bg-stone-100 border-b border-stone-200 text-left font-black text-stone-700">
+                  <th className="px-3 py-2.5">{isKo ? "대학" : "University"}</th>
+                  <th className="px-3 py-2.5">{isKo ? "도시" : "City"}</th>
+                  <th className="px-3 py-2.5">{isKo ? "영어트랙" : "English"}</th>
+                  <th className="px-3 py-2.5">GKS</th>
+                  <th className="px-3 py-2.5">TOPIK</th>
+                  <th className="px-3 py-2.5">{isKo ? "등록금" : "Tuition"}</th>
+                  <th className="px-3 py-2.5 text-right">{isKo ? "바로가기" : "Action"}</th>
                 </tr>
               </thead>
-              <tbody>
-                {filtered.map((u) => (
-                  <tr key={u.slug} className="border-t-2 border-[#111111] hover:bg-[#FFFBEB]">
-                    <td className="p-3 font-black">
-                      <Link href={`/univ/${u.slug}`} className="hover:underline">
-                        {pickText(u.name, lang)}
+              <tbody className="divide-y divide-stone-100">
+                {visibleUnis.map((u) => (
+                  <tr key={u.slug} className="hover:bg-[#FFFBEB]">
+                    <td className="px-3 py-2.5 font-black whitespace-nowrap">
+                      <Link href={`/univ/${u.slug}`} className="hover:underline inline-flex items-center gap-2">
+                        <UniversityEmblem
+                          shortName={u.shortName}
+                          color={u.color}
+                          logoUrl={u.logoUrl}
+                          countryCode="KR"
+                          size="xs"
+                        />
+                        <span>{pickText(u.name, lang)}</span>
                       </Link>
                     </td>
-                    <td className="p-3 font-semibold text-stone-600">
-                      {u.city} · {u.type}
+                    <td className="px-3 py-2.5 text-stone-600 whitespace-nowrap">{u.city}</td>
+                    <td className="px-3 py-2.5 font-bold">
+                      {u.studyInKorea?.englishTrack ? "✓ Yes" : "-"}
                     </td>
-                    <td className="p-3 font-black">
-                      {u.studyInKorea?.englishTrack ? "English ✓" : "KR"} ·{" "}
-                      {u.studyInKorea?.gksAvailable ? "GKS ✓" : "-"}
+                    <td className="px-3 py-2.5 font-bold">
+                      {u.studyInKorea?.gksAvailable ? "✓ GKS" : "-"}
                     </td>
-                    <td className="p-3 font-semibold">
-                      {u.studyInKorea?.topikRequirement || "입학처 기준"}
+                    <td className="px-3 py-2.5 text-stone-600">
+                      {u.studyInKorea?.topikRequirement || "-"}
                     </td>
-                    <td className="p-3 font-semibold">
-                      {u.studyInKorea?.tuitionSummary || "입학처 기준"}
+                    <td className="px-3 py-2.5 text-stone-600">
+                      {u.studyInKorea?.tuitionSummary || "-"}
                     </td>
-                    <td className="p-3 font-black">{u.notices[0]?.dday || "상시"}</td>
-                    <td className="p-3 text-right whitespace-nowrap space-x-1.5">
+                    <td className="px-3 py-2.5 text-right whitespace-nowrap">
                       <Link
                         href={`/univ/${u.slug}`}
-                        className="border-2 border-[#111111] bg-[#FDE047] px-2 py-1 font-black"
+                        className="font-black text-[#18181B] hover:underline"
                       >
-                        라운지
+                        {copy.openLounge} →
                       </Link>
-                      <a
-                        href={u.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="border-2 border-[#111111] bg-white px-2 py-1 font-black inline-flex items-center gap-0.5"
-                      >
-                        공식 <ExternalLink className="w-3 h-3" />
-                      </a>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+
+        {/* Load More Button (keeps initial page crisp & compact!) */}
+        {filtered.length > visibleCount && (
+          <div className="flex justify-center pt-2">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((c) => c + 12)}
+              className="nb-btn bg-[#FDE047] text-[#18181B] px-5 py-2 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <ChevronDown className="w-4 h-4" />
+              <span>
+                {copy.loadMore} ({visibleCount} / {filtered.length})
+              </span>
+            </button>
           </div>
         )}
       </section>
