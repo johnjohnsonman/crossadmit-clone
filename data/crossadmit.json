@@ -1,5 +1,3286 @@
 [
   {
+    "id": "kr-spreg-097",
+    "admittedUniversities": [
+      "덕성여자대학교",
+      "동덕여자대학교",
+      "서울여자대학교"
+    ],
+    "registeredUniversity": "덕성여자대학교",
+    "admittedSlugs": [
+      "duksung",
+      "dongduk",
+      "swu"
+    ],
+    "registeredSlug": "duksung",
+    "admittedMajors": {
+      "덕성여자대학교": "약학과",
+      "동덕여자대학교": "약학과",
+      "서울여자대학교": "약학과"
+    },
+    "registeredMajor": "약학과",
+    "reasonTags": [],
+    "quote": "동덕여대 약학과와 서울권 이공계 학과를 동시 합격했습니다. 오랜 약대 전통과 서울 도봉구 본가 통학이 편리해 덕성여자대학교 약학과에 등록했습니다.",
+    "review": "동덕여대 약학과와 서울권 이공계 학과를 동시 합격했습니다. 오랜 약대 전통과 서울 도봉구 본가 통학이 편리해 덕성여자대학교 약학과에 등록했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 96.9%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-16T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-096",
+    "admittedUniversities": [
+      "서울여자대학교",
+      "덕성여자대학교",
+      "동덕여자대학교"
+    ],
+    "registeredUniversity": "서울여자대학교",
+    "admittedSlugs": [
+      "swu",
+      "duksung",
+      "dongduk"
+    ],
+    "registeredSlug": "swu",
+    "admittedMajors": {
+      "서울여자대학교": "정보보호학부",
+      "덕성여자대학교": "정보보호학부",
+      "동덕여자대학교": "정보보호학부"
+    },
+    "registeredMajor": "정보보호학부",
+    "reasonTags": [],
+    "quote": "덕성여대 IT와 동덕여대 컴퓨터학을 동시 합격했습니다. 정보보호 특성화 트랙과 보안기업 인턴십 연계가 강해 서울여자대학교 정보보호학부를 선택했습니다.",
+    "review": "덕성여대 IT와 동덕여대 컴퓨터학을 동시 합격했습니다. 정보보호 특성화 트랙과 보안기업 인턴십 연계가 강해 서울여자대학교 정보보호학부를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.61"
+    },
+    "admissionType": "수시(바롬인재)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-15T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-095",
+    "admittedUniversities": [
+      "상명대학교",
+      "가천대학교",
+      "명지대학교"
+    ],
+    "registeredUniversity": "상명대학교",
+    "admittedSlugs": [
+      "sangmyung",
+      "gachon",
+      "myongji"
+    ],
+    "registeredSlug": "sangmyung",
+    "admittedMajors": {
+      "상명대학교": "컴퓨터과학전공",
+      "가천대학교": "컴퓨터과학전공",
+      "명지대학교": "컴퓨터과학전공"
+    },
+    "registeredMajor": "컴퓨터과학전공",
+    "reasonTags": [],
+    "quote": "명지대 자연캠과 가천대 AI소프트웨어를 함께 붙었지만 서울 종로구 캠퍼스 통학과 SW중심대학 프로젝트 지원이 좋아 상명대학교를 선택했습니다.",
+    "review": "명지대 자연캠과 가천대 AI소프트웨어를 함께 붙었지만 서울 종로구 캠퍼스 통학과 SW중심대학 프로젝트 지원이 좋아 상명대학교를 선택했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 84.5%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-14T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-094",
+    "admittedUniversities": [
+      "경기대학교",
+      "세종대학교",
+      "가천대학교"
+    ],
+    "registeredUniversity": "경기대학교",
+    "admittedSlugs": [
+      "kyonggi",
+      "sejong",
+      "gachon"
+    ],
+    "registeredSlug": "kyonggi",
+    "admittedMajors": {
+      "경기대학교": "호텔경영학과",
+      "세종대학교": "호텔경영학과",
+      "가천대학교": "호텔경영학과"
+    },
+    "registeredMajor": "호텔경영학과",
+    "reasonTags": [],
+    "quote": "가천대 관광경영과 세종대 예비권 사이에서 고민하다가 서울캠퍼스(충정로) 소재에 호텔업계 동문 네트워크가 가장 탄탄한 경기대학교 호텔경영학과를 선택했습니다.",
+    "review": "가천대 관광경영과 세종대 예비권 사이에서 고민하다가 서울캠퍼스(충정로) 소재에 호텔업계 동문 네트워크가 가장 탄탄한 경기대학교 호텔경영학과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.54"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-13T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-093",
+    "admittedUniversities": [
+      "인천대학교",
+      "아주대학교",
+      "인하대학교",
+      "가천대학교"
+    ],
+    "registeredUniversity": "인천대학교",
+    "admittedSlugs": [
+      "inu",
+      "ajou",
+      "inha",
+      "gachon"
+    ],
+    "registeredSlug": "inu",
+    "admittedMajors": {
+      "인천대학교": "동북아국제통상물류학부",
+      "아주대학교": "동북아국제통상물류학부",
+      "인하대학교": "동북아국제통상물류학부",
+      "가천대학교": "동북아국제통상물류학부"
+    },
+    "registeredMajor": "동북아국제통상물류학부",
+    "reasonTags": [],
+    "quote": "아주대 경영, 인하대 국제통상, 가천대 경영에 동시 합격했습니다. 송도 신캠퍼스 국립대 학비에 전액 장학금·해외파견까지 지원하는 인천대학교 동북아국제통상학부를 선택했습니다.",
+    "review": "아주대 경영, 인하대 국제통상, 가천대 경영에 동시 합격했습니다. 송도 신캠퍼스 국립대 학비에 전액 장학금·해외파견까지 지원하는 인천대학교 동북아국제통상학부를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.02",
+      "scholarship": "전액 장학 + 1년 해외연수 지원"
+    },
+    "admissionType": "수시(학생부종합)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-12T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-092",
+    "admittedUniversities": [
+      "용인대학교",
+      "한국체육대학교",
+      "경기대학교"
+    ],
+    "registeredUniversity": "용인대학교",
+    "admittedSlugs": [
+      "yongin-u",
+      "knsu",
+      "kyonggi"
+    ],
+    "registeredSlug": "yongin-u",
+    "admittedMajors": {
+      "용인대학교": "유도경기지도학과",
+      "한국체육대학교": "유도경기지도학과",
+      "경기대학교": "유도경기지도학과"
+    },
+    "registeredMajor": "유도경기지도학과",
+    "reasonTags": [],
+    "quote": "한국체대와 경기대 체육학과 동시합격 후 유도·무도 분야 최강 지도진과 실업팀 연계 실적이 압도적인 용인대학교를 선택했습니다.",
+    "review": "한국체대와 경기대 체육학과 동시합격 후 유도·무도 분야 최강 지도진과 실업팀 연계 실적이 압도적인 용인대학교를 선택했습니다.",
+    "specs": {
+      "testScore": "전국대회 입상·실기 우수"
+    },
+    "admissionType": "수시(체육특기자·실기)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-091",
+    "admittedUniversities": [
+      "추계예술대학교",
+      "서경대학교",
+      "동덕여자대학교"
+    ],
+    "registeredUniversity": "추계예술대학교",
+    "admittedSlugs": [
+      "chugye",
+      "skuniv",
+      "dongduk"
+    ],
+    "registeredSlug": "chugye",
+    "admittedMajors": {
+      "추계예술대학교": "실용음악과",
+      "서경대학교": "실용음악과",
+      "동덕여자대학교": "실용음악과"
+    },
+    "registeredMajor": "실용음악과",
+    "reasonTags": [],
+    "quote": "서경대 실용음악과 동덕여대 실용음악과를 동시 합격했으나 아현동 캠퍼스 실기 레슨과 뮤지션 선배 네트워크가 탄탄한 추계예술대학교를 선택했습니다.",
+    "review": "서경대 실용음악과 동덕여대 실용음악과를 동시 합격했으나 아현동 캠퍼스 실기 레슨과 뮤지션 선배 네트워크가 탄탄한 추계예술대학교를 선택했습니다.",
+    "specs": {
+      "testScore": "실기 최상위"
+    },
+    "admissionType": "수시(실기우수자)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-10T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-090",
+    "admittedUniversities": [
+      "총신대학교",
+      "성공회대학교",
+      "안양대학교"
+    ],
+    "registeredUniversity": "총신대학교",
+    "admittedSlugs": [
+      "chongshin",
+      "skhu",
+      "anyang-u"
+    ],
+    "registeredSlug": "chongshin",
+    "admittedMajors": {
+      "총신대학교": "사회복지학과",
+      "성공회대학교": "사회복지학과",
+      "안양대학교": "사회복지학과"
+    },
+    "registeredMajor": "사회복지학과",
+    "reasonTags": [],
+    "quote": "성공회대와 안양대 사회복지 동시합격 후 서울 동작구(이수역) 위치와 사회복지 현장실습 연계가 좋아 총신대학교를 선택했습니다.",
+    "review": "성공회대와 안양대 사회복지 동시합격 후 서울 동작구(이수역) 위치와 사회복지 현장실습 연계가 좋아 총신대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 3.12"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-27T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-089",
+    "admittedUniversities": [
+      "성공회대학교",
+      "한성대학교",
+      "상명대학교"
+    ],
+    "registeredUniversity": "성공회대학교",
+    "admittedSlugs": [
+      "skhu",
+      "hansung",
+      "sangmyung"
+    ],
+    "registeredSlug": "skhu",
+    "admittedMajors": {
+      "성공회대학교": "소프트웨어융합전공",
+      "한성대학교": "소프트웨어융합전공",
+      "상명대학교": "소프트웨어융합전공"
+    },
+    "registeredMajor": "소프트웨어융합전공",
+    "reasonTags": [],
+    "quote": "한성대 IT와 상명대 천안캠 동시합격 후 온수역(1·7호선) 통학과 학부 자유전공 선택 폭이 넓어 성공회대학교를 선택했습니다.",
+    "review": "한성대 IT와 상명대 천안캠 동시합격 후 온수역(1·7호선) 통학과 학부 자유전공 선택 폭이 넓어 성공회대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.94"
+    },
+    "admissionType": "수시(학생부종합)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-26T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-088",
+    "admittedUniversities": [
+      "신한대학교",
+      "대진대학교",
+      "을지대학교"
+    ],
+    "registeredUniversity": "신한대학교",
+    "admittedSlugs": [
+      "shinhan-u",
+      "daejin",
+      "eulji"
+    ],
+    "registeredSlug": "shinhan-u",
+    "admittedMajors": {
+      "신한대학교": "간호학과",
+      "대진대학교": "간호학과",
+      "을지대학교": "간호학과"
+    },
+    "registeredMajor": "간호학과",
+    "reasonTags": [],
+    "quote": "대진대 간호와 을지대 보건계열 동시합격 후 의정부 망월사역 초역세권 통학이 가능해 신한대학교 간호학과를 선택했습니다.",
+    "review": "대진대 간호와 을지대 보건계열 동시합격 후 의정부 망월사역 초역세권 통학이 가능해 신한대학교 간호학과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.46"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-25T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-087",
+    "admittedUniversities": [
+      "대진대학교",
+      "신한대학교",
+      "수원대학교"
+    ],
+    "registeredUniversity": "대진대학교",
+    "admittedSlugs": [
+      "daejin",
+      "shinhan-u",
+      "suwon-u"
+    ],
+    "registeredSlug": "daejin",
+    "admittedMajors": {
+      "대진대학교": "간호학과",
+      "신한대학교": "간호학과",
+      "수원대학교": "간호학과"
+    },
+    "registeredMajor": "간호학과",
+    "reasonTags": [],
+    "quote": "신한대 간호학과와 수원대 간호학과를 함께 붙었지만 분당제생병원 자대 실습과 경기 북부 셔틀이 잘 되어 있어 대진대학교 간호학과를 선택했습니다.",
+    "review": "신한대 간호학과와 수원대 간호학과를 함께 붙었지만 분당제생병원 자대 실습과 경기 북부 셔틀이 잘 되어 있어 대진대학교 간호학과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.58"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-24T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-086",
+    "admittedUniversities": [
+      "성결대학교",
+      "안양대학교",
+      "대진대학교"
+    ],
+    "registeredUniversity": "성결대학교",
+    "admittedSlugs": [
+      "sungkyul",
+      "anyang-u",
+      "daejin"
+    ],
+    "registeredSlug": "sungkyul",
+    "admittedMajors": {
+      "성결대학교": "미디어소프트웨어학과",
+      "안양대학교": "미디어소프트웨어학과",
+      "대진대학교": "미디어소프트웨어학과"
+    },
+    "registeredMajor": "미디어소프트웨어학과",
+    "reasonTags": [],
+    "quote": "안양대와 대진대 동시합격 후 명학역 도보 통학이 가능해 성결대학교에 등록했습니다.",
+    "review": "안양대와 대진대 동시합격 후 명학역 도보 통학이 가능해 성결대학교에 등록했습니다.",
+    "specs": {
+      "gpa": "내신 3.55"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-23T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-085",
+    "admittedUniversities": [
+      "안양대학교",
+      "성결대학교",
+      "신한대학교"
+    ],
+    "registeredUniversity": "안양대학교",
+    "admittedSlugs": [
+      "anyang-u",
+      "sungkyul",
+      "shinhan-u"
+    ],
+    "registeredSlug": "anyang-u",
+    "admittedMajors": {
+      "안양대학교": "소프트웨어학과",
+      "성결대학교": "소프트웨어학과",
+      "신한대학교": "소프트웨어학과"
+    },
+    "registeredMajor": "소프트웨어학과",
+    "reasonTags": [],
+    "quote": "성결대와 신한대 IT학과를 함께 붙었으나 안양역 접근성과 SW중심 실무 커리큘럼이 나아서 안양대학교를 선택했습니다.",
+    "review": "성결대와 신한대 IT학과를 함께 붙었으나 안양역 접근성과 SW중심 실무 커리큘럼이 나아서 안양대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 3.48"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-22T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-084",
+    "admittedUniversities": [
+      "수원대학교",
+      "안양대학교",
+      "성결대학교"
+    ],
+    "registeredUniversity": "수원대학교",
+    "admittedSlugs": [
+      "suwon-u",
+      "anyang-u",
+      "sungkyul"
+    ],
+    "registeredSlug": "suwon-u",
+    "admittedMajors": {
+      "수원대학교": "데이터과학부",
+      "안양대학교": "데이터과학부",
+      "성결대학교": "데이터과학부"
+    },
+    "registeredMajor": "데이터과학부",
+    "reasonTags": [],
+    "quote": "안양대와 성결대 IT계열을 동시 합격했지만 화성·수원권 통학과 신설 데이터과학관 실습 환경이 좋아 수원대학교를 선택했습니다.",
+    "review": "안양대와 성결대 IT계열을 동시 합격했지만 화성·수원권 통학과 신설 데이터과학관 실습 환경이 좋아 수원대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 3.34"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-21T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-083",
+    "admittedUniversities": [
+      "한성대학교",
+      "서경대학교",
+      "명지대학교"
+    ],
+    "registeredUniversity": "한성대학교",
+    "admittedSlugs": [
+      "hansung",
+      "skuniv",
+      "myongji"
+    ],
+    "registeredSlug": "hansung",
+    "admittedMajors": {
+      "한성대학교": "IT공과대학(컴퓨터공학부)",
+      "서경대학교": "IT공과대학(컴퓨터공학부)",
+      "명지대학교": "IT공과대학(컴퓨터공학부)"
+    },
+    "registeredMajor": "IT공과대학(컴퓨터공학부)",
+    "reasonTags": [],
+    "quote": "서경대 소프트웨어와 명지대 자연캠을 동시 합격했으나 서울 성북구(한성대입구역) 도심 통학 편의와 트랙제 자유전공 때문에 한성대학교를 선택했습니다.",
+    "review": "서경대 소프트웨어와 명지대 자연캠을 동시 합격했으나 서울 성북구(한성대입구역) 도심 통학 편의와 트랙제 자유전공 때문에 한성대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.66"
+    },
+    "admissionType": "수시(교과우수)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-20T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-082",
+    "admittedUniversities": [
+      "경동대학교",
+      "상지대학교",
+      "강원대학교"
+    ],
+    "registeredUniversity": "경동대학교",
+    "admittedSlugs": [
+      "hallym-poly",
+      "sangji",
+      "kangwon"
+    ],
+    "registeredSlug": "hallym-poly",
+    "admittedMajors": {
+      "경동대학교": "간호학과",
+      "상지대학교": "간호학과",
+      "강원대학교": "간호학과"
+    },
+    "registeredMajor": "간호학과",
+    "reasonTags": [],
+    "quote": "상지대 간호학과와 강원대 보건계열 동시합격 후 원주 문막 메디컬캠퍼스 간호사 국시 합격률과 취업률이 최상위권인 경동대학교 간호학과를 선택했습니다.",
+    "review": "상지대 간호학과와 강원대 보건계열 동시합격 후 원주 문막 메디컬캠퍼스 간호사 국시 합격률과 취업률이 최상위권인 경동대학교 간호학과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.74"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-19T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-081",
+    "admittedUniversities": [
+      "동신대학교",
+      "원광대학교",
+      "대전대학교"
+    ],
+    "registeredUniversity": "동신대학교",
+    "admittedSlugs": [
+      "dongshin",
+      "wku",
+      "dju"
+    ],
+    "registeredSlug": "dongshin",
+    "admittedMajors": {
+      "동신대학교": "한의예과",
+      "원광대학교": "한의예과",
+      "대전대학교": "한의예과"
+    },
+    "registeredMajor": "한의예과",
+    "reasonTags": [],
+    "quote": "원광대 한의예과 예비와 대전대 한의예과 동시합격 후 전남 나주 지역인재 장학과 광주 한방병원 실습 연계를 보고 동신대학교 한의예과에 등록했습니다.",
+    "review": "원광대 한의예과 예비와 대전대 한의예과 동시합격 후 전남 나주 지역인재 장학과 광주 한방병원 실습 연계를 보고 동신대학교 한의예과에 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.39"
+    },
+    "admissionType": "수시(지역인재)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-18T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-080",
+    "admittedUniversities": [
+      "호남대학교",
+      "조선대학교",
+      "동신대학교"
+    ],
+    "registeredUniversity": "호남대학교",
+    "admittedSlugs": [
+      "honam-u",
+      "chosun",
+      "dongshin"
+    ],
+    "registeredSlug": "honam-u",
+    "admittedMajors": {
+      "호남대학교": "간호학과",
+      "조선대학교": "간호학과",
+      "동신대학교": "간호학과"
+    },
+    "registeredMajor": "간호학과",
+    "reasonTags": [],
+    "quote": "동신대 간호학과와 조선대 보건계열 동시합격 후 광주 광산구 통학이 편리하고 AI 특성화 장학이 있어 호남대학교를 선택했습니다.",
+    "review": "동신대 간호학과와 조선대 보건계열 동시합격 후 광주 광산구 통학이 편리하고 AI 특성화 장학이 있어 호남대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.95"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-17T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-079",
+    "admittedUniversities": [
+      "우석대학교",
+      "원광대학교",
+      "전북대학교"
+    ],
+    "registeredUniversity": "우석대학교",
+    "admittedSlugs": [
+      "woosuk",
+      "wku",
+      "jbnu"
+    ],
+    "registeredSlug": "woosuk",
+    "admittedMajors": {
+      "우석대학교": "약학과",
+      "원광대학교": "약학과",
+      "전북대학교": "약학과"
+    },
+    "registeredMajor": "약학과",
+    "reasonTags": [],
+    "quote": "원광대 약학과 추합과 전북대 자연계열에 붙었지만 전북 완주·전주권 통학과 소수정예 약학 실습 여건이 좋아 우석대학교 약학과를 선택했습니다.",
+    "review": "원광대 약학과 추합과 전북대 자연계열에 붙었지만 전북 완주·전주권 통학과 소수정예 약학 실습 여건이 좋아 우석대학교 약학과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.46"
+    },
+    "admissionType": "수시(지역인재)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-16T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-078",
+    "admittedUniversities": [
+      "배재대학교",
+      "목원대학교",
+      "우송대학교"
+    ],
+    "registeredUniversity": "배재대학교",
+    "admittedSlugs": [
+      "pcu-kr",
+      "mokwon",
+      "wsu-kr"
+    ],
+    "registeredSlug": "pcu-kr",
+    "admittedMajors": {
+      "배재대학교": "유아교육과",
+      "목원대학교": "유아교육과",
+      "우송대학교": "유아교육과"
+    },
+    "registeredMajor": "유아교육과",
+    "reasonTags": [],
+    "quote": "목원대와 우송대 교육계열 동시합격 후 대전 서구 도심 캠퍼스 접근성과 유아교육과 전통이 탄탄한 배재대학교를 선택했습니다.",
+    "review": "목원대와 우송대 교육계열 동시합격 후 대전 서구 도심 캠퍼스 접근성과 유아교육과 전통이 탄탄한 배재대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 3.28"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-15T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-077",
+    "admittedUniversities": [
+      "남서울대학교",
+      "배재대학교",
+      "호서대학교"
+    ],
+    "registeredUniversity": "남서울대학교",
+    "admittedSlugs": [
+      "nsu-kr",
+      "pcu-kr",
+      "hoseo"
+    ],
+    "registeredSlug": "nsu-kr",
+    "admittedMajors": {
+      "남서울대학교": "물리치료학과",
+      "배재대학교": "물리치료학과",
+      "호서대학교": "물리치료학과"
+    },
+    "registeredMajor": "물리치료학과",
+    "reasonTags": [],
+    "quote": "배재대와 호서대 보건계열 동시합격 후 수도권 전철 1호선 성환역 통학이 가능해 남서울대학교를 선택했습니다.",
+    "review": "배재대와 호서대 보건계열 동시합격 후 수도권 전철 1호선 성환역 통학이 가능해 남서울대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 3.08"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-14T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-076",
+    "admittedUniversities": [
+      "선문대학교",
+      "백석대학교",
+      "남서울대학교"
+    ],
+    "registeredUniversity": "선문대학교",
+    "admittedSlugs": [
+      "sunmoon",
+      "baekseok",
+      "nsu-kr"
+    ],
+    "registeredSlug": "sunmoon",
+    "admittedMajors": {
+      "선문대학교": "치위생학과",
+      "백석대학교": "치위생학과",
+      "남서울대학교": "치위생학과"
+    },
+    "registeredMajor": "치위생학과",
+    "reasonTags": [],
+    "quote": "백석대와 남서울대 보건계열에 같이 붙었지만 천안아산 KTX역 셔틀과 기숙사 시설이 쾌적해 선문대학교를 선택했습니다.",
+    "review": "백석대와 남서울대 보건계열에 같이 붙었지만 천안아산 KTX역 셔틀과 기숙사 시설이 쾌적해 선문대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 3.12"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-13T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-075",
+    "admittedUniversities": [
+      "호서대학교",
+      "선문대학교",
+      "남서울대학교"
+    ],
+    "registeredUniversity": "호서대학교",
+    "admittedSlugs": [
+      "hoseo",
+      "sunmoon",
+      "nsu-kr"
+    ],
+    "registeredSlug": "hoseo",
+    "admittedMajors": {
+      "호서대학교": "반도체공학과",
+      "선문대학교": "반도체공학과",
+      "남서울대학교": "반도체공학과"
+    },
+    "registeredMajor": "반도체공학과",
+    "reasonTags": [],
+    "quote": "선문대와 남서울대 공대 동시합격 후 아산·천안 삼성디스플레이/반도체 밸리 산학트랙이 잘 운영되는 호서대학교를 선택했습니다.",
+    "review": "선문대와 남서울대 공대 동시합격 후 아산·천안 삼성디스플레이/반도체 밸리 산학트랙이 잘 운영되는 호서대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 3.42"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-12T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-074",
+    "admittedUniversities": [
+      "백석대학교",
+      "호서대학교",
+      "선문대학교"
+    ],
+    "registeredUniversity": "백석대학교",
+    "admittedSlugs": [
+      "baekseok",
+      "hoseo",
+      "sunmoon"
+    ],
+    "registeredSlug": "baekseok",
+    "admittedMajors": {
+      "백석대학교": "물리치료학과",
+      "호서대학교": "물리치료학과",
+      "선문대학교": "물리치료학과"
+    },
+    "registeredMajor": "물리치료학과",
+    "reasonTags": [],
+    "quote": "호서대·선문대 보건계열과 함께 합격했으나 천안역 접근성과 물리치료사 국가고시 합격률이 높은 백석대학교를 선택했습니다.",
+    "review": "호서대·선문대 보건계열과 함께 합격했으나 천안역 접근성과 물리치료사 국가고시 합격률이 높은 백석대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.89"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-073",
+    "admittedUniversities": [
+      "한서대학교",
+      "한국항공대학교",
+      "청주대학교"
+    ],
+    "registeredUniversity": "한서대학교",
+    "admittedSlugs": [
+      "hanseo",
+      "kau",
+      "cju-kr"
+    ],
+    "registeredSlug": "hanseo",
+    "admittedMajors": {
+      "한서대학교": "항공운항학과",
+      "한국항공대학교": "항공운항학과",
+      "청주대학교": "항공운항학과"
+    },
+    "registeredMajor": "항공운항학과",
+    "reasonTags": [],
+    "quote": "청주대 항공운항과 한국항공대 항공교통 동시합격 후 태안 자체 비행장과 훈련기 보유 대수가 압도적인 한서대학교 항공운항학과를 선택했습니다.",
+    "review": "청주대 항공운항과 한국항공대 항공교통 동시합격 후 태안 자체 비행장과 훈련기 보유 대수가 압도적인 한서대학교 항공운항학과를 선택했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 86.4%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-10T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-072",
+    "admittedUniversities": [
+      "경남대학교",
+      "창원대학교",
+      "인제대학교"
+    ],
+    "registeredUniversity": "경남대학교",
+    "admittedSlugs": [
+      "kyungnam",
+      "changwon-u",
+      "inje"
+    ],
+    "registeredSlug": "kyungnam",
+    "admittedMajors": {
+      "경남대학교": "간호학과",
+      "창원대학교": "간호학과",
+      "인제대학교": "간호학과"
+    },
+    "registeredMajor": "간호학과",
+    "reasonTags": [],
+    "quote": "창원대 보건계열과 인제대 보건행정 동시합격 후 창원·마산 지역 대형병원 실습과 통학 편의가 좋은 경남대학교 간호학과에 등록했습니다.",
+    "review": "창원대 보건계열과 인제대 보건행정 동시합격 후 창원·마산 지역 대형병원 실습과 통학 편의가 좋은 경남대학교 간호학과에 등록했습니다.",
+    "specs": {
+      "gpa": "내신 2.64"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-27T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-071",
+    "admittedUniversities": [
+      "동서대학교",
+      "동의대학교",
+      "신라대학교"
+    ],
+    "registeredUniversity": "동서대학교",
+    "admittedSlugs": [
+      "kbu-kr",
+      "deu",
+      "silla-u"
+    ],
+    "registeredSlug": "kbu-kr",
+    "admittedMajors": {
+      "동서대학교": "영화영상·디지털콘텐츠학부",
+      "동의대학교": "영화영상·디지털콘텐츠학부",
+      "신라대학교": "영화영상·디지털콘텐츠학부"
+    },
+    "registeredMajor": "영화영상·디지털콘텐츠학부",
+    "reasonTags": [],
+    "quote": "동의대와 신라대 미디어학과를 함께 붙었지만 부산 센텀캠퍼스 영화·콘텐츠 실무 제작 인프라가 좋아 동서대학교를 선택했습니다.",
+    "review": "동의대와 신라대 미디어학과를 함께 붙었지만 부산 센텀캠퍼스 영화·콘텐츠 실무 제작 인프라가 좋아 동서대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 3.52"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-26T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-070",
+    "admittedUniversities": [
+      "부산외국어대학교",
+      "동아대학교",
+      "경성대학교"
+    ],
+    "registeredUniversity": "부산외국어대학교",
+    "admittedSlugs": [
+      "bufs",
+      "donga",
+      "ks-kr"
+    ],
+    "registeredSlug": "bufs",
+    "admittedMajors": {
+      "부산외국어대학교": "특수외국어학부(베트남어·아랍어)",
+      "동아대학교": "특수외국어학부(베트남어·아랍어)",
+      "경성대학교": "특수외국어학부(베트남어·아랍어)"
+    },
+    "registeredMajor": "특수외국어학부(베트남어·아랍어)",
+    "reasonTags": [],
+    "quote": "동아대 국제무역과 경성대 영어영문 동시합격 후 정부 지정 특수외국어 전문교육기관 해외파견 지원이 잘 되어 있는 부산외국어대학교에 입학했습니다.",
+    "review": "동아대 국제무역과 경성대 영어영문 동시합격 후 정부 지정 특수외국어 전문교육기관 해외파견 지원이 잘 되어 있는 부산외국어대학교에 입학했습니다.",
+    "specs": {
+      "gpa": "내신 3.35",
+      "scholarship": "특수외국어 국고 장학"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-25T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-069",
+    "admittedUniversities": [
+      "한남대학교",
+      "대전대학교",
+      "목원대학교"
+    ],
+    "registeredUniversity": "한남대학교",
+    "admittedSlugs": [
+      "hannam",
+      "dju",
+      "mokwon"
+    ],
+    "registeredSlug": "hannam",
+    "admittedMajors": {
+      "한남대학교": "국어교육과",
+      "대전대학교": "국어교육과",
+      "목원대학교": "국어교육과"
+    },
+    "registeredMajor": "국어교육과",
+    "reasonTags": [],
+    "quote": "대전대와 목원대 사범대에 동시 합격했으나 대전권 사립 사범대 중 임용 지원반과 전통이 탄탄한 한남대학교 국어교육과를 선택했습니다.",
+    "review": "대전대와 목원대 사범대에 동시 합격했으나 대전권 사립 사범대 중 임용 지원반과 전통이 탄탄한 한남대학교 국어교육과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.86"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-24T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-068",
+    "admittedUniversities": [
+      "대구대학교",
+      "계명대학교",
+      "영남대학교"
+    ],
+    "registeredUniversity": "대구대학교",
+    "admittedSlugs": [
+      "daegu-u",
+      "kmu",
+      "yu"
+    ],
+    "registeredSlug": "daegu-u",
+    "admittedMajors": {
+      "대구대학교": "특수교육과",
+      "계명대학교": "특수교육과",
+      "영남대학교": "특수교육과"
+    },
+    "registeredMajor": "특수교육과",
+    "reasonTags": [],
+    "quote": "계명대 교육학과와 영남대 유아교육과에도 합격했지만 특수교사 임용 합격자 전국 최다 배출 실적을 보고 대구대학교 특수교육과를 선택했습니다.",
+    "review": "계명대 교육학과와 영남대 유아교육과에도 합격했지만 특수교사 임용 합격자 전국 최다 배출 실적을 보고 대구대학교 특수교육과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.72"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-23T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-067",
+    "admittedUniversities": [
+      "대구가톨릭대학교",
+      "영남대학교",
+      "계명대학교"
+    ],
+    "registeredUniversity": "대구가톨릭대학교",
+    "admittedSlugs": [
+      "cu-kr",
+      "yu",
+      "kmu"
+    ],
+    "registeredSlug": "cu-kr",
+    "admittedMajors": {
+      "대구가톨릭대학교": "약학과",
+      "영남대학교": "약학과",
+      "계명대학교": "약학과"
+    },
+    "registeredMajor": "약학과",
+    "reasonTags": [],
+    "quote": "영남대 약학과 예비와 계명대 약학과를 함께 합격했으나 대구 지역 약사 동문 네트워크와 장학 조건이 좋아 대구가톨릭대학교 약학과에 등록했습니다.",
+    "review": "영남대 약학과 예비와 계명대 약학과를 함께 합격했으나 대구 지역 약사 동문 네트워크와 장학 조건이 좋아 대구가톨릭대학교 약학과에 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.41"
+    },
+    "admissionType": "수시(지역인재)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-22T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-066",
+    "admittedUniversities": [
+      "대구한의대학교",
+      "대전대학교",
+      "원광대학교"
+    ],
+    "registeredUniversity": "대구한의대학교",
+    "admittedSlugs": [
+      "dhu-kr",
+      "dju",
+      "wku"
+    ],
+    "registeredSlug": "dhu-kr",
+    "admittedMajors": {
+      "대구한의대학교": "한의예과",
+      "대전대학교": "한의예과",
+      "원광대학교": "한의예과"
+    },
+    "registeredMajor": "한의예과",
+    "reasonTags": [],
+    "quote": "대전대 한의예과와 원광대 한의예과에 동시 합격했으나 한방병원 실습 규모와 대구·경북 본가 접근성이 좋아 대구한의대학교 한의예과를 선택했습니다.",
+    "review": "대전대 한의예과와 원광대 한의예과에 동시 합격했으나 한방병원 실습 규모와 대구·경북 본가 접근성이 좋아 대구한의대학교 한의예과를 선택했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 96.3%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-21T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-065",
+    "admittedUniversities": [
+      "차의과학대학교",
+      "단국대학교",
+      "가천대학교"
+    ],
+    "registeredUniversity": "차의과학대학교",
+    "admittedSlugs": [
+      "cha",
+      "dankook",
+      "gachon"
+    ],
+    "registeredSlug": "cha",
+    "admittedMajors": {
+      "차의과학대학교": "약학과",
+      "단국대학교": "약학과",
+      "가천대학교": "약학과"
+    },
+    "registeredMajor": "약학과",
+    "reasonTags": [],
+    "quote": "가천대 약학과와 단국대 바이오계열을 함께 붙었습니다. 분당차병원·차바이오그룹 연구 인프라와 제약산업 연계가 탄탄해 차의과학대학교 약학과를 선택했습니다.",
+    "review": "가천대 약학과와 단국대 바이오계열을 함께 붙었습니다. 분당차병원·차바이오그룹 연구 인프라와 제약산업 연계가 탄탄해 차의과학대학교 약학과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.35"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-20T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-064",
+    "admittedUniversities": [
+      "고신대학교",
+      "부산대학교",
+      "동아대학교"
+    ],
+    "registeredUniversity": "고신대학교",
+    "admittedSlugs": [
+      "kosin",
+      "pnu",
+      "donga"
+    ],
+    "registeredSlug": "kosin",
+    "admittedMajors": {
+      "고신대학교": "의예과",
+      "부산대학교": "의예과",
+      "동아대학교": "의예과"
+    },
+    "registeredMajor": "의예과",
+    "reasonTags": [],
+    "quote": "부산대 공대와 동아대 의예과 예비권에서 고민하다가 고신대복음병원 자대 수련과 부산 지역인재 장학을 보고 고신대학교 의예과에 최종 등록했습니다.",
+    "review": "부산대 공대와 동아대 의예과 예비권에서 고민하다가 고신대복음병원 자대 수련과 부산 지역인재 장학을 보고 고신대학교 의예과에 최종 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.29",
+      "testScore": "수능 최저 3합 4 충족"
+    },
+    "admissionType": "수시(지역인재)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-19T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-063",
+    "admittedUniversities": [
+      "을지대학교",
+      "가천대학교",
+      "차의과학대학교"
+    ],
+    "registeredUniversity": "을지대학교",
+    "admittedSlugs": [
+      "eulji",
+      "gachon",
+      "cha"
+    ],
+    "registeredSlug": "eulji",
+    "admittedMajors": {
+      "을지대학교": "간호학과(성남)",
+      "가천대학교": "간호학과(성남)",
+      "차의과학대학교": "간호학과(성남)"
+    },
+    "registeredMajor": "간호학과(성남)",
+    "reasonTags": [],
+    "quote": "가천대 간호학과와 차의과학대 간호학과 동시합격 후 노원·의정부·대전 을지대병원 자대병원 취업 연계가 확실한 을지대학교 간호학과를 선택했습니다.",
+    "review": "가천대 간호학과와 차의과학대 간호학과 동시합격 후 노원·의정부·대전 을지대병원 자대병원 취업 연계가 확실한 을지대학교 간호학과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.98"
+    },
+    "admissionType": "수시(교과우수자)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-18T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-062",
+    "admittedUniversities": [
+      "울산대학교",
+      "서울대학교",
+      "연세대학교(서울캠)",
+      "성균관대학교"
+    ],
+    "registeredUniversity": "울산대학교",
+    "admittedSlugs": [
+      "ulsan-med",
+      "snu",
+      "yonsei",
+      "skku"
+    ],
+    "registeredSlug": "ulsan-med",
+    "admittedMajors": {
+      "울산대학교": "의예과",
+      "서울대학교": "의예과",
+      "연세대학교(서울캠)": "의예과",
+      "성균관대학교": "의예과"
+    },
+    "registeredMajor": "의예과",
+    "reasonTags": [],
+    "quote": "서울대 공대와 성균관대 의예과·연세대 자연계열에 동시 합격했습니다. 서울아산병원 임상 수련 인프라와 파격적인 장학 혜택 때문에 울산대학교 의예과로 최종 등록했습니다.",
+    "review": "서울대 공대와 성균관대 의예과·연세대 자연계열에 동시 합격했습니다. 서울아산병원 임상 수련 인프라와 파격적인 장학 혜택 때문에 울산대학교 의예과로 최종 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.04",
+      "testScore": "수능 백분위 99.6%",
+      "scholarship": "울산대 의대 전액장학"
+    },
+    "admissionType": "수시(학생부종합)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-17T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-061",
+    "admittedUniversities": [
+      "한경국립대학교",
+      "수원대학교",
+      "대진대학교"
+    ],
+    "registeredUniversity": "한경국립대학교",
+    "admittedSlugs": [
+      "hknu",
+      "suwon-u",
+      "daejin"
+    ],
+    "registeredSlug": "hknu",
+    "admittedMajors": {
+      "한경국립대학교": "전기전자제어공학과",
+      "수원대학교": "전기전자제어공학과",
+      "대진대학교": "전기전자제어공학과"
+    },
+    "registeredMajor": "전기전자제어공학과",
+    "reasonTags": [],
+    "quote": "수원대와 대진대 공대를 함께 합격했으나 경기권 국립대 등록금(학기당 200만 원대)과 평택·안성 반도체 기업 취업 여건을 보고 한경국립대학교를 선택했습니다.",
+    "review": "수원대와 대진대 공대를 함께 합격했으나 경기권 국립대 등록금(학기당 200만 원대)과 평택·안성 반도체 기업 취업 여건을 보고 한경국립대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 3.18"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-16T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-060",
+    "admittedUniversities": [
+      "국립한국교통대학교",
+      "충북대학교",
+      "한밭대학교"
+    ],
+    "registeredUniversity": "국립한국교통대학교",
+    "admittedSlugs": [
+      "ut-kr",
+      "cbnu",
+      "hanbat"
+    ],
+    "registeredSlug": "ut-kr",
+    "admittedMajors": {
+      "국립한국교통대학교": "철도운전시스템공학과",
+      "충북대학교": "철도운전시스템공학과",
+      "한밭대학교": "철도운전시스템공학과"
+    },
+    "registeredMajor": "철도운전시스템공학과",
+    "reasonTags": [],
+    "quote": "충북대 공대와 한밭대 공대도 합격했지만 코레일·서울교통공사 기관사 및 철도공기업 취업 특화 학과인 국립한국교통대 철도대학을 선택했습니다.",
+    "review": "충북대 공대와 한밭대 공대도 합격했지만 코레일·서울교통공사 기관사 및 철도공기업 취업 특화 학과인 국립한국교통대 철도대학을 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.31"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-15T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-059",
+    "admittedUniversities": [
+      "국립목포대학교",
+      "조선대학교",
+      "원광대학교"
+    ],
+    "registeredUniversity": "국립목포대학교",
+    "admittedSlugs": [
+      "mokpo-u",
+      "chosun",
+      "wku"
+    ],
+    "registeredSlug": "mokpo-u",
+    "admittedMajors": {
+      "국립목포대학교": "약학과",
+      "조선대학교": "약학과",
+      "원광대학교": "약학과"
+    },
+    "registeredMajor": "약학과",
+    "reasonTags": [],
+    "quote": "조선대 약학과와 원광대 약학과에 동시 합격했으나 국립대 학비와 소수정예 약대 장학 지원이 좋아 국립목포대학교 약학과를 선택했습니다.",
+    "review": "조선대 약학과와 원광대 약학과에 동시 합격했으나 국립대 학비와 소수정예 약대 장학 지원이 좋아 국립목포대학교 약학과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.44",
+      "testScore": "수능 최저 충족"
+    },
+    "admissionType": "수시(지역인재)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-14T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-058",
+    "admittedUniversities": [
+      "국립순천대학교",
+      "전남대학교",
+      "조선대학교"
+    ],
+    "registeredUniversity": "국립순천대학교",
+    "admittedSlugs": [
+      "scnu-kr",
+      "jnu",
+      "chosun"
+    ],
+    "registeredSlug": "scnu-kr",
+    "admittedMajors": {
+      "국립순천대학교": "약학과",
+      "전남대학교": "약학과",
+      "조선대학교": "약학과"
+    },
+    "registeredMajor": "약학과",
+    "reasonTags": [],
+    "quote": "전남대 자연계열과 조선대 약학과 추합을 함께 받았습니다. 국립대 등록금과 전남 동부권 통학 편의를 고려해 국립순천대학교 약학과에 최종 등록했습니다.",
+    "review": "전남대 자연계열과 조선대 약학과 추합을 함께 받았습니다. 국립대 등록금과 전남 동부권 통학 편의를 고려해 국립순천대학교 약학과에 최종 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.38",
+      "testScore": "수능 최저 3합 6 충족"
+    },
+    "admissionType": "수시(지역인재)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-13T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-057",
+    "admittedUniversities": [
+      "국립안동대학교",
+      "대구대학교",
+      "대구가톨릭대학교"
+    ],
+    "registeredUniversity": "국립안동대학교",
+    "admittedSlugs": [
+      "andong-u",
+      "daegu-u",
+      "cu-kr"
+    ],
+    "registeredSlug": "andong-u",
+    "admittedMajors": {
+      "국립안동대학교": "백신생명공학과",
+      "대구대학교": "백신생명공학과",
+      "대구가톨릭대학교": "백신생명공학과"
+    },
+    "registeredMajor": "백신생명공학과",
+    "reasonTags": [],
+    "quote": "대구대와 대구가톨릭대 생명공학과에 동시 합격했지만 안동 바이오백신 클러스터(SK바이오사이언스) 산학 연계와 국립대 학비 혜택 덕분에 국립안동대학교를 선택했습니다.",
+    "review": "대구대와 대구가톨릭대 생명공학과에 동시 합격했지만 안동 바이오백신 클러스터(SK바이오사이언스) 산학 연계와 국립대 학비 혜택 덕분에 국립안동대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 3.45",
+      "scholarship": "글로컬대학 전액 장학"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-12T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-056",
+    "admittedUniversities": [
+      "창원대학교",
+      "경상국립대학교",
+      "경남대학교"
+    ],
+    "registeredUniversity": "창원대학교",
+    "admittedSlugs": [
+      "changwon-u",
+      "gnu",
+      "kyungnam"
+    ],
+    "registeredSlug": "changwon-u",
+    "admittedMajors": {
+      "창원대학교": "메카트로닉스융합부품공학과",
+      "경상국립대학교": "메카트로닉스융합부품공학과",
+      "경남대학교": "메카트로닉스융합부품공학과"
+    },
+    "registeredMajor": "메카트로닉스융합부품공학과",
+    "reasonTags": [],
+    "quote": "경상국립대 공대와 경남대 기계공학과 동시합격 후 창원 방산·원전 대기업(한화에어로·두산에너빌리티) 취업 연계가 가장 강한 국립창원대학교를 선택했습니다.",
+    "review": "경상국립대 공대와 경남대 기계공학과 동시합격 후 창원 방산·원전 대기업(한화에어로·두산에너빌리티) 취업 연계가 가장 강한 국립창원대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.94",
+      "scholarship": "글로컬대학30 장학"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-055",
+    "admittedUniversities": [
+      "공주대학교",
+      "충북대학교",
+      "충남대학교"
+    ],
+    "registeredUniversity": "공주대학교",
+    "admittedSlugs": [
+      "kongju",
+      "cbnu",
+      "cnu-daejeon"
+    ],
+    "registeredSlug": "kongju",
+    "admittedMajors": {
+      "공주대학교": "수학교육과",
+      "충북대학교": "수학교육과",
+      "충남대학교": "수학교육과"
+    },
+    "registeredMajor": "수학교육과",
+    "reasonTags": [],
+    "quote": "충북대 사범대와 충남대 자연과학대에 붙었지만 중등교원 임용고시 합격자 수가 전국 최상위권인 국립공주대 사범대학 수학교육과를 선택했습니다.",
+    "review": "충북대 사범대와 충남대 자연과학대에 붙었지만 중등교원 임용고시 합격자 수가 전국 최상위권인 국립공주대 사범대학 수학교육과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.12"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-10T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-054",
+    "admittedUniversities": [
+      "한밭대학교",
+      "충북대학교",
+      "청주대학교"
+    ],
+    "registeredUniversity": "한밭대학교",
+    "admittedSlugs": [
+      "hanbat",
+      "cbnu",
+      "cju-kr"
+    ],
+    "registeredSlug": "hanbat",
+    "admittedMajors": {
+      "한밭대학교": "컴퓨터공학과",
+      "충북대학교": "컴퓨터공학과",
+      "청주대학교": "컴퓨터공학과"
+    },
+    "registeredMajor": "컴퓨터공학과",
+    "reasonTags": [],
+    "quote": "청주대 SW와 충북대 자연계열 중 고민하다가 대전 본가 통학이 가능하고 공대 실무 중심인 한밭대 컴공으로 결정했습니다.",
+    "review": "청주대 SW와 충북대 자연계열 중 고민하다가 대전 본가 통학이 가능하고 공대 실무 중심인 한밭대 컴공으로 결정했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 78.4%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-27T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-053",
+    "admittedUniversities": [
+      "한밭대학교",
+      "한남대학교",
+      "배재대학교"
+    ],
+    "registeredUniversity": "한밭대학교",
+    "admittedSlugs": [
+      "hanbat",
+      "hannam",
+      "pcu-kr"
+    ],
+    "registeredSlug": "hanbat",
+    "admittedMajors": {
+      "한밭대학교": "기계공학과",
+      "한남대학교": "기계공학과",
+      "배재대학교": "기계공학과"
+    },
+    "registeredMajor": "기계공학과",
+    "reasonTags": [],
+    "quote": "한남대 공대와 배재대 공대를 동시 합격했습니다. 대전 유일의 공학 특화 국립대라 등록금 부담이 적고 대덕특구 산학연계가 강해 한밭대학교를 선택했습니다.",
+    "review": "한남대 공대와 배재대 공대를 동시 합격했습니다. 대전 유일의 공학 특화 국립대라 등록금 부담이 적고 대덕특구 산학연계가 강해 한밭대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 3.05"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-26T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-052",
+    "admittedUniversities": [
+      "금오공과대학교",
+      "경북대학교",
+      "대구대학교"
+    ],
+    "registeredUniversity": "금오공과대학교",
+    "admittedSlugs": [
+      "kumoh",
+      "knu",
+      "daegu-u"
+    ],
+    "registeredSlug": "kumoh",
+    "admittedMajors": {
+      "금오공과대학교": "전자공학부",
+      "경북대학교": "전자공학부",
+      "대구대학교": "전자공학부"
+    },
+    "registeredMajor": "전자공학부",
+    "reasonTags": [],
+    "quote": "경북대 상주캠 및 대구대 공대와 비교하다가 전자·반도체 실습 커리큘럼이 빡세고 취업이 잘 되는 금오공대 전자공학부에 등록했습니다.",
+    "review": "경북대 상주캠 및 대구대 공대와 비교하다가 전자·반도체 실습 커리큘럼이 빡세고 취업이 잘 되는 금오공대 전자공학부에 등록했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 79.6%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-25T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-051",
+    "admittedUniversities": [
+      "금오공과대학교",
+      "영남대학교",
+      "계명대학교"
+    ],
+    "registeredUniversity": "금오공과대학교",
+    "admittedSlugs": [
+      "kumoh",
+      "yu",
+      "kmu"
+    ],
+    "registeredSlug": "kumoh",
+    "admittedMajors": {
+      "금오공과대학교": "기계공학과",
+      "영남대학교": "기계공학과",
+      "계명대학교": "기계공학과"
+    },
+    "registeredMajor": "기계공학과",
+    "reasonTags": [],
+    "quote": "영남대 기계공학부와 계명대 기계공학과에 동시 합격했으나, 구미국가산단 대기업 취업률과 저렴한 국립대 학비 덕분에 금오공과대학교를 선택했습니다.",
+    "review": "영남대 기계공학부와 계명대 기계공학과에 동시 합격했으나, 구미국가산단 대기업 취업률과 저렴한 국립대 학비 덕분에 금오공과대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.84",
+      "scholarship": "국립대 등록금·구미산단 장학"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-24T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-050",
+    "admittedUniversities": [
+      "한국외대 글로벌캠퍼스",
+      "아주대학교",
+      "단국대학교"
+    ],
+    "registeredUniversity": "한국외대 글로벌캠퍼스",
+    "admittedSlugs": [
+      "khu-global",
+      "ajou",
+      "dankook"
+    ],
+    "registeredSlug": "khu-global",
+    "admittedMajors": {
+      "한국외대 글로벌캠퍼스": "AI데이터융합학부",
+      "아주대학교": "AI데이터융합학부",
+      "단국대학교": "AI데이터융합학부"
+    },
+    "registeredMajor": "AI데이터융합학부",
+    "reasonTags": [],
+    "quote": "아주대 소프트웨어와 단국대 컴공 동시합격 상태에서 서울캠 이중전공 제도와 외국어+AI 융합 커리큘럼이 좋아 한국외대 글로벌캠퍼스를 선택했습니다.",
+    "review": "아주대 소프트웨어와 단국대 컴공 동시합격 상태에서 서울캠 이중전공 제도와 외국어+AI 융합 커리큘럼이 좋아 한국외대 글로벌캠퍼스를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.24"
+    },
+    "admissionType": "수시(학생부종합)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-23T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-049",
+    "admittedUniversities": [
+      "건국대학교 글로컬캠퍼스",
+      "충북대학교",
+      "건양대학교"
+    ],
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
+    "admittedSlugs": [
+      "konkuk-glocal",
+      "cbnu",
+      "konyang"
+    ],
+    "registeredSlug": "konkuk-glocal",
+    "admittedMajors": {
+      "건국대학교 글로컬캠퍼스": "의예과",
+      "충북대학교": "의예과",
+      "건양대학교": "의예과"
+    },
+    "registeredMajor": "의예과",
+    "reasonTags": [],
+    "quote": "충북대 의예과와 건양대 의예과를 함께 붙었지만 본과 이후 서울 건국대병원 실습 및 수련 메리트가 확실해 건국대 글로컬캠퍼스 의예과를 선택했습니다.",
+    "review": "충북대 의예과와 건양대 의예과를 함께 붙었지만 본과 이후 서울 건국대병원 실습 및 수련 메리트가 확실해 건국대 글로컬캠퍼스 의예과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.18",
+      "testScore": "수능 최저 충족"
+    },
+    "admissionType": "수시(학생부종합)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-22T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-048",
+    "admittedUniversities": [
+      "동국대학교 WISE캠퍼스",
+      "대구한의대학교",
+      "대전대학교"
+    ],
+    "registeredUniversity": "동국대학교 WISE캠퍼스",
+    "admittedSlugs": [
+      "dongguk-wise",
+      "dhu-kr",
+      "dju"
+    ],
+    "registeredSlug": "dongguk-wise",
+    "admittedMajors": {
+      "동국대학교 WISE캠퍼스": "한의예과",
+      "대구한의대학교": "한의예과",
+      "대전대학교": "한의예과"
+    },
+    "registeredMajor": "한의예과",
+    "reasonTags": [],
+    "quote": "대구한의대 한의예과와 대전대 한의예과를 동시 합격했습니다. 일산 동국대 한방병원 실습 연계와 커리큘럼을 보고 동국대 WISE캠퍼스 한의예과를 선택했습니다.",
+    "review": "대구한의대 한의예과와 대전대 한의예과를 동시 합격했습니다. 일산 동국대 한방병원 실습 연계와 커리큘럼을 보고 동국대 WISE캠퍼스 한의예과를 선택했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 96.5%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-21T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-047",
+    "admittedUniversities": [
+      "고려대학교 세종캠퍼스",
+      "충남대학교",
+      "한밭대학교"
+    ],
+    "registeredUniversity": "고려대학교 세종캠퍼스",
+    "admittedSlugs": [
+      "korea-sejong",
+      "cnu-daejeon",
+      "hanbat"
+    ],
+    "registeredSlug": "korea-sejong",
+    "admittedMajors": {
+      "고려대학교 세종캠퍼스": "지능형반도체공학과",
+      "충남대학교": "지능형반도체공학과",
+      "한밭대학교": "지능형반도체공학과"
+    },
+    "registeredMajor": "지능형반도체공학과",
+    "reasonTags": [],
+    "quote": "충남대 전자공학과 추합 대기 중 한밭대와 비교하다가 반도체 첨단학과 정부 지원이 집중된 고려대 세종캠퍼스로 등록했습니다.",
+    "review": "충남대 전자공학과 추합 대기 중 한밭대와 비교하다가 반도체 첨단학과 정부 지원이 집중된 고려대 세종캠퍼스로 등록했습니다.",
+    "specs": {
+      "gpa": "내신 2.62"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-20T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-046",
+    "admittedUniversities": [
+      "고려대학교 세종캠퍼스",
+      "충남대학교",
+      "단국대학교"
+    ],
+    "registeredUniversity": "고려대학교 세종캠퍼스",
+    "admittedSlugs": [
+      "korea-sejong",
+      "cnu-daejeon",
+      "dankook"
+    ],
+    "registeredSlug": "korea-sejong",
+    "admittedMajors": {
+      "고려대학교 세종캠퍼스": "약학과",
+      "충남대학교": "약학과",
+      "단국대학교": "약학과"
+    },
+    "registeredMajor": "약학과",
+    "reasonTags": [],
+    "quote": "충남대 약학과와 단국대 약학과에 동시 합격했으나 본교와 동일한 학위·장학 체계와 세종시 정주여건을 고려해 고려대 세종캠퍼스 약학과로 결정했습니다.",
+    "review": "충남대 약학과와 단국대 약학과에 동시 합격했으나 본교와 동일한 학위·장학 체계와 세종시 정주여건을 고려해 고려대 세종캠퍼스 약학과로 결정했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 96.2%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-19T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-045",
+    "admittedUniversities": [
+      "연세대학교 미래캠퍼스",
+      "을지대학교",
+      "가천대학교"
+    ],
+    "registeredUniversity": "연세대학교 미래캠퍼스",
+    "admittedSlugs": [
+      "yonsei-mirae",
+      "eulji",
+      "gachon"
+    ],
+    "registeredSlug": "yonsei-mirae",
+    "admittedMajors": {
+      "연세대학교 미래캠퍼스": "방사선학과",
+      "을지대학교": "방사선학과",
+      "가천대학교": "방사선학과"
+    },
+    "registeredMajor": "방사선학과",
+    "reasonTags": [],
+    "quote": "을지대 방사선학과와 가천대 보건계열 동시합격 후 세브란스 병원 실습 연계가 강점인 연세대 미래캠 보건과학대학에 등록했습니다.",
+    "review": "을지대 방사선학과와 가천대 보건계열 동시합격 후 세브란스 병원 실습 연계가 강점인 연세대 미래캠 보건과학대학에 등록했습니다.",
+    "specs": {
+      "gpa": "내신 2.41"
+    },
+    "admissionType": "수시(교과우수자)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-18T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-044",
+    "admittedUniversities": [
+      "연세대학교 미래캠퍼스",
+      "한림대학교",
+      "순천향대학교",
+      "서울대학교"
+    ],
+    "registeredUniversity": "연세대학교 미래캠퍼스",
+    "admittedSlugs": [
+      "yonsei-mirae",
+      "hallym",
+      "sch",
+      "snu"
+    ],
+    "registeredSlug": "yonsei-mirae",
+    "admittedMajors": {
+      "연세대학교 미래캠퍼스": "의예과",
+      "한림대학교": "의예과",
+      "순천향대학교": "의예과",
+      "서울대학교": "의예과"
+    },
+    "registeredMajor": "의예과",
+    "reasonTags": [],
+    "quote": "한림대 의예과, 순천향대 의예과, 서울대 생명과학부를 동시 합격했습니다. 원주세브란스기독병원 수련과 연세 의료원 네트워크를 고려해 연세대 미래캠퍼스 의예과를 선택했습니다.",
+    "review": "한림대 의예과, 순천향대 의예과, 서울대 생명과학부를 동시 합격했습니다. 원주세브란스기독병원 수련과 연세 의료원 네트워크를 고려해 연세대 미래캠퍼스 의예과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.12",
+      "testScore": "수능 최저 3합 4 충족"
+    },
+    "admissionType": "수시(학생부종합)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-17T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-043",
+    "admittedUniversities": [
+      "한양대학교 ERICA",
+      "가천대학교",
+      "아주대학교"
+    ],
+    "registeredUniversity": "한양대학교 ERICA",
+    "admittedSlugs": [
+      "hanyang-erica",
+      "gachon",
+      "ajou"
+    ],
+    "registeredSlug": "hanyang-erica",
+    "admittedMajors": {
+      "한양대학교 ERICA": "약학과",
+      "가천대학교": "약학과",
+      "아주대학교": "약학과"
+    },
+    "registeredMajor": "약학과",
+    "reasonTags": [],
+    "quote": "가천대 약학과와 아주대 약학과를 함께 합격했으나 신설·확장된 연구동과 수도권 통학 여건이 좋아 한양대 ERICA 약학과에 최종 등록했습니다.",
+    "review": "가천대 약학과와 아주대 약학과를 함께 합격했으나 신설·확장된 연구동과 수도권 통학 여건이 좋아 한양대 ERICA 약학과에 최종 등록했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 96.8%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-16T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-042",
+    "admittedUniversities": [
+      "한양대학교 ERICA",
+      "아주대학교",
+      "인하대학교",
+      "서울과학기술대학교"
+    ],
+    "registeredUniversity": "한양대학교 ERICA",
+    "admittedSlugs": [
+      "hanyang-erica",
+      "ajou",
+      "inha",
+      "seoultech"
+    ],
+    "registeredSlug": "hanyang-erica",
+    "admittedMajors": {
+      "한양대학교 ERICA": "로봇공학과",
+      "아주대학교": "로봇공학과",
+      "인하대학교": "로봇공학과",
+      "서울과학기술대학교": "로봇공학과"
+    },
+    "registeredMajor": "로봇공학과",
+    "reasonTags": [],
+    "quote": "아주대 기계공학과, 인하대 전자공학과, 서울과기대 기계공학과에 동시 합격했지만 안산 캠퍼스 혁신파크 산학협력(카카오 데이터센터 등)과 레인보우 장학 혜택 덕분에 한양대 ERICA 로봇공학과를 선택했습니다.",
+    "review": "아주대 기계공학과, 인하대 전자공학과, 서울과기대 기계공학과에 동시 합격했지만 안산 캠퍼스 혁신파크 산학협력(카카오 데이터센터 등)과 레인보우 장학 혜택 덕분에 한양대 ERICA 로봇공학과를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.96",
+      "scholarship": "레인보우학과 장학금"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-15T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-041",
+    "admittedUniversities": [
+      "진주교육대학교",
+      "경상국립대학교",
+      "부산대학교"
+    ],
+    "registeredUniversity": "진주교육대학교",
+    "admittedSlugs": [
+      "cue-jj",
+      "gnu",
+      "pnu"
+    ],
+    "registeredSlug": "cue-jj",
+    "admittedMajors": {
+      "진주교육대학교": "초등교육과",
+      "경상국립대학교": "초등교육과",
+      "부산대학교": "초등교육과"
+    },
+    "registeredMajor": "초등교육과",
+    "reasonTags": [],
+    "quote": "경상국립대 사범대와 부산대 인문계열에 붙었지만 경남 지역 초등교사 임용을 목표로 진주교육대학교를 선택했습니다.",
+    "review": "경상국립대 사범대와 부산대 인문계열에 붙었지만 경남 지역 초등교사 임용을 목표로 진주교육대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.95"
+    },
+    "admissionType": "수시(21세기형교직적성)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-14T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-040",
+    "admittedUniversities": [
+      "공주교육대학교",
+      "충남대학교",
+      "공주대학교"
+    ],
+    "registeredUniversity": "공주교육대학교",
+    "admittedSlugs": [
+      "gongju-nue",
+      "cnu-daejeon",
+      "kongju"
+    ],
+    "registeredSlug": "gongju-nue",
+    "admittedMajors": {
+      "공주교육대학교": "초등교육과",
+      "충남대학교": "초등교육과",
+      "공주대학교": "초등교육과"
+    },
+    "registeredMajor": "초등교육과",
+    "reasonTags": [],
+    "quote": "충남대 사범대와 공주대 국어교육과 동시합격 후 충남·대전·세종 초등임용 네트워크가 강한 공주교육대학교에 등록했습니다.",
+    "review": "충남대 사범대와 공주대 국어교육과 동시합격 후 충남·대전·세종 초등임용 네트워크가 강한 공주교육대학교에 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.91"
+    },
+    "admissionType": "수시(교직적성인재)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-13T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-039",
+    "admittedUniversities": [
+      "춘천교육대학교",
+      "강원대학교",
+      "인천대학교"
+    ],
+    "registeredUniversity": "춘천교육대학교",
+    "admittedSlugs": [
+      "cnue-cc",
+      "kangwon",
+      "inu"
+    ],
+    "registeredSlug": "cnue-cc",
+    "admittedMajors": {
+      "춘천교육대학교": "초등교육과",
+      "강원대학교": "초등교육과",
+      "인천대학교": "초등교육과"
+    },
+    "registeredMajor": "초등교육과",
+    "reasonTags": [],
+    "quote": "강원대 사범대와 인천대 국어교육과를 같이 합격했으나 수도권 접근성도 괜찮고 임용 티오가 안정적인 춘천교육대학교를 선택했습니다.",
+    "review": "강원대 사범대와 인천대 국어교육과를 같이 합격했으나 수도권 접근성도 괜찮고 임용 티오가 안정적인 춘천교육대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.04"
+    },
+    "admissionType": "수시(교직적성인재)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-12T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-038",
+    "admittedUniversities": [
+      "광주교육대학교",
+      "전남대학교",
+      "전북대학교"
+    ],
+    "registeredUniversity": "광주교육대학교",
+    "admittedSlugs": [
+      "gnue-gj",
+      "jnu",
+      "jbnu"
+    ],
+    "registeredSlug": "gnue-gj",
+    "admittedMajors": {
+      "광주교육대학교": "초등교육과",
+      "전남대학교": "초등교육과",
+      "전북대학교": "초등교육과"
+    },
+    "registeredMajor": "초등교육과",
+    "reasonTags": [],
+    "quote": "전남대 영어교육과와 전북대 사범대 동시합격 후 광주 본가 통학과 초등 임용 준비를 위해 광주교육대학교에 입학했습니다.",
+    "review": "전남대 영어교육과와 전북대 사범대 동시합격 후 광주 본가 통학과 초등 임용 준비를 위해 광주교육대학교에 입학했습니다.",
+    "specs": {
+      "gpa": "내신 1.88"
+    },
+    "admissionType": "수시(교직적성)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-037",
+    "admittedUniversities": [
+      "부산교육대학교",
+      "부산대학교",
+      "서울시립대학교"
+    ],
+    "registeredUniversity": "부산교육대학교",
+    "admittedSlugs": [
+      "bnue",
+      "pnu",
+      "uos"
+    ],
+    "registeredSlug": "bnue",
+    "admittedMajors": {
+      "부산교육대학교": "초등교육과",
+      "부산대학교": "초등교육과",
+      "서울시립대학교": "초등교육과"
+    },
+    "registeredMajor": "초등교육과",
+    "reasonTags": [],
+    "quote": "부산대 경영학과와 서울시립대 인문계열에도 붙었지만 부산 지역에서 안정적으로 교직 생활을 하고 싶어 부산교육대학교를 선택했습니다.",
+    "review": "부산대 경영학과와 서울시립대 인문계열에도 붙었지만 부산 지역에서 안정적으로 교직 생활을 하고 싶어 부산교육대학교를 선택했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 89.4%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-10T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-036",
+    "admittedUniversities": [
+      "청주교육대학교",
+      "충북대학교",
+      "충남대학교"
+    ],
+    "registeredUniversity": "청주교육대학교",
+    "admittedSlugs": [
+      "cje",
+      "cbnu",
+      "cnu-daejeon"
+    ],
+    "registeredSlug": "cje",
+    "admittedMajors": {
+      "청주교육대학교": "초등교육과",
+      "충북대학교": "초등교육과",
+      "충남대학교": "초등교육과"
+    },
+    "registeredMajor": "초등교육과",
+    "reasonTags": [],
+    "quote": "충북대 수학교육과와 충남대 교육학과를 같이 붙었으나 충북·세종권 초등임용 합격률이 꾸준한 청주교육대학교를 선택했습니다.",
+    "review": "충북대 수학교육과와 충남대 교육학과를 같이 붙었으나 충북·세종권 초등임용 합격률이 꾸준한 청주교육대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.86"
+    },
+    "admissionType": "수시(배움나눔인재)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-27T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-035",
+    "admittedUniversities": [
+      "전주교육대학교",
+      "전북대학교",
+      "전남대학교"
+    ],
+    "registeredUniversity": "전주교육대학교",
+    "admittedSlugs": [
+      "jnue",
+      "jbnu",
+      "jnu"
+    ],
+    "registeredSlug": "jnue",
+    "admittedMajors": {
+      "전주교육대학교": "초등교육과",
+      "전북대학교": "초등교육과",
+      "전남대학교": "초등교육과"
+    },
+    "registeredMajor": "초등교육과",
+    "reasonTags": [],
+    "quote": "전북대 국어교육과와 전남대 사범대도 붙었지만 초등교사가 오랜 목표여서 전주교육대학교로 최종 등록했습니다.",
+    "review": "전북대 국어교육과와 전남대 사범대도 붙었지만 초등교사가 오랜 목표여서 전주교육대학교로 최종 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.92"
+    },
+    "admissionType": "수시(교직적성우수자)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-26T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-034",
+    "admittedUniversities": [
+      "대구교육대학교",
+      "부산대학교",
+      "부산교육대학교"
+    ],
+    "registeredUniversity": "대구교육대학교",
+    "admittedSlugs": [
+      "dnue",
+      "pnu",
+      "bnue"
+    ],
+    "registeredSlug": "dnue",
+    "admittedMajors": {
+      "대구교육대학교": "초등교육과",
+      "부산대학교": "초등교육과",
+      "부산교육대학교": "초등교육과"
+    },
+    "registeredMajor": "초등교육과",
+    "reasonTags": [],
+    "quote": "부산대 사범대와 부산교대를 같이 합격했지만 본가가 대구라 통학 부담이 없는 대구교대를 최종 선택했습니다.",
+    "review": "부산대 사범대와 부산교대를 같이 합격했지만 본가가 대구라 통학 부담이 없는 대구교대를 최종 선택했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 88.6%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-25T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-033",
+    "admittedUniversities": [
+      "대구교육대학교",
+      "경북대학교",
+      "경희대학교(서울캠)"
+    ],
+    "registeredUniversity": "대구교육대학교",
+    "admittedSlugs": [
+      "dnue",
+      "knu",
+      "khu"
+    ],
+    "registeredSlug": "dnue",
+    "admittedMajors": {
+      "대구교육대학교": "초등교육과",
+      "경북대학교": "초등교육과",
+      "경희대학교(서울캠)": "초등교육과"
+    },
+    "registeredMajor": "초등교육과",
+    "reasonTags": [],
+    "quote": "경북대 영어교육과와 경희대 사학과 동시합격 후 대구·경북 지역 초등교사 임용 준비와 국립대 학비 메리트를 보고 대구교육대학교에 등록했습니다.",
+    "review": "경북대 영어교육과와 경희대 사학과 동시합격 후 대구·경북 지역 초등교사 임용 준비와 국립대 학비 메리트를 보고 대구교육대학교에 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.74"
+    },
+    "admissionType": "수시(참스승전형)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-24T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-032",
+    "admittedUniversities": [
+      "한국공학대학교",
+      "경기대학교",
+      "가천대학교"
+    ],
+    "registeredUniversity": "한국공학대학교",
+    "admittedSlugs": [
+      "tukorea",
+      "kyonggi",
+      "gachon"
+    ],
+    "registeredSlug": "tukorea",
+    "admittedMajors": {
+      "한국공학대학교": "반도체공학부",
+      "경기대학교": "반도체공학부",
+      "가천대학교": "반도체공학부"
+    },
+    "registeredMajor": "반도체공학부",
+    "reasonTags": [],
+    "quote": "경기대 전자공학과와 가천대 전기공학과를 함께 합격했으나 시화·반월 스마트산단 산학프로젝트와 반도체 실습 장비가 잘 갖춰진 한국공학대학교를 선택했습니다.",
+    "review": "경기대 전자공학과와 가천대 전기공학과를 함께 합격했으나 시화·반월 스마트산단 산학프로젝트와 반도체 실습 장비가 잘 갖춰진 한국공학대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.75"
+    },
+    "admissionType": "수시(교과우수자)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-23T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-031",
+    "admittedUniversities": [
+      "한국체육대학교",
+      "경희대학교(서울캠)",
+      "단국대학교"
+    ],
+    "registeredUniversity": "한국체육대학교",
+    "admittedSlugs": [
+      "knsu",
+      "khu",
+      "dankook"
+    ],
+    "registeredSlug": "knsu",
+    "admittedMajors": {
+      "한국체육대학교": "스포츠청소년지도학과",
+      "경희대학교(서울캠)": "스포츠청소년지도학과",
+      "단국대학교": "스포츠청소년지도학과"
+    },
+    "registeredMajor": "스포츠청소년지도학과",
+    "reasonTags": [],
+    "quote": "경희대 체육학과와 단국대 스포츠경영학과도 합격했으나 국가대표급 훈련 인프라와 국립대 등록금 메리트가 큰 한국체육대학교를 선택했습니다.",
+    "review": "경희대 체육학과와 단국대 스포츠경영학과도 합격했으나 국가대표급 훈련 인프라와 국립대 등록금 메리트가 큰 한국체육대학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.38",
+      "testScore": "체대 실기 최상위"
+    },
+    "admissionType": "수시(학생부교과+실기)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-22T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-030",
+    "admittedUniversities": [
+      "한국전통문화대학교",
+      "충남대학교",
+      "공주대학교"
+    ],
+    "registeredUniversity": "한국전통문화대학교",
+    "admittedSlugs": [
+      "knuch",
+      "cnu-daejeon",
+      "kongju"
+    ],
+    "registeredSlug": "knuch",
+    "admittedMajors": {
+      "한국전통문화대학교": "전통건축학과",
+      "충남대학교": "전통건축학과",
+      "공주대학교": "전통건축학과"
+    },
+    "registeredMajor": "전통건축학과",
+    "reasonTags": [],
+    "quote": "충남대 건축학과와 공주대 건축학과도 합격했지만 문화재 수리기술자·국가유산 보존 분야 유일한 특수 국립대인 한국전통문화대학교에 진학했습니다.",
+    "review": "충남대 건축학과와 공주대 건축학과도 합격했지만 문화재 수리기술자·국가유산 보존 분야 유일한 특수 국립대인 한국전통문화대학교에 진학했습니다.",
+    "specs": {
+      "gpa": "내신 2.42",
+      "scholarship": "국가유산청 산하 국립 등록금"
+    },
+    "admissionType": "특수대학(일반전형)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-21T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-029",
+    "admittedUniversities": [
+      "국립목포해양대학교",
+      "전남대학교",
+      "조선대학교"
+    ],
+    "registeredUniversity": "국립목포해양대학교",
+    "admittedSlugs": [
+      "mmu-kr",
+      "jnu",
+      "chosun"
+    ],
+    "registeredSlug": "mmu-kr",
+    "admittedMajors": {
+      "국립목포해양대학교": "해상운송학부",
+      "전남대학교": "해상운송학부",
+      "조선대학교": "해상운송학부"
+    },
+    "registeredMajor": "해상운송학부",
+    "reasonTags": [],
+    "quote": "전남대 공대와 조선대 기계공학과를 함께 붙었으나 1급 항해사 자격과 국비 기숙사·빠른 고연봉 취업 커리어가 강점인 국립목포해양대를 선택했습니다.",
+    "review": "전남대 공대와 조선대 기계공학과를 함께 붙었으나 1급 항해사 자격과 국비 기숙사·빠른 고연봉 취업 커리어가 강점인 국립목포해양대를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.68",
+      "scholarship": "해사대학 국비지원"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-20T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-028",
+    "admittedUniversities": [
+      "국립한국해양대학교",
+      "동아대학교",
+      "부경대학교"
+    ],
+    "registeredUniversity": "국립한국해양대학교",
+    "admittedSlugs": [
+      "kmou",
+      "donga",
+      "pknu"
+    ],
+    "registeredSlug": "kmou",
+    "admittedMajors": {
+      "국립한국해양대학교": "기관시스템공학부",
+      "동아대학교": "기관시스템공학부",
+      "부경대학교": "기관시스템공학부"
+    },
+    "registeredMajor": "기관시스템공학부",
+    "reasonTags": [],
+    "quote": "부경대 기계와 동아대 기계 동시합격 후 해운선사·조선소 취업 보장이 탄탄한 한국해양대 기관시스템공학부로 등록했습니다.",
+    "review": "부경대 기계와 동아대 기계 동시합격 후 해운선사·조선소 취업 보장이 탄탄한 한국해양대 기관시스템공학부로 등록했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 82.8%",
+      "scholarship": "국비 승선생활관"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-19T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-027",
+    "admittedUniversities": [
+      "국립한국해양대학교",
+      "부산대학교",
+      "부경대학교"
+    ],
+    "registeredUniversity": "국립한국해양대학교",
+    "admittedSlugs": [
+      "kmou",
+      "pnu",
+      "pknu"
+    ],
+    "registeredSlug": "kmou",
+    "admittedMajors": {
+      "국립한국해양대학교": "항해융합학부(해사대학)",
+      "부산대학교": "항해융합학부(해사대학)",
+      "부경대학교": "항해융합학부(해사대학)"
+    },
+    "registeredMajor": "항해융합학부(해사대학)",
+    "reasonTags": [],
+    "quote": "부산대 공대와 부경대 공대에도 합격했지만 해기사 면허 취득 후 상선 항해사 초봉과 승선근무예비역 병역특례 메리트가 확실해 국립한국해양대 해사대학을 선택했습니다.",
+    "review": "부산대 공대와 부경대 공대에도 합격했지만 해기사 면허 취득 후 상선 항해사 초봉과 승선근무예비역 병역특례 메리트가 확실해 국립한국해양대 해사대학을 선택했습니다.",
+    "specs": {
+      "gpa": "내신 2.15",
+      "scholarship": "해사대학 승선생활관·피복 국비지원"
+    },
+    "admissionType": "수시(학생부교과)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-18T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-026",
+    "admittedUniversities": [
+      "한국기술교육대학교",
+      "서울과학기술대학교",
+      "충남대학교"
+    ],
+    "registeredUniversity": "한국기술교육대학교",
+    "admittedSlugs": [
+      "koreatech",
+      "seoultech",
+      "cnu-daejeon"
+    ],
+    "registeredSlug": "koreatech",
+    "admittedMajors": {
+      "한국기술교육대학교": "컴퓨터공학부",
+      "서울과학기술대학교": "컴퓨터공학부",
+      "충남대학교": "컴퓨터공학부"
+    },
+    "registeredMajor": "컴퓨터공학부",
+    "reasonTags": [],
+    "quote": "서울과기대와 충남대 컴공을 놓고 고민하다가 IPP 유급 장기현장실습과 실무 랩실 지원이 확실한 한기대 컴퓨터공학부에 입학했습니다.",
+    "review": "서울과기대와 충남대 컴공을 놓고 고민하다가 IPP 유급 장기현장실습과 실무 랩실 지원이 확실한 한기대 컴퓨터공학부에 입학했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 86.2%"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-17T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-025",
+    "admittedUniversities": [
+      "한국기술교육대학교",
+      "충남대학교",
+      "아주대학교",
+      "인하대학교"
+    ],
+    "registeredUniversity": "한국기술교육대학교",
+    "admittedSlugs": [
+      "koreatech",
+      "cnu-daejeon",
+      "ajou",
+      "inha"
+    ],
+    "registeredSlug": "koreatech",
+    "admittedMajors": {
+      "한국기술교육대학교": "기계공학부",
+      "충남대학교": "기계공학부",
+      "아주대학교": "기계공학부",
+      "인하대학교": "기계공학부"
+    },
+    "registeredMajor": "기계공학부",
+    "reasonTags": [],
+    "quote": "충남대 기계공학과와 아주대, 인하대 공대에 동시 합격했습니다. 취업률 전국 최상위권에 등록금이 일반 사립대 절반 수준이고 기숙사 배정률도 높아 한국기술교육대(한기대)로 결정했습니다.",
+    "review": "충남대 기계공학과와 아주대, 인하대 공대에 동시 합격했습니다. 취업률 전국 최상위권에 등록금이 일반 사립대 절반 수준이고 기숙사 배정률도 높아 한국기술교육대(한기대)로 결정했습니다.",
+    "specs": {
+      "gpa": "내신 2.28",
+      "scholarship": "국립 수준 등록금 + IPP 장기현장실습"
+    },
+    "admissionType": "수시(교과·창의인재)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-16T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-024",
+    "admittedUniversities": [
+      "한국항공대학교",
+      "아주대학교",
+      "서울과학기술대학교"
+    ],
+    "registeredUniversity": "한국항공대학교",
+    "admittedSlugs": [
+      "kau",
+      "ajou",
+      "seoultech"
+    ],
+    "registeredSlug": "kau",
+    "admittedMajors": {
+      "한국항공대학교": "항공우주공학과",
+      "아주대학교": "항공우주공학과",
+      "서울과학기술대학교": "항공우주공학과"
+    },
+    "registeredMajor": "항공우주공학과",
+    "reasonTags": [],
+    "quote": "아주대 기계공학과와 서울과기대 기계시스템디자인공학과 동시합격 후 방산·우주항공 특화 커리큘럼이 명확한 항공대 항공우주공학과로 등록했습니다.",
+    "review": "아주대 기계공학과와 서울과기대 기계시스템디자인공학과 동시합격 후 방산·우주항공 특화 커리큘럼이 명확한 항공대 항공우주공학과로 등록했습니다.",
+    "specs": {
+      "gpa": "내신 2.34"
+    },
+    "admissionType": "수시(학생부종합)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-15T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-023",
+    "admittedUniversities": [
+      "한국항공대학교",
+      "인하대학교",
+      "건국대학교(서울캠)"
+    ],
+    "registeredUniversity": "한국항공대학교",
+    "admittedSlugs": [
+      "kau",
+      "inha",
+      "konkuk"
+    ],
+    "registeredSlug": "kau",
+    "admittedMajors": {
+      "한국항공대학교": "항공운항학과",
+      "인하대학교": "항공운항학과",
+      "건국대학교(서울캠)": "항공운항학과"
+    },
+    "registeredMajor": "항공운항학과",
+    "reasonTags": [],
+    "quote": "인하대 항공우주공학과와 건국대 기계항공공학부에도 붙었지만 민간 항공사 조종사 양성 트랙(울진비행훈련원 연계)이 가장 탄탄한 한국항공대 항공운항학과를 선택했습니다.",
+    "review": "인하대 항공우주공학과와 건국대 기계항공공학부에도 붙었지만 민간 항공사 조종사 양성 트랙(울진비행훈련원 연계)이 가장 탄탄한 한국항공대 항공운항학과를 선택했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 91.4% · 신체검사 1종 통과"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-14T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-022",
+    "admittedUniversities": [
+      "한국예술종합학교",
+      "중앙대학교",
+      "한양대학교"
+    ],
+    "registeredUniversity": "한국예술종합학교",
+    "admittedSlugs": [
+      "karts",
+      "cau",
+      "hanyang"
+    ],
+    "registeredSlug": "karts",
+    "admittedMajors": {
+      "한국예술종합학교": "연극원 연기과",
+      "중앙대학교": "연극원 연기과",
+      "한양대학교": "연극원 연기과"
+    },
+    "registeredMajor": "연극원 연기과",
+    "reasonTags": [],
+    "quote": "중앙대 연극전공과 한양대 연극영화학과 동시합격 후, 워크숍 제작 편수가 압도적인 한예종 연극원으로 최종 입학했습니다.",
+    "review": "중앙대 연극전공과 한양대 연극영화학과 동시합격 후, 워크숍 제작 편수가 압도적인 한예종 연극원으로 최종 입학했습니다.",
+    "admissionType": "특수대학(예술사 실기)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-13T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-021",
+    "admittedUniversities": [
+      "한국예술종합학교",
+      "서울대학교",
+      "연세대학교(서울캠)"
+    ],
+    "registeredUniversity": "한국예술종합학교",
+    "admittedSlugs": [
+      "karts",
+      "snu",
+      "yonsei"
+    ],
+    "registeredSlug": "karts",
+    "admittedMajors": {
+      "한국예술종합학교": "음악원 기악과(피아노)",
+      "서울대학교": "음악원 기악과(피아노)",
+      "연세대학교(서울캠)": "음악원 기악과(피아노)"
+    },
+    "registeredMajor": "음악원 기악과(피아노)",
+    "reasonTags": [],
+    "quote": "서울대 음대와 연세대 음대 모두 합격했으나 국제 콩쿠르 준비에 최적화된 실기 중심 커리큘럼과 레슨 환경 때문에 한예종 음악원을 선택했습니다.",
+    "review": "서울대 음대와 연세대 음대 모두 합격했으나 국제 콩쿠르 준비에 최적화된 실기 중심 커리큘럼과 레슨 환경 때문에 한예종 음악원을 선택했습니다.",
+    "specs": {
+      "testScore": "실기 1차·2차 수석권"
+    },
+    "admissionType": "특수대학(예술사 실기)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-12T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-020",
+    "admittedUniversities": [
+      "한국예술종합학교",
+      "중앙대학교",
+      "동국대학교(서울캠)"
+    ],
+    "registeredUniversity": "한국예술종합학교",
+    "admittedSlugs": [
+      "karts",
+      "cau",
+      "dongguk"
+    ],
+    "registeredSlug": "karts",
+    "admittedMajors": {
+      "한국예술종합학교": "영상원 영화과",
+      "중앙대학교": "영상원 영화과",
+      "동국대학교(서울캠)": "영상원 영화과"
+    },
+    "registeredMajor": "영상원 영화과",
+    "reasonTags": [],
+    "quote": "중앙대 영화전공과 동국대 영화영상학과 수시도 모두 합격했지만, 현업 감독·촬영 스태프 네트워크와 저렴한 국립 등록금 덕분에 고민 없이 한국예술종합학교 영상원에 등록했습니다.",
+    "review": "중앙대 영화전공과 동국대 영화영상학과 수시도 모두 합격했지만, 현업 감독·촬영 스태프 네트워크와 저렴한 국립 등록금 덕분에 고민 없이 한국예술종합학교 영상원에 등록했습니다.",
+    "specs": {
+      "gpa": "내신 2.65",
+      "testScore": "1차 글쓰기·2차 실기 최우수"
+    },
+    "admissionType": "특수대학(실기·예술사)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-019",
+    "admittedUniversities": [
+      "한국에너지공과대학교 (KENTECH)",
+      "성균관대학교",
+      "전남대학교"
+    ],
+    "registeredUniversity": "한국에너지공과대학교 (KENTECH)",
+    "admittedSlugs": [
+      "kentech",
+      "skku",
+      "jnu"
+    ],
+    "registeredSlug": "kentech",
+    "admittedMajors": {
+      "한국에너지공과대학교 (KENTECH)": "에너지공학부",
+      "성균관대학교": "에너지공학부",
+      "전남대학교": "에너지공학부"
+    },
+    "registeredMajor": "에너지공학부",
+    "reasonTags": [],
+    "quote": "성균관대 공학계열과 전남대 전기공학과를 함께 합격했으나, 수소·차세대 그리드 연구를 학부 1학년부터 직접 해볼 수 있다는 점 때문에 켄텍을 선택했습니다.",
+    "review": "성균관대 공학계열과 전남대 전기공학과를 함께 합격했으나, 수소·차세대 그리드 연구를 학부 1학년부터 직접 해볼 수 있다는 점 때문에 켄텍을 선택했습니다.",
+    "specs": {
+      "testScore": "수능 백분위 96.4%",
+      "scholarship": "전액 장학금"
+    },
+    "admissionType": "정시(수능)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-10T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-018",
+    "admittedUniversities": [
+      "한국에너지공과대학교 (KENTECH)",
+      "고려대학교(서울캠)",
+      "한양대학교",
+      "GIST"
+    ],
+    "registeredUniversity": "한국에너지공과대학교 (KENTECH)",
+    "admittedSlugs": [
+      "kentech",
+      "korea",
+      "hanyang",
+      "gist"
+    ],
+    "registeredSlug": "kentech",
+    "admittedMajors": {
+      "한국에너지공과대학교 (KENTECH)": "에너지공학부",
+      "고려대학교(서울캠)": "에너지공학부",
+      "한양대학교": "에너지공학부",
+      "GIST": "에너지공학부"
+    },
+    "registeredMajor": "에너지공학부",
+    "reasonTags": [],
+    "quote": "고려대 전기전자와 한양대 에너지공학과, GIST까지 모두 붙었지만 100명 소수정예 미네르바식 프로젝트 수업과 한전·에너지공기업 연구 네트워크에 끌려 한국에너지공대(KENTECH)에 입학했습니다.",
+    "review": "고려대 전기전자와 한양대 에너지공학과, GIST까지 모두 붙었지만 100명 소수정예 미네르바식 프로젝트 수업과 한전·에너지공기업 연구 네트워크에 끌려 한국에너지공대(KENTECH)에 입학했습니다.",
+    "specs": {
+      "gpa": "내신 1.44",
+      "testScore": "창의성 면접 우수",
+      "scholarship": "등록금·기숙사 전액 지원"
+    },
+    "admissionType": "수시(일반전형)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-27T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-017",
+    "admittedUniversities": [
+      "GIST",
+      "연세대학교(서울캠)",
+      "한양대학교"
+    ],
+    "registeredUniversity": "GIST",
+    "admittedSlugs": [
+      "gist",
+      "yonsei",
+      "hanyang"
+    ],
+    "registeredSlug": "gist",
+    "admittedMajors": {
+      "GIST": "기초교육학부(AI·전기전자)",
+      "연세대학교(서울캠)": "기초교육학부(AI·전기전자)",
+      "한양대학교": "기초교육학부(AI·전기전자)"
+    },
+    "registeredMajor": "기초교육학부(AI·전기전자)",
+    "reasonTags": [],
+    "quote": "연세대 시스템반도체 예비 탈락 후 일반 공대 및 한양대 융전과 비교하다가, 학부 소수정예 교육과 칼텍·UC버클리 여름학기 파견 제도가 매력적인 GIST로 갔습니다.",
+    "review": "연세대 시스템반도체 예비 탈락 후 일반 공대 및 한양대 융전과 비교하다가, 학부 소수정예 교육과 칼텍·UC버클리 여름학기 파견 제도가 매력적인 GIST로 갔습니다.",
+    "specs": {
+      "gpa": "내신 1.49",
+      "scholarship": "전액 국비장학 + 해외연수 지원"
+    },
+    "admissionType": "수시(일반전형)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-26T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-016",
+    "admittedUniversities": [
+      "DGIST",
+      "고려대학교(서울캠)",
+      "GIST"
+    ],
+    "registeredUniversity": "DGIST",
+    "admittedSlugs": [
+      "dgist",
+      "korea",
+      "gist"
+    ],
+    "registeredSlug": "dgist",
+    "admittedMajors": {
+      "DGIST": "반도체공학과(삼성전자 계약)",
+      "고려대학교(서울캠)": "반도체공학과(삼성전자 계약)",
+      "GIST": "반도체공학과(삼성전자 계약)"
+    },
+    "registeredMajor": "반도체공학과(삼성전자 계약)",
+    "reasonTags": [],
+    "quote": "고려대 신소재공학부와 GIST 기초교육학부 동시합격 상태에서 삼성전자 취업 연계와 과기원 연구 지원을 동시에 받을 수 있는 DGIST 반도체공학과로 결정했습니다.",
+    "review": "고려대 신소재공학부와 GIST 기초교육학부 동시합격 상태에서 삼성전자 취업 연계와 과기원 연구 지원을 동시에 받을 수 있는 DGIST 반도체공학과로 결정했습니다.",
+    "specs": {
+      "gpa": "내신 1.36",
+      "scholarship": "삼성전자 계약학과 전액 장학"
+    },
+    "admissionType": "수시(반도체계약)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-25T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-015",
+    "admittedUniversities": [
+      "DGIST",
+      "성균관대학교",
+      "한양대학교",
+      "경북대학교"
+    ],
+    "registeredUniversity": "DGIST",
+    "admittedSlugs": [
+      "dgist",
+      "skku",
+      "hanyang",
+      "knu"
+    ],
+    "registeredSlug": "dgist",
+    "admittedMajors": {
+      "DGIST": "융복합대학 기초학부",
+      "성균관대학교": "융복합대학 기초학부",
+      "한양대학교": "융복합대학 기초학부",
+      "경북대학교": "융복합대학 기초학부"
+    },
+    "registeredMajor": "융복합대학 기초학부",
+    "reasonTags": [],
+    "quote": "성균관대 공학계열과 한양대 기계공학부, 경북대 모바일공학과를 모두 합격했지만 무학과 커리큘럼과 로봇·뇌과학 연구환경이 좋아 DGIST를 선택했습니다.",
+    "review": "성균관대 공학계열과 한양대 기계공학부, 경북대 모바일공학과를 모두 합격했지만 무학과 커리큘럼과 로봇·뇌과학 연구환경이 좋아 DGIST를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.58",
+      "scholarship": "전액 국비장학·기숙사 지원"
+    },
+    "admissionType": "수시(일반전형)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-24T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-014",
+    "admittedUniversities": [
+      "UNIST",
+      "서강대학교",
+      "서울시립대학교"
+    ],
+    "registeredUniversity": "UNIST",
+    "admittedSlugs": [
+      "unist",
+      "sogang",
+      "uos"
+    ],
+    "registeredSlug": "unist",
+    "admittedMajors": {
+      "UNIST": "경영계열(기술경영)",
+      "서강대학교": "경영계열(기술경영)",
+      "서울시립대학교": "경영계열(기술경영)"
+    },
+    "registeredMajor": "경영계열(기술경영)",
+    "reasonTags": [],
+    "quote": "서강대 경영학부와 시립대 세무학과에 붙었지만 테크 기반 융합 경영과 학비 면제 메리트가 확실한 UNIST 경영계열에 진학했습니다.",
+    "review": "서강대 경영학부와 시립대 세무학과에 붙었지만 테크 기반 융합 경영과 학비 면제 메리트가 확실한 UNIST 경영계열에 진학했습니다.",
+    "specs": {
+      "gpa": "내신 1.78",
+      "scholarship": "등록금 전액 면제"
+    },
+    "admissionType": "수시(일반전형)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-23T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-013",
+    "admittedUniversities": [
+      "UNIST",
+      "한양대학교",
+      "성균관대학교",
+      "부산대학교"
+    ],
+    "registeredUniversity": "UNIST",
+    "admittedSlugs": [
+      "unist",
+      "hanyang",
+      "skku",
+      "pnu"
+    ],
+    "registeredSlug": "unist",
+    "admittedMajors": {
+      "UNIST": "이공계열(신소재·배터리)",
+      "한양대학교": "이공계열(신소재·배터리)",
+      "성균관대학교": "이공계열(신소재·배터리)",
+      "부산대학교": "이공계열(신소재·배터리)"
+    },
+    "registeredMajor": "이공계열(신소재·배터리)",
+    "reasonTags": [],
+    "quote": "성균관대 신소재와 한양대 에너지공학과도 붙었지만 이차전지 연구 인프라와 울산 산업단지 산학연계가 국내 최고 수준인 UNIST를 선택했습니다.",
+    "review": "성균관대 신소재와 한양대 에너지공학과도 붙었지만 이차전지 연구 인프라와 울산 산업단지 산학연계가 국내 최고 수준인 UNIST를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.55",
+      "testScore": "수능 백분위 95.3%",
+      "scholarship": "국비장학"
+    },
+    "admissionType": "수시(지역인재)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-22T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-012",
+    "admittedUniversities": [
+      "UNIST",
+      "연세대학교(서울캠)",
+      "고려대학교(서울캠)"
+    ],
+    "registeredUniversity": "UNIST",
+    "admittedSlugs": [
+      "unist",
+      "yonsei",
+      "korea"
+    ],
+    "registeredSlug": "unist",
+    "rejectedUniversities": [
+      "KAIST"
+    ],
+    "rejectedSlugs": [
+      "kaist"
+    ],
+    "admittedMajors": {
+      "UNIST": "이공계열(반도체·AI)",
+      "연세대학교(서울캠)": "이공계열(반도체·AI)",
+      "고려대학교(서울캠)": "이공계열(반도체·AI)"
+    },
+    "registeredMajor": "이공계열(반도체·AI)",
+    "reasonTags": [],
+    "quote": "연세대 전기전자공학부와 고려대 컴퓨터학과 동시 합격 후 고민하다가, 100% 영어강의·학부생 연구실 인턴십·전액 등록금 면제 조건이 압도적인 UNIST로 최종 등록했습니다.",
+    "review": "연세대 전기전자공학부와 고려대 컴퓨터학과 동시 합격 후 고민하다가, 100% 영어강의·학부생 연구실 인턴십·전액 등록금 면제 조건이 압도적인 UNIST로 최종 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.42",
+      "testScore": "과기원 면접 우수",
+      "scholarship": "등록금 전액 면제 + 학자금 지원"
+    },
+    "admissionType": "수시(일반전형)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-21T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-011",
+    "admittedUniversities": [
+      "경찰대학",
+      "고려대학교(서울캠)",
+      "성균관대학교"
+    ],
+    "registeredUniversity": "경찰대학",
+    "admittedSlugs": [
+      "knpu",
+      "korea",
+      "skku"
+    ],
+    "registeredSlug": "knpu",
+    "rejectedUniversities": [
+      "서울대학교"
+    ],
+    "rejectedSlugs": [
+      "snu"
+    ],
+    "admittedMajors": {
+      "경찰대학": "행정학과",
+      "고려대학교(서울캠)": "행정학과",
+      "성균관대학교": "행정학과"
+    },
+    "registeredMajor": "행정학과",
+    "reasonTags": [],
+    "quote": "고려대 행정학과와 성균관대 글로벌리더학부를 동시 합격했습니다. 치안·수사 분야 전문가가 되고 싶어 경찰대학 입학을 확정했습니다.",
+    "review": "고려대 행정학과와 성균관대 글로벌리더학부를 동시 합격했습니다. 치안·수사 분야 전문가가 되고 싶어 경찰대학 입학을 확정했습니다.",
+    "specs": {
+      "gpa": "내신 1.38",
+      "testScore": "1차시험 259점 · 수능 백분위 97.4%"
+    },
+    "admissionType": "특수대학(일반전형)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-20T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-010",
+    "admittedUniversities": [
+      "경찰대학",
+      "서울대학교",
+      "연세대학교(서울캠)"
+    ],
+    "registeredUniversity": "경찰대학",
+    "admittedSlugs": [
+      "knpu",
+      "snu",
+      "yonsei"
+    ],
+    "registeredSlug": "knpu",
+    "admittedMajors": {
+      "경찰대학": "법학과",
+      "서울대학교": "법학과",
+      "연세대학교(서울캠)": "법학과"
+    },
+    "registeredMajor": "법학과",
+    "reasonTags": [],
+    "quote": "서울대 사회과학계열과 연세대 경제학부에도 합격했지만, 경찰 간부 임관과 로스쿨 진학 트랙까지 열려 있는 경찰대학이 제 적성과 가장 잘 맞아 최종 등록했습니다.",
+    "review": "서울대 사회과학계열과 연세대 경제학부에도 합격했지만, 경찰 간부 임관과 로스쿨 진학 트랙까지 열려 있는 경찰대학이 제 적성과 가장 잘 맞아 최종 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.24",
+      "testScore": "1차시험 268점 · 수능 백분위 98.6%"
+    },
+    "admissionType": "특수대학(일반전형)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-19T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-009",
+    "admittedUniversities": [
+      "국군간호사관학교",
+      "경희대학교(서울캠)",
+      "경북대학교"
+    ],
+    "registeredUniversity": "국군간호사관학교",
+    "admittedSlugs": [
+      "afna-kr",
+      "khu",
+      "knu"
+    ],
+    "registeredSlug": "afna-kr",
+    "admittedMajors": {
+      "국군간호사관학교": "간호학과",
+      "경희대학교(서울캠)": "간호학과",
+      "경북대학교": "간호학과"
+    },
+    "registeredMajor": "간호학과",
+    "reasonTags": [],
+    "quote": "경희대 간호와 경북대 간호 동시합격 후 부모님과 상의 끝에 국군간호사관학교를 선택했습니다. 졸업 즉시 장교 임관과 병원 경력이 큰 강점이었습니다.",
+    "review": "경희대 간호와 경북대 간호 동시합격 후 부모님과 상의 끝에 국군간호사관학교를 선택했습니다. 졸업 즉시 장교 임관과 병원 경력이 큰 강점이었습니다.",
+    "specs": {
+      "gpa": "내신 1.79",
+      "testScore": "수능 백분위 91.5%",
+      "scholarship": "전액 국비지원"
+    },
+    "admissionType": "특수대학(일반선발)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-18T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-008",
+    "admittedUniversities": [
+      "국군간호사관학교",
+      "연세대학교(서울캠)",
+      "중앙대학교"
+    ],
+    "registeredUniversity": "국군간호사관학교",
+    "admittedSlugs": [
+      "afna-kr",
+      "yonsei",
+      "cau"
+    ],
+    "registeredSlug": "afna-kr",
+    "admittedMajors": {
+      "국군간호사관학교": "간호학과",
+      "연세대학교(서울캠)": "간호학과",
+      "중앙대학교": "간호학과"
+    },
+    "registeredMajor": "간호학과",
+    "reasonTags": [],
+    "quote": "연세대 간호학과와 중앙대 적십자간호대학도 붙었지만, 군 병원 간호장교로 임관해 안정적인 커리어와 국비 장학 혜택을 누릴 수 있는 국군간호사관학교에 등록했습니다.",
+    "review": "연세대 간호학과와 중앙대 적십자간호대학도 붙었지만, 군 병원 간호장교로 임관해 안정적인 커리어와 국비 장학 혜택을 누릴 수 있는 국군간호사관학교에 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.54",
+      "testScore": "1차시험 합격 · 수능 백분위 93.4%",
+      "scholarship": "전액 국비지원"
+    },
+    "admissionType": "특수대학(우선선발)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-17T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-007",
+    "admittedUniversities": [
+      "공군사관학교",
+      "성균관대학교",
+      "한국항공대학교"
+    ],
+    "registeredUniversity": "공군사관학교",
+    "admittedSlugs": [
+      "afa-kr",
+      "skku",
+      "kau"
+    ],
+    "registeredSlug": "afa-kr",
+    "admittedMajors": {
+      "공군사관학교": "항공전자공학과",
+      "성균관대학교": "항공전자공학과",
+      "한국항공대학교": "항공전자공학과"
+    },
+    "registeredMajor": "항공전자공학과",
+    "reasonTags": [],
+    "quote": "성균관대 전자전기공학부와 한국항공대 항공운항학과를 모두 붙었지만, 공군 장교 임관 후 항공우주 전문성을 쌓을 수 있는 공군사관학교를 선택했습니다.",
+    "review": "성균관대 전자전기공학부와 한국항공대 항공운항학과를 모두 붙었지만, 공군 장교 임관 후 항공우주 전문성을 쌓을 수 있는 공군사관학교를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.56",
+      "testScore": "수능 백분위 95.1%",
+      "scholarship": "전액 국비지원"
+    },
+    "admissionType": "특수대학(종합선발)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-16T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-006",
+    "admittedUniversities": [
+      "공군사관학교",
+      "고려대학교(서울캠)",
+      "KAIST"
+    ],
+    "registeredUniversity": "공군사관학교",
+    "admittedSlugs": [
+      "afa-kr",
+      "korea",
+      "kaist"
+    ],
+    "registeredSlug": "afa-kr",
+    "admittedMajors": {
+      "공군사관학교": "항공우주공학과",
+      "고려대학교(서울캠)": "항공우주공학과",
+      "KAIST": "항공우주공학과"
+    },
+    "registeredMajor": "항공우주공학과",
+    "reasonTags": [],
+    "quote": "고려대 기계공학부와 KAIST에도 합격했지만 전투기 조종사 꿈 하나만 보고 공군사관학교 조종분야 신체검사를 통과한 직후 망설임 없이 공사로 진학했습니다.",
+    "review": "고려대 기계공학부와 KAIST에도 합격했지만 전투기 조종사 꿈 하나만 보고 공군사관학교 조종분야 신체검사를 통과한 직후 망설임 없이 공사로 진학했습니다.",
+    "specs": {
+      "gpa": "내신 1.32",
+      "testScore": "1차시험 최상위 · 신체검사 1급",
+      "scholarship": "전액 국비지원"
+    },
+    "admissionType": "특수대학(우선선발)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-15T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-005",
+    "admittedUniversities": [
+      "해군사관학교",
+      "경희대학교(서울캠)",
+      "서울시립대학교"
+    ],
+    "registeredUniversity": "해군사관학교",
+    "admittedSlugs": [
+      "navy-ac",
+      "khu",
+      "uos"
+    ],
+    "registeredSlug": "navy-ac",
+    "admittedMajors": {
+      "해군사관학교": "국방경영학과",
+      "경희대학교(서울캠)": "국방경영학과",
+      "서울시립대학교": "국방경영학과"
+    },
+    "registeredMajor": "국방경영학과",
+    "reasonTags": [],
+    "quote": "경희대 경영과 서울시립대 행정학과 동시합격 상태에서 등록금 부담 없는 국비 교육과 해군 장교 진로를 택해 해사 입교를 확정했습니다.",
+    "review": "경희대 경영과 서울시립대 행정학과 동시합격 상태에서 등록금 부담 없는 국비 교육과 해군 장교 진로를 택해 해사 입교를 확정했습니다.",
+    "specs": {
+      "gpa": "내신 1.94",
+      "testScore": "수능 백분위 91.8%",
+      "scholarship": "전액 국비지원"
+    },
+    "admissionType": "특수대학(종합선발)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-14T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-004",
+    "admittedUniversities": [
+      "해군사관학교",
+      "한양대학교",
+      "부산대학교"
+    ],
+    "registeredUniversity": "해군사관학교",
+    "admittedSlugs": [
+      "navy-ac",
+      "hanyang",
+      "pnu"
+    ],
+    "registeredSlug": "navy-ac",
+    "admittedMajors": {
+      "해군사관학교": "해양학과",
+      "한양대학교": "해양학과",
+      "부산대학교": "해양학과"
+    },
+    "registeredMajor": "해양학과",
+    "reasonTags": [],
+    "quote": "한양대 자원환경공학과와 부산대 기계공학부에도 합격했으나, 진해 캠퍼스 순항훈련과 해군 장교 복무 경험을 쌓고 싶어 해군사관학교를 최종 선택했습니다.",
+    "review": "한양대 자원환경공학과와 부산대 기계공학부에도 합격했으나, 진해 캠퍼스 순항훈련과 해군 장교 복무 경험을 쌓고 싶어 해군사관학교를 최종 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.81",
+      "testScore": "1차시험 통과 · 수능 백분위 92.6%",
+      "scholarship": "전액 국비지원"
+    },
+    "admissionType": "특수대학(고교학교장추천)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-13T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-003",
+    "admittedUniversities": [
+      "육군사관학교",
+      "서강대학교",
+      "중앙대학교"
+    ],
+    "registeredUniversity": "육군사관학교",
+    "admittedSlugs": [
+      "kma",
+      "sogang",
+      "cau"
+    ],
+    "registeredSlug": "kma",
+    "admittedMajors": {
+      "육군사관학교": "국제관계학과",
+      "서강대학교": "국제관계학과",
+      "중앙대학교": "국제관계학과"
+    },
+    "registeredMajor": "국제관계학과",
+    "reasonTags": [],
+    "quote": "서강대 사회과학부와 중앙대 공공인재학부 합격증을 받았지만 안보·외교 분야 장교 커리어가 명확해서 육사 입교를 결정했습니다.",
+    "review": "서강대 사회과학부와 중앙대 공공인재학부 합격증을 받았지만 안보·외교 분야 장교 커리어가 명확해서 육사 입교를 결정했습니다.",
+    "specs": {
+      "gpa": "내신 1.85",
+      "testScore": "1차시험 합격 · 내신·면접 합산",
+      "scholarship": "전액 국비지원"
+    },
+    "admissionType": "특수대학(우선선발)",
+    "verified": false,
+    "year": 2024,
+    "source": "public-archive",
+    "createdAt": "2024-02-12T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-002",
+    "admittedUniversities": [
+      "육군사관학교",
+      "성균관대학교",
+      "한양대학교"
+    ],
+    "registeredUniversity": "육군사관학교",
+    "admittedSlugs": [
+      "kma",
+      "skku",
+      "hanyang"
+    ],
+    "registeredSlug": "kma",
+    "rejectedUniversities": [
+      "서울대학교"
+    ],
+    "rejectedSlugs": [
+      "snu"
+    ],
+    "admittedMajors": {
+      "육군사관학교": "전자정보공학과",
+      "성균관대학교": "전자정보공학과",
+      "한양대학교": "전자정보공학과"
+    },
+    "registeredMajor": "전자정보공학과",
+    "reasonTags": [],
+    "quote": "성균관대 공학계열과 한양대 융합전자공학부 동시 합격 후 고민이 컸습니다. 체력검정과 2차 면접을 치르며 군 리더십 과정에 확신이 생겨 육사를 선택했습니다.",
+    "review": "성균관대 공학계열과 한양대 융합전자공학부 동시 합격 후 고민이 컸습니다. 체력검정과 2차 면접을 치르며 군 리더십 과정에 확신이 생겨 육사를 선택했습니다.",
+    "specs": {
+      "gpa": "내신 1.72",
+      "testScore": "수능 백분위 94.2%",
+      "scholarship": "전액 국비지원"
+    },
+    "admissionType": "특수대학(종합선발)",
+    "verified": false,
+    "year": 2025,
+    "source": "public-archive",
+    "createdAt": "2025-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "kr-spreg-001",
+    "admittedUniversities": [
+      "육군사관학교",
+      "연세대학교(서울캠)",
+      "고려대학교(서울캠)"
+    ],
+    "registeredUniversity": "육군사관학교",
+    "admittedSlugs": [
+      "kma",
+      "yonsei",
+      "korea"
+    ],
+    "registeredSlug": "kma",
+    "admittedMajors": {
+      "육군사관학교": "국방경영학과",
+      "연세대학교(서울캠)": "국방경영학과",
+      "고려대학교(서울캠)": "국방경영학과"
+    },
+    "registeredMajor": "국방경영학과",
+    "reasonTags": [],
+    "quote": "연세대 상경계열과 고려대 경영 모두 합격했지만 어릴 때부터 꿈꾸던 장교 진로와 전액 국비 지원, 전역 후 대기업·공공기관 경력 연계까지 고려해 육군사관학교 우선선발로 최종 등록했습니다.",
+    "review": "연세대 상경계열과 고려대 경영 모두 합격했지만 어릴 때부터 꿈꾸던 장교 진로와 전액 국비 지원, 전역 후 대기업·공공기관 경력 연계까지 고려해 육군사관학교 우선선발로 최종 등록했습니다.",
+    "specs": {
+      "gpa": "내신 1.48",
+      "testScore": "1차시험 상위 4% · 수능 백분위 95.8%",
+      "scholarship": "전액 국비장학·품위유지비"
+    },
+    "admissionType": "특수대학(우선선발)",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "createdAt": "2026-02-10T09:00:00.000Z"
+  },
+  {
+    "id": "v5-dbeaf48d92ad7ade",
+    "admittedUniversities": [
+      "매사추세츠 대학교 애머스트",
+      "메릴랜드 대학교 칼리지파크"
+    ],
+    "registeredUniversity": "매사추세츠 대학교 애머스트",
+    "admittedSlugs": [
+      "umass-amherst",
+      "umd"
+    ],
+    "registeredSlug": "umass-amherst",
+    "admittedMajors": {
+      "매사추세츠 대학교 애머스트": "Law & Policy",
+      "메릴랜드 대학교 칼리지파크": "Law & Policy"
+    },
+    "registeredMajor": "Law & Policy",
+    "reasonTags": [],
+    "quote": "UMass Amherst vs. University of Maryland (UMD) — Looking for student experiences beyond the usual pros and cons — Title: UMass Amherst vs. University of Maryland (UMD) — Looking for student experiences beyond the usual pros and cons\n\nHello! I'm currently decid",
+    "review": "UMass Amherst vs. University of Maryland (UMD) — Looking for student experiences beyond the usual pros and cons — Title: UMass Amherst vs. University of Maryland (UMD) — Looking for student experiences beyond the usual pros and cons\n\nHello! I'm currently deciding between two schools to transfer to: UMass Amherst and the University of Maryland.\n\nA little background about me: I recently graduated from a community college in Massachusetts, and I'm planning to major in Psychology on a pre-law track. My long-term goal is to become a family attorney. I've been accepted to both schools and will be transferring for Spring 2027. I'm also currently a Massachusetts resident.\n\nInitially, I was leaning toward UMD because of the opportunities to gain internship experience and make connections in Washington, D.C. I feel like being close to D.C. could give me greater exposure to legal organizations, advocacy groups, and other opportunities related to my career goals.\n\nOne concern I've had about UMass Amherst is its location. Since it's in a relatively isolated college town, I'm wondering how accessible internships and professional opportunities are. I also worry about competition for those opportu",
+    "specs": {
+      "scholarship": "$60,000"
+    },
+    "admissionType": "RD",
+    "subreddit": "r/CollegeTransfer",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "dbeaf48d92ad7ade",
+    "createdAt": "2026-11-03T16:13:15.000Z"
+  },
+  {
+    "id": "v5-bed3ffea1be642d1",
+    "admittedUniversities": [
+      "테네시 대학교 녹스빌",
+      "코넬 대학교"
+    ],
+    "registeredUniversity": "코넬 대학교",
+    "admittedSlugs": [
+      "utk",
+      "cornell"
+    ],
+    "registeredSlug": "cornell",
+    "admittedMajors": {
+      "테네시 대학교 녹스빌": "Engineering",
+      "코넬 대학교": "Engineering"
+    },
+    "registeredMajor": "Engineering",
+    "reasonTags": [],
+    "quote": "Accepted Fall 2026, could I attend Spring 27 instead? — I was accepted into UTK mechanical engineering for fall 2026 but chose Cornell instead.\n\nCornell has been a terrible fit. I’m a 27 year old veteran and have struggled to find community or connect with cla",
+    "review": "Accepted Fall 2026, could I attend Spring 27 instead? — I was accepted into UTK mechanical engineering for fall 2026 but chose Cornell instead.\n\nCornell has been a terrible fit. I’m a 27 year old veteran and have struggled to find community or connect with classmates. I don’t mind difficult academics, but the culture feels cutthroat and competitive rather than collaborative. Everywhere I go it’s a dick measuring contest to see who’s smarter. It’s infuriating. I miss the “we’re suffering through this together” atmosphere that makes engineering bearable.\n\nI really regret not choosing UTK. If it’s at all possible to attend spring 27, what does that process look like?",
+    "admissionType": "RD",
+    "subreddit": "r/UTK",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "bed3ffea1be642d1",
+    "createdAt": "2026-10-08T01:04:31.000Z"
+  },
+  {
+    "id": "v5-2ca47054b3401541",
+    "admittedUniversities": [
+      "우스터 폴리테크닉 대학교",
+      "펜실베이니아 주립대학교"
+    ],
+    "registeredUniversity": "우스터 폴리테크닉 대학교",
+    "admittedSlugs": [
+      "wpi",
+      "penn-state"
+    ],
+    "registeredSlug": "wpi",
+    "admittedMajors": {
+      "우스터 폴리테크닉 대학교": "General Studies",
+      "펜실베이니아 주립대학교": "General Studies"
+    },
+    "registeredMajor": "General Studies",
+    "reasonTags": [],
+    "quote": "My Son Accepted! Class of 2030 — We are so excited!  😆 His plan is to be an ME major and go for the 5 year masters program (so class of 2031?). We live in Vermont (the big city of Burlington).\n\nHe chose WPI over Penn State, U of Alabama, and LSU fwiw. \n\nAny t",
+    "review": "My Son Accepted! Class of 2030 — We are so excited!  😆 His plan is to be an ME major and go for the 5 year masters program (so class of 2031?). We live in Vermont (the big city of Burlington).\n\nHe chose WPI over Penn State, U of Alabama, and LSU fwiw. \n\nAny tips and advice?",
+    "admissionType": "RD",
+    "subreddit": "r/WPI",
+    "verified": false,
+    "year": 2026,
+    "source": "public-archive",
+    "sourceHash": "2ca47054b3401541",
+    "createdAt": "2026-04-24T15:43:07.000Z"
+  },
+  {
     "id": "v4d-983331af6551845c",
     "admittedUniversities": [
       "UCLA",
