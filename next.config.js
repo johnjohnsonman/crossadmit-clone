@@ -27,6 +27,12 @@ const nextConfig = {
       "./data/crossadmit.json",
       "./data/universities.json",
     ],
+    "/vs": [
+      "./data/all-admissions.json",
+      "./data/crossadmit.json",
+      "./data/curated-matchups.json",
+      "./data/universities.json",
+    ],
     "/vs/**/*": [
       "./data/all-admissions.json",
       "./data/crossadmit.json",
@@ -90,8 +96,8 @@ const nextConfig = {
       { source: "/schools/:path*", destination: "/rankings", permanent: true },
       { source: "/school", destination: "/rankings", permanent: true },
       { source: "/school/:path*", destination: "/rankings", permanent: true },
-      { source: "/compare", destination: "/", permanent: true },
-      { source: "/compare/:path*", destination: "/", permanent: true },
+      { source: "/compare", destination: "/vs", permanent: true },
+      { source: "/compare/:path*", destination: "/vs", permanent: true },
       { source: "/ranking", destination: "/rankings", permanent: true },
       { source: "/results", destination: "/raw", permanent: true },
       { source: "/results/:path*", destination: "/raw", permanent: true },

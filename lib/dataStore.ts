@@ -479,6 +479,8 @@ export interface ComputedComparison {
   confidenceInterval1: { min: number; max: number };
   confidenceInterval2: { min: number; max: number };
   ciMargin: string;
+  latestYear?: number;
+  latestDate?: string;
   subBreakdown?: Array<{ label: string; leftPct: number; rightPct: number; n: number }>;
   reasonsLeft?: CuratedMatchup["reasonsLeft"];
   reasonsRight?: CuratedMatchup["reasonsRight"];
@@ -531,6 +533,8 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
 
     let extraLeft = 0;
     let extraRight = 0;
+    let latestYear = 2024;
+    let latestDate = "";
     for (const s of submissions) {
       const hasLeft = leftUni
         ? submissionMatchesEntity(s, leftUni)
@@ -541,6 +545,8 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
         : (s.admittedSlugs && s.admittedSlugs.includes(m.rightSlug)) ||
           s.admittedUniversities.some((n) => rightNames.has(n));
       if (hasLeft && hasRight) {
+        if ((s.year || 0) > latestYear) latestYear = s.year || latestYear;
+        if (s.createdAt && s.createdAt > latestDate) latestDate = s.createdAt;
         if (leftUni && rightUni) {
           const side = resolveSubmissionChoiceSide(s, leftUni, rightUni);
           if (side === "LEFT") extraLeft++;
@@ -594,6 +600,8 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
       confidenceInterval1: { min: ci1.min, max: ci1.max },
       confidenceInterval2: { min: ci2.min, max: ci2.max },
       ciMargin: `±${ci1.margin}%`,
+      latestYear,
+      latestDate: latestDate || undefined,
       subBreakdown: m.subBreakdown,
       reasonsLeft: m.reasonsLeft,
       reasonsRight: m.reasonsRight,
@@ -603,7 +611,17 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
   // 2. Dynamic comparisons derived from user submissions not already in curated list
   const pairStats = new Map<
     string,
-    { u1: string; u2: string; slug1?: string; slug2?: string; chose1: number; chose2: number; total: number }
+    {
+      u1: string;
+      u2: string;
+      slug1?: string;
+      slug2?: string;
+      chose1: number;
+      chose2: number;
+      total: number;
+      latestYear: number;
+      latestDate: string;
+    }
   >();
 
   for (const s of submissions) {
@@ -625,8 +643,12 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
           chose1: 0,
           chose2: 0,
           total: 0,
+          latestYear: 0,
+          latestDate: "",
         };
         existing.total++;
+        if ((s.year || 0) > existing.latestYear) existing.latestYear = s.year || existing.latestYear;
+        if (s.createdAt && s.createdAt > existing.latestDate) existing.latestDate = s.createdAt;
         if (s.registeredUniversity === u1) existing.chose1++;
         else if (s.registeredUniversity === u2) existing.chose2++;
         pairStats.set(key, existing);
@@ -688,6 +710,8 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
       confidenceInterval1: { min: ci1.min, max: ci1.max },
       confidenceInterval2: { min: ci2.min, max: ci2.max },
       ciMargin: `±${ci1.margin}%`,
+      latestYear: st.latestYear || 2024,
+      latestDate: st.latestDate || undefined,
     });
   }
 

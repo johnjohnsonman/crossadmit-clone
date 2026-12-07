@@ -27,10 +27,10 @@ export default function Navbar() {
 
   const navItems = [
     {
-      href: "/",
+      href: "/vs",
       label: t.nav.home,
       icon: BarChart3,
-      match: (p: string) => p === "/" || p === "/crossadmit" || p === "/en" || p.startsWith("/vs"),
+      match: (p: string) => p === "/vs" || p.startsWith("/vs/") || p.startsWith("/crossadmit"),
     },
     {
       href: "/raw",

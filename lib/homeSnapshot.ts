@@ -261,3 +261,22 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   cachedSnapshot = { key, value };
   return value;
 }
+
+export interface VsHubSsrSnapshot {
+  comparisons: ComputedComparison[];
+  universities: PickerUniversity[];
+  totalCrossAdmitCount: number;
+  totalRawCount: number;
+}
+
+export function buildVsHubSnapshot(): VsHubSsrSnapshot {
+  const base = buildHomeSsrSnapshot();
+  const allComparisons = buildAllComparisons(false);
+  const subs = getCrossAdmitSubmissions();
+  return {
+    comparisons: allComparisons.slice(0, 160),
+    universities: base.universities,
+    totalCrossAdmitCount: subs.length,
+    totalRawCount: base.totalRawCount,
+  };
+}

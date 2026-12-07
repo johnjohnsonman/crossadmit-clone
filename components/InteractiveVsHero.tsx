@@ -127,9 +127,11 @@ function getQuickPresets(lang: Lang): Array<{ label: string; left: string; right
 export default function InteractiveVsHero({
   universities,
   compact = false,
+  externalPair,
 }: {
   universities: AutocompleteUniversity[];
   compact?: boolean;
+  externalPair?: { left: string; right: string; nonce: number } | null;
 }) {
   const { lang, verifiedOnly, t } = useApp();
   const [leftSlug, setLeftSlug] = useState<string>("snu");
@@ -156,6 +158,13 @@ export default function InteractiveVsHero({
     setLeftSlug(dLeft);
     setRightSlug(dRight);
   }, [lang]);
+
+  useEffect(() => {
+    if (externalPair && externalPair.left && externalPair.right && externalPair.left !== externalPair.right) {
+      setLeftSlug(externalPair.left);
+      setRightSlug(externalPair.right);
+    }
+  }, [externalPair]);
 
   useEffect(() => {
     if (!leftSlug || !rightSlug || leftSlug === rightSlug) return;
