@@ -109377,7 +109377,7 @@
       }
     ],
     "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Aobayama_New_Campus%2C_Tohoku_University%2C_1st_Nov_2025%E2%91%A1.jpg/330px-Aobayama_New_Campus%2C_Tohoku_University%2C_1st_Nov_2025%E2%91%A1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "logoUrl": "/logos/tohoku.jpg",
+    "logoUrl": "/logos/tohoku.png",
     "officialStats": {
       "totalStudents": 17975,
       "officialYieldRate": 65.8,
@@ -116503,14 +116503,14 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "logoUrl": "/logos/zju.jpg",
     "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Yuquan_campus_13.jpg/960px-Yuquan_campus_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "officialStats": {
       "totalStudents": 39000,
       "officialYieldRate": 71.8,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    }
+    },
+    "logoUrl": "/logos/zju.png"
   },
   {
     "slug": "nus",
@@ -121507,13 +121507,13 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "logoUrl": "/logos/cuhk.jpg",
     "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/2023%E5%B9%B48%E6%9C%88-%E4%B8%AD%E5%A4%A7%E8%88%AA%E6%8B%8D.jpg/960px-2023%E5%B9%B48%E6%9C%88-%E4%B8%AD%E5%A4%A7%E8%88%AA%E6%8B%8D.jpg",
     "officialStats": {
       "year": 2023,
       "totalStudents": 19861,
       "source": "Wikidata / Official Higher-Ed Registry"
-    }
+    },
+    "logoUrl": "/logos/cuhk.png"
   },
   {
     "slug": "ntu-tw",
@@ -151544,18 +151544,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "kangwon-gal-1",
-        "title": "강원대학교 대표 캠퍼스 전경",
-        "author": "CrossAdmit Archive",
-        "fallbackGradient": "linear-gradient(135deg, #0047AB 0%, #111111 100%)",
-        "icon": "🏛️",
-        "likes": 14,
-        "createdAt": "2026-11-20",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/KNU-VerticalSignature.gif/960px-KNU-VerticalSignature.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "kangwon-ytweb-8KJLqaC6w7o-0",
@@ -168918,18 +168907,7 @@
       }
     ],
     "news": [],
-    "gallery": [
-      {
-        "id": "donga-gal-1",
-        "title": "동아대학교 대표 캠퍼스 전경",
-        "author": "CrossAdmit Archive",
-        "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/53/Donga.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "fallbackGradient": "linear-gradient(135deg, #003876 0%, #111111 100%)",
-        "icon": "🏛️",
-        "likes": 14,
-        "createdAt": "2026-11-20"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "donga-yt-1",
@@ -170386,18 +170364,7 @@
       }
     ],
     "news": [],
-    "gallery": [
-      {
-        "id": "kmu-gal-1",
-        "title": "계명대학교 대표 캠퍼스 전경",
-        "author": "CrossAdmit Archive",
-        "fallbackGradient": "linear-gradient(135deg, #C8102E 0%, #111111 100%)",
-        "icon": "🏛️",
-        "likes": 14,
-        "createdAt": "2026-11-20",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/94/KMU_emblem.jpg/960px-KMU_emblem.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "kmu-yt-1",
@@ -179454,18 +179421,7 @@
       }
     ],
     "news": [],
-    "gallery": [
-      {
-        "id": "karts-gal-1",
-        "title": "한국예술종합학교 대표 캠퍼스 전경",
-        "author": "CrossAdmit Archive",
-        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Karts.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-        "fallbackGradient": "linear-gradient(135deg, #111111 0%, #111111 100%)",
-        "icon": "🏛️",
-        "likes": 14,
-        "createdAt": "2026-11-20"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "karts-yt-1",
@@ -179753,7 +179709,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "logoUrl": "/logos/karts.jpg",
     "officialStats": {
       "year": 2026,
       "applied": 14838,
@@ -179768,7 +179723,8 @@
       "gyogwaRatio": 40.35,
       "totalStudents": 2787,
       "source": "대학알리미 공식 공시 (2026)"
-    }
+    },
+    "logoUrl": "/logos/karts.png"
   },
   {
     "slug": "cha",
@@ -215803,18 +215759,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "rutgers-g1",
-        "title": "Rutgers University-New Brunswick Main Campus (New Brunswick, NJ)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #CC0033 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rutgers_University_seal.svg/960px-Rutgers_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "rutgers-ytweb-eOO75YG7oPM-0",
@@ -242755,18 +242700,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "hiroshima-g1",
-        "title": "Hiroshima University Main Campus (Higashihiroshima)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #00693E 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/76/HU-emblem.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "hiroshima-ytoff-qW-_IQ9dukE-0",
@@ -246789,18 +246723,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "sophia-g1",
-        "title": "Sophia University Main Campus (Tokyo)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #7A0026 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/cb/Sophia_University_emblem.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "sophia-yt1",
@@ -263563,7 +263486,6 @@
     ],
     "yieldRate": 73,
     "members": 449,
-    "logoUrl": "/logos/hit.png",
     "coverGradient": "linear-gradient(135deg, #003B7B 0%, #0F172A 100%)",
     "description": {
       "ko": "Harbin, China에 위치한 Harbin Institute of Technology(하얼빈 공업대학교)의 동시합격 비교 통계, 입시 정보 및 글로벌 학생 라운지입니다.",
@@ -263630,18 +263552,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "hit-g1",
-        "title": "Harbin Institute of Technology Main Campus (Harbin)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #003B7B 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/Harbin_Institute_of_Technology_%28crest%29.gif/960px-Harbin_Institute_of_Technology_%28crest%29.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "hit-ytoff-ePqWycMCYNQ-0",
@@ -264894,7 +264805,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/en/3/3d/Xi%27an_Jiaotong_University.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/en/3/3d/Xi%27an_Jiaotong_University.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "logoUrl": "/logos/xjtu.png"
   },
   {
     "slug": "hust",
@@ -267953,7 +267865,6 @@
     ],
     "yieldRate": 71,
     "members": 440,
-    "logoUrl": "/logos/beihang.png",
     "coverGradient": "linear-gradient(135deg, #005BAC 0%, #0F172A 100%)",
     "description": {
       "ko": "Beijing, China에 위치한 Beihang University(베이항 대학교)의 동시합격 비교 통계, 입시 정보 및 글로벌 학생 라운지입니다.",
@@ -268296,7 +268207,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BUAAtile.png?width=960"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/BUAAtile.png?width=960",
+    "logoUrl": "/logos/beihang.png"
   },
   {
     "slug": "nankai",
@@ -285844,7 +285756,6 @@
     ],
     "yieldRate": 41,
     "members": 305,
-    "logoUrl": "/logos/exeter.png",
     "coverGradient": "linear-gradient(135deg, #003C3C 0%, #0F172A 100%)",
     "description": {
       "ko": "Exeter, United Kingdom에 위치한 University of Exeter(엑서터 대학교)의 동시합격 비교 통계, 입시 정보 및 글로벌 학생 라운지입니다.",
@@ -286188,7 +286099,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/University%20of%20Exeter%20Clock%20tower.jpg?width=960"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/University%20of%20Exeter%20Clock%20tower.jpg?width=960",
+    "logoUrl": "/logos/exeter.png"
   },
   {
     "slug": "bath",
@@ -347916,18 +347828,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "nit-trichy-g1",
-        "title": "NIT Tiruchirappalli Main Campus (Tiruchirappalli)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #1A365D 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/NIT%20Trichy%20logo.jpg?width=960"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "nit-trichy-ytweb-Xc5bbQ-uxVA-0",
@@ -348900,18 +348801,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "nit-surathkal-g1",
-        "title": "NIT Karnataka, Surathkal Main Campus (Mangaluru)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #0D47A1 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/cc/NITK_Emblem.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "nit-surathkal-yt1",
@@ -352125,7 +352015,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Anna_university_01.jpg/960px-Anna_university_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Anna_university_01.jpg/960px-Anna_university_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "logoUrl": "/logos/anna-univ.png"
   },
   {
     "slug": "jadavpur",
@@ -357939,7 +357830,8 @@
       "officialYieldRate": 80,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    }
+    },
+    "logoUrl": "/logos/usp.png"
   },
   {
     "slug": "unicamp",
@@ -360907,7 +360799,8 @@
       "officialYieldRate": 65,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    }
+    },
+    "logoUrl": "/logos/unesp.png"
   },
   {
     "slug": "ufmg",
@@ -361614,18 +361507,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "ufmg-g1",
-        "title": "Federal University of Minas Gerais Main Campus (Belo Horizonte)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #990000 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Symbolfumg.jpg/960px-Symbolfumg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "ufmg-yt1",
@@ -363806,7 +363688,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/FGV_center_495x330.jpg/960px-FGV_center_495x330.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/FGV_center_495x330.jpg/960px-FGV_center_495x330.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "logoUrl": "/logos/fgv.png"
   },
   {
     "slug": "unam",
@@ -367320,18 +367203,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "uam-mx-g1",
-        "title": "Universidad Autónoma Metropolitana Main Campus (Mexico City)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #00693E 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Emblema_y_lema_de_la_Universidad_Aut%C3%B3noma_Metropolitana.png/960px-Emblema_y_lema_de_la_Universidad_Aut%C3%B3noma_Metropolitana.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "uam-mx-yt1",
@@ -372429,7 +372301,8 @@
       "officialYieldRate": 77,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    }
+    },
+    "logoUrl": "/logos/uba.png"
   },
   {
     "slug": "unlp",
@@ -395267,7 +395140,6 @@
     ],
     "yieldRate": 55,
     "members": 368,
-    "logoUrl": "/logos/otago.png",
     "coverGradient": "linear-gradient(135deg, #00508F 0%, #0F172A 100%)",
     "description": {
       "ko": "Dunedin, New Zealand에 위치한 University of Otago(오타고 대학교)의 동시합격 비교 통계, 입시 정보 및 글로벌 학생 라운지입니다.",
@@ -395561,7 +395433,8 @@
       "officialYieldRate": 55,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    }
+    },
+    "logoUrl": "/logos/otago.png"
   },
   {
     "slug": "smu-sg",
@@ -402290,7 +402163,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Universiti%20Malaya%20KL%20gate.jpg?width=960"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Universiti%20Malaya%20KL%20gate.jpg?width=960",
+    "logoUrl": "/logos/um-my.png"
   },
   {
     "slug": "usm-my",
@@ -421905,7 +421779,6 @@
     ],
     "yieldRate": 66,
     "members": 417,
-    "logoUrl": "/logos/ksu-sa.png",
     "coverGradient": "linear-gradient(135deg, #0072CE 0%, #0F172A 100%)",
     "description": {
       "ko": "Riyadh, Saudi Arabia에 위치한 King Saud University(킹사우드 대학교)의 동시합격 비교 통계, 입시 정보 및 글로벌 학생 라운지입니다.",
@@ -422255,7 +422128,8 @@
       "officialYieldRate": 66,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    }
+    },
+    "logoUrl": "/logos/ksu-sa.png"
   },
   {
     "slug": "qatar-u",
@@ -427570,18 +427444,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "stellenbosch-g1",
-        "title": "Stellenbosch University Main Campus (Stellenbosch)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #61223B 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stellenbosch%20University%20New%20Logo.jpg?width=960"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "stellenbosch-yt1",
@@ -511828,18 +511691,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "soas-g1",
-        "title": "SOAS University of London Main Campus (London)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #002B49 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/SOAS_Crest.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "soas-yt1",
@@ -537484,7 +537336,6 @@
     ],
     "yieldRate": 54,
     "members": 363,
-    "logoUrl": "/logos/macquarie.png",
     "coverGradient": "linear-gradient(135deg, #A6192E 0%, #0F172A 100%)",
     "description": {
       "ko": "Sydney, Australia에 위치한 Macquarie University(맥쿼리 대학교)의 동시합격 비교 통계, 입시 정보 및 글로벌 학생 라운지입니다.",
@@ -537778,7 +537629,8 @@
       "officialYieldRate": 54,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    }
+    },
+    "logoUrl": "/logos/macquarie.png"
   },
   {
     "slug": "qut",
@@ -566298,7 +566150,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Edhec%20Business%20School%20panorama.jpg?width=960"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Edhec%20Business%20School%20panorama.jpg?width=960",
+    "logoUrl": "/logos/edhec.png"
   },
   {
     "slug": "bordeaux",
@@ -612240,8 +612093,7 @@
       "officialYieldRate": 56,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    },
-    "logoUrl": "/logos/comenius-sk.png"
+    }
   },
   {
     "slug": "tartu",
@@ -638282,8 +638134,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/%ED%95%9C%EB%B0%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%9C%A0%EC%84%B1%EC%BA%A0%ED%8D%BC%EC%8A%A4.jpg/960px-%ED%95%9C%EB%B0%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%9C%A0%EC%84%B1%EC%BA%A0%ED%8D%BC%EC%8A%A4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "logoUrl": "/logos/hanbat.png"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/%ED%95%9C%EB%B0%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%9C%A0%EC%84%B1%EC%BA%A0%ED%8D%BC%EC%8A%A4.jpg/960px-%ED%95%9C%EB%B0%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%9C%A0%EC%84%B1%EC%BA%A0%ED%8D%BC%EC%8A%A4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
     "slug": "kongju",
@@ -643411,7 +643262,6 @@
     ],
     "yieldRate": 46,
     "members": 327,
-    "logoUrl": "/logos/kbu-kr.png",
     "coverGradient": "linear-gradient(135deg, #B5121B 0%, #0F172A 100%)",
     "description": {
       "ko": "Busan, South Korea에 위치한 Dongseo University(동서대학교)의 동시합격 비교 통계, 입시 정보 및 글로벌 학생 라운지입니다.",
@@ -655365,8 +655215,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Seikei_Gakuen_Main_Building.jpg/960px-Seikei_Gakuen_Main_Building.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "logoUrl": "/logos/seikei.png"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Seikei_Gakuen_Main_Building.jpg/960px-Seikei_Gakuen_Main_Building.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "slug": "kindai",
@@ -671708,7 +671557,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Elaphe_carinata_in_Soochow_University_20070428.jpg/960px-Elaphe_carinata_in_Soochow_University_20070428.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Elaphe_carinata_in_Soochow_University_20070428.jpg/960px-Elaphe_carinata_in_Soochow_University_20070428.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "logoUrl": "/logos/soochow-cn.png"
   },
   {
     "slug": "ucas",
@@ -679483,7 +679333,8 @@
       "officialYieldRate": 66,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    }
+    },
+    "logoUrl": "/logos/iit-patna.png"
   },
   {
     "slug": "iit-ism-dhanbad",
@@ -684372,7 +684223,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Design%20Centre%20MNNIT.jpg?width=960"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Design%20Centre%20MNNIT.jpg?width=960",
+    "logoUrl": "/logos/mnnit-allahabad.png"
   },
   {
     "slug": "iiit-delhi",
@@ -687305,7 +687157,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/IIIT_AMETHI_AUDITORIUM.jpg/960px-IIIT_AMETHI_AUDITORIUM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/IIIT_AMETHI_AUDITORIUM.jpg/960px-IIIT_AMETHI_AUDITORIUM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "logoUrl": "/logos/iiit-allahabad.png"
   },
   {
     "slug": "dtu-in",
@@ -697936,7 +697789,8 @@
       "officialYieldRate": 61,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    }
+    },
+    "logoUrl": "/logos/ntnu-tw.png"
   },
   {
     "slug": "lingnan-hk",
@@ -741224,7 +741078,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Campus_UPCH%2C_San_Mart%C3%ADn_de_Porres.jpg/960px-Campus_UPCH%2C_San_Mart%C3%ADn_de_Porres.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Campus_UPCH%2C_San_Mart%C3%ADn_de_Porres.jpg/960px-Campus_UPCH%2C_San_Mart%C3%ADn_de_Porres.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "logoUrl": "/logos/upch-pe.png"
   },
   {
     "slug": "usfq-ec",
@@ -744947,7 +744802,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Rigoberto_L%C3%B3pez_P%C3%A9rez_Building_of_the_National_University_of_Engineering_%28Managua%2C_Nicaragua%29.jpg/960px-Rigoberto_L%C3%B3pez_P%C3%A9rez_Building_of_the_National_University_of_Engineering_%28Managua%2C_Nicaragua%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Rigoberto_L%C3%B3pez_P%C3%A9rez_Building_of_the_National_University_of_Engineering_%28Managua%2C_Nicaragua%29.jpg/960px-Rigoberto_L%C3%B3pez_P%C3%A9rez_Building_of_the_National_University_of_Engineering_%28Managua%2C_Nicaragua%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "logoUrl": "/logos/usb-ve.png"
   },
   {
     "slug": "pucmm-do",
@@ -745649,18 +745505,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "pucmm-do-g1",
-        "title": "Pontificia Universidad Católica Madre y Maestra Main Campus (Santiago)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #004B87 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/EscudoPucmm.gif/960px-EscudoPucmm.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "pucmm-do-yt1",
@@ -755083,18 +754928,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "aus-ae-g1",
-        "title": "American University of Sharjah Main Campus (Sharjah)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #8C1D40 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/The_Brandmark_of_The_American_University_of_Sharjah_in_United_Arab_Emirates.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "aus-ae-yt1",
@@ -761567,7 +761401,6 @@
     ],
     "yieldRate": 57,
     "members": 377,
-    "logoUrl": "/logos/ain-shams.png",
     "coverGradient": "linear-gradient(135deg, #004A8F 0%, #0F172A 100%)",
     "description": {
       "ko": "Cairo, Egypt에 위치한 Ain Shams University(아인 샴스 대학교)의 동시합격 비교 통계, 입시 정보 및 글로벌 학생 라운지입니다.",
@@ -793192,18 +793025,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "kentech-g1",
-        "title": "Korea Institute of Energy Technology Main Campus (Naju)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #00529B 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Logo_of_KOREA_INSTITUTE_OF_ENERGY_TECHNOLOGY.svg/1280px-Logo_of_KOREA_INSTITUTE_OF_ENERGY_TECHNOLOGY.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "yt-feed-kentech-tuKUdrKJzbc",
@@ -793750,18 +793572,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "knpu-g1",
-        "title": "Korean National Police University Main Campus (Asan)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #002B5C 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Korean_National_Police_University_Emblem.svg/1280px-Korean_National_Police_University_Emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "knpu-yt1",
@@ -796074,18 +795885,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "afna-kr-g1",
-        "title": "Korea Armed Forces Nursing Academy Main Campus (Daejeon)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #004B87 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Korea_Armed_Forces_Nursing_Academy_Seal.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "afna-kr-yt1",
@@ -799102,7 +798902,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/20180525%EC%B6%98%EC%B2%9C%EA%B5%90%EC%9C%A1%EB%8C%80%ED%95%99%EA%B5%90.jpg?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/20180525%EC%B6%98%EC%B2%9C%EA%B5%90%EC%9C%A1%EB%8C%80%ED%95%99%EA%B5%90.jpg?width=1200",
+    "logoUrl": "/logos/cnue-cc.png"
   },
   {
     "slug": "cje",
@@ -800646,7 +800447,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "logoUrl": "/logos/gongju-nue.png"
   },
   {
     "slug": "hanyang-erica",
@@ -802013,7 +801815,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Erica_campus_main_gate.jpg?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Erica_campus_main_gate.jpg?width=1200",
+    "logoUrl": "/logos/hanyang-erica.png"
   },
   {
     "slug": "yonsei-mirae",
@@ -804549,18 +804352,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "korea-sejong-g1",
-        "title": "Korea University Sejong Campus Main Campus (Sejong)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #862633 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Korea_University_logotype_%28English_version%29.svg/1280px-Korea_University_logotype_%28English_version%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "korea-sejong-yt1",
@@ -807292,7 +807084,6 @@
     ],
     "yieldRate": 54,
     "members": 363,
-    "logoUrl": "/logos/konkuk-glocal.png",
     "coverGradient": "linear-gradient(135deg, #036B3F 0%, #0F172A 100%)",
     "description": {
       "ko": "Chungju, South Korea에 위치한 건국대학교 글로컬캠퍼스(Konkuk University Glocal Campus)의 동시합격 비교 통계, 입시 정보 및 학생 라운지입니다.",
@@ -807380,18 +807171,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "konkuk-glocal-g1",
-        "title": "Konkuk University Glocal Campus Main Campus (Chungju)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #036B3F 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Konkuk_University_logotype.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "konkuk-glocal-yt1",
@@ -807747,7 +807527,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Konkuk_University_logotype.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Konkuk_University_logotype.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "logoUrl": "/logos/konkuk-glocal.png"
   },
   {
     "slug": "kmou",
@@ -811687,8 +811468,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "logoUrl": "/logos/andong-u.png"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
     "slug": "scnu-kr",
@@ -815819,8 +815599,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "logoUrl": "/logos/kunsan-u.png"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
     "slug": "gwnu",
@@ -818556,8 +818335,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Hankyong_National_University_Anseong_Main_Gate_20250101_%2803%29.jpg/1280px-Hankyong_National_University_Anseong_Main_Gate_20250101_%2803%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "logoUrl": "/logos/hknu.png"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Hankyong_National_University_Anseong_Main_Gate_20250101_%2803%29.jpg/1280px-Hankyong_National_University_Anseong_Main_Gate_20250101_%2803%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "slug": "mmu-kr",
@@ -819146,8 +818924,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B5%AD%EB%A6%BD%EB%AA%A9%ED%8F%AC%ED%95%B4%EC%96%91%EB%8C%80_%EB%B3%B8%EA%B4%80.jpg?width=1200",
-    "logoUrl": "/logos/mmu-kr.png"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B5%AD%EB%A6%BD%EB%AA%A9%ED%8F%AC%ED%95%B4%EC%96%91%EB%8C%80_%EB%B3%B8%EA%B4%80.jpg?width=1200"
   },
   {
     "slug": "knuch",
@@ -823697,8 +823474,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/%EC%B4%9D%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90.jpg/1280px-%EC%B4%9D%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "logoUrl": "/logos/chongshin.png"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/%EC%B4%9D%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90.jpg/1280px-%EC%B4%9D%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "slug": "chugye",
@@ -827742,8 +827518,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Lanyang_Campus%2C_Tamkang_University_20060322.jpg/1280px-Lanyang_Campus%2C_Tamkang_University_20060322.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "logoUrl": "/logos/yongin-u.png"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Lanyang_Campus%2C_Tamkang_University_20060322.jpg/1280px-Lanyang_Campus%2C_Tamkang_University_20060322.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
     "slug": "hs-kr",
@@ -828808,18 +828583,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "hs-kr-g1",
-        "title": "Hanshin University Main Campus (Osan)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #004B87 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Hanshin_University_Symbol_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "hs-kr-yt1",
@@ -831841,7 +831605,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%84%B1%EA%B2%B0%EB%8C%80%ED%95%99%EC%88%A0%EC%A0%95%EB%B3%B4%EA%B4%80.png?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%84%B1%EA%B2%B0%EB%8C%80%ED%95%99%EC%88%A0%EC%A0%95%EB%B3%B4%EA%B4%80.png?width=1200",
+    "logoUrl": "/logos/sungkyul.png"
   },
   {
     "slug": "daejin",
@@ -837049,8 +836814,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/20150209%EB%B0%B1%EC%84%9D%EB%8C%80%ED%95%99%EA%B5%9086.jpg/1280px-20150209%EB%B0%B1%EC%84%9D%EB%8C%80%ED%95%99%EA%B5%9086.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "logoUrl": "/logos/baekseok.png"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/20150209%EB%B0%B1%EC%84%9D%EB%8C%80%ED%95%99%EA%B5%9086.jpg/1280px-20150209%EB%B0%B1%EC%84%9D%EB%8C%80%ED%95%99%EA%B5%9086.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "slug": "hoseo",
@@ -838490,8 +838254,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/21/Hoseo_University_%28Highteen_TV%29_46s.jpg/1280px-Hoseo_University_%28Highteen_TV%29_46s.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "logoUrl": "/logos/hoseo.png"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/2/21/Hoseo_University_%28Highteen_TV%29_46s.jpg/1280px-Hoseo_University_%28Highteen_TV%29_46s.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "slug": "sunmoon",
@@ -848309,7 +848072,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "logoUrl": "/logos/cju-kr.png"
   },
   {
     "slug": "seowon",
@@ -856624,18 +856388,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "ks-kr-g1",
-        "title": "Kyungsung University Main Campus (Busan)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #003B71 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Logo_of_Kyungsung_University.jpg/1280px-Logo_of_Kyungsung_University.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "ks-kr-yt1",
@@ -859375,18 +859128,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "silla-u-g1",
-        "title": "Silla University Main Campus (Busan)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #8C1D40 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Silla_univ_logotype.svg/1280px-Silla_univ_logotype.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "silla-u-yt1",
@@ -870664,7 +870406,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo-Gakugei-univ.jpg?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo-Gakugei-univ.jpg?width=1200",
+    "logoUrl": "/logos/tgu-jp.png"
   },
   {
     "slug": "tuat-jp",
@@ -872353,7 +872096,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%E6%9D%B1%E4%BA%AC%E6%B5%B7%E6%B4%8B%E5%A4%A7.jpg/1280px-%E6%9D%B1%E4%BA%AC%E6%B5%B7%E6%B4%8B%E5%A4%A7.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%E6%9D%B1%E4%BA%AC%E6%B5%B7%E6%B4%8B%E5%A4%A7.jpg/1280px-%E6%9D%B1%E4%BA%AC%E6%B5%B7%E6%B4%8B%E5%A4%A7.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "logoUrl": "/logos/tumst-jp.png"
   },
   {
     "slug": "geidai-jp",
@@ -872619,18 +872363,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "geidai-jp-g1",
-        "title": "Tokyo University of the Arts Main Campus (Tokyo)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #1E1E1E 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Tokyo_geidai_logo.svg/1280px-Tokyo_geidai_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "yt-feed-geidai-jp-O1dQta_BfgI",
@@ -881326,7 +881059,8 @@
     "officialStats": {
       "totalStudents": 7227,
       "source": "Wikidata"
-    }
+    },
+    "logoUrl": "/logos/gifu-u.png"
   },
   {
     "slug": "shizuoka-u",
@@ -882248,7 +881982,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Universidade_de_Shizuoka.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Universidade_de_Shizuoka.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "logoUrl": "/logos/shizuoka-u.png"
   },
   {
     "slug": "mie-u",
@@ -883174,8 +882909,7 @@
     "officialStats": {
       "totalStudents": 8455,
       "source": "Wikidata"
-    },
-    "logoUrl": "/logos/mie-u.png"
+    }
   },
   {
     "slug": "shiga-u",
@@ -884810,7 +884544,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kyu-Kyotokotokogeigakko-Honkan-20071215.jpg?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kyu-Kyotokotokogeigakko-Honkan-20071215.jpg?width=1200",
+    "logoUrl": "/logos/kit-jp.png"
   },
   {
     "slug": "nara-wu",
@@ -885792,7 +885527,8 @@
     "officialStats": {
       "totalStudents": 2631,
       "source": "Wikidata"
-    }
+    },
+    "logoUrl": "/logos/nara-wu.png"
   },
   {
     "slug": "wakayama-u",
@@ -890466,8 +890202,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/The_University_of_Tokushima.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "logoUrl": "/logos/tokushima-u.png"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/The_University_of_Tokushima.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "slug": "kagawa-u",
@@ -896012,7 +895747,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/MiyazakiUniv_Main.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/MiyazakiUniv_Main.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "logoUrl": "/logos/miyazaki-u.png"
   },
   {
     "slug": "kagoshima-u",
@@ -900954,18 +900690,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "nagaoka-ut-g1",
-        "title": "Nagaoka University of Technology Main Campus (Nagaoka)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #004B87 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Nagaoka_University_of_Technology_emblem.svg/1280px-Nagaoka_University_of_Technology_emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "nagaoka-ut-yt1",
@@ -904875,8 +904600,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Fukushima-Univ-LectureHalls-2012050401.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "logoUrl": "/logos/fukushima-u.png"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Fukushima-Univ-LectureHalls-2012050401.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "slug": "otaru-uc",
@@ -907493,7 +907217,8 @@
       "totalStudents": 820,
       "source": "Wikidata"
     },
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Akita_International_University_20190602.jpg?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Akita_International_University_20190602.jpg?width=1200",
+    "logoUrl": "/logos/aiu-jp.png"
   },
   {
     "slug": "aizu-u",
@@ -909356,7 +909081,8 @@
     "officialStats": {
       "totalStudents": 6551,
       "source": "Wikidata"
-    }
+    },
+    "logoUrl": "/logos/u-hyogo.png"
   },
   {
     "slug": "ncu-jp",
@@ -911315,8 +911041,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Kyoto-Pref-Univ-Main-Gate01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "logoUrl": "/logos/kpu-jp.png"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Kyoto-Pref-Univ-Main-Gate01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "slug": "u-shizuoka-ken",
@@ -913217,7 +912942,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/The_University_of_Kitakyushu_kitagata_campus.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/The_University_of_Kitakyushu_kitagata_campus.jpg?utm_source=ja.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "logoUrl": "/logos/kitakyu-u.png"
   },
   {
     "slug": "oist-jp",
@@ -915771,7 +915497,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Komazawa_main.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Komazawa_main.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "logoUrl": "/logos/komazawa-u.png"
   },
   {
     "slug": "senshu-u",
@@ -917616,8 +917343,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Seijouniv2012055.jpg/1280px-Seijouniv2012055.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "logoUrl": "/logos/seijo-u.png"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Seijouniv2012055.jpg/1280px-Seijouniv2012055.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "slug": "meijigakuin",
@@ -920224,18 +919950,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "kokugakuin-g1",
-        "title": "Kokugakuin University Main Campus (Tokyo)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #5C2D91 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Emblem_of_kokugakuin.svg/1280px-Emblem_of_kokugakuin.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "yt-feed-kokugakuin-lPTuv02xljc",
@@ -922351,7 +922066,8 @@
     "officialStats": {
       "totalStudents": 7543,
       "source": "Wikidata"
-    }
+    },
+    "logoUrl": "/logos/tcu-jp.png"
   },
   {
     "slug": "dendai-jp",
@@ -926973,8 +926689,7 @@
     "officialStats": {
       "totalStudents": 6572,
       "source": "Wikidata"
-    },
-    "logoUrl": "/logos/jwu-jp.png"
+    }
   },
   {
     "slug": "juntendo",
@@ -932730,7 +932445,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Showauniv.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Showauniv.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "logoUrl": "/logos/showa-u.png"
   },
   {
     "slug": "tokai-u",
@@ -934631,7 +934347,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%E5%B8%9D%E4%BA%AC%E5%A4%A7%E5%AD%A6_SORATIO_SQUARE.jpg/1280px-%E5%B8%9D%E4%BA%AC%E5%A4%A7%E5%AD%A6_SORATIO_SQUARE.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%E5%B8%9D%E4%BA%AC%E5%A4%A7%E5%AD%A6_SORATIO_SQUARE.jpg/1280px-%E5%B8%9D%E4%BA%AC%E5%A4%A7%E5%AD%A6_SORATIO_SQUARE.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "logoUrl": "/logos/teikyo-u.png"
   },
   {
     "slug": "ryukoku-u",
@@ -936532,7 +936249,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/KYOTO_SANGYO_UNIV.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/KYOTO_SANGYO_UNIV.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "logoUrl": "/logos/kyoto-su.png"
   },
   {
     "slug": "konan-u",
@@ -939300,7 +939018,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gate_of_Seinan_Gakuin_University.jpg?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gate_of_Seinan_Gakuin_University.jpg?width=1200",
+    "logoUrl": "/logos/seinan-gu.png"
   },
   {
     "slug": "meijo-u",
@@ -940222,7 +939941,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Meijo_Univ._Tenpaku_Cam._20200112-01.jpg/1280px-Meijo_Univ._Tenpaku_Cam._20200112-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Meijo_Univ._Tenpaku_Cam._20200112-01.jpg/1280px-Meijo_Univ._Tenpaku_Cam._20200112-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "logoUrl": "/logos/meijo-u.png"
   },
   {
     "slug": "kanagawa-u",
@@ -942067,7 +941787,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Soka_University_Founders_Hall.jpg?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Soka_University_Founders_Hall.jpg?width=1200",
+    "logoUrl": "/logos/soka-u.png"
   },
   {
     "slug": "tamabi",
@@ -945867,7 +945588,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/NGO_Showa_20240128-10.jpg/1280px-NGO_Showa_20240128-10.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/NGO_Showa_20240128-10.jpg/1280px-NGO_Showa_20240128-10.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "logoUrl": "/logos/chukyo-u.png"
   },
   {
     "slug": "neu-cn",
@@ -965546,7 +965268,6 @@
     ],
     "yieldRate": 65,
     "members": 413,
-    "logoUrl": "/logos/heu-cn.png",
     "coverGradient": "linear-gradient(135deg, #004B87 0%, #0F172A 100%)",
     "description": {
       "ko": "Harbin, China에 위치한 하얼빈공정대학교(Harbin Engineering University)의 동시합격 비교 통계, 입시 정보 및 학생 라운지입니다.",
@@ -984442,8 +984163,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/HZAU-Niaokan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "logoUrl": "/logos/hzau-cn.png"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/HZAU-Niaokan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "slug": "ccnu-cn",
@@ -985144,18 +984864,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "ccnu-cn-g1",
-        "title": "Central China Normal University Main Campus (Wuhan)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #00693E 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4f/CCNU_Logo.svg/1280px-CCNU_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "ccnu-cn-yt1",
@@ -989913,7 +989622,6 @@
     ],
     "yieldRate": 59,
     "members": 386,
-    "logoUrl": "/logos/gxu-cn.png",
     "coverGradient": "linear-gradient(135deg, #004B87 0%, #0F172A 100%)",
     "description": {
       "ko": "Nanning, China에 위치한 광시 대학교(Guangxi University)의 동시합격 비교 통계, 입시 정보 및 학생 라운지입니다.",
@@ -991759,7 +991467,6 @@
     ],
     "yieldRate": 62,
     "members": 399,
-    "logoUrl": "/logos/swu-cn.png",
     "coverGradient": "linear-gradient(135deg, #004B87 0%, #0F172A 100%)",
     "description": {
       "ko": "Chongqing, China에 위치한 서남대학교(Southwest University)의 동시합격 비교 통계, 입시 정보 및 학생 라운지입니다.",
@@ -1007808,8 +1007515,7 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/20230912_Ningbo_Nottingham_Daxue.jpg/1280px-20230912_Ningbo_Nottingham_Daxue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "logoUrl": "/logos/unnc-cn.png"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/20230912_Ningbo_Nottingham_Daxue.jpg/1280px-20230912_Ningbo_Nottingham_Daxue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "slug": "xjtlu-cn",
@@ -1008786,7 +1008492,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/South_Campus_of_XJTLU.jpg?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/South_Campus_of_XJTLU.jpg?width=1200",
+    "logoUrl": "/logos/xjtlu-cn.png"
   },
   {
     "slug": "zjut-cn",
@@ -1016126,7 +1015833,8 @@
       "totalStudents": 12838,
       "source": "Wikidata"
     },
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/NCHU_main_gate_front_view_20210109.jpg?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/NCHU_main_gate_front_view_20210109.jpg?width=1200",
+    "logoUrl": "/logos/nchu-tw.png"
   },
   {
     "slug": "ncu-tw",
@@ -1016828,18 +1016536,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "ncu-tw-g1",
-        "title": "National Central University Main Campus (Taoyuan)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #5C2D91 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/NCULogo.svg/1280px-NCULogo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "yt-feed-ncu-tw-bMwWkR2LBH4",
@@ -1017810,18 +1017507,7 @@
         }
       }
     ],
-    "gallery": [
-      {
-        "id": "ntut-tw-g1",
-        "title": "National Taipei University of Technology Main Campus (Taipei)",
-        "author": "CrossAdmit Global",
-        "fallbackGradient": "linear-gradient(135deg, #004B87 0%, #1E293B 100%)",
-        "icon": "🏛️",
-        "likes": 12,
-        "createdAt": "2026",
-        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Taipei_Tech_Logo-cmyk.jpg/1280px-Taipei_Tech_Logo-cmyk.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-      }
-    ],
+    "gallery": [],
     "youtube": [
       {
         "id": "ntut-tw-yt1",
@@ -1028598,7 +1028284,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/dima.png"
   },
   {
     "slug": "kaywon",
@@ -1029813,7 +1029500,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/kaywon.png"
   },
   {
     "slug": "chungkang",
@@ -1042713,7 +1042401,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "logoUrl": "/logos/iscu.png",
     "freePosts": [
       {
         "id": "iscu-f-w25-compare",
@@ -1042760,7 +1042447,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/iscu.png"
   },
   {
     "slug": "cuk-cyber",
@@ -1048404,7 +1048092,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/joongbu.png"
   },
   {
     "slug": "gangseo-u",
@@ -1051841,7 +1051530,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/iccu.png"
   },
   {
     "slug": "bible",
@@ -1056459,7 +1056149,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/stu-kr.png"
   },
   {
     "slug": "shyu",
@@ -1068889,7 +1068580,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "logoUrl": "/logos/u1-kr.png",
     "freePosts": [
       {
         "id": "u1-kr-f-w25-compare",
@@ -1072342,7 +1072032,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/kbtus.png"
   },
   {
     "slug": "daejeon-theo",
@@ -1073429,7 +1073120,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/daejeon-theo.png"
   },
   {
     "slug": "tu-kr",
@@ -1075700,7 +1075392,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/ysu-kr.png"
   },
   {
     "slug": "cup-kr",
@@ -1076889,7 +1076582,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/cup-kr.png"
   },
   {
     "slug": "kiu-kr",
@@ -1079107,7 +1078801,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/ikw.png"
   },
   {
     "slug": "dyu-kr",
@@ -1080192,7 +1079887,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/dyu-kr.png"
   },
   {
     "slug": "gimcheon",
@@ -1083643,7 +1083339,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/daeshin.png"
   },
   {
     "slug": "bpu-kr",
@@ -1089264,7 +1088961,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/kwu-gj.png"
   },
   {
     "slug": "nambu",
@@ -1090381,7 +1090079,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/nambu.png"
   },
   {
     "slug": "songwon",
@@ -1092587,7 +1092286,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/jesus-u.png"
   },
   {
     "slug": "hanil",
@@ -1097140,7 +1096840,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/mcu-kr.png"
   },
   {
     "slug": "kjcatholic",
@@ -1099429,7 +1099130,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/jeju-intl.png"
   },
   {
     "slug": "inhatc",
@@ -1102955,7 +1102657,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/mjc.png"
   },
   {
     "slug": "hywoman",
@@ -1105309,7 +1105012,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/baewha.png"
   },
   {
     "slug": "sewc",
@@ -1115887,7 +1115591,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/yuhan.png"
   },
   {
     "slug": "shingu",
@@ -1119433,7 +1119138,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/kbu-namyangju.png"
   },
   {
     "slug": "ssc",
@@ -1121721,7 +1121427,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/osan-u.png"
   },
   {
     "slug": "kyungmin",
@@ -1126320,7 +1126027,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/kiwu.png"
   },
   {
     "slug": "bscu",
@@ -1128586,7 +1128294,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/wsi-kr.png"
   },
   {
     "slug": "hit-kr",
@@ -1129792,7 +1129501,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/hit-kr.png"
   },
   {
     "slug": "yju",
@@ -1133330,7 +1133040,8 @@
         "createdAt": "2026-12-04"
       }
     ],
-    "gallery": []
+    "gallery": [],
+    "logoUrl": "/logos/dit-kr.png"
   },
   {
     "slug": "kit-kr",
