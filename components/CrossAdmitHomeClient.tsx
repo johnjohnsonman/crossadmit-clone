@@ -4,21 +4,22 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Map as MapIcon,
-  Search,
   ArrowRight,
-  Database,
   Building2,
   Award,
   Trophy,
   ShieldCheck,
+  Target,
+  Play,
+  GraduationCap,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { pickText, formatUniversityName, formatShortLabel } from "@/lib/i18n";
 import InteractiveVsHero from "./InteractiveVsHero";
-import { FeaturedHeroCarousel, FeaturedDbShelf, HeroSideDigest } from "./FeaturedDbCarousels";
+import { FeaturedDbShelf } from "./FeaturedDbCarousels";
 import UniversityEmblem from "./UniversityEmblem";
 import type { ComputedComparison } from "@/lib/dataStore";
-import type { HomeSsrSnapshot, PickerUniversity } from "@/lib/homeSnapshot";
+import type { HomeFeaturedVideo, HomeSsrSnapshot, PickerUniversity } from "@/lib/homeSnapshot";
 import type { WorldRegion } from "@/lib/types";
 import type { LiveWireRecord } from "@/app/api/livewire/route";
 import type { HomeRegion } from "@/app/api/geo/route";
@@ -36,13 +37,14 @@ const HOME_REGIONS: Array<{
   { id: "UK", flag: "🇬🇧", labelKo: "영국", labelEn: "UK" },
   { id: "IN", flag: "🇮🇳", labelKo: "인도", labelEn: "India" },
   { id: "LATAM", flag: "🌎", labelKo: "남미", labelEn: "LatAm" },
-  { id: "MEA", flag: "🌍", labelKo: "중동·아프리카", labelEn: "Middle East & Africa" },
-  { id: "ASIA", flag: "🌏", labelKo: "아시아·태평양", labelEn: "Asia-Pacific" },
+  { id: "MEA", flag: "🌍", labelKo: "중동·아프리카", labelEn: "MENA" },
+  { id: "ASIA", flag: "🌏", labelKo: "아태", labelEn: "APAC" },
   { id: "EU", flag: "🇪🇺", labelKo: "유럽", labelEn: "Europe" },
-  { id: "ALL", flag: "🌐", labelKo: "글로벌 전체", labelEn: "All Global" },
+  { id: "ALL", flag: "🌐", labelKo: "글로벌 전체", labelEn: "Global" },
 ];
 
 const VALID_HOME_REGIONS = new Set<string>(HOME_REGIONS.map((r) => r.id));
+const VIRTUAL_TRACK_SLUGS = new Set(["med", "dent", "pharm", "oriental", "vet"]);
 
 function regionMatches(uniRegion: WorldRegion | undefined, selected: HomeRegion): boolean {
   if (selected === "ALL") return true;
@@ -54,39 +56,13 @@ function regionMatches(uniRegion: WorldRegion | undefined, selected: HomeRegion)
 
 type CompactUniversity = PickerUniversity;
 
-function buildRecentMix(allRecs: LiveWireRecord[]): LiveWireRecord[] {
-  const multi = allRecs.filter((r) => r.offerCount >= 2);
-  const kr = multi.filter((r) => r.registeredRegion === "KR").slice(0, 4);
-  const gl = multi.filter((r) => r.registeredRegion !== "KR").slice(0, 4);
-  const mixed: LiveWireRecord[] = [];
-  for (let i = 0; i < 4; i++) {
-    if (kr[i]) mixed.push(kr[i]);
-    if (gl[i]) mixed.push(gl[i]);
-  }
-  return mixed;
-}
-
-const REGION_FLAG: Record<string, string> = {
-  KR: "🇰🇷",
-  US: "🇺🇸",
-  UK: "🇬🇧",
-  CA: "🇨🇦",
-  JP: "🇯🇵",
-  CN: "🇨🇳",
-  ASIA: "🌏",
-  EU: "🇪🇺",
-  AU: "🇦🇺",
-  IN: "🇮🇳",
-  LATAM: "🌎",
-  MEA: "🌍",
-};
-
 export default function CrossAdmitHomeClient({
   initialSnapshot,
 }: {
   initialSnapshot?: HomeSsrSnapshot;
 }) {
   const { lang, verifiedOnly, toggleVerifiedOnly, t } = useApp();
+  const isKo = lang === "ko";
   const [comparisons, setComparisons] = useState<ComputedComparison[]>(
     () => initialSnapshot?.comparisons || []
   );
@@ -96,22 +72,26 @@ export default function CrossAdmitHomeClient({
   const [allRawRecords, setAllRawRecords] = useState<LiveWireRecord[]>(
     () => initialSnapshot?.featuredRecords || []
   );
-  const [recentRaw, setRecentRaw] = useState<LiveWireRecord[]>(() =>
-    initialSnapshot ? buildRecentMix(initialSnapshot.featuredRecords) : []
+  const [featuredVideos] = useState<HomeFeaturedVideo[]>(
+    () => initialSnapshot?.featuredVideos || []
+  );
+  const [totalVideoCount] = useState<number>(
+    () => initialSnapshot?.totalVideoCount || 2678
+  );
+  const [videoSchoolCount] = useState<number>(
+    () => initialSnapshot?.videoSchoolCount || 418
   );
   const [totalRawCount, setTotalRawCount] = useState<number>(
-    () => initialSnapshot?.totalRawCount || 9093
+    () => initialSnapshot?.totalRawCount || 16464
   );
   const [category, setCategory] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [showAllVs, setShowAllVs] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(() => !initialSnapshot);
   const [selectedRegion, setSelectedRegion] = useState<HomeRegion>(() =>
     lang === "ko" ? "KR" : "ALL"
   );
   const [autoGeoCountry, setAutoGeoCountry] = useState<string | null>(null);
 
-  // Initialize Region from URL (?region=...) -> saved user preference -> Vercel Geo IP auto-detection
+  // Initialize Region from URL (?region=...) -> saved preference -> Vercel Geo IP auto-detect
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
@@ -125,7 +105,6 @@ export default function CrossAdmitHomeClient({
       setSelectedRegion(saved as HomeRegion);
       return;
     }
-    // Auto-detect visitor country via Vercel edge header (/api/geo)
     fetch("/api/geo")
       .then((r) => r.json())
       .then((geo) => {
@@ -133,7 +112,6 @@ export default function CrossAdmitHomeClient({
         const cc = geo?.countryCode as string | null;
         if (cc) setAutoGeoCountry(cc);
         if (reg && VALID_HOME_REGIONS.has(reg) && reg !== "ALL") {
-          // If Korean visitor on /, stays KR; if overseas visitor on /en or non-KR IP, auto-tailor!
           if (lang !== "ko" || reg !== "KR") {
             setSelectedRegion(reg);
           }
@@ -154,7 +132,6 @@ export default function CrossAdmitHomeClient({
   };
 
   useEffect(() => {
-    // If SSR snapshot already populated everything and user hasn't toggled verifiedOnly, skip redundant initial fetch!
     if (initialSnapshot && !verifiedOnly) {
       setComparisons(initialSnapshot.comparisons);
       setLoading(false);
@@ -165,14 +142,12 @@ export default function CrossAdmitHomeClient({
     const load = async () => {
       try {
         if (initialSnapshot && verifiedOnly) {
-          // Only refetch verified comparisons (~18 KB) when user toggles verifiedOnly
           const caRes = await fetch("/api/crossadmit?verified=true");
           const caJson = await caRes.json();
           if (!active) return;
           if (caJson.success) setComparisons(caJson.comparisons || []);
           return;
         }
-        // Fallback when rendered without SSR snapshot: use lightweight endpoints (~250 KB total instead of 27 MB!)
         const [caRes, uniRes, rawRes] = await Promise.all([
           fetch(`/api/crossadmit?verified=${verifiedOnly ? "true" : "false"}`),
           fetch("/api/universities?mode=picker&includeTracks=true"),
@@ -187,8 +162,7 @@ export default function CrossAdmitHomeClient({
         if (rawJson.success) {
           const allRecs: LiveWireRecord[] = rawJson.records || [];
           setAllRawRecords(allRecs);
-          setTotalRawCount(rawJson.summary?.total || rawJson.stats?.ALL || allRecs.length || 9093);
-          setRecentRaw(buildRecentMix(allRecs));
+          setTotalRawCount(rawJson.summary?.total || rawJson.stats?.ALL || allRecs.length || 16464);
         }
       } catch (err) {
         console.error("[Home] Load error:", err);
@@ -207,7 +181,7 @@ export default function CrossAdmitHomeClient({
     [universities]
   );
 
-  // Scope featured records & comparisons to the selected Country/Region (with graceful global fallback)
+  // Scope featured records to selected Region (graceful global fallback)
   const regionRecords = useMemo(() => {
     if (selectedRegion === "ALL") return allRawRecords;
     const matched = allRawRecords.filter(
@@ -215,15 +189,10 @@ export default function CrossAdmitHomeClient({
         regionMatches(r.registeredRegion, selectedRegion) ||
         r.alsoAdmitted.some((a) => regionMatches(a.region, selectedRegion))
     );
-    return matched.length >= 2 ? matched : allRawRecords;
+    return matched.length >= 3 ? matched : allRawRecords;
   }, [allRawRecords, selectedRegion]);
 
-  const regionRecentRaw = useMemo(() => {
-    if (selectedRegion === "ALL") return recentRaw;
-    const matched = regionRecords.filter((r) => r.offerCount >= 2).slice(0, 8);
-    return matched.length >= 2 ? matched : recentRaw;
-  }, [regionRecords, recentRaw, selectedRegion]);
-
+  // Scope VS comparisons to selected Region
   const regionComparisons = useMemo(() => {
     if (selectedRegion === "ALL") return comparisons;
     const inRegion: ComputedComparison[] = [];
@@ -240,127 +209,126 @@ export default function CrossAdmitHomeClient({
     return inRegion.length >= 2 ? [...inRegion, ...rest] : comparisons;
   }, [comparisons, selectedRegion, uniBySlug]);
 
-  const filteredComparisons = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return regionComparisons.filter((c) => {
-      if (!c.isCurated && (c.percentage1 === 100 || c.percentage2 === 100)) return false;
-      if (category !== "all" && c.category !== category) return false;
-      if (!q) return true;
-      return (
-        c.university1.toLowerCase().includes(q) ||
-        c.university2.toLowerCase().includes(q) ||
-        c.title.ko.toLowerCase().includes(q) ||
-        c.title.en.toLowerCase().includes(q) ||
-        c.title.zh.toLowerCase().includes(q) ||
-        c.title.ja.toLowerCase().includes(q) ||
-        c.tag.toLowerCase().includes(q)
-      );
-    });
-  }, [regionComparisons, category, searchQuery]);
+  const visibleComparisons = useMemo(() => {
+    return regionComparisons
+      .filter((c) => {
+        if (!c.isCurated && (c.percentage1 === 100 || c.percentage2 === 100)) return false;
+        if (category !== "all" && c.category !== category) return false;
+        return true;
+      })
+      .slice(0, 6);
+  }, [regionComparisons, category]);
 
-  const visibleComparisons = showAllVs
-    ? filteredComparisons
-    : filteredComparisons.slice(0, 12);
+  // Top 6 Ranked Universities for the selected Region
+  const topRankedUniversities = useMemo(() => {
+    const realUnis = universities.filter((u) => !VIRTUAL_TRACK_SLUGS.has(u.slug));
+    const filtered =
+      selectedRegion === "ALL"
+        ? realUnis
+        : realUnis.filter((u) => regionMatches(u.region, selectedRegion));
+    const pool = filtered.length >= 4 ? filtered : realUnis;
+    return [...pool].sort((a, b) => (b.yieldRate || 0) - (a.yieldRate || 0)).slice(0, 6);
+  }, [universities, selectedRegion]);
+
+  // Top 3 YouTube Campus Videos for the selected Region
+  const regionVideos = useMemo(() => {
+    if (featuredVideos.length === 0) return [];
+    if (selectedRegion === "ALL") return featuredVideos.slice(0, 3);
+    const matched = featuredVideos.filter((v) => regionMatches(v.univRegion, selectedRegion));
+    return (matched.length >= 3 ? matched : [...matched, ...featuredVideos]).slice(0, 3);
+  }, [featuredVideos, selectedRegion]);
 
   const catKeys = ["all", "medical", "global", "koreaStudy", "rival", "contract"] as const;
   const activeRegionMeta = HOME_REGIONS.find((r) => r.id === selectedRegion) || HOME_REGIONS[0];
+  const realSchoolCount = Math.max(1142, universities.length - 5);
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-5 sm:py-7 space-y-8 sm:space-y-10">
-      {/* 0. INDEPENDENT COUNTRY / REGION SWITCHER (Separated from Language) */}
-      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white border-2 border-[#18181B] rounded-xl px-3.5 py-2.5 shadow-[3px_3px_0px_0px_#18181B]">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
-          <span className="shrink-0 text-[11px] font-black uppercase tracking-wider text-stone-500 pr-1 border-r border-stone-200">
-            {lang === "ko" ? "국가·권역" : "Region"}
-          </span>
-          {HOME_REGIONS.map((r) => {
-            const active = selectedRegion === r.id;
-            return (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => handleSelectRegion(r.id)}
-                className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black transition cursor-pointer border ${
-                  active
-                    ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                    : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-[#FEF9C3] hover:text-[#111111]"
-                }`}
-              >
-                <span>{r.flag}</span>
-                <span>{lang === "ko" ? r.labelKo : r.labelEn}</span>
-              </button>
-            );
-          })}
-        </div>
-        <div className="shrink-0 hidden lg:flex items-center gap-1.5 text-[11px] font-bold text-stone-500">
-          <span>
-            {lang === "ko"
-              ? `${activeRegionMeta.flag} ${activeRegionMeta.labelKo} 중심 보기`
-              : `${activeRegionMeta.flag} Viewing ${activeRegionMeta.labelEn}`}
-          </span>
+    <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-12 sm:space-y-16">
+      {/* 0. CLEAN WRAPPED REGION BAR (Zero Horizontal Scroll, Zero Clipped Text) */}
+      <section aria-label="Region selector" className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-white border-2 border-[#18181B] rounded-xl px-3.5 py-2.5 shadow-[3px_3px_0px_0px_#18181B]">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
+              {isKo ? "국가·권역" : "Region"}
+            </span>
+            {HOME_REGIONS.map((r) => {
+              const active = selectedRegion === r.id;
+              return (
+                <button
+                  key={r.id}
+                  type="button"
+                  onClick={() => handleSelectRegion(r.id)}
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black transition cursor-pointer border ${
+                    active
+                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                      : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-[#FEF9C3] hover:text-[#111111]"
+                  }`}
+                >
+                  <span>{r.flag}</span>
+                  <span>{isKo ? r.labelKo : r.labelEn}</span>
+                </button>
+              );
+            })}
+          </div>
           {autoGeoCountry && (
-            <span className="px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 font-black text-[10px]">
-              GEO:{autoGeoCountry}
+            <span className="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-stone-100 text-stone-500 font-black text-[10px] shrink-0">
+              <span>{activeRegionMeta.flag}</span>
+              <span>GEO:{autoGeoCountry}</span>
             </span>
           )}
         </div>
       </section>
 
-      {/* 1. CORE HERO: Interactive VS Comparator (Left) + Calm Editorial Random Featured Carousel (Right) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
-        <div className="xl:col-span-8 flex flex-col">
-          <InteractiveVsHero
-            universities={universities}
-            compact
-            selectedRegion={selectedRegion}
-          />
-        </div>
-        <div className="xl:col-span-4 flex flex-col gap-4">
-          <FeaturedHeroCarousel records={regionRecords} loading={loading} />
-          <HeroSideDigest
-            comparisons={regionComparisons}
-            universities={universities}
-            totalRawCount={totalRawCount}
-          />
-        </div>
+      {/* 1. HERO SECTION — BIG FULL-WIDTH VS ARENA (Single Focus Above the Fold) */}
+      <InteractiveVsHero
+        universities={universities}
+        compact={false}
+        hideInlineRaw
+        selectedRegion={selectedRegion}
+      />
+
+      {/* 2. FEATURED DB SECTION — Static 3x2 Curated Admissions Cards (Zero Horizontal Scroll) */}
+      <div className="border-t border-stone-200/80 pt-10 sm:pt-12">
+        <FeaturedDbShelf records={regionRecords} totalCount={totalRawCount} />
       </div>
 
-      {/* 2. FEATURED DB HORIZONTAL CAROUSEL (Curated / Random Shuffled Real Decisions) */}
-      <FeaturedDbShelf records={regionRecords} totalCount={totalRawCount} />
-
-      {/* 3. CORE PRODUCT: Focused CrossAdmit VS Grid */}
-      <section className="space-y-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-          <div>
+      {/* 3. POPULAR VS MATCHUPS — Focused 6-Card Grid + "전체 보기" CTA */}
+      <section className="border-t border-stone-200/80 pt-10 sm:pt-12 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="space-y-1">
             <span className="text-[11px] font-black text-stone-500 uppercase tracking-wider">
               {t.home.vsSectionKicker}
             </span>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
               {t.home.vsSectionTitle}
             </h2>
+            <p className="text-xs sm:text-sm font-medium text-stone-500">
+              {isKo
+                ? `${activeRegionMeta.flag} ${activeRegionMeta.labelKo} 기준 가장 많이 비교되는 핵심 동시합격 라이벌전입니다.`
+                : `Top head-to-head revealed preference matchups prioritized for ${activeRegionMeta.labelEn}.`}
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 sm:w-64">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-stone-500" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t.searchPlaceholder}
-                className="w-full border-2 border-[#111111] bg-white pl-8 pr-3 py-1.5 text-xs font-bold focus:outline-none focus:bg-[#FEF9C3]"
-              />
-            </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={toggleVerifiedOnly}
-              className={`nb-btn px-2.5 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer ${
-                verifiedOnly ? "bg-[#FDE047] text-[#111111]" : "bg-white text-stone-700"
+              className={`rounded-lg border px-3 py-2 text-xs font-black inline-flex items-center gap-1 cursor-pointer transition ${
+                verifiedOnly
+                  ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
+                  : "bg-white text-stone-700 border-stone-300 hover:border-[#18181B]"
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>{verifiedOnly ? t.home.verifiedOnlyBtn : t.home.allSamplesBtn}</span>
             </button>
+            <Link
+              href="/vs"
+              className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5"
+            >
+              <span>{isKo ? "VS 비교 전체 보기" : "View All VS Matchups"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
 
@@ -369,12 +337,11 @@ export default function CrossAdmitHomeClient({
             <button
               key={key}
               type="button"
-              onClick={() => {
-                setCategory(key);
-                setShowAllVs(false);
-              }}
-              className={`nb-btn px-3 py-1.5 text-xs font-black cursor-pointer ${
-                category === key ? "bg-[#111111] text-[#FDE047]" : "bg-white text-[#111111]"
+              onClick={() => setCategory(key)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold border cursor-pointer transition ${
+                category === key
+                  ? "bg-[#18181B] text-[#FDE047] border-[#18181B] font-black"
+                  : "bg-white text-stone-600 border-stone-200 hover:border-stone-400 hover:text-[#111111]"
               }`}
             >
               {t.cats[key]}
@@ -438,10 +405,16 @@ export default function CrossAdmitHomeClient({
 
                 <div className="space-y-2 pt-1">
                   <div className="flex justify-between text-sm font-black tabular gap-2">
-                    <span className="truncate" style={{ color: c.percentage1 >= c.percentage2 ? u1?.color || "#111" : "#71717A" }}>
+                    <span
+                      className="truncate"
+                      style={{ color: c.percentage1 >= c.percentage2 ? u1?.color || "#111" : "#71717A" }}
+                    >
                       {short1Display} {c.percentage1.toFixed(1)}%
                     </span>
-                    <span className="truncate text-right" style={{ color: c.percentage2 > c.percentage1 ? u2?.color || "#111" : "#71717A" }}>
+                    <span
+                      className="truncate text-right"
+                      style={{ color: c.percentage2 > c.percentage1 ? u2?.color || "#111" : "#71717A" }}
+                    >
                       {c.percentage2.toFixed(1)}% {short2Display}
                     </span>
                   </div>
@@ -451,9 +424,7 @@ export default function CrossAdmitHomeClient({
                   </div>
                   <div className="flex justify-between items-center text-xs font-semibold text-stone-500 pt-1">
                     <span className="tabular">95% CI {c.ciMargin}</span>
-                    <span className="text-[#111111] font-black">
-                      {t.home.detailsLink}
-                    </span>
+                    <span className="text-[#111111] font-black">{t.home.detailsLink}</span>
                   </div>
                 </div>
               </Link>
@@ -461,203 +432,323 @@ export default function CrossAdmitHomeClient({
           })}
         </div>
 
-        {filteredComparisons.length > 12 && !showAllVs && (
-          <div className="text-center pt-1">
-            <button
-              type="button"
-              onClick={() => setShowAllVs(true)}
-              className="nb-btn bg-white px-5 py-2 text-xs font-black cursor-pointer"
-            >
-              {t.home.moreVsPrefix}{filteredComparisons.length - 12}{t.home.moreVsSuffix}
-            </button>
-          </div>
-        )}
-
-        {filteredComparisons.length === 0 && !loading && (
-          <div className="nb-box bg-white p-8 text-center text-sm font-black">
+        {visibleComparisons.length === 0 && !loading && (
+          <div className="rounded-2xl border-2 border-stone-200 bg-white p-8 text-center text-sm font-bold text-stone-500">
             {t.home.noSearchResults}
           </div>
         )}
       </section>
 
-      {/* 3. RAW DATASET PREVIEW TABLE */}
-      <section className="nb-box bg-white overflow-hidden">
-        <div className="px-4 sm:px-5 py-3.5 bg-[#111111] text-white flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <Database className="w-4 h-4 text-[#FDE047]" />
-            <div>
-              <h2 className="text-sm sm:text-base font-black">
-                {t.home.rawPreviewTitle}
-              </h2>
-              <p className="text-[11px] text-stone-300 font-semibold">
-                {t.home.rawPreviewDescPrefix}{totalRawCount.toLocaleString()}{t.home.rawPreviewDescSuffix}
-              </p>
-            </div>
-          </div>
-          <Link
-            href="/raw"
-            className="nb-btn bg-[#FDE047] text-[#111111] px-3.5 py-1.5 text-xs font-black inline-flex items-center gap-1"
-          >
-            <span>
-              {t.home.openFullRawPrefix}{totalRawCount.toLocaleString()}{t.home.openFullRawSuffix}
+      {/* 4. REVEALED PREFERENCE RANKINGS — Dedicated Single Section (Top 6 + "전체 보기") */}
+      <section className="border-t border-stone-200/80 pt-10 sm:pt-12 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="space-y-1">
+            <span className="text-[11px] font-black text-stone-500 uppercase tracking-wider">
+              REVEALED PREFERENCE INDEX · {realSchoolCount.toLocaleString()} UNIVERSITIES
             </span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
+              {isKo
+                ? `${activeRegionMeta.flag} ${activeRegionMeta.labelKo} 선호도 랭킹 TOP 6`
+                : `${activeRegionMeta.flag} Top 6 Revealed Preference Rankings (${activeRegionMeta.labelEn})`}
+            </h2>
+            <p className="text-xs sm:text-sm font-medium text-stone-500">
+              {isKo
+                ? "복수합격자 최종 등록 선호도(Yield)를 기반으로 산출한 대학 선호 지표입니다."
+                : "Universities ranked by real student cross-admit enrollment preference and yield."}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Link
+              href="/tier"
+              className="rounded-lg border border-stone-300 hover:border-[#18181B] bg-white px-3.5 py-2 text-xs font-bold text-stone-700 hover:text-[#111111] inline-flex items-center gap-1.5 transition"
+            >
+              <Trophy className="w-3.5 h-3.5" />
+              <span>{isKo ? "티어표·16강 월드컵" : "Tier & World Cup"}</span>
+            </Link>
+            <Link
+              href="/rankings"
+              className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5"
+            >
+              <span>{isKo ? "선호도 랭킹 전체 보기" : "View Full Rankings"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs border-collapse">
-            <thead>
-              <tr className="bg-[#FEF9C3] border-b-2 border-[#111111] text-[11px] font-black text-stone-800">
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">{t.home.colYear}</th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">{t.home.colRegion}</th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">{t.home.colEnrolled}</th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">{t.home.colAlso}</th>
-                <th className="text-left px-3 py-2.5 whitespace-nowrap">{t.home.colSpecs}</th>
-                <th className="text-left px-3 py-2.5">{t.home.colReview}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-stone-200 font-mono">
-              {regionRecentRaw.map((r) => (
-                <tr key={r.id} className="hover:bg-[#FFFBEB] transition">
-                  <td className="px-3 py-2.5 font-bold tabular whitespace-nowrap">{r.year}</td>
-                  <td className="px-3 py-2.5 whitespace-nowrap font-sans font-bold">
-                    {REGION_FLAG[r.registeredRegion] || "🌐"} {r.registeredRegion}
-                  </td>
-                  <td className="px-3 py-2.5 whitespace-nowrap font-sans">
-                    <Link
-                      href={r.detailHref}
-                      className="font-black hover:underline inline-flex items-center gap-1.5"
-                    >
-                      {r.registeredLogoUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={r.registeredLogoUrl}
-                          alt={r.registeredShort}
-                          className="w-5 h-5 object-contain bg-white border border-[#111111] p-0.5 shrink-0"
-                        />
-                      ) : (
-                        <span
-                          className="w-2 h-2 rounded-full shrink-0"
-                          style={{ backgroundColor: r.registeredColor }}
-                        />
-                      )}
-                      <span>
-                        {r.registeredNameLocalized
-                          ? formatUniversityName(r.registeredNameLocalized, lang, r.registeredRegion)
-                          : r.registeredUniversity}
-                      </span>
-                    </Link>
-                    <span className="text-stone-500 text-[11px] ml-1.5">{r.major}</span>
-                  </td>
-                  <td className="px-3 py-2.5 font-sans">
-                    <div className="flex flex-wrap gap-1">
-                      {r.alsoAdmitted.slice(0, 3).map((a, i) =>
-                        r.registeredSlug && a.slug ? (
-                          <Link
-                            key={i}
-                            href={`/vs/${r.registeredSlug}-vs-${a.slug}`}
-                            className="bg-stone-100 hover:bg-[#FDE047] border border-[#111111]/40 px-1.5 py-0.5 text-[10.5px] font-bold whitespace-nowrap"
-                          >
-                            {a.shortName}
-                          </Link>
-                        ) : (
-                          <span
-                            key={i}
-                            className="bg-stone-100 border border-stone-300 px-1.5 py-0.5 text-[10.5px] font-bold whitespace-nowrap"
-                          >
-                            {a.shortName}
-                          </span>
-                        )
-                      )}
-                      {r.alsoAdmitted.length > 3 && (
-                        <span className="text-[10px] font-bold text-stone-400">
-                          +{r.alsoAdmitted.length - 3}
-                        </span>
-                      )}
-                    </div>
-                  </td>
-                  <td className="px-3 py-2.5 whitespace-nowrap text-[11px] font-semibold text-stone-700">
-                    {[r.gpa ? `GPA ${r.gpa}` : "", r.testScore || "", r.scholarship || ""]
-                      .filter(Boolean)
-                      .slice(0, 2)
-                      .join(" · ") || "—"}
-                  </td>
-                  <td className="px-3 py-2.5 font-sans text-stone-600 max-w-[260px] truncate">
-                    {r.review ? `“${r.review}”` : "—"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {topRankedUniversities.map((u, idx) => (
+            <Link
+              key={u.slug}
+              href={`/univ/${u.slug}`}
+              className="rounded-2xl border-2 border-stone-200 hover:border-[#18181B] hover:shadow-[0_5px_0_#18181B] hover:-translate-y-0.5 bg-white p-5 flex items-center gap-4 transition group"
+            >
+              <div
+                className={`w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm shrink-0 tabular ${
+                  idx === 0
+                    ? "bg-[#FDE047] text-[#111111] border-2 border-[#18181B]"
+                    : "bg-stone-100 text-stone-700 border border-stone-200"
+                }`}
+              >
+                #{idx + 1}
+              </div>
+              <UniversityEmblem
+                shortName={u.shortName}
+                color={u.color}
+                logoUrl={u.logoUrl}
+                countryCode={u.countryCode}
+                size="md"
+              />
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="text-sm sm:text-base font-black text-[#111111] truncate group-hover:underline">
+                  {formatUniversityName(u.name, lang, u.countryCode)}
+                </div>
+                <div className="text-xs font-semibold text-stone-500 truncate">
+                  {u.city}, {u.country}
+                </div>
+                <div className="flex items-center gap-2 pt-0.5">
+                  <div className="h-2 flex-1 rounded-full bg-stone-100 overflow-hidden">
+                    <div
+                      className="h-full rounded-full"
+                      style={{
+                        width: `${Math.min(100, Math.max(15, u.yieldRate || 50))}%`,
+                        backgroundColor: u.color || "#18181B",
+                      }}
+                    />
+                  </div>
+                  <span className="text-xs font-black text-[#111111] tabular shrink-0">
+                    {Math.round(u.yieldRate || 0)}%
+                  </span>
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* 4. Minimal 4-Card Utility Strip (Rankings / Tier Studio / Map / Lounges) */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <Link
-          href="/rankings"
-          className="nb-box-sm bg-[#FDE047] hover:bg-[#FEF08A] p-4 flex items-center justify-between gap-3 transition"
-        >
-          <div className="space-y-0.5">
-            <div className="text-xs font-black inline-flex items-center gap-1.5">
-              <Award className="w-4 h-4" />
-              <span>{t.home.cardRankingsTitle}</span>
+      {/* 5. UNIVERSITY YOUTUBE VIDEO HUB — Dedicated Single Section (3 Cards + "전체 보기") */}
+      {regionVideos.length > 0 && (
+        <section className="border-t border-stone-200/80 pt-10 sm:pt-12 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-1">
+              <span className="text-[11px] font-black text-stone-500 uppercase tracking-wider">
+                CAMPUS & ADMISSIONS VIDEO ARCHIVE · {totalVideoCount.toLocaleString()} VIDEOS
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
+                {isKo ? "대학별 유튜브 영상 아카이브" : "University YouTube Video Hub"}
+              </h2>
+              <p className="text-xs sm:text-sm font-medium text-stone-500">
+                {isKo
+                  ? `전 세계 ${videoSchoolCount.toLocaleString()}개 대학의 캠퍼스 투어·입시 후기·재학생 브이로그를 주제별·대학별로 모아봅니다.`
+                  : `Browse curated campus tours, admissions stats, and student vlogs across ${videoSchoolCount.toLocaleString()} universities.`}
+              </p>
             </div>
-            <p className="text-[11px] font-bold text-[#111111]/75">
-              {t.home.cardRankingsDesc}
-            </p>
-          </div>
-          <ArrowRight className="w-4 h-4 shrink-0" />
-        </Link>
 
-        <Link
-          href="/tier"
-          className="nb-box-sm bg-white hover:bg-[#FEF9C3] p-4 flex items-center justify-between gap-3 transition"
-        >
-          <div className="space-y-0.5">
-            <div className="text-xs font-black inline-flex items-center gap-1.5">
-              <Trophy className="w-4 h-4" />
-              <span>{t.home.cardTierTitle}</span>
-            </div>
-            <p className="text-[11px] font-semibold text-stone-600">
-              {t.home.cardTierDesc}
-            </p>
+            <Link
+              href="/youtube"
+              className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
+            >
+              <span>
+                {isKo
+                  ? `유튜브 아카이브 전체 보기 (${totalVideoCount.toLocaleString()}개)`
+                  : `Explore All ${totalVideoCount.toLocaleString()} Videos`}
+              </span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
-          <ArrowRight className="w-4 h-4 shrink-0" />
-        </Link>
 
-        <Link
-          href="/map"
-          className="nb-box-sm bg-white hover:bg-[#FEF9C3] p-4 flex items-center justify-between gap-3 transition"
-        >
-          <div className="space-y-0.5">
-            <div className="text-xs font-black inline-flex items-center gap-1.5">
-              <MapIcon className="w-4 h-4" />
-              <span>{t.home.cardMapTitle}</span>
-            </div>
-            <p className="text-[11px] font-semibold text-stone-600">
-              {t.home.cardMapDesc}
-            </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {regionVideos.map((v) => (
+              <Link
+                key={`${v.univSlug}-${v.id}`}
+                href={`/youtube?univ=${encodeURIComponent(v.univSlug)}`}
+                className="rounded-2xl border-2 border-stone-200 hover:border-[#18181B] hover:shadow-[0_6px_0_#18181B] hover:-translate-y-0.5 bg-white overflow-hidden flex flex-col transition group"
+              >
+                <div className="relative aspect-video bg-stone-900 overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
+                    alt={v.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  />
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition flex items-center justify-center">
+                    <span className="w-12 h-12 rounded-full bg-[#18181B]/90 text-[#FDE047] flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                      <Play className="w-5 h-5 fill-current ml-0.5" />
+                    </span>
+                  </div>
+                  {v.duration && (
+                    <span className="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-black px-1.5 py-0.5 rounded tabular">
+                      {v.duration}
+                    </span>
+                  )}
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-2">
+                      <UniversityEmblem
+                        shortName={v.univShort}
+                        color={v.univColor}
+                        logoUrl={v.univLogoUrl}
+                        countryCode={v.univCountryCode}
+                        size="xs"
+                      />
+                      <span className="text-xs font-black text-stone-700 truncate">
+                        {formatUniversityName(v.univName, lang, v.univCountryCode)}
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-black text-[#111111] leading-snug line-clamp-2 group-hover:underline">
+                      {v.title}
+                    </h3>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-stone-500 pt-2 border-t border-stone-100">
+                    <span className="truncate">{v.channel}</span>
+                    {v.views && <span className="shrink-0 tabular">{v.views}</span>}
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
-          <ArrowRight className="w-4 h-4 shrink-0" />
-        </Link>
+        </section>
+      )}
 
-        <Link
-          href="/lounge"
-          className="nb-box-sm bg-white hover:bg-[#FEF9C3] p-4 flex items-center justify-between gap-3 transition"
-        >
-          <div className="space-y-0.5">
-            <div className="text-xs font-black inline-flex items-center gap-1.5">
-              <Building2 className="w-4 h-4" />
-              <span>{t.home.cardLoungeTitle}</span>
-            </div>
-            <p className="text-[11px] font-semibold text-stone-600">
-              {t.home.cardLoungeDesc}
+      {/* 6. APPLICANT SPEC MATCHER — Dedicated Single Spotlight Section */}
+      <section className="border-t border-stone-200/80 pt-10 sm:pt-12">
+        <div className="rounded-2xl border-2 border-[#18181B] bg-[#FFFBEB] shadow-[5px_5px_0px_0px_#18181B] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2.5 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 bg-[#18181B] text-[#FDE047] rounded-md px-2.5 py-1 text-[11px] font-black uppercase tracking-wider">
+              <Target className="w-3.5 h-3.5" />
+              <span>{isKo ? "유사 스펙 합격·불합격 매칭" : "APPLICANT PROFILE MATCHER"}</span>
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
+              {isKo
+                ? "내 내신·수능·GPA와 비슷한 지원자는 어디에 붙었을까?"
+                : "See where applicants with your exact GPA & test scores got admitted"}
+            </h2>
+            <p className="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed">
+              {isKo
+                ? `${totalRawCount.toLocaleString()}건의 실제 합격·불합격 데이터에서 비슷한 스펙 구간과 희망 전공을 필터링해 합격선과 동시합격 패턴을 바로 비교하세요.`
+                : `Filter ${totalRawCount.toLocaleString()} real admissions profiles by GPA, SAT/ACT, and target major to inspect actual admit, waitlist, and rejection outcomes.`}
             </p>
           </div>
-          <ArrowRight className="w-4 h-4 shrink-0" />
-        </Link>
+
+          <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+            <Link
+              href="/match"
+              className="nb-btn bg-[#18181B] text-[#FDE047] px-6 py-3 text-sm font-black inline-flex items-center justify-center gap-2"
+            >
+              <span>{isKo ? "스펙 매칭 전체 보기" : "Open Spec Matcher"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/crossadmit/register"
+              className="nb-btn bg-[#A3E635] text-[#111111] px-6 py-2.5 text-xs font-black inline-flex items-center justify-center gap-1.5"
+            >
+              <span>{isKo ? "내 합격 기록 익명 등록하기" : "Log Your Own Admission"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. EXPLORE MORE TOOLS — Dedicated Clean 4-Card Directory */}
+      <section className="border-t border-stone-200/80 pt-10 sm:pt-12 space-y-5">
+        <div className="space-y-1">
+          <span className="text-[11px] font-black text-stone-500 uppercase tracking-wider">
+            {isKo ? "더 많은 크로스어드밋 탐색 도구" : "MORE EXPLORATION TOOLS"}
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
+            {isKo ? "지도·라운지·유학 허브 바로가기" : "Explore by Map, Lounge & Study Guides"}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link
+            href="/map"
+            className="rounded-2xl border-2 border-stone-200 hover:border-[#18181B] hover:shadow-[0_5px_0_#18181B] hover:-translate-y-0.5 bg-white p-5 flex flex-col justify-between gap-4 transition group"
+          >
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200 flex items-center justify-center text-[#111111]">
+                <MapIcon className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-black text-[#111111] group-hover:underline">
+                {t.home.cardMapTitle}
+              </h3>
+              <p className="text-xs font-medium text-stone-500 leading-relaxed">
+                {t.home.cardMapDesc}
+              </p>
+            </div>
+            <span className="text-xs font-black text-[#111111] inline-flex items-center gap-1">
+              <span>{isKo ? "지도 전체 보기" : "Open Map"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </Link>
+
+          <Link
+            href="/lounge"
+            className="rounded-2xl border-2 border-stone-200 hover:border-[#18181B] hover:shadow-[0_5px_0_#18181B] hover:-translate-y-0.5 bg-white p-5 flex flex-col justify-between gap-4 transition group"
+          >
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200 flex items-center justify-center text-[#111111]">
+                <Building2 className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-black text-[#111111] group-hover:underline">
+                {t.home.cardLoungeTitle}
+              </h3>
+              <p className="text-xs font-medium text-stone-500 leading-relaxed">
+                {t.home.cardLoungeDesc}
+              </p>
+            </div>
+            <span className="text-xs font-black text-[#111111] inline-flex items-center gap-1">
+              <span>{isKo ? "대학 라운지 전체 보기" : "Browse Lounges"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </Link>
+
+          <Link
+            href="/study-in-korea"
+            className="rounded-2xl border-2 border-stone-200 hover:border-[#18181B] hover:shadow-[0_5px_0_#18181B] hover:-translate-y-0.5 bg-white p-5 flex flex-col justify-between gap-4 transition group"
+          >
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-[#FEF9C3] border border-[#18181B]/20 flex items-center justify-center text-[#111111]">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-black text-[#111111] group-hover:underline">
+                {isKo ? "한국 유학 허브 (Study in Korea)" : "Study in Korea Hub"}
+              </h3>
+              <p className="text-xs font-medium text-stone-500 leading-relaxed">
+                {isKo
+                  ? "외국인 유학생을 위한 한국 252개 대학 영어트랙·GKS 장학금·SKY/KAIST 비교 가이드."
+                  : "Compare 252 Korean universities, English tracks, GKS scholarships, and international admissions."}
+              </p>
+            </div>
+            <span className="text-xs font-black text-[#111111] inline-flex items-center gap-1">
+              <span>{isKo ? "유학 허브 전체 보기" : "Explore Study in Korea"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </Link>
+
+          <Link
+            href="/tier"
+            className="rounded-2xl border-2 border-stone-200 hover:border-[#18181B] hover:shadow-[0_5px_0_#18181B] hover:-translate-y-0.5 bg-white p-5 flex flex-col justify-between gap-4 transition group"
+          >
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200 flex items-center justify-center text-[#111111]">
+                <Award className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-black text-[#111111] group-hover:underline">
+                {t.home.cardTierTitle}
+              </h3>
+              <p className="text-xs font-medium text-stone-500 leading-relaxed">
+                {t.home.cardTierDesc}
+              </p>
+            </div>
+            <span className="text-xs font-black text-[#111111] inline-flex items-center gap-1">
+              <span>{isKo ? "티어표·월드컵 보기" : "Open Tier Studio"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </Link>
+        </div>
       </section>
     </main>
   );

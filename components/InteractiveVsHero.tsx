@@ -253,11 +253,13 @@ function getRegionQuickPresets(
 export default function InteractiveVsHero({
   universities,
   compact = false,
+  hideInlineRaw = false,
   externalPair,
   selectedRegion,
 }: {
   universities: AutocompleteUniversity[];
   compact?: boolean;
+  hideInlineRaw?: boolean;
   externalPair?: { left: string; right: string; nonce: number } | null;
   selectedRegion?: HomeRegion;
 }) {
@@ -601,7 +603,8 @@ export default function InteractiveVsHero({
         </div>
       </div>
 
-      {/* Immediate Raw Selection Dataset Preview right underneath VS */}
+      {/* Immediate Raw Selection Dataset Preview right underneath VS (hidden on clean Homepage hero) */}
+      {!hideInlineRaw && (
       <div className="border-t-2 border-stone-200 pt-6 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
@@ -939,6 +942,7 @@ export default function InteractiveVsHero({
           )}
         </div>
       </div>
+      )}
     </section>
   );
 }

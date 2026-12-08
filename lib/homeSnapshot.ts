@@ -24,10 +24,30 @@ export interface PickerUniversity {
   hasMedical: boolean;
 }
 
+export interface HomeFeaturedVideo {
+  id: string;
+  youtubeId: string;
+  title: string;
+  channel: string;
+  views?: string;
+  duration?: string;
+  tag?: string;
+  univSlug: string;
+  univShort: string;
+  univName: { ko: string; en: string; zh: string; ja: string };
+  univRegion: WorldRegion;
+  univCountryCode: string;
+  univColor: string;
+  univLogoUrl?: string;
+}
+
 export interface HomeSsrSnapshot {
   comparisons: ComputedComparison[];
   universities: PickerUniversity[];
   featuredRecords: LiveWireRecord[];
+  featuredVideos: HomeFeaturedVideo[];
+  totalVideoCount: number;
+  videoSchoolCount: number;
   totalRawCount: number;
   multiOfferCount: number;
 }
@@ -287,10 +307,47 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     if ((a.alsoAdmitted?.length || 0) >= 1) multiOfferCount++;
   }
 
+  // Pick a compact regional set of top YouTube campus/admissions videos (~24 items, < 3 KB)
+  const featuredVideos: HomeFeaturedVideo[] = [];
+  let totalVideoCount = 0;
+  let videoSchoolCount = 0;
+  const perRegVidCount = new Map<string, number>();
+  const sortedUnisForVid = [...allUnis].sort((a, b) => (b.yieldRate || 0) - (a.yieldRate || 0));
+  for (const u of sortedUnisForVid) {
+    const vids = (u.youtube || []).filter((v) => Boolean(v.youtubeId));
+    if (vids.length === 0) continue;
+    videoSchoolCount++;
+    totalVideoCount += vids.length;
+    const regKey = u.region === "CA" ? "US" : u.region === "AU" ? "ASIA" : u.region;
+    const currentRegCount = perRegVidCount.get(regKey) || 0;
+    if (currentRegCount >= 4) continue;
+    const v = vids[0];
+    featuredVideos.push({
+      id: v.id,
+      youtubeId: v.youtubeId!,
+      title: v.title,
+      channel: v.channel,
+      views: v.views,
+      duration: v.duration,
+      tag: v.tag,
+      univSlug: u.slug,
+      univShort: u.shortName,
+      univName: u.name,
+      univRegion: u.region,
+      univCountryCode: u.countryCode,
+      univColor: u.color,
+      univLogoUrl: u.logoUrl,
+    });
+    perRegVidCount.set(regKey, currentRegCount + 1);
+  }
+
   const value: HomeSsrSnapshot = {
     comparisons,
     universities,
     featuredRecords: featured,
+    featuredVideos,
+    totalVideoCount,
+    videoSchoolCount,
     totalRawCount: adms.length,
     multiOfferCount,
   };

@@ -413,7 +413,7 @@ export default function UniversityVideosClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* LEFT SIDEBAR: MULTI-FACET FILTERS */}
         <aside
-          className={`lg:col-span-3 space-y-4 lg:sticky lg:top-[116px] lg:max-h-[calc(100vh-132px)] lg:overflow-y-auto lg:pr-1 ${
+          className={`lg:col-span-3 space-y-4 lg:sticky lg:top-[76px] lg:max-h-[calc(100vh-92px)] lg:overflow-y-auto lg:pr-1 ${
             mobileFilterOpen ? "block" : "hidden lg:block"
           }`}
         >

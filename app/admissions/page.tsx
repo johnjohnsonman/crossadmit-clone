@@ -923,13 +923,6 @@ function AdmissionsDatasetInner() {
           </div>
         </div>
       </main>
-
-      {/* Bottom Reverse-Direction Ticker synced with current filter */}
-      {dynamicBottomTickerItems.length >= 4 && (
-        <div className="mt-8">
-          <LiveDecisionTicker variant="bottom" items={dynamicBottomTickerItems} />
-        </div>
-      )}
     </div>
   );
 }

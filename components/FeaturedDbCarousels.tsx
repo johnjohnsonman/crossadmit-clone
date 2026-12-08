@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
 import { useApp } from "./AppContext";
@@ -620,8 +620,8 @@ export function HeroSideDigest({
 }
 
 /**
- * 2. Lower Editorial Horizontal Carousel Shelf ("Featured DB")
- * Calm horizontal scroll with manual arrows + theme tabs + random shuffle (zero jitter)
+ * 2. Calm Editorial Featured DB Grid (Static 3x2 grid — ZERO horizontal scroll!)
+ * Theme tabs + random shuffle + prominent "전체 합격 DB 보기" CTA
  */
 export function FeaturedDbShelf({
   records,
@@ -632,7 +632,6 @@ export function FeaturedDbShelf({
 }) {
   const { lang } = useApp();
   const isKo = lang === "ko";
-  const scrollerRef = useRef<HTMLDivElement | null>(null);
 
   const [theme, setTheme] = useState<FeaturedTheme>("all");
   const [shuffleSeed, setShuffleSeed] = useState(0);
@@ -662,70 +661,66 @@ export function FeaturedDbShelf({
     let pool: LiveWireRecord[] = [];
 
     if (theme === "all") {
-      pool = buildSpotlightDeck(records);
+      pool = buildSpotlightDeck(records, shuffleSeed > 0);
     } else if (theme === "snu_med") {
-      pool = shuffleArray(rich.filter(isSnuVsMed));
+      pool = shuffleSeed > 0 ? shuffleArray(rich.filter(isSnuVsMed)) : rich.filter(isSnuVsMed);
     } else if (theme === "twist_rej") {
-      pool = shuffleArray(rich.filter(isHighSpecTwist));
+      pool = shuffleSeed > 0 ? shuffleArray(rich.filter(isHighSpecTwist)) : rich.filter(isHighSpecTwist);
     } else if (theme === "multi4") {
-      pool = shuffleArray(rich.filter((r) => r.offerCount >= 4));
+      pool = shuffleSeed > 0 ? shuffleArray(rich.filter((r) => r.offerCount >= 4)) : rich.filter((r) => r.offerCount >= 4);
     } else if (theme === "scholarship") {
-      pool = shuffleArray(rich.filter((r) => Boolean(r.scholarship)));
+      pool = shuffleSeed > 0 ? shuffleArray(rich.filter((r) => Boolean(r.scholarship))) : rich.filter((r) => Boolean(r.scholarship));
     } else if (theme === "kr_regional") {
-      pool = shuffleArray(rich.filter(isKrRegional));
+      pool = shuffleSeed > 0 ? shuffleArray(rich.filter(isKrRegional)) : rich.filter(isKrRegional);
     }
 
-    return pool.slice(0, 12);
+    if (pool.length === 0) pool = buildSpotlightDeck(records, false);
+    return pool.slice(0, 6);
   }, [records, theme, shuffleSeed]);
-
-  const scrollByCards = (dir: -1 | 1) => {
-    if (!scrollerRef.current) return;
-    scrollerRef.current.scrollBy({ left: dir * 380, behavior: "smooth" });
-  };
 
   if (records.length === 0) return null;
 
   return (
-    <section className="space-y-4">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-        <div>
+    <section className="space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="space-y-1">
           <span className="text-[11px] font-black text-stone-500 uppercase tracking-wider">
-            FEATURED ADMISSIONS ARCHIVE · {totalCount.toLocaleString()} RECORDS
+            FEATURED ADMISSIONS DB · {totalCount.toLocaleString()} RECORDS
           </span>
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#111111]">
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
             {isKo ? "주목할 만한 실제 합격·불합격 기록" : "Featured Applicant Decisions"}
           </h2>
+          <p className="text-xs sm:text-sm font-medium text-stone-500">
+            {isKo
+              ? "실제 복수합격자의 스펙, 최종 등록 대학, 선택 사유를 핵심 사례 위주로 모았습니다."
+              : "Real multi-offer decisions with verified specs, rejected schools, and enrollment reasons."}
+          </p>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setShuffleSeed((s) => s + 1)}
-            className="rounded-lg border border-stone-300 hover:border-[#18181B] bg-white px-3 py-1.5 text-xs font-bold text-stone-700 hover:text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition"
+            className="rounded-lg border border-stone-300 hover:border-[#18181B] bg-white px-3 py-2 text-xs font-bold text-stone-700 hover:text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition"
           >
             <Shuffle className="w-3.5 h-3.5" />
-            <span>{isKo ? "랜덤 섞기" : "Shuffle"}</span>
+            <span>{isKo ? "다른 사례 보기" : "Shuffle"}</span>
           </button>
-          <button
-            type="button"
-            onClick={() => scrollByCards(-1)}
-            aria-label="Scroll left"
-            className="rounded-lg border border-stone-300 hover:border-[#18181B] bg-white p-1.5 text-stone-700 hover:text-[#111111] cursor-pointer transition"
+          <Link
+            href="/raw"
+            className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5"
           >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollByCards(1)}
-            aria-label="Scroll right"
-            className="rounded-lg border border-stone-300 hover:border-[#18181B] bg-white p-1.5 text-stone-700 hover:text-[#111111] cursor-pointer transition"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
+            <span>
+              {isKo
+                ? `합격 DB 전체 보기 (${totalCount.toLocaleString()}건)`
+                : `View All ${totalCount.toLocaleString()} Records`}
+            </span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
 
-      {/* Minimal text-only theme tabs */}
+      {/* Clean wrapping theme tabs */}
       <div className="flex flex-wrap items-center gap-1.5">
         {tabs.map((tab) => {
           const active = theme === tab.key;
@@ -733,10 +728,7 @@ export function FeaturedDbShelf({
             <button
               key={tab.key}
               type="button"
-              onClick={() => {
-                setTheme(tab.key);
-                scrollerRef.current?.scrollTo({ left: 0, behavior: "smooth" });
-              }}
+              onClick={() => setTheme(tab.key)}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold border cursor-pointer transition ${
                 active
                   ? "bg-[#18181B] text-[#FDE047] border-[#18181B] font-black"
@@ -749,11 +741,8 @@ export function FeaturedDbShelf({
         })}
       </div>
 
-      {/* Horizontal card shelf */}
-      <div
-        ref={scrollerRef}
-        className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth"
-      >
+      {/* Clean Static 3x2 Card Grid (Zero Horizontal Scroll) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {items.map((r) => {
           const schoolName = r.registeredNameLocalized
             ? formatUniversityName(r.registeredNameLocalized, lang, r.registeredRegion)
@@ -764,11 +753,11 @@ export function FeaturedDbShelf({
             <Link
               key={r.id}
               href={r.detailHref}
-              className="snap-start w-[310px] sm:w-[355px] shrink-0 rounded-xl border border-stone-200 hover:border-[#18181B] bg-white p-5 flex flex-col justify-between gap-3.5 transition group"
+              className="rounded-2xl border-2 border-stone-200 hover:border-[#18181B] hover:shadow-[0_6px_0_#18181B] hover:-translate-y-0.5 bg-white p-5 flex flex-col justify-between gap-4 transition group"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-[11px] font-bold text-stone-400">
-                  <span className="text-stone-700 font-black">
+                  <span className="text-[#111111] bg-[#FEF9C3] border border-[#18181B]/20 px-2 py-0.5 rounded font-black">
                     {getEditorialLabel(r, isKo)}
                   </span>
                   <span className="tabular">
@@ -776,35 +765,35 @@ export function FeaturedDbShelf({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3">
                   <UniversityEmblem
                     shortName={r.registeredShort}
                     color={r.registeredColor}
                     logoUrl={r.registeredLogoUrl}
                     countryCode={r.registeredCountryCode}
-                    size="sm"
+                    size="md"
                   />
                   <div className="min-w-0">
-                    <div className="text-sm font-black text-[#111111] truncate group-hover:underline">
+                    <div className="text-base font-black text-[#111111] truncate group-hover:underline">
                       {schoolName}
                     </div>
-                    <div className="text-[11px] font-semibold text-stone-500 truncate">
+                    <div className="text-xs font-semibold text-stone-500 truncate">
                       {r.major} · {r.admissionType}
                     </div>
                   </div>
                 </div>
 
                 {specLine && (
-                  <div className="text-[11px] font-bold text-stone-700 bg-[#FAFAF9] border border-stone-200/80 rounded-md px-2.5 py-1.5 tabular truncate">
+                  <div className="text-xs font-bold text-stone-700 bg-[#FAFAF9] border border-stone-200 rounded-lg px-3 py-2 tabular truncate">
                     {specLine}
                   </div>
                 )}
 
-                <div className="flex flex-wrap gap-1 text-[10.5px] font-bold">
+                <div className="flex flex-wrap gap-1.5 text-[11px] font-bold">
                   {r.alsoAdmitted.slice(0, 2).map((a, i) => (
                     <span
                       key={`a-${i}`}
-                      className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-stone-700"
+                      className="rounded-md bg-stone-100 border border-stone-200 px-2 py-0.5 text-stone-700"
                     >
                       {isKo ? "합격" : "Adm"} {a.shortName}
                     </span>
@@ -817,7 +806,7 @@ export function FeaturedDbShelf({
                   {(r.rejectedSchools || []).slice(0, 2).map((j, i) => (
                     <span
                       key={`j-${i}`}
-                      className="rounded bg-rose-50/70 border border-rose-200/80 px-1.5 py-0.5 text-rose-700"
+                      className="rounded-md bg-rose-50/70 border border-rose-200/80 px-2 py-0.5 text-rose-700"
                     >
                       {isKo ? "불합격" : "Rej"} {j.shortName}
                     </span>
@@ -831,7 +820,7 @@ export function FeaturedDbShelf({
                 )}
               </div>
 
-              <div className="pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] font-bold text-stone-500">
+              <div className="pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-stone-500">
                 <span>
                   {r.offerCount >= 2
                     ? isKo
@@ -839,9 +828,9 @@ export function FeaturedDbShelf({
                       : `${r.offerCount} offers`
                     : r.status}
                 </span>
-                <span className="text-[#111111] font-black inline-flex items-center gap-0.5">
-                  {isKo ? "상세 보기" : "View"}
-                  <ArrowRight className="w-3 h-3" />
+                <span className="text-[#111111] font-black inline-flex items-center gap-1">
+                  {isKo ? "기록 보기" : "Read record"}
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
             </Link>

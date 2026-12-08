@@ -1,14 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useApp } from "./AppContext";
-import LiveDecisionTicker from "./LiveDecisionTicker";
 
 export default function Footer() {
   const { lang, t } = useApp();
-  const pathname = usePathname();
-  const showBottomTicker = pathname !== "/admissions";
 
   const trendingLinks =
     lang === "zh"
@@ -41,9 +37,6 @@ export default function Footer() {
 
   return (
     <div className="mt-16">
-      {/* Global Bottom Reverse-Direction Ticker */}
-      {showBottomTicker && <LiveDecisionTicker variant="bottom" />}
-
       <footer className="bg-[#111111] text-white border-t-[3px] border-[#111111]">
         <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
           <div className="space-y-2.5 md:col-span-2">

@@ -18,7 +18,6 @@ import {
   PlaySquare,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import LiveDecisionTicker from "./LiveDecisionTicker";
 import LanguageDropdown from "./LanguageDropdown";
 
 export default function Navbar() {
@@ -83,9 +82,6 @@ export default function Navbar() {
 
   return (
     <div className="sticky top-0 z-50">
-      {/* Top Slow Real-Data Multi-Offer Ticker */}
-      <LiveDecisionTicker variant="top" compact />
-
       {/* Streamlined Production Header */}
       <header className="bg-white/95 backdrop-blur border-b-2 border-[#18181B]">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
