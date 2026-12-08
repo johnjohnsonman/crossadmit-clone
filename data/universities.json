@@ -151906,8 +151906,7 @@
       "suneungRatio": 1.96,
       "totalStudents": 14157,
       "source": "대학알리미 공식 공시 (2026)"
-    },
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/KNU-VerticalSignature.gif/960px-KNU-VerticalSignature.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
   },
   {
     "slug": "jejunu",
@@ -168791,7 +168790,6 @@
     ],
     "yieldRate": 60,
     "members": 541,
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/en/5/53/Donga.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "coverGradient": "linear-gradient(135deg, #003876 0%, #111111 100%)",
     "description": {
       "ko": "동아대학교(Busan)의 복수합격 선택 통계, 입학 공지, 학과 정보 및 재학생·합격자 아카이브입니다.",
@@ -170736,8 +170734,7 @@
       "suneungRatio": 0.96,
       "totalStudents": 20491,
       "source": "대학알리미 공식 공시 (2026)"
-    },
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/94/KMU_emblem.jpg/960px-KMU_emblem.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
   },
   {
     "slug": "chosun",
@@ -179347,7 +179344,6 @@
     ],
     "yieldRate": 84,
     "members": 331,
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Karts.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "coverGradient": "linear-gradient(135deg, #111111 0%, #111111 100%)",
     "description": {
       "ko": "한국예술종합학교(Seoul)의 복수합격 선택 통계, 입학 공지, 학과 정보 및 재학생·합격자 아카이브입니다.",
@@ -216034,8 +216030,7 @@
       "year": 2023,
       "source": "U.S. Dept. of Education IPEDS (2023)",
       "totalStudents": 50411
-    },
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rutgers_University_seal.svg/960px-Rutgers_University_seal.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
   },
   {
     "slug": "stony-brook",
@@ -242966,7 +242961,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/en/7/76/HU-emblem.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "officialStats": {
       "totalStudents": 15505,
       "officialYieldRate": 63,
@@ -246933,7 +246927,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/en/c/cb/Sophia_University_emblem.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "logoUrl": "/logos/sophia.png"
   },
   {
@@ -263817,8 +263810,7 @@
         "comments": 3,
         "createdAt": "2026-12-07"
       }
-    ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/50/Harbin_Institute_of_Technology_%28crest%29.gif/960px-Harbin_Institute_of_Technology_%28crest%29.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    ]
   },
   {
     "slug": "xjtu",
@@ -348093,8 +348085,7 @@
         "comments": 3,
         "createdAt": "2026-12-07"
       }
-    ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/NIT%20Trichy%20logo.jpg?width=960"
+    ]
   },
   {
     "slug": "nit-surathkal",
@@ -349065,8 +349056,7 @@
         "comments": 3,
         "createdAt": "2026-12-07"
       }
-    ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/en/c/cc/NITK_Emblem.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    ]
   },
   {
     "slug": "nit-warangal",
@@ -361772,7 +361762,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Symbolfumg.jpg/960px-Symbolfumg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "officialStats": {
       "totalStudents": 45038,
       "officialYieldRate": 68,
@@ -367467,8 +367456,7 @@
         "comments": 3,
         "createdAt": "2026-12-07"
       }
-    ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Emblema_y_lema_de_la_Universidad_Aut%C3%B3noma_Metropolitana.png/960px-Emblema_y_lema_de_la_Universidad_Aut%C3%B3noma_Metropolitana.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    ]
   },
   {
     "slug": "itam",
@@ -427709,7 +427697,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stellenbosch%20University%20New%20Logo.jpg?width=960",
     "logoUrl": "/logos/stellenbosch.png"
   },
   {
@@ -511901,7 +511888,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/SOAS_Crest.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "officialStats": {
       "totalStudents": 6295,
       "officialYieldRate": 52,
@@ -745714,8 +745700,7 @@
         "comments": 3,
         "createdAt": "2026-12-07"
       }
-    ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/EscudoPucmm.gif/960px-EscudoPucmm.gif?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    ]
   },
   {
     "slug": "uh-cu",
@@ -755137,8 +755122,7 @@
         "comments": 3,
         "createdAt": "2026-12-07"
       }
-    ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/The_Brandmark_of_The_American_University_of_Sharjah_in_United_Arab_Emirates.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    ]
   },
   {
     "slug": "kau-sa",
@@ -793303,7 +793287,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Logo_of_KOREA_INSTITUTE_OF_ENERGY_TECHNOLOGY.svg/1280px-Logo_of_KOREA_INSTITUTE_OF_ENERGY_TECHNOLOGY.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "logoUrl": "/logos/kentech.png"
   },
   {
@@ -793859,8 +793842,7 @@
         "comments": 2,
         "createdAt": "2026-12-07"
       }
-    ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Korean_National_Police_University_Emblem.svg/1280px-Korean_National_Police_University_Emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    ]
   },
   {
     "slug": "kma",
@@ -796173,7 +796155,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Korea_Armed_Forces_Nursing_Academy_Seal.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "logoUrl": "/logos/afna-kr.png"
   },
   {
@@ -804639,8 +804620,7 @@
         "comments": 2,
         "createdAt": "2026-12-07"
       }
-    ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Korea_University_logotype_%28English_version%29.svg/1280px-Korea_University_logotype_%28English_version%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    ]
   },
   {
     "slug": "dongguk-wise",
@@ -807527,7 +807507,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Konkuk_University_logotype.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "logoUrl": "/logos/konkuk-glocal.png"
   },
   {
@@ -828870,8 +828849,7 @@
         "comments": 2,
         "createdAt": "2026-12-07"
       }
-    ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Hanshin_University_Symbol_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    ]
   },
   {
     "slug": "anyang-u",
@@ -856610,7 +856588,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Logo_of_Kyungsung_University.jpg/1280px-Logo_of_Kyungsung_University.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "logoUrl": "/logos/ks-kr.png"
   },
   {
@@ -859416,7 +859393,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Silla_univ_logotype.svg/1280px-Silla_univ_logotype.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "logoUrl": "/logos/silla-u.png"
   },
   {
@@ -872629,7 +872605,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Tokyo_geidai_logo.svg/1280px-Tokyo_geidai_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "officialStats": {
       "totalStudents": 3217,
       "source": "Wikidata"
@@ -900900,7 +900875,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Nagaoka_University_of_Technology_emblem.svg/1280px-Nagaoka_University_of_Technology_emblem.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "logoUrl": "/logos/nagaoka-ut.png"
   },
   {
@@ -920216,7 +920190,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Emblem_of_kokugakuin.svg/1280px-Emblem_of_kokugakuin.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "logoUrl": "/logos/kokugakuin.png"
   },
   {
@@ -985129,7 +985102,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4f/CCNU_Logo.svg/1280px-CCNU_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "logoUrl": "/logos/ccnu-cn.png"
   },
   {
@@ -1016802,7 +1016774,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/NCULogo.svg/1280px-NCULogo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "officialStats": {
       "totalStudents": 10829,
       "source": "Wikidata"
@@ -1017717,7 +1017688,6 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Taipei_Tech_Logo-cmyk.jpg/1280px-Taipei_Tech_Logo-cmyk.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "officialStats": {
       "totalStudents": 10608,
       "source": "Wikidata"
