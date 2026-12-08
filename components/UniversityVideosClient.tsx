@@ -19,8 +19,10 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { formatUniversityName } from "@/lib/i18n";
+import { pickLang, REGION_LABELS, SITE_COPY } from "@/lib/siteTranslations";
 import UniversityEmblem from "./UniversityEmblem";
 import type { LocalizedText, WorldRegion } from "@/lib/types";
+import type { HomeRegion } from "@/app/api/geo/route";
 
 export type VideoTopicKey =
   | "tour"
@@ -70,18 +72,17 @@ export interface VideoUniversitySummary {
 const TOPIC_META: Array<{
   id: VideoTopicKey;
   emoji: string;
-  ko: string;
-  en: string;
+  labelKey: keyof typeof SITE_COPY.youtubeHub;
   badgeClass: string;
 }> = [
-  { id: "tour", emoji: "🏫", ko: "캠퍼스 투어", en: "Campus Tour", badgeClass: "bg-emerald-600 text-white" },
-  { id: "admissions", emoji: "🎓", ko: "합격·입시·스펙", en: "Admissions & Stats", badgeClass: "bg-blue-600 text-white" },
-  { id: "vlog", emoji: "🎥", ko: "재학생 브이로그", en: "Student Vlog", badgeClass: "bg-amber-500 text-[#111111]" },
-  { id: "abroad", emoji: "✈️", ko: "유학·장학금", en: "Study Abroad & GKS", badgeClass: "bg-violet-600 text-white" },
-  { id: "culture", emoji: "🎉", ko: "축제·동아리·응원", en: "Festivals & Culture", badgeClass: "bg-rose-600 text-white" },
-  { id: "academic", emoji: "📚", ko: "학과·전공·강의", en: "Majors & Lectures", badgeClass: "bg-cyan-700 text-white" },
-  { id: "career", emoji: "💼", ko: "졸업·취업·진로", en: "Career & Alumni", badgeClass: "bg-teal-700 text-white" },
-  { id: "official", emoji: "📢", ko: "공식 채널 하이라이트", en: "Official Channel", badgeClass: "bg-stone-800 text-[#FDE047]" },
+  { id: "tour", emoji: "🏫", labelKey: "topicTour", badgeClass: "bg-emerald-600 text-white" },
+  { id: "admissions", emoji: "🎓", labelKey: "topicAdmissions", badgeClass: "bg-blue-600 text-white" },
+  { id: "vlog", emoji: "🎥", labelKey: "topicVlog", badgeClass: "bg-amber-500 text-[#111111]" },
+  { id: "abroad", emoji: "✈️", labelKey: "topicAbroad", badgeClass: "bg-violet-600 text-white" },
+  { id: "culture", emoji: "🎉", labelKey: "topicCulture", badgeClass: "bg-rose-600 text-white" },
+  { id: "academic", emoji: "📚", labelKey: "topicAcademic", badgeClass: "bg-cyan-700 text-white" },
+  { id: "career", emoji: "💼", labelKey: "topicCareer", badgeClass: "bg-teal-700 text-white" },
+  { id: "official", emoji: "📢", labelKey: "topicOfficial", badgeClass: "bg-stone-800 text-[#FDE047]" },
 ];
 
 const TOPIC_BY_ID = Object.fromEntries(TOPIC_META.map((t) => [t.id, t])) as Record<
@@ -89,19 +90,19 @@ const TOPIC_BY_ID = Object.fromEntries(TOPIC_META.map((t) => [t.id, t])) as Reco
   (typeof TOPIC_META)[number]
 >;
 
-const REGION_TABS = [
-  { id: "ALL", flag: "🌐", ko: "글로벌 전체", en: "All Global" },
-  { id: "KR", flag: "🇰🇷", ko: "한국", en: "Korea" },
-  { id: "US", flag: "🇺🇸", ko: "미국·캐나다", en: "US / CA" },
-  { id: "UK", flag: "🇬🇧", ko: "영국", en: "UK" },
-  { id: "JP", flag: "🇯🇵", ko: "일본", en: "Japan" },
-  { id: "CN", flag: "🇨🇳", ko: "중국", en: "China" },
-  { id: "IN", flag: "🇮🇳", ko: "인도", en: "India" },
-  { id: "LATAM", flag: "🌎", ko: "남미", en: "LatAm" },
-  { id: "MEA", flag: "🌍", ko: "중동·아프리카", en: "Middle East & Africa" },
-  { id: "ASIA", flag: "🌏", ko: "아시아·태평양", en: "Asia-Pacific" },
-  { id: "EU", flag: "🇪🇺", ko: "유럽", en: "Europe" },
-] as const;
+const REGION_TABS: Array<{ id: HomeRegion; flag: string }> = [
+  { id: "ALL", flag: "🌐" },
+  { id: "KR", flag: "🇰🇷" },
+  { id: "US", flag: "🇺🇸" },
+  { id: "UK", flag: "🇬🇧" },
+  { id: "JP", flag: "🇯🇵" },
+  { id: "CN", flag: "🇨🇳" },
+  { id: "IN", flag: "🇮🇳" },
+  { id: "LATAM", flag: "🌎" },
+  { id: "MEA", flag: "🌍" },
+  { id: "ASIA", flag: "🌏" },
+  { id: "EU", flag: "🇪🇺" },
+];
 
 type SortMode = "recommended" | "views" | "univ" | "shuffle";
 
@@ -317,14 +318,10 @@ export default function UniversityVideosClient({
               <span>YOUTUBE ARCHIVE · {videos.length.toLocaleString()} VIDEOS · {universities.length} UNIVERSITIES</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-              {isKo
-                ? "대학별 유튜브 영상 아카이브"
-                : "University YouTube Video Hub"}
+              {pickLang(lang, SITE_COPY.home.youtubeTitle)}
             </h1>
             <p className="text-xs sm:text-sm text-stone-300 font-medium">
-              {isKo
-                ? "주제별(캠퍼스 투어·합격 후기·브이로그·유학·축제) + 대학별 멀티 필터로 원하는 대학 유튜브만 골라 썸네일로 바로 보고 재생하세요."
-                : "Filter real university YouTube videos by topic (campus tours, admissions, student vlogs, study abroad) and compare multiple schools side-by-side."}
+              {pickLang(lang, SITE_COPY.home.youtubeDesc)}
             </p>
           </div>
 
@@ -339,11 +336,7 @@ export default function UniversityVideosClient({
                   setSearchQuery(e.target.value);
                   setVisibleCount(36);
                 }}
-                placeholder={
-                  isKo
-                    ? "대학명·주제·채널 검색 (예: 연세대, 캠퍼스 투어, 유학)"
-                    : "Search university, topic, or channel..."
-                }
+                placeholder={pickLang(lang, SITE_COPY.youtubeHub.searchPlaceholder)}
                 className="w-full rounded-lg border-2 border-stone-600 bg-stone-900 text-white placeholder:text-stone-400 pl-9 pr-8 py-2 text-xs font-bold focus:outline-none focus:border-[#FDE047]"
               />
               {searchQuery && (
@@ -384,7 +377,7 @@ export default function UniversityVideosClient({
                 : "bg-stone-800 text-stone-200 hover:bg-stone-700"
             }`}
           >
-            🎬 {isKo ? "전체 주제" : "All Topics"} ({preTopicVideos.length.toLocaleString()})
+            🎬 {pickLang(lang, SITE_COPY.youtubeHub.topicAll)} ({preTopicVideos.length.toLocaleString()})
           </button>
           {TOPIC_META.map((tp) => {
             const active = selectedTopics.includes(tp.id);
@@ -401,7 +394,7 @@ export default function UniversityVideosClient({
                 }`}
               >
                 <span>{tp.emoji}</span>
-                <span>{isKo ? tp.ko : tp.en}</span>
+                <span>{pickLang(lang, SITE_COPY.youtubeHub[tp.labelKey])}</span>
                 <span className="text-[10px] opacity-75">({cnt})</span>
               </button>
             );
@@ -460,7 +453,7 @@ export default function UniversityVideosClient({
                       }`}
                     >
                       <span className="truncate">
-                        {r.flag} {isKo ? r.ko : r.en}
+                        {r.flag} {pickLang(lang, REGION_LABELS[r.id])}
                       </span>
                       <span className="text-[10px] opacity-75 ml-1">{cnt}</span>
                     </button>
@@ -500,7 +493,7 @@ export default function UniversityVideosClient({
                           {active && <Check className="w-3 h-3" />}
                         </span>
                         <span>{tp.emoji}</span>
-                        <span className="truncate">{isKo ? tp.ko : tp.en}</span>
+                        <span className="truncate">{pickLang(lang, SITE_COPY.youtubeHub[tp.labelKey])}</span>
                       </span>
                       <span className="text-[11px] font-black text-stone-500">{cnt}</span>
                     </button>
@@ -685,7 +678,7 @@ export default function UniversityVideosClient({
                     className="inline-flex items-center gap-1 rounded-full bg-[#DC2626] text-white px-2.5 py-1 text-[11px] font-black cursor-pointer"
                   >
                     <span>
-                      {TOPIC_BY_ID[tp].emoji} {isKo ? TOPIC_BY_ID[tp].ko : TOPIC_BY_ID[tp].en}
+                      {TOPIC_BY_ID[tp].emoji} {pickLang(lang, SITE_COPY.youtubeHub[TOPIC_BY_ID[tp].labelKey])}
                     </span>
                     <X className="w-3 h-3" />
                   </button>
@@ -752,7 +745,7 @@ export default function UniversityVideosClient({
                           <span
                             className={`absolute top-2 left-2 rounded-md px-2 py-0.5 text-[10px] font-black shadow ${tpMeta.badgeClass}`}
                           >
-                            {tpMeta.emoji} {isKo ? tpMeta.ko : tpMeta.en}
+                            {tpMeta.emoji} {pickLang(lang, SITE_COPY.youtubeHub[tpMeta.labelKey])}
                           </span>
                           <span className="absolute bottom-2 right-2 rounded bg-black/85 text-white px-1.5 py-0.5 text-[10px] font-bold">
                             {v.views} · {v.duration}
@@ -906,7 +899,7 @@ export default function UniversityVideosClient({
                               className="w-full h-full object-cover"
                             />
                             <span className={`absolute top-1.5 left-1.5 rounded px-1.5 py-0.5 text-[9.5px] font-black ${tpMeta.badgeClass}`}>
-                              {tpMeta.emoji} {isKo ? tpMeta.ko : tpMeta.en}
+                              {tpMeta.emoji} {pickLang(lang, SITE_COPY.youtubeHub[tpMeta.labelKey])}
                             </span>
                             <span className="absolute bottom-1.5 right-1.5 rounded bg-black/85 text-white px-1.5 py-0.5 text-[10px] font-bold">
                               {v.views}

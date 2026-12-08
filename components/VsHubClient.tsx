@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { formatShortLabel, formatUniversityName, pickText } from "@/lib/i18n";
+import { localizeMatchupTag } from "@/lib/siteTranslations";
 import InteractiveVsHero from "./InteractiveVsHero";
 import UniversityEmblem from "./UniversityEmblem";
 import type { ComputedComparison } from "@/lib/dataStore";
@@ -596,7 +597,7 @@ export default function VsHubClient({
                     <div className="flex items-center justify-between gap-2 text-[11px]">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="font-bold bg-stone-100 text-stone-700 rounded-md px-2 py-0.5">
-                          {c.tag}
+                          {localizeMatchupTag(c.tag, lang)}
                         </span>
                         {isClose && (
                           <span className="font-black bg-[#FEF9C3] text-[#111111] border border-[#FDE047] rounded-md px-2 py-0.5">

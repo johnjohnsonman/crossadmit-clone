@@ -5,10 +5,12 @@ import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
 import { useApp } from "./AppContext";
 import { formatUniversityName } from "@/lib/i18n";
+import { pickLang, SITE_COPY } from "@/lib/siteTranslations";
 import UniversityEmblem from "./UniversityEmblem";
 import type { LiveWireRecord } from "@/app/api/livewire/route";
 import type { ComputedComparison } from "@/lib/dataStore";
 import type { PickerUniversity } from "@/lib/homeSnapshot";
+import type { Lang } from "@/lib/types";
 
 export type FeaturedTheme =
   | "all"
@@ -83,14 +85,16 @@ function isKrRegional(r: LiveWireRecord): boolean {
   );
 }
 
-function getEditorialLabel(r: LiveWireRecord, isKo: boolean): string {
-  if (isSnuVsMed(r)) return isKo ? "의대 vs 서울대" : "SNU vs Medical";
-  if (r.status === "불합격") return isKo ? "고스펙 불합격 사례" : "Rejection Case";
-  if (isHighSpecTwist(r)) return isKo ? "합격·불합격 반전" : "Split Decision";
-  if (r.scholarship) return isKo ? "장학금 선택" : "Scholarship Pick";
-  if (r.offerCount >= 4) return isKo ? `${r.offerCount}개교 복수합격` : `${r.offerCount} Offers`;
-  if (isKrRegional(r)) return isKo ? "지역거점·지방대" : "Regional Choice";
-  return isKo ? "복수합격 선택" : "Cross-Admit";
+function getEditorialLabel(r: LiveWireRecord, lang: Lang): string {
+  if (isSnuVsMed(r)) return pickLang(lang, SITE_COPY.featuredDb.tabSnuMed);
+  if (r.status === "불합격")
+    return pickLang(lang, { ko: "고스펙 불합격 사례", en: "Rejection Case", zh: "高分被拒案例", ja: "高スペック不合格", es: "Caso de Rechazo", pt: "Caso de Rejeição", vi: "Hồ sơ bị từ chối" });
+  if (isHighSpecTwist(r))
+    return pickLang(lang, { ko: "합격·불합격 반전", en: "Split Decision", zh: "录拒反转", ja: "合否逆転", es: "Decisión Dividida", pt: "Decisão Dividida", vi: "Kết quả bất ngờ" });
+  if (r.scholarship) return pickLang(lang, SITE_COPY.featuredDb.tabScholarship);
+  if (r.offerCount >= 4) return `${r.offerCount} ${pickLang(lang, SITE_COPY.featuredDb.offersSuffix)}`;
+  if (isKrRegional(r)) return pickLang(lang, SITE_COPY.featuredDb.tabKrRegional);
+  return pickLang(lang, { ko: "복수합격 선택", en: "Cross-Admit", zh: "双录取选择", ja: "複数合格選択", es: "Doble Admisión", pt: "Dupla Aprovação", vi: "Đậu nhiều trường" });
 }
 
 function buildSpotlightDeck(records: LiveWireRecord[], randomize = true): LiveWireRecord[] {
@@ -256,7 +260,7 @@ export function FeaturedHeroCarousel({
               ? formatUniversityName(r.registeredNameLocalized, lang, r.registeredRegion)
               : r.registeredUniversity;
             const specLine = formatSpecLine(r);
-            const label = getEditorialLabel(r, isKo);
+            const label = getEditorialLabel(r, lang);
             const statusText =
               r.status === "불합격"
                 ? isKo
@@ -431,7 +435,7 @@ export function FeaturedHeroCarousel({
                   </div>
                 </div>
                 <span className="text-[10px] font-bold text-stone-500 bg-stone-100 px-1.5 py-0.5 rounded shrink-0">
-                  {getEditorialLabel(item, isKo)}
+                  {getEditorialLabel(item, lang)}
                 </span>
               </button>
             );
@@ -636,23 +640,14 @@ export function FeaturedDbShelf({
   const [theme, setTheme] = useState<FeaturedTheme>("all");
   const [shuffleSeed, setShuffleSeed] = useState(0);
 
-  const tabs: Array<{ key: FeaturedTheme; label: string }> = isKo
-    ? [
-        { key: "all", label: "전체 추천" },
-        { key: "snu_med", label: "의대 vs 서울대" },
-        { key: "twist_rej", label: "불합격 포함 사례" },
-        { key: "multi4", label: "복수합격 4+" },
-        { key: "scholarship", label: "장학금 선택" },
-        { key: "kr_regional", label: "지역거점·지방대" },
-      ]
-    : [
-        { key: "all", label: "Editor's Picks" },
-        { key: "snu_med", label: "SNU vs Med" },
-        { key: "twist_rej", label: "With Rejections" },
-        { key: "multi4", label: "4+ Offers" },
-        { key: "scholarship", label: "Scholarships" },
-        { key: "kr_regional", label: "Korea Regional" },
-      ];
+  const tabs: Array<{ key: FeaturedTheme; label: string }> = [
+    { key: "all", label: pickLang(lang, SITE_COPY.featuredDb.tabAll) },
+    { key: "snu_med", label: pickLang(lang, SITE_COPY.featuredDb.tabSnuMed) },
+    { key: "twist_rej", label: pickLang(lang, SITE_COPY.featuredDb.tabTwist) },
+    { key: "multi4", label: pickLang(lang, SITE_COPY.featuredDb.tabMulti4) },
+    { key: "scholarship", label: pickLang(lang, SITE_COPY.featuredDb.tabScholarship) },
+    { key: "kr_regional", label: pickLang(lang, SITE_COPY.featuredDb.tabKrRegional) },
+  ];
 
   const items = useMemo(() => {
     void shuffleSeed;
@@ -688,12 +683,10 @@ export function FeaturedDbShelf({
             FEATURED ADMISSIONS DB · {totalCount.toLocaleString()} RECORDS
           </span>
           <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
-            {isKo ? "주목할 만한 실제 합격·불합격 기록" : "Featured Applicant Decisions"}
+            {pickLang(lang, SITE_COPY.home.featuredTitle)}
           </h2>
           <p className="text-xs sm:text-sm font-medium text-stone-500">
-            {isKo
-              ? "실제 복수합격자의 스펙, 최종 등록 대학, 선택 사유를 핵심 사례 위주로 모았습니다."
-              : "Real multi-offer decisions with verified specs, rejected schools, and enrollment reasons."}
+            {pickLang(lang, SITE_COPY.home.featuredDesc)}
           </p>
         </div>
 
@@ -704,16 +697,14 @@ export function FeaturedDbShelf({
             className="rounded-lg border border-stone-300 hover:border-[#18181B] bg-white px-3 py-2 text-xs font-bold text-stone-700 hover:text-[#111111] inline-flex items-center gap-1.5 cursor-pointer transition"
           >
             <Shuffle className="w-3.5 h-3.5" />
-            <span>{isKo ? "다른 사례 보기" : "Shuffle"}</span>
+            <span>{pickLang(lang, SITE_COPY.home.shuffleBtn)}</span>
           </button>
           <Link
             href="/raw"
             className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5"
           >
             <span>
-              {isKo
-                ? `합격 DB 전체 보기 (${totalCount.toLocaleString()}건)`
-                : `View All ${totalCount.toLocaleString()} Records`}
+              {pickLang(lang, SITE_COPY.home.viewAllRaw)} ({totalCount.toLocaleString()})
             </span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -758,7 +749,7 @@ export function FeaturedDbShelf({
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-[11px] font-bold text-stone-400">
                   <span className="text-[#111111] bg-[#FEF9C3] border border-[#18181B]/20 px-2 py-0.5 rounded font-black">
-                    {getEditorialLabel(r, isKo)}
+                    {getEditorialLabel(r, lang)}
                   </span>
                   <span className="tabular">
                     {r.year} · {r.registeredCountryCode}
@@ -795,7 +786,7 @@ export function FeaturedDbShelf({
                       key={`a-${i}`}
                       className="rounded-md bg-stone-100 border border-stone-200 px-2 py-0.5 text-stone-700"
                     >
-                      {isKo ? "합격" : "Adm"} {a.shortName}
+                      {pickLang(lang, SITE_COPY.featuredDb.admShort)} {a.shortName}
                     </span>
                   ))}
                   {r.alsoAdmitted.length > 2 && (
@@ -808,7 +799,7 @@ export function FeaturedDbShelf({
                       key={`j-${i}`}
                       className="rounded-md bg-rose-50/70 border border-rose-200/80 px-2 py-0.5 text-rose-700"
                     >
-                      {isKo ? "불합격" : "Rej"} {j.shortName}
+                      {pickLang(lang, SITE_COPY.featuredDb.rejShort)} {j.shortName}
                     </span>
                   ))}
                 </div>
@@ -823,13 +814,11 @@ export function FeaturedDbShelf({
               <div className="pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-stone-500">
                 <span>
                   {r.offerCount >= 2
-                    ? isKo
-                      ? `총 ${r.offerCount}개교 합격`
-                      : `${r.offerCount} offers`
+                    ? `${r.offerCount} ${pickLang(lang, SITE_COPY.featuredDb.offersSuffix)}`
                     : r.status}
                 </span>
                 <span className="text-[#111111] font-black inline-flex items-center gap-1">
-                  {isKo ? "기록 보기" : "Read record"}
+                  {pickLang(lang, SITE_COPY.featuredDb.readRecord)}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>

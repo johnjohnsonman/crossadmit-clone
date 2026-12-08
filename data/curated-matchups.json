@@ -3165,5 +3165,220 @@
         ]
       }
     ]
+  },
+  {
+    "id": "unam-vs-tec-monterrey",
+    "heroFor": [],
+    "category": "global",
+    "badge": "Mexico Public vs Private",
+    "tag": "남미 · 멕시코",
+    "leftSlug": "unam",
+    "rightSlug": "tec-monterrey",
+    "leftName": "National Autonomous University of Mexico",
+    "rightName": "Tecnológico de Monterrey",
+    "leftShort": "UNAM",
+    "rightShort": "Tec de Monterrey",
+    "leftColor": "#002B7A",
+    "rightColor": "#0039A6",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 52,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "멕시코국립대(UNAM) vs 몬테레이 공대(Tec)",
+      "en": "UNAM vs Tec de Monterrey",
+      "zh": "墨西哥国立自治大学 vs 蒙特雷理工",
+      "ja": "UNAM vs モンテレイ工科大学"
+    },
+    "subtitle": {
+      "ko": "멕시코 국립 무상 명문 vs 사립 장학·테크 네트워크 대결",
+      "en": "Mexico's #1 tuition-free public university vs premier private tech powerhouse",
+      "zh": "墨西哥免费顶尖公立名校与私立商科理工名校的双录取对决",
+      "ja": "メキシコ無償国立名門と私立テック名門の同時合格対決"
+    },
+    "insight": {
+      "ko": "순수 학문·무상 교육의 UNAM과 장학금·북미 테크 취업망의 Tec이 팽팽히 맞섭니다.",
+      "en": "Pure science & zero tuition at UNAM competes neck-and-neck with Tec scholarships & US tech recruiting.",
+      "zh": "UNAM的零学费科研传统与蒙特雷理工的奖学金及北美科技网络势均力敌。",
+      "ja": "無償のUNAMと奨学金・米国テック就職網のTecが接戦です。"
+    },
+    "subBreakdown": [],
+    "reasonsLeft": [],
+    "reasonsRight": []
+  },
+  {
+    "id": "uc-chile-vs-uchile",
+    "heroFor": [],
+    "category": "global",
+    "badge": "Chile Top 2 Classic",
+    "tag": "남미 · 칠레",
+    "leftSlug": "uc-chile",
+    "rightSlug": "uchile",
+    "leftName": "Pontificia Universidad Católica de Chile",
+    "rightName": "Universidad de Chile",
+    "leftShort": "UC Chile",
+    "rightShort": "UChile",
+    "leftColor": "#003B73",
+    "rightColor": "#002B5C",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 56,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "칠레 가톨릭대(UC) vs 칠레대(UChile)",
+      "en": "UC Chile vs Universidad de Chile",
+      "zh": "智利天主教大学 vs 智利大学",
+      "ja": "チリ・カトリック大学 vs チリ大学"
+    },
+    "subtitle": {
+      "ko": "칠레 PAES 최상위권 동시합격자의 실제 선택 비율",
+      "en": "Top PAES scorers choosing between UC Chile and UChile",
+      "zh": "智利高考PAES顶尖考生双录取真实去向",
+      "ja": "チリ最上位層の同時合格者進学データ"
+    },
+    "insight": {
+      "ko": "공학·경영 인프라의 UC와 전통 공공·법학·의학의 UChile이 치열하게 경합합니다.",
+      "en": "UC Chile edges ahead in engineering/business while UChile remains iconic in public policy and medicine.",
+      "zh": "UC在工科商科占优，UChile在公共政策与医学领域声望卓著。",
+      "ja": "工学・経営のUCと伝統のUChileが競合しています。"
+    },
+    "subBreakdown": [],
+    "reasonsLeft": [],
+    "reasonsRight": []
+  },
+  {
+    "id": "koc-vs-metu",
+    "heroFor": [],
+    "category": "global",
+    "badge": "Turkey Elite Engineering & Econ",
+    "tag": "중동 · 튀르키예",
+    "leftSlug": "koc",
+    "rightSlug": "metu",
+    "leftName": "Koç University",
+    "rightName": "Middle East Technical University",
+    "leftShort": "Koç",
+    "rightShort": "METU",
+    "leftColor": "#A6192E",
+    "rightColor": "#CC0000",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 55,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "코치 대학교(Koç) vs 중동공대(METU)",
+      "en": "Koç University vs METU",
+      "zh": "科奇大学 vs 中东技术大学(METU)",
+      "ja": "コチ大学 vs 中東工科大学(METU)"
+    },
+    "subtitle": {
+      "ko": "튀르키예 YKS 최상위 장학생 동시합격 선택 통계",
+      "en": "Top Turkish YKS scorers choosing Koç full scholarship vs METU",
+      "zh": "土耳其顶尖全奖考生在科奇大学与METU间的真实选择",
+      "ja": "トルコ最上位層のコチ大学 vs METU同時合格統計"
+    },
+    "insight": {
+      "ko": "이스탄불 전액 장학·연구 지원의 Koç와 앙카라 공학 명문 METU의 대표 라이벌전입니다.",
+      "en": "Koç wins on Istanbul merit stipends and research labs; METU remains Turkey's engineering gold standard.",
+      "zh": "科奇大学凭伊斯坦布尔全奖与科研占优，METU是土耳其工科标杆。",
+      "ja": "全額奨学金のKoçと工学名門METUの対決です。"
+    },
+    "subBreakdown": [],
+    "reasonsLeft": [],
+    "reasonsRight": []
+  },
+  {
+    "id": "nyu-abudhabi-vs-khalifa",
+    "heroFor": [],
+    "category": "global",
+    "badge": "UAE Flagship Matchup",
+    "tag": "중동 · UAE",
+    "leftSlug": "nyu-abudhabi",
+    "rightSlug": "khalifa",
+    "leftName": "NYU Abu Dhabi",
+    "rightName": "Khalifa University",
+    "leftShort": "NYUAD",
+    "rightShort": "Khalifa",
+    "leftColor": "#57068C",
+    "rightColor": "#003B71",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 70,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "NYU 아부다비 vs 칼리파 공대(Khalifa)",
+      "en": "NYU Abu Dhabi vs Khalifa University",
+      "zh": "纽约大学阿布扎比分校 vs 哈利法大学",
+      "ja": "NYUアブダビ vs ハリーファ大学"
+    },
+    "subtitle": {
+      "ko": "UAE 글로벌 전액 장학 리버럴아츠 vs 공학 연구 중심 대결",
+      "en": "UAE's premier global research campuses head-to-head",
+      "zh": "阿联酋两大顶尖高校双录取去向统计",
+      "ja": "UAE最高峰2大学の同時合格統計"
+    },
+    "insight": {
+      "ko": "NYUAD의 글로벌 네트워크·전액 장학금이 우세하며, 칼리파 공대는 UAE STEM·에너지 연구에서 강세입니다.",
+      "en": "NYUAD leads on global alumni mobility while Khalifa excels in robotics, AI, and energy engineering.",
+      "zh": "NYUAD凭全球网络与全奖领先，哈利法大学在机器人与能源工程优势明显。",
+      "ja": "NYUADの国際網とハリーファのSTEM研究が競います。"
+    },
+    "subBreakdown": [],
+    "reasonsLeft": [],
+    "reasonsRight": []
+  },
+  {
+    "id": "nus-vs-ntu-sg",
+    "heroFor": [],
+    "category": "global",
+    "badge": "Singapore Top 2",
+    "tag": "아시아 · 싱가포르",
+    "leftSlug": "nus",
+    "rightSlug": "ntu-sg",
+    "leftName": "National University of Singapore",
+    "rightName": "Nanyang Technological University",
+    "leftShort": "NUS",
+    "rightShort": "NTU",
+    "leftColor": "#003D7C",
+    "rightColor": "#181C62",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 65,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "싱가포르국립대(NUS) vs 난양공대(NTU)",
+      "en": "NUS vs NTU Singapore",
+      "zh": "新加坡国立大学 vs 南洋理工大学",
+      "ja": "シンガポール国立大(NUS) vs 南洋理工大(NTU)"
+    },
+    "subtitle": {
+      "ko": "아시아 1·2위 싱가포르 양대 명문 동시합격 선택 통계",
+      "en": "Singapore's top 2 global universities head-to-head",
+      "zh": "新加坡两大亚洲顶尖高校双录取去向统计",
+      "ja": "アジア最上位NUS vs NTU同時合格統計"
+    },
+    "insight": {
+      "ko": "컴퓨터·경영·법학 전반에서 NUS가 앞서며, NTU는 공학·AI·전액 장학금 오퍼 시 역전 사례가 많습니다.",
+      "en": "NUS leads overall in CS/Business/Law while NTU wins strong scholarship and engineering cohorts.",
+      "zh": "NUS在CS/商科/法学领先，NTU凭全额奖学金与工科项目赢得大量青睐。",
+      "ja": "CS・経営のNUSがリード、奨学金付きのNTUも高い選択率です。"
+    },
+    "subBreakdown": [],
+    "reasonsLeft": [],
+    "reasonsRight": []
   }
 ]

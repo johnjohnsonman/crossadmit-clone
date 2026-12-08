@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { pickText, formatUniversityName, formatShortLabel } from "@/lib/i18n";
+import { pickLang, REGION_LABELS, SITE_COPY, localizeMatchupTag } from "@/lib/siteTranslations";
 import InteractiveVsHero from "./InteractiveVsHero";
 import { FeaturedDbShelf } from "./FeaturedDbCarousels";
 import UniversityEmblem from "./UniversityEmblem";
@@ -62,7 +63,6 @@ export default function CrossAdmitHomeClient({
   initialSnapshot?: HomeSsrSnapshot;
 }) {
   const { lang, verifiedOnly, toggleVerifiedOnly, t } = useApp();
-  const isKo = lang === "ko";
   const [comparisons, setComparisons] = useState<ComputedComparison[]>(
     () => initialSnapshot?.comparisons || []
   );
@@ -76,13 +76,13 @@ export default function CrossAdmitHomeClient({
     () => initialSnapshot?.featuredVideos || []
   );
   const [totalVideoCount] = useState<number>(
-    () => initialSnapshot?.totalVideoCount || 2678
+    () => initialSnapshot?.totalVideoCount || 4597
   );
   const [videoSchoolCount] = useState<number>(
-    () => initialSnapshot?.videoSchoolCount || 418
+    () => initialSnapshot?.videoSchoolCount || 762
   );
   const [totalRawCount, setTotalRawCount] = useState<number>(
-    () => initialSnapshot?.totalRawCount || 16464
+    () => initialSnapshot?.totalRawCount || 22784
   );
   const [category, setCategory] = useState<string>("all");
   const [loading, setLoading] = useState<boolean>(() => !initialSnapshot);
@@ -249,7 +249,7 @@ export default function CrossAdmitHomeClient({
         <div className="flex flex-wrap items-center justify-between gap-2 bg-white border-2 border-[#18181B] rounded-xl px-3.5 py-2.5 shadow-[3px_3px_0px_0px_#18181B]">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
-              {isKo ? "국가·권역" : "Region"}
+              {pickLang(lang, SITE_COPY.regionPrefix)}
             </span>
             {HOME_REGIONS.map((r) => {
               const active = selectedRegion === r.id;
@@ -265,7 +265,7 @@ export default function CrossAdmitHomeClient({
                   }`}
                 >
                   <span>{r.flag}</span>
-                  <span>{isKo ? r.labelKo : r.labelEn}</span>
+                  <span>{pickLang(lang, REGION_LABELS[r.id])}</span>
                 </button>
               );
             })}
@@ -303,9 +303,7 @@ export default function CrossAdmitHomeClient({
               {t.home.vsSectionTitle}
             </h2>
             <p className="text-xs sm:text-sm font-medium text-stone-500">
-              {isKo
-                ? `${activeRegionMeta.flag} ${activeRegionMeta.labelKo} 기준 가장 많이 비교되는 핵심 동시합격 라이벌전입니다.`
-                : `Top head-to-head revealed preference matchups prioritized for ${activeRegionMeta.labelEn}.`}
+              {activeRegionMeta.flag} {pickLang(lang, REGION_LABELS[selectedRegion])} · {pickLang(lang, SITE_COPY.home.vsSubtitle)}
             </p>
           </div>
 
@@ -326,7 +324,7 @@ export default function CrossAdmitHomeClient({
               href="/vs"
               className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5"
             >
-              <span>{isKo ? "VS 비교 전체 보기" : "View All VS Matchups"}</span>
+              <span>{pickLang(lang, SITE_COPY.home.viewAllVs)}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -372,7 +370,7 @@ export default function CrossAdmitHomeClient({
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-bold bg-stone-100 text-stone-700 rounded-md px-2.5 py-0.5">
-                      {c.tag}
+                      {localizeMatchupTag(c.tag, lang)}
                     </span>
                     <span className="font-bold text-stone-500 tabular">
                       {t.home.samplePrefix} n={c.totalAdmitted.toLocaleString()}
@@ -447,14 +445,10 @@ export default function CrossAdmitHomeClient({
               REVEALED PREFERENCE INDEX · {realSchoolCount.toLocaleString()} UNIVERSITIES
             </span>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
-              {isKo
-                ? `${activeRegionMeta.flag} ${activeRegionMeta.labelKo} 선호도 랭킹 TOP 6`
-                : `${activeRegionMeta.flag} Top 6 Revealed Preference Rankings (${activeRegionMeta.labelEn})`}
+              {activeRegionMeta.flag} {pickLang(lang, REGION_LABELS[selectedRegion])} {pickLang(lang, SITE_COPY.home.rankingsTitle)}
             </h2>
             <p className="text-xs sm:text-sm font-medium text-stone-500">
-              {isKo
-                ? "복수합격자 최종 등록 선호도(Yield)를 기반으로 산출한 대학 선호 지표입니다."
-                : "Universities ranked by real student cross-admit enrollment preference and yield."}
+              {pickLang(lang, SITE_COPY.home.rankingsDesc)}
             </p>
           </div>
 
@@ -464,13 +458,13 @@ export default function CrossAdmitHomeClient({
               className="rounded-lg border border-stone-300 hover:border-[#18181B] bg-white px-3.5 py-2 text-xs font-bold text-stone-700 hover:text-[#111111] inline-flex items-center gap-1.5 transition"
             >
               <Trophy className="w-3.5 h-3.5" />
-              <span>{isKo ? "티어표·16강 월드컵" : "Tier & World Cup"}</span>
+              <span>{pickLang(lang, SITE_COPY.home.tierWorldCup)}</span>
             </Link>
             <Link
               href="/rankings"
               className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5"
             >
-              <span>{isKo ? "선호도 랭킹 전체 보기" : "View Full Rankings"}</span>
+              <span>{pickLang(lang, SITE_COPY.home.viewAllRankings)}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -532,15 +526,13 @@ export default function CrossAdmitHomeClient({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div className="space-y-1">
               <span className="text-[11px] font-black text-stone-500 uppercase tracking-wider">
-                CAMPUS & ADMISSIONS VIDEO ARCHIVE · {totalVideoCount.toLocaleString()} VIDEOS
+                CAMPUS & ADMISSIONS VIDEO ARCHIVE · {totalVideoCount.toLocaleString()} VIDEOS ({videoSchoolCount.toLocaleString()} SCHOOLS)
               </span>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
-                {isKo ? "대학별 유튜브 영상 아카이브" : "University YouTube Video Hub"}
+                {pickLang(lang, SITE_COPY.home.youtubeTitle)}
               </h2>
               <p className="text-xs sm:text-sm font-medium text-stone-500">
-                {isKo
-                  ? `전 세계 ${videoSchoolCount.toLocaleString()}개 대학의 캠퍼스 투어·입시 후기·재학생 브이로그를 주제별·대학별로 모아봅니다.`
-                  : `Browse curated campus tours, admissions stats, and student vlogs across ${videoSchoolCount.toLocaleString()} universities.`}
+                {pickLang(lang, SITE_COPY.home.youtubeDesc)}
               </p>
             </div>
 
@@ -549,9 +541,7 @@ export default function CrossAdmitHomeClient({
               className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
             >
               <span>
-                {isKo
-                  ? `유튜브 아카이브 전체 보기 (${totalVideoCount.toLocaleString()}개)`
-                  : `Explore All ${totalVideoCount.toLocaleString()} Videos`}
+                {pickLang(lang, SITE_COPY.home.viewAllYoutube)} ({totalVideoCount.toLocaleString()})
               </span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -618,17 +608,13 @@ export default function CrossAdmitHomeClient({
           <div className="space-y-2.5 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 bg-[#18181B] text-[#FDE047] rounded-md px-2.5 py-1 text-[11px] font-black uppercase tracking-wider">
               <Target className="w-3.5 h-3.5" />
-              <span>{isKo ? "유사 스펙 합격·불합격 매칭" : "APPLICANT PROFILE MATCHER"}</span>
+              <span>{pickLang(lang, SITE_COPY.home.matchBadge)}</span>
             </span>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
-              {isKo
-                ? "내 내신·수능·GPA와 비슷한 지원자는 어디에 붙었을까?"
-                : "See where applicants with your exact GPA & test scores got admitted"}
+              {pickLang(lang, SITE_COPY.home.matchTitle)}
             </h2>
             <p className="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed">
-              {isKo
-                ? `${totalRawCount.toLocaleString()}건의 실제 합격·불합격 데이터에서 비슷한 스펙 구간과 희망 전공을 필터링해 합격선과 동시합격 패턴을 바로 비교하세요.`
-                : `Filter ${totalRawCount.toLocaleString()} real admissions profiles by GPA, SAT/ACT, and target major to inspect actual admit, waitlist, and rejection outcomes.`}
+              {totalRawCount.toLocaleString()} · {pickLang(lang, SITE_COPY.home.matchDesc)}
             </p>
           </div>
 
@@ -637,14 +623,14 @@ export default function CrossAdmitHomeClient({
               href="/match"
               className="nb-btn bg-[#18181B] text-[#FDE047] px-6 py-3 text-sm font-black inline-flex items-center justify-center gap-2"
             >
-              <span>{isKo ? "스펙 매칭 전체 보기" : "Open Spec Matcher"}</span>
+              <span>{pickLang(lang, SITE_COPY.home.openMatch)}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/crossadmit/register"
               className="nb-btn bg-[#A3E635] text-[#111111] px-6 py-2.5 text-xs font-black inline-flex items-center justify-center gap-1.5"
             >
-              <span>{isKo ? "내 합격 기록 익명 등록하기" : "Log Your Own Admission"}</span>
+              <span>{pickLang(lang, SITE_COPY.home.logAdmission)}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -655,10 +641,10 @@ export default function CrossAdmitHomeClient({
       <section className="border-t border-stone-200/80 pt-10 sm:pt-12 space-y-5">
         <div className="space-y-1">
           <span className="text-[11px] font-black text-stone-500 uppercase tracking-wider">
-            {isKo ? "더 많은 크로스어드밋 탐색 도구" : "MORE EXPLORATION TOOLS"}
+            {pickLang(lang, SITE_COPY.home.toolsKicker)}
           </span>
           <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
-            {isKo ? "지도·라운지·유학 허브 바로가기" : "Explore by Map, Lounge & Study Guides"}
+            {pickLang(lang, SITE_COPY.home.toolsTitle)}
           </h2>
         </div>
 
@@ -679,7 +665,7 @@ export default function CrossAdmitHomeClient({
               </p>
             </div>
             <span className="text-xs font-black text-[#111111] inline-flex items-center gap-1">
-              <span>{isKo ? "지도 전체 보기" : "Open Map"}</span>
+              <span>{pickLang(lang, SITE_COPY.home.openMap)}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
           </Link>
@@ -700,7 +686,7 @@ export default function CrossAdmitHomeClient({
               </p>
             </div>
             <span className="text-xs font-black text-[#111111] inline-flex items-center gap-1">
-              <span>{isKo ? "대학 라운지 전체 보기" : "Browse Lounges"}</span>
+              <span>{pickLang(lang, SITE_COPY.home.openLounge)}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
           </Link>
@@ -714,16 +700,14 @@ export default function CrossAdmitHomeClient({
                 <GraduationCap className="w-5 h-5" />
               </div>
               <h3 className="text-base font-black text-[#111111] group-hover:underline">
-                {isKo ? "한국 유학 허브 (Study in Korea)" : "Study in Korea Hub"}
+                {pickLang(lang, SITE_COPY.home.sikTitle)}
               </h3>
               <p className="text-xs font-medium text-stone-500 leading-relaxed">
-                {isKo
-                  ? "외국인 유학생을 위한 한국 252개 대학 영어트랙·GKS 장학금·SKY/KAIST 비교 가이드."
-                  : "Compare 252 Korean universities, English tracks, GKS scholarships, and international admissions."}
+                {pickLang(lang, SITE_COPY.home.sikDesc)}
               </p>
             </div>
             <span className="text-xs font-black text-[#111111] inline-flex items-center gap-1">
-              <span>{isKo ? "유학 허브 전체 보기" : "Explore Study in Korea"}</span>
+              <span>{pickLang(lang, SITE_COPY.home.openSik)}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
           </Link>
@@ -744,7 +728,7 @@ export default function CrossAdmitHomeClient({
               </p>
             </div>
             <span className="text-xs font-black text-[#111111] inline-flex items-center gap-1">
-              <span>{isKo ? "티어표·월드컵 보기" : "Open Tier Studio"}</span>
+              <span>{pickLang(lang, SITE_COPY.home.openTier)}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
           </Link>

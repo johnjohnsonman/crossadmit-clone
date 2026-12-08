@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import LanguageDropdown from "./LanguageDropdown";
+import { pickLang, SITE_COPY } from "@/lib/siteTranslations";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -64,7 +65,7 @@ export default function Navbar() {
     },
     {
       href: "/youtube",
-      label: lang === "ko" ? "대학 유튜브" : "YouTube",
+      label: pickLang(lang, SITE_COPY.navYoutube),
       icon: PlaySquare,
       match: (p: string) => p.startsWith("/videos") || p.startsWith("/youtube"),
     },
