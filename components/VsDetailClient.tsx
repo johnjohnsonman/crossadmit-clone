@@ -85,16 +85,19 @@ interface VsApiResponse {
 export default function VsDetailClient({
   leftSlug,
   rightSlug,
+  initialData = null,
 }: {
   leftSlug: string;
   rightSlug: string;
+  initialData?: VsApiResponse | null;
 }) {
   const router = useRouter();
   const { lang, verifiedOnly, t } = useApp();
 
   const [allUnis, setAllUnis] = useState<AutocompleteUniversity[]>([]);
-  const [data, setData] = useState<VsApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<VsApiResponse | null>(initialData);
+  const [loading, setLoading] = useState<boolean>(!initialData);
+  const initialUsedRef = useRef<boolean>(Boolean(initialData));
   const [imgErr, setImgErr] = useState<Record<string, boolean>>({});
   const [copiedLink, setCopiedLink] = useState(false);
   const [exportingPng, setExportingPng] = useState(false);
@@ -119,6 +122,18 @@ export default function VsDetailClient({
   }, []);
 
   useEffect(() => {
+    // Skip blocking client fetch when SSR already provided exact initialData for this pair!
+    if (
+      initialUsedRef.current &&
+      initialData &&
+      !verifiedOnly &&
+      initialData.pairSlug === `${leftSlug}-vs-${rightSlug}`
+    ) {
+      initialUsedRef.current = false;
+      setData(initialData);
+      setLoading(false);
+      return;
+    }
     let active = true;
     setLoading(true);
     setChoiceFilter("ALL");
@@ -148,7 +163,7 @@ export default function VsDetailClient({
     return () => {
       active = false;
     };
-  }, [leftSlug, rightSlug, verifiedOnly]);
+  }, [leftSlug, rightSlug, verifiedOnly, initialData]);
 
   const rawSubmissions = data?.pairSubmissions || [];
   const leftMeta = data?.left;

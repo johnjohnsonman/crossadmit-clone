@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import VsHubClient from "@/components/VsHubClient";
 import { buildVsHubSnapshot } from "@/lib/homeSnapshot";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "대학 비교 (VS) — 실제 복수합격 선택 통계 & 블라인드 퀴즈 | CrossAdmit",

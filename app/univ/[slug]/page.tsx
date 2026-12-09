@@ -10,6 +10,25 @@ import {
 
 const BASE_URL = "https://www.crossadmit.com";
 
+export const revalidate = 300;
+export const dynamicParams = true;
+
+const PREBUILT_TOP_UNIS = [
+  "snu", "yonsei", "korea", "kaist", "postech", "skku", "sogang", "hanyang",
+  "cau", "khu", "hufs", "uos", "ewha", "konkuk", "dongguk", "hongik",
+  "pnu", "knu", "karts", "seoularts", "ajou", "inha", "unist", "gist",
+  "harvard", "stanford", "mit", "yale", "princeton", "columbia", "upenn",
+  "uc-berkeley", "ucla", "usc", "nyu", "duke", "cmu",
+  "oxford", "cambridge", "imperial", "lse", "ucl",
+  "utokyo", "kyoto", "waseda", "keio", "tsinghua", "peking",
+  "eth-zurich", "epfl", "nus", "ntu-sg", "usp", "unicamp", "unam", "tec-monterrey",
+  "iit-bombay", "iit-delhi", "koc", "metu", "utoronto", "uwaterloo",
+];
+
+export function generateStaticParams() {
+  return PREBUILT_TOP_UNIS.map((slug) => ({ slug }));
+}
+
 interface PageProps {
   params: Promise<{ slug: string }> | { slug: string };
 }

@@ -48,7 +48,10 @@ export async function GET(request: Request) {
       if (!found) {
         return NextResponse.json({ success: false, error: "Comparison not found" }, { status: 404 });
       }
-      return NextResponse.json({ success: true, comparison: found });
+      return NextResponse.json(
+        { success: true, comparison: found },
+        { headers: { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" } }
+      );
     }
 
     // 3. Individual submissions for a university pair
@@ -67,7 +70,10 @@ export async function GET(request: Request) {
         })
         .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-      return NextResponse.json({ success: true, submissions: filtered });
+      return NextResponse.json(
+        { success: true, submissions: filtered },
+        { headers: { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" } }
+      );
     }
 
     // 4. Full comparisons + summary stats
@@ -88,7 +94,7 @@ export async function GET(request: Request) {
       },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+          "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
         },
       }
     );

@@ -25,6 +25,9 @@ import LikeButton from "@/components/admission/LikeButton";
 import StructuredData from "@/components/StructuredData";
 import UniversityEmblem from "@/components/UniversityEmblem";
 
+export const revalidate = 300;
+export const dynamicParams = true;
+
 interface PageProps {
   params: Promise<{ id: string }> | { id: string };
 }
