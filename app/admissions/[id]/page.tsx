@@ -28,6 +28,10 @@ import UniversityEmblem from "@/components/UniversityEmblem";
 export const revalidate = 300;
 export const dynamicParams = true;
 
+export function generateStaticParams() {
+  return [];
+}
+
 interface PageProps {
   params: Promise<{ id: string }> | { id: string };
 }

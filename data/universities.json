@@ -366485,7 +366485,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Centro_Cultural_Jaime_Torres_Bodet_(el_queso).jpg/960px-Centro_Cultural_Jaime_Torres_Bodet_(el_queso).jpg"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Centro_Cultural_Jaime_Torres_Bodet_(el_queso).jpg/960px-Centro_Cultural_Jaime_Torres_Bodet_(el_queso).jpg",
+    "logoUrl": "/logos/ipn-mx.png"
   },
   {
     "slug": "uam-mx",
@@ -375134,7 +375135,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Uniandes%20Campus.jpg?width=960"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Uniandes%20Campus.jpg?width=960",
+    "logoUrl": "/logos/uniandes.png"
   },
   {
     "slug": "unal",
@@ -643568,7 +643570,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Dongseo_University_Centum_Campus.jpg/960px-Dongseo_University_Centum_Campus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Dongseo_University_Centum_Campus.jpg/960px-Dongseo_University_Centum_Campus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "logoUrl": "/logos/kbu-kr.png"
   },
   {
     "slug": "kanazawa",
@@ -761734,7 +761737,8 @@
       "officialYieldRate": 57,
       "year": 2025,
       "source": "Wikidata / Official Institutional Registry"
-    }
+    },
+    "logoUrl": "/logos/ain-shams.png"
   },
   {
     "slug": "up-za",
@@ -823453,7 +823457,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/%EC%B4%9D%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90.jpg/1280px-%EC%B4%9D%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/%EC%B4%9D%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90.jpg/1280px-%EC%B4%9D%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "logoUrl": "/logos/chongshin.png"
   },
   {
     "slug": "chugye",
@@ -954327,7 +954332,8 @@
       "totalStudents": 24126,
       "source": "Wikidata"
     },
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "logoUrl": "/logos/swufe-cn.png"
   },
   {
     "slug": "bfsu-cn",
@@ -957209,7 +957215,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Main_building_and_train.jpg?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Main_building_and_train.jpg?width=1200",
+    "logoUrl": "/logos/cuc-cn.png"
   },
   {
     "slug": "bupt-cn",
@@ -965583,7 +965590,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Library_of_Harbin_Engineering_University.JPG?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Library_of_Harbin_Engineering_University.JPG?width=1200",
+    "logoUrl": "/logos/heu-cn.png"
   },
   {
     "slug": "dmu-cn",
@@ -989881,7 +989889,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "coverPhotoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lutheran_Cathedral_Helsinki.jpg/1280px-Lutheran_Cathedral_Helsinki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "logoUrl": "/logos/gxu-cn.png"
   },
   {
     "slug": "hainanu-cn",
@@ -991781,7 +991790,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Part_of_Towne_Building%2C_University_of_Plymouth_campus_at_Exeter_-_geograph.org.uk_-_270720.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "coverPhotoUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Part_of_Towne_Building%2C_University_of_Plymouth_campus_at_Exeter_-_geograph.org.uk_-_270720.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "logoUrl": "/logos/swu-cn.png"
   },
   {
     "slug": "swjtu-cn",
@@ -1011288,7 +1011298,8 @@
         "createdAt": "2026-12-07"
       }
     ],
-    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hangzhou_Dianzi_University_Wenyi_Campus.jpg?width=1200"
+    "coverPhotoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hangzhou_Dianzi_University_Wenyi_Campus.jpg?width=1200",
+    "logoUrl": "/logos/hdu-cn.png"
   },
   {
     "slug": "njupt-cn",
@@ -1023326,7 +1023337,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-nG3yZX1VL8Q",
+        "title": "명지대 합격 현실",
+        "channel": "프로 입학러",
+        "duration": "05:40",
+        "views": "14K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "nG3yZX1VL8Q",
+        "searchQuery": "명지대학교(자연캠) 캠퍼스",
+        "bg": "#002B5C"
+      },
+      {
+        "id": "yt-w26-0zUQcWnUJwA",
+        "title": "크기는 8배, 학생 수는 반대? 명지대 캠퍼스의 반전",
+        "channel": "다나트",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "0zUQcWnUJwA",
+        "searchQuery": "명지대학교(자연캠) 캠퍼스",
+        "bg": "#002B5C"
+      },
+      {
+        "id": "yt-w26-BSvb6Oq9N1k",
+        "title": "우리가 몰랐던 명지대 이야기",
+        "channel": "팩폭올림픽",
+        "duration": "05:40",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "BSvb6Oq9N1k",
+        "searchQuery": "명지대학교(자연캠) 캠퍼스",
+        "bg": "#002B5C"
+      },
+      {
+        "id": "yt-w26-nWgxld5oMP0",
+        "title": "명지대 실제상황#명지대 #명지대학교 #대학교 #대학생 #실제상황",
+        "channel": "하양목장 힐링양아빠",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "nWgxld5oMP0",
+        "searchQuery": "명지대학교(자연캠) 캠퍼스",
+        "bg": "#002B5C"
+      }
+    ],
     "lifeQA": [
       {
         "id": "myongji-yongin-qa1",
@@ -1031730,7 +1031786,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-ceS4q_VQnLc",
+        "title": "♥호원숏폼 공모작 6번♥ #호원대학교 #호원대 #수시 #정시 #편입",
+        "channel": "호원대학교",
+        "duration": "05:40",
+        "views": "14K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "ceS4q_VQnLc",
+        "searchQuery": "호원대학교 캠퍼스",
+        "bg": "#004B87"
+      },
+      {
+        "id": "yt-w26-0-wy7XJG514",
+        "title": "호원대 전설의 이창섭 선배님...",
+        "channel": "파란나팔꽃",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "0-wy7XJG514",
+        "searchQuery": "호원대학교 캠퍼스",
+        "bg": "#004B87"
+      },
+      {
+        "id": "yt-w26-KiH2hkuQdbg",
+        "title": "호원대 동기컨셉으로 왔다가 선배티 다 내고 다니는 이창섭ㅋㅋ #레전드",
+        "channel": "웃음국밥",
+        "duration": "05:40",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "KiH2hkuQdbg",
+        "searchQuery": "호원대학교 캠퍼스",
+        "bg": "#004B87"
+      },
+      {
+        "id": "yt-w26-WGI716hgfy8",
+        "title": "호원대 복도 23(멜로디카 부는 사람 드럼전공임..) #호원대학교 #실용음악과",
+        "channel": "노시현 Si hyun",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "WGI716hgfy8",
+        "searchQuery": "호원대학교 캠퍼스",
+        "bg": "#004B87"
+      }
+    ],
     "lifeQA": [
       {
         "id": "howon-qa1",
@@ -1047932,7 +1048033,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-C9Rn66vPdeU",
+        "title": "중부대 정시모집! 귀여운 선배들 보러 올 거지? 👀💗",
+        "channel": "중부대학교",
+        "duration": "05:40",
+        "views": "14K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "C9Rn66vPdeU",
+        "searchQuery": "중부대학교 캠퍼스",
+        "bg": "#004B87"
+      },
+      {
+        "id": "yt-w26-FizsALdi8dQ",
+        "title": "🥊 코 때리기 챌린지로 홍보하는 중부대 코엑스 정시 박람회! 🖐️",
+        "channel": "중부대학교",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "FizsALdi8dQ",
+        "searchQuery": "중부대학교 캠퍼스",
+        "bg": "#004B87"
+      },
+      {
+        "id": "yt-w26-fHEVcRCHQiY",
+        "title": "어? 저기 수시 지원할 사람이다😲 그건..바로...?",
+        "channel": "중부대학교",
+        "duration": "05:40",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "fHEVcRCHQiY",
+        "searchQuery": "중부대학교 캠퍼스",
+        "bg": "#004B87"
+      },
+      {
+        "id": "yt-w26-CY87scztVxw",
+        "title": "대학 어디 지원할지 고민이야? 🤔 중부대로 와! 💙",
+        "channel": "중부대학교",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "CY87scztVxw",
+        "searchQuery": "중부대학교 캠퍼스",
+        "bg": "#004B87"
+      }
+    ],
     "lifeQA": [
       {
         "id": "joongbu-qa1",
@@ -1049001,7 +1049147,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-XL2260naE9w",
+        "title": "인서울에 이런 4년제 대학이 있다고?",
+        "channel": "입시의모든것",
+        "duration": "05:40",
+        "views": "14K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "XL2260naE9w",
+        "searchQuery": "강서대학교 캠퍼스",
+        "bg": "#003B70"
+      },
+      {
+        "id": "yt-w26-FHDJ0C00J_g",
+        "title": "새로운 강서대학교의 건물 명칭 소개",
+        "channel": "강서대학교",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "FHDJ0C00J_g",
+        "searchQuery": "강서대학교 캠퍼스",
+        "bg": "#003B70"
+      },
+      {
+        "id": "yt-w26-ZKmegtZqt-4",
+        "title": "#korea #강서대학교",
+        "channel": "드론풍경",
+        "duration": "05:40",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "ZKmegtZqt-4",
+        "searchQuery": "강서대학교 캠퍼스",
+        "bg": "#003B70"
+      },
+      {
+        "id": "yt-w26-rfVwF3qa_sU",
+        "title": "강서대학교 리모델링 시설 소개 [파수리(생활관)]",
+        "channel": "강서대학교",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "rfVwF3qa_sU",
+        "searchQuery": "강서대학교 캠퍼스",
+        "bg": "#003B70"
+      }
+    ],
     "lifeQA": [
       {
         "id": "gangseo-u-qa1",
@@ -1065115,7 +1065306,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-mD7dAwvQn7o",
+        "title": "🎓 청운대 수시 지원자들이 가장 많이 묻는 질문 TOP5",
+        "channel": "청운대학교",
+        "duration": "05:40",
+        "views": "14K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "mD7dAwvQn7o",
+        "searchQuery": "청운대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26-8plNqQpuJJ8",
+        "title": "한솔과 함께 가는 청운대 대학탐방! 😆 | 대학 탐방 프로젝트",
+        "channel": "한솔요리학원",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "8plNqQpuJJ8",
+        "searchQuery": "청운대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26-NHqefTqyNB4",
+        "title": "2026 청운대 수시 준비생을 위한 5가지 핵심 요약 🎯",
+        "channel": "청운대학교",
+        "duration": "05:40",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "NHqefTqyNB4",
+        "searchQuery": "청운대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26-GWbGrvGhhfw",
+        "title": "캠퍼스 로망 가득 연극예술학과 입시를 준비하는 K-고딩의 대학교 탐방기! (feat. 청운대학교 홍성캠퍼스)",
+        "channel": "청운대학교",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "GWbGrvGhhfw",
+        "searchQuery": "청운대학교 캠퍼스",
+        "bg": "#005BAC"
+      }
+    ],
     "lifeQA": [
       {
         "id": "chungwoon-qa1",
@@ -1066195,7 +1066431,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-nHJ7cYN5Dqo",
+        "title": "10초만에 보는 문제적 대학 (지방대 현실)",
+        "channel": "황태티비Univ",
+        "duration": "05:40",
+        "views": "14K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "nHJ7cYN5Dqo",
+        "searchQuery": "극동대학교 캠퍼스",
+        "bg": "#003C71"
+      },
+      {
+        "id": "yt-w26-ed50R9DgSgQ",
+        "title": "극동대학교를 소개합니다!!!",
+        "channel": "극동대학교 Far East University",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "ed50R9DgSgQ",
+        "searchQuery": "극동대학교 캠퍼스",
+        "bg": "#003C71"
+      },
+      {
+        "id": "yt-w26-Rm-Hw8YQsWo",
+        "title": "💙 극동대학교 홍보대사 욷는 _ 💙 #홍보대사 #극동대 #수시원서접수 #수시지원 #양산시패러디",
+        "channel": "극동대학교 홍보대사 '욷는'",
+        "duration": "05:40",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "Rm-Hw8YQsWo",
+        "searchQuery": "극동대학교 캠퍼스",
+        "bg": "#003C71"
+      },
+      {
+        "id": "yt-w26-s9pm-_e-q4U",
+        "title": "[극동대 항공운항학과] 극동대로 체포하겠어",
+        "channel": "극동대학교 항공운항학과",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "s9pm-_e-q4U",
+        "searchQuery": "극동대학교 캠퍼스",
+        "bg": "#003C71"
+      }
+    ],
     "lifeQA": [
       {
         "id": "kdu-kr-qa1",
@@ -1069583,7 +1069864,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-9tKryl-5wMU",
+        "title": "꽃동네대학교 정말 들어가기 쉬운 대학교일까??",
+        "channel": "공대바보(K-student)",
+        "duration": "05:40",
+        "views": "14K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "9tKryl-5wMU",
+        "searchQuery": "가톨릭꽃동네대학교 캠퍼스",
+        "bg": "#0369A1"
+      },
+      {
+        "id": "yt-w26-AX8GWFFoYvc",
+        "title": "부실대학을 완벽히 극복한 제일 이쁜 대학교",
+        "channel": "황태티비Univ",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "AX8GWFFoYvc",
+        "searchQuery": "가톨릭꽃동네대학교 캠퍼스",
+        "bg": "#0369A1"
+      },
+      {
+        "id": "yt-w26-R_M7bLfAznQ",
+        "title": "꽃동네대학교 실체",
+        "channel": "Univ 찌룩",
+        "duration": "05:40",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "R_M7bLfAznQ",
+        "searchQuery": "가톨릭꽃동네대학교 캠퍼스",
+        "bg": "#0369A1"
+      },
+      {
+        "id": "yt-w26-77Ed7YlJhzk",
+        "title": "대학로, 서초, 부천 캠퍼스가 3개인 대학교",
+        "channel": "다나트",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "77Ed7YlJhzk",
+        "searchQuery": "가톨릭꽃동네대학교 캠퍼스",
+        "bg": "#0369A1"
+      }
+    ],
     "lifeQA": [
       {
         "id": "kkot-qa1",
@@ -1072960,7 +1073286,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-uDuxkVRnpck",
+        "title": "대전신학대 성인 전형 학과 한눈에 · 만학도 재직자 2027학년도",
+        "channel": "다시대학",
+        "duration": "05:40",
+        "views": "14K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "uDuxkVRnpck",
+        "searchQuery": "대전신학대학교 캠퍼스",
+        "bg": "#0F4C81"
+      },
+      {
+        "id": "yt-w26-2X6kbNLm8GQ",
+        "title": "섬김의 아이콘, 이자익 목사 | 대전신학대학교 | 국내성지순례_대전",
+        "channel": "Moving Luke 무빙루크",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "2X6kbNLm8GQ",
+        "searchQuery": "대전신학대학교 캠퍼스",
+        "bg": "#0F4C81"
+      },
+      {
+        "id": "yt-w26-5AwvrR2SLuE",
+        "title": "신학대, 존폐 기로에 서다 \"지방 사역은 누가 맡나\"ㅣCTS뉴스",
+        "channel": "CTS뉴스",
+        "duration": "05:40",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "5AwvrR2SLuE",
+        "searchQuery": "대전신학대학교 캠퍼스",
+        "bg": "#0F4C81"
+      },
+      {
+        "id": "yt-w26-r_Ky5xEyemU",
+        "title": "침례교단의 신학생들을 양성하고 키워내는 곳  | 침례교신학대학교 | 국내성지순례_대전",
+        "channel": "Moving Luke 무빙루크",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "r_Ky5xEyemU",
+        "searchQuery": "대전신학대학교 캠퍼스",
+        "bg": "#0F4C81"
+      }
+    ],
     "lifeQA": [
       {
         "id": "daejeon-theo-qa1",
@@ -1078641,7 +1079012,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-lc63aXRstsQ",
+        "title": "입학 전에 먼저 둘러보자! 고3들 다모여? | 경운대학교 캠퍼스 투어 EP.1",
+        "channel": "경운대학교",
+        "duration": "05:40",
+        "views": "14K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "lc63aXRstsQ",
+        "searchQuery": "경운대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26-mrUzwxWDYAo",
+        "title": "캠퍼스 투어, 너도 같이 할래?",
+        "channel": "경운대학교",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "mrUzwxWDYAo",
+        "searchQuery": "경운대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26-3eb7MYEEWww",
+        "title": "간호대학 내부 소개",
+        "channel": "경운대학교간호대학",
+        "duration": "05:40",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "3eb7MYEEWww",
+        "searchQuery": "경운대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26-HjvYm4rjGsE",
+        "title": "긴 입시 여정, 정말 수고 많으셨습니다!💐 | 경운대학교 항공서비스학과 스카이엔젤",
+        "channel": "경운대 항공서비스학과",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "HjvYm4rjGsE",
+        "searchQuery": "경운대학교 캠퍼스",
+        "bg": "#005BAC"
+      }
+    ],
     "lifeQA": [
       {
         "id": "ikw-qa1",
@@ -1079727,7 +1080143,41 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-KKBefsogKMc",
+        "title": "동양대 캠퍼스 걸어다니면서 Bump 지도나 지워야겠다 💸 학비는 눈물이 나지만 지도는 채운다!",
+        "channel": "Abhishek Nishad",
+        "duration": "05:40",
+        "views": "14K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "KKBefsogKMc",
+        "searchQuery": "동양대학교 캠퍼스",
+        "bg": "#1E3A8A"
+      },
+      {
+        "id": "yt-w26-wXhbxrU9iAs",
+        "title": "셋로그로 담은 동양대생들의 전공수업 #셋로그 #대학생 #브이로그 #동양대학교 #Vlog #Setlog",
+        "channel": "동양대학교",
+        "duration": "05:40",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "wXhbxrU9iAs",
+        "searchQuery": "동양대학교 캠퍼스",
+        "bg": "#1E3A8A"
+      },
+      {
+        "id": "yt-w26-MsBXB6Jnp_Q",
+        "title": "동양대학교 연기예술학과로 컴온!!",
+        "channel": "동양대학교 연기예술학과",
+        "duration": "08:12",
+        "views": "5.2K",
+        "tag": "입시/합격",
+        "youtubeId": "MsBXB6Jnp_Q",
+        "searchQuery": "동양대학교 캠퍼스",
+        "bg": "#1E3A8A"
+      }
+    ],
     "lifeQA": [
       {
         "id": "dyu-kr-qa1",
@@ -1085402,7 +1085852,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-90RBBsjR184",
+        "title": "KNN '2026 지역대학가다'  [창신대학교]",
+        "channel": "창신대학교",
+        "duration": "05:30",
+        "views": "12K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "90RBBsjR184",
+        "searchQuery": "창신대학교 캠퍼스",
+        "bg": "#0054A6"
+      },
+      {
+        "id": "yt-w26-u0pZkYeRiL4",
+        "title": "초대기업이 갑자기 인수한 너무 작은 지방대학은 어떨까?",
+        "channel": "황태티비Univ",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "u0pZkYeRiL4",
+        "searchQuery": "창신대학교 캠퍼스",
+        "bg": "#0054A6"
+      },
+      {
+        "id": "yt-w26-GY50FqcrE2Y",
+        "title": "대기업이 인수한 너무 작은 지방대학?",
+        "channel": "황태티비Univ",
+        "duration": "05:30",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "GY50FqcrE2Y",
+        "searchQuery": "창신대학교 캠퍼스",
+        "bg": "#0054A6"
+      },
+      {
+        "id": "yt-w26-xPuCwLgfDUY",
+        "title": "극과 극 창신대생 하루 일과 모음집.zip 📂",
+        "channel": "창신대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "xPuCwLgfDUY",
+        "searchQuery": "창신대학교 캠퍼스",
+        "bg": "#0054A6"
+      }
+    ],
     "lifeQA": [
       {
         "id": "cs-kr-qa1",
@@ -1088801,7 +1089296,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-rN24lEndyN0",
+        "title": "밤새 준비한 그날🔥 물리치료학과 학술제 하이라이트 브이로그 #물리치료학과 #학술제 # 광주여자대학교 #대학생브이로그 #물리치료사",
+        "channel": "광주여자대학교",
+        "duration": "05:30",
+        "views": "12K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "rN24lEndyN0",
+        "searchQuery": "광주여자대학교 캠퍼스",
+        "bg": "#6D28D9"
+      },
+      {
+        "id": "yt-w26-bN8dcNSMrJM",
+        "title": "✨광주여자대학교 물리치료학과 학술제💙, 1분 순삭⏱️ 이게 우리 과 클라스!  #물리치료학과 #학술제 #광주여자대학교 #대학생브이로그 #물리치료사",
+        "channel": "광주여자대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "bN8dcNSMrJM",
+        "searchQuery": "광주여자대학교 캠퍼스",
+        "bg": "#6D28D9"
+      },
+      {
+        "id": "yt-w26-QCRwmWtCBtE",
+        "title": "[광주여대 실내건축디자인학과] '실내시공과 적산' 과목 실습 영상",
+        "channel": "광주여자대학교",
+        "duration": "05:30",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "QCRwmWtCBtE",
+        "searchQuery": "광주여자대학교 캠퍼스",
+        "bg": "#6D28D9"
+      },
+      {
+        "id": "yt-w26-SLkV1szFjMg",
+        "title": "[광주여대 자유전공학부] 퍼스널헬스케어융합전공 국립호남권생물자원관 탐방",
+        "channel": "광주여자대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "SLkV1szFjMg",
+        "searchQuery": "광주여자대학교 캠퍼스",
+        "bg": "#6D28D9"
+      }
+    ],
     "lifeQA": [
       {
         "id": "kwu-gj-qa1",
@@ -1089919,7 +1090459,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-l53nhmpUFuo",
+        "title": "TOP2 한국에서 가장 싼 대학교 (돈 없이 다니는 지방대)",
+        "channel": "황태티비Univ",
+        "duration": "05:30",
+        "views": "12K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "l53nhmpUFuo",
+        "searchQuery": "남부대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26-HNitXy_yyVY",
+        "title": "남부대학교 시설소개",
+        "channel": "남부대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "HNitXy_yyVY",
+        "searchQuery": "남부대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26-aM974GLPxAk",
+        "title": "🔫 남부대학교 사격부도 강남스타일은 못 참지 😎 #사격 #사격장 #shooting #shootingsports",
+        "channel": "대한사격연맹",
+        "duration": "05:30",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "aM974GLPxAk",
+        "searchQuery": "남부대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26-iux3ktNFOlc",
+        "title": "남부대학교 시설소개 2편",
+        "channel": "남부대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "iux3ktNFOlc",
+        "searchQuery": "남부대학교 캠퍼스",
+        "bg": "#005BAC"
+      }
+    ],
     "lifeQA": [
       {
         "id": "nambu-qa1",
@@ -1090995,7 +1091580,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-uyMjHsokF6M",
+        "title": "코레일 합격2025 12김주혁",
+        "channel": "송원대학교",
+        "duration": "05:30",
+        "views": "12K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "uyMjHsokF6M",
+        "searchQuery": "송원대학교 캠퍼스",
+        "bg": "#004B87"
+      },
+      {
+        "id": "yt-w26-cDQR0Cf2V78",
+        "title": "송원대학교  홍보영상",
+        "channel": "송원대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "cDQR0Cf2V78",
+        "searchQuery": "송원대학교 캠퍼스",
+        "bg": "#004B87"
+      },
+      {
+        "id": "yt-w26-IrLpsb5ImAE",
+        "title": "코레일 합격2025 5 한경진",
+        "channel": "송원대학교",
+        "duration": "05:30",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "IrLpsb5ImAE",
+        "searchQuery": "송원대학교 캠퍼스",
+        "bg": "#004B87"
+      },
+      {
+        "id": "yt-w26-8-m--kn84Mo",
+        "title": "철도운전경영학과  코레일 합격 김민규",
+        "channel": "송원대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "8-m--kn84Mo",
+        "searchQuery": "송원대학교 캠퍼스",
+        "bg": "#004B87"
+      }
+    ],
     "lifeQA": [
       {
         "id": "songwon-qa1",
@@ -1092126,7 +1092756,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-HdJBQsERuok",
+        "title": "예수대학교 캠퍼스 힐링 음악회",
+        "channel": "예수대학교",
+        "duration": "05:30",
+        "views": "12K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "HdJBQsERuok",
+        "searchQuery": "예수대학교 캠퍼스",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "yt-w26-sKsuljhaEGI",
+        "title": "2026학년도 JOS 홍보영상",
+        "channel": "예수대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "sKsuljhaEGI",
+        "searchQuery": "예수대학교 캠퍼스",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "yt-w26-J_-MAkoRtxI",
+        "title": "2026학년도 T&L찬양단 홍보영상",
+        "channel": "예수대학교",
+        "duration": "05:30",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "J_-MAkoRtxI",
+        "searchQuery": "예수대학교 캠퍼스",
+        "bg": "#0F766E"
+      },
+      {
+        "id": "yt-w26-1om_VLPYbw8",
+        "title": "[campus-life] 예수대 신입생들은 여기 모여라",
+        "channel": "전주ESF",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "1om_VLPYbw8",
+        "searchQuery": "예수대학교 캠퍼스",
+        "bg": "#0F766E"
+      }
+    ],
     "lifeQA": [
       {
         "id": "jesus-u-qa1",
@@ -1095496,7 +1096171,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-En-GSsNtf40",
+        "title": "세한대학교 교수님들이 전하는 사랑과 응원의 크리스마스 메시지 🎄",
+        "channel": "세한대학교",
+        "duration": "05:30",
+        "views": "12K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "En-GSsNtf40",
+        "searchQuery": "세한대학교 캠퍼스",
+        "bg": "#1D4ED8"
+      },
+      {
+        "id": "yt-w26-2JmrXZpxly4",
+        "title": "2026 자퇴 많이 하는 대학 순위! #자퇴 #반수 #세한대 #경운대 #초당대 #위덕대 #중원대 #송원대",
+        "channel": "지식저장소",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "2JmrXZpxly4",
+        "searchQuery": "세한대학교 캠퍼스",
+        "bg": "#1D4ED8"
+      },
+      {
+        "id": "yt-w26-QUBVwp6MhCA",
+        "title": "✈️ 세한대학교 항공서비스학과 시험기간 사복 룩북",
+        "channel": "세한대학교 항공서비스학과",
+        "duration": "05:30",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "QUBVwp6MhCA",
+        "searchQuery": "세한대학교 캠퍼스",
+        "bg": "#1D4ED8"
+      },
+      {
+        "id": "yt-w26-v22FW9SZnIo",
+        "title": "세한대 천국의계단_____#세한대학교 #세한대유도부 #judo #유도 #영암 #유도선수 #judotraining",
+        "channel": "세한유도TV_SEHAN JUDO TEAM",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "v22FW9SZnIo",
+        "searchQuery": "세한대학교 캠퍼스",
+        "bg": "#1D4ED8"
+      }
+    ],
     "lifeQA": [
       {
         "id": "sehan-qa1",
@@ -1121267,7 +1121987,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-nYQwyspbCWs",
+        "title": "호텔관광경영과 직무기업탐방 V-log!｜오산대학교 Osan University #오산대학교 #호텔관광경영과",
+        "channel": "오산대학교 Osan University",
+        "duration": "05:30",
+        "views": "12K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "nYQwyspbCWs",
+        "searchQuery": "오산대학교 캠퍼스",
+        "bg": "#004C97"
+      },
+      {
+        "id": "yt-w26-FjeWLLR1W-E",
+        "title": "오산대학교 작업치료과를 소개합니다! 💙｜오산대학교 Osan University #오산대학교 #작업치료과",
+        "channel": "오산대학교 Osan University",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "FjeWLLR1W-E",
+        "searchQuery": "오산대학교 캠퍼스",
+        "bg": "#004C97"
+      },
+      {
+        "id": "yt-w26-JT-NqBjGG0s",
+        "title": "경찰행정학과에서 배우는 필기 과목 6분 정리｜오산대학교 Osan University #오산대학교 #경찰행정학과",
+        "channel": "오산대학교 Osan University",
+        "duration": "05:30",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "JT-NqBjGG0s",
+        "searchQuery": "오산대학교 캠퍼스",
+        "bg": "#004C97"
+      },
+      {
+        "id": "yt-w26-0NANA3hjdBk",
+        "title": "미디어마케팅경영과를 알아보아요!｜오산대학교 Osan University #오산대학교 #미디어마케팅경영과",
+        "channel": "오산대학교 Osan University",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "0NANA3hjdBk",
+        "searchQuery": "오산대학교 캠퍼스",
+        "bg": "#004C97"
+      }
+    ],
     "lifeQA": [
       {
         "id": "osan-u-qa1",
@@ -1124700,7 +1125465,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-E1wEHvnEnsA",
+        "title": "🟠JEIU CAPSTONE ON-AIR | 재능대학교 캡스톤디자인 미리보기🟠",
+        "channel": "JEI University 재능대학교",
+        "duration": "05:30",
+        "views": "12K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "E1wEHvnEnsA",
+        "searchQuery": "재능대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26--aSQ4ZRdEBA",
+        "title": "[다큐멘터리 1일] 재능, 미래를 열다 : 이남식 총장과 함께한 혁신의 기록",
+        "channel": "JEI University 재능대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "-aSQ4ZRdEBA",
+        "searchQuery": "재능대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26-lD3xFIGTe0s",
+        "title": "바이오・드론 취업부터 지역 살리기까지!🤛재능대 이남식 총장이 말하는 대학의 미래 (진행 오정연)",
+        "channel": "JEI University 재능대학교",
+        "duration": "05:30",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "lD3xFIGTe0s",
+        "searchQuery": "재능대학교 캠퍼스",
+        "bg": "#005BAC"
+      },
+      {
+        "id": "yt-w26-c88hnJq9enk",
+        "title": "🚨수시1차 원서 접수 기간의 열정넘치는 상황 속으로~🚨#shorts #cortis #redred",
+        "channel": "JEI University 재능대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "c88hnJq9enk",
+        "searchQuery": "재능대학교 캠퍼스",
+        "bg": "#005BAC"
+      }
+    ],
     "lifeQA": [
       {
         "id": "jeiu-qa1",
@@ -1126967,7 +1127777,52 @@
       }
     ],
     "news": [],
-    "youtube": [],
+    "youtube": [
+      {
+        "id": "yt-w26-tAOOAOcHEvA",
+        "title": "🎉 백석문화대학교 설립 50주년 기념!",
+        "channel": "백석문화대학교",
+        "duration": "05:30",
+        "views": "12K",
+        "tag": "캠퍼스 투어",
+        "youtubeId": "tAOOAOcHEvA",
+        "searchQuery": "백석문화대학교 캠퍼스",
+        "bg": "#004A8F"
+      },
+      {
+        "id": "yt-w26-9o7GJOY8zpk",
+        "title": "🎉 2026 백석문화대학교 진리축전 현장 스케치!",
+        "channel": "백석문화대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "9o7GJOY8zpk",
+        "searchQuery": "백석문화대학교 캠퍼스",
+        "bg": "#004A8F"
+      },
+      {
+        "id": "yt-w26-0GB71U1E4-k",
+        "title": "🎇기억될 오늘, 이어질 우리! 2026 진리축전 현장 스케치 🎬",
+        "channel": "백석문화대학교",
+        "duration": "05:30",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "0GB71U1E4-k",
+        "searchQuery": "백석문화대학교 캠퍼스",
+        "bg": "#004A8F"
+      },
+      {
+        "id": "yt-w26-vQKkzmHjo4U",
+        "title": "🎓 백문대와 함께한 2026 천안 유니브시티 페스티벌! 🎉",
+        "channel": "백석문화대학교",
+        "duration": "08:45",
+        "views": "4.8K",
+        "tag": "입시/합격",
+        "youtubeId": "vQKkzmHjo4U",
+        "searchQuery": "백석문화대학교 캠퍼스",
+        "bg": "#004A8F"
+      }
+    ],
     "lifeQA": [
       {
         "id": "bscu-qa1",

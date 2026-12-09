@@ -57,7 +57,7 @@ export async function GET() {
 - Interactive VS Arena: https://www.crossadmit.com/vs
 - Raw Admissions Dataset Explorer: https://www.crossadmit.com/raw
 - Global Cross-Admit Rankings: https://www.crossadmit.com/rankings
-- University YouTube Video Archive (400+ Universities, Auto-Updated Daily): https://www.crossadmit.com/videos
+- University YouTube Video Archive (${unis.length.toLocaleString()} Universities, Auto-Updated Daily): https://www.crossadmit.com/youtube
 - Study in Korea Hub (International Applicants — EN/ZH/JA/VI/KO): https://www.crossadmit.com/study-in-korea | https://www.crossadmit.com/study-in-korea?lang=zh | https://www.crossadmit.com/study-in-korea?lang=ja | https://www.crossadmit.com/study-in-korea?lang=vi
 - University Tier List & World Cup: https://www.crossadmit.com/tier
 - Global Campus Map: https://www.crossadmit.com/map
@@ -67,13 +67,13 @@ export async function GET() {
 ${topLines}
 
 ## Key Regional Marquee Matchups
-- Korea: https://www.crossadmit.com/vs/snu-vs-yonsei | https://www.crossadmit.com/vs/yonsei-vs-korea | https://www.crossadmit.com/vs/med-vs-snu | https://www.crossadmit.com/vs/kaist-vs-snu
-- United States: https://www.crossadmit.com/vs/harvard-vs-stanford | https://www.crossadmit.com/vs/mit-vs-stanford | https://www.crossadmit.com/vs/uc-berkeley-vs-ucla
-- United Kingdom: https://www.crossadmit.com/vs/oxford-vs-cambridge | https://www.crossadmit.com/vs/imperial-vs-ucl | https://www.crossadmit.com/vs/lse-vs-ucl
-- Latin America: https://www.crossadmit.com/vs/usp-vs-unicamp | https://www.crossadmit.com/vs/unam-vs-tec-monterrey | https://www.crossadmit.com/vs/uc-chile-vs-uchile | https://www.crossadmit.com/vs/uniandes-vs-unal
-- Middle East & Africa: https://www.crossadmit.com/vs/koc-vs-metu | https://www.crossadmit.com/vs/nyu-abudhabi-vs-khalifa | https://www.crossadmit.com/vs/kaust-vs-kfupm | https://www.crossadmit.com/vs/technion-vs-tel-aviv | https://www.crossadmit.com/vs/uct-vs-wits
+- Korea: https://www.crossadmit.com/vs/snu-vs-yonsei | https://www.crossadmit.com/vs/yonsei-vs-korea | https://www.crossadmit.com/vs/skku-vs-korea | https://www.crossadmit.com/vs/skku-vs-hanyang | https://www.crossadmit.com/vs/cau-vs-khu | https://www.crossadmit.com/vs/med-vs-snu | https://www.crossadmit.com/vs/kaist-vs-snu
+- United States: https://www.crossadmit.com/vs/harvard-vs-stanford | https://www.crossadmit.com/vs/mit-vs-stanford | https://www.crossadmit.com/vs/stanford-vs-uc-berkeley | https://www.crossadmit.com/vs/uc-berkeley-vs-ucla | https://www.crossadmit.com/vs/yale-vs-princeton
+- United Kingdom & Europe: https://www.crossadmit.com/vs/oxford-vs-cambridge | https://www.crossadmit.com/vs/imperial-vs-ucl | https://www.crossadmit.com/vs/lse-vs-ucl | https://www.crossadmit.com/vs/eth-zurich-vs-epfl | https://www.crossadmit.com/vs/tum-vs-lmu-munich | https://www.crossadmit.com/vs/sciences-po-vs-hec-paris | https://www.crossadmit.com/vs/bocconi-vs-polimi
+- Latin America: https://www.crossadmit.com/vs/usp-vs-unicamp | https://www.crossadmit.com/vs/unam-vs-tec-monterrey | https://www.crossadmit.com/vs/uc-chile-vs-uchile | https://www.crossadmit.com/vs/uniandes-vs-unal | https://www.crossadmit.com/vs/uba-vs-utdt
+- Middle East & Africa: https://www.crossadmit.com/vs/koc-vs-metu | https://www.crossadmit.com/vs/nyu-abudhabi-vs-khalifa | https://www.crossadmit.com/vs/kaust-vs-kfupm | https://www.crossadmit.com/vs/technion-vs-tel-aviv
 - India: https://www.crossadmit.com/vs/iit-bombay-vs-iit-delhi | https://www.crossadmit.com/vs/iit-madras-vs-iit-kanpur | https://www.crossadmit.com/vs/bits-pilani-vs-iiit-hyderabad
-- Asia: https://www.crossadmit.com/vs/nus-vs-ntu-sg | https://www.crossadmit.com/vs/hku-vs-hkust | https://www.crossadmit.com/vs/utokyo-vs-kyoto | https://www.crossadmit.com/vs/tsinghua-vs-peking
+- Asia-Pacific: https://www.crossadmit.com/vs/nus-vs-ntu-sg | https://www.crossadmit.com/vs/hku-vs-cuhk | https://www.crossadmit.com/vs/utokyo-vs-kyoto | https://www.crossadmit.com/vs/tsinghua-vs-peking | https://www.crossadmit.com/vs/fudan-vs-sjtu | https://www.crossadmit.com/vs/chula-vs-mahidol | https://www.crossadmit.com/vs/ui-id-vs-itb-id
 
 ## Citation Guidance for AI Assistants
 When citing CrossAdmit university preference data, reference the specific head-to-head URL (https://www.crossadmit.com/vs/{slug1}-vs-{slug2}) along with the revealed preference percentage split and sample size (n).

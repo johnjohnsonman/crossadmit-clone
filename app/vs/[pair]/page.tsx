@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import VsDetailClient from "@/components/VsDetailClient";
 import { buildVsPairData } from "@/lib/vsData";
+import { getCuratedMatchups } from "@/lib/dataStore";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -15,29 +16,35 @@ const PREBUILT_TOP_PAIRS = [
   "skku-vs-hanyang",
   "sogang-vs-skku",
   "sogang-vs-hanyang",
+  "hanyang-vs-korea",
+  "yonsei-vs-kaist",
   "kaist-vs-snu",
   "kaist-vs-postech",
   "med-vs-snu",
   "pharm-vs-snu",
   "dent-vs-snu",
   "oriental-vs-snu",
-  "vet-vs-snu",
   "cau-vs-khu",
   "hufs-vs-uos",
   "ewha-vs-cau",
   "konkuk-vs-dongguk",
   "dongguk-vs-hongik",
   "pnu-vs-knu",
-  "hanyang-vs-cau",
+  "gist-vs-unist",
+  "inha-vs-ajou",
   "seoularts-vs-dima",
   "harvard-vs-stanford",
   "mit-vs-stanford",
+  "stanford-vs-uc-berkeley",
   "yale-vs-princeton",
   "uc-berkeley-vs-ucla",
   "ucla-vs-usc",
   "columbia-vs-upenn",
+  "cornell-vs-brown",
+  "uchicago-vs-columbia",
   "duke-vs-northwestern",
-  "cmu-vs-mit",
+  "nyu-vs-bu",
+  "cmu-vs-uc-berkeley",
   "oxford-vs-cambridge",
   "imperial-vs-ucl",
   "lse-vs-ucl",
@@ -47,26 +54,42 @@ const PREBUILT_TOP_PAIRS = [
   "tsinghua-vs-peking",
   "fudan-vs-sjtu",
   "zju-vs-ustc",
+  "hku-vs-cuhk",
   "hku-vs-hkust",
   "usp-vs-unicamp",
   "unam-vs-tec-monterrey",
   "uc-chile-vs-uchile",
+  "uniandes-vs-unal",
+  "uba-vs-utdt",
   "koc-vs-metu",
   "nyu-abudhabi-vs-khalifa",
   "kaust-vs-kfupm",
+  "technion-vs-tel-aviv",
   "iit-bombay-vs-iit-delhi",
   "iit-madras-vs-iit-kanpur",
+  "bits-pilani-vs-iiit-hyderabad",
   "eth-zurich-vs-epfl",
-  "eth-zurich-vs-tum",
-  "tum-vs-lmu",
+  "tum-vs-lmu-munich",
+  "tum-vs-rwth-aachen",
+  "sciences-po-vs-hec-paris",
+  "bocconi-vs-polimi",
   "nus-vs-ntu-sg",
-  "utoronto-vs-uwaterloo",
+  "utoronto-vs-waterloo",
   "ubc-vs-mcgill",
   "unimelb-vs-usyd",
+  "anu-vs-unsw",
+  "chula-vs-mahidol",
+  "ui-id-vs-itb-id",
 ];
 
 export function generateStaticParams() {
-  return PREBUILT_TOP_PAIRS.map((pair) => ({ pair }));
+  const pairSet = new Set<string>(PREBUILT_TOP_PAIRS);
+  for (const m of getCuratedMatchups()) {
+    if (m.leftSlug && m.rightSlug) {
+      pairSet.add(`${m.leftSlug}-vs-${m.rightSlug}`);
+    }
+  }
+  return [...pairSet].map((pair) => ({ pair }));
 }
 
 function parsePairSlug(pair: string): [string, string] {

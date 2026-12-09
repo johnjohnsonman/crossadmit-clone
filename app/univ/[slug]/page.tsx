@@ -17,12 +17,19 @@ const PREBUILT_TOP_UNIS = [
   "snu", "yonsei", "korea", "kaist", "postech", "skku", "sogang", "hanyang",
   "cau", "khu", "hufs", "uos", "ewha", "konkuk", "dongguk", "hongik",
   "pnu", "knu", "karts", "seoularts", "ajou", "inha", "unist", "gist",
+  "kookmin", "soongsil", "sejong", "sookmyung", "cnu", "jnu",
   "harvard", "stanford", "mit", "yale", "princeton", "columbia", "upenn",
-  "uc-berkeley", "ucla", "usc", "nyu", "duke", "cmu",
-  "oxford", "cambridge", "imperial", "lse", "ucl",
-  "utokyo", "kyoto", "waseda", "keio", "tsinghua", "peking",
-  "eth-zurich", "epfl", "nus", "ntu-sg", "usp", "unicamp", "unam", "tec-monterrey",
-  "iit-bombay", "iit-delhi", "koc", "metu", "utoronto", "uwaterloo",
+  "cornell", "brown", "uchicago", "northwestern", "jhu", "uc-berkeley", "ucla",
+  "usc", "nyu", "bu", "duke", "cmu", "umich", "ut-austin", "gatech", "uiuc",
+  "oxford", "cambridge", "imperial", "lse", "ucl", "kcl", "edinburgh",
+  "utokyo", "kyoto", "osaka", "tohoku", "waseda", "keio", "titech",
+  "tsinghua", "peking", "fudan", "sjtu", "zju", "ustc",
+  "eth-zurich", "epfl", "tum", "lmu-munich", "rwth-aachen", "sciences-po", "hec-paris", "bocconi", "polimi",
+  "nus", "ntu-sg", "hku", "cuhk", "hkust", "chula", "mahidol", "ui-id", "itb-id",
+  "usp", "unicamp", "unam", "tec-monterrey", "uc-chile", "uchile", "uniandes", "unal", "uba",
+  "iit-bombay", "iit-delhi", "iit-madras", "iit-kanpur", "bits-pilani", "iiit-hyderabad",
+  "koc", "metu", "kaust", "kfupm", "technion", "tel-aviv",
+  "utoronto", "waterloo", "ubc", "mcgill", "unimelb", "usyd", "anu", "unsw",
 ];
 
 export function generateStaticParams() {
@@ -145,7 +152,7 @@ export default async function UniversityLoungePage({ params }: PageProps) {
       (a) =>
         a.universitySlug === baseUni.slug ||
         a.university === baseUni.name.ko ||
-        a.universityEn.toLowerCase() === baseUni.name.en.toLowerCase()
+        (a.universityEn || "").toLowerCase() === baseUni.name.en.toLowerCase()
     )
     .slice(0, 60);
   const initialRawCount = countAppliedForUniversity(

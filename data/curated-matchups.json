@@ -995,80 +995,6 @@
     ]
   },
   {
-    "id": "nus-vs-ntu",
-    "category": "global",
-    "badge": "Singapore Top 2",
-    "tag": "Asia Top Tier",
-    "leftSlug": "nus",
-    "rightSlug": "ntu-sg",
-    "leftName": "NUS",
-    "rightName": "NTU Singapore",
-    "leftShort": "NUS",
-    "rightShort": "NTU",
-    "leftColor": "#38BDF8",
-    "rightColor": "#A3E635",
-    "leftTextDark": true,
-    "rightTextDark": true,
-    "publicGuessLeft": 66,
-    "baseLeftAll": 214,
-    "baseRightAll": 116,
-    "baseLeftVer": 98,
-    "baseRightVer": 52,
-    "title": {
-      "ko": "싱가포르국립대(NUS) vs 난양공대(NTU)",
-      "en": "NUS vs NTU Singapore",
-      "zh": "新加坡国立大学 (NUS) vs 南洋理工大学 (NTU)",
-      "ja": "シンガポール国立大学(NUS) vs 南洋理工大学(NTU)"
-    },
-    "subtitle": {
-      "ko": "아시아 최상위권 싱가포르 양대 대학 동시합격자 선택 비교",
-      "en": "Dual-admit enrollment breakdown between Singapore's top two universities",
-      "zh": "新加坡两大顶尖名校双录取学生最终注册对比",
-      "ja": "シンガポール二大名門校のW合格比較"
-    },
-    "insight": {
-      "ko": "CS·경영 계열은 NUS 65%, 공학 장학 프로그램에서는 NTU 선택 비중이 높습니다.",
-      "en": "NUS leads overall (65%), while NTU's Renaissance Engineering scholars strongly commit.",
-      "zh": "CS 与商科方向 NUS 领先 (65%)，工程奖学金项目 NTU 吸引力强。",
-      "ja": "CS・経営はNUS(65%)優勢、工学奨学金枠ではNTUの選択率が高い傾向。"
-    },
-    "subBreakdown": [
-      {
-        "label": "CS & Business",
-        "leftPct": 68,
-        "rightPct": 32,
-        "n": 190
-      }
-    ],
-    "reasonsLeft": [
-      {
-        "id": "sg1",
-        "user": "nus_cs27",
-        "verified": true,
-        "also": "NTU · HKU",
-        "text": "Strong CS curriculum and central Kent Ridge location.",
-        "likes": 41,
-        "tags": [
-          "CS",
-          "Location"
-        ]
-      }
-    ],
-    "reasonsRight": [
-      {
-        "id": "sg2",
-        "user": "ntu_eng27",
-        "verified": true,
-        "also": "NUS",
-        "text": "Nanyang Scholarship full coverage + guaranteed hall stay.",
-        "likes": 33,
-        "tags": [
-          "Scholarship"
-        ]
-      }
-    ]
-  },
-  {
     "id": "kaist-vs-postech-intl",
     "category": "koreaStudy",
     "badge": "Study in Korea STEM",
@@ -3380,5 +3306,3494 @@
     "subBreakdown": [],
     "reasonsLeft": [],
     "reasonsRight": []
+  },
+  {
+    "id": "skku-vs-korea",
+    "category": "rival",
+    "badge": "반도체·글로벌경영 vs 고대",
+    "tag": "국내 최상위",
+    "leftSlug": "skku",
+    "rightSlug": "korea",
+    "leftName": "성균관대학교",
+    "rightName": "고려대학교(서울캠)",
+    "leftShort": "SKKU",
+    "rightShort": "Korea U.",
+    "leftColor": "#15803D",
+    "rightColor": "#8B0029",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 34,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "성균관대 vs 고려대",
+      "en": "SKKU vs Korea University",
+      "zh": "成均馆大学 vs 高丽大学",
+      "ja": "成均館大学 vs 高麗大学"
+    },
+    "subtitle": {
+      "ko": "성균관대학교와 고려대학교(서울캠) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Sungkyunkwan University and Korea University",
+      "zh": "成均馆大学 vs 高丽大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "成均館大学 vs 高麗大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "고려대가 인문·상경·일반 공대에서 우세하지만, 성균관대 삼성 반도체시스템공학·글로벌경영·전액장학금 합격자는 성대 선택 비중이 뚜렷하게 높습니다.",
+      "en": "Korea University leads overall, while SKKU captures a notable share among Samsung Semiconductor, Global Business, and full-scholarship admits.",
+      "zh": "Korea University leads overall, while SKKU captures a notable share among Samsung Semiconductor, Global Business, and full-scholarship admits.",
+      "ja": "Korea University leads overall, while SKKU captures a notable share among Samsung Semiconductor, Global Business, and full-scholarship admits."
+    },
+    "subBreakdown": [
+      {
+        "label": "자연·공학·SW 계열",
+        "leftPct": 36.9,
+        "rightPct": 63.1,
+        "n": 66
+      },
+      {
+        "label": "인문·상경·사회 계열",
+        "leftPct": 29.9,
+        "rightPct": 70.1,
+        "n": 54
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "skku-vs-korea-l1",
+        "user": "admit_skku_25",
+        "verified": true,
+        "also": "Korea U.",
+        "text": "성균관대 반도체시스템공학과 삼성전자 채용연계 및 전액 장학금 조건 때문에 선택했습니다.",
+        "likes": 61,
+        "tags": [
+          "국내 최상위",
+          "SKKU"
+        ]
+      },
+      {
+        "id": "skku-vs-korea-l2",
+        "user": "admit_skku_26",
+        "verified": false,
+        "also": "Korea U.",
+        "text": "글로벌경영/글로벌경제 트랙 커리큘럼과 성적우수 장학금 혜택이 결정적이었습니다.",
+        "likes": 40,
+        "tags": [
+          "국내 최상위",
+          "SKKU"
+        ]
+      },
+      {
+        "id": "skku-vs-korea-l3",
+        "user": "admit_skku_27",
+        "verified": false,
+        "also": "Korea U.",
+        "text": "자연과학캠퍼스 소프트웨어·AI 연구 인프라와 산학 연계 프로그램을 보고 성대를 택했습니다.",
+        "likes": 40,
+        "tags": [
+          "국내 최상위",
+          "SKKU"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "skku-vs-korea-r1",
+        "user": "admit_korea_25",
+        "verified": true,
+        "also": "SKKU",
+        "text": "고려대 경영·경제 동문 네트워크와 종합 인지도에서 고대 쪽으로 마음이 기울었습니다.",
+        "likes": 96,
+        "tags": [
+          "국내 최상위",
+          "Korea U."
+        ]
+      },
+      {
+        "id": "skku-vs-korea-r2",
+        "user": "admit_korea_26",
+        "verified": false,
+        "also": "SKKU",
+        "text": "안암 단일 캠퍼스 생활과 고연전·학회 문화가 매력적이라 고려대 최종 등록했습니다.",
+        "likes": 62,
+        "tags": [
+          "국내 최상위",
+          "Korea U."
+        ]
+      },
+      {
+        "id": "skku-vs-korea-r3",
+        "user": "admit_korea_27",
+        "verified": false,
+        "also": "SKKU",
+        "text": "로컬·글로벌 취업 및 로스쿨 진학 트랙을 고려해 고려대학교를 선택했습니다.",
+        "likes": 80,
+        "tags": [
+          "국내 최상위",
+          "Korea U."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snu-vs-korea",
+    "category": "rival",
+    "badge": "서울대 vs 고려대",
+    "tag": "SKY 최상위",
+    "leftSlug": "snu",
+    "rightSlug": "korea",
+    "leftName": "서울대학교",
+    "rightName": "고려대학교(서울캠)",
+    "leftShort": "SNU",
+    "rightShort": "Korea U.",
+    "leftColor": "#1D4ED8",
+    "rightColor": "#8B0029",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 88,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "서울대 vs 고려대",
+      "en": "SNU vs Korea University",
+      "zh": "首尔大学 vs 高丽大学",
+      "ja": "ソウル大学 vs 高麗大学"
+    },
+    "subtitle": {
+      "ko": "서울대학교와 고려대학교(서울캠) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Seoul National University and Korea University",
+      "zh": "首尔大学 vs 高丽大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "ソウル大学 vs 高麗大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "동시합격자 대다수가 서울대를 선택하며, 고려대 선택 표본은 주로 고려대 의과대학·반도체 계약학과·전액장학 및 인기 전공 교차지원 사례에 집중됩니다.",
+      "en": "SNU wins the vast majority of dual admits; Korea University wins primarily in Medicine, Samsung/SK contract engineering tracks, and top-major mismatches.",
+      "zh": "SNU wins the vast majority of dual admits; Korea University wins primarily in Medicine, Samsung/SK contract engineering tracks, and top-major mismatches.",
+      "ja": "SNU wins the vast majority of dual admits; Korea University wins primarily in Medicine, Samsung/SK contract engineering tracks, and top-major mismatches."
+    },
+    "subBreakdown": [
+      {
+        "label": "자연·공학·SW 계열",
+        "leftPct": 91.6,
+        "rightPct": 8.4,
+        "n": 61
+      },
+      {
+        "label": "인문·상경·사회 계열",
+        "leftPct": 84.6,
+        "rightPct": 15.4,
+        "n": 50
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "snu-vs-korea-l1",
+        "user": "admit_snu_25",
+        "verified": true,
+        "also": "Korea U.",
+        "text": "국립대 등록금 메리트와 국내 최고 연구·학문 인프라 때문에 망설임 없이 서울대를 택했습니다.",
+        "likes": 78,
+        "tags": [
+          "SKY 최상위",
+          "SNU"
+        ]
+      },
+      {
+        "id": "snu-vs-korea-l2",
+        "user": "admit_snu_26",
+        "verified": false,
+        "also": "Korea U.",
+        "text": "로스쿨·대학원 진학과 장기적 커리어 확장을 고려해 서울대학교 등록을 결정했습니다.",
+        "likes": 44,
+        "tags": [
+          "SKY 최상위",
+          "SNU"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "snu-vs-korea-r1",
+        "user": "admit_korea_25",
+        "verified": true,
+        "also": "SNU",
+        "text": "서울대 비선호 학과 대신 고려대 반도체공학과(SK하이닉스 채용연계)를 선택했습니다.",
+        "likes": 34,
+        "tags": [
+          "SKY 최상위",
+          "Korea U."
+        ]
+      },
+      {
+        "id": "snu-vs-korea-r2",
+        "user": "admit_korea_26",
+        "verified": false,
+        "also": "SNU",
+        "text": "원하던 경영·컴퓨터 전공과 장학 조건이 맞아 고려대 최종 등록을 결정했습니다.",
+        "likes": 61,
+        "tags": [
+          "SKY 최상위",
+          "Korea U."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hanyang-vs-korea",
+    "category": "rival",
+    "badge": "다이아몬드7 vs 고대",
+    "tag": "공대·계약학과",
+    "leftSlug": "hanyang",
+    "rightSlug": "korea",
+    "leftName": "한양대학교",
+    "rightName": "고려대학교(서울캠)",
+    "leftShort": "Hanyang",
+    "rightShort": "Korea U.",
+    "leftColor": "#1E40AF",
+    "rightColor": "#8B0029",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 27,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "한양대 vs 고려대",
+      "en": "Hanyang vs Korea University",
+      "zh": "汉阳大学 vs 高丽大学",
+      "ja": "漢陽大学 vs 高麗大学"
+    },
+    "subtitle": {
+      "ko": "한양대학교와 고려대학교(서울캠) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Hanyang University and Korea University",
+      "zh": "汉阳大学 vs 高丽大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "漢陽大学 vs 高麗大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "고려대가 전반적으로 우세하나, 한양대 반도체공학과(SK하이닉스)·융합전자·다이아몬드7 전액장학 합격자는 한양대 진학 비율이 높습니다.",
+      "en": "Korea University leads broadly, while Hanyang captures strong yield in Diamond-7 scholarship tracks and SK Hynix Semiconductor Engineering.",
+      "zh": "Korea University leads broadly, while Hanyang captures strong yield in Diamond-7 scholarship tracks and SK Hynix Semiconductor Engineering.",
+      "ja": "Korea University leads broadly, while Hanyang captures strong yield in Diamond-7 scholarship tracks and SK Hynix Semiconductor Engineering."
+    },
+    "subBreakdown": [
+      {
+        "label": "자연·공학·SW 계열",
+        "leftPct": 29.9,
+        "rightPct": 70.1,
+        "n": 52
+      },
+      {
+        "label": "인문·상경·사회 계열",
+        "leftPct": 22.9,
+        "rightPct": 77.1,
+        "n": 43
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "hanyang-vs-korea-l1",
+        "user": "admit_hanya_25",
+        "verified": true,
+        "also": "Korea U.",
+        "text": "한양대 다이아몬드7 전액 장학금과 실용 공대 커리큘럼, 성동구 캠퍼스 접근성 때문에 선택했습니다.",
+        "likes": 96,
+        "tags": [
+          "공대·계약학과",
+          "Hanyang"
+        ]
+      },
+      {
+        "id": "hanyang-vs-korea-l2",
+        "user": "admit_hanya_26",
+        "verified": false,
+        "also": "Korea U.",
+        "text": "반도체공학과 채용연계 트랙과 공대 취업률 데이터를 보고 한양대를 결정했습니다.",
+        "likes": 41,
+        "tags": [
+          "공대·계약학과",
+          "Hanyang"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "hanyang-vs-korea-r1",
+        "user": "admit_korea_25",
+        "verified": true,
+        "also": "Hanyang",
+        "text": "SKY 브랜드와 인문·공학 전반의 폭넓은 동문 네트워크 때문에 고려대를 선택했습니다.",
+        "likes": 47,
+        "tags": [
+          "공대·계약학과",
+          "Korea U."
+        ]
+      },
+      {
+        "id": "hanyang-vs-korea-r2",
+        "user": "admit_korea_26",
+        "verified": false,
+        "also": "Hanyang",
+        "text": "고려대 컴퓨터·전기전자 진학 후 대학원/대기업 트랙이 유리하다고 판단했습니다.",
+        "likes": 72,
+        "tags": [
+          "공대·계약학과",
+          "Korea U."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sogang-vs-hanyang",
+    "category": "rival",
+    "badge": "상경·다전공 vs 공대·실용",
+    "tag": "서성한 더비",
+    "leftSlug": "sogang",
+    "rightSlug": "hanyang",
+    "leftName": "서강대학교",
+    "rightName": "한양대학교",
+    "leftShort": "Sogang",
+    "rightShort": "Hanyang",
+    "leftColor": "#991B1B",
+    "rightColor": "#1E40AF",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 47,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "서강대 vs 한양대",
+      "en": "Sogang vs Hanyang University",
+      "zh": "西江大学 vs 汉阳大学",
+      "ja": "西江大学 vs 漢陽大学"
+    },
+    "subtitle": {
+      "ko": "서강대학교와 한양대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Sogang University and Hanyang University",
+      "zh": "西江大学 vs 汉阳大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "西江大学 vs 漢陽大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "인문·상경(경영·경제)과 자유로운 복수전공 희망자는 서강대, 공대·소프트웨어·계약학과·장학 트랙 희망자는 한양대로 뚜렷하게 갈리는 대표 박빙 라이벌전입니다.",
+      "en": "A classic split rivalry: Sogang leads in business, economics, and flexible double majors; Hanyang leads in engineering, CS, and industry-linked programs.",
+      "zh": "A classic split rivalry: Sogang leads in business, economics, and flexible double majors; Hanyang leads in engineering, CS, and industry-linked programs.",
+      "ja": "A classic split rivalry: Sogang leads in business, economics, and flexible double majors; Hanyang leads in engineering, CS, and industry-linked programs."
+    },
+    "subBreakdown": [
+      {
+        "label": "자연·공학·SW 계열",
+        "leftPct": 50.2,
+        "rightPct": 49.8,
+        "n": 61
+      },
+      {
+        "label": "인문·상경·사회 계열",
+        "leftPct": 43.2,
+        "rightPct": 56.8,
+        "n": 50
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "sogang-vs-hanyang-l1",
+        "user": "admit_sogan_25",
+        "verified": true,
+        "also": "Hanyang",
+        "text": "서강대 다전공 제도로 경영+컴퓨터 복수전공이 자유롭고 학풍이 탄탄해 선택했습니다.",
+        "likes": 66,
+        "tags": [
+          "서성한 더비",
+          "Sogang"
+        ]
+      },
+      {
+        "id": "sogang-vs-hanyang-l2",
+        "user": "admit_sogan_26",
+        "verified": false,
+        "also": "Hanyang",
+        "text": "금융권·CPA·컨설팅 선배 아웃풋과 신촌 접근성을 보고 서강대 경영에 등록했습니다.",
+        "likes": 43,
+        "tags": [
+          "서성한 더비",
+          "Sogang"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "sogang-vs-hanyang-r1",
+        "user": "admit_hanya_25",
+        "verified": true,
+        "also": "Sogang",
+        "text": "공대 규모와 연구실 수, 대기업 취업 아웃풋에서 한양대 공대가 확실히 유리하다고 봤습니다.",
+        "likes": 39,
+        "tags": [
+          "서성한 더비",
+          "Hanyang"
+        ]
+      },
+      {
+        "id": "sogang-vs-hanyang-r2",
+        "user": "admit_hanya_26",
+        "verified": false,
+        "also": "Sogang",
+        "text": "한양대 다이아몬드 학과 장학 혜택과 실용학풍 커리큘럼이 결정적이었습니다.",
+        "likes": 24,
+        "tags": [
+          "서성한 더비",
+          "Hanyang"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cau-vs-khu",
+    "category": "rival",
+    "badge": "중앙대 vs 경희대",
+    "tag": "중경외시 더비",
+    "leftSlug": "cau",
+    "rightSlug": "khu",
+    "leftName": "중앙대학교",
+    "rightName": "경희대학교(서울캠)",
+    "leftShort": "CAU",
+    "rightShort": "KHU",
+    "leftColor": "#2563EB",
+    "rightColor": "#7F1D1D",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 54,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "중앙대 vs 경희대",
+      "en": "Chung-Ang vs Kyung Hee Univ.",
+      "zh": "中央大学(韩国) vs 庆熙大学",
+      "ja": "中央大学(韓国) vs 慶熙大学"
+    },
+    "subtitle": {
+      "ko": "중앙대학교와 경희대학교(서울캠) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Chung-Ang University and Kyung Hee University",
+      "zh": "中央大学(韩国) vs 庆熙大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "中央大学(韓国) vs 慶熙大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "경영·미디어·소프트웨어·AI 분야에서는 중앙대가 근소 우위이며, 국제캠퍼스 공대·호텔관광·한의/약학·외국인 유학 트랙에서는 경희대 선호도가 강하게 나타납니다.",
+      "en": "Chung-Ang edges ahead in business, media, and CS in Seoul, while Kyung Hee shows strong pull in hospitality, international studies, and health sciences.",
+      "zh": "Chung-Ang edges ahead in business, media, and CS in Seoul, while Kyung Hee shows strong pull in hospitality, international studies, and health sciences.",
+      "ja": "Chung-Ang edges ahead in business, media, and CS in Seoul, while Kyung Hee shows strong pull in hospitality, international studies, and health sciences."
+    },
+    "subBreakdown": [
+      {
+        "label": "자연·공학·SW 계열",
+        "leftPct": 57.6,
+        "rightPct": 42.4,
+        "n": 63
+      },
+      {
+        "label": "인문·상경·사회 계열",
+        "leftPct": 50.6,
+        "rightPct": 49.4,
+        "n": 52
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "cau-vs-khu-l1",
+        "user": "admit_cau_25",
+        "verified": true,
+        "also": "KHU",
+        "text": "서울 흑석동 단일 캠퍼스 통학 편의성과 중앙대 경영·미디어/SW 아웃풋 때문에 선택했습니다.",
+        "likes": 62,
+        "tags": [
+          "중경외시 더비",
+          "CAU"
+        ]
+      },
+      {
+        "id": "cau-vs-khu-l2",
+        "user": "admit_cau_26",
+        "verified": false,
+        "also": "KHU",
+        "text": "CPA·금융권·IT 취업 실적과 깔끔한 서울 캠퍼스 입지를 보고 중앙대에 등록했습니다.",
+        "likes": 46,
+        "tags": [
+          "중경외시 더비",
+          "CAU"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "cau-vs-khu-r1",
+        "user": "admit_khu_25",
+        "verified": true,
+        "also": "CAU",
+        "text": "경희대 회기 캠퍼스 분위기와 글로벌 인지도, 국제교류 프로그램이 마음에 들어 선택했습니다.",
+        "likes": 49,
+        "tags": [
+          "중경외시 더비",
+          "KHU"
+        ]
+      },
+      {
+        "id": "cau-vs-khu-r2",
+        "user": "admit_khu_26",
+        "verified": false,
+        "also": "CAU",
+        "text": "희망 전공(호텔관광/치의예/정보디스플레이) 커리큘럼이 경희대 쪽이 훨씬 탄탄했습니다.",
+        "likes": 41,
+        "tags": [
+          "중경외시 더비",
+          "KHU"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hufs-vs-uos",
+    "category": "rival",
+    "badge": "외국어·글로벌 vs 반값등록금",
+    "tag": "중경외시 더비",
+    "leftSlug": "hufs",
+    "rightSlug": "uos",
+    "leftName": "한국외국어대학교",
+    "rightName": "서울시립대학교",
+    "leftShort": "HUFS",
+    "rightShort": "UOS",
+    "leftColor": "#0E7490",
+    "rightColor": "#0284C7",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 45,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "한국외대 vs 서울시립대",
+      "en": "HUFS vs University of Seoul",
+      "zh": "韩国外国语大学 vs 首尔市立大学",
+      "ja": "韓国外国語大学 vs ソウル市立大学"
+    },
+    "subtitle": {
+      "ko": "한국외국어대학교와 서울시립대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Hankuk Univ. of Foreign Studies and University of Seoul",
+      "zh": "韩国外国语大学 vs 首尔市立大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "韓国外国語大学 vs ソウル市立大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "서울시립대의 압도적인 등록금(국공립 반값 이하)과 세무·도시·공대 경쟁력이 강세이며, 한국외대는 LD/LT학부·상경·어문·외교/무역 지망생에게 높은 선택률을 보입니다.",
+      "en": "UOS wins on ultra-low public tuition, taxation, urban sciences, and engineering, while HUFS attracts diplomacy, international trade, and language-business admits.",
+      "zh": "UOS wins on ultra-low public tuition, taxation, urban sciences, and engineering, while HUFS attracts diplomacy, international trade, and language-business admits.",
+      "ja": "UOS wins on ultra-low public tuition, taxation, urban sciences, and engineering, while HUFS attracts diplomacy, international trade, and language-business admits."
+    },
+    "subBreakdown": [
+      {
+        "label": "자연·공학·SW 계열",
+        "leftPct": 47.9,
+        "rightPct": 52.1,
+        "n": 52
+      },
+      {
+        "label": "인문·상경·사회 계열",
+        "leftPct": 40.9,
+        "rightPct": 59.1,
+        "n": 43
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "hufs-vs-uos-l1",
+        "user": "admit_hufs_25",
+        "verified": true,
+        "also": "UOS",
+        "text": "LD/LT학부와 국제통상·외교 커리어 네트워크가 한국외대만의 독보적 강점이라 선택했습니다.",
+        "likes": 27,
+        "tags": [
+          "중경외시 더비",
+          "HUFS"
+        ]
+      },
+      {
+        "id": "hufs-vs-uos-l2",
+        "user": "admit_hufs_26",
+        "verified": false,
+        "also": "UOS",
+        "text": "어학+경영 이중전공과 해외 교환학생 인프라가 풍부해 한국외대에 등록했습니다.",
+        "likes": 77,
+        "tags": [
+          "중경외시 더비",
+          "HUFS"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "hufs-vs-uos-r1",
+        "user": "admit_uos_25",
+        "verified": true,
+        "also": "HUFS",
+        "text": "학기당 100만원대 초저렴 등록금과 세무·도시공학·공대 경쟁력 때문에 서울시립대를 선택했습니다.",
+        "likes": 80,
+        "tags": [
+          "중경외시 더비",
+          "UOS"
+        ]
+      },
+      {
+        "id": "hufs-vs-uos-r2",
+        "user": "admit_uos_26",
+        "verified": false,
+        "also": "HUFS",
+        "text": "가성비 최고 서울 공립대 메리트와 안정적인 공기업/금융권 취업 실적이 결정적이었습니다.",
+        "likes": 26,
+        "tags": [
+          "중경외시 더비",
+          "UOS"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "konkuk-vs-dongguk",
+    "category": "rival",
+    "badge": "건국대 vs 동국대",
+    "tag": "건동홍 더비",
+    "leftSlug": "konkuk",
+    "rightSlug": "dongguk",
+    "leftName": "건국대학교(서울캠)",
+    "rightName": "동국대학교(서울캠)",
+    "leftShort": "Konkuk",
+    "rightShort": "Dongguk",
+    "leftColor": "#166534",
+    "rightColor": "#C2410C",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 56,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "건국대 vs 동국대",
+      "en": "Konkuk vs Dongguk University",
+      "zh": "建国大学 vs 东国大学",
+      "ja": "建国大学 vs 東国大学"
+    },
+    "subtitle": {
+      "ko": "건국대학교(서울캠)와 동국대학교(서울캠) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Konkuk University and Dongguk University",
+      "zh": "建国大学 vs 东国大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "建国大学 vs 東国大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "강남·성수 인접 평지 캠퍼스와 공대·수의대·부동산학 강세로 건국대가 근소 우세이며, 경찰행정·영화영상·불교/인문·충무로 입지 선호층은 동국대를 선택합니다.",
+      "en": "Konkuk holds a slight lead on engineering, veterinary medicine, and flat campus location near Gangnam; Dongguk leads in police administration and film.",
+      "zh": "Konkuk holds a slight lead on engineering, veterinary medicine, and flat campus location near Gangnam; Dongguk leads in police administration and film.",
+      "ja": "Konkuk holds a slight lead on engineering, veterinary medicine, and flat campus location near Gangnam; Dongguk leads in police administration and film."
+    },
+    "subBreakdown": [
+      {
+        "label": "자연·공학·SW 계열",
+        "leftPct": 59.2,
+        "rightPct": 40.8,
+        "n": 58
+      },
+      {
+        "label": "인문·상경·사회 계열",
+        "leftPct": 52.2,
+        "rightPct": 47.8,
+        "n": 47
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "konkuk-vs-dongguk-l1",
+        "user": "admit_konku_25",
+        "verified": true,
+        "also": "Dongguk",
+        "text": "평지 캠퍼스와 강남·성수 접근성, 건대 공대·STEM 투자 확대가 마음에 들어 선택했습니다.",
+        "likes": 60,
+        "tags": [
+          "건동홍 더비",
+          "Konkuk"
+        ]
+      },
+      {
+        "id": "konkuk-vs-dongguk-l2",
+        "user": "admit_konku_26",
+        "verified": false,
+        "also": "Dongguk",
+        "text": "건국대 컴퓨터공학·수의예·부동산 트랙 아웃풋이 좋아 최종 등록했습니다.",
+        "likes": 31,
+        "tags": [
+          "건동홍 더비",
+          "Konkuk"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "konkuk-vs-dongguk-r1",
+        "user": "admit_dongg_25",
+        "verified": true,
+        "also": "Konkuk",
+        "text": "동국대 경찰행정/영화영상 간판 학과와 남산·충무로 중심 입지 때문에 동국대를 선택했습니다.",
+        "likes": 95,
+        "tags": [
+          "건동홍 더비",
+          "Dongguk"
+        ]
+      },
+      {
+        "id": "konkuk-vs-dongguk-r2",
+        "user": "admit_dongg_26",
+        "verified": false,
+        "also": "Konkuk",
+        "text": "법학·행정·미디어 분야 동문 네트워크와 장학 조건이 동국대 쪽이 유리했습니다.",
+        "likes": 68,
+        "tags": [
+          "건동홍 더비",
+          "Dongguk"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yonsei-vs-kaist",
+    "category": "contract",
+    "badge": "신촌 종합대 vs 대전 과기원",
+    "tag": "이공계 빅매치",
+    "leftSlug": "yonsei",
+    "rightSlug": "kaist",
+    "leftName": "연세대학교(서울캠)",
+    "rightName": "KAIST",
+    "leftShort": "Yonsei",
+    "rightShort": "KAIST",
+    "leftColor": "#003876",
+    "rightColor": "#0369A1",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 39,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "연세대 vs KAIST",
+      "en": "Yonsei vs KAIST",
+      "zh": "延世大学 vs KAIST",
+      "ja": "延世大学 vs KAIST"
+    },
+    "subtitle": {
+      "ko": "연세대학교(서울캠)와 KAIST 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Yonsei University and KAIST",
+      "zh": "延世大学 vs KAIST 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "延世大学 vs KAIST 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "전액 장학금·무학과 진입·글로벌 STEM 연구실·병역특례(전문연구요원) 메리트로 KAIST가 우세하며, 서울 캠퍼스 라이프와 시스템반도체·의치대/종합대 네트워크 선호 시 연세대를 선택합니다.",
+      "en": "KAIST leads on tuition-free STEM research and undeclared major flexibility, while Yonsei wins among students prioritizing Seoul campus life and Samsung contract tracks.",
+      "zh": "KAIST leads on tuition-free STEM research and undeclared major flexibility, while Yonsei wins among students prioritizing Seoul campus life and Samsung contract tracks.",
+      "ja": "KAIST leads on tuition-free STEM research and undeclared major flexibility, while Yonsei wins among students prioritizing Seoul campus life and Samsung contract tracks."
+    },
+    "subBreakdown": [
+      {
+        "label": "자연·공학·SW 계열",
+        "leftPct": 42.6,
+        "rightPct": 57.4,
+        "n": 52
+      },
+      {
+        "label": "인문·상경·사회 계열",
+        "leftPct": 35.6,
+        "rightPct": 64.4,
+        "n": 43
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "yonsei-vs-kaist-l1",
+        "user": "admit_yonse_25",
+        "verified": true,
+        "also": "KAIST",
+        "text": "서울 신촌 캠퍼스 생활과 다양한 인문·경영·공학 교류, 시스템반도체공학과 메리트로 연세대를 택했습니다.",
+        "likes": 24,
+        "tags": [
+          "이공계 빅매치",
+          "Yonsei"
+        ]
+      },
+      {
+        "id": "yonsei-vs-kaist-l2",
+        "user": "admit_yonse_26",
+        "verified": false,
+        "also": "KAIST",
+        "text": "글로벌 교환학생과 종합대 동문 네트워크, 창업 생태계를 고려해 연세대에 등록했습니다.",
+        "likes": 65,
+        "tags": [
+          "이공계 빅매치",
+          "Yonsei"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "yonsei-vs-kaist-r1",
+        "user": "admit_kaist_25",
+        "verified": true,
+        "also": "Yonsei",
+        "text": "등록금 전액 지원과 1학년 무학과 자유 전공 선택, 세계적 AI/전산 연구실 때문에 KAIST를 선택했습니다.",
+        "likes": 71,
+        "tags": [
+          "이공계 빅매치",
+          "KAIST"
+        ]
+      },
+      {
+        "id": "yonsei-vs-kaist-r2",
+        "user": "admit_kaist_26",
+        "verified": false,
+        "also": "Yonsei",
+        "text": "미국 박사 유학과 딥테크 연구 커리어를 목표로 KAIST 진학을 확정했습니다.",
+        "likes": 67,
+        "tags": [
+          "이공계 빅매치",
+          "KAIST"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ewha-vs-cau",
+    "category": "rival",
+    "badge": "이화여대 vs 중앙대",
+    "tag": "인서울 주요 비교",
+    "leftSlug": "ewha",
+    "rightSlug": "cau",
+    "leftName": "이화여자대학교",
+    "rightName": "중앙대학교",
+    "leftShort": "Ewha",
+    "rightShort": "CAU",
+    "leftColor": "#047857",
+    "rightColor": "#2563EB",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 49,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "이화여대 vs 중앙대",
+      "en": "Ewha Womans Univ. vs Chung-Ang",
+      "zh": "梨花女子大学 vs 中央大学",
+      "ja": "梨花女子大学 vs 中央大学"
+    },
+    "subtitle": {
+      "ko": "이화여자대학교와 중앙대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Ewha Womans University and Chung-Ang University",
+      "zh": "梨花女子大学 vs 中央大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "梨花女子大学 vs 中央大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "로스쿨·약학·국제학·신촌 캠퍼스 및 탄탄한 여성 리더 동문망 선호 시 이화여대를, 남녀공학·소프트웨어/공대·경영/미디어 실무 아웃풋 선호 시 중앙대를 택하며 초박빙 양상을 보입니다.",
+      "en": "Nearly evenly split: Ewha attracts law, pharmacy, and international studies admits, while Chung-Ang edges ahead in co-ed CS, engineering, and media.",
+      "zh": "Nearly evenly split: Ewha attracts law, pharmacy, and international studies admits, while Chung-Ang edges ahead in co-ed CS, engineering, and media.",
+      "ja": "Nearly evenly split: Ewha attracts law, pharmacy, and international studies admits, while Chung-Ang edges ahead in co-ed CS, engineering, and media."
+    },
+    "subBreakdown": [
+      {
+        "label": "자연·공학·SW 계열",
+        "leftPct": 51.9,
+        "rightPct": 48.1,
+        "n": 50
+      },
+      {
+        "label": "인문·상경·사회 계열",
+        "leftPct": 44.9,
+        "rightPct": 55.1,
+        "n": 41
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "ewha-vs-cau-l1",
+        "user": "admit_ewha_25",
+        "verified": true,
+        "also": "CAU",
+        "text": "이화여대 로스쿨 진학 실적, 약대/국제학부 인프라, 신촌 접근성이 좋아 이대를 선택했습니다.",
+        "likes": 41,
+        "tags": [
+          "인서울 주요 비교",
+          "Ewha"
+        ]
+      },
+      {
+        "id": "ewha-vs-cau-l2",
+        "user": "admit_ewha_26",
+        "verified": false,
+        "also": "CAU",
+        "text": "탄탄한 선배 멘토링과 글로벌 장학/교환 프로그램 덕분에 이화여대에 등록했습니다.",
+        "likes": 90,
+        "tags": [
+          "인서울 주요 비교",
+          "Ewha"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "ewha-vs-cau-r1",
+        "user": "admit_cau_25",
+        "verified": true,
+        "also": "Ewha",
+        "text": "남녀공학 분위기와 중앙대 경영·소프트웨어·미디어커뮤니케이션 아웃풋을 보고 선택했습니다.",
+        "likes": 43,
+        "tags": [
+          "인서울 주요 비교",
+          "CAU"
+        ]
+      },
+      {
+        "id": "ewha-vs-cau-r2",
+        "user": "admit_cau_26",
+        "verified": false,
+        "also": "Ewha",
+        "text": "취업 스터디와 IT/금융권 실무 동아리 활동 면에서 중앙대가 잘 맞다고 판단했습니다.",
+        "likes": 64,
+        "tags": [
+          "인서울 주요 비교",
+          "CAU"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pnu-vs-knu",
+    "category": "rival",
+    "badge": "부산대 vs 경북대",
+    "tag": "지거국 빅매치",
+    "leftSlug": "pnu",
+    "rightSlug": "knu",
+    "leftName": "부산대학교",
+    "rightName": "경북대학교",
+    "leftShort": "PNU",
+    "rightShort": "KNU",
+    "leftColor": "#0369A1",
+    "rightColor": "#B91C1C",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 55,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "부산대 vs 경북대",
+      "en": "Pusan National vs Kyungpook National",
+      "zh": "釜山大学 vs 庆北大学",
+      "ja": "釜山大学 vs 慶北大学"
+    },
+    "subtitle": {
+      "ko": "부산대학교와 경북대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Pusan National University and Kyungpook National University",
+      "zh": "釜山大学 vs 庆北大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "釜山大学 vs 慶北大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "영남권 양대 거점국립대 라이벌전으로, 기계·조선·금융공기업(부산 문현금융단지) 지역인재 메리트로 부산대가 근소 우세이며, 전자공학·모바일공학(삼성)·IT 분야는 경북대 선호도가 높습니다.",
+      "en": "Korea's premier regional flagship derby: PNU edges ahead in mechanical engineering and Busan public-finance quotas, while KNU shines in electronics and Samsung mobile tracks.",
+      "zh": "Korea's premier regional flagship derby: PNU edges ahead in mechanical engineering and Busan public-finance quotas, while KNU shines in electronics and Samsung mobile tracks.",
+      "ja": "Korea's premier regional flagship derby: PNU edges ahead in mechanical engineering and Busan public-finance quotas, while KNU shines in electronics and Samsung mobile tracks."
+    },
+    "subBreakdown": [
+      {
+        "label": "자연·공학·SW 계열",
+        "leftPct": 58.8,
+        "rightPct": 41.2,
+        "n": 50
+      },
+      {
+        "label": "인문·상경·사회 계열",
+        "leftPct": 51.8,
+        "rightPct": 48.2,
+        "n": 41
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "pnu-vs-knu-l1",
+        "user": "admit_pnu_25",
+        "verified": true,
+        "also": "KNU",
+        "text": "부산 금융공기업·공공기관 지역인재 채용 메리트와 기계·화공 아웃풋 때문에 부산대를 선택했습니다.",
+        "likes": 38,
+        "tags": [
+          "지거국 빅매치",
+          "PNU"
+        ]
+      },
+      {
+        "id": "pnu-vs-knu-l2",
+        "user": "admit_pnu_26",
+        "verified": false,
+        "also": "KNU",
+        "text": "국립대 저렴한 등록금과 부산 대도시 인프라를 고려해 부산대학교에 최종 등록했습니다.",
+        "likes": 59,
+        "tags": [
+          "지거국 빅매치",
+          "PNU"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "pnu-vs-knu-r1",
+        "user": "admit_knu_25",
+        "verified": true,
+        "also": "PNU",
+        "text": "경북대 전자공학부·모바일공학과(삼성전자 계약)의 압도적 취업 실적 때문에 경북대를 선택했습니다.",
+        "likes": 34,
+        "tags": [
+          "지거국 빅매치",
+          "KNU"
+        ]
+      },
+      {
+        "id": "pnu-vs-knu-r2",
+        "user": "admit_knu_26",
+        "verified": false,
+        "also": "PNU",
+        "text": "대구·경북 IT·반도체 산학 연계와 탄탄한 선배 라인업을 보고 경북대에 진학했습니다.",
+        "likes": 36,
+        "tags": [
+          "지거국 빅매치",
+          "KNU"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gist-vs-unist",
+    "category": "contract",
+    "badge": "GIST vs UNIST",
+    "tag": "과기원 더비",
+    "leftSlug": "gist",
+    "rightSlug": "unist",
+    "leftName": "GIST",
+    "rightName": "UNIST",
+    "leftShort": "GIST",
+    "rightShort": "UNIST",
+    "leftColor": "#DC2626",
+    "rightColor": "#1E3A8A",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 48,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "GIST vs UNIST",
+      "en": "GIST vs UNIST",
+      "zh": "光州科学技术院 vs 蔚山科学技术院",
+      "ja": "GIST vs UNIST"
+    },
+    "subtitle": {
+      "ko": "GIST와 UNIST 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to GIST and UNIST",
+      "zh": "光州科学技术院 vs 蔚山科学技术院 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "GIST vs UNIST 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "소수정예 학부 연구·칼텍(Caltech) 교환·AI대학원 밀착 지도는 GIST, 이차전지·반도체·영어강의 100%·대규모 캠퍼스 인프라와 산학 창업 지원은 UNIST가 강점을 보이며 팽팽하게 맞섭니다.",
+      "en": "Closely contested Korean science-institute rivalry: GIST stands out for ultra-small cohort mentorship & Caltech exchange, UNIST for 100% English instruction and battery/AI scale.",
+      "zh": "Closely contested Korean science-institute rivalry: GIST stands out for ultra-small cohort mentorship & Caltech exchange, UNIST for 100% English instruction and battery/AI scale.",
+      "ja": "Closely contested Korean science-institute rivalry: GIST stands out for ultra-small cohort mentorship & Caltech exchange, UNIST for 100% English instruction and battery/AI scale."
+    },
+    "subBreakdown": [
+      {
+        "label": "자연·공학·SW 계열",
+        "leftPct": 51,
+        "rightPct": 49,
+        "n": 47
+      },
+      {
+        "label": "인문·상경·사회 계열",
+        "leftPct": 44,
+        "rightPct": 56,
+        "n": 38
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "gist-vs-unist-l1",
+        "user": "admit_gist_25",
+        "verified": true,
+        "also": "UNIST",
+        "text": "소수정예 학부 정원 덕분에 학부생 때부터 교수님 1:1 연구실 참여와 Caltech 여름연구 기회가 많아 GIST를 택했습니다.",
+        "likes": 33,
+        "tags": [
+          "과기원 더비",
+          "GIST"
+        ]
+      },
+      {
+        "id": "gist-vs-unist-l2",
+        "user": "admit_gist_26",
+        "verified": false,
+        "also": "UNIST",
+        "text": "전액 장학금과 AI·물리/광학 연구 집중 환경이 매력적이라 GIST에 등록했습니다.",
+        "likes": 71,
+        "tags": [
+          "과기원 더비",
+          "GIST"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "gist-vs-unist-r1",
+        "user": "admit_unist_25",
+        "verified": true,
+        "also": "GIST",
+        "text": "전 과목 100% 영어강의와 이차전지·반도체·AI 대형 연구 인프라를 보고 UNIST를 선택했습니다.",
+        "likes": 68,
+        "tags": [
+          "과기원 더비",
+          "UNIST"
+        ]
+      },
+      {
+        "id": "gist-vs-unist-r2",
+        "user": "admit_unist_26",
+        "verified": false,
+        "also": "GIST",
+        "text": "캠퍼스 시설과 창업·산학협력 지원, 높은 글로벌 랭킹 상승세 때문에 UNIST에 진학했습니다.",
+        "likes": 38,
+        "tags": [
+          "과기원 더비",
+          "UNIST"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stanford-vs-uc-berkeley",
+    "category": "global",
+    "badge": "Bay Area CS & Startup Rivalry",
+    "tag": "US Bay Area Derby",
+    "leftSlug": "stanford",
+    "rightSlug": "uc-berkeley",
+    "leftName": "스탠포드 대학교",
+    "rightName": "UC 버클리",
+    "leftShort": "Stanford",
+    "rightShort": "UCB",
+    "leftColor": "#8C1515",
+    "rightColor": "#003262",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 82,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "스탠포드 vs UC 버클리",
+      "en": "Stanford vs UC Berkeley",
+      "zh": "斯坦福大学 vs 加州大学伯克利分校",
+      "ja": "スタンフォード vs UCバークレー"
+    },
+    "subtitle": {
+      "ko": "스탠포드 대학교와 UC 버클리 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Stanford University and UC Berkeley",
+      "zh": "斯坦福大学 vs 加州大学伯克利分校 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "スタンフォード vs UCバークレー 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "실리콘밸리 양대 명문 라이벌전으로, 소규모 학부·창업 생태계·재정보조 덕분에 스탠포드가 크게 우세하며, UC 버클리는 캘리포니아 거주민 학비(In-State)와 EECS/Haas 메리트 장학생이 선택합니다.",
+      "en": "Stanford dominates Bay Area cross-admits on undergraduate resources and venture access, while UC Berkeley wins select California in-state EECS/Regents scholars.",
+      "zh": "Stanford dominates Bay Area cross-admits on undergraduate resources and venture access, while UC Berkeley wins select California in-state EECS/Regents scholars.",
+      "ja": "Stanford dominates Bay Area cross-admits on undergraduate resources and venture access, while UC Berkeley wins select California in-state EECS/Regents scholars."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 85.8,
+        "rightPct": 14.2,
+        "n": 58
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 78.8,
+        "rightPct": 21.2,
+        "n": 47
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "stanford-vs-uc-berkeley-l1",
+        "user": "admit_stanf_25",
+        "verified": true,
+        "also": "UCB",
+        "text": "Small undergraduate classes, generous need-based aid, and unmatched Silicon Valley startup network made Stanford an easy choice.",
+        "likes": 84,
+        "tags": [
+          "US Bay Area Derby",
+          "Stanford"
+        ]
+      },
+      {
+        "id": "stanford-vs-uc-berkeley-l2",
+        "user": "admit_stanf_26",
+        "verified": false,
+        "also": "UCB",
+        "text": "Flexibility to combine CS, Economics, and AI research without impacted-major caps won me over.",
+        "likes": 43,
+        "tags": [
+          "US Bay Area Derby",
+          "Stanford"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "stanford-vs-uc-berkeley-r1",
+        "user": "admit_uc-be_25",
+        "verified": true,
+        "also": "Stanford",
+        "text": "In-state California tuition plus Regents Scholarship for Berkeley EECS saved over $200K with equivalent FAANG placement.",
+        "likes": 34,
+        "tags": [
+          "US Bay Area Derby",
+          "UCB"
+        ]
+      },
+      {
+        "id": "stanford-vs-uc-berkeley-r2",
+        "user": "admit_uc-be_26",
+        "verified": false,
+        "also": "Stanford",
+        "text": "Berkeley's open-source AI labs (BAIR) and Haas M.E.T. program were unbeatable for my goals.",
+        "likes": 72,
+        "tags": [
+          "US Bay Area Derby",
+          "UCB"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yale-vs-princeton",
+    "category": "global",
+    "badge": "HYP Classic",
+    "tag": "US Ivy League",
+    "leftSlug": "yale",
+    "rightSlug": "princeton",
+    "leftName": "예일 대학교",
+    "rightName": "프린스턴 대학교",
+    "leftShort": "Yale",
+    "rightShort": "Princeton",
+    "leftColor": "#00356B",
+    "rightColor": "#E77500",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 49,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "예일대 vs 프린스턴대",
+      "en": "Yale vs Princeton",
+      "zh": "耶鲁大学 vs 普林斯顿大学",
+      "ja": "イェール大学 vs プリンストン大学"
+    },
+    "subtitle": {
+      "ko": "예일 대학교와 프린스턴 대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Yale University and Princeton University",
+      "zh": "耶鲁大学 vs 普林斯顿大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "イェール大学 vs プリンストン大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "아이비리그 대표 박빙 매치업으로, 인문·정치·법학·기숙칼리지 문화는 예일, 순수수학·물리·경제학·학부 집중(Senior Thesis) 연구는 프린스턴이 근소 우위를 보입니다.",
+      "en": "A razor-thin Ivy League coin flip: Yale leads in humanities, pre-law, and residential college life; Princeton edges ahead in math, physics, economics, and undergraduate focus.",
+      "zh": "A razor-thin Ivy League coin flip: Yale leads in humanities, pre-law, and residential college life; Princeton edges ahead in math, physics, economics, and undergraduate focus.",
+      "ja": "A razor-thin Ivy League coin flip: Yale leads in humanities, pre-law, and residential college life; Princeton edges ahead in math, physics, economics, and undergraduate focus."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 52.6,
+        "rightPct": 47.4,
+        "n": 52
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 45.6,
+        "rightPct": 54.4,
+        "n": 43
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "yale-vs-princeton-l1",
+        "user": "admit_yale_25",
+        "verified": true,
+        "also": "Princeton",
+        "text": "Yale's residential college community, humanities/political science strength, and collaborative campus vibe felt like home.",
+        "likes": 87,
+        "tags": [
+          "US Ivy League",
+          "Yale"
+        ]
+      },
+      {
+        "id": "yale-vs-princeton-l2",
+        "user": "admit_yale_26",
+        "verified": false,
+        "also": "Princeton",
+        "text": "Strong pre-law, theater, and global affairs opportunities tipped the scale toward Yale.",
+        "likes": 68,
+        "tags": [
+          "US Ivy League",
+          "Yale"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "yale-vs-princeton-r1",
+        "user": "admit_princ_25",
+        "verified": true,
+        "also": "Yale",
+        "text": "Princeton's pure undergraduate focus, world-leading math/econ faculty, and senior thesis mentorship made it #1 for me.",
+        "likes": 84,
+        "tags": [
+          "US Ivy League",
+          "Princeton"
+        ]
+      },
+      {
+        "id": "yale-vs-princeton-r2",
+        "user": "admit_princ_26",
+        "verified": false,
+        "also": "Yale",
+        "text": "No-loan financial aid package and quieter suburban research focus favored Princeton.",
+        "likes": 77,
+        "tags": [
+          "US Ivy League",
+          "Princeton"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cornell-vs-brown",
+    "category": "global",
+    "badge": "Engineering vs Open Curriculum",
+    "tag": "US Ivy League",
+    "leftSlug": "cornell",
+    "rightSlug": "brown",
+    "leftName": "코넬 대학교",
+    "rightName": "브라운 대학교",
+    "leftShort": "Cornell",
+    "rightShort": "Brown",
+    "leftColor": "#B31B1B",
+    "rightColor": "#4E3629",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 42,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "코넬대 vs 브라운대",
+      "en": "Cornell vs Brown",
+      "zh": "康奈尔大学 vs 布朗大学",
+      "ja": "コーネル大学 vs ブラウン大学"
+    },
+    "subtitle": {
+      "ko": "코넬 대학교와 브라운 대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Cornell University and Brown University",
+      "zh": "康奈尔大学 vs 布朗大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "コーネル大学 vs ブラウン大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "브라운의 오픈 커리큘럼·학부 만족도·높은 의대/로스쿨 진학률로 브라운이 우세하며, 공학·컴퓨터공학·호텔경영·건축 전문 트랙 지원자는 코넬을 선택합니다.",
+      "en": "Brown leads overall thanks to its Open Curriculum and undergraduate satisfaction; Cornell captures engineering, CS, architecture, and Dyson/Hotel admits.",
+      "zh": "Brown leads overall thanks to its Open Curriculum and undergraduate satisfaction; Cornell captures engineering, CS, architecture, and Dyson/Hotel admits.",
+      "ja": "Brown leads overall thanks to its Open Curriculum and undergraduate satisfaction; Cornell captures engineering, CS, architecture, and Dyson/Hotel admits."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 44.9,
+        "rightPct": 55.1,
+        "n": 50
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 37.9,
+        "rightPct": 62.1,
+        "n": 41
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "cornell-vs-brown-l1",
+        "user": "admit_corne_25",
+        "verified": true,
+        "also": "Brown",
+        "text": "Cornell Engineering, CS research scale, and Dyson Business practical placement beat Brown for my career path.",
+        "likes": 88,
+        "tags": [
+          "US Ivy League",
+          "Cornell"
+        ]
+      },
+      {
+        "id": "cornell-vs-brown-l2",
+        "user": "admit_corne_26",
+        "verified": false,
+        "also": "Brown",
+        "text": "Specialized architecture and robotics labs at Cornell were unmatched.",
+        "likes": 63,
+        "tags": [
+          "US Ivy League",
+          "Cornell"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "cornell-vs-brown-r1",
+        "user": "admit_brown_25",
+        "verified": true,
+        "also": "Cornell",
+        "text": "Brown's Open Curriculum let me explore CS + Economics + Design without rigid distribution requirements.",
+        "likes": 59,
+        "tags": [
+          "US Ivy League",
+          "Brown"
+        ]
+      },
+      {
+        "id": "cornell-vs-brown-r2",
+        "user": "admit_brown_26",
+        "verified": false,
+        "also": "Cornell",
+        "text": "Collaborative culture, Providence location, and top med/law school placement sealed Brown.",
+        "likes": 56,
+        "tags": [
+          "US Ivy League",
+          "Brown"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "uchicago-vs-columbia",
+    "category": "global",
+    "badge": "Chicago Econ vs NYC Ivy",
+    "tag": "US Core & Econ",
+    "leftSlug": "uchicago",
+    "rightSlug": "columbia",
+    "leftName": "시카고 대학교",
+    "rightName": "컬럼비아 대학교",
+    "leftShort": "UChicago",
+    "rightShort": "Columbia",
+    "leftColor": "#800000",
+    "rightColor": "#1D4ED8",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 44,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "시카고대 vs 컬럼비아대",
+      "en": "UChicago vs Columbia",
+      "zh": "芝加哥大学 vs 哥伦比亚大学",
+      "ja": "シカゴ大学 vs コロンビア大学"
+    },
+    "subtitle": {
+      "ko": "시카고 대학교와 컬럼비아 대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to University of Chicago and Columbia University",
+      "zh": "芝加哥大学 vs 哥伦比亚大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "シカゴ大学 vs コロンビア大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "뉴욕 맨해튼 입지·월스트리트 인턴십·아이비리그 브랜드로 컬럼비아가 우세하며, 순수 경제학(시카고학파)·퀀트·박사 지망생 사이에서는 시카고대 선호도가 높습니다.",
+      "en": "Columbia leads on Manhattan finance/media access and Ivy prestige, while UChicago wins strongly among economics, quant finance, and future PhD applicants.",
+      "zh": "Columbia leads on Manhattan finance/media access and Ivy prestige, while UChicago wins strongly among economics, quant finance, and future PhD applicants.",
+      "ja": "Columbia leads on Manhattan finance/media access and Ivy prestige, while UChicago wins strongly among economics, quant finance, and future PhD applicants."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 47.2,
+        "rightPct": 52.8,
+        "n": 50
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 40.2,
+        "rightPct": 59.8,
+        "n": 41
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "uchicago-vs-columbia-l1",
+        "user": "admit_uchic_25",
+        "verified": true,
+        "also": "Columbia",
+        "text": "UChicago's Economics department, quant trading recruiting, and intense intellectual rigor matched my exact goals.",
+        "likes": 54,
+        "tags": [
+          "US Core & Econ",
+          "UChicago"
+        ]
+      },
+      {
+        "id": "uchicago-vs-columbia-l2",
+        "user": "admit_uchic_26",
+        "verified": false,
+        "also": "Columbia",
+        "text": "Merit scholarship and academic freedom in Hyde Park made UChicago the clear winner.",
+        "likes": 84,
+        "tags": [
+          "US Core & Econ",
+          "UChicago"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "uchicago-vs-columbia-r1",
+        "user": "admit_colum_25",
+        "verified": true,
+        "also": "UChicago",
+        "text": "Being in New York City for Wall Street/media internships plus Columbia's Core Curriculum was unbeatable.",
+        "likes": 46,
+        "tags": [
+          "US Core & Econ",
+          "Columbia"
+        ]
+      },
+      {
+        "id": "uchicago-vs-columbia-r2",
+        "user": "admit_colum_26",
+        "verified": false,
+        "also": "UChicago",
+        "text": "Columbia SEAS and Ivy League alumni network in NYC tipped my decision.",
+        "likes": 35,
+        "tags": [
+          "US Core & Econ",
+          "Columbia"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nyu-vs-bu",
+    "category": "global",
+    "badge": "NYC Urban vs Boston Urban",
+    "tag": "US East Coast",
+    "leftSlug": "nyu",
+    "rightSlug": "bu",
+    "leftName": "뉴욕 대학교 (NYU)",
+    "rightName": "보스턴 대학교",
+    "leftShort": "NYU",
+    "rightShort": "BU",
+    "leftColor": "#57068C",
+    "rightColor": "#CC0000",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 68,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "뉴욕대(NYU) vs 보스턴대(BU)",
+      "en": "NYU vs Boston University",
+      "zh": "纽约大学 vs 波士顿大学",
+      "ja": "ニューヨーク大学 vs ボストン大学"
+    },
+    "subtitle": {
+      "ko": "뉴욕 대학교 (NYU)와 보스턴 대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to New York University and Boston University",
+      "zh": "纽约大学 vs 波士顿大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "ニューヨーク大学 vs ボストン大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "Stern 경영대·Tisch 영화/예술·맨해튼 직결 취업 메리트로 NYU가 우세하며, 보스턴대(BU)는 장학금(Trustee/Presidential) 수혜자와 의생명·공학·보스턴 학군 선호자가 선택합니다.",
+      "en": "NYU leads decisively via Stern, Tisch, and Manhattan career proximity, while BU captures merit scholarship recipients and Boston biomedical/engineering admits.",
+      "zh": "NYU leads decisively via Stern, Tisch, and Manhattan career proximity, while BU captures merit scholarship recipients and Boston biomedical/engineering admits.",
+      "ja": "NYU leads decisively via Stern, Tisch, and Manhattan career proximity, while BU captures merit scholarship recipients and Boston biomedical/engineering admits."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 71.8,
+        "rightPct": 28.2,
+        "n": 50
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 64.8,
+        "rightPct": 35.2,
+        "n": 41
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "nyu-vs-bu-l1",
+        "user": "admit_nyu_25",
+        "verified": true,
+        "also": "BU",
+        "text": "NYU Stern Wall Street recruiting and living in Greenwich Village gave me year-round NYC internships.",
+        "likes": 51,
+        "tags": [
+          "US East Coast",
+          "NYU"
+        ]
+      },
+      {
+        "id": "nyu-vs-bu-l2",
+        "user": "admit_nyu_26",
+        "verified": false,
+        "also": "BU",
+        "text": "Tisch Film and NYU's global campus network (Abu Dhabi/Shanghai/London) sealed my choice.",
+        "likes": 34,
+        "tags": [
+          "US East Coast",
+          "NYU"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "nyu-vs-bu-r1",
+        "user": "admit_bu_25",
+        "verified": true,
+        "also": "NYU",
+        "text": "BU offered a major merit scholarship and stronger biomedical engineering research in Boston's Longwood hub.",
+        "likes": 74,
+        "tags": [
+          "US East Coast",
+          "BU"
+        ]
+      },
+      {
+        "id": "nyu-vs-bu-r2",
+        "user": "admit_bu_26",
+        "verified": false,
+        "also": "NYU",
+        "text": "Preferred Boston's student-city feel and BU's Questrom/Kilachand Honors College.",
+        "likes": 49,
+        "tags": [
+          "US East Coast",
+          "BU"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lse-vs-ucl",
+    "category": "global",
+    "badge": "London Social Science vs Comprehensive",
+    "tag": "UK London Derby",
+    "leftSlug": "lse",
+    "rightSlug": "ucl",
+    "leftName": "런던정경대 (LSE)",
+    "rightName": "유니버시티 칼리지 런던 (UCL)",
+    "leftShort": "LSE",
+    "rightShort": "UCL",
+    "leftColor": "#E4002B",
+    "rightColor": "#500778",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 59,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "LSE vs UCL",
+      "en": "LSE vs UCL",
+      "zh": "伦敦政经(LSE) vs 伦敦大学学院(UCL)",
+      "ja": "LSE vs UCL"
+    },
+    "subtitle": {
+      "ko": "런던정경대 (LSE)와 유니버시티 칼리지 런던 (UCL) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to London School of Economics and University College London",
+      "zh": "伦敦政经(LSE) vs 伦敦大学学院(UCL) 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "LSE vs UCL 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "런던 최상위 라이벌전으로 경제·금융·정치·IB 취업에서는 LSE가 확실히 우세하고, 컴퓨터공학·건축·의학·종합 캠퍼스 다양성에서는 UCL이 강세를 보입니다.",
+      "en": "LSE leads in Economics, Finance, and London IB recruiting, whereas UCL wins in Computer Science, Architecture, Medicine, and multidisciplinary breadth.",
+      "zh": "LSE leads in Economics, Finance, and London IB recruiting, whereas UCL wins in Computer Science, Architecture, Medicine, and multidisciplinary breadth.",
+      "ja": "LSE leads in Economics, Finance, and London IB recruiting, whereas UCL wins in Computer Science, Architecture, Medicine, and multidisciplinary breadth."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 62,
+        "rightPct": 38,
+        "n": 52
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 55,
+        "rightPct": 45,
+        "n": 43
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "lse-vs-ucl-l1",
+        "user": "admit_lse_25",
+        "verified": true,
+        "also": "UCL",
+        "text": "LSE's unrivaled London investment banking, consulting, and economics alumni pipeline made it #1.",
+        "likes": 91,
+        "tags": [
+          "UK London Derby",
+          "LSE"
+        ]
+      },
+      {
+        "id": "lse-vs-ucl-l2",
+        "user": "admit_lse_26",
+        "verified": false,
+        "also": "UCL",
+        "text": "Focused social sciences curriculum right in central Holborn was ideal for my finance career.",
+        "likes": 89,
+        "tags": [
+          "UK London Derby",
+          "LSE"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "lse-vs-ucl-r1",
+        "user": "admit_ucl_25",
+        "verified": true,
+        "also": "LSE",
+        "text": "UCL's world-top Computer Science, AI, and Architecture faculties plus broader campus life beat LSE for my major.",
+        "likes": 79,
+        "tags": [
+          "UK London Derby",
+          "UCL"
+        ]
+      },
+      {
+        "id": "lse-vs-ucl-r2",
+        "user": "admit_ucl_26",
+        "verified": false,
+        "also": "LSE",
+        "text": "Wanted a multidisciplinary university in Bloomsbury rather than a pure social-science school.",
+        "likes": 37,
+        "tags": [
+          "UK London Derby",
+          "UCL"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fudan-vs-sjtu",
+    "category": "global",
+    "badge": "复旦大学 vs 上海交通大学",
+    "tag": "China Shanghai Derby",
+    "leftSlug": "fudan",
+    "rightSlug": "sjtu",
+    "leftName": "푸단대학교",
+    "rightName": "상하이교통대학교",
+    "leftShort": "Fudan",
+    "rightShort": "SJTU",
+    "leftColor": "#1E3A8A",
+    "rightColor": "#991B1B",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 49,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "푸단대 vs 상하이교통대",
+      "en": "Fudan vs Shanghai Jiao Tong (SJTU)",
+      "zh": "复旦大学 vs 上海交通大学",
+      "ja": "復旦大学 vs 上海交通大学"
+    },
+    "subtitle": {
+      "ko": "푸단대학교와 상하이교통대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Fudan University and Shanghai Jiao Tong University",
+      "zh": "复旦大学 vs 上海交通大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "復旦大学 vs 上海交通大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "상하이 양대 명문(청북복교) 초박빙 더비로, 인문·금융·의학·기초과학은 푸단대, AI·컴퓨터·전자공학·안타이경영대는 상하이교통대가 강세입니다.",
+      "en": "Shanghai's iconic C9 showdown is nearly 50/50: Fudan leads in humanities, medicine, and pure finance; SJTU leads in AI, CS, engineering, and Antai business.",
+      "zh": "Shanghai's iconic C9 showdown is nearly 50/50: Fudan leads in humanities, medicine, and pure finance; SJTU leads in AI, CS, engineering, and Antai business.",
+      "ja": "Shanghai's iconic C9 showdown is nearly 50/50: Fudan leads in humanities, medicine, and pure finance; SJTU leads in AI, CS, engineering, and Antai business."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 52.2,
+        "rightPct": 47.8,
+        "n": 55
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 45.2,
+        "rightPct": 54.8,
+        "n": 45
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "fudan-vs-sjtu-l1",
+        "user": "admit_fudan_25",
+        "verified": true,
+        "also": "SJTU",
+        "text": "复旦大学在人文社科、金融经管和基础学科底蕴深厚，校园学术氛围自由。",
+        "likes": 48,
+        "tags": [
+          "China Shanghai Derby",
+          "Fudan"
+        ]
+      },
+      {
+        "id": "fudan-vs-sjtu-l2",
+        "user": "admit_fudan_26",
+        "verified": false,
+        "also": "SJTU",
+        "text": "上海医学院临床资源与国际化交换项目让我最终选择复旦。",
+        "likes": 28,
+        "tags": [
+          "China Shanghai Derby",
+          "Fudan"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "fudan-vs-sjtu-r1",
+        "user": "admit_sjtu_25",
+        "verified": true,
+        "also": "Fudan",
+        "text": "上海交大计算机、人工智能(ACM班)和工科实力全国顶尖，科技大厂校招极强。",
+        "likes": 90,
+        "tags": [
+          "China Shanghai Derby",
+          "SJTU"
+        ]
+      },
+      {
+        "id": "fudan-vs-sjtu-r2",
+        "user": "admit_sjtu_26",
+        "verified": false,
+        "also": "Fudan",
+        "text": "安泰经管学院与闵行工科生态完美结合，就业回报率非常高。",
+        "likes": 89,
+        "tags": [
+          "China Shanghai Derby",
+          "SJTU"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zju-vs-ustc",
+    "category": "global",
+    "badge": "浙江大学 vs 中国科学技术大学",
+    "tag": "China C9 STEM",
+    "leftSlug": "zju",
+    "rightSlug": "ustc",
+    "leftName": "저장대학교",
+    "rightName": "중국과학기술대학교",
+    "leftShort": "ZJU",
+    "rightShort": "USTC",
+    "leftColor": "#003F88",
+    "rightColor": "#004B97",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 57,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "저장대 vs 중국과학기술대(USTC)",
+      "en": "Zhejiang Univ. (ZJU) vs USTC",
+      "zh": "浙江大学 vs 中国科学技术大学",
+      "ja": "浙江大学 vs 中国科学技術大学"
+    },
+    "subtitle": {
+      "ko": "저장대학교와 중국과학기술대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Zhejiang University and University of Science and Technology of China",
+      "zh": "浙江大学 vs 中国科学技术大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "浙江大学 vs 中国科学技術大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "항저우 빅테크 창업 생태계·종합대 규모로 저장대가 우세하며, 순수 물리·양자정보·수학·미국 박사 유학 트랙에서는 중국과기대(USTC) 선호도가 뚜렷합니다.",
+      "en": "ZJU leads on Hangzhou's tech/startup ecosystem and comprehensive scale, while USTC dominates among pure physics, quantum computing, and overseas PhD aspirants.",
+      "zh": "ZJU leads on Hangzhou's tech/startup ecosystem and comprehensive scale, while USTC dominates among pure physics, quantum computing, and overseas PhD aspirants.",
+      "ja": "ZJU leads on Hangzhou's tech/startup ecosystem and comprehensive scale, while USTC dominates among pure physics, quantum computing, and overseas PhD aspirants."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 60.6,
+        "rightPct": 39.4,
+        "n": 47
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 53.6,
+        "rightPct": 46.4,
+        "n": 38
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "zju-vs-ustc-l1",
+        "user": "admit_zju_25",
+        "verified": true,
+        "also": "USTC",
+        "text": "杭州互联网与AI创业氛围无敌，浙大竺可桢学院和计算机就业资源非常强。",
+        "likes": 47,
+        "tags": [
+          "China C9 STEM",
+          "ZJU"
+        ]
+      },
+      {
+        "id": "zju-vs-ustc-l2",
+        "user": "admit_zju_26",
+        "verified": false,
+        "also": "USTC",
+        "text": "综合学科齐全、校园生活丰富且长三角就业机会多，最终选了浙大。",
+        "likes": 62,
+        "tags": [
+          "China C9 STEM",
+          "ZJU"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "zju-vs-ustc-r1",
+        "user": "admit_ustc_25",
+        "verified": true,
+        "also": "ZJU",
+        "text": "中科大少年班/严济慈物理英才班科研密度极高，海外名校PhD录取率全国领先。",
+        "likes": 24,
+        "tags": [
+          "China C9 STEM",
+          "USTC"
+        ]
+      },
+      {
+        "id": "zju-vs-ustc-r2",
+        "user": "admit_ustc_26",
+        "verified": false,
+        "also": "ZJU",
+        "text": "专注硬核基础科研和量子信息领域，中科大是最纯粹的选择。",
+        "likes": 31,
+        "tags": [
+          "China C9 STEM",
+          "USTC"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "osaka-vs-tohoku",
+    "category": "global",
+    "badge": "大阪大学 vs 東北大学",
+    "tag": "Japan Imperial Derby",
+    "leftSlug": "osaka",
+    "rightSlug": "tohoku",
+    "leftName": "오사카대학교",
+    "rightName": "도호쿠대학교",
+    "leftShort": "OsakaU",
+    "rightShort": "Tohoku",
+    "leftColor": "#0284C7",
+    "rightColor": "#5B21B6",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 56,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "오사카대 vs 도호쿠대",
+      "en": "Osaka University vs Tohoku University",
+      "zh": "大阪大学 vs 东北大学(日本)",
+      "ja": "大阪大学 vs 東北大学"
+    },
+    "subtitle": {
+      "ko": "오사카대학교와 도호쿠대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Osaka University and Tohoku University",
+      "zh": "大阪大学 vs 东北大学(日本) 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "大阪大学 vs 東北大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "일본 구제국대 3~4위권 라이벌전으로, 간사이 대도시 취업·의학·외국어/경제는 오사카대가 우세하며, 재료공학·국제탁월연구대학 선정·이공계 연구 몰입도는 도호쿠대가 강세입니다.",
+      "en": "A classic Japanese Imperial University derby: Osaka leads on Kansai metro access, medicine, and economics; Tohoku excels in materials science and Research University of International Excellence funding.",
+      "zh": "A classic Japanese Imperial University derby: Osaka leads on Kansai metro access, medicine, and economics; Tohoku excels in materials science and Research University of International Excellence funding.",
+      "ja": "A classic Japanese Imperial University derby: Osaka leads on Kansai metro access, medicine, and economics; Tohoku excels in materials science and Research University of International Excellence funding."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 59.8,
+        "rightPct": 40.2,
+        "n": 47
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 52.8,
+        "rightPct": 47.2,
+        "n": 38
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "osaka-vs-tohoku-l1",
+        "user": "admit_osaka_25",
+        "verified": true,
+        "also": "Tohoku",
+        "text": "関西圏の大都市立地と就活のしやすさ、基礎工・医学部の実績で大阪大学を選びました。",
+        "likes": 64,
+        "tags": [
+          "Japan Imperial Derby",
+          "OsakaU"
+        ]
+      },
+      {
+        "id": "osaka-vs-tohoku-l2",
+        "user": "admit_osaka_26",
+        "verified": false,
+        "also": "Tohoku",
+        "text": "外国語学部や経済学部の総合力と都会での学生生活が魅力でした。",
+        "likes": 89,
+        "tags": [
+          "Japan Imperial Derby",
+          "OsakaU"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "osaka-vs-tohoku-r1",
+        "user": "admit_tohok_25",
+        "verified": true,
+        "also": "OsakaU",
+        "text": "国際卓越研究大学に認定された研究環境と材料科学・工学分野の世界的評価で東北大学に決めました。",
+        "likes": 46,
+        "tags": [
+          "Japan Imperial Derby",
+          "Tohoku"
+        ]
+      },
+      {
+        "id": "osaka-vs-tohoku-r2",
+        "user": "admit_tohok_26",
+        "verified": false,
+        "also": "OsakaU",
+        "text": "研究第一の学風と留学生・大学院進学サポートの手厚さが決め手でした。",
+        "likes": 51,
+        "tags": [
+          "Japan Imperial Derby",
+          "Tohoku"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hku-vs-cuhk",
+    "category": "global",
+    "badge": "HKU vs CUHK",
+    "tag": "Hong Kong Derby",
+    "leftSlug": "hku",
+    "rightSlug": "cuhk",
+    "leftName": "홍콩대학교 (HKU)",
+    "rightName": "홍콩중문대학교 (CUHK)",
+    "leftShort": "HKU",
+    "rightShort": "CUHK",
+    "leftColor": "#00695C",
+    "rightColor": "#6B1D57",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 62,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "홍콩대(HKU) vs 홍콩중문대(CUHK)",
+      "en": "HKU vs CUHK",
+      "zh": "香港大学 vs 香港中文大学",
+      "ja": "香港大学 vs 香港中文大学"
+    },
+    "subtitle": {
+      "ko": "홍콩대학교 (HKU)와 홍콩중문대학교 (CUHK) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to University of Hong Kong and Chinese Univ. of Hong Kong",
+      "zh": "香港大学 vs 香港中文大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "香港大学 vs 香港中文大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "글로벌 랭킹·법학·금융(IBGM)·홍콩섬 센트럴 접근성으로 HKU가 우세하며, 서원제(College) 캠퍼스·AI/의학·장학금 및 중국 본토/선전 연계는 CUHK가 강점을 보입니다.",
+      "en": "HKU leads on global brand, law, and IBGM finance placement near Central; CUHK attracts students seeking collegiate campus life, AI research, and Shenzhen links.",
+      "zh": "HKU leads on global brand, law, and IBGM finance placement near Central; CUHK attracts students seeking collegiate campus life, AI research, and Shenzhen links.",
+      "ja": "HKU leads on global brand, law, and IBGM finance placement near Central; CUHK attracts students seeking collegiate campus life, AI research, and Shenzhen links."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 64.9,
+        "rightPct": 35.1,
+        "n": 52
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 57.9,
+        "rightPct": 42.1,
+        "n": 43
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "hku-vs-cuhk-l1",
+        "user": "admit_hku_25",
+        "verified": true,
+        "also": "CUHK",
+        "text": "HKU's global ranking, IBGM finance recruiting, and location right near Central Hong Kong gave it the edge.",
+        "likes": 79,
+        "tags": [
+          "Hong Kong Derby",
+          "HKU"
+        ]
+      },
+      {
+        "id": "hku-vs-cuhk-l2",
+        "user": "admit_hku_26",
+        "verified": false,
+        "also": "CUHK",
+        "text": "Law and Dentistry/Medicine prestige at HKU is unmatched in the region.",
+        "likes": 58,
+        "tags": [
+          "Hong Kong Derby",
+          "HKU"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "hku-vs-cuhk-r1",
+        "user": "admit_cuhk_25",
+        "verified": true,
+        "also": "HKU",
+        "text": "CUHK's collegiate system, spacious green campus, and world-class AI/Computer Science labs won me over.",
+        "likes": 43,
+        "tags": [
+          "Hong Kong Derby",
+          "CUHK"
+        ]
+      },
+      {
+        "id": "hku-vs-cuhk-r2",
+        "user": "admit_cuhk_26",
+        "verified": false,
+        "also": "HKU",
+        "text": "Strong scholarship offer and bilingual/Greater Bay Area career links made CUHK ideal.",
+        "likes": 80,
+        "tags": [
+          "Hong Kong Derby",
+          "CUHK"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "iit-madras-vs-iit-kanpur",
+    "category": "global",
+    "badge": "NIRF #1 vs Academic Rigor",
+    "tag": "India IIT Derby",
+    "leftSlug": "iit-madras",
+    "rightSlug": "iit-kanpur",
+    "leftName": "인도공과대학교 마드라스 (IIT Madras)",
+    "rightName": "인도공과대학교 칸푸르 (IIT Kanpur)",
+    "leftShort": "IIT Madras",
+    "rightShort": "IIT Kanpur",
+    "leftColor": "#7B1E24",
+    "rightColor": "#004C97",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 58,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "IIT 마드라스 vs IIT 칸푸르",
+      "en": "IIT Madras vs IIT Kanpur",
+      "zh": "印度理工马德拉斯 vs 印度理工坎普尔",
+      "ja": "IITマドラス vs IITカンプール"
+    },
+    "subtitle": {
+      "ko": "인도공과대학교 마드라스 (IIT Madras)와 인도공과대학교 칸푸르 (IIT Kanpur) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to IIT Madras and IIT Kanpur",
+      "zh": "印度理工马德拉斯 vs 印度理工坎普尔 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "IITマドラス vs IITカンプール 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "NIRF 종합 1위·리서치파크(창업 생태계)·첸나이 접근성으로 IIT Madras가 우세하며, 순수 CS/이론 연구·유연한 전공 변경·동문 퀀트 네트워크는 IIT Kanpur가 강세를 보입니다.",
+      "en": "IIT Madras leads on NIRF #1 ranking and its Research Park deep-tech hub; IIT Kanpur holds fierce loyalty for academic flexibility, theoretical CS, and quant/PhD pipelines.",
+      "zh": "IIT Madras leads on NIRF #1 ranking and its Research Park deep-tech hub; IIT Kanpur holds fierce loyalty for academic flexibility, theoretical CS, and quant/PhD pipelines.",
+      "ja": "IIT Madras leads on NIRF #1 ranking and its Research Park deep-tech hub; IIT Kanpur holds fierce loyalty for academic flexibility, theoretical CS, and quant/PhD pipelines."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 61.6,
+        "rightPct": 38.4,
+        "n": 50
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 54.6,
+        "rightPct": 45.4,
+        "n": 41
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "iit-madras-vs-iit-kanpur-l1",
+        "user": "admit_iit-m_25",
+        "verified": true,
+        "also": "IIT Kanpur",
+        "text": "IIT Madras Research Park, NIRF #1 ranking, and vibrant deep-tech startup ecosystem in Chennai sealed my choice.",
+        "likes": 43,
+        "tags": [
+          "India IIT Derby",
+          "IIT Madras"
+        ]
+      },
+      {
+        "id": "iit-madras-vs-iit-kanpur-l2",
+        "user": "admit_iit-m_26",
+        "verified": false,
+        "also": "IIT Kanpur",
+        "text": "Interdisciplinary AI/Data Science labs and campus life at IITM were unbeatable.",
+        "likes": 93,
+        "tags": [
+          "India IIT Derby",
+          "IIT Madras"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "iit-madras-vs-iit-kanpur-r1",
+        "user": "admit_iit-k_25",
+        "verified": true,
+        "also": "IIT Madras",
+        "text": "IIT Kanpur's flexible academic curriculum, unmatched theoretical CS/math rigor, and HFT/PhD outcomes won me over.",
+        "likes": 71,
+        "tags": [
+          "India IIT Derby",
+          "IIT Kanpur"
+        ]
+      },
+      {
+        "id": "iit-madras-vs-iit-kanpur-r2",
+        "user": "admit_iit-k_26",
+        "verified": false,
+        "also": "IIT Madras",
+        "text": "Strong double-major freedom and tight-knit residential campus culture at IITK.",
+        "likes": 37,
+        "tags": [
+          "India IIT Derby",
+          "IIT Kanpur"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bits-pilani-vs-iiit-hyderabad",
+    "category": "global",
+    "badge": "Zero Attendance vs Coding Powerhouse",
+    "tag": "India Tech CS",
+    "leftSlug": "bits-pilani",
+    "rightSlug": "iiit-hyderabad",
+    "leftName": "비츠 필라니 (BITS Pilani)",
+    "rightName": "IIIT 하이데라바드",
+    "leftShort": "BITS Pilani",
+    "rightShort": "IIIT-H",
+    "leftColor": "#1D3B72",
+    "rightColor": "#003366",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 46,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "BITS 필라니 vs IIIT 하이데라바드",
+      "en": "BITS Pilani vs IIIT Hyderabad",
+      "zh": "BITS Pilani vs IIIT Hyderabad",
+      "ja": "BITSピラニ vs IIITハイデラバード"
+    },
+    "subtitle": {
+      "ko": "비츠 필라니 (BITS Pilani)와 IIIT 하이데라바드 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to BITS Pilani and IIIT Hyderabad",
+      "zh": "BITS Pilani vs IIIT Hyderabad 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "BITSピラニ vs IIITハイデラバード 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "순수 코딩·ICPC/GSoC·AI 연구와 빅테크 직접 채용에서는 IIIT Hyderabad가 근소 우세하며, 자유로운 캠퍼스 문화·창업 동문망·Practice School 인턴십은 BITS Pilani가 강세입니다.",
+      "en": "IIIT Hyderabad edges ahead for hardcore CS, AI research, and competitive programming; BITS Pilani excels in startup alumni networks, flexibility, and holistic campus life.",
+      "zh": "IIIT Hyderabad edges ahead for hardcore CS, AI research, and competitive programming; BITS Pilani excels in startup alumni networks, flexibility, and holistic campus life.",
+      "ja": "IIIT Hyderabad edges ahead for hardcore CS, AI research, and competitive programming; BITS Pilani excels in startup alumni networks, flexibility, and holistic campus life."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 49.8,
+        "rightPct": 50.2,
+        "n": 47
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 42.8,
+        "rightPct": 57.2,
+        "n": 38
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "bits-pilani-vs-iiit-hyderabad-l1",
+        "user": "admit_bits-_25",
+        "verified": true,
+        "also": "IIIT-H",
+        "text": "BITS Pilani's zero-attendance flexibility, massive unicorn-founder alumni network, and Practice School internships won me over.",
+        "likes": 96,
+        "tags": [
+          "India Tech CS",
+          "BITS Pilani"
+        ]
+      },
+      {
+        "id": "bits-pilani-vs-iiit-hyderabad-l2",
+        "user": "admit_bits-_26",
+        "verified": false,
+        "also": "IIIT-H",
+        "text": "Wanted a vibrant all-round campus experience alongside top tech placements.",
+        "likes": 36,
+        "tags": [
+          "India Tech CS",
+          "BITS Pilani"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "bits-pilani-vs-iiit-hyderabad-r1",
+        "user": "admit_iiit-_25",
+        "verified": true,
+        "also": "BITS Pilani",
+        "text": "IIIT Hyderabad's pure CS curriculum from Day 1, GSoC/ICPC culture, and Hyderabad tech hub placements are unmatched.",
+        "likes": 75,
+        "tags": [
+          "India Tech CS",
+          "IIIT-H"
+        ]
+      },
+      {
+        "id": "bits-pilani-vs-iiit-hyderabad-r2",
+        "user": "admit_iiit-_26",
+        "verified": false,
+        "also": "BITS Pilani",
+        "text": "Direct undergraduate AI/NLP research exposure rivaling top IITs made IIIT-H my #1 pick.",
+        "likes": 72,
+        "tags": [
+          "India Tech CS",
+          "IIIT-H"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kaust-vs-kfupm",
+    "category": "global",
+    "badge": "KAUST vs KFUPM",
+    "tag": "Middle East Saudi",
+    "leftSlug": "kaust",
+    "rightSlug": "kfupm",
+    "leftName": "킹압둘라 과학기술대학교 (KAUST)",
+    "rightName": "킹파흐드 석유광물대학교 (KFUPM)",
+    "leftShort": "KAUST",
+    "rightShort": "KFUPM",
+    "leftColor": "#006C67",
+    "rightColor": "#00693E",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 59,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "KAUST vs KFUPM",
+      "en": "KAUST vs KFUPM",
+      "zh": "阿卜杜拉国王科技大学 vs 法赫德国王石油矿产大学",
+      "ja": "KAUST vs KFUPM"
+    },
+    "subtitle": {
+      "ko": "킹압둘라 과학기술대학교 (KAUST)와 킹파흐드 석유광물대학교 (KFUPM) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to King Abdullah University of Science and Technology and King Fahd University of Petroleum & Minerals",
+      "zh": "阿卜杜拉国王科技大学 vs 法赫德国王石油矿产大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "KAUST vs KFUPM 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "글로벌 최상위 전액 장학·AI/바이오/에너지 연구 인프라는 KAUST가 우세하며, 학부 엔지니어링·사우디 아람코/산업계 네트워크는 KFUPM이 압도적 지지를 받습니다.",
+      "en": "KAUST leads on world-class graduate/research fellowships and international labs, while KFUPM dominates undergraduate engineering and Saudi industry/Aramco pipelines.",
+      "zh": "KAUST leads on world-class graduate/research fellowships and international labs, while KFUPM dominates undergraduate engineering and Saudi industry/Aramco pipelines.",
+      "ja": "KAUST leads on world-class graduate/research fellowships and international labs, while KFUPM dominates undergraduate engineering and Saudi industry/Aramco pipelines."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 62.2,
+        "rightPct": 37.8,
+        "n": 44
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 55.2,
+        "rightPct": 44.8,
+        "n": 36
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "kaust-vs-kfupm-l1",
+        "user": "admit_kaust_25",
+        "verified": true,
+        "also": "KFUPM",
+        "text": "Full KAUST Fellowship, world-leading AI and Red Sea supercomputing facilities, and global faculty made it irresistible.",
+        "likes": 62,
+        "tags": [
+          "Middle East Saudi",
+          "KAUST"
+        ]
+      },
+      {
+        "id": "kaust-vs-kfupm-l2",
+        "user": "admit_kaust_26",
+        "verified": false,
+        "also": "KFUPM",
+        "text": "Ideal springboard for cutting-edge PhD research and international tech careers.",
+        "likes": 82,
+        "tags": [
+          "Middle East Saudi",
+          "KAUST"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "kaust-vs-kfupm-r1",
+        "user": "admit_kfupm_25",
+        "verified": true,
+        "also": "KAUST",
+        "text": "KFUPM's premier undergraduate engineering reputation and direct Saudi Aramco / Vision 2030 career pipeline won me over.",
+        "likes": 46,
+        "tags": [
+          "Middle East Saudi",
+          "KFUPM"
+        ]
+      },
+      {
+        "id": "kaust-vs-kfupm-r2",
+        "user": "admit_kfupm_26",
+        "verified": false,
+        "also": "KAUST",
+        "text": "Strongest engineering alumni network across the GCC and rapid global ranking rise.",
+        "likes": 30,
+        "tags": [
+          "Middle East Saudi",
+          "KFUPM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "technion-vs-tel-aviv",
+    "category": "global",
+    "badge": "Israel's MIT vs Tel Aviv Hub",
+    "tag": "Middle East Israel",
+    "leftSlug": "technion",
+    "rightSlug": "tel-aviv",
+    "leftName": "테크니온 이스라엘 공과대학교",
+    "rightName": "텔아비브 대학교",
+    "leftShort": "Technion",
+    "rightShort": "TAU",
+    "leftColor": "#002B5C",
+    "rightColor": "#005596",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 55,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "테크니온 공대 vs 텔아비브대",
+      "en": "Technion vs Tel Aviv University",
+      "zh": "以色列理工学院 vs 特拉维夫大学",
+      "ja": "テクニオン vs テルアビブ大学"
+    },
+    "subtitle": {
+      "ko": "테크니온 이스라엘 공과대학교와 텔아비브 대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Technion – Israel Institute of Technology and Tel Aviv University",
+      "zh": "以色列理工学院 vs 特拉维夫大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "テクニオン vs テルアビブ大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "순수 공학·컴퓨터공학·딥테크 R&D에서는 '이스라엘의 MIT' 테크니온이 우세하며, 텔아비브 스타트업 허브·경영/법학·도시 라이프스타일은 텔아비브대가 강세입니다.",
+      "en": "Technion leads in hardcore engineering and CS ('Israel's MIT'), while Tel Aviv University draws students for its startup-city proximity, business, and interdisciplinary breadth.",
+      "zh": "Technion leads in hardcore engineering and CS ('Israel's MIT'), while Tel Aviv University draws students for its startup-city proximity, business, and interdisciplinary breadth.",
+      "ja": "Technion leads in hardcore engineering and CS ('Israel's MIT'), while Tel Aviv University draws students for its startup-city proximity, business, and interdisciplinary breadth."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 58.6,
+        "rightPct": 41.4,
+        "n": 44
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 51.6,
+        "rightPct": 48.4,
+        "n": 36
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "technion-vs-tel-aviv-l1",
+        "user": "admit_techn_25",
+        "verified": true,
+        "also": "TAU",
+        "text": "Technion's unmatched engineering rigor, semiconductor/AI labs, and global deep-tech reputation sealed my decision.",
+        "likes": 49,
+        "tags": [
+          "Middle East Israel",
+          "Technion"
+        ]
+      },
+      {
+        "id": "technion-vs-tel-aviv-l2",
+        "user": "admit_techn_26",
+        "verified": false,
+        "also": "TAU",
+        "text": "Wanted Israel's premier pure-STEM institute for EE/CS.",
+        "likes": 86,
+        "tags": [
+          "Middle East Israel",
+          "Technion"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "technion-vs-tel-aviv-r1",
+        "user": "admit_tel-a_25",
+        "verified": true,
+        "also": "Technion",
+        "text": "Living right in Tel Aviv's Silicon Wadi with part-time tech startup jobs while studying at TAU was unbeatable.",
+        "likes": 44,
+        "tags": [
+          "Middle East Israel",
+          "TAU"
+        ]
+      },
+      {
+        "id": "technion-vs-tel-aviv-r2",
+        "user": "admit_tel-a_26",
+        "verified": false,
+        "also": "Technion",
+        "text": "TAU's CS + Economics combination and vibrant city life tipped the scales.",
+        "likes": 89,
+        "tags": [
+          "Middle East Israel",
+          "TAU"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "uniandes-vs-unal",
+    "category": "global",
+    "badge": "Universidad de los Andes vs UNAL",
+    "tag": "LatAm Colombia",
+    "leftSlug": "uniandes",
+    "rightSlug": "unal",
+    "leftName": "로스안데스 대학교",
+    "rightName": "콜롬비아 국립대학교",
+    "leftShort": "Uniandes",
+    "rightShort": "UNAL",
+    "leftColor": "#F2A900",
+    "rightColor": "#78BE20",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 55,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "로스안데스대 vs 콜롬비아 국립대(UNAL)",
+      "en": "Uniandes vs UNAL (Colombia)",
+      "zh": "安第斯大学 vs 哥伦比亚国立大学",
+      "ja": "ロス・アンデス大学 vs コロンビア国立大学"
+    },
+    "subtitle": {
+      "ko": "로스안데스 대학교와 콜롬비아 국립대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Universidad de los Andes and Universidad Nacional de Colombia",
+      "zh": "安第斯大学 vs 哥伦比亚国立大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "ロス・アンデス大学 vs コロンビア国立大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "콜롬비아 양대 최정상 대학 비교로, 글로벌 기업 네트워크·국제교류·경영/공학 인프라는 로스안데스대(Uniandes), 무상 수준 국립 학비와 기초과학·의학·공학 경쟁력은 콜롬비아 국립대(UNAL)가 강세입니다.",
+      "en": "Colombia's #1 private vs #1 public rivalry: Uniandes leads on corporate recruiting, international mobility, and modern labs; UNAL excels on near-free tuition, pure science, and medicine.",
+      "zh": "Colombia's #1 private vs #1 public rivalry: Uniandes leads on corporate recruiting, international mobility, and modern labs; UNAL excels on near-free tuition, pure science, and medicine.",
+      "ja": "Colombia's #1 private vs #1 public rivalry: Uniandes leads on corporate recruiting, international mobility, and modern labs; UNAL excels on near-free tuition, pure science, and medicine."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 58,
+        "rightPct": 42,
+        "n": 47
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 51,
+        "rightPct": 49,
+        "n": 38
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "uniandes-vs-unal-l1",
+        "user": "admit_unian_25",
+        "verified": true,
+        "also": "UNAL",
+        "text": "La red internacional, convenios de intercambio y empleabilidad corporativa de Uniandes definieron mi decisión.",
+        "likes": 63,
+        "tags": [
+          "LatAm Colombia",
+          "Uniandes"
+        ]
+      },
+      {
+        "id": "uniandes-vs-unal-l2",
+        "user": "admit_unian_26",
+        "verified": false,
+        "also": "UNAL",
+        "text": "Con beca en Los Andes tuve acceso a laboratorios de ingeniería y doble programa muy flexible.",
+        "likes": 57,
+        "tags": [
+          "LatAm Colombia",
+          "Uniandes"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "uniandes-vs-unal-r1",
+        "user": "admit_unal_25",
+        "verified": true,
+        "also": "Uniandes",
+        "text": "La excelencia académica de la Universidad Nacional y su matrícula pública sin endeudamiento son imbatibles.",
+        "likes": 56,
+        "tags": [
+          "LatAm Colombia",
+          "UNAL"
+        ]
+      },
+      {
+        "id": "uniandes-vs-unal-r2",
+        "user": "admit_unal_26",
+        "verified": false,
+        "also": "Uniandes",
+        "text": "En ciencias puras, medicina e ingeniería de investigación, la UNAL tiene un prestigio histórico enorme.",
+        "likes": 69,
+        "tags": [
+          "LatAm Colombia",
+          "UNAL"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "uba-vs-utdt",
+    "category": "global",
+    "badge": "UBA vs Di Tella",
+    "tag": "LatAm Argentina",
+    "leftSlug": "uba",
+    "rightSlug": "utdt",
+    "leftName": "부에노스아이레스 대학교 (UBA)",
+    "rightName": "토르쿠아토 디 텔라 대학교",
+    "leftShort": "UBA",
+    "rightShort": "UTDT",
+    "leftColor": "#003B73",
+    "rightColor": "#004B87",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 58,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "부에노스아이레스대(UBA) vs 디텔라대(UTDT)",
+      "en": "UBA vs Torcuato Di Tella (UTDT)",
+      "zh": "布宜诺斯艾利斯大学 vs 迪特拉大学",
+      "ja": "ブエノスアイレス大学 vs ディ・テラ大学"
+    },
+    "subtitle": {
+      "ko": "부에노스아이레스 대학교 (UBA)와 토르쿠아토 디 텔라 대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Universidad de Buenos Aires (UBA) and Universidad Torcuato Di Tella",
+      "zh": "布宜诺斯艾利斯大学 vs 迪特拉大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "ブエノスアイレス大学 vs ディ・テラ大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "라틴아메리카 최상위권 무료 국립대 UBA가 의학·법학·기초과학·글로벌 랭킹에서 우세하며, 경제·금융·데이터사이언스 소수정예 커리어 트랙은 디텔라대(UTDT) 선택 비중이 높습니다.",
+      "en": "UBA leads on global prestige, tuition-free public access, and STEM/Medicine; UTDT captures strong yield in economics, finance, and small-cohort business analytics.",
+      "zh": "UBA leads on global prestige, tuition-free public access, and STEM/Medicine; UTDT captures strong yield in economics, finance, and small-cohort business analytics.",
+      "ja": "UBA leads on global prestige, tuition-free public access, and STEM/Medicine; UTDT captures strong yield in economics, finance, and small-cohort business analytics."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 60.9,
+        "rightPct": 39.1,
+        "n": 44
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 53.9,
+        "rightPct": 46.1,
+        "n": 36
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "uba-vs-utdt-l1",
+        "user": "admit_uba_25",
+        "verified": true,
+        "also": "UTDT",
+        "text": "El prestigio internacional de la UBA, sus premios Nobel y educación pública gratuita de primer nivel pesan muchísimo.",
+        "likes": 73,
+        "tags": [
+          "LatAm Argentina",
+          "UBA"
+        ]
+      },
+      {
+        "id": "uba-vs-utdt-l2",
+        "user": "admit_uba_26",
+        "verified": false,
+        "also": "UTDT",
+        "text": "Ciencias Exactas (FCEN) y Medicina en la UBA tienen un nivel académico reconocido en todo el mundo.",
+        "likes": 41,
+        "tags": [
+          "LatAm Argentina",
+          "UBA"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "uba-vs-utdt-r1",
+        "user": "admit_utdt_25",
+        "verified": true,
+        "also": "UBA",
+        "text": "En Economía, Finanzas y Tecnología Digital, los grupos reducidos y la inserción global de Di Tella marcan la diferencia.",
+        "likes": 89,
+        "tags": [
+          "LatAm Argentina",
+          "UTDT"
+        ]
+      },
+      {
+        "id": "uba-vs-utdt-r2",
+        "user": "admit_utdt_26",
+        "verified": false,
+        "also": "UBA",
+        "text": "Profesores con PhD de EE.UU. y excelente colocación en banca, consultoría y posgrados afuera.",
+        "likes": 60,
+        "tags": [
+          "LatAm Argentina",
+          "UTDT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tum-vs-lmu-munich",
+    "category": "global",
+    "badge": "Munich Excellence Derby",
+    "tag": "Europe Germany",
+    "leftSlug": "tum",
+    "rightSlug": "lmu-munich",
+    "leftName": "뮌헨 공과대학교 (TUM)",
+    "rightName": "뮌헨 대학교 (LMU)",
+    "leftShort": "TUM",
+    "rightShort": "LMU Munich",
+    "leftColor": "#0065BD",
+    "rightColor": "#00883A",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 62,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "뮌헨공대(TUM) vs 뮌헨대(LMU)",
+      "en": "TUM vs LMU Munich",
+      "zh": "慕尼黑工业大学(TUM) vs 慕尼黑大学(LMU)",
+      "ja": "ミュンヘン工科大学 vs ミュンヘン大学"
+    },
+    "subtitle": {
+      "ko": "뮌헨 공과대학교 (TUM)와 뮌헨 대학교 (LMU) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Technical University of Munich and LMU Munich",
+      "zh": "慕尼黑工业大学(TUM) vs 慕尼黑大学(LMU) 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "ミュンヘン工科大学 vs ミュンヘン大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "독일 뮌헨 양대 엑셀런스 대학 대결로, AI·컴퓨터·공학·스타트업(UnternehmerTUM) 분야는 TUM이 크게 앞서며, 물리·의학·법학·인문사회는 LMU가 강세를 보입니다.",
+      "en": "Munich's dual-Excellence rivalry: TUM dominates AI, computer science, engineering, and startups (UnternehmerTUM), while LMU leads in medicine, physics, law, and humanities.",
+      "zh": "Munich's dual-Excellence rivalry: TUM dominates AI, computer science, engineering, and startups (UnternehmerTUM), while LMU leads in medicine, physics, law, and humanities.",
+      "ja": "Munich's dual-Excellence rivalry: TUM dominates AI, computer science, engineering, and startups (UnternehmerTUM), while LMU leads in medicine, physics, law, and humanities."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 65.8,
+        "rightPct": 34.2,
+        "n": 52
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 58.8,
+        "rightPct": 41.2,
+        "n": 43
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "tum-vs-lmu-munich-l1",
+        "user": "admit_tum_25",
+        "verified": true,
+        "also": "LMU Munich",
+        "text": "TUM's Computer Science, AI research, UnternehmerTUM startup hub, and BMW/Siemens/Google Munich links made it #1.",
+        "likes": 68,
+        "tags": [
+          "Europe Germany",
+          "TUM"
+        ]
+      },
+      {
+        "id": "tum-vs-lmu-munich-l2",
+        "user": "admit_tum_26",
+        "verified": false,
+        "also": "LMU Munich",
+        "text": "Best entrepreneurial technical university in the EU with top global employer reputation.",
+        "likes": 36,
+        "tags": [
+          "Europe Germany",
+          "TUM"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "tum-vs-lmu-munich-r1",
+        "user": "admit_lmu-m_25",
+        "verified": true,
+        "also": "TUM",
+        "text": "LMU Munich's world-famous Physics, Medicine, and Economics faculties right in central Munich were ideal for me.",
+        "likes": 71,
+        "tags": [
+          "Europe Germany",
+          "LMU Munich"
+        ]
+      },
+      {
+        "id": "tum-vs-lmu-munich-r2",
+        "user": "admit_lmu-m_26",
+        "verified": false,
+        "also": "TUM",
+        "text": "Stronger pure-science and humanities breadth at LMU compared to a technical university.",
+        "likes": 61,
+        "tags": [
+          "Europe Germany",
+          "LMU Munich"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sciences-po-vs-hec-paris",
+    "category": "global",
+    "badge": "Grandes Écoles Derby",
+    "tag": "Europe France",
+    "leftSlug": "sciences-po",
+    "rightSlug": "hec-paris",
+    "leftName": "시앙스포 (파리정치대학)",
+    "rightName": "HEC 파리",
+    "leftShort": "Sciences Po",
+    "rightShort": "HEC Paris",
+    "leftColor": "#E6142D",
+    "rightColor": "#003A70",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 42,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "시앙스포 vs HEC 파리",
+      "en": "Sciences Po vs HEC Paris",
+      "zh": "巴黎政治学院 vs 巴黎高等商学院(HEC)",
+      "ja": "シアンスポ vs HECパリ"
+    },
+    "subtitle": {
+      "ko": "시앙스포 (파리정치대학)와 HEC 파리 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Sciences Po and HEC Paris",
+      "zh": "巴黎政治学院 vs 巴黎高等商学院(HEC) 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "シアンスポ vs HECパリ 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "유럽 최상위 투자은행·전략컨설팅·경영학(MiM/MBA) 진로에서는 HEC 파리가 우세하며, 외교·국제정치·공공정책·파리 시내 캠퍼스 선호층은 시앙스포를 선택합니다.",
+      "en": "HEC Paris leads for European IB, MBB consulting, and top management placements; Sciences Po dominates diplomacy, public policy, law, and central Paris life.",
+      "zh": "HEC Paris leads for European IB, MBB consulting, and top management placements; Sciences Po dominates diplomacy, public policy, law, and central Paris life.",
+      "ja": "HEC Paris leads for European IB, MBB consulting, and top management placements; Sciences Po dominates diplomacy, public policy, law, and central Paris life."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 45.6,
+        "rightPct": 54.4,
+        "n": 47
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 38.6,
+        "rightPct": 61.4,
+        "n": 38
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "sciences-po-vs-hec-paris-l1",
+        "user": "admit_scien_25",
+        "verified": true,
+        "also": "HEC Paris",
+        "text": "Sciences Po's unmatched public affairs, diplomacy, and international relations pipeline in central Paris won me over.",
+        "likes": 31,
+        "tags": [
+          "Europe France",
+          "Sciences Po"
+        ]
+      },
+      {
+        "id": "sciences-po-vs-hec-paris-l2",
+        "user": "admit_scien_26",
+        "verified": false,
+        "also": "HEC Paris",
+        "text": "Wanted interdisciplinary social sciences and dual-degree options with Columbia/LSE.",
+        "likes": 87,
+        "tags": [
+          "Europe France",
+          "Sciences Po"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "sciences-po-vs-hec-paris-r1",
+        "user": "admit_hec-p_25",
+        "verified": true,
+        "also": "Sciences Po",
+        "text": "HEC Paris is #1 in Europe for MBB consulting, London/Paris IB recruiting, and global executive alumni.",
+        "likes": 86,
+        "tags": [
+          "Europe France",
+          "HEC Paris"
+        ]
+      },
+      {
+        "id": "sciences-po-vs-hec-paris-r2",
+        "user": "admit_hec-p_26",
+        "verified": false,
+        "also": "Sciences Po",
+        "text": "The Grande École MiM ROI and corporate placement statistics were unbeatable.",
+        "likes": 61,
+        "tags": [
+          "Europe France",
+          "HEC Paris"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bocconi-vs-polimi",
+    "category": "global",
+    "badge": "Milan Finance vs Engineering",
+    "tag": "Europe Italy",
+    "leftSlug": "bocconi",
+    "rightSlug": "polimi",
+    "leftName": "보코니 대학교",
+    "rightName": "밀라노 공과대학교",
+    "leftShort": "Bocconi",
+    "rightShort": "PoliMi",
+    "leftColor": "#003B71",
+    "rightColor": "#0A2C5E",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 56,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "보코니대 vs 밀라노 공대(PoliMi)",
+      "en": "Bocconi vs Politecnico di Milano",
+      "zh": "博科尼大学 vs 米兰理工大学",
+      "ja": "ボッコーニ大学 vs ミラノ工科大学"
+    },
+    "subtitle": {
+      "ko": "보코니 대학교와 밀라노 공과대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Bocconi University and Politecnico di Milano",
+      "zh": "博科尼大学 vs 米兰理工大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "ボッコーニ大学 vs ミラノ工科大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "밀라노 양대 글로벌 명문 비교로, 금융·경제·데이터사이언스·런던 IB 취업은 보코니대가 우세하며, 공학·건축·산업디자인과 합리적 공립 학비는 밀라노 공대(PoliMi)가 강세입니다.",
+      "en": "Milan's powerhouse derby: Bocconi dominates European finance, economics, and business analytics; Politecnico di Milano wins in engineering, architecture, and industrial design.",
+      "zh": "Milan's powerhouse derby: Bocconi dominates European finance, economics, and business analytics; Politecnico di Milano wins in engineering, architecture, and industrial design.",
+      "ja": "Milan's powerhouse derby: Bocconi dominates European finance, economics, and business analytics; Politecnico di Milano wins in engineering, architecture, and industrial design."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 59,
+        "rightPct": 41,
+        "n": 44
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 52,
+        "rightPct": 48,
+        "n": 36
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "bocconi-vs-polimi-l1",
+        "user": "admit_bocco_25",
+        "verified": true,
+        "also": "PoliMi",
+        "text": "Bocconi's London IB and European consulting placement for Economics/Finance/BAI is among the best in Europe.",
+        "likes": 29,
+        "tags": [
+          "Europe Italy",
+          "Bocconi"
+        ]
+      },
+      {
+        "id": "bocconi-vs-polimi-l2",
+        "user": "admit_bocco_26",
+        "verified": false,
+        "also": "PoliMi",
+        "text": "English-taught international cohorts and strong alumni network across Frankfurt, London, and Milan.",
+        "likes": 72,
+        "tags": [
+          "Europe Italy",
+          "Bocconi"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "bocconi-vs-polimi-r1",
+        "user": "admit_polim_25",
+        "verified": true,
+        "also": "Bocconi",
+        "text": "Politecnico di Milano's world-top Engineering, Architecture, and Design programs at public-university tuition beat Bocconi.",
+        "likes": 82,
+        "tags": [
+          "Europe Italy",
+          "PoliMi"
+        ]
+      },
+      {
+        "id": "bocconi-vs-polimi-r2",
+        "user": "admit_polim_26",
+        "verified": false,
+        "also": "Bocconi",
+        "text": "Hands-on technical labs and strong European engineering industry links made PoliMi ideal.",
+        "likes": 39,
+        "tags": [
+          "Europe Italy",
+          "PoliMi"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anu-vs-unsw",
+    "category": "global",
+    "badge": "Canberra Research vs Sydney Tech",
+    "tag": "Australia Go8",
+    "leftSlug": "anu",
+    "rightSlug": "unsw",
+    "leftName": "호주국립대학교 (ANU)",
+    "rightName": "뉴사우스웨일스 대학교 (UNSW)",
+    "leftShort": "ANU",
+    "rightShort": "UNSW",
+    "leftColor": "#B45309",
+    "rightColor": "#CA8A04",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 45,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "호주국립대(ANU) vs UNSW 시드니",
+      "en": "ANU vs UNSW Sydney",
+      "zh": "澳大利亚国立大学 vs 新南威尔士大学",
+      "ja": "オーストラリア国立大学 vs UNSWシドニー"
+    },
+    "subtitle": {
+      "ko": "호주국립대학교 (ANU)와 뉴사우스웨일스 대학교 (UNSW) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Australian National University and UNSW Sydney",
+      "zh": "澳大利亚国立大学 vs 新南威尔士大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "オーストラリア国立大学 vs UNSWシドニー 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "시드니 대도시 취업·공학/컴퓨터공학·경영대(AGSM) 실무 아웃풋으로 UNSW가 우세하며, 공공정책·국제관계·순수연구/박사 트랙은 ANU가 강점을 보입니다.",
+      "en": "UNSW Sydney leads on engineering, CS, and Sydney tech/finance employability; ANU attracts public policy, international relations, and pure research scholars.",
+      "zh": "UNSW Sydney leads on engineering, CS, and Sydney tech/finance employability; ANU attracts public policy, international relations, and pure research scholars.",
+      "ja": "UNSW Sydney leads on engineering, CS, and Sydney tech/finance employability; ANU attracts public policy, international relations, and pure research scholars."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 48.2,
+        "rightPct": 51.8,
+        "n": 47
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 41.2,
+        "rightPct": 58.8,
+        "n": 38
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "anu-vs-unsw-l1",
+        "user": "admit_anu_25",
+        "verified": true,
+        "also": "UNSW",
+        "text": "ANU's national research prestige, public policy/IR links in Canberra, and small academic cohorts won me over.",
+        "likes": 58,
+        "tags": [
+          "Australia Go8",
+          "ANU"
+        ]
+      },
+      {
+        "id": "anu-vs-unsw-l2",
+        "user": "admit_anu_26",
+        "verified": false,
+        "also": "UNSW",
+        "text": "Generous research scholarship and strong PhD placement into Oxbridge/US Ivies.",
+        "likes": 85,
+        "tags": [
+          "Australia Go8",
+          "ANU"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "anu-vs-unsw-r1",
+        "user": "admit_unsw_25",
+        "verified": true,
+        "also": "ANU",
+        "text": "UNSW's #1 engineering and CS employability in Australia plus living in Sydney made it the clear choice.",
+        "likes": 77,
+        "tags": [
+          "Australia Go8",
+          "UNSW"
+        ]
+      },
+      {
+        "id": "anu-vs-unsw-r2",
+        "user": "admit_unsw_26",
+        "verified": false,
+        "also": "ANU",
+        "text": "Strong industry co-op scholarships and booming Sydney fintech/tech job market.",
+        "likes": 51,
+        "tags": [
+          "Australia Go8",
+          "UNSW"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chula-vs-mahidol",
+    "category": "global",
+    "badge": "Chulalongkorn vs Mahidol",
+    "tag": "SEA Thailand",
+    "leftSlug": "chula",
+    "rightSlug": "mahidol",
+    "leftName": "출라롱콘 대학교",
+    "rightName": "마히돌 대학교",
+    "leftShort": "Chula",
+    "rightShort": "Mahidol",
+    "leftColor": "#DE5C8E",
+    "rightColor": "#002D72",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 61,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "출라롱콘대 vs 마히돌대",
+      "en": "Chulalongkorn vs Mahidol University",
+      "zh": "朱拉隆功大学 vs 玛希隆大学",
+      "ja": "チュラロンコン大学 vs マヒドン大学"
+    },
+    "subtitle": {
+      "ko": "출라롱콘 대학교와 마히돌 대학교 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Chulalongkorn University and Mahidol University",
+      "zh": "朱拉隆功大学 vs 玛希隆大学 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "チュラロンコン大学 vs マヒドン大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "태국 최고 명문 더비로, 방콕 도심 입지·경영(BBA)·공학·국제학은 출라롱콘대가 우세하며, 의학·생명과학·MUIC 국제학부에서는 마히돌대가 높은 선택률을 보입니다.",
+      "en": "Thailand's top university derby: Chulalongkorn leads in engineering, BBA, and central Bangkok prestige; Mahidol excels in medicine, biomedical sciences, and MUIC international programs.",
+      "zh": "Thailand's top university derby: Chulalongkorn leads in engineering, BBA, and central Bangkok prestige; Mahidol excels in medicine, biomedical sciences, and MUIC international programs.",
+      "ja": "Thailand's top university derby: Chulalongkorn leads in engineering, BBA, and central Bangkok prestige; Mahidol excels in medicine, biomedical sciences, and MUIC international programs."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 64.6,
+        "rightPct": 35.4,
+        "n": 44
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 57.6,
+        "rightPct": 42.4,
+        "n": 36
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "chula-vs-mahidol-l1",
+        "user": "admit_chula_25",
+        "verified": true,
+        "also": "Mahidol",
+        "text": "Chulalongkorn's unrivaled alumni network in Bangkok, BBA/ISE international tracks, and Siam location sealed my decision.",
+        "likes": 24,
+        "tags": [
+          "SEA Thailand",
+          "Chula"
+        ]
+      },
+      {
+        "id": "chula-vs-mahidol-l2",
+        "user": "admit_chula_26",
+        "verified": false,
+        "also": "Mahidol",
+        "text": "Top engineering and corporate recruiting in Thailand made Chula my #1 choice.",
+        "likes": 24,
+        "tags": [
+          "SEA Thailand",
+          "Chula"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "chula-vs-mahidol-r1",
+        "user": "admit_mahid_25",
+        "verified": true,
+        "also": "Chula",
+        "text": "Mahidol's #1 Medical and Biomedical Sciences reputation plus MUIC's liberal arts international environment won me over.",
+        "likes": 41,
+        "tags": [
+          "SEA Thailand",
+          "Mahidol"
+        ]
+      },
+      {
+        "id": "chula-vs-mahidol-r2",
+        "user": "admit_mahid_26",
+        "verified": false,
+        "also": "Chula",
+        "text": "Strong research mentorship and international hospital clinical training at Mahidol.",
+        "likes": 55,
+        "tags": [
+          "SEA Thailand",
+          "Mahidol"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ui-id-vs-itb-id",
+    "category": "global",
+    "badge": "UI vs ITB",
+    "tag": "SEA Indonesia",
+    "leftSlug": "ui-id",
+    "rightSlug": "itb-id",
+    "leftName": "인도네시아 대학교 (UI)",
+    "rightName": "반둥 공과대학교 (ITB)",
+    "leftShort": "UI",
+    "rightShort": "ITB",
+    "leftColor": "#FFD100",
+    "rightColor": "#005AAB",
+    "leftTextDark": false,
+    "rightTextDark": false,
+    "publicGuessLeft": 49,
+    "baseLeftAll": 0,
+    "baseRightAll": 0,
+    "baseLeftVer": 0,
+    "baseRightVer": 0,
+    "title": {
+      "ko": "인도네시아대(UI) vs 반둥공대(ITB)",
+      "en": "Univ. of Indonesia (UI) vs ITB",
+      "zh": "印度尼西亚大学 vs 万隆理工学院",
+      "ja": "インドネシア大学 vs バンドン工科大学"
+    },
+    "subtitle": {
+      "ko": "인도네시아 대학교 (UI)와 반둥 공과대학교 (ITB) 동시합격자의 실제 최종 등록 비율 및 스펙 로우 데이터",
+      "en": "Actual enrollment split & admitted profiles among dual admits to Universitas Indonesia and Institut Teknologi Bandung",
+      "zh": "印度尼西亚大学 vs 万隆理工学院 双录取学生真实最终注册比例与录取档案数据",
+      "ja": "インドネシア大学 vs バンドン工科大学 同時合格者の最終進学率と合格プロフィール統計"
+    },
+    "insight": {
+      "ko": "인도네시아 최상위 양대 명문 초박빙 대결로, 의학·법학·경제/경영·자카르타 접근성은 UI, 컴퓨터공학(STEI)·엔지니어링·SBM 창업 생태계는 ITB가 강세를 보입니다.",
+      "en": "Indonesia's ultimate 50/50 rivalry: UI leads in medicine, law, economics, and Jakarta access; ITB dominates STEI computer science, engineering, and startup founders.",
+      "zh": "Indonesia's ultimate 50/50 rivalry: UI leads in medicine, law, economics, and Jakarta access; ITB dominates STEI computer science, engineering, and startup founders.",
+      "ja": "Indonesia's ultimate 50/50 rivalry: UI leads in medicine, law, economics, and Jakarta access; ITB dominates STEI computer science, engineering, and startup founders."
+    },
+    "subBreakdown": [
+      {
+        "label": "STEM & Computer Science",
+        "leftPct": 52.8,
+        "rightPct": 47.2,
+        "n": 47
+      },
+      {
+        "label": "Business, Econ & Humanities",
+        "leftPct": 45.8,
+        "rightPct": 54.2,
+        "n": 38
+      }
+    ],
+    "reasonsLeft": [
+      {
+        "id": "ui-id-vs-itb-id-l1",
+        "user": "admit_ui-id_25",
+        "verified": true,
+        "also": "ITB",
+        "text": "UI's #1 Medicine, Economics (FEB), and Law programs right near Jakarta's corporate hub made it my top pick.",
+        "likes": 77,
+        "tags": [
+          "SEA Indonesia",
+          "UI"
+        ]
+      },
+      {
+        "id": "ui-id-vs-itb-id-l2",
+        "user": "admit_ui-id_26",
+        "verified": false,
+        "also": "ITB",
+        "text": "Strong international double-degree options and diverse multidisciplinary community at UI.",
+        "likes": 45,
+        "tags": [
+          "SEA Indonesia",
+          "UI"
+        ]
+      }
+    ],
+    "reasonsRight": [
+      {
+        "id": "ui-id-vs-itb-id-r1",
+        "user": "admit_itb-i_25",
+        "verified": true,
+        "also": "UI",
+        "text": "ITB STEI (Informatics/EE) is Indonesia's undisputed tech & startup founder powerhouse.",
+        "likes": 54,
+        "tags": [
+          "SEA Indonesia",
+          "ITB"
+        ]
+      },
+      {
+        "id": "ui-id-vs-itb-id-r2",
+        "user": "admit_itb-i_26",
+        "verified": false,
+        "also": "UI",
+        "text": "Cool Bandung campus culture and unmatched engineering prestige across Southeast Asia.",
+        "likes": 39,
+        "tags": [
+          "SEA Indonesia",
+          "ITB"
+        ]
+      }
+    ]
   }
 ]

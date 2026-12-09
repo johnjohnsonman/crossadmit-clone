@@ -5,7 +5,9 @@ import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
 
 const GA_MEASUREMENT_ID =
-  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-CW2XQH47FD";
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ||
+  process.env.NEXT_PUBLIC_GA_ID ||
+  "G-CW2XQH47FD";
 
 declare global {
   interface Window {

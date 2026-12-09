@@ -7,7 +7,7 @@ const BASE_URL = "https://www.crossadmit.com";
 export const metadata: Metadata = {
   title: "2026 Global Cross-Admit University Rankings | Revealed Preference Leaderboard",
   description:
-    "Compare 1,037 global universities across 120 countries by real Cross-Admit Revealed Preference — where dual-admitted students actually enroll, head-to-head win rates, and official government admissions disclosures.",
+    "Compare 1,142 global universities across 120 countries by real Cross-Admit Revealed Preference — where dual-admitted students actually enroll, head-to-head win rates, and official government admissions disclosures.",
   alternates: { canonical: `${BASE_URL}/rankings` },
   keywords: [
     "cross admit rankings",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "2026 Global Cross-Admit University Rankings | CrossAdmit",
     description:
-      "Where dual-admitted students actually enroll across 1,037 global universities in 120 countries.",
+      "Where dual-admitted students actually enroll across 1,142 global universities in 120 countries.",
     url: `${BASE_URL}/rankings`,
     siteName: "CrossAdmit",
     type: "website",
