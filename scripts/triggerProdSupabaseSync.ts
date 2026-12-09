@@ -23,25 +23,46 @@ function loadSecret(): string {
   return process.env.SYNC_ADMIN_KEY || process.env.ADMIN_SECRET || "";
 }
 
-async function syncTarget(secret: string, target: string, total: number, chunkSize: number) {
-  let synced = 0;
-  for (let offset = 0; offset < total; offset += chunkSize) {
-    const res = await fetch("https://www.crossadmit.com/api/admin/sync-supabase", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-secret": secret,
-      },
-      body: JSON.stringify({ target, offset, limit: chunkSize }),
-      signal: AbortSignal.timeout(55000),
-    });
-    const json = (await res.json()) as { success?: boolean; synced?: Record<string, number>; error?: string };
-    if (!res.ok || !json.success) {
-      throw new Error(`Sync failed for ${target} offset=${offset}: ${json.error || res.status}`);
+async function syncTarget(
+  secret: string,
+  target: string,
+  total: number,
+  chunkSize: number,
+  startOffset = 0
+) {
+  let synced = startOffset;
+  for (let offset = startOffset; offset < total; offset += chunkSize) {
+    let ok = false;
+    let lastErr = "";
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const res = await fetch("https://www.crossadmit.com/api/admin/sync-supabase", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-admin-secret": secret,
+          },
+          body: JSON.stringify({ target, offset, limit: chunkSize }),
+          signal: AbortSignal.timeout(55000),
+        });
+        const json = (await res.json()) as { success?: boolean; synced?: Record<string, number>; error?: string };
+        if (!res.ok || !json.success) {
+          lastErr = json.error || String(res.status);
+          continue;
+        }
+        const n = Object.values(json.synced || {})[0] || 0;
+        synced += n;
+        console.log(`[Prod Sync] ${target}: ${synced}/${total} (chunk offset=${offset})`);
+        ok = true;
+        break;
+      } catch (e) {
+        lastErr = e instanceof Error ? e.message : String(e);
+        console.warn(`[Prod Sync] retry ${attempt}/3 for ${target} offset=${offset}: ${lastErr}`);
+      }
     }
-    const n = Object.values(json.synced || {})[0] || 0;
-    synced += n;
-    console.log(`[Prod Sync] ${target}: ${synced}/${total} (chunk offset=${offset})`);
+    if (!ok) {
+      throw new Error(`Sync failed for ${target} offset=${offset}: ${lastErr}`);
+    }
   }
   return synced;
 }
@@ -59,24 +80,28 @@ async function main() {
   const admCount = JSON.parse(fs.readFileSync(path.join(dataDir, "all-admissions.json"), "utf-8")).length;
 
   const only = process.argv.find((a) => a.startsWith("--only="))?.split("=")[1] || "all";
-  console.log(`Starting chunked Supabase prod sync (only=${only}): unis=${uCount}, ca=${caCount}, adm=${admCount}`);
+  const startOffset = Number(process.argv.find((a) => a.startsWith("--startOffset="))?.split("=")[1] || "0");
+  const skipPrune = process.argv.includes("--skip-prune");
+  console.log(`Starting chunked Supabase prod sync (only=${only}, startOffset=${startOffset}): unis=${uCount}, ca=${caCount}, adm=${admCount}`);
 
-  if (only === "all" || only === "universities") await syncTarget(secret, "universities", uCount, 200);
-  if (only === "all" || only === "crossadmit") await syncTarget(secret, "crossadmit", caCount, 1200);
-  if (only === "all" || only === "admissions") await syncTarget(secret, "admissions", admCount, 2000);
+  if (only === "all" || only === "universities") await syncTarget(secret, "universities", uCount, 100, only === "universities" ? startOffset : 0);
+  if (only === "all" || only === "crossadmit") await syncTarget(secret, "crossadmit", caCount, 1000, only === "crossadmit" ? startOffset : 0);
+  if (only === "all" || only === "admissions") await syncTarget(secret, "admissions", admCount, 1500, only === "admissions" ? startOffset : 0);
 
-  // Prune any stale/contaminated archive IDs no longer in clean local JSON
-  const pruneRes = await fetch("https://www.crossadmit.com/api/admin/sync-supabase", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-admin-secret": secret,
-    },
-    body: JSON.stringify({ target: "prune-stale" }),
-    signal: AbortSignal.timeout(55000),
-  });
-  const pruneJson = await pruneRes.json();
-  console.log("[Prod Sync] prune-stale:", JSON.stringify(pruneJson.synced || pruneJson));
+  if (!skipPrune) {
+    // Prune any stale/contaminated archive IDs no longer in clean local JSON
+    const pruneRes = await fetch("https://www.crossadmit.com/api/admin/sync-supabase", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-secret": secret,
+      },
+      body: JSON.stringify({ target: "prune-stale" }),
+      signal: AbortSignal.timeout(55000),
+    });
+    const pruneJson = await pruneRes.json();
+    console.log("[Prod Sync] prune-stale:", JSON.stringify(pruneJson.synced || pruneJson));
+  }
 
   const healthRes = await fetch("https://www.crossadmit.com/api/admin/sync-supabase");
   const health = await healthRes.json();
