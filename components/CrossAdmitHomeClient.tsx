@@ -131,6 +131,23 @@ export default function CrossAdmitHomeClient({
     }
   };
 
+  // Lazily hydrate full 1,142 university autocomplete picker after fast lean SSR paint
+  useEffect(() => {
+    if (universities.length >= 400) return;
+    let active = true;
+    fetch("/api/universities?mode=picker&includeTracks=true")
+      .then((r) => r.json())
+      .then((j) => {
+        if (active && j?.success && Array.isArray(j.universities) && j.universities.length > universities.length) {
+          setUniversities(j.universities);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [universities.length]);
+
   useEffect(() => {
     if (initialSnapshot && !verifiedOnly) {
       setComparisons(initialSnapshot.comparisons);

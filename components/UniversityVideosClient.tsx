@@ -115,14 +115,17 @@ function matchesRegion(reg: WorldRegion, tab: string): boolean {
 
 export default function UniversityVideosClient({
   videos,
+  totalVideoCount,
   universities,
 }: {
   videos: AggregatedUniversityVideo[];
+  totalVideoCount?: number;
   universities: VideoUniversitySummary[];
 }) {
   const { lang } = useApp();
   const isKo = lang === "ko";
 
+  const [allVideos, setAllVideos] = useState<AggregatedUniversityVideo[]>(videos);
   const [regionTab, setRegionTab] = useState<string>("ALL");
   const [selectedTopics, setSelectedTopics] = useState<VideoTopicKey[]>([]);
   const [selectedUnivs, setSelectedUnivs] = useState<string[]>([]);
@@ -135,15 +138,32 @@ export default function UniversityVideosClient({
   const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
   const [activeVideo, setActiveVideo] = useState<HydratedUniversityVideo | null>(null);
 
+  // Seamlessly hydrate full 4,500+ video catalog after fast lean SSR paint
+  useEffect(() => {
+    if (totalVideoCount && allVideos.length >= totalVideoCount) return;
+    let active = true;
+    fetch("/api/videos")
+      .then((r) => r.json())
+      .then((j) => {
+        if (active && j?.success && Array.isArray(j.videos) && j.videos.length > allVideos.length) {
+          setAllVideos(j.videos);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [totalVideoCount, allVideos.length]);
+
   const uniBySlug = useMemo(
     () => new Map(universities.map((u) => [u.slug, u])),
     [universities]
   );
 
-  // Hydrate university metadata on the client in O(n) to keep SSR HTML ~4x lighter
+  // Hydrate university metadata on the client in O(n) to keep SSR HTML ~5x lighter
   const hydratedVideos = useMemo<HydratedUniversityVideo[]>(() => {
     const out: HydratedUniversityVideo[] = [];
-    for (const v of videos) {
+    for (const v of allVideos) {
       const u = uniBySlug.get(v.univSlug);
       if (!u) continue;
       out.push({
@@ -157,7 +177,7 @@ export default function UniversityVideosClient({
       });
     }
     return out;
-  }, [videos, uniBySlug]);
+  }, [allVideos, uniBySlug]);
 
   // Honor ?univ=, ?region=, ?topic= URL params
   useEffect(() => {
@@ -315,7 +335,7 @@ export default function UniversityVideosClient({
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 bg-[#DC2626] text-white rounded-md px-2.5 py-0.5 text-[11px] font-black tracking-wide">
               <PlaySquare className="w-3.5 h-3.5" />
-              <span>YOUTUBE ARCHIVE · {videos.length.toLocaleString()} VIDEOS · {universities.length} UNIVERSITIES</span>
+              <span>YOUTUBE ARCHIVE · {Math.max(allVideos.length, totalVideoCount || 0).toLocaleString()} VIDEOS · {universities.length} UNIVERSITIES</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
               {pickLang(lang, SITE_COPY.home.youtubeTitle)}

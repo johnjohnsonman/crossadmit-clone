@@ -58,11 +58,12 @@ async function main() {
   const caCount = JSON.parse(fs.readFileSync(path.join(dataDir, "crossadmit.json"), "utf-8")).length;
   const admCount = JSON.parse(fs.readFileSync(path.join(dataDir, "all-admissions.json"), "utf-8")).length;
 
-  console.log(`Starting chunked Supabase prod sync: unis=${uCount}, ca=${caCount}, adm=${admCount}`);
+  const only = process.argv.find((a) => a.startsWith("--only="))?.split("=")[1] || "all";
+  console.log(`Starting chunked Supabase prod sync (only=${only}): unis=${uCount}, ca=${caCount}, adm=${admCount}`);
 
-  await syncTarget(secret, "universities", uCount, 200);
-  await syncTarget(secret, "crossadmit", caCount, 1200);
-  await syncTarget(secret, "admissions", admCount, 2000);
+  if (only === "all" || only === "universities") await syncTarget(secret, "universities", uCount, 200);
+  if (only === "all" || only === "crossadmit") await syncTarget(secret, "crossadmit", caCount, 1200);
+  if (only === "all" || only === "admissions") await syncTarget(secret, "admissions", admCount, 2000);
 
   // Prune any stale/contaminated archive IDs no longer in clean local JSON
   const pruneRes = await fetch("https://www.crossadmit.com/api/admin/sync-supabase", {

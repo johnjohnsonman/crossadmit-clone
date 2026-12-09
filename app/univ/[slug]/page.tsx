@@ -109,21 +109,26 @@ export default async function UniversityLoungePage({ params }: PageProps) {
     notFound();
   }
 
-  const comparisons = buildAllComparisons(false).filter(
-    (c) =>
-      c.slug1 === baseUni.slug ||
-      c.slug2 === baseUni.slug ||
-      c.university1 === baseUni.name.ko ||
-      c.university2 === baseUni.name.ko
-  );
+  const comparisons = buildAllComparisons(false)
+    .filter(
+      (c) =>
+        c.slug1 === baseUni.slug ||
+        c.slug2 === baseUni.slug ||
+        c.university1 === baseUni.name.ko ||
+        c.university2 === baseUni.name.ko
+    )
+    .slice(0, 40)
+    .map((c) => ({ ...c, reasonsLeft: [], reasonsRight: [], subBreakdown: [] }));
 
   const allAdms = getAdmissionRecords();
-  const admissions = allAdms.filter(
-    (a) =>
-      a.universitySlug === baseUni.slug ||
-      a.university === baseUni.name.ko ||
-      a.universityEn.toLowerCase() === baseUni.name.en.toLowerCase()
-  );
+  const admissions = allAdms
+    .filter(
+      (a) =>
+        a.universitySlug === baseUni.slug ||
+        a.university === baseUni.name.ko ||
+        a.universityEn.toLowerCase() === baseUni.name.en.toLowerCase()
+    )
+    .slice(0, 60);
   const initialRawCount = countAppliedForUniversity(
     baseUni.slug,
     baseUni.name.ko,

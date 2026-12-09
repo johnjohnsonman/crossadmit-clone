@@ -74,7 +74,18 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   }
 
   const tracks = getTrackGroupConfigs().map((t) => t.profile);
-  const universities: PickerUniversity[] = [...tracks, ...allUnis].map((u) => ({
+  // Keep SSR picker lean (~185 top regional & flagship schools); client lazily hydrates full 1,142 picker list!
+  const sortedByYield = [...allUnis].sort((a, b) => (b.yieldRate || 0) - (a.yieldRate || 0));
+  const perRegUniCount = new Map<string, number>();
+  const ssrUnis: UniversityProfile[] = [];
+  for (const u of sortedByYield) {
+    const cap = u.region === "KR" ? 36 : u.region === "US" ? 26 : 16;
+    const cnt = perRegUniCount.get(u.region) || 0;
+    if (cnt >= cap) continue;
+    perRegUniCount.set(u.region, cnt + 1);
+    ssrUnis.push(u);
+  }
+  const universities: PickerUniversity[] = [...tracks, ...ssrUnis].map((u) => ({
     slug: u.slug,
     name: u.name,
     shortName: u.shortName,
@@ -90,23 +101,23 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   }));
 
   const allComparisons = buildAllComparisons(false);
-  const topComp = allComparisons.slice(0, 72);
+  const topComp = allComparisons.slice(0, 28);
   const seenCompId = new Set(topComp.map((c) => c.id));
   // Guarantee non-KR global regions (LATAM, MEA, IN, ASIA, JP, CN, UK, EU) have comparisons in the SSR snapshot
   const uniRegionBySlug = new Map(allUnis.map((u) => [u.slug, u.region]));
   const perRegionCompCount = new Map<string, number>();
-  for (const c of allComparisons.slice(72)) {
+  for (const c of allComparisons.slice(28)) {
     if (seenCompId.has(c.id)) continue;
     const r1 = c.slug1 ? uniRegionBySlug.get(c.slug1) : undefined;
     const r2 = c.slug2 ? uniRegionBySlug.get(c.slug2) : undefined;
     const reg = r1 && r1 !== "KR" && r1 !== "US" ? r1 : r2 && r2 !== "KR" && r2 !== "US" ? r2 : null;
     if (!reg) continue;
     const cnt = perRegionCompCount.get(reg) || 0;
-    if (cnt >= 10) continue;
+    if (cnt >= 5) continue;
     perRegionCompCount.set(reg, cnt + 1);
     topComp.push(c);
     seenCompId.add(c.id);
-    if (topComp.length >= 140) break;
+    if (topComp.length >= 64) break;
   }
   const comparisons: ComputedComparison[] = topComp.map((c) => ({
     ...c,
@@ -213,43 +224,41 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
       gpa: s.specs?.gpa,
       testScore: s.specs?.testScore,
       scholarship: s.specs?.scholarship,
-      review: rev.length > 420 ? `${rev.slice(0, 417)}...` : rev,
+      review: rev.length > 200 ? `${rev.slice(0, 197)}...` : rev,
       verified: Boolean(s.verified),
       sourceLabel: s.subreddit || "archive",
       createdAt: s.createdAt,
     });
   };
 
-  // Pick diverse crossadmit highlights (interleaved KR + Global + SNU-Med + Regional + Scholarship + High-Offer)
+  // Pick compact, diverse featured records (~48 total) for fast <350KB SSR HTML
   const richSubs = subs.filter((s) => (s.review?.length || 0) >= 60);
   const krMulti = richSubs
     .filter((s) => (s.admittedUniversities?.length || 0) >= 2 && (findU(s.registeredSlug)?.region === "KR" || /[가-힣]/.test(s.registeredUniversity)))
-    .slice(0, 14);
+    .slice(0, 5);
   const glMulti = richSubs
     .filter((s) => (s.admittedUniversities?.length || 0) >= 2 && findU(s.registeredSlug)?.region !== "KR" && !/[가-힣]/.test(s.registeredUniversity) && Boolean(s.specs?.gpa || s.specs?.testScore || s.specs?.scholarship))
-    .slice(0, 14);
-  const snuMed = richSubs.filter((s) => s.id.startsWith("kr-snumed-")).slice(0, 12);
-  const regional = richSubs.filter((s) => Boolean(s.registeredSlug && REGIONAL_KR_SLUGS.has(s.registeredSlug))).slice(0, 10);
-  const multi4 = richSubs.filter((s) => (s.admittedUniversities?.length || 0) >= 4).slice(0, 10);
-  const scholar = richSubs.filter((s) => Boolean(s.specs?.scholarship)).slice(0, 10);
-  const withRej = richSubs.filter((s) => (s.rejectedUniversities?.length || 0) >= 1).slice(0, 10);
-  const latamSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "LATAM").slice(0, 8);
-  const meaSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "MEA").slice(0, 8);
-  const inSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "IN").slice(0, 8);
-  const asiaSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "ASIA").slice(0, 8);
-  const jpSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "JP").slice(0, 8);
-  const cnSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "CN").slice(0, 8);
-  const ukSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "UK").slice(0, 8);
-  const euSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "EU").slice(0, 8);
+    .slice(0, 5);
+  const snuMed = richSubs.filter((s) => s.id.startsWith("kr-snumed-")).slice(0, 4);
+  const regional = richSubs.filter((s) => Boolean(s.registeredSlug && REGIONAL_KR_SLUGS.has(s.registeredSlug))).slice(0, 4);
+  const multi4 = richSubs.filter((s) => (s.admittedUniversities?.length || 0) >= 4).slice(0, 4);
+  const scholar = richSubs.filter((s) => Boolean(s.specs?.scholarship)).slice(0, 4);
+  const withRej = richSubs.filter((s) => (s.rejectedUniversities?.length || 0) >= 1).slice(0, 4);
+  const latamSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "LATAM").slice(0, 3);
+  const meaSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "MEA").slice(0, 3);
+  const inSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "IN").slice(0, 3);
+  const asiaSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "ASIA").slice(0, 3);
+  const jpSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "JP").slice(0, 3);
+  const cnSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "CN").slice(0, 3);
+  const ukSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "UK").slice(0, 3);
+  const euSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "EU").slice(0, 3);
 
-  // Interleave buckets so index 0..15 is naturally diverse across themes & regions on SSR first paint!
   const buckets = [snuMed, glMulti, regional, multi4, krMulti, scholar, withRej];
-  for (let round = 0; round < 14; round++) {
+  for (let round = 0; round < 5; round++) {
     for (const b of buckets) {
       if (b[round]) pushSub(b[round]);
     }
   }
-  // Ensure every global region (LATAM, MEA, IN, ASIA, JP, CN, UK, EU) has instant records on region switch!
   for (const regBucket of [latamSubs, meaSubs, inSubs, asiaSubs, jpSubs, cnSubs, ukSubs, euSubs]) {
     for (const s of regBucket) pushSub(s);
   }
@@ -257,7 +266,7 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   // Also add high-spec rejection twists from all-admissions.json
   let twistAdded = 0;
   for (const a of adms) {
-    if (twistAdded >= 14) break;
+    if (twistAdded >= 4) break;
     if (seenIds.has(a.id)) continue;
     const hasRej = (a.rejectedSchools?.length || 0) >= 2 || a.status === "불합격";
     if (!hasRej || (a.review?.length || 0) < 95) continue;

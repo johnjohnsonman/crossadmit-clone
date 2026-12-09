@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import LanguageDropdown from "./LanguageDropdown";
+import VisitorCounterPill from "./VisitorCounterPill";
 import { pickLang, SITE_COPY } from "@/lib/siteTranslations";
 
 export default function Navbar() {
@@ -86,12 +87,15 @@ export default function Navbar() {
       {/* Streamlined Production Header */}
       <header className="bg-white/95 backdrop-blur border-b-2 border-[#18181B]">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0 group">
-            <span className="bg-[#18181B] text-[#FDE047] rounded-lg px-3 py-1.5 text-sm sm:text-base font-black tracking-tight">
-              CROSSADMIT
-            </span>
-          </Link>
+          {/* Brand Logo + Compact Live Visitor Counter */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <Link href="/" className="flex items-center gap-2 shrink-0 group">
+              <span className="bg-[#18181B] text-[#FDE047] rounded-lg px-3 py-1.5 text-sm sm:text-base font-black tracking-tight">
+                CROSSADMIT
+              </span>
+            </Link>
+            <VisitorCounterPill />
+          </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">

@@ -1,0 +1,132 @@
+import { getUniversities } from "@/lib/dataStore";
+import type {
+  AggregatedUniversityVideo,
+  VideoUniversitySummary,
+  VideoTopicKey,
+} from "@/components/UniversityVideosClient";
+
+export function classifyRichTopic(title: string, rawTag?: string): VideoTopicKey {
+  const t = `${rawTag || ""} ${title}`;
+  if (
+    /유학·장학금|scholarship|international|study abroad|study in korea|exchange|gks|topik|유학|장학|교환학생|韩国留学|韓国留学|외국인/i.test(
+      t
+    )
+  ) {
+    return "abroad";
+  }
+  if (/캠퍼스 투어|tour|campus|walk|캠퍼스|투어|탐방|구경|기숙사|도서관/i.test(t)) {
+    return "tour";
+  }
+  if (/합격·입시|admit|admission|apply|accept|합격|입학|입시|모집|전형|수시|정시|면접|논술|stats/i.test(t)) {
+    return "admissions";
+  }
+  if (/재학생 브이로그|vlog|day in|student life|week in|life at|재학생|브이로그|생활|일상|하루|학식|공부/i.test(t)) {
+    return "vlog";
+  }
+  if (/축제·동아리|festival|sport|club|music|concert|cheer|축제|동아리|응원|연고전|고연전|아카라카|입실렌티|스포츠|공연/i.test(t)) {
+    return "culture";
+  }
+  if (/lecture|professor|research|science|ai|tech|engineering|medicine|교수|강의|특강|연구|반도체|의대|학과|전공|실험/i.test(t)) {
+    return "academic";
+  }
+  if (/commencement|graduation|career|alumni|job|startup|졸업|취업|진로|동문|창업|선배/i.test(t)) {
+    return "career";
+  }
+  return "official";
+}
+
+export function parseNumericViews(v?: string): number {
+  if (!v) return 0;
+  const s = v.trim().toLowerCase();
+  const koMan = s.match(/([\d.]+)\s*만/);
+  if (koMan) return Math.round(parseFloat(koMan[1]) * 10_000);
+  const koCheon = s.match(/([\d.]+)\s*천/);
+  if (koCheon) return Math.round(parseFloat(koCheon[1]) * 1_000);
+  const m = s.match(/([\d.]+)\s*m/);
+  if (m) return Math.round(parseFloat(m[1]) * 1_000_000);
+  const k = s.match(/([\d.]+)\s*k/);
+  if (k) return Math.round(parseFloat(k[1]) * 1_000);
+  const plain = parseFloat(s.replace(/[^0-9.]/g, ""));
+  return Number.isFinite(plain) ? Math.round(plain) : 0;
+}
+
+let cachedCatalog: {
+  key: string;
+  videos: AggregatedUniversityVideo[];
+  uniSummaries: VideoUniversitySummary[];
+} | null = null;
+
+export function buildUniversityVideosCatalog() {
+  const unis = getUniversities();
+  const cacheKey = `${unis.length}`;
+  if (cachedCatalog && cachedCatalog.key === cacheKey) {
+    return cachedCatalog;
+  }
+
+  const videos: AggregatedUniversityVideo[] = [];
+  const uniSummaries: VideoUniversitySummary[] = [];
+
+  for (const u of unis) {
+    const valid = (u.youtube || []).filter((v) => Boolean(v.youtubeId));
+    if (valid.length === 0) continue;
+
+    uniSummaries.push({
+      slug: u.slug,
+      name: u.name,
+      shortName: u.shortName,
+      region: u.region,
+      country: u.country,
+      countryCode: u.countryCode,
+      city: u.city,
+      color: u.color,
+      logoUrl: u.logoUrl,
+      videoCount: valid.length,
+      yieldRate: u.yieldRate,
+    });
+
+    for (const v of valid) {
+      const topic = classifyRichTopic(v.title, v.tag);
+      videos.push({
+        id: v.id,
+        youtubeId: v.youtubeId!,
+        title: v.title,
+        channel: v.channel,
+        duration: v.duration || "YouTube",
+        views: v.views || "YouTube",
+        viewsNum: parseNumericViews(v.views),
+        topic,
+        univSlug: u.slug,
+      });
+    }
+  }
+
+  const uniRegionBySlug = new Map(uniSummaries.map((u) => [u.slug, u.region]));
+
+  uniSummaries.sort((a, b) => {
+    const krA = a.region === "KR" ? 1 : 0;
+    const krB = b.region === "KR" ? 1 : 0;
+    if (krB !== krA) return krB - krA;
+    return b.videoCount - a.videoCount || b.yieldRate - a.yieldRate;
+  });
+
+  const TOPIC_BOOST: Record<VideoTopicKey, number> = {
+    tour: 5,
+    admissions: 5,
+    vlog: 5,
+    abroad: 4,
+    culture: 4,
+    academic: 2,
+    career: 2,
+    official: 1,
+  };
+  videos.sort((a, b) => {
+    const krA = uniRegionBySlug.get(a.univSlug) === "KR" ? 15 : 0;
+    const krB = uniRegionBySlug.get(b.univSlug) === "KR" ? 15 : 0;
+    const scoreA = TOPIC_BOOST[a.topic] * 100 + Math.log10(Math.max(10, a.viewsNum)) * 20 + krA;
+    const scoreB = TOPIC_BOOST[b.topic] * 100 + Math.log10(Math.max(10, b.viewsNum)) * 20 + krB;
+    return scoreB - scoreA;
+  });
+
+  cachedCatalog = { key: cacheKey, videos, uniSummaries };
+  return cachedCatalog;
+}
