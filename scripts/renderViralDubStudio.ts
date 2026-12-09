@@ -21,7 +21,8 @@ const FPS = 24;
 
 interface DubMatchupSpec {
   id: string;
-  lang: "ja" | "ko" | "pt" | "es";
+  wave?: number;
+  lang: "ja" | "ko" | "pt" | "es" | "zh" | "en";
   voice: string;
   rate: string;
   fontStack: string;
@@ -311,6 +312,257 @@ const SPECS: DubMatchupSpec[] = [
         "UNAM vs Tec de Monterrey 🔥 El debate eterno de México llega a CrossAdmit:\n\n🔵 UNAM 50% vs 💠 Tec de Monterrey 50% (¡EMPATE TOTAL!)\n\n• UNAM: Gratuita, líder en ciencia e investigación, orgullo histórico de México\n• Tec de Monterrey: Becas de talento, emprendimiento y puente directo a empresas tech de EE.UU.\n\nSi tuvieras las dos cartas de admisión hoy, ¿cuál elegirías? ¡Desempata abajo! 👇\n\n🔗 Datos completos: crossadmit.com/vs/unam-vs-tec-monterrey?lang=es\n\n#UNAM #TecDeMonterrey #ITESM #Mexico #Universidad #Estudiantes #Becas #LATAM #CrossAdmit #reels",
     },
   },
+
+  // =========================================================================
+  // WAVE 2: INDIA (en-IN) · CHINA STUDY-IN-KR (zh-CN) · EUROPE (en-GB) · KOREA MED (ko-KR)
+  // =========================================================================
+
+  // 5. INDIA (Indian English Neural Voice Actor: en-IN-PrabhatNeural)
+  {
+    id: "iitb-vs-iitd-dub-en-in",
+    wave: 2,
+    lang: "en",
+    voice: "en-IN-PrabhatNeural",
+    rate: "+10%",
+    fontStack: "Segoe UI, Arial, sans-serif",
+    badgeTop: "🔥 JEE ADVANCED TOP 100 · CROSS-ADMIT",
+    left: {
+      slug: "iit-bombay",
+      name: "IIT Bombay",
+      short: "IITB",
+      color: "#1D4ED8",
+      logoFile: "public/logos/iit-bombay.png",
+      pct: 68,
+      perkTitle: "Powai Campus, Quant & CS Placements",
+      perkDetail: "AIR 1–60 magnet for CS, quant trading & Mumbai startups",
+    },
+    right: {
+      slug: "iit-delhi",
+      name: "IIT Delhi",
+      short: "IITD",
+      color: "#B91C1C",
+      logoFile: "public/logos/iit-delhi.png",
+      pct: 32,
+      perkTitle: "Unicorn Founder Hub & NCR Consulting",
+      perkDetail: "India's #1 startup unicorn network & Delhi policy access",
+    },
+    sampleLabel: "CrossAdmit Real Cross-Admit Data (n=136)",
+    hookTop: "IIT Bombay vs IIT Delhi",
+    hookBottom: "Cracked Top 100 JEE? 68% pick THIS!",
+    revealHeadline: "IIT Bombay 68% vs IIT Delhi 32% — Powai Wins!",
+    debateTitle: "Why JEE Top Rankers Split Here",
+    ctaQuestion: "IIT Bombay or IIT Delhi? Pick one!",
+    ctaSub: "Comment your dream IIT & branch! 👇",
+    siteUrl: "crossadmit.com/vs/iit-bombay-vs-iit-delhi",
+    narration: [
+      "IIT Bombay or IIT Delhi? If you crack Top 100 in JEE Advanced and get both offers, which campus do toppers actually pick?",
+      "Here is the real CrossAdmit data from 136 cross-admits: IIT Bombay wins 68 percent to 32 percent over IIT Delhi!",
+      "Bombay dominates CS, quant finance, and Mumbai's Powai tech culture. Meanwhile, IIT Delhi fights back as India's biggest unicorn startup factory with unbeatable consulting and UPSC pipelines.",
+      "So tell us honestly: IIT Bombay or IIT Delhi? Drop your branch and choice in the comments!",
+    ],
+    subtitles: [
+      "IIT Bombay vs IIT Delhi: which do JEE Top 100 actually pick? 🔥",
+      "CrossAdmit Result (n=136): IIT Bombay 68% vs IIT Delhi 32%!",
+      "Quant & CS Power (IITB) vs India's #1 Unicorn Hub (IITD)",
+      "IIT Bombay or IIT Delhi? Comment your pick! 👇",
+    ],
+    youtube: {
+      title: "IIT Bombay vs IIT Delhi — 68% of JEE Toppers Choose THIS Campus! Real Data #Shorts",
+      description:
+        "Cracked JEE Advanced and choosing between IIT Bombay and IIT Delhi? See where 136 real cross-admitted students actually enrolled on CrossAdmit (IITB 68% vs IITD 32%)!\n\n📊 Full Stats & Placements: https://www.crossadmit.com/vs/iit-bombay-vs-iit-delhi\n🇮🇳 India Top Universities: https://www.crossadmit.com/en?region=IN\n\n#IITBombay #IITDelhi #JEEAdvanced #IIT #Engineering #India #CrossAdmit #Shorts",
+      tags: ["IIT Bombay", "IIT Delhi", "JEE Advanced", "IIT", "JEE", "India", "CrossAdmit", "Shorts"],
+      pinnedComment: "IIT Bombay (68%) vs IIT Delhi (32%)! Which campus & branch would you pick? Comment below 👇 📊 Full stats: https://www.crossadmit.com/vs/iit-bombay-vs-iit-delhi",
+    },
+    instagram: {
+      caption:
+        "IIT Bombay vs IIT Delhi 🔥 Cracked JEE Advanced — which campus do toppers actually choose?\n\nReal CrossAdmit data (n=136):\n🔵 IIT Bombay 68% vs 🔴 IIT Delhi 32%\n\n• IIT Bombay: Powai campus, CS & Quant trading magnet, Mumbai ecosystem\n• IIT Delhi: India's #1 startup unicorn founder network, consulting & NCR hub\n\nIf you had both offers today, IITB or IITD? Comment below 👇\n\n🔗 Full breakdown: crossadmit.com/vs/iit-bombay-vs-iit-delhi\n\n#IITBombay #IITDelhi #JEEAdvanced #JEE #IIT #BTech #India #CrossAdmit #reels",
+    },
+  },
+
+  // 6. CHINA / STUDY IN KOREA (Mandarin Voice Actor: zh-CN-YunxiNeural)
+  {
+    id: "yonsei-vs-korea-studykr-zh",
+    wave: 2,
+    lang: "zh",
+    voice: "zh-CN-YunxiNeural",
+    rate: "+10%",
+    fontStack: "Microsoft YaHei, Malgun Gothic, Segoe UI, sans-serif",
+    badgeTop: "🔥 韩国留学SKY双录取 · CROSS-ADMIT",
+    left: {
+      slug: "yonsei",
+      name: "延世大学",
+      short: "延世大",
+      color: "#1D4ED8",
+      logoFile: "public/logos/yonsei.png",
+      pct: 55,
+      perkTitle: "新村繁华商圈 + 全英文UIC项目强",
+      perkDetail: "商科国际氛围浓厚，留学生生活最便利",
+    },
+    right: {
+      slug: "korea",
+      name: "高丽大学",
+      short: "高丽大",
+      color: "#991B1B",
+      logoFile: "public/logos/korea.jpg",
+      pct: 45,
+      perkTitle: "超强校友凝聚力 + 奖学金性价比高",
+      perkDetail: "法政商工实力均衡，安岩校园学费友好",
+    },
+    sampleLabel: "CrossAdmit 真实双录取数据 (n=224)",
+    hookTop: "延世大学 vs 高丽大学",
+    hookBottom: "韩国留学同时拿到两份Offer，选谁？",
+    revealHeadline: "延世 55% vs 高丽 45% — 超级焦灼！",
+    debateTitle: "留学生和学霸的真实决定因素",
+    ctaQuestion: "去韩国留学：延世大还是高丽大？",
+    ctaSub: "评论区投票说出你的理由！👇",
+    siteUrl: "crossadmit.com/vs/yonsei-vs-korea?lang=zh",
+    narration: [
+      "准备去韩国留学的同学注意！如果同时拿到延世大学和高丽大学的录取，大家到底选哪一所？",
+      "CrossAdmit 224份真实双录取结果揭晓：延世大学55%，高丽大学45%，延世以微弱优势领先！",
+      "选延世的同学看重首尔新村的繁华地段、UIC全英文课程和国际商业氛围。而选高丽的同学则盛赞高丽超强的校友凝聚力、奖学金支持和极高的留学性价比！",
+      "如果两份Offer都在你手上，你会选延世大学还是高丽大学？评论区投票告诉我！",
+    ],
+    subtitles: [
+      "韩国留学同时被延世和高丽录取，大家选哪所？🔥",
+      "真实数据(n=224)：延世大学 55% vs 高丽大学 45%！",
+      "新村英文项目(延世) vs 超强校友网与奖学金(高丽)",
+      "延世大还是高丽大？评论区投票！👇",
+    ],
+    youtube: {
+      title: "韩国留学 延世大学 vs 高丽大学 — 同时录取55%的人选了这所！真实双录取数据 #Shorts",
+      description:
+        "去韩国留学同时拿到延世大学（Yonsei）和高丽大学（Korea University）录取怎么办？\nCrossAdmit 224份真实双录取选择统计：延世大学 55% vs 高丽大学 45%！\n\n📊 详细双录取数据与TOPIK/奖学金对比: https://www.crossadmit.com/vs/yonsei-vs-korea?lang=zh\n🇰🇷 2027韩国留学252所大学全指南: https://www.crossadmit.com/study-in-korea?lang=zh\n\n#韩国留学 #延世大学 #高丽大学 #SKY #首尔留学 #CrossAdmit #Shorts",
+      tags: ["韩国留学", "延世大学", "高丽大学", "SKY", "首尔", "留学申请", "CrossAdmit", "Shorts"],
+      pinnedComment: "如果同时拿到延世大学(55%)和高丽大学(45%)的Offer，你会选哪一所？评论区投票！👇 📊 韩国留学全对比: https://www.crossadmit.com/study-in-korea?lang=zh",
+    },
+    instagram: {
+      caption:
+        "韩国留学终极难题 🔥 同时拿到延世大学和高丽大学Offer，你会选谁？\n\nCrossAdmit 224份真实双录取统计：\n🔵 延世大学 55% vs 🔴 高丽大学 45%\n\n• 延世大学：首尔新村黄金地段、UIC全英文项目、国际商科氛围拉满\n• 高丽大学：韩国最强校友凝聚力、奖学金友好、安岩校园高性价比\n\n你更pick延世大还是高丽大？评论区告诉我 👇\n\n🔗 韩国留学252校指南: crossadmit.com/study-in-korea?lang=zh\n\n#韩国留学 #延世大学 #高丽大学 #韩国大学 #留学申请 #GKS奖学金 #CrossAdmit #reels",
+    },
+  },
+
+  // 7. EUROPE (British English Neural Voice Actor: en-GB-RyanNeural)
+  {
+    id: "eth-vs-epfl-dub-en",
+    wave: 2,
+    lang: "en",
+    voice: "en-GB-RyanNeural",
+    rate: "+10%",
+    fontStack: "Segoe UI, Arial, sans-serif",
+    badgeTop: "🔥 EUROPE'S #1 STEM CLASH · CROSS-ADMIT",
+    left: {
+      slug: "eth-zurich",
+      name: "ETH Zurich",
+      short: "ETH",
+      color: "#18181B",
+      logoFile: "public/logos/eth-zurich.png",
+      pct: 75,
+      perkTitle: "Zurich Google/AI Hub & Global Prestige",
+      perkDetail: "Einstein's alma mater, ~CHF 1.5k/yr tuition & top labs",
+    },
+    right: {
+      slug: "epfl",
+      name: "EPFL Lausanne",
+      short: "EPFL",
+      color: "#DC2626",
+      logoFile: "public/logos/epfl.png",
+      pct: 25,
+      perkTitle: "Lake Geneva Campus & AI Robotics Elite",
+      perkDetail: "Ultra-modern labs, startup park & French-speaking vibe",
+    },
+    sampleLabel: "CrossAdmit Real Cross-Admit Data (n=119)",
+    hookTop: "ETH Zurich vs EPFL",
+    hookBottom: "Admitted to both Swiss giants? 75% pick THIS!",
+    revealHeadline: "ETH Zurich 75% vs EPFL 25% — Zurich Leads!",
+    debateTitle: "Why Europe's Top STEM Students Split",
+    ctaQuestion: "ETH Zurich or EPFL Lausanne?",
+    ctaSub: "Vote in the comments & tell us why! 👇",
+    siteUrl: "crossadmit.com/vs/eth-zurich-vs-epfl",
+    narration: [
+      "ETH Zurich or EPFL Lausanne? If you get admitted to both of Switzerland's legendary STEM powerhouses, which one do students actually choose?",
+      "CrossAdmit tracked 119 dual-admitted students: ETH Zurich takes 75 percent, while EPFL takes 25 percent!",
+      "ETH wins big on global name recognition, Google and DeepMind offices right in Zurich, and unbeatable public tuition ROI. EPFL counters with its stunning Lake Geneva campus, world-class robotics labs, and international startup culture.",
+      "Zurich prestige or Lake Geneva innovation? Drop ETH or EPFL in the comments!",
+    ],
+    subtitles: [
+      "ETH Zurich vs EPFL: which Swiss STEM giant wins? 🔥",
+      "CrossAdmit Result (n=119): ETH Zurich 75% vs EPFL 25%!",
+      "Zurich Big Tech & Prestige (ETH) vs Lake Geneva Robotics (EPFL)",
+      "ETH Zurich or EPFL? Vote in comments! 👇",
+    ],
+    youtube: {
+      title: "ETH Zurich vs EPFL — 75% of Cross-Admits Choose THIS Swiss Giant! #Shorts",
+      description:
+        "Admitted to both ETH Zurich and EPFL in Switzerland? See why 75% of cross-admitted STEM students choose ETH Zurich over EPFL (n=119) on CrossAdmit!\n\n📊 Full Stats & Reviews: https://www.crossadmit.com/vs/eth-zurich-vs-epfl\n🇪🇺 Europe University Rankings: https://www.crossadmit.com/en?region=EU\n\n#ETHZurich #EPFL #StudyInEurope #Switzerland #STEM #ComputerScience #CrossAdmit #Shorts",
+      tags: ["ETH Zurich", "EPFL", "Study in Europe", "Switzerland", "Engineering", "Computer Science", "CrossAdmit", "Shorts"],
+      pinnedComment: "ETH Zurich (75%) vs EPFL (25%)! Which Swiss powerhouse would you choose? Comment below 👇 📊 Full stats: https://www.crossadmit.com/vs/eth-zurich-vs-epfl",
+    },
+    instagram: {
+      caption:
+        "ETH Zurich vs EPFL 🔥 Europe's ultimate STEM clash — admitted to both, who wins?\n\nReal CrossAdmit data (n=119):\n⚫ ETH Zurich 75% vs 🔴 EPFL 25%\n\n• ETH Zurich: Global top-10 prestige, Google/AI research hub in Zurich, ~CHF 1,500/yr tuition\n• EPFL: Lake Geneva campus, elite AI & robotics labs, vibrant startup ecosystem\n\nWould you choose ETH or EPFL? Comment below 👇\n\n🔗 Full comparison: crossadmit.com/vs/eth-zurich-vs-epfl\n\n#ETHZurich #EPFL #StudyInEurope #Switzerland #Engineering #AI #CrossAdmit #reels",
+    },
+  },
+
+  // 8. KOREA MEGA DEBATE (Korean Neural Voice Actor: ko-KR-InJoonNeural)
+  {
+    id: "med-vs-snu-dub-ko",
+    wave: 2,
+    lang: "ko",
+    voice: "ko-KR-InJoonNeural",
+    rate: "+10%",
+    fontStack: "Malgun Gothic, Segoe UI, sans-serif",
+    badgeTop: "🔥 대한민국 입시 최대 난제 · CROSS-ADMIT",
+    left: {
+      slug: "med",
+      name: "전국 의대 (의예과)",
+      short: "의대",
+      color: "#059669",
+      pct: 70,
+      perkTitle: "평생 전문직 면허 + 압도적 진로 안정성",
+      perkDetail: "인서울·메이저 의대는 81% 이상 의대 선택!",
+    },
+    right: {
+      slug: "snu",
+      name: "서울대학교",
+      short: "서울대",
+      color: "#0F3D91",
+      logoFile: "public/logos/snu.png",
+      pct: 30,
+      perkTitle: "AI·컴공·창업 + 대한민국 최고 학벌 네트워크",
+      perkDetail: "지방 의대 vs 서울대 컴공·전기정보는 초접전!",
+    },
+    sampleLabel: "CrossAdmit 실제 동시합격 실측 (n=202)",
+    hookTop: "전국 의대 vs 서울대",
+    hookBottom: "둘 다 붙으면 10명 중 7명은 여기 간다!",
+    revealHeadline: "의대 70% vs 서울대 30% — 하지만 반전은?!",
+    debateTitle: "202명 동시합격자의 솔직한 선택 이유",
+    ctaQuestion: "지방 의대 vs 서울대 컴공, 당신의 선택은?",
+    ctaSub: "댓글로 솔직한 본심 투표해 주세요! 👇",
+    siteUrl: "crossadmit.com/vs/med-vs-snu",
+    narration: [
+      "대한민국 이과 최상위권 영원한 난제! 전국 의대와 서울대, 둘 다 합격하면 실제로 어디를 갈까요?",
+      "크로스어드밋 202명 실측 동시합격 결과를 공개합니다! 전국 의대 70퍼센트, 서울대학교 30퍼센트로 의대의 압승입니다!",
+      "하지만 세부 데이터를 보면 반전이 있습니다. 메이저 의대는 81퍼센트가 의대를 고르지만, 지방 의대 대 서울대 컴공·전기정보 대결에서는 서울대를 선택하는 AI·창업 지망생도 40퍼센트에 육박합니다!",
+      "평생 면허 의대냐, 서울대 컴공이냐! 여러분이라면 어디에 등록하시겠어요? 댓글로 투표해 주세요!",
+    ],
+    subtitles: [
+      "전국 의대 vs 서울대, 둘 다 붙으면 실제로 어디 갈까? 🔥",
+      "실측 결과(n=202): 전국 의대 70% vs 서울대 30%!",
+      "메이저 의대는 81% 의대 vs 지방의대·서울대 컴공은 6:4 접전!",
+      "의대 vs 서울대 컴공, 당신의 선택은? 댓글 투표! 👇",
+    ],
+    youtube: {
+      title: "의대 vs 서울대 — 둘 다 붙은 202명 중 70%가 선택한 곳은?! 실측 데이터 공개 #Shorts",
+      description:
+        "전국 의예과(의대) vs 서울대학교 공대·자연대! 둘 다 합격한 최상위권 수험생 202명은 실제로 어디에 최종 등록했을까요?\nCrossAdmit 실측 동시합격 통계(의대 70.3% vs 서울대 29.7%)와 메이저 의대·지방 의대 세부 데이터를 확인하세요!\n\n📊 실시간 202명 동시합격 통계 & 스펙 로우데이터: https://www.crossadmit.com/vs/med-vs-snu\n✍️ 내 합격 기록 남기기: https://www.crossadmit.com/crossadmit/register\n\n#의대 #서울대 #의예과 #수능 #입시 #대입 #복수합격 #CrossAdmit #Shorts",
+      tags: ["의대", "서울대", "의예과", "서울대학교", "의대 vs 서울대", "입시", "수능", "복수합격", "CrossAdmit", "Shorts"],
+      pinnedComment: "지방 의대 vs 서울대 컴퓨터공학부! 둘 다 합격한다면 여러분의 선택은? 댓글로 투표해 주세요 👇 📊 202명 실측 데이터: https://www.crossadmit.com/vs/med-vs-snu",
+    },
+    instagram: {
+      caption:
+        "대한민국 입시 최대 난제 🔥 전국 의대 vs 서울대, 둘 다 붙으면 실제로 어디 갈까?\n\nCrossAdmit 202명 실측 동시합격 결과:\n🟢 전국 의대 70.3% vs 🔵 서울대학교 29.7%\n\n• 의대 선택 이유: 평생 전문직 면허, 압도적 진로 안정성 (메이저 의대는 81%+ 의대 선택)\n• 서울대 선택 이유: AI·컴공·창업 적성, 서울 캠퍼스 & 대한민국 최고 동문 네트워크\n\n지방 의대 vs 서울대 컴공, 당신의 선택은? 댓글로 투표해 주세요 👇\n\n🔗 202명 상세 스펙 & 후기: crossadmit.com/vs/med-vs-snu\n\n#의대 #서울대 #의예과 #서울대컴공 #대입 #수능 #수시 #정시 #고3 #CrossAdmit #릴스",
+    },
+  },
 ];
 
 function escXml(s: string): string {
@@ -446,7 +698,8 @@ function buildFrameSvg(
   const progressPct = clamp(tSec / tEnd) * 100;
 
   // Subtitle pill synced to current voiceover act
-  const subLines = wrapText(spec.subtitles[actIdx], spec.lang === "ja" || spec.lang === "ko" ? 21 : 32);
+  const isCjk = spec.lang === "ja" || spec.lang === "ko" || spec.lang === "zh";
+  const subLines = wrapText(spec.subtitles[actIdx], isCjk ? 21 : 32);
   const subBoxH = 44 + subLines.length * 46;
   const subY = 1670 - subBoxH / 2;
   const subSvg = `
@@ -478,7 +731,7 @@ function buildFrameSvg(
   if (actIdx === 0) {
     // ACT 1: SHOCK DUOTONE SPLIT HOOK
     const s = easeOutBack(clamp((tSec - t0) / 0.55));
-    const hookLines = wrapText(spec.hookBottom, spec.lang === "ja" || spec.lang === "ko" ? 15 : 22);
+    const hookLines = wrapText(spec.hookBottom, isCjk ? 15 : 22);
     bodySvg = `
       <!-- Left & Right Split Cards -->
       <rect x="64" y="210" width="460" height="560" rx="36" fill="${spec.left.color}" stroke="#FFFFFF" stroke-width="5"/>
@@ -523,7 +776,7 @@ function buildFrameSvg(
     const leftWins = spec.left.pct > spec.right.pct;
     const rightWins = spec.right.pct > spec.left.pct;
     const showCrown = tSec - t1 > 1.35;
-    const headlineLines = wrapText(spec.revealHeadline, spec.lang === "ja" || spec.lang === "ko" ? 18 : 26);
+    const headlineLines = wrapText(spec.revealHeadline, isCjk ? 18 : 26);
     const sampleEstW = Array.from(spec.sampleLabel).reduce((acc, ch) => acc + (/[^\x00-\x7F]/.test(ch) ? 25 : 15), 0);
     const samplePillW = Math.min(860, Math.max(480, Math.round(sampleEstW + 64)));
 
@@ -578,8 +831,8 @@ function buildFrameSvg(
     // ACT 3: SPICY 2-SIDE REAL DEBATE CARDS
     const p1 = easeOutCubic(clamp((tSec - t2) / 0.5));
     const p2 = easeOutCubic(clamp((tSec - t2 - actDur * 0.42) / 0.5));
-    const lDet = wrapText(spec.left.perkDetail, spec.lang === "ja" || spec.lang === "ko" ? 18 : 30);
-    const rDet = wrapText(spec.right.perkDetail, spec.lang === "ja" || spec.lang === "ko" ? 18 : 30);
+    const lDet = wrapText(spec.left.perkDetail, isCjk ? 18 : 30);
+    const rDet = wrapText(spec.right.perkDetail, isCjk ? 18 : 30);
 
     bodySvg = `
       <text x="540" y="252" text-anchor="middle" font-family="${f}" font-size="50" font-weight="900" fill="#FFFFFF">${escXml(spec.debateTitle)}</text>
@@ -809,7 +1062,10 @@ async function renderSpec(spec: DubMatchupSpec) {
 
 async function main() {
   const only = process.argv.find((a) => a.startsWith("--id="))?.split("=")[1];
-  const targets = only ? SPECS.filter((s) => s.id === only) : SPECS;
+  const waveArg = process.argv.find((a) => a.startsWith("--wave="))?.split("=")[1];
+  let targets = SPECS;
+  if (only) targets = SPECS.filter((s) => s.id === only);
+  else if (waveArg) targets = SPECS.filter((s) => (s.wave || 1) === Number(waveArg));
   for (const s of targets) {
     await renderSpec(s);
   }
