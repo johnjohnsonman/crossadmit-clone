@@ -88,13 +88,10 @@ const CITY_HOTSPOTS: Array<{
   { id: "beijing", labelKo: "🇨🇳 베이징", labelEn: "🇨🇳 Beijing", center: [116.32, 39.99], zoom: 11.2 },
 ];
 
-const GLYPHS_URL = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
-
 function buildBasemapStyle(styleKey: MapStyleKey): maplibregl.StyleSpecification {
   if (styleKey === "satellite") {
     return {
       version: 8,
-      glyphs: GLYPHS_URL,
       sources: {
         esriSat: {
           type: "raster",
@@ -125,7 +122,6 @@ function buildBasemapStyle(styleKey: MapStyleKey): maplibregl.StyleSpecification
   if (styleKey === "dark") {
     return {
       version: 8,
-      glyphs: GLYPHS_URL,
       sources: {
         esriDark: {
           type: "raster",
@@ -156,7 +152,6 @@ function buildBasemapStyle(styleKey: MapStyleKey): maplibregl.StyleSpecification
   // Default: Esri World Street Map (100% free, zero API key watermark, colorful & crisp globally)
   return {
     version: 8,
-    glyphs: GLYPHS_URL,
     sources: {
       esriStreet: {
         type: "raster",
@@ -172,32 +167,69 @@ function buildBasemapStyle(styleKey: MapStyleKey): maplibregl.StyleSpecification
   };
 }
 
-function toAsciiLabel(u: MapUniversity): string {
-  // OpenFreeMap Noto Sans Bold covers Latin/ASCII cleanly without missing-glyph tofu
-  const raw = /^[\x20-\x7E]+$/.test(u.shortName) ? u.shortName : u.name.en || u.slug.toUpperCase();
-  return raw.length > 22 ? `${raw.slice(0, 20)}…` : raw;
+interface MapCluster {
+  id: string;
+  lng: number;
+  lat: number;
+  items: MapUniversity[];
+  topUni: MapUniversity;
 }
 
-function buildGeoJson(list: MapUniversity[]): GeoJSON.FeatureCollection<GeoJSON.Point> {
-  return {
-    type: "FeatureCollection",
-    features: list
-      .filter((u) => Number.isFinite(u.lat) && Number.isFinite(u.lng))
-      .map((u) => ({
-        type: "Feature",
-        geometry: {
-          type: "Point",
-          coordinates: [u.lng, u.lat],
-        },
-        properties: {
-          slug: u.slug,
-          label: toAsciiLabel(u),
-          color: u.color || "#18181B",
-          yieldRate: u.yieldRate,
-          isTop: u.yieldRate >= 72 ? 1 : 0,
-        },
-      })),
-  };
+/**
+ * Ultra-fast, zero-worker pixel-space grid clustering.
+ * Always renders 15-45 crisp non-overlapping bubbles/logo-pins on screen
+ * regardless of zoom, browser, or WebGL worker restrictions!
+ */
+function clusterInViewport(
+  map: maplibregl.Map,
+  list: MapUniversity[],
+  cellPx: number
+): MapCluster[] {
+  const container = map.getContainer();
+  const w = container.clientWidth || 900;
+  const h = container.clientHeight || 600;
+  const pad = 60;
+
+  const buckets = new Map<string, MapUniversity[]>();
+  for (const u of list) {
+    if (!Number.isFinite(u.lat) || !Number.isFinite(u.lng)) continue;
+    const pt = map.project([u.lng, u.lat]);
+    if (pt.x < -pad || pt.x > w + pad || pt.y < -pad || pt.y > h + pad) continue;
+    const gx = Math.floor(pt.x / cellPx);
+    const gy = Math.floor(pt.y / cellPx);
+    const key = `${gx}:${gy}`;
+    const arr = buckets.get(key);
+    if (arr) arr.push(u);
+    else buckets.set(key, [u]);
+  }
+
+  const clusters: MapCluster[] = [];
+  for (const [key, items] of buckets.entries()) {
+    let sumLat = 0;
+    let sumLng = 0;
+    let topUni = items[0];
+    for (const u of items) {
+      sumLat += u.lat;
+      sumLng += u.lng;
+      if (u.yieldRate > topUni.yieldRate) topUni = u;
+    }
+    clusters.push({
+      id: key,
+      lat: sumLat / items.length,
+      lng: sumLng / items.length,
+      items,
+      topUni,
+    });
+  }
+  return clusters;
+}
+
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 export type { MapUniversity };
@@ -211,8 +243,8 @@ export default function WorldUniversityMap({
   const isKo = lang === "ko";
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
+  const clusterMarkersRef = useRef<maplibregl.Marker[]>([]);
   const selectedMarkerRef = useRef<maplibregl.Marker | null>(null);
-  const hoverPopupRef = useRef<maplibregl.Popup | null>(null);
   const uniBySlugRef = useRef<Record<string, MapUniversity>>(
     (() => {
       const m: Record<string, MapUniversity> = {};
@@ -320,119 +352,102 @@ export default function WorldUniversityMap({
     setListLimit(80);
   }, [region, search, onlyStudyKorea, onlyGks, onlyMedical, sortBy]);
 
-  // Attach GeoJSON clustered source + layers to MapLibre instance
-  const attachUniversityLayers = useCallback((map: maplibregl.Map, styleKey: MapStyleKey) => {
-    const data = buildGeoJson(filteredRef.current);
+  // Render crisp non-overlapping cluster bubbles (world/continent) & logo pins (city/campus)
+  const renderViewportMarkers = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
 
-    if (map.getSource("universities")) {
-      (map.getSource("universities") as maplibregl.GeoJSONSource).setData(data);
-      return;
+    clusterMarkersRef.current.forEach((m) => m.remove());
+    clusterMarkersRef.current = [];
+
+    const zoom = map.getZoom();
+    const cellPx = zoom < 3.5 ? 74 : zoom < 6.5 ? 68 : zoom < 10 ? 58 : 42;
+    const clusters = clusterInViewport(map, filteredRef.current, cellPx);
+    const activeLang = langRef.current;
+
+    for (const cl of clusters) {
+      const count = cl.items.length;
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "cursor-pointer transition-transform hover:scale-110";
+
+      if (count > 1) {
+        const isLarge = count >= 50;
+        const isMed = count >= 10 && count < 50;
+        const size = isLarge ? 46 : isMed ? 38 : 32;
+        const bg = isLarge ? "#18181B" : isMed ? "#FDE047" : "#A3E635";
+        const fg = isLarge ? "#FDE047" : "#111111";
+        const ring = isLarge ? "#FDE047" : "#18181B";
+        const topName = escapeHtml(pickText(cl.topUni.name, activeLang));
+
+        el.title = `${count}개 대학 (${topName} 외) — 클릭하여 확대`;
+        el.style.cssText = `
+          width:${size}px;
+          height:${size}px;
+          border-radius:9999px;
+          background:${bg};
+          color:${fg};
+          border:3px solid ${ring};
+          box-shadow:0 4px 12px rgba(0,0,0,0.32);
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          font-size:${isLarge ? 14 : 12}px;
+          font-weight:900;
+          letter-spacing:-0.02em;
+          z-index:${isLarge ? 25 : isMed ? 20 : 15};
+        `;
+        el.textContent = String(count);
+        el.onclick = () => {
+          map.flyTo({
+            center: [cl.lng, cl.lat],
+            zoom: Math.min(13.5, map.getZoom() + (isLarge ? 2.6 : 2.3)),
+            duration: 650,
+          });
+        };
+      } else {
+        const u = cl.topUni;
+        const label = escapeHtml(
+          activeLang === "ko"
+            ? u.name.ko.replace(/대학교$/, "대").slice(0, 12)
+            : u.shortName.slice(0, 14)
+        );
+        const logoBadge = u.logoUrl
+          ? `<img src="${escapeHtml(u.logoUrl)}" alt="" style="width:18px;height:18px;border-radius:9999px;object-fit:contain;background:#fff;flex-shrink:0;" />`
+          : `<span style="width:10px;height:10px;border-radius:9999px;background:${escapeHtml(u.color)};border:1.5px solid #111;display:inline-block;flex-shrink:0;"></span>`;
+
+        el.title = `${pickText(u.name, activeLang)} (${u.yieldRate}%)`;
+        el.style.cssText = `
+          display:inline-flex;
+          align-items:center;
+          gap:5px;
+          padding:4px 8px 4px 5px;
+          border-radius:9999px;
+          background:#FFFFFF;
+          color:#111111;
+          border:2px solid #18181B;
+          box-shadow:0 3px 10px rgba(0,0,0,0.24);
+          font-size:11px;
+          font-weight:900;
+          white-space:nowrap;
+          z-index:18;
+        `;
+        el.innerHTML = `${logoBadge}<span>${label}</span>`;
+        el.onclick = () => {
+          setSelected(u);
+          map.flyTo({
+            center: [u.lng, u.lat],
+            zoom: Math.max(map.getZoom(), 10.5),
+            duration: 650,
+          });
+        };
+      }
+
+      const marker = new maplibregl.Marker({ element: el, anchor: "center" })
+        .setLngLat([cl.lng, cl.lat])
+        .addTo(map);
+      clusterMarkersRef.current.push(marker);
     }
-
-    map.addSource("universities", {
-      type: "geojson",
-      data,
-      cluster: true,
-      clusterMaxZoom: 10,
-      clusterRadius: 46,
-    });
-
-    const isDarkBg = styleKey === "dark" || styleKey === "satellite";
-
-    // 1. Cluster Bubble Circles
-    map.addLayer({
-      id: "clusters",
-      type: "circle",
-      source: "universities",
-      filter: ["has", "point_count"],
-      paint: {
-        "circle-color": [
-          "step",
-          ["get", "point_count"],
-          "#A3E635",
-          10,
-          "#FDE047",
-          45,
-          "#18181B",
-        ],
-        "circle-radius": [
-          "step",
-          ["get", "point_count"],
-          17,
-          10,
-          23,
-          45,
-          29,
-        ],
-        "circle-stroke-width": 3,
-        "circle-stroke-color": [
-          "step",
-          ["get", "point_count"],
-          "#18181B",
-          45,
-          "#FDE047",
-        ],
-      },
-    });
-
-    // 2. Cluster Count Numbers
-    map.addLayer({
-      id: "cluster-count",
-      type: "symbol",
-      source: "universities",
-      filter: ["has", "point_count"],
-      layout: {
-        "text-field": ["get", "point_count_abbreviated"],
-        "text-font": ["Noto Sans Bold"],
-        "text-size": ["step", ["get", "point_count"], 12, 10, 13, 45, 14],
-        "text-allow-overlap": true,
-      },
-      paint: {
-        "text-color": [
-          "step",
-          ["get", "point_count"],
-          "#111111",
-          45,
-          "#FDE047",
-        ],
-      },
-    });
-
-    // 3. Individual Unclustered University Pins
-    map.addLayer({
-      id: "unclustered-point",
-      type: "circle",
-      source: "universities",
-      filter: ["!", ["has", "point_count"]],
-      paint: {
-        "circle-color": ["get", "color"],
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 2, 5.5, 6, 7.5, 11, 10],
-        "circle-stroke-width": 2.5,
-        "circle-stroke-color": "#FFFFFF",
-      },
-    });
-
-    // 4. Clean Non-Overlapping University Labels (auto collision avoidance!)
-    map.addLayer({
-      id: "unclustered-label",
-      type: "symbol",
-      source: "universities",
-      filter: ["!", ["has", "point_count"]],
-      minzoom: 4.5,
-      layout: {
-        "text-field": ["get", "label"],
-        "text-font": ["Noto Sans Bold"],
-        "text-size": ["interpolate", ["linear"], ["zoom"], 4.5, 10.5, 9, 12.5],
-        "text-offset": [0, 1.35],
-        "text-anchor": "top",
-        "text-optional": true,
-      },
-      paint: {
-        "text-color": isDarkBg ? "#FFFFFF" : "#111111",
-        "text-halo-color": isDarkBg ? "#111111" : "#FFFFFF",
-        "text-halo-width": 2,
-      },
-    });
   }, []);
 
   // Initialize MapLibre GL map once
@@ -453,119 +468,31 @@ export default function WorldUniversityMap({
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
     map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
 
-    const hoverPopup = new maplibregl.Popup({
-      closeButton: false,
-      closeOnClick: false,
-      offset: 14,
-      className: "ca-map-tooltip",
-    });
-    hoverPopupRef.current = hoverPopup;
-
-    const ensureLayers = () => {
-      attachUniversityLayers(map, mapStyleRef.current);
-    };
-
-    map.on("load", ensureLayers);
-    map.on("style.load", ensureLayers);
-    if (map.isStyleLoaded()) {
-      ensureLayers();
-    }
-
-    // Click cluster -> smoothly zoom in to expand cluster
-    map.on("click", "clusters", async (e) => {
-      const features = map.queryRenderedFeatures(e.point, { layers: ["clusters"] });
-      const feat = features[0];
-      if (!feat || feat.geometry.type !== "Point") return;
-      const clusterId = feat.properties?.cluster_id;
-      const source = map.getSource("universities") as maplibregl.GeoJSONSource | undefined;
-      if (!source || clusterId == null) return;
-      try {
-        const zoom = await source.getClusterExpansionZoom(clusterId);
-        map.easeTo({
-          center: feat.geometry.coordinates as [number, number],
-          zoom: Math.min(14, (zoom || map.getZoom() + 2) + 0.6),
-          duration: 650,
-        });
-      } catch {
-        map.easeTo({
-          center: feat.geometry.coordinates as [number, number],
-          zoom: Math.min(14, map.getZoom() + 2.2),
-          duration: 600,
-        });
-      }
-    });
-
-    // Click individual university point -> open rich preview card & center
-    map.on("click", "unclustered-point", (e) => {
-      const feat = e.features?.[0];
-      const slug = feat?.properties?.slug;
-      if (!slug) return;
-      const uni = uniBySlugRef.current[slug];
-      if (uni) {
-        setSelected(uni);
-        map.flyTo({
-          center: [uni.lng, uni.lat],
-          zoom: Math.max(map.getZoom(), 9.2),
-          duration: 650,
-        });
-      }
-    });
-
-    // Hover feedback on clusters & university points
-    map.on("mouseenter", "clusters", () => {
-      map.getCanvas().style.cursor = "pointer";
-    });
-    map.on("mouseleave", "clusters", () => {
-      map.getCanvas().style.cursor = "";
-    });
-
-    map.on("mouseenter", "unclustered-point", (e) => {
-      map.getCanvas().style.cursor = "pointer";
-      const feat = e.features?.[0];
-      const slug = feat?.properties?.slug;
-      if (!slug || !feat || feat.geometry.type !== "Point") return;
-      const uni = uniBySlugRef.current[slug];
-      if (!uni) return;
-      const displayName = pickText(uni.name, langRef.current);
-      hoverPopup
-        .setLngLat(feat.geometry.coordinates as [number, number])
-        .setHTML(
-          `<div style="font-family:inherit;padding:2px 4px;line-height:1.3;">
-            <div style="font-weight:900;font-size:12px;color:#111;">${displayName}</div>
-            <div style="font-weight:700;font-size:11px;color:#52525B;">${uni.city}, ${uni.country} · <span style="color:#047857;">${uni.yieldRate}%</span></div>
-          </div>`
-        )
-        .addTo(map);
-    });
-    map.on("mouseleave", "unclustered-point", () => {
-      map.getCanvas().style.cursor = "";
-      hoverPopup.remove();
-    });
-
     mapRef.current = map;
+
+    const sync = () => renderViewportMarkers();
+    map.on("load", sync);
+    map.on("moveend", sync);
+    map.on("zoomend", sync);
+    // Initial render immediately so clusters appear right away on first paint!
+    sync();
+
     return () => {
+      clusterMarkersRef.current.forEach((m) => m.remove());
+      clusterMarkersRef.current = [];
       selectedMarkerRef.current?.remove();
       selectedMarkerRef.current = null;
-      hoverPopup.remove();
       map.remove();
       mapRef.current = null;
     };
-  }, [attachUniversityLayers]);
+  }, [renderViewportMarkers]);
 
-  // Update GeoJSON data whenever filtered list changes (instant GPU update!)
+  // Re-cluster immediately whenever filtered list or language changes
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-    const data = buildGeoJson(filtered);
-    const src = map.getSource("universities") as maplibregl.GeoJSONSource | undefined;
-    if (src) {
-      src.setData(data);
-    } else if (map.isStyleLoaded()) {
-      attachUniversityLayers(map, mapStyle);
-    }
-  }, [filtered, attachUniversityLayers, mapStyle]);
+    renderViewportMarkers();
+  }, [filtered, lang, renderViewportMarkers]);
 
-  // Switch basemap style cleanly while preserving layers & camera
+  // Switch basemap style cleanly while preserving camera & markers
   const handleStyleChange = (nextStyle: MapStyleKey) => {
     mapStyleRef.current = nextStyle;
     setMapStyle(nextStyle);
@@ -573,7 +500,7 @@ export default function WorldUniversityMap({
     if (!map) return;
     map.setStyle(buildBasemapStyle(nextStyle));
     map.once("style.load", () => {
-      attachUniversityLayers(map, nextStyle);
+      renderViewportMarkers();
     });
   };
 
