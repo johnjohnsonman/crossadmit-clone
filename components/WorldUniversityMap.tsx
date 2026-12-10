@@ -224,6 +224,7 @@ export default function WorldUniversityMap({
   );
   const filteredRef = useRef<MapUniversity[]>(initialUniversities || []);
   const langRef = useRef(lang);
+  const mapStyleRef = useRef<MapStyleKey>("voyager");
 
   const [universities, setUniversities] = useState<MapUniversity[]>(initialUniversities || []);
   const [region, setRegion] = useState<string>("ALL");
@@ -460,9 +461,15 @@ export default function WorldUniversityMap({
     });
     hoverPopupRef.current = hoverPopup;
 
-    map.on("style.load", () => {
-      attachUniversityLayers(map, "voyager");
-    });
+    const ensureLayers = () => {
+      attachUniversityLayers(map, mapStyleRef.current);
+    };
+
+    map.on("load", ensureLayers);
+    map.on("style.load", ensureLayers);
+    if (map.isStyleLoaded()) {
+      ensureLayers();
+    }
 
     // Click cluster -> smoothly zoom in to expand cluster
     map.on("click", "clusters", async (e) => {
@@ -560,6 +567,7 @@ export default function WorldUniversityMap({
 
   // Switch basemap style cleanly while preserving layers & camera
   const handleStyleChange = (nextStyle: MapStyleKey) => {
+    mapStyleRef.current = nextStyle;
     setMapStyle(nextStyle);
     const map = mapRef.current;
     if (!map) return;
