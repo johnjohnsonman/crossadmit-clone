@@ -175,13 +175,6 @@ export default function VerifyUniversityPage() {
                 <span>{verifiedUniversity.shortName} 라운지 이동</span>
               </Link>
             )}
-            <Link
-              href="/card"
-              className="nb-btn bg-white p-3.5 text-xs font-black flex items-center justify-center gap-1.5"
-            >
-              <CreditCard className="w-4 h-4" />
-              <span>입시 기록 카드 발급</span>
-            </Link>
           </div>
         </section>
       ) : (

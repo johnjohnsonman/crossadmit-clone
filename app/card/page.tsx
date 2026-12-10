@@ -1,5 +1,5 @@
-import RecordCardStudio from "@/components/RecordCardStudio";
+import { redirect } from "next/navigation";
 
-export default function CardIndexPage() {
-  return <RecordCardStudio />;
+export default function CardPage() {
+  redirect("/raw");
 }

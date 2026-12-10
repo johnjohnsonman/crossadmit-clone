@@ -5,12 +5,13 @@ import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   ExternalLink,
   MapPin,
   Play,
   ThumbsUp,
   MessageSquare,
-  Bell,
   Camera,
   Database,
   Home,
@@ -19,15 +20,18 @@ import {
   FilePlus2,
   BarChart3,
   Target,
+  PlaySquare,
+  Globe2,
+  Maximize2,
 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
 import { pickText, formatUniversityName } from "@/lib/i18n";
 import UniversityEmblem from "@/components/UniversityEmblem";
 import SchoolRawDbPanel from "@/components/SchoolRawDbPanel";
-import type { UniversityProfile, AdmissionRecord, UniversityVideo } from "@/lib/types";
+import type { UniversityProfile, AdmissionRecord, UniversityVideo, UniversityPhoto } from "@/lib/types";
 import type { ComputedComparison } from "@/lib/dataStore";
 
-type TabKey = "free" | "db" | "notices" | "media" | "life" | "career";
+type TabKey = "free" | "gallery" | "db" | "youtube" | "life" | "career";
 
 export interface UniversityLoungeClientProps {
   slug?: string;
@@ -49,11 +53,22 @@ function UniversityLoungeDetailInner({
   const slug = propSlug || String(params.slug || "snu");
   const { lang, t } = useApp();
 
-  const initialTabParam = searchParams.get("tab") as TabKey | null;
-  const validTabs: TabKey[] = ["free", "db", "notices", "media", "life", "career"];
-  const [activeTab, setActiveTab] = useState<TabKey>(
-    initialTabParam && validTabs.includes(initialTabParam) ? initialTabParam : "free"
-  );
+  const initialTabParam = searchParams.get("tab");
+  const resolveInitialTab = (): TabKey => {
+    if (initialTabParam === "media" || initialTabParam === "gallery") return "gallery";
+    if (initialTabParam === "notices") return "free";
+    if (
+      initialTabParam === "free" ||
+      initialTabParam === "db" ||
+      initialTabParam === "youtube" ||
+      initialTabParam === "life" ||
+      initialTabParam === "career"
+    ) {
+      return initialTabParam;
+    }
+    return "free";
+  };
+  const [activeTab, setActiveTab] = useState<TabKey>(resolveInitialTab);
 
   const [university, setUniversity] = useState<UniversityProfile | null>(initialUniversity);
   const [comparisons, setComparisons] = useState<ComputedComparison[]>(initialComparisons);
@@ -61,15 +76,21 @@ function UniversityLoungeDetailInner({
   const [schoolRawCount, setSchoolRawCount] = useState<number | null>(initialRawCount);
   const [loading, setLoading] = useState(!initialUniversity);
 
-  // DC-style zero-login guest identity (persisted in localStorage)
-  const [guestNick, setGuestNick] = useState("ㅇㅇ");
+  // Zero-login guest identity (persisted in localStorage)
+  const isEnUI = lang !== "ko";
+  const [guestNick, setGuestNick] = useState("");
   const [guestPass, setGuestPass] = useState("");
   const [showWriteForm, setShowWriteForm] = useState(false);
-  const [freeFilter, setFreeFilter] = useState<string>("ALL");
+  const [freeFilter, setFreeFilter] = useState<string>(
+    initialTabParam === "notices" ? "NOTICE" : "ALL"
+  );
   const [expandedPostId, setExpandedPostId] = useState<string | null>(null);
   const [expandedNoticeId, setExpandedNoticeId] = useState<string | null>(null);
   const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
   const [boardNotice, setBoardNotice] = useState<string | null>(null);
+
+  // Lightbox Gallery Viewer state
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   // Form states
   const [newPostTitle, setNewPostTitle] = useState("");
@@ -178,11 +199,54 @@ function UniversityLoungeDetailInner({
     }
   };
 
+  // Build unified deduplicated real-photo gallery list (safe before conditional returns)
+  const galleryPhotos: UniversityPhoto[] = (() => {
+    if (!university) return [];
+    const list: UniversityPhoto[] = [];
+    const seen = new Set<string>();
+    for (const g of university.gallery || []) {
+      if (g.imageUrl) {
+        if (seen.has(g.imageUrl)) continue;
+        seen.add(g.imageUrl);
+      }
+      list.push(g);
+    }
+    if (university.coverPhotoUrl && !seen.has(university.coverPhotoUrl)) {
+      list.unshift({
+        id: `${university.slug}-cover`,
+        title: isEnUI ? `${university.name.en} Campus` : `${university.name.ko} 대표 캠퍼스`,
+        author: "Wikimedia Commons",
+        imageUrl: university.coverPhotoUrl,
+        fallbackGradient: university.coverGradient || `linear-gradient(135deg, ${university.color}, #111827)`,
+        icon: "🏛️",
+        likes: 48,
+        createdAt: "2026-12-01",
+      });
+    }
+    return list;
+  })();
+
+  useEffect(() => {
+    if (lightboxIdx === null || galleryPhotos.length === 0) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxIdx(null);
+      else if (e.key === "ArrowRight") {
+        setLightboxIdx((idx) => (idx === null ? null : (idx + 1) % galleryPhotos.length));
+      } else if (e.key === "ArrowLeft") {
+        setLightboxIdx((idx) =>
+          idx === null ? null : (idx - 1 + galleryPhotos.length) % galleryPhotos.length
+        );
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxIdx, galleryPhotos.length]);
+
   if (loading) {
     return (
       <main className="max-w-6xl mx-auto px-4 py-12">
         <div className="nb-box bg-white p-10 text-center text-sm font-black text-stone-600">
-          대학 라운지를 불러오는 중입니다...
+          {isEnUI ? "Loading university board..." : "대학 게시판을 불러오는 중입니다..."}
         </div>
       </main>
     );
@@ -192,9 +256,11 @@ function UniversityLoungeDetailInner({
     return (
       <main className="max-w-6xl mx-auto px-4 py-12">
         <div className="nb-box bg-white p-10 text-center space-y-4">
-          <h1 className="text-xl font-black">해당 대학 라운지를 찾을 수 없습니다.</h1>
+          <h1 className="text-xl font-black">
+            {isEnUI ? "University board not found." : "해당 대학 게시판을 찾을 수 없습니다."}
+          </h1>
           <Link href="/lounge" className="nb-btn inline-block bg-[#FDE047] px-5 py-2.5 text-xs font-black">
-            ← 전체 대학 라운지
+            {isEnUI ? "← All University Boards" : "← 전체 대학 게시판"}
           </Link>
         </div>
       </main>
@@ -202,35 +268,54 @@ function UniversityLoungeDetailInner({
   }
 
   const displayName = formatUniversityName(university.name, lang, university.countryCode);
+  const isIntlSchool = university.countryCode !== "KR";
+  const defaultNick = isEnUI || isIntlSchool ? "Anon" : "ㅇㅇ";
+  const effectiveNick = guestNick.trim() || defaultNick;
   const rawTotalCount = schoolRawCount ?? admissions.length;
   const youtubeVideos = liveYoutube && liveYoutube.length > 0 ? liveYoutube : university.youtube;
+  const realPhotos = galleryPhotos.filter((g) => Boolean(g.imageUrl));
 
   const tabs: Array<{ key: TabKey; label: string; icon: typeof Database; count: number }> = [
     {
       key: "free",
-      label: "자유게시판",
+      label: isEnUI ? "Notice & Board" : "공지 · 게시판",
       icon: MessageSquare,
       count: university.freePosts.length + university.notices.length,
     },
-    { key: "db", label: "합격 DB · VS", icon: Database, count: rawTotalCount },
     {
-      key: "notices",
-      label: "공지 · 뉴스",
-      icon: Bell,
-      count: university.notices.length + university.news.length,
-    },
-    {
-      key: "media",
-      label: "캠퍼스 · 유튜브",
+      key: "gallery",
+      label: isEnUI ? "Campus Gallery" : "캠퍼스 갤러리",
       icon: Camera,
-      count: university.gallery.length + youtubeVideos.length,
+      count: galleryPhotos.length,
     },
-    { key: "life", label: "생활·장학 Q&A", icon: Home, count: university.lifeQA.length },
-    { key: "career", label: "커리어·동문", icon: Briefcase, count: university.careerPosts.length },
+    {
+      key: "db",
+      label: isEnUI ? "Admissions & VS" : "합격 DB · VS",
+      icon: Database,
+      count: rawTotalCount,
+    },
+    {
+      key: "youtube",
+      label: isEnUI ? "YouTube" : "캠퍼스 유튜브",
+      icon: PlaySquare,
+      count: youtubeVideos.length,
+    },
+    {
+      key: "life",
+      label: isEnUI ? "Campus Q&A" : "생활·장학 Q&A",
+      icon: Home,
+      count: university.lifeQA.length,
+    },
+    {
+      key: "career",
+      label: isEnUI ? "Careers" : "커리어·동문",
+      icon: Briefcase,
+      count: university.careerPosts.length,
+    },
   ];
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-5 sm:py-6 space-y-5">
+    <main className="max-w-7xl mx-auto px-4 py-4 sm:py-5 space-y-4">
       {/* Compact Top Utility Row */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2">
@@ -239,13 +324,13 @@ function UniversityLoungeDetailInner({
             className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-3 py-1.5 font-black text-[#111111]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>전체 대학 라운지</span>
+            <span>{isEnUI ? "All University Boards" : "전체 대학 게시판"}</span>
           </Link>
           <Link
             href="/map"
             className="rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-3 py-1.5 font-bold text-stone-700"
           >
-            지도 보기
+            {isEnUI ? "World Map" : "지도 보기"}
           </Link>
         </div>
 
@@ -255,33 +340,41 @@ function UniversityLoungeDetailInner({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-3 py-1.5 font-bold text-stone-700"
         >
-          <span>공식 홈페이지</span>
+          <span>{isEnUI ? "Official Website" : "공식 홈페이지"}</span>
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </div>
 
-      {/* Sleek, Clean University Header + Attached Single Tab Bar */}
+      {/* Compact Board-First University Header + Attached Tab Bar */}
       <section className="nb-box bg-white overflow-hidden">
-        {/* Real Campus Photo Hero Strip (Wikimedia Commons) with Brand Color Fallback */}
+        {/* Clickable Campus Photo Hero Strip -> Opens Fullscreen Lightbox Gallery */}
         {university.coverPhotoUrl && !coverImgErr ? (
-          <div className="relative h-36 sm:h-48 w-full overflow-hidden border-b-2 border-[#18181B] bg-stone-900">
+          <div
+            onClick={() => setLightboxIdx(0)}
+            className="relative h-28 sm:h-36 w-full overflow-hidden border-b-2 border-[#18181B] bg-stone-900 cursor-pointer group"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={university.coverPhotoUrl}
               alt={`${university.name.en} campus`}
               onError={() => setCoverImgErr(true)}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-            <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-xs font-bold text-white">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-black/60 backdrop-blur-sm border border-white/20 px-2.5 py-1">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+            <div className="absolute bottom-2.5 left-4 right-4 flex items-center justify-between gap-2 text-xs font-bold text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-black/65 backdrop-blur-sm border border-white/20 px-2.5 py-1">
                 <MapPin className="w-3.5 h-3.5 text-[#FDE047]" />
                 <span>
                   {university.city}, {university.country}
                 </span>
               </span>
-              <span className="hidden sm:inline-flex rounded-md bg-[#FDE047] text-[#111111] px-2 py-0.5 text-[11px] font-black">
-                Cross-Admit Yield {university.yieldRate}%
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-black/70 group-hover:bg-[#FDE047] group-hover:text-[#111111] backdrop-blur-sm border border-white/25 px-2.5 py-1 text-[11px] font-black transition">
+                <Camera className="w-3.5 h-3.5" />
+                <span>
+                  {isEnUI
+                    ? `Campus Gallery (${galleryPhotos.length})`
+                    : `캠퍼스 갤러리 ${galleryPhotos.length}장 보기`}
+                </span>
               </span>
             </div>
           </div>
@@ -289,38 +382,39 @@ function UniversityLoungeDetailInner({
           <div className="h-2 w-full" style={{ backgroundColor: university.color }} />
         )}
 
-        <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="flex items-start sm:items-center gap-4 min-w-0">
+        <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-3.5 min-w-0">
             <UniversityEmblem
               shortName={university.shortName}
               color={university.color}
               logoUrl={university.logoUrl}
               countryCode={university.countryCode}
-              size="xl"
+              size="lg"
             />
 
-            <div className="min-w-0 space-y-1.5">
+            <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="rounded-md bg-[#FDE047] border border-[#18181B] px-2 py-0.5 text-[11px] font-black text-[#111111]">
                   {university.region === "KR" ? "Study in Korea" : university.country}
                 </span>
+                {isIntlSchool && (
+                  <span className="rounded-md bg-emerald-50 border border-emerald-300 px-2 py-0.5 text-[11px] font-black text-emerald-900 inline-flex items-center gap-1">
+                    <Globe2 className="w-3 h-3" />
+                    <span>{isEnUI ? "Open Global Board" : "해외 대학 자유게시판"}</span>
+                  </span>
+                )}
                 {university.studyInKorea?.englishTrack && (
                   <span className="rounded-md bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-900">
                     English Track
                   </span>
                 )}
-                {university.hasMedical && (
-                  <span className="rounded-md bg-lime-100 border border-lime-300 px-2 py-0.5 text-[11px] font-bold text-lime-900">
-                    Medical School
-                  </span>
-                )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111] truncate">
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#111111] truncate">
                 {displayName}
               </h1>
 
-              <div className="text-xs sm:text-sm font-semibold text-stone-500 flex items-center gap-1.5 flex-wrap">
+              <div className="text-xs font-semibold text-stone-500 flex items-center gap-1.5 flex-wrap">
                 <MapPin className="w-3.5 h-3.5 shrink-0" />
                 <span>
                   {university.name.en} · {university.city}, {university.country}
@@ -330,29 +424,27 @@ function UniversityLoungeDetailInner({
           </div>
 
           {/* Right Compact Metrics + Primary Register CTA */}
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3.5 py-2 text-center min-w-[92px]">
-              <div className="text-[11px] font-bold text-stone-500">포함 합격 DB</div>
-              <div className="text-lg font-black tabular text-[#111111]">
-                {rawTotalCount.toLocaleString()}건
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3 py-1.5 text-center min-w-[84px]">
+              <div className="text-[10px] font-bold text-stone-500">
+                {isEnUI ? "Admissions DB" : "합격 DB"}
+              </div>
+              <div className="text-base font-black tabular text-[#111111]">
+                {rawTotalCount.toLocaleString()}
               </div>
             </div>
-            <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3.5 py-2 text-center min-w-[92px]">
-              <div className="text-[11px] font-bold text-stone-500">동시합격 선택률</div>
-              <div className="text-lg font-black tabular text-[#111111]">{university.yieldRate}%</div>
-            </div>
-            <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3.5 py-2 text-center min-w-[88px]">
-              <div className="text-[11px] font-bold text-stone-500">라운지 멤버</div>
-              <div className="text-lg font-black tabular text-[#111111]">
-                {university.members.toLocaleString()}
+            <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3 py-1.5 text-center min-w-[84px]">
+              <div className="text-[10px] font-bold text-stone-500">
+                {isEnUI ? "Yield" : "동시합격률"}
               </div>
+              <div className="text-base font-black tabular text-[#111111]">{university.yieldRate}%</div>
             </div>
             <Link
               href={`/crossadmit/register?left=${encodeURIComponent(university.slug)}`}
-              className="nb-btn bg-[#A3E635] text-[#111111] px-4 py-3 text-xs font-black inline-flex items-center gap-1.5"
+              className="nb-btn bg-[#A3E635] text-[#111111] px-3.5 py-2.5 text-xs font-black inline-flex items-center gap-1.5"
             >
               <FilePlus2 className="w-4 h-4" />
-              <span>합격 기록 남기기</span>
+              <span>{isEnUI ? "Submit Result" : "합격 기록 남기기"}</span>
             </Link>
           </div>
         </div>
@@ -627,22 +719,34 @@ function UniversityLoungeDetailInner({
       {activeTab !== "db" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div className="lg:col-span-8 space-y-4">
-            {/* TAB 2: DC-Style Zero-Login 자유게시판 */}
+            {/* TAB 1: 공지 · 자유게시판 (Bulletin Board First + Free International Posting!) */}
             {activeTab === "free" && (
-              <div className="space-y-4">
-                {/* Top DC-Style Filter + Quick Write Toggle */}
+              <div className="space-y-3.5">
+                {/* Top Board Filter Bar + Prominent Zero-Login Write Button */}
                 <div className="nb-box bg-white p-3.5 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {[
-                      { k: "ALL", label: `전체글 (${university.notices.length + university.freePosts.length})` },
+                      {
+                        k: "ALL",
+                        label: isEnUI
+                          ? `All (${university.notices.length + university.freePosts.length})`
+                          : `전체글 (${university.notices.length + university.freePosts.length})`,
+                      },
                       ...(university.notices.length > 0
-                        ? [{ k: "NOTICE", label: `📢 공지 (${university.notices.length})` }]
+                        ? [
+                            {
+                              k: "NOTICE",
+                              label: isEnUI
+                                ? `📢 Notice (${university.notices.length})`
+                                : `📢 공지 (${university.notices.length})`,
+                            },
+                          ]
                         : []),
-                      { k: "HOT", label: "★ 개념글" },
-                      { k: "일반", label: "일반" },
-                      { k: "입시/합격", label: "입시/합격" },
-                      { k: "생활/기숙사", label: "생활/기숙사" },
-                      { k: "질문", label: "질문" },
+                      { k: "HOT", label: isEnUI ? "★ Popular" : "★ 개념글" },
+                      { k: "일반", label: isEnUI ? "General" : "일반" },
+                      { k: "입시/합격", label: isEnUI ? "Admissions" : "입시/합격" },
+                      { k: "생활/기숙사", label: isEnUI ? "Campus & Dorm" : "생활/기숙사" },
+                      { k: "질문", label: isEnUI ? "Q&A" : "질문" },
                     ].map((f) => (
                       <button
                         key={f.k}
@@ -661,11 +765,39 @@ function UniversityLoungeDetailInner({
                   <button
                     type="button"
                     onClick={() => setShowWriteForm((v) => !v)}
-                    className="nb-btn bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black cursor-pointer"
+                    className="nb-btn bg-[#A3E635] text-[#111111] px-3.5 py-1.5 text-xs font-black cursor-pointer"
                   >
-                    {showWriteForm ? "글쓰기 닫기" : "✏️ 로그인 없이 글쓰기"}
+                    {showWriteForm
+                      ? isEnUI
+                        ? "Close Composer"
+                        : "글쓰기 닫기"
+                      : isEnUI
+                      ? "✏️ Post Without Login"
+                      : isIntlSchool
+                      ? "✏️ 해외대 자유 글쓰기 (로그인 X)"
+                      : "✏️ 로그인 없이 글쓰기"}
                   </button>
                 </div>
+
+                {/* Open Quick-Write Trigger Strip (Especially Welcoming on International Boards!) */}
+                {!showWriteForm && (
+                  <button
+                    type="button"
+                    onClick={() => setShowWriteForm(true)}
+                    className="w-full text-left rounded-xl border-2 border-dashed border-stone-300 hover:border-[#18181B] bg-white hover:bg-[#FFFBEB] px-4 py-2.5 flex items-center justify-between gap-2 transition cursor-pointer"
+                  >
+                    <span className="text-xs font-bold text-stone-500 truncate">
+                      {isEnUI
+                        ? `⚡ Write freely on ${university.name.en} board — admissions, dorms, scholarships, campus tips (no login needed)...`
+                        : isIntlSchool
+                        ? `🌍 ${displayName} 해외 대학 자유게시판 — 유학·입시·장학금·기숙사·현지생활 누구나 로그인 없이 자유롭게 작성해 보세요...`
+                        : `⚡ ${displayName} 자유게시판에 로그인 없이 바로 글 남기기 (입시, 기숙사, 수강신청, 질문)...`}
+                    </span>
+                    <span className="rounded-md bg-[#18181B] text-[#FDE047] px-2.5 py-1 text-[11px] font-black shrink-0">
+                      {isEnUI ? "Write →" : "글쓰기 →"}
+                    </span>
+                  </button>
+                )}
 
                 {boardNotice && (
                   <div className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900">
@@ -673,7 +805,7 @@ function UniversityLoungeDetailInner({
                   </div>
                 )}
 
-                {/* DC-Style Zero-Login Composer */}
+                {/* Zero-Login Multilingual Composer */}
                 {showWriteForm && (
                   <form
                     onSubmit={async (e) => {
@@ -684,20 +816,31 @@ function UniversityLoungeDetailInner({
                         title: newPostTitle,
                         content: newPostContent,
                         tag: newPostTag,
-                        user: guestNick.trim() || "ㅇㅇ",
+                        user: effectiveNick,
                         password: guestPass.trim() || undefined,
                       });
                       if (ok) {
                         setNewPostTitle("");
                         setNewPostContent("");
-                        setBoardNotice("글이 등록되어 Supabase DB에 저장되었습니다!");
+                        setShowWriteForm(false);
+                        setBoardNotice(
+                          isEnUI
+                            ? "Post published live to the board!"
+                            : "글이 실시간 게시판에 등록되었습니다!"
+                        );
                       }
                     }}
                     className="nb-box bg-white p-4 space-y-2.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-stone-500">
-                      <span>⚡ 로그인 없이 닉네임만으로 바로 작성할 수 있습니다 (디시 스타일 자유게시판)</span>
-                      <span className="text-emerald-700 font-black">Supabase 실시간 저장</span>
+                      <span>
+                        {isEnUI
+                          ? "⚡ Free open board — post in any language with just a nickname (no account required)"
+                          : "⚡ 로그인 없이 닉네임만으로 한국어/영어 자유롭게 작성할 수 있습니다"}
+                      </span>
+                      <span className="text-emerald-700 font-black">
+                        {isEnUI ? "Live Saved" : "실시간 저장"}
+                      </span>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-12 gap-2">
@@ -706,18 +849,18 @@ function UniversityLoungeDetailInner({
                         onChange={(e) => setNewPostTag(e.target.value)}
                         className="sm:col-span-3 rounded-lg border border-stone-300 bg-[#FAFAF9] px-2.5 py-2 text-xs font-black"
                       >
-                        <option value="일반">말머리: 일반</option>
-                        <option value="입시/합격">입시/합격</option>
-                        <option value="생활/기숙사">생활/기숙사</option>
-                        <option value="질문">질문</option>
-                        <option value="수강/학점">수강/학점</option>
-                        <option value="Study in KR">Study in KR</option>
+                        <option value="일반">{isEnUI ? "Tag: General" : "말머리: 일반"}</option>
+                        <option value="입시/합격">{isEnUI ? "Admissions" : "입시/합격"}</option>
+                        <option value="생활/기숙사">{isEnUI ? "Campus & Dorm" : "생활/기숙사"}</option>
+                        <option value="질문">{isEnUI ? "Q&A" : "질문"}</option>
+                        <option value="수강/학점">{isEnUI ? "Courses / GPA" : "수강/학점"}</option>
+                        <option value="유학/장학">{isEnUI ? "Intl / Aid" : "유학/장학"}</option>
                       </select>
                       <input
                         type="text"
                         value={guestNick}
                         onChange={(e) => updateGuestNick(e.target.value)}
-                        placeholder="닉네임 (기본: ㅇㅇ)"
+                        placeholder={isEnUI ? `Nickname (default: ${defaultNick})` : `닉네임 (기본: ${defaultNick})`}
                         maxLength={20}
                         className="sm:col-span-4 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#18181B]"
                       />
@@ -725,7 +868,7 @@ function UniversityLoungeDetailInner({
                         type="password"
                         value={guestPass}
                         onChange={(e) => setGuestPass(e.target.value)}
-                        placeholder="비번 (선택·삭제용)"
+                        placeholder={isEnUI ? "Delete PIN (optional)" : "비번 (선택·삭제용)"}
                         maxLength={16}
                         className="col-span-2 sm:col-span-5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#18181B]"
                       />
@@ -735,7 +878,13 @@ function UniversityLoungeDetailInner({
                       type="text"
                       value={newPostTitle}
                       onChange={(e) => setNewPostTitle(e.target.value)}
-                      placeholder="제목을 입력하세요 (예: 기숙사 경쟁률 어떰?, 장학금 후기, 캠퍼스 맛집 추천...)"
+                      placeholder={
+                        isEnUI
+                          ? "Enter title (e.g., How is freshman housing?, Financial aid tips, Campus food spots...)"
+                          : isIntlSchool
+                          ? "제목을 입력하세요 (예: 기숙사·학비·장학금 질문, 현지 생활 후기, 합격 팁...)"
+                          : "제목을 입력하세요 (예: 기숙사 경쟁률 어떰?, 장학금 후기, 캠퍼스 맛집 추천...)"
+                      }
                       className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:border-[#18181B]"
                     />
 
@@ -743,7 +892,11 @@ function UniversityLoungeDetailInner({
                       value={newPostContent}
                       onChange={(e) => setNewPostContent(e.target.value)}
                       rows={3}
-                      placeholder="본문 내용 (선택사항 — 제목만 짧게 써도 바로 올라갑니다)"
+                      placeholder={
+                        isEnUI
+                          ? "Body text (optional — a short title alone works too!)"
+                          : "본문 내용 (선택사항 — 제목만 짧게 써도 바로 올라갑니다)"
+                      }
                       className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#18181B] resize-y"
                     />
 
@@ -753,24 +906,30 @@ function UniversityLoungeDetailInner({
                         disabled={submitting || !newPostTitle.trim()}
                         className="nb-btn bg-[#18181B] text-[#FDE047] disabled:opacity-50 px-5 py-2 text-xs font-black cursor-pointer"
                       >
-                        {submitting ? "등록 중..." : "로그인 없이 등록 →"}
+                        {submitting
+                          ? isEnUI
+                            ? "Publishing..."
+                            : "등록 중..."
+                          : isEnUI
+                          ? "Publish Post →"
+                          : "로그인 없이 등록 →"}
                       </button>
                     </div>
                   </form>
                 )}
 
-                {/* DC-Style Compact Board List with Inline Expand + Comments + Like + Delete */}
+                {/* Classic Bulletin Board Table: Pinned Notices First -> Community Posts Immediately Below */}
                 <div className="nb-box bg-white overflow-hidden">
                   <div className="hidden sm:grid sm:grid-cols-12 bg-[#FAFAF9] border-b border-stone-200 px-4 py-2 text-[11px] font-black text-stone-500">
-                    <span className="col-span-2">말머리</span>
-                    <span className="col-span-5">제목</span>
-                    <span className="col-span-2">글쓴이</span>
-                    <span className="col-span-2 text-center">날짜</span>
-                    <span className="col-span-1 text-right">추천</span>
+                    <span className="col-span-2">{isEnUI ? "Tag" : "말머리"}</span>
+                    <span className="col-span-5">{isEnUI ? "Title" : "제목"}</span>
+                    <span className="col-span-2">{isEnUI ? "Author" : "글쓴이"}</span>
+                    <span className="col-span-2 text-center">{isEnUI ? "Date" : "날짜"}</span>
+                    <span className="col-span-1 text-right">{isEnUI ? "Likes" : "추천"}</span>
                   </div>
 
                   <div className="divide-y divide-stone-100">
-                    {/* Pinned School Official Notices inside 전체글 & 공지 filter */}
+                    {/* Pinned School Official Notices at Top of Board */}
                     {(freeFilter === "ALL" || freeFilter === "NOTICE") &&
                       university.notices.map((n) => {
                         const isNoticeOpen = expandedNoticeId === n.id;
@@ -790,7 +949,7 @@ function UniversityLoungeDetailInner({
                                       : "bg-[#A3E635] text-[#111111]"
                                   }`}
                                 >
-                                  📢 공지
+                                  {isEnUI ? "📢 Notice" : "📢 공지"}
                                 </span>
                                 {n.dday && (
                                   <span className="rounded bg-[#18181B] text-[#FDE047] px-1.5 py-0.5 text-[10px] font-black tabular">
@@ -808,7 +967,7 @@ function UniversityLoungeDetailInner({
                                 {n.date}
                               </div>
                               <div className="sm:col-span-1 sm:text-right text-[11px] font-black text-amber-700">
-                                {n.tag || "공식"}
+                                {n.tag || (isEnUI ? "Official" : "공식")}
                               </div>
                             </div>
 
@@ -819,7 +978,7 @@ function UniversityLoungeDetailInner({
                                 </div>
                                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
                                   <span className="font-bold text-stone-500">
-                                    학교 공식 공지사항 · {n.source} ({n.date})
+                                    {isEnUI ? "Official Notice" : "학교 공식 공지사항"} · {n.source} ({n.date})
                                   </span>
                                   <a
                                     href={n.sourceUrl}
@@ -827,7 +986,7 @@ function UniversityLoungeDetailInner({
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-white hover:bg-[#FDE047] px-3 py-1 font-black text-[#111111]"
                                   >
-                                    <span>공식 원문 보기</span>
+                                    <span>{isEnUI ? "Official Link" : "공식 원문 보기"}</span>
                                     <ExternalLink className="w-3.5 h-3.5" />
                                   </a>
                                 </div>
@@ -842,7 +1001,13 @@ function UniversityLoungeDetailInner({
                         .filter((post) => {
                           if (freeFilter === "ALL") return true;
                           if (freeFilter === "HOT") return post.likes >= 3;
-                          return post.tag === freeFilter;
+                          const tagAliases: Record<string, string[]> = {
+                            일반: ["일반", "General"],
+                            "입시/합격": ["입시/합격", "Admissions", "유학/장학", "Study in KR"],
+                            "생활/기숙사": ["생활/기숙사", "Campus & Dorm", "수강/학점"],
+                            질문: ["질문", "Q&A"],
+                          };
+                          return (tagAliases[freeFilter] || [freeFilter]).includes(post.tag);
                         })
                         .map((post) => {
                         const isOpen = expandedPostId === post.id;
@@ -913,14 +1078,18 @@ function UniversityLoungeDetailInner({
                                     className="nb-btn bg-[#FDE047] text-[#111111] px-3.5 py-1.5 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer tabular"
                                   >
                                     <ThumbsUp className="w-3.5 h-3.5" />
-                                    <span>개추 (추천) {post.likes}</span>
+                                    <span>{isEnUI ? `Upvote ${post.likes}` : `추천 ${post.likes}`}</span>
                                   </button>
 
                                   {post.hasPassword && (
                                     <button
                                       type="button"
                                       onClick={async () => {
-                                        const pw = window.prompt("작성 시 입력한 삭제 비밀번호를 입력하세요:");
+                                        const pw = window.prompt(
+                                          isEnUI
+                                            ? "Enter the delete PIN you set when posting:"
+                                            : "작성 시 입력한 삭제 비밀번호를 입력하세요:"
+                                        );
                                         if (!pw) return;
                                         await submitBoardItem({
                                           action: "delete",
@@ -931,12 +1100,12 @@ function UniversityLoungeDetailInner({
                                       }}
                                       className="text-[11px] font-bold text-stone-500 hover:text-rose-600 underline cursor-pointer"
                                     >
-                                      비번 삭제
+                                      {isEnUI ? "Delete with PIN" : "비번 삭제"}
                                     </button>
                                   )}
                                 </div>
 
-                                {/* DC-Style Anonymous Comments */}
+                                {/* Anonymous Comments */}
                                 <div className="space-y-2 pt-1">
                                   {cmtList.length > 0 && (
                                     <div className="bg-white border border-stone-200 rounded-xl divide-y divide-stone-100">
@@ -965,7 +1134,7 @@ function UniversityLoungeDetailInner({
                                         action: "comment",
                                         board: "free",
                                         itemId: post.id,
-                                        user: guestNick.trim() || "ㅇㅇ",
+                                        user: effectiveNick,
                                         commentText: draft,
                                       });
                                       if (ok) {
@@ -983,7 +1152,11 @@ function UniversityLoungeDetailInner({
                                           [post.id]: e.target.value,
                                         }))
                                       }
-                                      placeholder={`${guestNick.trim() || "ㅇㅇ"}(으)로 익명 댓글 바로 달기...`}
+                                      placeholder={
+                                        isEnUI
+                                          ? `Comment anonymously as ${effectiveNick}...`
+                                          : `${effectiveNick}(으)로 익명 댓글 바로 달기...`
+                                      }
                                       className="flex-1 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-[#18181B]"
                                     />
                                     <button
@@ -991,7 +1164,7 @@ function UniversityLoungeDetailInner({
                                       disabled={submitting}
                                       className="nb-btn bg-[#18181B] text-[#FDE047] px-3 py-1.5 text-xs font-black cursor-pointer shrink-0"
                                     >
-                                      댓글 등록
+                                      {isEnUI ? "Reply" : "댓글 등록"}
                                     </button>
                                   </form>
                                 </div>
@@ -1005,102 +1178,98 @@ function UniversityLoungeDetailInner({
               </div>
             )}
 
-            {/* TAB 3: 공지 · 뉴스 */}
-            {activeTab === "notices" && (
+            {/* TAB 2: 전용 캠퍼스 이미지 갤러리 (Dedicated High-Res Photo Gallery + Lightbox!) */}
+            {activeTab === "gallery" && (
               <div className="space-y-5">
-                {university.notices.length > 0 && (
-                  <div className="space-y-3">
-                    <h2 className="text-sm font-black text-stone-500 px-1">
-                      학교 공식 공지사항 ({university.notices.length})
+                <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                  <div>
+                    <h2 className="text-base sm:text-lg font-black text-[#111111] flex items-center gap-2">
+                      <Camera className="w-4 h-4" />
+                      <span>
+                        {isEnUI
+                          ? `${displayName} Campus Photo Gallery (${galleryPhotos.length})`
+                          : `${displayName} 캠퍼스 포토 갤러리 (${galleryPhotos.length}장)`}
+                      </span>
                     </h2>
-                    {university.notices.map((n) => (
-                      <article key={n.id} className="nb-box bg-white p-5 space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <div className="flex items-center gap-1.5">
-                            <span
-                              className={`rounded px-2 py-0.5 font-black tabular border border-[#18181B] ${
-                                n.urgent ? "bg-[#FDE047] text-[#111111]" : "bg-[#A3E635] text-[#111111]"
-                              }`}
-                            >
-                              {n.dday}
+                    <p className="text-xs font-medium text-stone-500 mt-0.5">
+                      {isEnUI
+                        ? "Click any campus photo to open the full-screen gallery viewer, or submit your own campus photo below."
+                        : "마음에 드는 캠퍼스 사진을 클릭하면 풀스크린으로 크게 감상할 수 있습니다."}
+                    </p>
+                  </div>
+                </div>
+
+                {/* High-Res Photo Gallery Grid */}
+                {galleryPhotos.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {galleryPhotos.map((g, idx) => (
+                      <article
+                        key={g.id}
+                        className="nb-box bg-white overflow-hidden group hover:-translate-y-0.5 transition"
+                      >
+                        <div
+                          onClick={() => setLightboxIdx(idx)}
+                          className="aspect-[16/10] relative overflow-hidden bg-stone-900 border-b border-stone-200 cursor-pointer flex flex-col justify-between p-3.5 text-white"
+                          style={{ background: g.fallbackGradient }}
+                        >
+                          {g.imageUrl && (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={g.imageUrl}
+                              alt={g.title}
+                              loading="lazy"
+                              onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).style.display = "none";
+                              }}
+                              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            />
+                          )}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
+                          <div className="relative z-10 flex justify-between items-center">
+                            <span className="rounded bg-black/65 backdrop-blur-sm text-[#FDE047] px-2 py-0.5 text-[11px] font-bold truncate max-w-[72%]">
+                              {g.author}
                             </span>
-                            <span className="rounded bg-stone-100 border border-stone-200 px-2 py-0.5 font-bold text-stone-700">
-                              {n.tag}
+                            <span className="rounded-md bg-black/65 group-hover:bg-[#FDE047] group-hover:text-[#111111] p-1.5 transition">
+                              <Maximize2 className="w-3.5 h-3.5" />
                             </span>
                           </div>
-                          <span className="text-[11px] font-semibold text-stone-400">
-                            {n.source} · {n.date}
-                          </span>
+                          <div className="relative z-10 text-xs sm:text-sm font-black text-white drop-shadow line-clamp-2">
+                            {g.title}
+                          </div>
                         </div>
-                        <h3 className="text-base font-black text-[#111111] leading-snug">
-                          {pickText(n.title, lang)}
-                        </h3>
-                        <div className="rounded-xl bg-[#FAFAF9] border border-stone-200 p-3.5 text-xs sm:text-sm font-medium text-stone-700 leading-relaxed whitespace-pre-line">
-                          {pickText(n.summary, lang)}
-                        </div>
-                        <div className="flex items-center justify-between text-xs pt-0.5">
-                          <span className="font-bold text-stone-400">
-                            {t.flag} {t.code} 요약
-                          </span>
-                          <a
-                            href={n.sourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-3 py-1 font-black text-[#111111]"
-                          >
-                            <span>공식 원문</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
+                        <div className="p-3 flex items-center justify-between text-xs font-bold">
+                          <span className="text-stone-400 tabular">{g.createdAt}</span>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setLightboxIdx(idx)}
+                              className="rounded-md border border-stone-200 bg-white hover:bg-stone-100 px-2.5 py-1 font-black text-stone-700 cursor-pointer"
+                            >
+                              {isEnUI ? "View Full" : "크게 보기"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                submitBoardItem({ action: "like", board: "gallery", itemId: g.id })
+                              }
+                              className="rounded-md border border-stone-200 bg-stone-50 hover:bg-[#FEF9C3] px-2.5 py-1 font-black cursor-pointer tabular"
+                            >
+                              ♥ {g.likes}
+                            </button>
+                          </div>
                         </div>
                       </article>
                     ))}
                   </div>
-                )}
-
-                {university.news.length > 0 && (
-                  <div className="space-y-3">
-                    <h2 className="text-sm font-black text-stone-500 px-1">
-                      캠퍼스 뉴스 ({university.news.length})
-                    </h2>
-                    <div className="nb-box bg-white divide-y divide-stone-100 overflow-hidden">
-                      {university.news.map((item) => (
-                        <article
-                          key={item.id}
-                          className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-stone-50/70"
-                        >
-                          <div className="space-y-1">
-                            <div className="flex items-center gap-2 text-xs">
-                              <span className="rounded bg-sky-50 border border-sky-200 px-2 py-0.5 font-bold text-sky-900">
-                                {item.tag}
-                              </span>
-                              <span className="text-[11px] font-semibold text-stone-400">
-                                {item.source} · {item.date}
-                              </span>
-                            </div>
-                            <h3 className="text-sm sm:text-base font-black text-[#111111]">
-                              {pickText(item.title, lang)}
-                            </h3>
-                          </div>
-                          <a
-                            href={item.sourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white hover:bg-[#FEF9C3] px-3 py-1.5 text-xs font-black text-[#111111]"
-                          >
-                            <span>기사 원문</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        </article>
-                      ))}
-                    </div>
+                ) : (
+                  <div className="nb-box bg-white p-8 text-center text-xs font-bold text-stone-500">
+                    {isEnUI
+                      ? "No campus photos yet. Be the first to add a campus photo below!"
+                      : "아직 등록된 캠퍼스 사진이 없습니다. 아래에서 첫 캠퍼스 사진을 등록해 보세요!"}
                   </div>
                 )}
-              </div>
-            )}
 
-            {/* TAB 4: 캠퍼스 사진 · 유튜브 영상 */}
-            {activeTab === "media" && (
-              <div className="space-y-6">
+                {/* Zero-Login Photo Submission Form */}
                 <form
                   onSubmit={async (e) => {
                     e.preventDefault();
@@ -1109,6 +1278,7 @@ function UniversityLoungeDetailInner({
                       board: "gallery",
                       title: newPhotoTitle,
                       imageUrl: newPhotoUrl.trim() || undefined,
+                      user: effectiveNick,
                     });
                     setNewPhotoTitle("");
                     setNewPhotoUrl("");
@@ -1119,14 +1289,18 @@ function UniversityLoungeDetailInner({
                     type="text"
                     value={newPhotoTitle}
                     onChange={(e) => setNewPhotoTitle(e.target.value)}
-                    placeholder="캠퍼스 사진 제목 (예: 도서관 앞 가을 풍경)"
+                    placeholder={
+                      isEnUI
+                        ? "Campus photo caption (e.g., Main Library in Autumn)"
+                        : "캠퍼스 사진 제목 (예: 중앙도서관 앞 가을 풍경)"
+                    }
                     className="sm:col-span-5 rounded-lg border border-stone-300 px-3 py-2 text-xs font-semibold"
                   />
                   <input
                     type="url"
                     value={newPhotoUrl}
                     onChange={(e) => setNewPhotoUrl(e.target.value)}
-                    placeholder="이미지 URL (선택사항)"
+                    placeholder={isEnUI ? "Image URL (https://...)" : "이미지 URL (https://...)"}
                     className="sm:col-span-5 rounded-lg border border-stone-300 px-3 py-2 text-xs font-semibold"
                   />
                   <button
@@ -1134,61 +1308,22 @@ function UniversityLoungeDetailInner({
                     disabled={submitting}
                     className="sm:col-span-2 nb-btn bg-[#18181B] text-[#FDE047] py-2 text-xs font-black cursor-pointer"
                   >
-                    + 사진 등록
+                    {isEnUI ? "+ Add Photo" : "+ 사진 등록"}
                   </button>
                 </form>
+              </div>
+            )}
 
-                {university.gallery.length > 0 && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {university.gallery.map((g) => (
-                      <div key={g.id} className="nb-box bg-white overflow-hidden">
-                        <div
-                          className="h-48 relative p-4 flex flex-col justify-between text-white border-b border-stone-200"
-                          style={{ background: g.fallbackGradient }}
-                        >
-                          {g.imageUrl && (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={g.imageUrl}
-                              alt={g.title}
-                              onError={(e) => {
-                                (e.currentTarget as HTMLImageElement).style.display = "none";
-                              }}
-                              className="absolute inset-0 w-full h-full object-cover opacity-80"
-                            />
-                          )}
-                          <div className="relative z-10 flex justify-between items-center">
-                            <span className="rounded bg-[#111111]/80 text-[#FDE047] px-2 py-0.5 text-xs font-bold">
-                              {g.author}
-                            </span>
-                            <span className="text-2xl">{g.icon}</span>
-                          </div>
-                          <div className="relative z-10 rounded bg-[#111111]/80 px-2.5 py-1 inline-block self-start text-sm font-black">
-                            {g.title}
-                          </div>
-                        </div>
-                        <div className="p-3 flex items-center justify-between text-xs font-bold">
-                          <span className="text-stone-400">{g.createdAt}</span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              submitBoardItem({ action: "like", board: "gallery", itemId: g.id })
-                            }
-                            className="rounded-md border border-stone-200 bg-stone-50 hover:bg-[#FEF9C3] px-2.5 py-1 font-black cursor-pointer tabular"
-                          >
-                            추천 {g.likes}
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* REAL PLAYABLE YOUTUBE VIDEOS + ZERO-LOGIN SHARE */}
+            {/* TAB 4: 캠퍼스 유튜브 영상 */}
+            {activeTab === "youtube" && (
+              <div className="space-y-4">
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-sm sm:text-base font-black text-[#111111] px-1">
-                      🎬 {displayName} 캠퍼스 투어 · 합격 브이로그 유튜브 ({youtubeVideos.length})
+                      🎬 {displayName}{" "}
+                      {isEnUI
+                        ? `Campus Tours & Student Vlogs (${youtubeVideos.length})`
+                        : `캠퍼스 투어 · 합격 브이로그 유튜브 (${youtubeVideos.length})`}
                     </h2>
                     <a
                       href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
@@ -1408,8 +1543,49 @@ function UniversityLoungeDetailInner({
             )}
           </div>
 
-          {/* Clean Right Sidebar */}
+          {/* Clean Right Sidebar: Campus Photo Gallery Preview First! */}
           <aside className="lg:col-span-4 space-y-4">
+            {/* Campus Photo Gallery Preview Widget */}
+            {realPhotos.length > 0 && activeTab !== "gallery" && (
+              <div className="nb-box bg-white p-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-black text-[#111111] inline-flex items-center gap-1.5">
+                    <Camera className="w-3.5 h-3.5" />
+                    <span>{isEnUI ? "Campus Gallery" : "캠퍼스 포토 갤러리"}</span>
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("gallery")}
+                    className="text-[11px] font-black text-stone-600 hover:text-[#111111] underline cursor-pointer"
+                  >
+                    {isEnUI ? `All ${galleryPhotos.length} →` : `전체 ${galleryPhotos.length}장 →`}
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {realPhotos.slice(0, 4).map((photo, idx) => {
+                    const globalIdx = galleryPhotos.findIndex((g) => g.id === photo.id);
+                    return (
+                      <button
+                        key={photo.id}
+                        type="button"
+                        onClick={() => setLightboxIdx(globalIdx >= 0 ? globalIdx : idx)}
+                        className="relative aspect-[16/10] rounded-lg overflow-hidden border border-stone-200 hover:border-[#18181B] bg-stone-900 group cursor-pointer"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={photo.imageUrl}
+                          alt={photo.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                        />
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition" />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* Quick Spec Matcher CTA */}
             <div className="nb-box bg-[#FDE047] text-[#111111] p-4 space-y-2.5">
               <div className="flex items-center gap-1.5 text-xs font-black">
@@ -1577,6 +1753,135 @@ function UniversityLoungeDetailInner({
               </div>
             </div>
           </aside>
+        </div>
+      )}
+
+      {/* Full-Screen Campus Photo Lightbox Viewer */}
+      {lightboxIdx !== null && galleryPhotos[lightboxIdx] && (
+        <div
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex flex-col items-center justify-center p-3 sm:p-6"
+          onClick={() => setLightboxIdx(null)}
+        >
+          <div
+            className="max-w-5xl w-full space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between text-white gap-3">
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-[#FDE047]">
+                  {displayName} · {lightboxIdx + 1} / {galleryPhotos.length}
+                </div>
+                <h3 className="text-sm sm:text-base font-black truncate">
+                  {galleryPhotos[lightboxIdx].title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(null)}
+                className="rounded-lg bg-white/15 hover:bg-white/25 text-white p-2 cursor-pointer shrink-0"
+                aria-label="Close gallery"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="relative rounded-2xl overflow-hidden bg-stone-950 border border-white/15 flex items-center justify-center max-h-[72vh]">
+              {galleryPhotos[lightboxIdx].imageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={galleryPhotos[lightboxIdx].imageUrl}
+                  alt={galleryPhotos[lightboxIdx].title}
+                  className="max-h-[72vh] w-auto max-w-full object-contain"
+                />
+              ) : (
+                <div
+                  className="w-full h-80 flex items-center justify-center text-white font-black text-xl"
+                  style={{ background: galleryPhotos[lightboxIdx].fallbackGradient }}
+                >
+                  {galleryPhotos[lightboxIdx].icon} {galleryPhotos[lightboxIdx].title}
+                </div>
+              )}
+
+              {galleryPhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxIdx((lightboxIdx - 1 + galleryPhotos.length) % galleryPhotos.length)
+                    }
+                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/70 hover:bg-[#FDE047] hover:text-[#111111] text-white p-2.5 cursor-pointer transition"
+                    aria-label="Previous photo"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIdx((lightboxIdx + 1) % galleryPhotos.length)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/70 hover:bg-[#FDE047] hover:text-[#111111] text-white p-2.5 cursor-pointer transition"
+                    aria-label="Next photo"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-300">
+              <span>
+                {galleryPhotos[lightboxIdx].author} · {galleryPhotos[lightboxIdx].createdAt}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    submitBoardItem({
+                      action: "like",
+                      board: "gallery",
+                      itemId: galleryPhotos[lightboxIdx].id,
+                    })
+                  }
+                  className="rounded-lg bg-white/15 hover:bg-[#FDE047] hover:text-[#111111] text-white px-3 py-1.5 font-black cursor-pointer transition"
+                >
+                  ♥ {galleryPhotos[lightboxIdx].likes}
+                </button>
+                {galleryPhotos[lightboxIdx].imageUrl && (
+                  <a
+                    href={galleryPhotos[lightboxIdx].imageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 font-bold inline-flex items-center gap-1"
+                  >
+                    <span>{isEnUI ? "Original" : "원본 보기"}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
+            </div>
+
+            {galleryPhotos.length > 1 && (
+              <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                {galleryPhotos.map((p, idx) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setLightboxIdx(idx)}
+                    className={`w-16 h-11 rounded-lg overflow-hidden shrink-0 border-2 cursor-pointer transition ${
+                      idx === lightboxIdx
+                        ? "border-[#FDE047] opacity-100"
+                        : "border-white/20 opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    {p.imageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={p.imageUrl} alt={p.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full" style={{ background: p.fallbackGradient }} />
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
 

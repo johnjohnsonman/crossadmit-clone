@@ -392,13 +392,13 @@ export default function CrossAdmitDetailPage() {
         <section className="nb-box bg-white p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-black">최근 개별 복수합격 기록 ({submissions.length}건)</h2>
-            <span className="text-xs font-bold text-stone-500">클릭 시 입시 기록 카드 보기</span>
+            <span className="text-xs font-bold text-stone-500">클릭 시 상세 합격 기록 보기</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {submissions.slice(0, 6).map((s) => (
               <Link
                 key={s.id}
-                href={`/card/${s.id}`}
+                href={`/admissions/${encodeURIComponent(s.id)}`}
                 className="nb-box-sm bg-[#FFFBEB] p-3.5 hover:bg-[#FEF9C3] transition space-y-1.5"
               >
                 <div className="flex items-center justify-between text-xs font-black">

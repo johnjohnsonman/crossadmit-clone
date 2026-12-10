@@ -31,7 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/crossadmit/register`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/admissions`, lastModified: now, changeFrequency: "daily", priority: 0.85 },
     { url: `${baseUrl}/verify`, lastModified: now, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${baseUrl}/card`, lastModified: now, changeFrequency: "weekly", priority: 0.75 },
     { url: `${baseUrl}/llms.txt`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/llms-full.txt`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     // Regional discovery hubs for global search & GEO

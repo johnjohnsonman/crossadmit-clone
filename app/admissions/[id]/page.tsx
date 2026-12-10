@@ -357,15 +357,6 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {linkedCross && (
-            <Link
-              href={`/card/${encodeURIComponent(linkedCross.id)}`}
-              className="nb-btn bg-[#FDE047] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
-            >
-              <Share2 className="w-3.5 h-3.5" />
-              <span>입시 기록 카드 저장</span>
-            </Link>
-          )}
           <Link
             href="/crossadmit/register"
             className="nb-btn bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"

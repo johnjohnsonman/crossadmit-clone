@@ -104,7 +104,7 @@ export async function GET(
       (a) =>
         a.universitySlug === university.slug ||
         a.university === university.name.ko ||
-        a.universityEn.toLowerCase() === university.name.en.toLowerCase()
+        (a.universityEn || "").toLowerCase() === university.name.en.toLowerCase()
     );
 
     return NextResponse.json({

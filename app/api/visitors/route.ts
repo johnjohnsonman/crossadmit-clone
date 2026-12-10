@@ -9,6 +9,8 @@ interface VisitorPayload {
   today: number;
   dateKst: string;
   updatedAt: string;
+  byCountry?: Record<string, number>;
+  todayByCountry?: Record<string, number>;
 }
 
 // Fast warm-instance fallback/cache
@@ -19,6 +21,24 @@ function getKstDateString(): string {
   const now = new Date();
   const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
   return kst.toISOString().slice(0, 10);
+}
+
+function sanitizeCountryMap(raw: unknown): Record<string, number> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    const code = String(k).toUpperCase().slice(0, 8);
+    const n = Number(v);
+    if (code && Number.isFinite(n) && n > 0) out[code] = Math.floor(n);
+  }
+  return out;
+}
+
+function topCountriesList(map?: Record<string, number>) {
+  return Object.entries(map || {})
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 20)
+    .map(([country, count]) => ({ country, count }));
 }
 
 async function readStateFromDb(): Promise<VisitorPayload> {
@@ -36,8 +56,9 @@ async function readStateFromDb(): Promise<VisitorPayload> {
         const p = data.payload as Partial<VisitorPayload>;
         const total = typeof p.total === "number" && Number.isFinite(p.total) ? p.total : 0;
         const storedDate = typeof p.dateKst === "string" ? p.dateKst : todayStr;
+        const isSameDay = storedDate === todayStr;
         const today =
-          storedDate === todayStr && typeof p.today === "number" && Number.isFinite(p.today)
+          isSameDay && typeof p.today === "number" && Number.isFinite(p.today)
             ? p.today
             : 0;
         const state: VisitorPayload = {
@@ -45,6 +66,8 @@ async function readStateFromDb(): Promise<VisitorPayload> {
           today,
           dateKst: todayStr,
           updatedAt: typeof p.updatedAt === "string" ? p.updatedAt : new Date().toISOString(),
+          byCountry: sanitizeCountryMap(p.byCountry),
+          todayByCountry: isSameDay ? sanitizeCountryMap(p.todayByCountry) : {},
         };
         memState = state;
         lastReadTs = Date.now();
@@ -57,7 +80,7 @@ async function readStateFromDb(): Promise<VisitorPayload> {
 
   if (memState) {
     if (memState.dateKst !== todayStr) {
-      memState = { ...memState, today: 0, dateKst: todayStr };
+      memState = { ...memState, today: 0, todayByCountry: {}, dateKst: todayStr };
     }
     return memState;
   }
@@ -67,6 +90,8 @@ async function readStateFromDb(): Promise<VisitorPayload> {
     today: 0,
     dateKst: todayStr,
     updatedAt: new Date().toISOString(),
+    byCountry: {},
+    todayByCountry: {},
   };
   memState = init;
   return init;
@@ -100,31 +125,55 @@ async function writeStateToDb(state: VisitorPayload): Promise<void> {
 
 export async function GET() {
   const todayStr = getKstDateString();
-  if (memState && memState.dateKst === todayStr && Date.now() - lastReadTs < 15_000) {
-    return NextResponse.json(
-      { success: true, ...memState },
-      { headers: { "Cache-Control": "public, max-age=10, s-maxage=15" } }
-    );
-  }
-  const state = await readStateFromDb();
+  const state =
+    memState && memState.dateKst === todayStr && Date.now() - lastReadTs < 15_000
+      ? memState
+      : await readStateFromDb();
   return NextResponse.json(
-    { success: true, ...state },
+    {
+      success: true,
+      ...state,
+      topCountries: topCountriesList(state.byCountry),
+      todayTopCountries: topCountriesList(state.todayByCountry),
+    },
     { headers: { "Cache-Control": "public, max-age=10, s-maxage=15" } }
   );
 }
 
-export async function POST() {
+export async function POST(request: Request) {
   const current = await readStateFromDb();
   const todayStr = getKstDateString();
+  const isSameDay = current.dateKst === todayStr;
+
+  const rawCountry =
+    request.headers.get("x-vercel-ip-country") ||
+    request.headers.get("cf-ipcountry") ||
+    "UNKNOWN";
+  const country = rawCountry.trim().toUpperCase().slice(0, 8) || "UNKNOWN";
+
+  const byCountry = { ...(current.byCountry || {}) };
+  byCountry[country] = (byCountry[country] || 0) + 1;
+
+  const todayByCountry = isSameDay ? { ...(current.todayByCountry || {}) } : {};
+  todayByCountry[country] = (todayByCountry[country] || 0) + 1;
+
   const next: VisitorPayload = {
     total: current.total + 1,
-    today: (current.dateKst === todayStr ? current.today : 0) + 1,
+    today: (isSameDay ? current.today : 0) + 1,
     dateKst: todayStr,
     updatedAt: new Date().toISOString(),
+    byCountry,
+    todayByCountry,
   };
   await writeStateToDb(next);
   return NextResponse.json(
-    { success: true, ...next },
+    {
+      success: true,
+      ...next,
+      country,
+      topCountries: topCountriesList(byCountry),
+      todayTopCountries: topCountriesList(todayByCountry),
+    },
     { headers: { "Cache-Control": "no-store" } }
   );
 }

@@ -992,16 +992,10 @@ export default function VsDetailClient({
                               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black">
                                 <div className="flex gap-2">
                                   <Link
-                                    href={s.detailHref || `/card/${s.id}`}
+                                    href={s.detailHref || `/admissions/${encodeURIComponent(s.id)}`}
                                     className="nb-btn bg-[#18181B] text-[#FDE047] px-3 py-1.5 text-xs"
                                   >
                                     개별 상세 페이지 →
-                                  </Link>
-                                  <Link
-                                    href={`/card/${s.id}`}
-                                    className="nb-btn bg-white px-3 py-1.5 text-xs"
-                                  >
-                                    입시 기록 카드
                                   </Link>
                                 </div>
                                 <span className="font-mono text-[10px] text-stone-500">

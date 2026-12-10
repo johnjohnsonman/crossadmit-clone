@@ -183,7 +183,7 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
       return `/admissions/legacy-adm-${id.slice(10)}`;
     const m = id.match(/^([a-z0-9]+)-(.+)$/i);
     if (m && admIdSet.has(`${m[1]}-adm-${m[2]}`)) return `/admissions/${m[1]}-adm-${m[2]}`;
-    return `/card/${id}`;
+    return `/admissions/${encodeURIComponent(id)}`;
   };
 
   // Build ~64 rich, diverse featured records in < 15ms without walking all 9,000+ objects!

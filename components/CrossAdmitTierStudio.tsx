@@ -95,7 +95,7 @@ export default function CrossAdmitTierStudio() {
   const qRight = searchParams.get("right");
 
   const [tab, setTab] = useState<StudioTab>(
-    qTab === "shorts" || qTab === "bracket" || qTab === "tier" ? qTab : "tier"
+    qTab === "bracket" || qTab === "tier" ? qTab : "tier"
   );
   const [universities, setUniversities] = useState<TierUni[]>([]);
   const [loading, setLoading] = useState(true);
@@ -450,7 +450,7 @@ export default function CrossAdmitTierStudio() {
           </Link>
         </div>
 
-        {/* 3 Mode Switcher Tabs */}
+        {/* 2 Mode Switcher Tabs (Tier List & 16-School World Cup) */}
         <div className="flex flex-wrap gap-2 pt-1">
           {[
             {
@@ -462,11 +462,6 @@ export default function CrossAdmitTierStudio() {
               key: "bracket" as StudioTab,
               label: t.tier.tabBracket,
               sub: t.tier.bracketTitle,
-            },
-            {
-              key: "shorts" as StudioTab,
-              label: t.tier.tabShorts,
-              sub: t.tier.shortsTitle,
             },
           ].map((item) => {
             const active = tab === item.key;

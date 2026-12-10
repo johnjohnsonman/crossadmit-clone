@@ -197,7 +197,7 @@ export function buildAllReasonsForSide(params: {
     if (id.startsWith("g11-") && admIds.has(`g11-adm-${id.slice(4)}`)) {
       return `/admissions/g11-adm-${id.slice(4)}`;
     }
-    return `/card/${id}`;
+    return `/admissions/${encodeURIComponent(id)}`;
   };
 
   const allUnis = getUniversities();

@@ -259,7 +259,9 @@ export async function POST(
       return NextResponse.json({ success: false, error: "제목을 입력해 주세요." }, { status: 400 });
     }
 
-    const cleanUser = String(user || "ㅇㅇ").trim().slice(0, 20) || "ㅇㅇ";
+    const isIntl = uni.countryCode !== "KR";
+    const defaultGuest = isIntl ? "Anon" : "ㅇㅇ";
+    const cleanUser = String(user || defaultGuest).trim().slice(0, 20) || defaultGuest;
     const cleanContent = content ? String(content).trim().slice(0, 2000) : undefined;
     const pwHash = hashGuestPassword(password);
 
@@ -271,10 +273,10 @@ export async function POST(
       const item: LoungePost = {
         id: `${slug}-f-${Date.now().toString(36)}`,
         user: cleanUser,
-        badge: pwHash ? "유동" : "익명",
+        badge: isIntl ? "Guest" : pwHash ? "유동" : "익명",
         title: cleanTitle,
         content: cleanContent,
-        tag: String(tag || "일반"),
+        tag: String(tag || (isIntl ? "General" : "일반")),
         likes: 0,
         comments: 0,
         commentList: [],

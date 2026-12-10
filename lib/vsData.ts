@@ -131,7 +131,7 @@ function resolveDetailHref(id: string, admIds: Set<string>): string {
       if (admIds.has(cand)) return `/admissions/${cand}`;
     }
   }
-  return `/card/${id}`;
+  return `/admissions/${encodeURIComponent(id)}`;
 }
 
 export async function buildVsPairData(options: {
