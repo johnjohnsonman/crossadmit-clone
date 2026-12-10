@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -166,6 +166,30 @@ export default function SpecMatcherClient() {
   const [schoolSlug, setSchoolSlug] = useState<string>(searchParams.get("school") || "");
   const [schoolQuery, setSchoolQuery] = useState<string>("");
   const [schoolDropdownOpen, setSchoolDropdownOpen] = useState(false);
+  const schoolDropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!schoolDropdownOpen) return;
+    const handleOutside = (e: MouseEvent | TouchEvent) => {
+      if (
+        schoolDropdownRef.current &&
+        !schoolDropdownRef.current.contains(e.target as Node)
+      ) {
+        setSchoolDropdownOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSchoolDropdownOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("touchstart", handleOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("touchstart", handleOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [schoolDropdownOpen]);
 
   const [gpaScale, setGpaScale] = useState<"4.0" | "kr9">("4.0");
   const [gpa, setGpa] = useState<string>("3.92");
@@ -532,7 +556,7 @@ export default function SpecMatcherClient() {
       <section className="nb-box bg-white p-5 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3">
           {/* Target School Searchable Dropdown */}
-          <div className="lg:col-span-4 relative">
+          <div ref={schoolDropdownRef} className="lg:col-span-4 relative">
             <label className="block text-[11px] font-black text-stone-500 mb-1">
               {isKo ? "목표 대학 (선택 · 1,142개 대학)" : "Target University (Optional)"}
             </label>
