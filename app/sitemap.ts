@@ -6,6 +6,7 @@ import {
   getTrackGroupConfigs,
   getAdmissionRecords,
 } from "@/lib/dataStore";
+import { GUIDE_ARTICLES } from "@/lib/guidesData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.crossadmit.com";
@@ -27,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/study-in-korea?lang=zh`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/study-in-korea?lang=ja`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/study-in-korea?lang=vi`, lastModified: now, changeFrequency: "daily", priority: 0.88 },
+    { url: `${baseUrl}/guides`, lastModified: now, changeFrequency: "daily", priority: 0.94 },
     { url: `${baseUrl}/partners`, lastModified: now, changeFrequency: "weekly", priority: 0.88 },
     { url: `${baseUrl}/crossadmit`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/crossadmit/register`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
@@ -274,5 +276,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
     });
 
-  return [...staticRoutes, ...matchRoutes, ...uniRoutes, ...vsRoutes, ...admissionRoutes];
+  const guideRoutes: MetadataRoute.Sitemap = GUIDE_ARTICLES.map((a) => ({
+    url: `${baseUrl}/guides/${a.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.88,
+  }));
+
+  return [...staticRoutes, ...guideRoutes, ...matchRoutes, ...uniRoutes, ...vsRoutes, ...admissionRoutes];
 }

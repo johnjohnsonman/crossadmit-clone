@@ -84,6 +84,11 @@ export default function Footer() {
               <li><Link href="/map" className="hover:text-[#FDE047]">{t.nav.map}</Link></li>
               <li><Link href="/lounge" className="hover:text-[#FDE047]">{t.nav.lounge}</Link></li>
               <li><Link href="/study-in-korea" className="hover:text-[#FDE047]">Study in Korea</Link></li>
+              <li>
+                <Link href="/guides" className="text-[#A3E635] font-black hover:underline">
+                  {lang === "ko" ? "📚 가이드 · 유학 비용 계산기 · PDF 자료실" : "📚 Guides · Cost Calculator · Free PDF Library"}
+                </Link>
+              </li>
             </ul>
           </div>
 

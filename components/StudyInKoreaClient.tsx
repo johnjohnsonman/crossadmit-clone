@@ -17,6 +17,7 @@ import {
   Database,
   ChevronDown,
   X,
+  BookOpen,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { pickText } from "@/lib/i18n";
@@ -336,6 +337,39 @@ export default function StudyInKoreaClient({
             </div>
           </Link>
         </div>
+
+        {/* Highlight Banner to Integrated Guides + Cost Calculator + Free PDF Library */}
+        <Link
+          href="/guides"
+          className="rounded-xl border-2 border-[#18181B] bg-[#A3E635] hover:bg-[#bef264] px-4 py-3.5 transition flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+        >
+          <div className="flex items-start sm:items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#18181B] text-[#FDE047] flex items-center justify-center shrink-0">
+              <BookOpen className="w-4 h-4" />
+            </div>
+            <div>
+              <div className="text-sm font-black text-[#18181B]">
+                {lang === "zh"
+                  ? "📚 韩国留学博客 · 1年费用计算器 · D-Day签证清单 · 免费PDF资料库"
+                  : lang === "ja"
+                  ? "📚 韓国留学ガイド · 1年費用計算機 · D-Dayチェックリスト · 無料PDF資料室"
+                  : isKo
+                  ? "📚 한국 유학·입시 가이드 · 1년 유학 비용 계산기 · D-Day 체크리스트 · 무료 PDF 자료실"
+                  : "📚 Study in Korea Guides · 1-Year Cost Calculator · D-Day Checklist · Free PDF Kit"}
+              </div>
+              <div className="text-xs font-bold text-[#18181B]/80">
+                {lang === "zh"
+                  ? "学费/房租/TOPIK奖学金一键换算(KRW·CNY·USD) + 2026免费PDF留学指南下载"
+                  : isKo
+                  ? "등록금·기숙사·원룸·TOPIK 장학금 5개 통화 자동 계산 + 2026 무료 스타터킷 PDF 다운로드"
+                  : "Auto-calculate tuition, housing & TOPIK scholarships in 5 currencies + Free 2026 Starter Kit PDF"}
+              </div>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1 rounded-lg bg-[#18181B] text-[#FDE047] px-3 py-1.5 text-xs font-black shrink-0">
+            {isKo ? "가이드·자료실 열기" : "Open Guides & Kit"} <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </Link>
       </section>
 
       {/* 2. TOP 6 CROSS-ADMIT MATCHUPS (FIXED CLEAN PERCENTAGES) */}

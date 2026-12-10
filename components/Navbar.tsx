@@ -15,6 +15,7 @@ import {
   Award,
   Target,
   PlaySquare,
+  BookOpen,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import LanguageDropdown from "./LanguageDropdown";
@@ -73,6 +74,19 @@ export default function Navbar() {
         p.startsWith("/forum") ||
         p.startsWith("/study-in-korea"),
     },
+    {
+      href: "/guides",
+      label:
+        lang === "ko"
+          ? "가이드·자료실"
+          : lang === "zh"
+          ? "指南·资料"
+          : lang === "ja"
+          ? "ガイド·資料"
+          : "Guides",
+      icon: BookOpen,
+      match: (p: string) => p.startsWith("/guides"),
+    },
   ];
 
   return (
@@ -99,7 +113,7 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-lg px-3 py-2 text-sm font-bold flex items-center gap-1.5 whitespace-nowrap transition ${
+                  className={`rounded-lg px-2.5 py-2 text-[13px] font-bold flex items-center gap-1.5 whitespace-nowrap transition ${
                     active
                       ? "bg-[#18181B] text-[#FDE047] font-black"
                       : "text-stone-700 hover:bg-stone-100 hover:text-[#111111]"

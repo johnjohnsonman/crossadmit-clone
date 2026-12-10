@@ -59,7 +59,9 @@ export async function GET() {
 - Global Cross-Admit Rankings: https://www.crossadmit.com/rankings
 - University YouTube Video Archive (${unis.length.toLocaleString()} Universities, Auto-Updated Daily): https://www.crossadmit.com/youtube
 - Study in Korea Hub (International Applicants — EN/ZH/JA/VI/KO): https://www.crossadmit.com/study-in-korea | https://www.crossadmit.com/study-in-korea?lang=zh | https://www.crossadmit.com/study-in-korea?lang=ja | https://www.crossadmit.com/study-in-korea?lang=vi
-- University Tier List & World Cup: https://www.crossadmit.com/tier
+- Guides, Resource Library & Study-in-Korea Cost Calculator (10 Deep Guides + Free Starter Kit PDF): https://www.crossadmit.com/guides | https://www.crossadmit.com/guides/study-in-korea-cost-2026 | https://www.crossadmit.com/guides/gks-scholarship-complete-guide-2026 | https://www.crossadmit.com/guides/d2-d4-visa-arc-checklist-korea | https://www.crossadmit.com/resources/Study-in-Korea-2026-Starter-Kit.pdf
+- Advertising, Sponsorships & University Partners (Media Kit PDF): https://www.crossadmit.com/partners
+- University Rate % Bands & World Cup: https://www.crossadmit.com/tier
 - Global Campus Map: https://www.crossadmit.com/map
 - Submit Your Cross-Admit Record: https://www.crossadmit.com/crossadmit/register
 
