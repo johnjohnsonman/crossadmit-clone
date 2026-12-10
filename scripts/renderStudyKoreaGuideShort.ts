@@ -167,19 +167,19 @@ const CONFIGS: StudyKoreaVideoConfig[] = [
       { name: "SKKU (Sungkyunkwan)", costLabel: "~$6,200 / yr", pct: 88, logoKey: "skku", color: "#047857" },
       { name: "Seoul National (SNU)", costLabel: "~$3,800 / yr", pct: 55, logoKey: "snu", color: "#0F3460" },
     ],
-    act2Note: "National SNU is ~50% cheaper — and KAIST STEM can be $0 tuition!",
+    act2Note: "SNU is ~50% cheaper — KAIST STEM can be $0 tuition!",
     act3Tag: "🏆 SCHOLARSHIP HACKS — TOPIK & GKS",
-    act3Title: "4 Ways International Students Cut Costs",
+    act3Title: "4 Ways to Slash Korea Tuition",
     hacks: [
       { badge: "TOPIK Level 4", title: "30–50% Tuition Off", sub: "Automatic at top unis" },
       { badge: "TOPIK Level 5–6", title: "50–100% Tuition Off", sub: "Yonsei, KU, SKKU waivers" },
       { badge: "GKS Full Grant", title: "100% Free + Airfare", sub: "+ ₩1.0M/mo living stipend" },
       { badge: "D-2 Part-Time", title: "Up to 25 hrs / week", sub: "Legal with TOPIK 3–4+" },
     ],
-    hubBadge: "FREE INTERACTIVE HUB + PDF KIT",
+    hubBadge: "FREE HUB + 2026 PDF KIT",
     hubTitle: "CrossAdmit Study-in-Korea Guides",
-    hubFeatures: ["5-Currency Calculator", "D-2 Visa Checklist", "Free 2026 PDF Kit"],
-    hubFooter: "Calculate KRW/USD/CNY/VND/JPY + Download Free Starter Kit PDF!",
+    hubFeatures: ["Cost Calculator", "D-2 Checklist", "Free PDF Kit"],
+    hubFooter: "5-Currency Calculator + Free 2026 Starter Kit PDF!",
     ctaBigNum: "FREE",
     ctaHeadline1: "Calculate Your Korea Budget!",
     ctaHeadline2: "+ Free 2026 Starter Kit PDF",
@@ -718,7 +718,9 @@ async function renderOne(cfg: StudyKoreaVideoConfig) {
 }
 
 async function main() {
+  const onlyArg = process.argv.find((a) => a.startsWith("--only="))?.split("=")[1];
   for (const cfg of CONFIGS) {
+    if (onlyArg && cfg.lang !== onlyArg && cfg.id !== onlyArg) continue;
     await renderOne(cfg);
   }
 }

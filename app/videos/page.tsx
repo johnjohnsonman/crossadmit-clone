@@ -27,8 +27,8 @@ export const metadata: Metadata = {
 export default function UniversityVideosPage() {
   const { videos, uniSummaries } = buildUniversityVideosCatalog();
 
-  // Pass top 48 curated videos on SSR for lean <520KB HTML (matches 36-card initial viewport); client hydrates full 4,597 catalog via /api/videos
-  const initialVideos = videos.slice(0, 48);
+  // Pass top 36 curated videos on SSR for lean <520KB HTML (matches 36-card initial viewport); client hydrates full catalog via /api/videos
+  const initialVideos = videos.slice(0, 36);
 
   const jsonLd = {
     "@context": "https://schema.org",
