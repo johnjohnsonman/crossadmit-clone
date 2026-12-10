@@ -83,6 +83,8 @@ export default function Navbar() {
           ? "指南·资料"
           : lang === "ja"
           ? "ガイド·資料"
+          : lang === "vi"
+          ? "Cẩm nang"
           : "Guides",
       icon: BookOpen,
       match: (p: string) => p.startsWith("/guides"),

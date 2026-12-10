@@ -181,6 +181,7 @@ export default function PartnersHubClient() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [showOptional, setShowOptional] = useState(false);
 
   const toggleCountry = (c: string) => {
     setTargetCountries((prev) =>
@@ -477,7 +478,7 @@ export default function PartnersHubClient() {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-6">
             {/* Hidden honeypot */}
             <input
               type="text"
@@ -490,167 +491,234 @@ export default function PartnersHubClient() {
             />
 
             {errorMsg && (
-              <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-800">
+              <div className="rounded-xl border-2 border-rose-400 bg-rose-50 px-4 py-3 text-sm font-black text-rose-800">
                 {errorMsg}
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label className="space-y-1.5 block">
-                <span className="text-xs font-black text-[#111111]">문의 유형 *</span>
-                <select
-                  value={inquiryType}
-                  onChange={(e) => setInquiryType(e.target.value)}
-                  className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-[#FAFAF9] px-3.5 py-2.5 text-xs sm:text-sm font-bold outline-none"
-                >
-                  <option value="Study in Korea 파트너 입점">Study in Korea 공식 파트너 입점</option>
-                  <option value="광고 집행 문의">배너 · 대학/VS 스폰서 광고 집행</option>
-                  <option value="CPA / 성과형 리드 제휴">CPA · 성과형 상담 리드 제휴</option>
-                  <option value="숏폼 브랜디드 협업">다국어 YouTube Shorts / Reels 협업</option>
-                  <option value="대학 입학처·국제처 공식 제휴">대학 입학처 · 국제처 공식 제휴</option>
-                  <option value="기타 비즈니스 제휴">기타 비즈니스 / 데이터 제휴</option>
-                </select>
-              </label>
-
-              <label className="space-y-1.5 block">
-                <span className="text-xs font-black text-[#111111]">업종 · 파트너 분야 *</span>
-                <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-[#FAFAF9] px-3.5 py-2.5 text-xs sm:text-sm font-bold outline-none"
-                >
-                  {PARTNER_CATEGORIES.map((c) => (
-                    <option key={c.id} value={c.titleKo}>
-                      {c.titleKo}
-                    </option>
-                  ))}
-                  <option value="기타 서비스 / 브랜드">기타 서비스 / 브랜드</option>
-                </select>
-              </label>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label className="space-y-1.5 block">
-                <span className="text-xs font-black text-[#111111]">회사 / 학원 / 기관명 *</span>
-                <input
-                  type="text"
-                  required
-                  value={companyName}
-                  onChange={(e) => setCompanyName(e.target.value)}
-                  placeholder="예: 크로스유학컨설팅 / OO어학원 / OO스테이"
-                  className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold outline-none"
-                />
-              </label>
-
-              <label className="space-y-1.5 block">
-                <span className="text-xs font-black text-[#111111]">담당자명 / 직함 *</span>
-                <input
-                  type="text"
-                  required
-                  value={contactName}
-                  onChange={(e) => setContactName(e.target.value)}
-                  placeholder="예: 김OO 팀장"
-                  className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold outline-none"
-                />
-              </label>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <label className="space-y-1.5 block">
-                <span className="text-xs font-black text-[#111111]">이메일 *</span>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@company.com"
-                  className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold outline-none"
-                />
-              </label>
-
-              <label className="space-y-1.5 block">
-                <span className="text-xs font-black text-[#111111]">연락처 (전화 / 카카오 / WeChat)</span>
-                <input
-                  type="text"
-                  value={phoneOrMessenger}
-                  onChange={(e) => setPhoneOrMessenger(e.target.value)}
-                  placeholder="예: 010-0000-0000 / Kakao ID"
-                  className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold outline-none"
-                />
-              </label>
-
-              <label className="space-y-1.5 block">
-                <span className="text-xs font-black text-[#111111]">희망 월 예산 / 정산 방식</span>
-                <select
-                  value={budgetRange}
-                  onChange={(e) => setBudgetRange(e.target.value)}
-                  className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-[#FAFAF9] px-3.5 py-2.5 text-xs sm:text-sm font-bold outline-none"
-                >
-                  <option value="월 30~80만원 (파트너 입점)">월 30~80만원 (파트너 입점)</option>
-                  <option value="월 100~200만원 (배너/대학 스폰서)">월 100~200만원 (배너·대학 스폰서)</option>
-                  <option value="월 250만원 이상 (풀퍼널·숏폼 포함)">월 250만원+ (풀퍼널·숏폼 포함)</option>
-                  <option value="CPA / 성과형 리드 정산 희망">CPA / 성과형 리드 정산 희망</option>
-                  <option value="대학 기관 연간 패키지 (연 500만원)">대학 입학처·국제처 연간 패키지</option>
-                </select>
-              </label>
-            </div>
-
-            <label className="space-y-1.5 block">
-              <span className="text-xs font-black text-[#111111]">홈페이지 / SNS 링크 (선택)</span>
-              <input
-                type="url"
-                value={website}
-                onChange={(e) => setWebsite(e.target.value)}
-                placeholder="https://..."
-                className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold outline-none"
-              />
-            </label>
-
-            <div className="space-y-1.5">
-              <span className="text-xs font-black text-[#111111] block">희망 타겟 국가 / 유학생 권역</span>
-              <div className="flex flex-wrap gap-2">
-                {TARGET_COUNTRY_OPTIONS.map((c) => {
-                  const active = targetCountries.includes(c);
+            {/* STEP 1: GIANT 4-TILE INQUIRY TYPE */}
+            <div className="space-y-2.5">
+              <div className="text-base sm:text-lg font-black text-[#111111]">
+                {isEn ? "1. Select Inquiry Type" : "1. 어떤 제휴를 원하시나요?"}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {[
+                  {
+                    value: "Study in Korea 파트너 입점",
+                    emoji: "🤝",
+                    title: isEn ? "Partner Listing" : "파트너 입점",
+                    sub: isEn ? "Housing · Visa · Academy" : "학원·유학·주거·이사·유심",
+                  },
+                  {
+                    value: "광고 집행 문의",
+                    emoji: "📢",
+                    title: isEn ? "Banner / Sponsor" : "배너 · 스폰서 광고",
+                    sub: isEn ? "Top pages & VS hubs" : "메인·대학·VS 고정 노출",
+                  },
+                  {
+                    value: "CPA / 성과형 리드 제휴",
+                    emoji: "🎯",
+                    title: isEn ? "Lead Gen (CPA)" : "성과형 상담 리드",
+                    sub: isEn ? "Pay per qualified lead" : "실제 상담 신청 건당 정산",
+                  },
+                  {
+                    value: "숏폼 브랜디드 협업",
+                    emoji: "🎬",
+                    title: isEn ? "Shorts / Uni Promo" : "숏폼 · 대학 공식 제휴",
+                    sub: isEn ? "YT Shorts & IG Reels" : "다국어 영상·입학처 홍보",
+                  },
+                ].map((opt) => {
+                  const active = inquiryType === opt.value;
                   return (
                     <button
-                      key={c}
+                      key={opt.value}
                       type="button"
-                      onClick={() => toggleCountry(c)}
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-black cursor-pointer transition ${
+                      onClick={() => setInquiryType(opt.value)}
+                      className={`rounded-2xl border-2 p-4 text-left transition cursor-pointer ${
                         active
-                          ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                          : "bg-white text-stone-700 border-stone-300 hover:border-[#18181B]"
+                          ? "bg-[#18181B] text-white border-[#18181B] shadow-[4px_4px_0_#A3E635]"
+                          : "bg-[#FAFAF9] text-[#111111] border-stone-300 hover:border-[#18181B]"
                       }`}
                     >
-                      {c}
+                      <div className="text-2xl">{opt.emoji}</div>
+                      <div className={`text-base font-black mt-1 ${active ? "text-[#FDE047]" : "text-[#111111]"}`}>
+                        {opt.title}
+                      </div>
+                      <div className={`text-xs font-semibold mt-0.5 ${active ? "text-stone-300" : "text-stone-600"}`}>
+                        {opt.sub}
+                      </div>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <label className="space-y-1.5 block">
-              <span className="text-xs font-black text-[#111111]">상세 문의 내용</span>
-              <textarea
-                rows={4}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="희망 노출 대학/지면, 제공하시는 유학생 서비스 특징, 희망 시작 시기 등을 자유롭게 적어주세요."
-                className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium outline-none resize-y"
-              />
-            </label>
+            {/* STEP 2: JUST 3 BIG REQUIRED INPUTS */}
+            <div className="space-y-3 rounded-2xl border-2 border-[#18181B] bg-[#FFFBEB] p-5 sm:p-6">
+              <div className="text-base sm:text-lg font-black text-[#111111]">
+                {isEn ? "2. Essential Info (Only 3 Fields!)" : "2. 기본 정보 딱 3칸만 입력하세요"}
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <label className="space-y-1.5 block">
+                  <span className="text-sm font-black text-[#111111] block">
+                    {isEn ? "Company / School *" : "회사 · 학원 · 기관명 *"}
+                  </span>
+                  <input
+                    type="text"
+                    required
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    placeholder={isEn ? "e.g. Seoul Stay / ABC Academy" : "예: OO어학원 / OO스테이"}
+                    className="w-full rounded-xl border-2 border-[#18181B] bg-white px-4 py-4 text-base font-bold outline-none"
+                  />
+                </label>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <span className="text-[11px] font-semibold text-stone-500">
-                접수 내용은 CrossAdmit 파트너스 DB에 안전하게 저장되며, 외부에 절대 공개되지 않습니다.
+                <label className="space-y-1.5 block">
+                  <span className="text-sm font-black text-[#111111] block">
+                    {isEn ? "Contact Name *" : "담당자 성함 *"}
+                  </span>
+                  <input
+                    type="text"
+                    required
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder={isEn ? "e.g. Alex Kim" : "예: 김OO 팀장"}
+                    className="w-full rounded-xl border-2 border-[#18181B] bg-white px-4 py-4 text-base font-bold outline-none"
+                  />
+                </label>
+
+                <label className="space-y-1.5 block">
+                  <span className="text-sm font-black text-[#111111] block">
+                    {isEn ? "Work Email *" : "회신 이메일 *"}
+                  </span>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@company.com"
+                    className="w-full rounded-xl border-2 border-[#18181B] bg-white px-4 py-4 text-base font-bold outline-none"
+                  />
+                </label>
+              </div>
+
+              <label className="space-y-1.5 block pt-1">
+                <span className="text-sm font-black text-stone-700 block">
+                  {isEn ? "Quick Note or Phone / Messenger (Optional)" : "간단한 문의 내용 · 전화/카카오 연락처 (선택)"}
+                </span>
+                <textarea
+                  rows={2}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder={
+                    isEn
+                      ? "Tell us your service or preferred start month (optional)"
+                      : "원하시는 노출 지면, 연락처, 시작 시기 등을 편하게 1~2줄 적어주세요."
+                  }
+                  className="w-full rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-white px-4 py-3 text-base font-medium outline-none resize-y"
+                />
+              </label>
+
+              {/* Expandable Optional Details */}
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowOptional((v) => !v)}
+                  className="text-sm font-black text-stone-700 hover:text-[#111111] underline cursor-pointer"
+                >
+                  {showOptional
+                    ? isEn
+                      ? "▲ Hide optional details"
+                      : "▲ 세부 조건 닫기"
+                    : isEn
+                    ? "▼ Add optional details (category, budget, target countries, website)"
+                    : "▼ 세부 조건 추가 입력하기 (업종·예산·타겟 국가·홈페이지 — 선택)"}
+                </button>
+
+                {showOptional && (
+                  <div className="mt-4 pt-4 border-t border-amber-200 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <label className="space-y-1.5 block">
+                        <span className="text-xs font-black text-[#111111]">업종 · 파트너 분야</span>
+                        <select
+                          value={category}
+                          onChange={(e) => setCategory(e.target.value)}
+                          className="w-full rounded-xl border-2 border-stone-300 bg-white px-3.5 py-3 text-sm font-bold outline-none"
+                        >
+                          {PARTNER_CATEGORIES.map((c) => (
+                            <option key={c.id} value={c.titleKo}>
+                              {c.titleKo}
+                            </option>
+                          ))}
+                          <option value="기타 서비스 / 브랜드">기타 서비스 / 브랜드</option>
+                        </select>
+                      </label>
+
+                      <label className="space-y-1.5 block">
+                        <span className="text-xs font-black text-[#111111]">희망 월 예산 / 정산 방식</span>
+                        <select
+                          value={budgetRange}
+                          onChange={(e) => setBudgetRange(e.target.value)}
+                          className="w-full rounded-xl border-2 border-stone-300 bg-white px-3.5 py-3 text-sm font-bold outline-none"
+                        >
+                          <option value="월 30~80만원 (파트너 입점)">월 30~80만원 (파트너 입점)</option>
+                          <option value="월 100~200만원 (배너/대학 스폰서)">월 100~200만원 (배너·대학 스폰서)</option>
+                          <option value="월 250만원 이상 (풀퍼널·숏폼 포함)">월 250만원+ (풀퍼널·숏폼 포함)</option>
+                          <option value="CPA / 성과형 리드 정산 희망">CPA / 성과형 리드 정산 희망</option>
+                          <option value="대학 기관 연간 패키지 (연 500만원)">대학 입학처·국제처 연간 패키지</option>
+                        </select>
+                      </label>
+
+                      <label className="space-y-1.5 block">
+                        <span className="text-xs font-black text-[#111111]">전화 / 카카오 / 홈페이지</span>
+                        <input
+                          type="text"
+                          value={phoneOrMessenger}
+                          onChange={(e) => setPhoneOrMessenger(e.target.value)}
+                          placeholder="010-0000-0000 또는 https://..."
+                          className="w-full rounded-xl border-2 border-stone-300 bg-white px-3.5 py-3 text-sm font-semibold outline-none"
+                        />
+                      </label>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <span className="text-xs font-black text-[#111111] block">희망 타겟 국가 / 유학생 권역</span>
+                      <div className="flex flex-wrap gap-2">
+                        {TARGET_COUNTRY_OPTIONS.map((c) => {
+                          const active = targetCountries.includes(c);
+                          return (
+                            <button
+                              key={c}
+                              type="button"
+                              onClick={() => toggleCountry(c)}
+                              className={`rounded-lg border-2 px-3 py-1.5 text-xs font-black cursor-pointer transition ${
+                                active
+                                  ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                                  : "bg-white text-stone-700 border-stone-300 hover:border-[#18181B]"
+                              }`}
+                            >
+                              {c}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <span className="text-xs sm:text-sm font-semibold text-stone-500">
+                🔒 {isEn ? "Strictly private. We reply within 24 business hours." : "접수 내용은 안전하게 비공개 저장되며 24시간 내 회신드립니다."}
               </span>
               <button
                 type="submit"
                 disabled={submitting}
-                className="nb-btn bg-[#18181B] text-[#FDE047] disabled:opacity-50 px-6 py-3 text-xs sm:text-sm font-black inline-flex items-center gap-2 cursor-pointer"
+                className="nb-btn bg-[#18181B] text-[#FDE047] disabled:opacity-50 px-8 py-4 text-base sm:text-lg font-black inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Send className="w-4 h-4" />
-                <span>{submitting ? "접수 중..." : "비즈니스 · 파트너 문의 제출 →"}</span>
+                <Send className="w-5 h-5" />
+                <span>{submitting ? (isEn ? "Sending..." : "접수 중...") : isEn ? "Submit Partner Inquiry →" : "비즈니스 · 파트너 문의 제출 →"}</span>
               </button>
             </div>
           </form>

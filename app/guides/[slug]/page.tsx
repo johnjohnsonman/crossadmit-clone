@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, FileDown, Sparkles } from "lucide-react";
 import StructuredData from "@/components/StructuredData";
+import SimpleConciergeForm from "@/components/SimpleConciergeForm";
 import { GUIDE_ARTICLES, getGuideBySlug } from "@/lib/guidesData";
 
 export const revalidate = 300;
@@ -206,6 +207,18 @@ export default async function GuideDetailPage({
           ))}
         </div>
       </article>
+
+      {/* Big & Simple 30-Sec Concierge Form on Every Guide Article */}
+      <SimpleConciergeForm
+        sourcePath={`/guides/${art.slug}`}
+        defaultNeed={
+          art.category === "visa-settlement"
+            ? "housing"
+            : art.category === "cost-scholarship"
+            ? "admissions"
+            : "admissions"
+        }
+      />
 
       {/* More Guides */}
       <section className="space-y-3">

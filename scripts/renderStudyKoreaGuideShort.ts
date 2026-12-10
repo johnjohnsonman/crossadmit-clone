@@ -10,7 +10,7 @@ const FPS = 24;
 
 interface StudyKoreaVideoConfig {
   id: string;
-  lang: "zh" | "en";
+  lang: "zh" | "en" | "vi" | "ja";
   voice: string;
   rate: string;
   fontStack: string;
@@ -223,6 +223,168 @@ const CONFIGS: StudyKoreaVideoConfig[] = [
         "How much does studying in South Korea REALLY cost in 2026? 🇰🇷💰\n\nReal 1-year undergraduate tuition breakdown:\n🏫 Yonsei University: ~$7,000/yr\n🏫 Korea University: ~$6,500/yr\n🏫 SKKU: ~$6,200/yr\n🏫 Seoul National University (National): ~$3,800/yr — almost HALF!\n\n🏆 Plus TOPIK Level 4–6 cuts tuition 30–100%, and GKS covers 100% tuition + airfare + monthly stipend.\n\nTry our FREE 5-Currency Korea Cost Calculator + Download the 2026 Study-in-Korea Starter Kit PDF 👉 crossadmit.com/guides (link in bio)\n\n#studyinkorea #koreanuniversity #snu #yonsei #koreauniversity #gks #gksscholarship #topik #seoul #internationalstudents #crossadmit #reels",
     },
   },
+  {
+    id: "study-korea-cost-guide-vi",
+    lang: "vi",
+    voice: "vi-VN-NamMinhNeural",
+    rate: "+10%",
+    fontStack: "Segoe UI, Arial, sans-serif",
+    badgeTop: "🇰🇷 DU HỌC HÀN QUỐC 2026 · CROSSADMIT",
+    act1Tag: "CHI PHÍ DU HỌC HÀN QUỐC 2026 · 252 TRƯỜNG",
+    act1Title: "Du học Hàn Quốc 1 năm tốn bao nhiêu tiền?",
+    box1Label: "Học phí 1 năm",
+    box1Val: "95tr – 180tr ₫",
+    box2Label: "Thuê nhà Seoul/th",
+    box2Val: "11tr – 16tr ₫",
+    box3Label: "Tổng 1 năm (Chưa trừ học bổng)",
+    box3Val: "~280tr – 440tr VNĐ / năm",
+    scanStatus: "Đang so sánh học phí 252 ĐH Hàn Quốc & học bổng...",
+    hookBottom: "SNU rẻ gần bằng 1/2 Yonsei & Korea?!",
+    act2Tag: "💰 SO SÁNH HỌC PHÍ TOP ĐH HÀN QUỐC",
+    act2Title: "Công lập vs Tư thục chênh lệch cực lớn!",
+    uniBars: [
+      { name: "ĐH Yonsei", costLabel: "~178tr ₫/năm", pct: 100, logoKey: "yonsei", color: "#2563EB" },
+      { name: "ĐH Korea", costLabel: "~165tr ₫/năm", pct: 92, logoKey: "korea", color: "#B91C1C" },
+      { name: "ĐH Sungkyunkwan", costLabel: "~158tr ₫/năm", pct: 88, logoKey: "skku", color: "#047857" },
+      { name: "ĐH Quốc gia Seoul", costLabel: "~96tr ₫/năm", pct: 55, logoKey: "snu", color: "#0F3460" },
+    ],
+    act2Note: "SNU công lập rẻ gần 50% — KAIST còn miễn 100% học phí!",
+    act3Tag: "🏆 MẸO SĂN HỌC BỔNG TOPIK & GKS",
+    act3Title: "4 cách giảm mạnh chi phí du học Hàn",
+    hacks: [
+      { badge: "TOPIK 4", title: "Giảm 30–50% học phí", sub: "Áp dụng ngay kỳ đầu" },
+      { badge: "TOPIK 5–6", title: "Giảm 50–100% học phí", sub: "Yonsei, Korea, SKKU" },
+      { badge: "Học bổng GKS", title: "Miễn 100% + Vé bay", sub: "+ 1tr KRW/tháng sinh hoạt" },
+      { badge: "Visa D-2", title: "Làm thêm 25 giờ/tuần", sub: "Hợp pháp khi có TOPIK 3+" },
+    ],
+    hubBadge: "CÔNG CỤ MIỄN PHÍ + PDF 2026",
+    hubTitle: "Cẩm Nang Du Học CrossAdmit",
+    hubFeatures: ["Tính phí VND", "Checklist D-2", "PDF Miễn Phí"],
+    hubFooter: "Tự tính chi phí ra VNĐ + Tải miễn phí PDF 2026!",
+    ctaBigNum: "FREE",
+    ctaHeadline1: "Tính Chi Phí Ra VNĐ Trong 3s!",
+    ctaHeadline2: "+ Tải Miễn Phí Cẩm Nang PDF",
+    ctaSub: "Comment trường Hàn bạn mơ ước 👇",
+    ctaUrl: "crossadmit.com/guides",
+    ctaBottomLine: "🇰🇷 252 Trường Hàn · Tính Phí VNĐ · Học Bổng GKS · PDF",
+    narration: [
+      "Du học Hàn Quốc năm 2026 một năm thực tế tốn bao nhiêu tiền? Tổng học phí, nhà ở Seoul và sinh hoạt khoảng hai trăm tám mươi đến bốn trăm bốn mươi triệu đồng nếu chưa trừ học bổng.",
+      "Nhưng hãy nhìn sự chênh lệch học phí! Đại học tư thục như Yonsei khoảng một trăm bảy mươi tám triệu một năm, Korea một trăm sáu mươi lăm triệu, Sungkyunkwan một trăm năm mươi tám triệu. Trong khi đó Đại học Quốc gia Seoul chỉ khoảng chín mươi sáu triệu, gần như rẻ bằng một nửa!",
+      "Quan trọng hơn là học bổng! Có TOPIK 4 được giảm ngay 30 đến 50 phần trăm học phí, TOPIK 5 hoặc 6 giảm tới 100 phần trăm, còn học bổng chính phủ GKS miễn toàn bộ học phí, vé máy bay và trợ cấp mỗi tháng một triệu won.",
+      "Muốn tự tính chi phí du học ra tiền Việt Nam Đồng trong 3 giây và tải miễn phí cẩm nang PDF 2026, hãy vào ngay crossadmit chấm com gạch chéo guides!",
+    ],
+    subtitles: [
+      "Du học Hàn Quốc 2026: ~280tr–440tr VNĐ/năm (chưa trừ học bổng!) 🇰🇷💰",
+      "ĐH Quốc gia Seoul (~96tr/năm) rẻ gần bằng 1/2 Yonsei & Korea!",
+      "TOPIK 4–6 giảm 30–100% học phí + GKS bao trọn gói & trợ cấp hàng tháng!",
+      "Tính chi phí ra VNĐ + Tải miễn phí PDF 2026 👉 crossadmit.com/guides",
+    ],
+    youtube: {
+      title: "Du học Hàn Quốc 2026 tốn bao nhiêu tiền 1 năm? SNU rẻ bằng 1/2 Yonsei + Học bổng GKS & TOPIK! 🇰🇷💰 #shorts #duhochanquoc",
+      description:
+        "Chi phí du học Hàn Quốc 2026 thực tế hết bao nhiêu tiền Việt Nam Đồng? So sánh học phí 252 trường ĐH Hàn Quốc (SNU, Yonsei, Korea, SKKU, KAIST) + Học bổng TOPIK 30–100% và GKS toàn phần!\n\n📚 Dùng miễn phí Công cụ tính chi phí du học Hàn đổi ra VNĐ + Tải PDF Cẩm nang Du học Hàn 2026\n👉 https://www.crossadmit.com/guides\n🇰🇷 Tra cứu 252 trường ĐH Hàn Quốc (Hệ tiếng Anh & GKS) 👉 https://www.crossadmit.com/study-in-korea?lang=vi\n\n#duhochanquoc #chiphiduhochanquoc #hocbonggks #topik #snu #yonsei #koreauniversity #skku #visad2 #crossadmit #shorts",
+      tags: [
+        "du học Hàn Quốc",
+        "chi phí du học Hàn Quốc",
+        "học bổng GKS",
+        "TOPIK",
+        "Seoul National University",
+        "Yonsei",
+        "Korea University",
+        "SKKU",
+        "visa D2",
+        "CrossAdmit",
+        "shorts",
+      ],
+      pinnedComment:
+        "📚 Tính chi phí du học Hàn Quốc ra VNĐ + Tải miễn phí PDF Cẩm nang 2026 👉 https://www.crossadmit.com/guides\nBạn đang nhắm tới trường đại học Hàn Quốc nào? Comment bên dưới nhé! 👇",
+    },
+    instagram: {
+      caption:
+        "Du học Hàn Quốc 2026 thực tế tốn bao nhiêu tiền 1 năm? 🇰🇷💰\n\nSo sánh học phí bậc Cử nhân tại các trường TOP Hàn Quốc:\n🏫 ĐH Yonsei: ~178 triệu VNĐ/năm\n🏫 ĐH Korea: ~165 triệu VNĐ/năm\n🏫 ĐH Sungkyunkwan (SKKU): ~158 triệu VNĐ/năm\n🏫 ĐH Quốc gia Seoul (SNU): chỉ ~96 triệu VNĐ/năm (gần bằng một nửa!)\n\n🏆 Cộng thêm TOPIK 4–6 giảm 30–100% học phí và học bổng Chính phủ GKS toàn phần!\n\nDùng ngay Công cụ tính chi phí ra VNĐ + Tải miễn phí PDF Cẩm nang Du học Hàn 2026 👉 crossadmit.com/guides (link ở bio)\n\n#duhochanquoc #chiphiduhochanquoc #hocbonggks #topik #snu #yonsei #koreauniversity #skku #visad2 #crossadmit #reels",
+    },
+  },
+  {
+    id: "study-korea-cost-guide-ja",
+    lang: "ja",
+    voice: "ja-JP-KeitaNeural",
+    rate: "+10%",
+    fontStack: "Meiryo, Yu Gothic, Segoe UI, sans-serif",
+    badgeTop: "🇰🇷 2026 韓国留学ガイド · CROSSADMIT",
+    act1Tag: "2026 韓国留学リアル費用 · 252大学データ",
+    act1Title: "2026年 韓国留学、1年間でいくらかかる？",
+    box1Label: "年間学費（学部）",
+    box1Val: "約52万〜103万円",
+    box2Label: "ソウル家賃（月額）",
+    box2Val: "約6.5万〜9万円",
+    box3Label: "1年間合計（奨学金なし・食費込）",
+    box3Val: "約165万〜250万円 / 年",
+    scanStatus: "韓国252大学の学費と奨学金を比較中...",
+    hookBottom: "ソウル大は延世・高麗大のほぼ半額？！",
+    act2Tag: "💰 韓国トップ名門大学 1年間学費比較",
+    act2Title: "国立 vs 私立の学費差がすごい！",
+    uniBars: [
+      { name: "延世大学 Yonsei", costLabel: "約103万円/年", pct: 100, logoKey: "yonsei", color: "#2563EB" },
+      { name: "高麗大学 Korea U", costLabel: "約96万円/年", pct: 92, logoKey: "korea", color: "#B91C1C" },
+      { name: "成均館大学 SKKU", costLabel: "約91万円/年", pct: 88, logoKey: "skku", color: "#047857" },
+      { name: "ソウル大学 SNU(国立)", costLabel: "約56万円/年", pct: 55, logoKey: "snu", color: "#0F3460" },
+    ],
+    act2Note: "国立ソウル大は私立の約半額！KAISTなら学費0円も！",
+    act3Tag: "🏆 節約ワザ · TOPIK & GKS奨学金",
+    act3Title: "日本人留学生が使うべき4大制度",
+    hacks: [
+      { badge: "TOPIK 4級", title: "学費 30〜50%免除", sub: "入学初学期から適用" },
+      { badge: "TOPIK 5〜6級", title: "学費 50〜100%免除", sub: "延世・高麗・成均館" },
+      { badge: "GKS 政府奨学金", title: "学費100%＋航空券", sub: "毎月100万ウォン支給" },
+      { badge: "D-2 バイト許可", title: "週25時間まで合法", sub: "長期休みは無制限OK" },
+    ],
+    hubBadge: "無料計算ツール + 2026 PDF資料",
+    hubTitle: "CrossAdmit 韓国留学資料室",
+    hubFeatures: ["日本円費用計算", "D-2チェック", "無料PDF保存"],
+    hubFooter: "日本円・ウォン自動換算 + 2026韓国留学PDF無料保存！",
+    ctaBigNum: "FREE",
+    ctaHeadline1: "3秒で日本円の留学予算を計算！",
+    ctaHeadline2: "2026韓国留学PDFも無料配布中",
+    ctaSub: "コメントで志望校を教えてね👇",
+    ctaUrl: "crossadmit.com/guides",
+    ctaBottomLine: "🇰🇷 韓国252大学 · 費用計算機 · GKS/TOPIK攻略 · 無料PDF",
+    narration: [
+      "2026年の韓国留学、1年間でリアルにいくらかかるのでしょうか？学費、ソウル家賃、生活費を合わせると、奨学金なしで約165万円から250万円ですが、大学と奨学金選びで大きく変わります！",
+      "トップ名門校の年間学費を比較すると、延世大学が約103万円、高麗大学が約96万円、成均館大学が約91万円。一方、国立のソウル大学はなんと約56万円と、私立のほぼ半額なんです！",
+      "さらに奨学金が強力！TOPIK4級で学費30から50パーセント免除、5・6級なら最大全額免除！韓国政府のGKS奨学金なら学費全額・航空券に加えて毎月100万ウォンの生活費も支給されます。",
+      "日本円とウォンで1年間の予算を3秒で計算でき、2026年韓国留学PDFガイドも無料ダウンロードできるクロスアドミット・ドットコム・スラッシュ・ガイズを今すぐチェック！",
+    ],
+    subtitles: [
+      "2026韓国留学1年間：約165万〜250万円（奨学金で大幅カット！）🇰🇷💰",
+      "国立ソウル大(約56万円/年)は延世・高麗大のほぼ半額！",
+      "TOPIK 4〜6級で学費30〜100%免除＋GKSは全額＆月100万ウォン支給！",
+      "日本円対応・1年費用計算機＋無料PDF 👉 crossadmit.com/guides",
+    ],
+    youtube: {
+      title: "2026年 韓国留学1年間のリアル費用は？ソウル大は延世・高麗大の半額！TOPIK・GKS奨学金攻略 🇰🇷💰 #shorts #韓国留学",
+      description:
+        "2026年に韓国留学すると1年間でいくらかかる？ソウル大・延世大・高麗大・成均館大など韓国252大学の学費比較から、TOPIK 30〜100%免除＆GKS政府奨学金まで1分で解説！\n\n📚 日本円対応【韓国留学1年費用計算機】＋ 無料《2026韓国留学スターターPDF》\n👉 https://www.crossadmit.com/guides\n🇰🇷 韓国252大学（英語トラック・GKS・W合格率）ハブ 👉 https://www.crossadmit.com/study-in-korea?lang=ja\n\n#韓国留学 #韓国留学費用 #ソウル大学 #延世大学 #高麗大学 #成均館大学 #GKS奨学金 #TOPIK #韓国大学 #CrossAdmit #shorts",
+      tags: [
+        "韓国留学",
+        "韓国留学費用",
+        "ソウル大学",
+        "延世大学",
+        "高麗大学",
+        "成均館大学",
+        "GKS奨学金",
+        "TOPIK",
+        "韓国大学",
+        "CrossAdmit",
+        "shorts",
+      ],
+      pinnedComment:
+        "📚 日本円対応・韓国留学1年費用計算機＋2026スターターPDF無料保存 👉 https://www.crossadmit.com/guides\nあなたの志望する韓国の大学はどこですか？コメントで教えてください！👇",
+    },
+    instagram: {
+      caption:
+        "2026年 韓国留学1年間でリアルにいくらかかる？🇰🇷💰\n\n韓国トップ名門校の年間学費比較：\n🏫 延世大学：約103万円/年\n🏫 高麗大学：約96万円/年\n🏫 成均館大学：約91万円/年\n🏫 ソウル大学（国立）：約56万円/年（ほぼ半額！）\n\n🏆 さらにTOPIK 4〜6級で学費30〜100%免除、GKS韓国政府奨学金なら学費全額＋航空券＋生活費支給！\n\n日本円・ウォン自動換算の「韓国留学1年費用計算機」＋「2026韓国留学スターターPDF」は無料 👉 crossadmit.com/guides (プロフィールリンク)\n\n#韓国留学 #韓国留学費用 #ソウル大学 #延世大学 #高麗大学 #成均館大学 #GKS奨学金 #TOPIK #韓国大学 #CrossAdmit #reels",
+    },
+  },
 ];
 
 function escXml(s: string): string {
@@ -371,7 +533,7 @@ function buildFrameSvg(
   const f = cfg.fontStack;
   const actIdx = tSec < t1 ? 0 : tSec < t2 ? 1 : tSec < t3 ? 2 : 3;
   const progressPct = clamp(tSec / totalDur) * 100;
-  const isZh = cfg.lang === "zh";
+  const isZh = cfg.lang === "zh" || cfg.lang === "ja";
 
   const topChrome = `
     <rect x="0" y="0" width="${W}" height="12" fill="#27272A"/>
@@ -719,8 +881,9 @@ async function renderOne(cfg: StudyKoreaVideoConfig) {
 
 async function main() {
   const onlyArg = process.argv.find((a) => a.startsWith("--only="))?.split("=")[1];
+  const allow = onlyArg ? new Set(onlyArg.split(",").map((s) => s.trim())) : null;
   for (const cfg of CONFIGS) {
-    if (onlyArg && cfg.lang !== onlyArg && cfg.id !== onlyArg) continue;
+    if (allow && !allow.has(cfg.lang) && !allow.has(cfg.id)) continue;
     await renderOne(cfg);
   }
 }

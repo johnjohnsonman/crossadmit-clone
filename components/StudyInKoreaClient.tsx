@@ -353,6 +353,8 @@ export default function StudyInKoreaClient({
                   ? "📚 韩国留学博客 · 1年费用计算器 · D-Day签证清单 · 免费PDF资料库"
                   : lang === "ja"
                   ? "📚 韓国留学ガイド · 1年費用計算機 · D-Dayチェックリスト · 無料PDF資料室"
+                  : lang === "vi"
+                  ? "📚 Cẩm nang Du học Hàn Quốc · Tính chi phí bằng VND · Checklist D-2 · PDF Miễn phí"
                   : isKo
                   ? "📚 한국 유학·입시 가이드 · 1년 유학 비용 계산기 · D-Day 체크리스트 · 무료 PDF 자료실"
                   : "📚 Study in Korea Guides · 1-Year Cost Calculator · D-Day Checklist · Free PDF Kit"}
@@ -360,6 +362,10 @@ export default function StudyInKoreaClient({
               <div className="text-xs font-bold text-[#18181B]/80">
                 {lang === "zh"
                   ? "学费/房租/TOPIK奖学金一键换算(KRW·CNY·USD) + 2026免费PDF留学指南下载"
+                  : lang === "ja"
+                  ? "学費・家賃・TOPIK奨学金を日本円/ウォン自動換算 + 2026無料PDF保存"
+                  : lang === "vi"
+                  ? "Tính học phí, nhà ở & học bổng TOPIK đổi sang VND + Tải miễn phí PDF 2026"
                   : isKo
                   ? "등록금·기숙사·원룸·TOPIK 장학금 5개 통화 자동 계산 + 2026 무료 스타터킷 PDF 다운로드"
                   : "Auto-calculate tuition, housing & TOPIK scholarships in 5 currencies + Free 2026 Starter Kit PDF"}

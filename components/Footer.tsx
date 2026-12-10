@@ -86,7 +86,15 @@ export default function Footer() {
               <li><Link href="/study-in-korea" className="hover:text-[#FDE047]">Study in Korea</Link></li>
               <li>
                 <Link href="/guides" className="text-[#A3E635] font-black hover:underline">
-                  {lang === "ko" ? "📚 가이드 · 유학 비용 계산기 · PDF 자료실" : "📚 Guides · Cost Calculator · Free PDF Library"}
+                  {lang === "ko"
+                    ? "📚 가이드 · 유학 비용 계산기 · PDF 자료실"
+                    : lang === "zh"
+                    ? "📚 韩国留学攻略 · 费用计算器 · 免费PDF"
+                    : lang === "ja"
+                    ? "📚 韓国留学ガイド · 費用計算機 · 無料PDF"
+                    : lang === "vi"
+                    ? "📚 Cẩm nang Du học Hàn · Tính chi phí · PDF Miễn phí"
+                    : "📚 Guides · Cost Calculator · Free PDF Library"}
                 </Link>
               </li>
             </ul>
