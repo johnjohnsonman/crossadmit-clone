@@ -476,12 +476,26 @@ function probeDurationSec(filePath: string): number {
 
 function synthesizeEdgeTts(text: string, voice: string, rate: string, outMp3: string): number {
   const edgeTts = "C:\\Users\\p\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\edge-tts.exe";
-  execFileSync(
-    edgeTts,
-    ["--voice", voice, `--rate=${rate}`, "--text", text, "--write-media", outMp3],
-    { stdio: "pipe" }
-  );
-  return probeDurationSec(outMp3);
+  const fallbacks: Record<string, string> = {
+    "vi-VN-NamMinhNeural": "vi-VN-HoaiMyNeural",
+    "ja-JP-KeitaNeural": "ja-JP-NanamiNeural",
+  };
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const v = attempt >= 2 && fallbacks[voice] ? fallbacks[voice] : voice;
+    try {
+      execFileSync(
+        edgeTts,
+        ["--voice", v, `--rate=${rate}`, "--text", text, "--write-media", outMp3],
+        { stdio: "pipe" }
+      );
+      return probeDurationSec(outMp3);
+    } catch (err) {
+      lastErr = err;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1500);
+    }
+  }
+  throw lastErr;
 }
 
 const UNI_LOGO_MAP: Record<string, { file?: string; color: string; short: string }> = (() => {
