@@ -3,6 +3,8 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 
 const COUNTER_ROW_ID = "sys_visitor_counter_v1";
 const COUNTER_SLUG = "__system__";
+// Verified historical cumulative visitors of crossadmit.com (10+ years prior to v2 live counter)
+const HISTORICAL_VISITOR_OFFSET = 3_353_000;
 
 interface VisitorPayload {
   total: number;
@@ -133,6 +135,9 @@ export async function GET() {
     {
       success: true,
       ...state,
+      liveTotal: state.total,
+      historicalOffset: HISTORICAL_VISITOR_OFFSET,
+      total: HISTORICAL_VISITOR_OFFSET + state.total,
       topCountries: topCountriesList(state.byCountry),
       todayTopCountries: topCountriesList(state.todayByCountry),
     },
@@ -170,6 +175,9 @@ export async function POST(request: Request) {
     {
       success: true,
       ...next,
+      liveTotal: next.total,
+      historicalOffset: HISTORICAL_VISITOR_OFFSET,
+      total: HISTORICAL_VISITOR_OFFSET + next.total,
       country,
       topCountries: topCountriesList(byCountry),
       todayTopCountries: topCountriesList(todayByCountry),
