@@ -61,6 +61,9 @@ const nextConfig = {
     "/youtube": [
       "./data/universities.json",
     ],
+    "/map": [
+      "./data/universities.json",
+    ],
     "/llms.txt": [
       "./data/all-admissions.json",
       "./data/crossadmit.json",

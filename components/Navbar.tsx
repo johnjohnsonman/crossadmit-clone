@@ -107,7 +107,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = item.match(pathname || "/");
@@ -115,7 +115,7 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-lg px-2.5 py-2 text-[13px] font-bold flex items-center gap-1.5 whitespace-nowrap transition ${
+                  className={`rounded-lg px-2 xl:px-2.5 py-2 text-xs xl:text-[13px] font-bold flex items-center gap-1 whitespace-nowrap transition ${
                     active
                       ? "bg-[#18181B] text-[#FDE047] font-black"
                       : "text-stone-700 hover:bg-stone-100 hover:text-[#111111]"

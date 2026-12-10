@@ -96,7 +96,7 @@ function buildBasemapStyle(styleKey: MapStyleKey): maplibregl.StyleSpecification
       version: 8,
       glyphs: GLYPHS_URL,
       sources: {
-        esri: {
+        esriSat: {
           type: "raster",
           tiles: [
             "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -105,21 +105,19 @@ function buildBasemapStyle(styleKey: MapStyleKey): maplibregl.StyleSpecification
           maxzoom: 18,
           attribution: "© Esri World Imagery",
         },
-        labels: {
+        esriLabels: {
           type: "raster",
           tiles: [
-            "https://a.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png",
-            "https://b.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png",
-            "https://c.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png",
+            "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
           ],
           tileSize: 256,
-          maxzoom: 19,
-          attribution: "© CARTO · OpenStreetMap",
+          maxzoom: 18,
+          attribution: "© Esri Reference",
         },
       },
       layers: [
-        { id: "esri-sat", type: "raster", source: "esri" },
-        { id: "carto-labels", type: "raster", source: "labels", paint: { "raster-opacity": 0.9 } },
+        { id: "esri-sat", type: "raster", source: "esriSat" },
+        { id: "esri-labels", type: "raster", source: "esriLabels", paint: { "raster-opacity": 0.92 } },
       ],
     };
   }
@@ -129,40 +127,48 @@ function buildBasemapStyle(styleKey: MapStyleKey): maplibregl.StyleSpecification
       version: 8,
       glyphs: GLYPHS_URL,
       sources: {
-        cartoDark: {
+        esriDark: {
           type: "raster",
           tiles: [
-            "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-            "https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-            "https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
+            "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
           ],
           tileSize: 256,
-          maxzoom: 19,
-          attribution: "© CARTO · OpenStreetMap contributors",
+          maxzoom: 16,
+          attribution: "© Esri Dark Gray Canvas",
+        },
+        esriDarkRef: {
+          type: "raster",
+          tiles: [
+            "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+          ],
+          tileSize: 256,
+          maxzoom: 16,
+          attribution: "© Esri Reference",
         },
       },
-      layers: [{ id: "carto-dark-tiles", type: "raster", source: "cartoDark" }],
+      layers: [
+        { id: "esri-dark-base", type: "raster", source: "esriDark" },
+        { id: "esri-dark-ref", type: "raster", source: "esriDarkRef", paint: { "raster-opacity": 0.9 } },
+      ],
     };
   }
 
-  // Default: Crisp CARTO Voyager light basemap (fast, clean, CORS-enabled globally)
+  // Default: Esri World Street Map (100% free, zero API key watermark, colorful & crisp globally)
   return {
     version: 8,
     glyphs: GLYPHS_URL,
     sources: {
-      cartoVoyager: {
+      esriStreet: {
         type: "raster",
         tiles: [
-          "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-          "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-          "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
         ],
         tileSize: 256,
-        maxzoom: 19,
-        attribution: "© CARTO · OpenStreetMap contributors",
+        maxzoom: 18,
+        attribution: "© Esri · OpenStreetMap · GIS User Community",
       },
     },
-    layers: [{ id: "carto-voyager-tiles", type: "raster", source: "cartoVoyager" }],
+    layers: [{ id: "esri-street-tiles", type: "raster", source: "esriStreet" }],
   };
 }
 
@@ -194,18 +200,32 @@ function buildGeoJson(list: MapUniversity[]): GeoJSON.FeatureCollection<GeoJSON.
   };
 }
 
-export default function WorldUniversityMap() {
+export type { MapUniversity };
+
+export default function WorldUniversityMap({
+  initialUniversities,
+}: {
+  initialUniversities?: MapUniversity[];
+} = {}) {
   const { lang, t } = useApp();
   const isKo = lang === "ko";
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const selectedMarkerRef = useRef<maplibregl.Marker | null>(null);
   const hoverPopupRef = useRef<maplibregl.Popup | null>(null);
-  const uniBySlugRef = useRef<Record<string, MapUniversity>>({});
-  const filteredRef = useRef<MapUniversity[]>([]);
+  const uniBySlugRef = useRef<Record<string, MapUniversity>>(
+    (() => {
+      const m: Record<string, MapUniversity> = {};
+      if (initialUniversities) {
+        for (const u of initialUniversities) m[u.slug] = u;
+      }
+      return m;
+    })()
+  );
+  const filteredRef = useRef<MapUniversity[]>(initialUniversities || []);
   const langRef = useRef(lang);
 
-  const [universities, setUniversities] = useState<MapUniversity[]>([]);
+  const [universities, setUniversities] = useState<MapUniversity[]>(initialUniversities || []);
   const [region, setRegion] = useState<string>("ALL");
   const [search, setSearch] = useState<string>("");
   const [onlyStudyKorea, setOnlyStudyKorea] = useState<boolean>(false);
@@ -215,7 +235,7 @@ export default function WorldUniversityMap() {
   const [mapStyle, setMapStyle] = useState<MapStyleKey>("voyager");
   const [selected, setSelected] = useState<MapUniversity | null>(null);
   const [imgFailed, setImgFailed] = useState<Record<string, boolean>>({});
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(!(initialUniversities && initialUniversities.length > 0));
   const [listLimit, setListLimit] = useState<number>(80);
 
   langRef.current = lang;
@@ -235,6 +255,7 @@ export default function WorldUniversityMap() {
   }, []);
 
   useEffect(() => {
+    if (initialUniversities && initialUniversities.length > 0) return;
     const load = async () => {
       try {
         const res = await fetch("/api/universities?compact=true");
@@ -251,7 +272,7 @@ export default function WorldUniversityMap() {
       }
     };
     load();
-  }, []);
+  }, [initialUniversities]);
 
   const regionCounts = useMemo(() => {
     const counts: Record<string, number> = { ALL: universities.length };
