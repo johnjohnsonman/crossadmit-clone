@@ -79,10 +79,11 @@ export default function Footer() {
             <ul className="space-y-1.5 text-stone-300 font-semibold">
               <li><Link href="/" className="hover:text-[#FDE047]">{t.footer.linkVs}</Link></li>
               <li><Link href="/rankings" className="hover:text-[#FDE047]">{t.footer.linkRankings}</Link></li>
+              <li><Link href="/tier" className="hover:text-[#FDE047]">{lang === "ko" ? "승률(%) 구간표 · 16강 월드컵" : "Rate % Bands & World Cup"}</Link></li>
               <li><Link href="/raw" className="hover:text-[#FDE047]">{t.footer.linkRaw}</Link></li>
-              <li><Link href="/tier" className="hover:text-[#FDE047]">{t.footer.linkTier}</Link></li>
               <li><Link href="/map" className="hover:text-[#FDE047]">{t.nav.map}</Link></li>
               <li><Link href="/lounge" className="hover:text-[#FDE047]">{t.nav.lounge}</Link></li>
+              <li><Link href="/study-in-korea" className="hover:text-[#FDE047]">Study in Korea</Link></li>
             </ul>
           </div>
 
@@ -95,7 +96,11 @@ export default function Footer() {
                 </li>
               ))}
               <li><Link href="/en" className="hover:text-[#A3E635]">{t.footer.linkGlobalEn}</Link></li>
-              <li><Link href="/crossadmit/register" className="hover:text-[#A3E635]">{t.nav.register}</Link></li>
+              <li>
+                <Link href="/partners" className="text-[#FDE047] font-black hover:underline">
+                  {lang === "ko" ? "💼 광고 · 파트너 입점 문의 (PDF 단가표)" : "💼 Advertising & Partners (Media Kit PDF)"}
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

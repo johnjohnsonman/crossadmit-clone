@@ -43,7 +43,7 @@ export default function GlobalRankingsClient() {
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState<RankedUniversityRow[]>([]);
   const [meta, setMeta] = useState({
-    totalUniversities: 1037,
+    totalUniversities: 1142,
     totalCountries: 120,
     totalCrossAdmitRecords: 0,
     totalAdmissionsRecords: 0,
@@ -69,7 +69,7 @@ export default function GlobalRankingsClient() {
         if (!active || !data.success) return;
         setRows(data.rankings || []);
         setMeta({
-          totalUniversities: data.totalUniversities || 1037,
+          totalUniversities: data.totalUniversities || 1142,
           totalCountries: data.totalCountries || 120,
           totalCrossAdmitRecords: data.totalCrossAdmitRecords || 0,
           totalAdmissionsRecords: data.totalAdmissionsRecords || 0,
@@ -134,9 +134,31 @@ export default function GlobalRankingsClient() {
               className="nb-btn bg-[#A3E635] text-[#111111] px-4 py-2.5 text-xs font-black inline-flex items-center gap-1.5"
             >
               <Trophy className="w-4 h-4" />
-              <span>{t.rankings.makeTierBtn}</span>
+              <span>{lang === "ko" ? "승률(%) 구간표" : "Rate % Bands"}</span>
             </Link>
           </div>
+        </div>
+
+        {/* Rankings Sub-Menu Bar (Rate % Bands + 16-School World Cup) */}
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/15">
+          <span className="rounded-lg bg-[#FDE047] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5">
+            <Trophy className="w-3.5 h-3.5" />
+            <span>{lang === "ko" ? "글로벌 랭킹표" : "Global Leaderboard"}</span>
+          </span>
+          <Link
+            href="/tier"
+            className="rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5 transition"
+          >
+            <span>📊</span>
+            <span>{lang === "ko" ? "Cross-Admit 승률(%) 구간표" : "Cross-Admit Rate % Bands"}</span>
+          </Link>
+          <Link
+            href="/tier?tab=bracket"
+            className="rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5 transition"
+          >
+            <span>⚔️</span>
+            <span>{lang === "ko" ? "16강 선호도 월드컵" : "16-School World Cup"}</span>
+          </Link>
         </div>
       </section>
 

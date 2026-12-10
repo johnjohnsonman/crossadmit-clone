@@ -638,6 +638,63 @@ export default function StudyInKoreaClient({
           </div>
         )}
       </section>
+
+      {/* 4. STUDY IN KOREA VERIFIED PARTNERS ECOSYSTEM & BUSINESS ONBOARDING */}
+      <section className="nb-box bg-[#18181B] text-white p-5 sm:p-7 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <span className="inline-block rounded-md bg-[#A3E635] text-[#111111] px-2.5 py-0.5 text-[11px] font-black">
+              STUDY IN KOREA · OFFICIAL PARTNERS
+            </span>
+            <h2 className="text-lg sm:text-2xl font-black tracking-tight">
+              {isKo
+                ? "한국 유학 원스톱 파트너스 — 입시·어학·주거·이사·비자·유심"
+                : "Study in Korea One-Stop Partners — Admissions, Housing, Visa, Moving & SIM"}
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-300 font-medium leading-relaxed">
+              {isKo
+                ? "한국으로 유학 오는 외국인 학생들에게 입시 컨설팅, TOPIK 어학원, 외국인 원룸/쉐어하우스, 공항픽업·소형이사, D-2 비자 행정사, 유심/해외송금을 연결합니다. 공식 파트너 입점 및 광고 단가표를 확인하세요."
+                : "Verified services for international students arriving in Korea: admissions consulting, TOPIK academies, student housing, airport pickup & moving, D-2 visa agencies, and eSIM/remittance. Partner with CrossAdmit today."}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Link
+              href="/partners"
+              className="nb-btn bg-[#FDE047] text-[#111111] px-4 py-2.5 text-xs font-black inline-flex items-center gap-1.5"
+            >
+              <span>{isKo ? "파트너 입점 · 광고 문의 →" : "Partner & Ad Inquiry →"}</span>
+            </Link>
+            <a
+              href="/media-kit/CrossAdmit-Media-Kit-2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nb-btn bg-white text-[#111111] px-4 py-2.5 text-xs font-black inline-flex items-center gap-1.5"
+            >
+              <span>{isKo ? "📄 광고 단가표 PDF" : "📄 Media Kit PDF"}</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px] font-black">
+          {[
+            { icon: "🎓", label: isKo ? "입시 컨설팅·유학원" : "Admissions Prep" },
+            { icon: "🗣️", label: isKo ? "TOPIK·한국어학원" : "TOPIK & Korean" },
+            { icon: "🏠", label: isKo ? "원룸·쉐어하우스" : "Student Housing" },
+            { icon: "📦", label: isKo ? "이사·픽업·짐보관" : "Moving & Pickup" },
+            { icon: "🛂", label: isKo ? "D-2 비자·행정사" : "Visa & Legal" },
+            { icon: "📱", label: isKo ? "유심(eSIM)·송금" : "eSIM & Banking" },
+          ].map((item) => (
+            <Link
+              key={item.label}
+              href="/partners"
+              className="rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 px-3 py-2.5 flex items-center gap-2 transition"
+            >
+              <span className="text-base">{item.icon}</span>
+              <span className="truncate">{item.label}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

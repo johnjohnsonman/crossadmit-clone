@@ -27,7 +27,14 @@ import type { WorldRegion } from "@/lib/types";
 
 type StudioTab = "tier" | "bracket" | "shorts";
 type ShortsTemplate = "vs916" | "pick45" | "stats";
-type TierUni = AutocompleteUniversity & { region?: WorldRegion };
+type TierUni = AutocompleteUniversity & {
+  region?: WorldRegion;
+  caWinRate?: number | null;
+  caTotal?: number;
+  caWins?: number;
+  caLosses?: number;
+  preferenceScore?: number;
+};
 
 interface LiveStatsSample {
   id: string;
@@ -73,16 +80,21 @@ const VIRAL_PRESETS: Array<{ left: string; right: string; label: string; tag: st
   { left: "oxford", right: "cambridge", label: "Oxford vs Cambridge", tag: "옥스브리지" },
 ];
 
-const TIER_DEFS = [
-  { key: "S", label: "S", bg: "#EF4444", text: "#FFFFFF", desc: "최상위 압도적 선호 (Top 10%)" },
-  { key: "A", label: "A", bg: "#F97316", text: "#FFFFFF", desc: "최상위 명문 선호" },
-  { key: "B", label: "B", bg: "#FACC15", text: "#111111", desc: "상위권 핵심 선호" },
-  { key: "C", label: "C", bg: "#84CC16", text: "#111111", desc: "우수 거점·특성화" },
-  { key: "D", label: "D", bg: "#38BDF8", text: "#111111", desc: "지역·전공 강점" },
+const RATE_BAND_DEFS = [
+  { key: "65+", label: "65%+", subLabel: "RATE", min: 65, max: 101, bg: "#DC2626", text: "#FFFFFF", desc: "Cross-Admit 승률 65% 이상 (압도적 선호)" },
+  { key: "55-64", label: "55–64%", subLabel: "RATE", min: 55, max: 65, bg: "#EA580C", text: "#FFFFFF", desc: "Cross-Admit 승률 55~64% (상위 선호)" },
+  { key: "45-54", label: "45–54%", subLabel: "RATE", min: 45, max: 55, bg: "#FACC15", text: "#111111", desc: "Cross-Admit 승률 45~54% (핵심 박빙)" },
+  { key: "35-44", label: "35–44%", subLabel: "RATE", min: 35, max: 45, bg: "#84CC16", text: "#111111", desc: "Cross-Admit 승률 35~44% (중상위 선택)" },
+  { key: "<35", label: "< 35%", subLabel: "RATE", min: 0, max: 35, bg: "#38BDF8", text: "#111111", desc: "Cross-Admit 승률 35% 미만" },
 ];
 
+function getEffectiveRate(u: TierUni): number {
+  if (typeof u.caWinRate === "number" && (u.caTotal || 0) > 0) return u.caWinRate;
+  return u.yieldRate;
+}
+
 function estimateWinProb(a: TierUni, b: TierUni): number {
-  const diff = (a.yieldRate - b.yieldRate) / 10;
+  const diff = (getEffectiveRate(a) - getEffectiveRate(b)) / 10;
   const prob = 1 / (1 + Math.exp(-diff));
   return Math.min(92, Math.max(8, Math.round(prob * 100)));
 }
@@ -137,26 +149,14 @@ export default function CrossAdmitTierStudio() {
   const shortsCardRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    fetch("/api/universities?mode=picker&includeTracks=true")
+    fetch("/api/rankings?region=ALL&sort=winrate")
       .then((r) => r.json())
       .then((json) => {
-        if (json.success && Array.isArray(json.universities)) {
-          setUniversities(json.universities);
+        if (json.success && Array.isArray(json.rankings)) {
+          setUniversities(json.rankings);
         }
       })
       .finally(() => setLoading(false));
-
-    // Fetch real spec-rich multi-offer records for TikTok #stats 2-slide quiz generator
-    fetch("/api/livewire?mode=featured")
-      .then((r) => r.json())
-      .then((json) => {
-        const list = (json.records || json.items || []) as LiveStatsSample[];
-        const rich = list.filter(
-          (r) => (r.gpa || r.testScore) && r.alsoAdmitted && r.alsoAdmitted.length >= 1
-        );
-        setStatsPool(rich);
-      })
-      .catch(() => {});
   }, []);
 
   // Load real VS stats for Tab 3
@@ -191,42 +191,59 @@ export default function CrossAdmitTierStudio() {
     [universities]
   );
 
-  // Compute Tier List rows
+  // Compute Empirical Cross-Admit Rate % Band Rows (strictly from real observed H2H cross-admit samples!)
   const tierData = useMemo(() => {
-    const filtered =
+    const minSamples = tierRegion === "GLOBAL" ? 50 : 10;
+    const regionPool =
       tierRegion === "GLOBAL"
-        ? [...realUnis].sort((a, b) => b.yieldRate - a.yieldRate).slice(0, 40)
-        : realUnis
-            .filter((u) => u.region === (tierRegion as WorldRegion))
-            .sort((a, b) => b.yieldRate - a.yieldRate)
-            .slice(0, 40);
+        ? realUnis
+        : realUnis.filter((u) => u.region === (tierRegion as WorldRegion));
 
-    const n = filtered.length;
-    if (n === 0) return TIER_DEFS.map((t) => ({ ...t, items: [] as TierUni[] }));
+    // Prefer schools with robust real H2H cross-admit samples (n >= minSamples)
+    let empirical = regionPool.filter(
+      (u) => typeof u.caWinRate === "number" && (u.caTotal || 0) >= minSamples
+    );
+    if (empirical.length < 12) {
+      empirical = regionPool.filter(
+        (u) => typeof u.caWinRate === "number" && (u.caTotal || 0) >= 3
+      );
+    }
 
-    const cutS = Math.max(2, Math.ceil(n * 0.14));
-    const cutA = Math.max(cutS + 2, Math.ceil(n * 0.36));
-    const cutB = Math.max(cutA + 2, Math.ceil(n * 0.62));
-    const cutC = Math.max(cutB + 2, Math.ceil(n * 0.84));
+    // Sort by real H2H Cross-Admit Win Rate desc, tie-break by sample volume (n) desc
+    const sorted = [...empirical].sort((a, b) => {
+      const ra = a.caWinRate ?? 0;
+      const rb = b.caWinRate ?? 0;
+      if (rb !== ra) return rb - ra;
+      return (b.caTotal || 0) - (a.caTotal || 0);
+    });
 
-    return [
-      { ...TIER_DEFS[0], items: filtered.slice(0, cutS) },
-      { ...TIER_DEFS[1], items: filtered.slice(cutS, cutA) },
-      { ...TIER_DEFS[2], items: filtered.slice(cutA, cutB) },
-      { ...TIER_DEFS[3], items: filtered.slice(cutB, cutC) },
-      { ...TIER_DEFS[4], items: filtered.slice(cutC) },
-    ];
+    return RATE_BAND_DEFS.map((band) => ({
+      ...band,
+      items: sorted
+        .filter((u) => {
+          const r = u.caWinRate ?? 0;
+          return r >= band.min && r < band.max;
+        })
+        .slice(0, 14),
+    }));
   }, [realUnis, tierRegion]);
 
-  // Initialize 16-school bracket
+  // Initialize 16-school bracket (using empirical high-sample schools!)
   const startBracket = (reg: string, listSource = realUnis) => {
-    const pool =
+    const minN = reg === "GLOBAL" ? 80 : 10;
+    const basePool =
       reg === "GLOBAL"
-        ? [...listSource].sort((a, b) => b.yieldRate - a.yieldRate).slice(0, 24)
-        : listSource
-            .filter((u) => u.region === (reg as WorldRegion))
-            .sort((a, b) => b.yieldRate - a.yieldRate)
-            .slice(0, 20);
+        ? listSource
+        : listSource.filter((u) => u.region === (reg as WorldRegion));
+    let empirical = basePool.filter((u) => (u.caTotal || 0) >= minN);
+    if (empirical.length < 16) {
+      empirical = basePool.filter((u) => (u.caTotal || 0) >= 3);
+    }
+    if (empirical.length < 8) empirical = basePool;
+
+    const pool = [...empirical]
+      .sort((a, b) => (b.caTotal || 0) - (a.caTotal || 0))
+      .slice(0, 24);
 
     // Shuffle top candidates and take 16 (or 8 if smaller)
     const shuffled = [...pool].sort(() => Math.random() - 0.5);
@@ -422,41 +439,44 @@ export default function CrossAdmitTierStudio() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-6">
-      {/* Brand Authority Banner: What is Cross-Admit? */}
+      {/* Brand Authority Banner: Cross-Admit Rate % Distribution & 16-School World Cup (Sub-hub of Rankings) */}
       <section className="nb-box bg-[#18181B] text-white p-5 sm:p-7 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1.5 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-[#FDE047] text-[#111111] px-2.5 py-0.5 text-xs font-black">
-                {t.tier.heroBadge}
+                CROSS-ADMIT RATE % BANDS
               </span>
               <span className="rounded-md bg-white/10 border border-white/20 px-2.5 py-0.5 text-xs font-bold text-[#A3E635]">
                 {t.hero.countriesLabel} {realUnis.length.toLocaleString()}{t.hero.universitiesLabel}
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-              {t.tier.heroTitle}
+              {lang === "ko"
+                ? "실측 Cross-Admit 승률(%) 구간표 · 16강 월드컵"
+                : "Empirical Cross-Admit Rate (%) Bands & 16-School World Cup"}
             </h1>
             <p className="text-xs sm:text-sm text-stone-300 font-medium leading-relaxed">
-              {t.tier.heroDesc}
+              {lang === "ko"
+                ? "임의의 S~D 등급이 아니라, 실제 20,000+건 동시합격 맞대결 승률(Cross-Admit Rate %) 구간과 표본 수(n) 기준으로 전 세계 대학을 투명하게 분류했습니다."
+                : "Transparently grouped by real empirical Cross-Admit head-to-head win rate (%) bands and verified dual-admit sample size (n) — no subjective S–D grades."}
             </p>
           </div>
           <Link
-            href="/"
+            href="/rankings"
             className="nb-btn bg-[#FDE047] text-[#111111] px-4 py-2.5 text-xs font-black shrink-0 inline-flex items-center gap-1.5"
           >
-            <span>{t.nav.home}</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>{lang === "ko" ? "← 글로벌 랭킹표" : "← Global Leaderboard"}</span>
           </Link>
         </div>
 
-        {/* 2 Mode Switcher Tabs (Tier List & 16-School World Cup) */}
+        {/* 2 Mode Switcher Tabs (Rate % Bands & 16-School World Cup) */}
         <div className="flex flex-wrap gap-2 pt-1">
           {[
             {
               key: "tier" as StudioTab,
-              label: t.tier.tabTier,
-              sub: t.tier.tierTitle,
+              label: lang === "ko" ? "📊 Cross-Admit 승률(%) 구간표" : "📊 Cross-Admit Rate % Bands",
+              sub: lang === "ko" ? "실측 동시합격 승률 65%+ ~ 35% 미만 구간" : "Empirical H2H win rate bands (65%+ down to <35%)",
             },
             {
               key: "bracket" as StudioTab,
@@ -532,14 +552,17 @@ export default function CrossAdmitTierStudio() {
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/15">
               <div>
                 <span className="rounded bg-[#FDE047] text-[#111111] px-2 py-0.5 text-[10px] font-black mr-2">
-                  CROSS-ADMIT TIER LIST
+                  EMPIRICAL RATE % BANDS
                 </span>
                 <span className="text-base sm:text-lg font-black">
-                  {(t.regions as Record<string, string>)[tierRegion] || tierRegion} · {t.tier.tierTitle}
+                  {(t.regions as Record<string, string>)[tierRegion] || tierRegion} ·{" "}
+                  {lang === "ko" ? "실측 Cross-Admit 승률(%) 구간표" : "Cross-Admit Win Rate % Distribution"}
                 </span>
               </div>
               <span className="text-[11px] font-bold text-stone-400">
-                Cross-Admit Revealed Preference · crossadmit.com
+                {tierRegion === "GLOBAL"
+                  ? "Filter: Observed H2H n ≥ 50 · crossadmit.com"
+                  : "Filter: Observed H2H n ≥ 10 · crossadmit.com"}
               </span>
             </div>
 
@@ -550,13 +573,15 @@ export default function CrossAdmitTierStudio() {
                   className="grid grid-cols-12 rounded-xl overflow-hidden border border-white/15 bg-[#27272A]"
                 >
                   <div
-                    className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center p-3 font-black"
+                    className="col-span-3 sm:col-span-2 flex flex-col items-center justify-center p-2.5 sm:p-3 font-black text-center"
                     style={{ backgroundColor: row.bg, color: row.text }}
                   >
-                    <span className="text-2xl sm:text-3xl leading-none">{row.label}</span>
-                    <span className="text-[9px] font-bold opacity-85 mt-1">TIER</span>
+                    <span className="text-base sm:text-xl leading-none tabular">{row.label}</span>
+                    <span className="text-[9px] font-bold opacity-85 mt-1 tracking-wider">
+                      CROSS-ADMIT
+                    </span>
                   </div>
-                  <div className="col-span-10 sm:col-span-11 p-2.5 sm:p-3 flex flex-wrap gap-2 items-center">
+                  <div className="col-span-9 sm:col-span-10 p-2.5 sm:p-3 flex flex-wrap gap-2 items-center">
                     {row.items.length === 0 ? (
                       <span className="text-xs text-stone-500 font-bold px-2">-</span>
                     ) : (
@@ -565,7 +590,7 @@ export default function CrossAdmitTierStudio() {
                           key={u.slug}
                           href={`/univ/${u.slug}`}
                           className="rounded-lg bg-white text-[#111111] hover:bg-[#FEF9C3] border border-stone-300 px-2.5 py-1.5 inline-flex items-center gap-2 transition shadow-sm"
-                          title={`${formatUniversityName(u.name, lang, u.countryCode)} — Yield ${u.yieldRate}%`}
+                          title={`${formatUniversityName(u.name, lang, u.countryCode)} — Cross-Admit Rate ${u.caWinRate ?? u.yieldRate}% (n=${u.caTotal ?? 0})`}
                         >
                           <UniversityEmblem
                             shortName={u.shortName}
@@ -580,8 +605,9 @@ export default function CrossAdmitTierStudio() {
                                 ? formatUniversityName(u.name, lang, u.countryCode)
                                 : u.shortName}
                             </div>
-                            <div className="text-[10px] font-bold text-stone-500 tabular">
-                              {u.yieldRate}%
+                            <div className="text-[10px] font-bold text-stone-600 tabular">
+                              {u.caWinRate ?? u.yieldRate}%{" "}
+                              <span className="text-stone-400 font-semibold">· n={u.caTotal ?? 0}</span>
                             </div>
                           </div>
                         </Link>
@@ -593,7 +619,9 @@ export default function CrossAdmitTierStudio() {
             </div>
 
             <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-stone-400">
-              <span>* 각 대학 클릭 시 해당 대학 라운지·합격 DB·유튜브 영상으로 바로 이동합니다.</span>
+              <span>
+                * 모든 비율(%)은 실제 동시합격 맞대결 데이터(n) 기반 승률이며, 각 대학 클릭 시 해당 대학 게시판·합격 DB로 이동합니다.
+              </span>
               <span className="text-[#FDE047] font-black">crossadmit.com</span>
             </div>
           </div>

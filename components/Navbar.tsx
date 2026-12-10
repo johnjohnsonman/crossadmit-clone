@@ -12,7 +12,6 @@ import {
   FilePlus2,
   Database,
   ShieldCheck,
-  Trophy,
   Award,
   Target,
   PlaySquare,
@@ -50,13 +49,7 @@ export default function Navbar() {
       href: "/rankings",
       label: t.nav.rankings,
       icon: Award,
-      match: (p: string) => p.startsWith("/rankings"),
-    },
-    {
-      href: "/tier",
-      label: t.nav.tier,
-      icon: Trophy,
-      match: (p: string) => p.startsWith("/tier"),
+      match: (p: string) => p.startsWith("/rankings") || p.startsWith("/tier"),
     },
     {
       href: "/map",
