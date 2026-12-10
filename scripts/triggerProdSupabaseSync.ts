@@ -58,6 +58,7 @@ async function syncTarget(
       } catch (e) {
         lastErr = e instanceof Error ? e.message : String(e);
         console.warn(`[Prod Sync] retry ${attempt}/3 for ${target} offset=${offset}: ${lastErr}`);
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
       }
     }
     if (!ok) {
@@ -84,9 +85,9 @@ async function main() {
   const skipPrune = process.argv.includes("--skip-prune");
   console.log(`Starting chunked Supabase prod sync (only=${only}, startOffset=${startOffset}): unis=${uCount}, ca=${caCount}, adm=${admCount}`);
 
-  if (only === "all" || only === "universities") await syncTarget(secret, "universities", uCount, 100, only === "universities" ? startOffset : 0);
+  if (only === "all" || only === "universities") await syncTarget(secret, "universities", uCount, 40, only === "universities" ? startOffset : 0);
   if (only === "all" || only === "crossadmit") await syncTarget(secret, "crossadmit", caCount, 1000, only === "crossadmit" ? startOffset : 0);
-  if (only === "all" || only === "admissions") await syncTarget(secret, "admissions", admCount, 1500, only === "admissions" ? startOffset : 0);
+  if (only === "all" || only === "admissions") await syncTarget(secret, "admissions", admCount, 1200, only === "admissions" ? startOffset : 0);
 
   if (!skipPrune) {
     // Prune any stale/contaminated archive IDs no longer in clean local JSON
