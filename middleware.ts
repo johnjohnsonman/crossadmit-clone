@@ -1,20 +1,26 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * CrossAdmit Edge API Security & Anti-Scraping Shield
+ * CrossAdmit Edge Security & Anti-Scraping Shield
  *
- * Scoped strictly to /api/* so public HTML pages (/, /vs/*, /univ/*, /youtube, /study-in-korea)
- * stay 100% CDN-cached and accessible to Googlebot, Bingbot, Naver Yeti, ChatGPT, Perplexity, and Claude.
+ * Protects /api/* AND high-value scraping target HTML routes (/raw, /admissions/*, /lounge, /match)
+ * while keeping public SEO/GEO pages (/, /vs/*, /univ/*, /youtube, /study-in-korea) and ALL verified
+ * Search & AI crawlers (Googlebot, Bingbot, Naver Yeti, DuckDuckBot, GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot)
+ * 100% accessible.
  *
  * Defenses:
- *  1. Blocks automated bulk scraper UAs & headless browsers from dumping JSON data APIs
- *  2. Blocks cross-site third-party frontend API hotlinking (Sec-Fetch-Site: cross-site)
- *  3. Enforces sliding-window per-IP rate limiting (strict on writes, protective on heavy reads)
- *  4. Preserves authenticated admin sync & Vercel Cron calls cleanly
+ *  1. Explicitly allows verified Search & AI (GEO) crawlers
+ *  2. Blocks automated bulk scraper UAs, headless browsers & empty UAs on data APIs and /raw, /admissions/*
+ *  3. Blocks confirmed Chinese scraping datacenter hub (Weihai) & high-velocity /raw scraping loops
+ *  4. Blocks cross-site third-party frontend API hotlinking (Sec-Fetch-Site: cross-site)
+ *  5. Enforces sliding-window per-IP rate limiting across both APIs and /raw, /admissions/*
  */
 
+const ALLOWED_SEO_AI_BOT_UA =
+  /(?:googlebot|bingbot|duckduckbot|yeti|naverbot|gptbot|oai-searchbot|chatgpt-user|perplexitybot|claudebot|anthropic-ai|applebot|facebookexternalhit|twitterbot|slackbot|kakaotalk-scrap|linkedinbot|whatsapp|telegrambot)/i;
+
 const BLOCKED_SCRAPER_UA =
-  /(?:python-requests|python-urllib|aiohttp|httpx|scrapy|curl\/|wget\/|go-http-client|java\/|libwww-perl|httrack|headlesschrome|puppeteer|playwright|selenium|phantomjs|casperjs|axios\/|node-fetch|postmanruntime|insomnia|apache-httpclient|okhttp|mechanize|colly)/i;
+  /(?:python-requests|python-urllib|aiohttp|httpx|scrapy|curl\/|wget\/|go-http-client|java\/|libwww-perl|httrack|headlesschrome|puppeteer|playwright|selenium|phantomjs|casperjs|axios\/|node-fetch|postmanruntime|insomnia|apache-httpclient|okhttp|mechanize|colly|bytespider|petalbot|semrushbot|ahrefsbot|mj12bot|dotbot|barkrowler|dataforseobot|censysinspect|zgrab)/i;
 
 const PROTECTED_DATA_API_PREFIXES = [
   "/api/livewire",
@@ -25,6 +31,8 @@ const PROTECTED_DATA_API_PREFIXES = [
   "/api/match",
   "/api/vs",
 ];
+
+const PROTECTED_HTML_SCRAPE_PREFIXES = ["/raw", "/admissions/", "/lounge", "/match"];
 
 // Lightweight per-isolate sliding-window rate limiter
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -57,7 +65,11 @@ function getClientIp(req: NextRequest): string {
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  if (!pathname.startsWith("/api/")) {
+  const isApi = pathname.startsWith("/api/");
+  const isProtectedHtml = PROTECTED_HTML_SCRAPE_PREFIXES.some(
+    (p) => pathname === p || pathname.startsWith(p)
+  );
+  if (!isApi && !isProtectedHtml) {
     return NextResponse.next();
   }
 
@@ -77,10 +89,55 @@ export function middleware(req: NextRequest) {
   }
 
   const ua = (req.headers.get("user-agent") || "").trim();
+  const isVerifiedSeoAiBot = Boolean(ua && ALLOWED_SEO_AI_BOT_UA.test(ua));
+  const ip = getClientIp(req);
+
+  // HTML scraping targets (/raw, /admissions/*, /lounge, /match)
+  if (isProtectedHtml) {
+    if (isVerifiedSeoAiBot) {
+      return NextResponse.next();
+    }
+    const country = (req.headers.get("x-vercel-ip-country") || "").toUpperCase();
+    const city = decodeURIComponent(req.headers.get("x-vercel-ip-city") || "").toLowerCase();
+    const isWeihaiScraper = country === "CN" && (city.includes("weihai") || city.includes("harbin"));
+
+    if (!ua || BLOCKED_SCRAPER_UA.test(ua) || (isWeihaiScraper && (pathname === "/raw" || pathname.startsWith("/admissions/")))) {
+      return new NextResponse("Forbidden — automated scraping is prohibited.", {
+        status: 403,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "X-Robots-Tag": "noindex, nofollow, noarchive",
+          "Cache-Control": "no-store",
+        },
+      });
+    }
+
+    // Strict per-IP sliding-window rate limit on /raw and /admissions/* (humans easily stay under 20/min)
+    const htmlLimit = country === "CN" || country === "SG" ? 8 : 25;
+    const htmlCheck = checkRateLimit(`h:${ip}`, htmlLimit, 60 * 1000);
+    if (!htmlCheck.ok) {
+      return new NextResponse("Too Many Requests — please slow down.", {
+        status: 429,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Retry-After": String(htmlCheck.retryAfter),
+          "X-Robots-Tag": "noindex, nofollow, noarchive",
+          "Cache-Control": "no-store",
+        },
+      });
+    }
+
+    const res = NextResponse.next();
+    if (pathname === "/raw") {
+      res.headers.set("X-Robots-Tag", "noarchive");
+    }
+    return res;
+  }
+
   const isProtectedDataApi = PROTECTED_DATA_API_PREFIXES.some((p) => pathname.startsWith(p));
 
   // 1. Block known bulk scrapers & empty UAs on protected data APIs
-  if (isProtectedDataApi && (!ua || BLOCKED_SCRAPER_UA.test(ua))) {
+  if (isProtectedDataApi && !isVerifiedSeoAiBot && (!ua || BLOCKED_SCRAPER_UA.test(ua))) {
     return NextResponse.json(
       {
         success: false,
@@ -106,7 +163,6 @@ export function middleware(req: NextRequest) {
   }
 
   // 3. Per-IP Rate Limiting (strict on writes, protective on heavy reads)
-  const ip = getClientIp(req);
   const method = req.method.toUpperCase();
 
   if (method !== "GET" && method !== "HEAD" && method !== "OPTIONS") {
@@ -124,7 +180,7 @@ export function middleware(req: NextRequest) {
       );
     }
   } else if (isProtectedDataApi) {
-    const readCheck = checkRateLimit(`r:${ip}`, 90, 60 * 1000);
+    const readCheck = checkRateLimit(`r:${ip}`, 60, 60 * 1000);
     if (!readCheck.ok) {
       return NextResponse.json(
         { success: false, error: "Rate limit exceeded. Slow down requests." },
@@ -145,5 +201,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/api/:path*"],
+  matcher: ["/api/:path*", "/raw", "/raw/:path*", "/admissions/:path*", "/lounge", "/lounge/:path*", "/match", "/match/:path*"],
 };

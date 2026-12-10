@@ -65,13 +65,13 @@ const PRIORITY_DOMAIN_CRAWL_SLUGS = [
 function decodeXml(s: string): string {
   return s
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -114,23 +114,26 @@ function parseRssItems(xml: string, defaultSource: string, defaultTag: string): 
 
     const title = decodeXml(titleM?.[1] || "").replace(/\s*-\s*[^-]{2,35}$/, "").trim();
     const link = decodeXml(linkM?.[1] || "");
-    const desc = decodeXml(descM?.[1] || "");
+    const rawDesc = decodeXml(descM?.[1] || "");
+    const desc = rawDesc.replace(title, "").replace(/\s+/g, " ").trim();
     if (!title || title.length < 8 || !/^https?:\/\//i.test(link)) continue;
-    if (/orbi\.kr|오르비/i.test(`${title} ${link} ${desc}`)) continue;
+    if (/^(untitled|index|home|error|404|403|forbidden|page not found|로그인|에러|알림)$/i.test(title)) continue;
+    if (/orbi\.kr|오르비/i.test(`${title} ${link} ${rawDesc}`)) continue;
 
     let tag = defaultTag;
-    if (/입학|모집|수시|정시|편입|admission|apply|deadline|application|enroll/i.test(title)) {
+    if (/입학|모집|수시|정시|편입|합격|전형|admission|apply|deadline|application|enroll/i.test(title)) {
       tag = "입학 공지";
     } else if (/장학|등록금|학자금|scholar|tuition|financial aid|fellowship/i.test(title)) {
       tag = "장학·등록";
-    } else if (/기숙사|생활관|학사|수강|개강|housing|dorm|calendar|semester/i.test(title)) {
+    } else if (/기숙사|생활관|학사|수강|개강|졸업|housing|dorm|calendar|semester/i.test(title)) {
       tag = "학사·생활";
     }
 
+    const cleanSummary = desc && desc.length >= 20 ? desc.slice(0, 320) : `${defaultSource} 공식 발표: ${title}`;
     items.push({
       title: title.slice(0, 110),
       link,
-      summary: desc && desc.length >= 25 ? desc.slice(0, 320) : `${defaultSource} 공식 발표: ${title}`,
+      summary: cleanSummary,
       date: formatDate(dateM?.[1]),
       source: defaultSource,
       tag,
@@ -177,14 +180,14 @@ async function fetchOfficialNoticesForUni(u: UniversityProfile): Promise<Univers
   }
 
   // 2. Official domain Google News RSS (strictly restricted to site:<official-domain>!)
-  if (collected.length < 3) {
+  if (collected.length < 5) {
     const domain = extractDomain(u.website);
     if (domain && !/wikipedia\.org/i.test(domain)) {
-      const isKr = u.region === "KR";
+      const isKr = u.region === "KR" || u.countryCode === "KR";
       const isJp = u.region === "JP";
       const isCn = u.region === "CN";
       const q = isKr
-        ? `site:${domain} (공지 OR 입학 OR 모집요강 OR 장학 OR 학사)`
+        ? `site:${domain} (공지 OR 입학 OR 모집요강 OR 수시 OR 정시 OR 장학 OR 학사) when:2y`
         : isJp
         ? `site:${domain} (入試 OR お知らせ OR 奨学金 OR 募集)`
         : isCn
@@ -198,8 +201,8 @@ async function fetchOfficialNoticesForUni(u: UniversityProfile): Promise<Univers
           ...parseRssItems(xml, `${u.shortName} 공식 공지`, isKr ? "공식 공지" : "Official Notice")
         );
       }
-      // Broaden to domain-only if query returned 0
-      if (collected.length === 0) {
+      // Broaden to domain-only if query returned < 3
+      if (collected.length < 3) {
         const gUrl2 = `https://news.google.com/rss/search?q=${encodeURIComponent(`site:${domain}`)}&hl=${hl}`;
         const xml2 = await fetchWithTimeout(gUrl2, 6000);
         if (xml2) {
@@ -211,7 +214,7 @@ async function fetchOfficialNoticesForUni(u: UniversityProfile): Promise<Univers
     }
   }
 
-  // Deduplicate by normalized title
+  // Deduplicate by normalized title (keep up to 6 fresh official notices per school)
   const deduped: ParsedFeedItem[] = [];
   const seen = new Set<string>();
   for (const item of collected) {
@@ -219,7 +222,7 @@ async function fetchOfficialNoticesForUni(u: UniversityProfile): Promise<Univers
     if (seen.has(key)) continue;
     seen.add(key);
     deduped.push(item);
-    if (deduped.length >= 4) break;
+    if (deduped.length >= 6) break;
   }
 
   return deduped.map((item, idx) => ({
@@ -366,11 +369,14 @@ async function main() {
   const unis: UniversityProfile[] = JSON.parse(fs.readFileSync(unisPath, "utf-8"));
   const prioritySet = new Set(PRIORITY_DOMAIN_CRAWL_SLUGS);
 
-  const targets = unis.filter((u) => prioritySet.has(u.slug) || DIRECT_RSS_FEEDS[u.slug]);
-  console.log(`[Notices Crawler] Crawling live official feeds for ${targets.length} flagship universities...`);
+  // Crawl ALL Korean universities (252 schools!) + flagship global universities
+  const targets = unis.filter(
+    (u) => u.region === "KR" || u.countryCode === "KR" || prioritySet.has(u.slug) || DIRECT_RSS_FEEDS[u.slug]
+  );
+  console.log(`[Notices Crawler] Crawling live official feeds for ${targets.length} universities (all KR + flagship global)...`);
 
   const liveNoticeMap = new Map<string, UniversityNotice[]>();
-  const CONCURRENCY = 8;
+  const CONCURRENCY = 12;
   let idx = 0;
   let totalLiveFound = 0;
   let unisWithLive = 0;
@@ -418,7 +424,7 @@ async function main() {
       if (seenTitle.has(key)) continue;
       seenTitle.add(key);
       deduped.push(n);
-      if (deduped.length >= 5) break;
+      if (deduped.length >= 8) break;
     }
 
     u.notices = deduped;

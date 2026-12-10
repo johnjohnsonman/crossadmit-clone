@@ -43,13 +43,21 @@ export default function GoogleAnalytics() {
       />
       <Script id="ga4-init" strategy="afterInteractive">
         {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          window.gtag = gtag;
-          gtag('js', new Date());
-          gtag('config', '${GA_MEASUREMENT_ID}', {
-            send_page_view: true
-          });
+          (function(){
+            var ua = navigator.userAgent || '';
+            var isBot = navigator.webdriver === true
+              || /HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium/i.test(ua)
+              || (!navigator.languages || navigator.languages.length === 0)
+              || (window.outerWidth === 0 && window.outerHeight === 0);
+            if (isBot) return;
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}', {
+              send_page_view: true
+            });
+          })();
         `}
       </Script>
       <Suspense fallback={null}>
