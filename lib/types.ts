@@ -289,6 +289,7 @@ export interface AdmissionRecord {
     dualEnrollment?: string;
   };
   specialSkills?: string[];
+  scholarships?: string[];
   review?: string;
   likes?: number;
   comments?: Comment[];
