@@ -15,6 +15,13 @@ export interface RankedUniversityRow {
   countryCode: string;
   city: string;
   color: string;
+  type?: "국립" | "사립" | "해외" | "통합";
+  hasMedical?: boolean;
+  englishTrack?: boolean;
+  gksAvailable?: boolean;
+  tuitionSummary?: string;
+  coverGradient?: string;
+  worldcupTags?: string[];
   logoUrl?: string;
   coverPhotoUrl?: string;
   yieldRate: number;
@@ -40,6 +47,44 @@ export interface RankedUniversityRow {
     total: number;
     winPct: number;
   };
+}
+
+const STEM_RE =
+  /tech|science|engineer|polytech|kaist|postech|gist|dgist|unist|mit|caltech|cmu|carnegie|eth|epfl|iit|tsinghua|ustc|waterloo|georgia tech|purdue|delft|rwth|tum|munich|imperial|tokyo tech|titech|kth|kaust|kfupm|nanyang|ntu|uc berkeley|stanford|cornell|michigan|uiuc|illinois|공과|과학기술|이공|공대/i;
+const BUSINESS_RE =
+  /business|econ|commerce|finance|management|wharton|stern|lse|hec|bocconi|essec|esade|ie |insead|rotman|ivey|hkust|smu|st\. gallen|mannheim|hitotsubashi|keio|waseda|harvard|stanford|upenn|pennsylvania|columbia|uchicago|nyu|michigan|berkeley|yonsei|korea|snu|skku|sogang|경영|경제|상경|금융/i;
+const VALUE_RE =
+  /national|state|public|federal|autónoma|autonoma|unam|usp|unicamp|eth|epfl|tum|rwth|lmu|heidelberg|sorbonne|polytechnique|kaist|postech|gist|dgist|unist|snu|utokyo|kyoto|osaka|tohoku|peking|tsinghua|iit|국립|시립|과기원/i;
+const ARTS_RE =
+  /art|arts|music|design|film|theater|theatre|conservatory|juilliard|risd|parsons|berklee|rca|ual|goldsmiths|karts|seoularts|hongik|kaywon|dima|geidai|tama|musashino|예술|미술|음악|디자인|연극|영화/i;
+
+function computeWorldCupTags(u: ReturnType<typeof getUniversities>[number]): string[] {
+  const tags: string[] = [];
+  const hay = `${u.slug} ${u.name.en} ${u.name.ko} ${u.shortName} ${u.description?.en || ""} ${u.description?.ko || ""}`;
+  if (u.coverPhotoUrl) tags.push("campus");
+  if (u.hasMedical) tags.push("medical");
+  if (STEM_RE.test(hay)) tags.push("stem");
+  if (BUSINESS_RE.test(hay)) tags.push("business");
+  if (
+    u.type === "국립" ||
+    u.studyInKorea?.gksAvailable ||
+    ["DE", "FR", "NO", "FI", "SE", "AT", "CH", "BR", "MX", "AR", "IN"].includes(u.countryCode) ||
+    VALUE_RE.test(hay)
+  ) {
+    tags.push("value");
+  }
+  if (
+    (u.officialStats?.acceptanceRate != null && u.officialStats.acceptanceRate <= 18) ||
+    (u.officialStats?.competitionRate != null && u.officialStats.competitionRate >= 12) ||
+    u.yieldRate >= 68
+  ) {
+    tags.push("elite");
+  }
+  if (u.region === "KR" && (u.studyInKorea?.englishTrack || u.studyInKorea?.gksAvailable)) {
+    tags.push("studykr");
+  }
+  if (ARTS_RE.test(hay)) tags.push("arts");
+  return tags;
 }
 
 export async function GET(request: Request) {
@@ -112,8 +157,12 @@ export async function GET(request: Request) {
     }
 
     const regionCounts: Record<string, number> = { ALL: universities.length };
+    const countryCounts: Record<string, number> = {};
     for (const u of universities) {
       regionCounts[u.region] = (regionCounts[u.region] || 0) + 1;
+      if (u.countryCode) {
+        countryCounts[u.countryCode] = (countryCounts[u.countryCode] || 0) + 1;
+      }
     }
 
     let rows: RankedUniversityRow[] = universities.map((u) => {
@@ -166,6 +215,13 @@ export async function GET(request: Request) {
         countryCode: u.countryCode,
         city: u.city,
         color: u.color,
+        type: u.type,
+        hasMedical: u.hasMedical,
+        englishTrack: u.studyInKorea?.englishTrack,
+        gksAvailable: u.studyInKorea?.gksAvailable,
+        tuitionSummary: u.studyInKorea?.tuitionSummary,
+        coverGradient: u.coverGradient,
+        worldcupTags: computeWorldCupTags(u),
         logoUrl: u.logoUrl,
         coverPhotoUrl: u.coverPhotoUrl,
         yieldRate: u.yieldRate,
@@ -245,6 +301,7 @@ export async function GET(request: Request) {
         totalCrossAdmitRecords: subs.length,
         totalAdmissionsRecords: admissions.length,
         regionCounts,
+        countryCounts,
         filteredCount: rows.length,
         rankings: rows,
       },

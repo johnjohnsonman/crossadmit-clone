@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import CrossAdmitTierStudio from "@/components/CrossAdmitTierStudio";
 
 export const metadata: Metadata = {
-  title: "Cross-Admit 승률(%) 구간표 · 16강 선호도 월드컵 | CrossAdmit",
+  title: "대학교 이상형 월드컵 (국가별·테마별) · Cross-Admit 승률(%) 구간표 | CrossAdmit",
   description:
-    "실측 동시합격(Cross-Admit) 승률 % 구간별(65%+, 55~64%, 45~54%, 35~44%, 35% 미만) 글로벌 대학 분포표와 16강 선호도 월드컵을 탐색하세요.",
+    "한국·미국·일본·영국·중국·유럽 등 17개 국가별·8개 테마별(캠퍼스 미모·공대/AI·의대·경영·가성비·한국유학) 대학교 이상형 월드컵과 실시간 진출 대진표, Cross-Admit 승률(%) 구간표를 즐겨보세요.",
   alternates: { canonical: "https://www.crossadmit.com/tier" },
 };
 

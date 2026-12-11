@@ -23,18 +23,12 @@ import { useApp } from "./AppContext";
 import { formatUniversityName } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
+import UniversityWorldCup, { type WorldCupUni } from "./UniversityWorldCup";
 import type { WorldRegion } from "@/lib/types";
 
 type StudioTab = "tier" | "bracket" | "shorts";
 type ShortsTemplate = "vs916" | "pick45" | "stats";
-type TierUni = AutocompleteUniversity & {
-  region?: WorldRegion;
-  caWinRate?: number | null;
-  caTotal?: number;
-  caWins?: number;
-  caLosses?: number;
-  preferenceScore?: number;
-};
+type TierUni = WorldCupUni;
 
 interface LiveStatsSample {
   id: string;
@@ -88,26 +82,21 @@ const RATE_BAND_DEFS = [
   { key: "<35", label: "< 35%", subLabel: "RATE", min: 0, max: 35, bg: "#38BDF8", text: "#111111", desc: "Cross-Admit 승률 35% 미만" },
 ];
 
-function getEffectiveRate(u: TierUni): number {
-  if (typeof u.caWinRate === "number" && (u.caTotal || 0) > 0) return u.caWinRate;
-  return u.yieldRate;
-}
-
-function estimateWinProb(a: TierUni, b: TierUni): number {
-  const diff = (getEffectiveRate(a) - getEffectiveRate(b)) / 10;
-  const prob = 1 / (1 + Math.exp(-diff));
-  return Math.min(92, Math.max(8, Math.round(prob * 100)));
-}
-
 export default function CrossAdmitTierStudio() {
   const { lang, t } = useApp();
   const searchParams = useSearchParams();
   const qTab = searchParams.get("tab");
   const qLeft = searchParams.get("left");
   const qRight = searchParams.get("right");
+  const qCountry = searchParams.get("country") || undefined;
+  const qTheme = searchParams.get("theme") || undefined;
 
   const [tab, setTab] = useState<StudioTab>(
-    qTab === "bracket" || qTab === "tier" ? qTab : "tier"
+    qTab === "bracket" || qTab === "tier" || qCountry || qTheme
+      ? qTab === "tier"
+        ? "tier"
+        : "bracket"
+      : "tier"
   );
   const [universities, setUniversities] = useState<TierUni[]>([]);
   const [loading, setLoading] = useState(true);
@@ -116,17 +105,6 @@ export default function CrossAdmitTierStudio() {
   const [tierRegion, setTierRegion] = useState<string>("GLOBAL");
   const tierRef = useRef<HTMLDivElement | null>(null);
   const [exportingTier, setExportingTier] = useState(false);
-
-  // Tab 2: 16-School Bracket World Cup state
-  const [bracketRegion, setBracketRegion] = useState<string>("GLOBAL");
-  const [roundQueue, setRoundQueue] = useState<TierUni[]>([]);
-  const [nextRound, setNextRound] = useState<TierUni[]>([]);
-  const [matchIdx, setMatchIdx] = useState<number>(0);
-  const [champion, setChampion] = useState<TierUni | null>(null);
-  const [lastCheckMsg, setLastCheckMsg] = useState<string | null>(null);
-  const [matchesPlayed, setMatchesPlayed] = useState<number>(0);
-  const [agreedWithData, setAgreedWithData] = useState<number>(0);
-  const bracketCardRef = useRef<HTMLDivElement | null>(null);
 
   // Tab 3: Shorts / TikTok / FB / IG Card Studio state
   const [shortsTemplate, setShortsTemplate] = useState<ShortsTemplate>("vs916");
@@ -228,130 +206,6 @@ export default function CrossAdmitTierStudio() {
     }));
   }, [realUnis, tierRegion]);
 
-  // Initialize 16-school bracket (using empirical high-sample schools!)
-  const startBracket = (reg: string, listSource = realUnis) => {
-    const minN = reg === "GLOBAL" ? 80 : 10;
-    const basePool =
-      reg === "GLOBAL"
-        ? listSource
-        : listSource.filter((u) => u.region === (reg as WorldRegion));
-    let empirical = basePool.filter((u) => (u.caTotal || 0) >= minN);
-    if (empirical.length < 16) {
-      empirical = basePool.filter((u) => (u.caTotal || 0) >= 3);
-    }
-    if (empirical.length < 8) empirical = basePool;
-
-    const pool = [...empirical]
-      .sort((a, b) => (b.caTotal || 0) - (a.caTotal || 0))
-      .slice(0, 24);
-
-    // Shuffle top candidates and take 16 (or 8 if smaller)
-    const shuffled = [...pool].sort(() => Math.random() - 0.5);
-    const size = shuffled.length >= 16 ? 16 : shuffled.length >= 8 ? 8 : 4;
-    setRoundQueue(shuffled.slice(0, size));
-    setNextRound([]);
-    setMatchIdx(0);
-    setChampion(null);
-    setLastCheckMsg(null);
-    setMatchesPlayed(0);
-    setAgreedWithData(0);
-  };
-
-  useEffect(() => {
-    if (realUnis.length > 0 && roundQueue.length === 0 && !champion) {
-      startBracket(bracketRegion, realUnis);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [realUnis.length]);
-
-  const currentLeft = roundQueue[matchIdx * 2];
-  const currentRight = roundQueue[matchIdx * 2 + 1];
-  const currentRoundSize = roundQueue.length;
-  const roundLabel =
-    currentRoundSize === 2
-      ? t.tier.roundFinal
-      : currentRoundSize === 4
-      ? t.tier.roundSemi
-      : currentRoundSize === 8
-      ? t.tier.roundQuarter
-      : `🎯 ${currentRoundSize}${t.tier.roundOfSuffix}`;
-
-  const pickBracketWinner = (winner: TierUni, loser: TierUni) => {
-    const winPct = estimateWinProb(winner, loser);
-    const dataAgreed = winPct >= 50;
-    setMatchesPlayed((p) => p + 1);
-    if (dataAgreed) setAgreedWithData((a) => a + 1);
-    setLastCheckMsg(
-      dataAgreed
-        ? `✅ 실제 Cross-Admit 선호도(${winPct}%)도 ${formatUniversityName(
-            winner.name,
-            lang,
-            winner.countryCode
-          )} 우세!`
-        : `⚡ 반전 선택! 실제 Cross-Admit 데이터는 ${formatUniversityName(
-            loser.name,
-            lang,
-            loser.countryCode
-          )}(${100 - winPct}%) 쪽이 우세합니다.`
-    );
-
-    const updatedNext = [...nextRound, winner];
-    const totalMatchesThisRound = Math.floor(roundQueue.length / 2);
-    if (matchIdx + 1 >= totalMatchesThisRound) {
-      if (updatedNext.length === 1) {
-        setChampion(updatedNext[0]);
-        setRoundQueue([]);
-        setNextRound([]);
-      } else {
-        setRoundQueue(updatedNext);
-        setNextRound([]);
-        setMatchIdx(0);
-      }
-    } else {
-      setNextRound(updatedNext);
-      setMatchIdx(matchIdx + 1);
-    }
-  };
-
-  const runDataAutoSim = () => {
-    if (!currentLeft || !currentRight) return;
-    let q = [...roundQueue];
-    let nr = [...nextRound];
-    let idx = matchIdx;
-    let played = matchesPlayed;
-    let agreed = agreedWithData;
-    while (q.length > 1) {
-      const a = q[idx * 2];
-      const b = q[idx * 2 + 1];
-      const w = a.yieldRate >= b.yieldRate ? a : b;
-      nr.push(w);
-      played++;
-      agreed++;
-      if (idx + 1 >= Math.floor(q.length / 2)) {
-        if (nr.length === 1) {
-          setChampion(nr[0]);
-          setRoundQueue([]);
-          setNextRound([]);
-          setMatchesPlayed(played);
-          setAgreedWithData(agreed);
-          setLastCheckMsg(
-            `🤖 실제 Cross-Admit 선호도 데이터 자동 시뮬레이션 우승: ${formatUniversityName(
-              nr[0].name,
-              lang,
-              nr[0].countryCode
-            )}`
-          );
-          return;
-        }
-        q = nr;
-        nr = [];
-        idx = 0;
-      } else {
-        idx++;
-      }
-    }
-  };
-
   const downloadNodePng = async (
     node: HTMLElement | null,
     filename: string,
@@ -431,7 +285,9 @@ export default function CrossAdmitTierStudio() {
     return (
       <main className="max-w-7xl mx-auto px-4 py-12">
         <div className="nb-box bg-white p-10 text-center text-sm font-black text-stone-500">
-          전 세계 410개 대학 Cross-Admit 선호도 데이터를 불러오는 중입니다...
+          {lang === "ko"
+            ? "전 세계 1,142개 대학 Cross-Admit 선호도 데이터를 불러오는 중입니다..."
+            : "Loading Cross-Admit revealed preference data across 1,142 global universities..."}
         </div>
       </main>
     );
@@ -480,8 +336,8 @@ export default function CrossAdmitTierStudio() {
             },
             {
               key: "bracket" as StudioTab,
-              label: t.tier.tabBracket,
-              sub: t.tier.bracketTitle,
+              label: lang === "ko" ? "🏆 국가·테마별 이상형 월드컵" : "🏆 Country & Theme World Cup",
+              sub: lang === "ko" ? "17개 국가별 · 8개 컨셉 · 실시간 진출 대진표" : "17 countries · 8 themes · live ascending bracket",
             },
           ].map((item) => {
             const active = tab === item.key;
@@ -628,184 +484,14 @@ export default function CrossAdmitTierStudio() {
         </section>
       )}
 
-      {/* ==================== TAB 2: 16-SCHOOL PREFERENCE WORLD CUP ==================== */}
+      {/* ==================== TAB 2: INTERACTIVE COUNTRY & THEME WORLD CUP ==================== */}
       {tab === "bracket" && (
-        <section className="space-y-4">
-          <div className="nb-box bg-white p-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-1.5">
-              {REGION_OPTIONS.slice(0, 9).map((r) => (
-                <button
-                  key={r.key}
-                  type="button"
-                  onClick={() => {
-                    setBracketRegion(r.key);
-                    startBracket(r.key);
-                  }}
-                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-black cursor-pointer transition ${
-                    bracketRegion === r.key
-                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                      : "bg-white text-stone-700 border-stone-200 hover:border-stone-500"
-                  }`}
-                >
-                  {r.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {!champion && (
-                <button
-                  type="button"
-                  onClick={runDataAutoSim}
-                  className="nb-btn bg-[#A3E635] text-[#111111] px-3.5 py-1.5 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Play className="w-3.5 h-3.5" />
-                  <span>실제 데이터 자동 우승 보기</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => startBracket(bracketRegion)}
-                className="nb-btn bg-white text-[#111111] px-3.5 py-1.5 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                <span>대진표 새로 뽑기</span>
-              </button>
-            </div>
-          </div>
-
-          {lastCheckMsg && (
-            <div className="rounded-xl border-2 border-[#18181B] bg-[#FEF9C3] px-4 py-2.5 text-xs sm:text-sm font-black text-[#111111] flex flex-wrap items-center justify-between gap-2">
-              <span>{lastCheckMsg}</span>
-              {matchesPlayed > 0 && (
-                <span className="rounded-md bg-[#18181B] text-[#FDE047] px-2.5 py-0.5 text-xs tabular">
-                  실제 데이터 일치율 {Math.round((agreedWithData / matchesPlayed) * 100)}% ({agreedWithData}/{matchesPlayed})
-                </span>
-              )}
-            </div>
-          )}
-
-          {champion ? (
-            <div ref={bracketCardRef} className="nb-box bg-[#18181B] text-white p-8 text-center space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#FDE047] text-[#111111] px-4 py-1 text-xs font-black">
-                <Trophy className="w-4 h-4" />
-                <span>CROSS-ADMIT 선호도 월드컵 최종 우승!</span>
-              </div>
-              <div className="flex flex-col items-center gap-3">
-                <UniversityEmblem
-                  shortName={champion.shortName}
-                  color={champion.color}
-                  logoUrl={champion.logoUrl}
-                  countryCode={champion.countryCode}
-                  size="xl"
-                />
-                <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
-                  {formatUniversityName(champion.name, lang, champion.countryCode)}
-                </h2>
-                <p className="text-xs sm:text-sm font-bold text-stone-300">
-                  {champion.city}, {champion.country} · Cross-Admit Yield {champion.yieldRate}%
-                </p>
-                {matchesPlayed > 0 && (
-                  <p className="text-xs font-bold text-[#A3E635]">
-                    내 선택과 실제 동시합격 데이터 일치율:{" "}
-                    {Math.round((agreedWithData / matchesPlayed) * 100)}%
-                  </p>
-                )}
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    downloadNodePng(
-                      bracketCardRef.current,
-                      `crossadmit-worldcup-${champion.slug}.png`,
-                      setExportingTier
-                    )
-                  }
-                  className="nb-btn bg-[#FDE047] text-[#111111] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>우승 카드 PNG 저장</span>
-                </button>
-                <Link
-                  href={`/univ/${champion.slug}`}
-                  className="nb-btn bg-[#A3E635] text-[#111111] px-4 py-2 text-xs font-black"
-                >
-                  {champion.shortName} 라운지 · 합격 DB 보기 →
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => startBracket(bracketRegion)}
-                  className="nb-btn bg-white text-[#111111] px-4 py-2 text-xs font-black cursor-pointer"
-                >
-                  다시 하기
-                </button>
-              </div>
-              <div className="text-[11px] font-bold text-stone-500">
-                crossadmit.com · 미국·글로벌 대학 실제 선호도 지표
-              </div>
-            </div>
-          ) : currentLeft && currentRight ? (
-            <div className="nb-box bg-white p-5 sm:p-7 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="rounded-lg bg-[#18181B] text-[#FDE047] px-3 py-1 text-xs font-black">
-                    {roundLabel}
-                  </span>
-                  <span className="text-xs font-black text-stone-500 tabular">
-                    매치 {matchIdx + 1} / {Math.floor(roundQueue.length / 2)}
-                  </span>
-                </div>
-                <span className="text-xs font-bold text-stone-500">
-                  둘 다 합격했다면? 더 끌리는 대학을 클릭하세요! (화면 녹화 쇼츠 추천)
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-stretch">
-                {[
-                  { uni: currentLeft, other: currentRight },
-                  { uni: currentRight, other: currentLeft },
-                ].map(({ uni, other }, idx) => (
-                  <React.Fragment key={uni.slug}>
-                    <button
-                      type="button"
-                      onClick={() => pickBracketWinner(uni, other)}
-                      className="md:col-span-5 rounded-2xl border-[2.5px] border-[#18181B] bg-[#FAFAF9] hover:bg-[#FEF9C3] p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-4 cursor-pointer transition hover:-translate-y-1 shadow-[4px_4px_0_#18181B] group"
-                    >
-                      <UniversityEmblem
-                        shortName={uni.shortName}
-                        color={uni.color}
-                        logoUrl={uni.logoUrl}
-                        countryCode={uni.countryCode}
-                        size="xl"
-                      />
-                      <div className="space-y-1">
-                        <div className="text-xl sm:text-2xl font-black text-[#111111]">
-                          {formatUniversityName(uni.name, lang, uni.countryCode)}
-                        </div>
-                        <div className="text-xs font-bold text-stone-500">
-                          {uni.city}, {uni.country}
-                        </div>
-                      </div>
-                      <span
-                        className="rounded-lg px-4 py-1.5 text-xs font-black text-white group-hover:scale-105 transition"
-                        style={{ backgroundColor: uni.color }}
-                      >
-                        이 대학 선택하기 (Pick!)
-                      </span>
-                    </button>
-                    {idx === 0 && (
-                      <div className="md:col-span-1 flex items-center justify-center">
-                        <div className="w-12 h-12 rounded-full bg-[#18181B] text-[#FDE047] font-black flex items-center justify-center text-base shadow">
-                          VS
-                        </div>
-                      </div>
-                    )}
-                  </React.Fragment>
-                ))}
-              </div>
-            </div>
-          ) : null}
+        <section>
+          <UniversityWorldCup
+            universities={realUnis}
+            initialScope={qCountry}
+            initialTheme={qTheme}
+          />
         </section>
       )}
 
