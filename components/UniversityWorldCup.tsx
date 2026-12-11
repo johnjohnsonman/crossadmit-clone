@@ -34,6 +34,11 @@ export type WorldCupUni = AutocompleteUniversity & {
   caWins?: number;
   caLosses?: number;
   preferenceScore?: number;
+  usNewsGlobalRank?: number | null;
+  usNewsNationalRank?: number | null;
+  usNewsNationalType?: "National" | "LAC" | null;
+  countryRank?: number;
+  countryTotal?: number;
   coverPhotoUrl?: string;
   coverGradient?: string;
   type?: "국립" | "사립" | "해외" | "통합";
@@ -1277,9 +1282,13 @@ export default function UniversityWorldCup({
                           <span className="rounded-md bg-white/10 border border-white/15 px-2 py-0.5 text-[11px] font-bold text-stone-200">
                             {getThemeClue(uni)}
                           </span>
-                          {uni.officialStats?.totalStudents ? (
-                            <span className="rounded-md bg-white/5 px-2 py-0.5 text-[10px] font-bold text-stone-400">
-                              👥 {uni.officialStats.totalStudents.toLocaleString()}
+                          {uni.usNewsGlobalRank != null ? (
+                            <span className="rounded-md bg-indigo-500/20 border border-indigo-400/30 px-2 py-0.5 text-[10px] font-black text-indigo-200">
+                              🏅 US News #{uni.usNewsGlobalRank}
+                            </span>
+                          ) : uni.countryRank != null ? (
+                            <span className="rounded-md bg-white/5 px-2 py-0.5 text-[10px] font-bold text-stone-300">
+                              🏅 {COUNTRY_FLAG_MAP[uni.countryCode] || "🌐"} #{uni.countryRank}
                             </span>
                           ) : null}
                         </div>

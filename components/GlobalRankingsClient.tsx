@@ -15,6 +15,7 @@ import {
 import { useApp } from "./AppContext";
 import UniversityEmblem from "./UniversityEmblem";
 import { formatUniversityName } from "@/lib/i18n";
+import { COUNTRY_LABELS_KO } from "@/lib/usNewsRankings";
 import type { RankedUniversityRow } from "@/app/api/rankings/route";
 
 const REGION_IDS = [
@@ -53,8 +54,8 @@ export default function GlobalRankingsClient() {
   const sorts = [
     { id: "preference", label: t.rankings.sortPreference, icon: Trophy },
     { id: "winrate", label: t.rankings.sortWinrate, icon: Swords },
+    { id: "usnews", label: lang === "ko" ? "🏅 US News · 국가 순위순" : "🏅 US News & Country Rank", icon: Globe2 },
     { id: "samples", label: t.rankings.sortSamples, icon: Database },
-    { id: "selectivity", label: t.rankings.sortSelectivity, icon: Flame },
   ];
 
   useEffect(() => {
@@ -157,7 +158,7 @@ export default function GlobalRankingsClient() {
             className="rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5 transition"
           >
             <span>⚔️</span>
-            <span>{lang === "ko" ? "16강 선호도 월드컵" : "16-School World Cup"}</span>
+            <span>{lang === "ko" ? "국가·테마별 이상형 월드컵" : "Country & Theme World Cup"}</span>
           </Link>
         </div>
       </section>
@@ -239,7 +240,9 @@ export default function GlobalRankingsClient() {
                   <th className="py-3 px-3.5">{t.rankings.colUniv}</th>
                   <th className="py-3 px-3.5 w-44">{t.rankings.colPrefIndex}</th>
                   <th className="py-3 px-3.5 w-36">{t.rankings.colDirectH2h}</th>
-                  <th className="py-3 px-3.5 w-36">{t.rankings.colOfficialStats}</th>
+                  <th className="py-3 px-3.5 w-44">
+                    {lang === "ko" ? "US News · 국가 순위" : "US News & Country Rank"}
+                  </th>
                   <th className="py-3 px-3.5 w-24 text-right">{t.rankings.colDb}</th>
                   <th className="py-3 px-3.5 w-48 text-right">{t.rankings.colTopRival}</th>
                 </tr>
@@ -326,36 +329,66 @@ export default function GlobalRankingsClient() {
                       </td>
 
                       <td className="py-3 px-3.5 tabular">
-                        {u.officialStats?.competitionRate != null ? (
-                          <div>
-                            <span className="font-black text-[#111111]">
-                              {u.officialStats.competitionRate}:1
-                            </span>
-                            <div className="text-[10px] text-stone-500 font-semibold">
-                              {lang === "ko" ? "대학알리미" : "AcademyInfo"} {u.officialStats.year ?? 2026}
+                        {(() => {
+                          const cInfo = COUNTRY_LABELS_KO[u.countryCode] || {
+                            flag: "🌐",
+                            ko: u.country,
+                            en: u.country,
+                          };
+                          const countryLabel = lang === "ko" ? cInfo.ko : cInfo.en;
+                          const showUsNat =
+                            u.countryCode === "US" && u.usNewsNationalRank != null;
+
+                          return (
+                            <div className="space-y-0.5">
+                              <div className="inline-flex items-center gap-1 font-black text-[#111111]">
+                                <span>{cInfo.flag}</span>
+                                <span>
+                                  {showUsNat
+                                    ? u.usNewsNationalType === "LAC"
+                                      ? `${countryLabel} LAC #${u.usNewsNationalRank}`
+                                      : `${countryLabel} #${u.usNewsNationalRank}`
+                                    : u.countryRank != null
+                                    ? `${countryLabel} #${u.countryRank}`
+                                    : countryLabel}
+                                </span>
+                              </div>
+                              <div className="text-[10px] font-bold">
+                                {u.usNewsGlobalRank != null ? (
+                                  <span
+                                    className={
+                                      u.usNewsGlobalRank <= 50
+                                        ? "text-indigo-700"
+                                        : u.usNewsGlobalRank <= 200
+                                        ? "text-stone-700"
+                                        : "text-stone-500"
+                                    }
+                                  >
+                                    {lang === "ko"
+                                      ? `US News 세계 #${u.usNewsGlobalRank}`
+                                      : `US News Global #${u.usNewsGlobalRank}`}
+                                  </span>
+                                ) : showUsNat && u.usNewsNationalType === "LAC" ? (
+                                  <span className="text-indigo-700">
+                                    {lang === "ko"
+                                      ? `US News 리버럴아츠 #${u.usNewsNationalRank}`
+                                      : `US News LAC #${u.usNewsNationalRank}`}
+                                  </span>
+                                ) : u.countryTotal != null && u.countryTotal > 1 ? (
+                                  <span className="text-stone-400">
+                                    {lang === "ko"
+                                      ? `국가 내 #${u.countryRank} / ${u.countryTotal}개교`
+                                      : `#${u.countryRank} of ${u.countryTotal} in ${cInfo.en}`}
+                                  </span>
+                                ) : (
+                                  <span className="text-stone-400">
+                                    {lang === "ko" ? "국가 대표 대학" : "National Flagship"}
+                                  </span>
+                                )}
+                              </div>
                             </div>
-                          </div>
-                        ) : u.officialStats?.acceptanceRate != null ? (
-                          <div>
-                            <span className="font-black text-[#111111]">
-                              {u.officialStats.acceptanceRate}% Accept
-                            </span>
-                            <div className="text-[10px] text-stone-500 font-semibold">
-                              IPEDS {u.officialStats.year ?? ""}
-                            </div>
-                          </div>
-                        ) : u.officialStats?.totalStudents != null ? (
-                          <div>
-                            <span className="font-black text-[#111111]">
-                              {u.officialStats.totalStudents.toLocaleString()}
-                            </span>
-                            <div className="text-[10px] text-stone-500 font-semibold">
-                              {t.rankings.studentsLabel}
-                            </div>
-                          </div>
-                        ) : (
-                          <span className="text-stone-400 font-semibold">—</span>
-                        )}
+                          );
+                        })()}
                       </td>
 
                       <td className="py-3 px-3.5 text-right tabular">

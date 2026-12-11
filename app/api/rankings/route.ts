@@ -4,6 +4,7 @@ import {
   getCrossAdmitSubmissions,
   getAdmissionRecords,
 } from "@/lib/dataStore";
+import { US_NEWS_RANKINGS } from "@/lib/usNewsRankings";
 import type { WorldRegion } from "@/lib/types";
 
 export interface RankedUniversityRow {
@@ -31,6 +32,11 @@ export interface RankedUniversityRow {
   caWinRate: number | null;
   admissionsCount: number;
   preferenceScore: number;
+  usNewsGlobalRank?: number | null;
+  usNewsNationalRank?: number | null;
+  usNewsNationalType?: "National" | "LAC" | null;
+  countryRank?: number;
+  countryTotal?: number;
   officialStats?: {
     year?: number;
     competitionRate?: number;
@@ -231,6 +237,9 @@ export async function GET(request: Request) {
         caWinRate,
         admissionsCount,
         preferenceScore,
+        usNewsGlobalRank: US_NEWS_RANKINGS[u.slug]?.global ?? null,
+        usNewsNationalRank: US_NEWS_RANKINGS[u.slug]?.national ?? null,
+        usNewsNationalType: US_NEWS_RANKINGS[u.slug]?.nationalType ?? null,
         officialStats: u.officialStats
           ? {
               year: u.officialStats.year,
@@ -244,6 +253,36 @@ export async function GET(request: Request) {
         topRival,
       };
     });
+
+    // Compute authoritative per-country rank across ALL 1,142 universities before region/search filtering
+    const byCountry = new Map<string, RankedUniversityRow[]>();
+    for (const r of rows) {
+      const cc = r.countryCode || r.country || "OTHER";
+      if (!byCountry.has(cc)) byCountry.set(cc, []);
+      byCountry.get(cc)!.push(r);
+    }
+    for (const [cc, list] of byCountry.entries()) {
+      list.sort((a, b) => {
+        if (cc === "US") {
+          const aNat = a.usNewsNationalType === "National" && a.usNewsNationalRank != null ? a.usNewsNationalRank : 99999;
+          const bNat = b.usNewsNationalType === "National" && b.usNewsNationalRank != null ? b.usNewsNationalRank : 99999;
+          if (aNat !== bNat) return aNat - bNat;
+        }
+        const aGlob = a.usNewsGlobalRank ?? 99999;
+        const bGlob = b.usNewsGlobalRank ?? 99999;
+        if (aGlob !== bGlob) return aGlob - bGlob;
+        const aLac = a.usNewsNationalRank ?? 99999;
+        const bLac = b.usNewsNationalRank ?? 99999;
+        if (aLac !== bLac) return aLac - bLac;
+        if (b.preferenceScore !== a.preferenceScore) return b.preferenceScore - a.preferenceScore;
+        return b.caTotal - a.caTotal;
+      });
+      const totalInCountry = list.length;
+      list.forEach((item, idx) => {
+        item.countryRank = idx + 1;
+        item.countryTotal = totalInCountry;
+      });
+    }
 
     if (region !== "ALL") {
       rows = rows.filter((r) => r.region === region);
@@ -274,6 +313,24 @@ export async function GET(request: Request) {
         const aVol = a.admissionsCount + a.caTotal;
         const bVol = b.admissionsCount + b.caTotal;
         if (bVol !== aVol) return bVol - aVol;
+        return b.preferenceScore - a.preferenceScore;
+      }
+      if (sort === "usnews") {
+        // When viewing US specifically, sort by US News National rank first; otherwise US News Global rank
+        if (region === "US") {
+          const aNat = a.usNewsNationalType === "National" && a.usNewsNationalRank != null ? a.usNewsNationalRank : 99999;
+          const bNat = b.usNewsNationalType === "National" && b.usNewsNationalRank != null ? b.usNewsNationalRank : 99999;
+          if (aNat !== bNat) return aNat - bNat;
+        }
+        const aGlob = a.usNewsGlobalRank ?? 99999;
+        const bGlob = b.usNewsGlobalRank ?? 99999;
+        if (aGlob !== bGlob) return aGlob - bGlob;
+        const aNat2 = a.usNewsNationalRank ?? 99999;
+        const bNat2 = b.usNewsNationalRank ?? 99999;
+        if (aNat2 !== bNat2) return aNat2 - bNat2;
+        if ((a.countryRank ?? 9999) !== (b.countryRank ?? 9999)) {
+          return (a.countryRank ?? 9999) - (b.countryRank ?? 9999);
+        }
         return b.preferenceScore - a.preferenceScore;
       }
       if (sort === "selectivity") {
