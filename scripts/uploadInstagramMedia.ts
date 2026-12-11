@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { createClient } from "@supabase/supabase-js";
+import { assertSocialLanguageConsistency } from "./lib/socialLanguageGuard";
 
 /**
  * Automated Instagram Reels & 4:5 Carousel Uploader for @crossadmit (Instagram Graph API v21.0)
@@ -160,11 +161,21 @@ async function main() {
   }
   console.log(`Verified Instagram Business account: @${meJson.username}`);
 
+  const allowMixed = process.argv.includes("--allow-mixed-lang");
   const meta = JSON.parse(fs.readFileSync(path.resolve(fileArg), "utf-8")) as {
+    lang?: string;
     mp4Path: string;
     slidePaths: string[];
     instagram: { caption: string };
   };
+
+  assertSocialLanguageConsistency({
+    platform: "instagram",
+    filePath: fileArg,
+    explicitLang: meta.lang,
+    fields: { caption: meta.instagram?.caption },
+    allowMixed,
+  });
 
   let creationId = "";
 

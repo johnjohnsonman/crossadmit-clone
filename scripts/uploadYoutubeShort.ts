@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { assertSocialLanguageConsistency, toYoutubeLanguageCode } from "./lib/socialLanguageGuard";
 
 /**
  * Automated YouTube Shorts Uploader for @crossadmit (YouTube Data API v3)
@@ -74,10 +75,26 @@ async function main() {
     process.exit(1);
   }
 
+  const allowMixed = process.argv.includes("--allow-mixed-lang");
   const meta = JSON.parse(fs.readFileSync(path.resolve(fileArg), "utf-8")) as {
+    lang?: string;
     mp4Path: string;
     youtube: { title: string; description: string; tags: string[]; pinnedComment?: string };
   };
+
+  const detectedLang = assertSocialLanguageConsistency({
+    platform: "youtube",
+    filePath: fileArg,
+    explicitLang: meta.lang,
+    fields: {
+      title: meta.youtube?.title,
+      description: meta.youtube?.description,
+      tags: meta.youtube?.tags,
+      pinnedComment: meta.youtube?.pinnedComment,
+    },
+    allowMixed,
+  });
+  const ytLangCode = toYoutubeLanguageCode(detectedLang);
   const mp4Buf = fs.readFileSync(meta.mp4Path);
 
   const accessToken = await getAccessToken(clientId, clientSecret, refreshToken);
@@ -107,6 +124,9 @@ async function main() {
       description: meta.youtube.description,
       tags: meta.youtube.tags,
       categoryId: "27", // Education
+      ...(ytLangCode
+        ? { defaultLanguage: ytLangCode, defaultAudioLanguage: ytLangCode }
+        : {}),
     },
     status: {
       privacyStatus: privacy,

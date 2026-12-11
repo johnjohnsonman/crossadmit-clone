@@ -610,6 +610,7 @@ async function renderBracketShort(region: "US" | "KR", lang: "en" | "ko") {
   const champLabel = labelFor(champ, lang);
   const meta = {
     mode: "bracket",
+    lang,
     slugTag,
     mp4Path: outMp4,
     previewPng,
@@ -618,17 +619,21 @@ async function renderBracketShort(region: "US" | "KR", lang: "en" | "ko") {
       title: isKo
         ? `한국 TOP 8 대학 동시합격 토너먼트 — 최종 우승은 ${champLabel}! #Shorts`
         : `US Top 8 College Cross-Admit Bracket — ${champLabel} Takes the Crown! #Shorts`,
-      description:
-        (isKo
-          ? `서울대·연세대·고려대·KAIST·포스텍·성균관대·서강대·한양대 8강 동시합격 토너먼트! 최종 우승: ${champLabel}\n\n`
-          : `Harvard, Stanford, MIT, Yale, Princeton, Columbia, UPenn, UC Berkeley — decided purely by real Cross-Admit data! Champion: ${champLabel}\n\n`) +
-        `🏆 Play the 16-School World Cup & Build Your Tier List:\nhttps://www.crossadmit.com/tier?${utm}\n\n` +
-        `📊 Full 806-University Global Rankings:\nhttps://www.crossadmit.com/rankings?${utm}\n\n` +
-        `#crossadmit #collegerankings #collegeadmissions #tournament #shorts`,
+      description: isKo
+        ? `서울대·연세대·고려대·KAIST·포스텍·성균관대·서강대·한양대 8강 동시합격 토너먼트! 최종 우승: ${champLabel}\n\n` +
+          `🏆 16강 대학 이상형 월드컵 & 나만의 선호도 표 만들기:\nhttps://www.crossadmit.com/tier?${utm}\n\n` +
+          `📊 전 세계 대학 실측 선호도 랭킹:\nhttps://www.crossadmit.com/rankings?${utm}\n\n` +
+          `#크로스어드밋 #CrossAdmit #서울대 #연세대 #고려대 #카이스트 #포스텍 #동시합격 #대학입시 #Shorts`
+        : `Harvard, Stanford, MIT, Yale, Princeton, Columbia, UPenn, UC Berkeley — decided purely by real Cross-Admit data! Champion: ${champLabel}\n\n` +
+          `🏆 Play the 16-School World Cup & Build Your Tier List:\nhttps://www.crossadmit.com/tier?${utm}\n\n` +
+          `📊 Full Global Cross-Admit Rankings:\nhttps://www.crossadmit.com/rankings?${utm}\n\n` +
+          `#crossadmit #collegerankings #collegeadmissions #tournament #shorts`,
       pinnedComment: isKo
         ? `한국 TOP 8 동시합격 토너먼트 우승: ${champLabel}! 여러분의 1픽 대학은 어디인가요? 👉 crossadmit.com/tier`
         : `US Top 8 Cross-Admit Champion: ${champLabel}! Which matchup surprised you most? Play the 16-school bracket 👉 crossadmit.com/tier`,
-      tags: ["crossadmit", "college bracket", "university rankings", champLabel, "shorts"],
+      tags: isKo
+        ? ["크로스어드밋", "CrossAdmit", "동시합격", "대학토너먼트", "대학입시", champLabel, "Shorts"]
+        : ["crossadmit", "college bracket", "university rankings", champLabel, "shorts"],
     },
   };
   fs.writeFileSync(path.join(outDir, `${slugTag}.json`), JSON.stringify(meta, null, 2), "utf-8");

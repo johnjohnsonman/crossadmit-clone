@@ -470,6 +470,7 @@ async function renderGroupChatReel(lang: "en" | "ko") {
   const pair = isKo ? "snu-vs-kaist" : "mit-vs-stanford";
   const meta = {
     mode: "imessage-chat",
+    lang,
     slugTag,
     mp4Path: outMp4,
     previewPng,
@@ -477,15 +478,15 @@ async function renderGroupChatReel(lang: "en" | "ko") {
       title: isKo
         ? "서울대 공대 vs KAIST 둘 다 붙은 친구의 진짜 고민 (실제 30명 선택) #Shorts"
         : "POV: Your Friend Got Into BOTH MIT & Stanford (78% Pick THIS) #Shorts",
-      description:
-        (isKo
-          ? `서울대 vs KAIST 동시합격 30명 실측 결과: 서울대 57% vs KAIST 43%!\n\n📊 전체 비교 보기:\n`
-          : `When students get into BOTH MIT and Stanford, 78% actually pick Stanford across 54 real dual-admits.\n\n📊 Full breakdown:\n`) +
-        `https://www.crossadmit.com/vs/${pair}?${utm}\n\n#crossadmit #collegeadmissions #collegeresults #shorts`,
+      description: isKo
+        ? `서울대 vs KAIST 동시합격 30명 실측 결과: 서울대 57% vs KAIST 43%!\n\n📊 전체 비교 & 합격자 선택 사유 보기:\nhttps://www.crossadmit.com/vs/${pair}?${utm}\n\n#크로스어드밋 #CrossAdmit #서울대 #카이스트 #동시합격 #공대 #대학입시 #Shorts`
+        : `When students get into BOTH MIT and Stanford, 78% actually pick Stanford across 54 real dual-admits.\n\n📊 Full breakdown:\nhttps://www.crossadmit.com/vs/${pair}?${utm}\n\n#crossadmit #collegeadmissions #collegeresults #shorts`,
       pinnedComment: isKo
         ? "서울대 공대 (57%) vs KAIST (43%) — 여러분이 저 친구라면 어디 추천하실 건가요? 👉 crossadmit.com/vs/snu-vs-kaist"
         : "78% of dual-admits pick Stanford over MIT — would you agree or pick MIT? 👉 crossadmit.com/vs/mit-vs-stanford",
-      tags: ["crossadmit", isKo ? "서울대" : "MIT", isKo ? "카이스트" : "Stanford", "college admissions", "shorts"],
+      tags: isKo
+        ? ["크로스어드밋", "CrossAdmit", "서울대", "카이스트", "동시합격", "대학입시", "Shorts"]
+        : ["crossadmit", "MIT", "Stanford", "college admissions", "shorts"],
     },
     instagram: {
       caption: isKo
