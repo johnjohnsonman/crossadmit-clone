@@ -49,7 +49,7 @@ export function toYoutubeLanguageCode(lang: SocialLang | null): string | undefin
 }
 
 export function assertSocialLanguageConsistency(opts: {
-  platform: "instagram" | "youtube";
+  platform: "instagram" | "youtube" | "threads" | "x";
   filePath: string;
   explicitLang?: string;
   fields: Record<string, string | string[] | undefined>;
