@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import UniversityEmblem from "./UniversityEmblem";
-import { pickText } from "@/lib/i18n";
+import { pickText, getDefaultRegionForLang } from "@/lib/i18n";
 import type { StudyInKoreaInfo, UniversityNotice, WorldRegion } from "@/lib/types";
 
 interface MapUniversity {
@@ -239,7 +239,7 @@ export default function WorldUniversityMap({
 }: {
   initialUniversities?: MapUniversity[];
 } = {}) {
-  const { lang, t } = useApp();
+  const { lang, langChangeNonce, t } = useApp();
   const isKo = lang === "ko";
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -259,7 +259,15 @@ export default function WorldUniversityMap({
   const mapStyleRef = useRef<MapStyleKey>("voyager");
 
   const [universities, setUniversities] = useState<MapUniversity[]>(initialUniversities || []);
-  const [region, setRegion] = useState<string>("ALL");
+  const [region, setRegion] = useState<string>(() => getDefaultRegionForLang(lang));
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get("region") || sp.get("filter")) return;
+    }
+    setRegion(getDefaultRegionForLang(lang));
+  }, [lang, langChangeNonce]);
   const [search, setSearch] = useState<string>("");
   const [onlyStudyKorea, setOnlyStudyKorea] = useState<boolean>(false);
   const [onlyGks, setOnlyGks] = useState<boolean>(false);

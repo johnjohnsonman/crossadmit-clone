@@ -14,7 +14,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import { pickText, formatUniversityName, formatShortLabel } from "@/lib/i18n";
+import { pickText, formatUniversityName, formatShortLabel, getDefaultRegionForLang } from "@/lib/i18n";
 import { pickLang, REGION_LABELS, SITE_COPY, localizeMatchupTag } from "@/lib/siteTranslations";
 import InteractiveVsHero from "./InteractiveVsHero";
 import { FeaturedDbShelf } from "./FeaturedDbCarousels";
@@ -62,7 +62,7 @@ export default function CrossAdmitHomeClient({
 }: {
   initialSnapshot?: HomeSsrSnapshot;
 }) {
-  const { lang, verifiedOnly, toggleVerifiedOnly, t } = useApp();
+  const { lang, langChangeNonce, verifiedOnly, toggleVerifiedOnly, t } = useApp();
   const [comparisons, setComparisons] = useState<ComputedComparison[]>(
     () => initialSnapshot?.comparisons || []
   );
@@ -87,11 +87,23 @@ export default function CrossAdmitHomeClient({
   const [category, setCategory] = useState<string>("all");
   const [loading, setLoading] = useState<boolean>(() => !initialSnapshot);
   const [selectedRegion, setSelectedRegion] = useState<HomeRegion>(() =>
-    lang === "ko" ? "KR" : "ALL"
+    getDefaultRegionForLang(lang)
   );
   const [autoGeoCountry, setAutoGeoCountry] = useState<string | null>(null);
 
-  // Initialize Region from URL (?region=...) -> saved preference -> Vercel Geo IP auto-detect
+  // Immediately sync region when user explicitly switches language in the Navbar!
+  useEffect(() => {
+    if (langChangeNonce === 0) return;
+    const nextReg = getDefaultRegionForLang(lang);
+    setSelectedRegion(nextReg);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("region", nextReg);
+      window.history.replaceState({}, "", url.toString());
+    }
+  }, [lang, langChangeNonce]);
+
+  // Initialize Region from URL (?region=...) -> saved preference -> language default / Vercel Geo IP
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
@@ -100,25 +112,33 @@ export default function CrossAdmitHomeClient({
       setSelectedRegion(paramReg as HomeRegion);
       return;
     }
+    const urlLang = params.get("lang");
+    if (urlLang) {
+      setSelectedRegion(getDefaultRegionForLang(lang));
+      return;
+    }
     const saved = window.localStorage.getItem("crossadmit_home_region");
     if (saved && VALID_HOME_REGIONS.has(saved)) {
       setSelectedRegion(saved as HomeRegion);
       return;
     }
-    fetch("/api/geo")
-      .then((r) => r.json())
-      .then((geo) => {
-        const reg = geo?.region as HomeRegion | undefined;
-        const cc = geo?.countryCode as string | null;
-        if (cc) setAutoGeoCountry(cc);
-        if (reg && VALID_HOME_REGIONS.has(reg) && reg !== "ALL") {
-          if (lang !== "ko" || reg !== "KR") {
+    const langDefault = getDefaultRegionForLang(lang);
+    setSelectedRegion(langDefault);
+    if (lang === "en") {
+      fetch("/api/geo")
+        .then((r) => r.json())
+        .then((geo) => {
+          const reg = geo?.region as HomeRegion | undefined;
+          const cc = geo?.countryCode as string | null;
+          if (cc) setAutoGeoCountry(cc);
+          if (reg && VALID_HOME_REGIONS.has(reg) && reg !== "ALL") {
             setSelectedRegion(reg);
           }
-        }
-      })
-      .catch(() => {});
-  }, [lang]);
+        })
+        .catch(() => {});
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleSelectRegion = (reg: HomeRegion) => {
     setSelectedRegion(reg);

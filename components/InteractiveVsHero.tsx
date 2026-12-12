@@ -94,11 +94,59 @@ function getQuickPresets(lang: Lang): Array<{ label: string; left: string; right
       { label: "東京大 vs 京都大", left: "utokyo", right: "kyoto" },
       { label: "早稲田 vs 慶應", left: "waseda", right: "keio" },
       { label: "大阪大 vs 東北大", left: "osaka", right: "tohoku" },
-      { label: "東大 vs 東工大", left: "utokyo", right: "tokyo-tech" },
+      { label: "東大 vs 東京科学大", left: "utokyo", right: "science-tokyo" },
+      { label: "名古屋大 vs 九州大", left: "nagoya", right: "kyushu" },
       { label: "ソウル大 vs KAIST", left: "snu", right: "kaist" },
-      { label: "清華大 vs 北京大", left: "tsinghua", right: "peking" },
       { label: "ハーバード vs スタンフォード", left: "harvard", right: "stanford" },
       { label: "オックスフォード vs ケンブリッジ", left: "oxford", right: "cambridge" },
+    ];
+  }
+  if (lang === "hi") {
+    return [
+      { label: "IIT Bombay vs IIT Delhi", left: "iit-bombay", right: "iit-delhi" },
+      { label: "IIT Madras vs IIT Kanpur", left: "iit-madras", right: "iit-kanpur" },
+      { label: "IIM-A vs IIM-B", left: "iim-ahmedabad", right: "iim-bangalore" },
+      { label: "IISc vs IIT Bombay", left: "iisc", right: "iit-bombay" },
+      { label: "BITS Pilani vs NIT Trichy", left: "bits-pilani", right: "nit-trichy" },
+      { label: "IIIT-H vs IIT Roorkee", left: "iiit-hyderabad", right: "iit-roorkee" },
+      { label: "Harvard vs Stanford", left: "harvard", right: "stanford" },
+      { label: "MIT vs Stanford", left: "mit", right: "stanford" },
+    ];
+  }
+  if (lang === "pt") {
+    return [
+      { label: "USP vs UNICAMP", left: "usp", right: "unicamp" },
+      { label: "USP vs FGV", left: "usp", right: "fgv" },
+      { label: "USP vs ITA", left: "usp", right: "ita-br" },
+      { label: "UFRJ vs PUC-Rio", left: "ufrj", right: "puc-rio" },
+      { label: "UFMG vs UFRGS", left: "ufmg", right: "ufrgs" },
+      { label: "UNAM vs Tec", left: "unam", right: "tec-monterrey" },
+      { label: "Harvard vs Stanford", left: "harvard", right: "stanford" },
+      { label: "MIT vs Stanford", left: "mit", right: "stanford" },
+    ];
+  }
+  if (lang === "es") {
+    return [
+      { label: "UNAM vs Tec de Monterrey", left: "unam", right: "tec-monterrey" },
+      { label: "UNAM vs IPN", left: "unam", right: "ipn-mx" },
+      { label: "UC Chile vs U. de Chile", left: "uc-chile", right: "uchile" },
+      { label: "UBA vs ITBA", left: "uba", right: "itba-ar" },
+      { label: "Uniandes vs UNAL", left: "uniandes", right: "unal" },
+      { label: "PUCP vs UNMSM", left: "pucp", right: "unmsm-pe" },
+      { label: "USP vs UNICAMP", left: "usp", right: "unicamp" },
+      { label: "Harvard vs Stanford", left: "harvard", right: "stanford" },
+    ];
+  }
+  if (lang === "de" || lang === "fr") {
+    return [
+      { label: "ETH Zurich vs EPFL", left: "eth-zurich", right: "epfl" },
+      { label: "TUM vs LMU Munich", left: "tum", right: "lmu-munich" },
+      { label: "Sorbonne vs Polytechnique", left: "sorbonne", right: "polytechnique" },
+      { label: "HEC Paris vs Sciences Po", left: "hec-paris", right: "sciences-po" },
+      { label: "Oxford vs Cambridge", left: "oxford", right: "cambridge" },
+      { label: "ETH Zurich vs Stanford", left: "eth-zurich", right: "stanford" },
+      { label: "Harvard vs Stanford", left: "harvard", right: "stanford" },
+      { label: "MIT vs Imperial", left: "mit", right: "imperial" },
     ];
   }
   if (lang === "ko") {
@@ -132,8 +180,8 @@ function getRegionDefaultPair(region: HomeRegion | undefined, lang: Lang): [stri
   if (region === "JP") return ["utokyo", "kyoto"];
   if (region === "CN") return ["tsinghua", "peking"];
   if (region === "IN") return ["iit-bombay", "iit-delhi"];
-  if (region === "LATAM") return ["usp", "unicamp"];
-  if (region === "MEA") return ["koc", "metu"];
+  if (region === "LATAM") return lang === "es" ? ["unam", "tec-monterrey"] : ["usp", "unicamp"];
+  if (region === "MEA") return ["kaust", "kfupm"];
   if (region === "ASIA") return ["nus", "ntu-sg"];
   if (region === "EU") return ["eth-zurich", "epfl"];
   return getDefaultPair(lang);
@@ -167,19 +215,19 @@ function getRegionQuickPresets(
   }
   if (region === "JP") {
     return [
-      { label: lang === "ko" ? "도쿄대 vs 교토대" : "UTokyo vs Kyoto", left: "utokyo", right: "kyoto" },
-      { label: lang === "ko" ? "와세다 vs 게이오" : "Waseda vs Keio", left: "waseda", right: "keio" },
-      { label: lang === "ko" ? "오사카대 vs 도호쿠대" : "Osaka vs Tohoku", left: "osaka", right: "tohoku" },
-      { label: lang === "ko" ? "히토쓰바시 vs 게이오" : "Hitotsubashi vs Keio", left: "hitotsubashi", right: "keio" },
-      { label: lang === "ko" ? "나고야대 vs 규슈대" : "Nagoya vs Kyushu", left: "nagoya", right: "kyushu" },
-      { label: lang === "ko" ? "도쿄대 vs 서울대" : "UTokyo vs SNU", left: "utokyo", right: "snu" },
+      { label: lang === "ja" ? "東京大 vs 京都大" : lang === "ko" ? "도쿄대 vs 교토대" : "UTokyo vs Kyoto", left: "utokyo", right: "kyoto" },
+      { label: lang === "ja" ? "早稲田 vs 慶應" : lang === "ko" ? "와세다 vs 게이오" : "Waseda vs Keio", left: "waseda", right: "keio" },
+      { label: lang === "ja" ? "大阪大 vs 東北大" : lang === "ko" ? "오사카대 vs 도호쿠대" : "Osaka vs Tohoku", left: "osaka", right: "tohoku" },
+      { label: lang === "ja" ? "一橋大 vs 慶應" : lang === "ko" ? "히토쓰바시 vs 게이오" : "Hitotsubashi vs Keio", left: "hitotsubashi", right: "keio" },
+      { label: lang === "ja" ? "名古屋大 vs 九州大" : lang === "ko" ? "나고야대 vs 규슈대" : "Nagoya vs Kyushu", left: "nagoya", right: "kyushu" },
+      { label: lang === "ja" ? "東大 vs 東京科学大" : lang === "ko" ? "도쿄대 vs 도쿄과학대" : "UTokyo vs Science Tokyo", left: "utokyo", right: "science-tokyo" },
     ];
   }
   if (region === "CN") {
     return [
-      { label: lang === "ko" ? "칭화대 vs 베이징대" : "Tsinghua vs Peking", left: "tsinghua", right: "peking" },
-      { label: lang === "ko" ? "푸단대 vs 상하이교통대" : "Fudan vs SJTU", left: "fudan", right: "sjtu" },
-      { label: lang === "ko" ? "저장대 vs 중과대" : "ZJU vs USTC", left: "zju", right: "ustc" },
+      { label: lang === "zh" ? "清华 vs 北大" : lang === "ko" ? "칭화대 vs 베이징대" : "Tsinghua vs Peking", left: "tsinghua", right: "peking" },
+      { label: lang === "zh" ? "复旦 vs 上交" : lang === "ko" ? "푸단대 vs 상하이교통대" : "Fudan vs SJTU", left: "fudan", right: "sjtu" },
+      { label: lang === "zh" ? "浙大 vs 中科大" : lang === "ko" ? "저장대 vs 중과대" : "ZJU vs USTC", left: "zju", right: "ustc" },
       { label: lang === "ko" ? "홍콩대 vs 홍콩과기대" : "HKU vs HKUST", left: "hku", right: "hkust" },
       { label: lang === "ko" ? "연세대 vs 고려대 (한국유학)" : "Yonsei vs Korea U", left: "yonsei", right: "korea" },
       { label: lang === "ko" ? "칭화대 vs 도쿄대" : "Tsinghua vs UTokyo", left: "tsinghua", right: "utokyo" },

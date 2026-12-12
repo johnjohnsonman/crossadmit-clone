@@ -113,11 +113,11 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     const reg = r1 && r1 !== "KR" && r1 !== "US" ? r1 : r2 && r2 !== "KR" && r2 !== "US" ? r2 : null;
     if (!reg) continue;
     const cnt = perRegionCompCount.get(reg) || 0;
-    if (cnt >= 5) continue;
+    if (cnt >= 6) continue;
     perRegionCompCount.set(reg, cnt + 1);
     topComp.push(c);
     seenCompId.add(c.id);
-    if (topComp.length >= 64) break;
+    if (topComp.length >= 78) break;
   }
   const comparisons: ComputedComparison[] = topComp.map((c) => ({
     ...c,
@@ -231,36 +231,115 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     });
   };
 
-  // Pick compact, diverse featured records (~48 total) for fast <350KB SSR HTML
+  // Pick rich, flagship-prioritized & school-diverse featured records per region (6 per region so EVERY language/country sees its top 6 flagship schools!)
   const richSubs = subs.filter((s) => (s.review?.length || 0) >= 60);
-  const krMulti = richSubs
-    .filter((s) => (s.admittedUniversities?.length || 0) >= 2 && (findU(s.registeredSlug)?.region === "KR" || /[가-힣]/.test(s.registeredUniversity)))
-    .slice(0, 5);
-  const glMulti = richSubs
-    .filter((s) => (s.admittedUniversities?.length || 0) >= 2 && findU(s.registeredSlug)?.region !== "KR" && !/[가-힣]/.test(s.registeredUniversity) && Boolean(s.specs?.gpa || s.specs?.testScore || s.specs?.scholarship))
-    .slice(0, 5);
-  const snuMed = richSubs.filter((s) => s.id.startsWith("kr-snumed-")).slice(0, 4);
-  const regional = richSubs.filter((s) => Boolean(s.registeredSlug && REGIONAL_KR_SLUGS.has(s.registeredSlug))).slice(0, 4);
-  const multi4 = richSubs.filter((s) => (s.admittedUniversities?.length || 0) >= 4).slice(0, 4);
-  const scholar = richSubs.filter((s) => Boolean(s.specs?.scholarship)).slice(0, 4);
-  const withRej = richSubs.filter((s) => (s.rejectedUniversities?.length || 0) >= 1).slice(0, 4);
-  const latamSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "LATAM").slice(0, 3);
-  const meaSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "MEA").slice(0, 3);
-  const inSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "IN").slice(0, 3);
-  const asiaSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "ASIA").slice(0, 3);
-  const jpSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "JP").slice(0, 3);
-  const cnSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "CN").slice(0, 3);
-  const ukSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "UK").slice(0, 3);
-  const euSubs = richSubs.filter((s) => findU(s.registeredSlug)?.region === "EU").slice(0, 3);
+  const pickFlagshipSubs = (
+    predicate: (s: (typeof subs)[number], u?: UniversityProfile) => boolean,
+    limit: number,
+    maxPerSchool = 1
+  ) => {
+    const scored = richSubs
+      .map((s) => ({ s, u: findU(s.registeredSlug) || findU(s.registeredUniversity) }))
+      .filter(({ s, u }) => predicate(s, u))
+      .sort((a, b) => {
+        const yDiff = (b.u?.yieldRate || 0) - (a.u?.yieldRate || 0);
+        if (Math.abs(yDiff) >= 3) return yDiff;
+        const mDiff = (b.s.admittedUniversities?.length || 0) - (a.s.admittedUniversities?.length || 0);
+        if (mDiff !== 0) return mDiff;
+        return (b.s.year || 2024) - (a.s.year || 2024);
+      });
+    const out: (typeof subs)[number][] = [];
+    const schoolCounts = new Map<string, number>();
+    for (const { s, u } of scored) {
+      if (out.length >= limit) break;
+      const sk = u?.slug || s.registeredUniversity;
+      const c = schoolCounts.get(sk) || 0;
+      if (c >= maxPerSchool) continue;
+      schoolCounts.set(sk, c + 1);
+      out.push(s);
+    }
+    return out;
+  };
 
-  const buckets = [snuMed, glMulti, regional, multi4, krMulti, scholar, withRej];
-  for (let round = 0; round < 5; round++) {
+  const krMulti = pickFlagshipSubs(
+    (s, u) => (s.admittedUniversities?.length || 0) >= 2 && (u?.region === "KR" || /[가-힣]/.test(s.registeredUniversity)),
+    6,
+    1
+  );
+  const glMulti = pickFlagshipSubs(
+    (s, u) => (s.admittedUniversities?.length || 0) >= 2 && u?.region === "US" && Boolean(s.specs?.gpa || s.specs?.testScore || s.specs?.scholarship),
+    6,
+    1
+  );
+  const snuMed = richSubs.filter((s) => s.id.startsWith("kr-snumed-")).slice(0, 3);
+  const regional = richSubs.filter((s) => Boolean(s.registeredSlug && REGIONAL_KR_SLUGS.has(s.registeredSlug))).slice(0, 3);
+  const multi4 = pickFlagshipSubs((s) => (s.admittedUniversities?.length || 0) >= 4, 4, 1);
+  const scholar = pickFlagshipSubs((s) => Boolean(s.specs?.scholarship), 4, 1);
+  const withRej = pickFlagshipSubs((s) => (s.rejectedUniversities?.length || 0) >= 1, 4, 1);
+  const jpSubs = pickFlagshipSubs((_, u) => u?.region === "JP", 6, 1);
+  const cnSubs = pickFlagshipSubs((_, u) => u?.region === "CN", 6, 1);
+  const ukSubs = pickFlagshipSubs((_, u) => u?.region === "UK", 6, 1);
+  const euSubs = pickFlagshipSubs((_, u) => u?.region === "EU", 6, 1);
+  const inSubs = pickFlagshipSubs((_, u) => u?.region === "IN", 6, 1);
+  const latamSubs = pickFlagshipSubs((_, u) => u?.region === "LATAM", 6, 1);
+  const asiaSubs = pickFlagshipSubs((_, u) => u?.region === "ASIA", 6, 1);
+  const meaSubs = pickFlagshipSubs((_, u) => u?.region === "MEA", 6, 1);
+
+  const buckets = [krMulti, glMulti, snuMed, regional, multi4, scholar, withRej];
+  for (let round = 0; round < 6; round++) {
     for (const b of buckets) {
       if (b[round]) pushSub(b[round]);
     }
   }
-  for (const regBucket of [latamSubs, meaSubs, inSubs, asiaSubs, jpSubs, cnSubs, ukSubs, euSubs]) {
+  for (const regBucket of [jpSubs, cnSubs, ukSubs, euSubs, inSubs, latamSubs, asiaSubs, meaSubs]) {
     for (const s of regBucket) pushSub(s);
+  }
+
+  // Guarantee every region has at least 6 featured cards (supplementing from rich admissions if a region had < 6 cross-admits)
+  const regTargets: WorldRegion[] = ["JP", "CN", "UK", "EU", "IN", "LATAM", "ASIA", "MEA", "US", "KR"];
+  for (const targetReg of regTargets) {
+    let have = featured.filter((f) => f.registeredRegion === targetReg).length;
+    if (have >= 6) continue;
+    for (const a of adms) {
+      if (have >= 6) break;
+      if (seenIds.has(a.id)) continue;
+      if ((a.review?.length || 0) < 60) continue;
+      const u = findU(a.universitySlug) || findU(a.university) || findU(a.universityEn);
+      if (!u || u.region !== targetReg) continue;
+      seenIds.add(a.id);
+      have++;
+      const also = toBadges(a.alsoAdmitted, undefined, u.slug);
+      featured.push({
+        id: a.id,
+        detailHref: `/admissions/${encodeURIComponent(a.id)}`,
+        registeredUniversity: u.region === "KR" ? u.name.ko : u.name.en,
+        registeredNameLocalized: u.name,
+        registeredSlug: u.slug,
+        registeredShort: u.shortName,
+        registeredColor: u.color || "#18181B",
+        registeredLogoUrl: u.logoUrl,
+        registeredRegion: u.region,
+        registeredCountry: u.country,
+        registeredCountryCode: u.countryCode,
+        major: a.major || "Undecided",
+        alsoAdmitted: also,
+        waitlistedSchools: toBadges(a.waitlistedSchools),
+        rejectedSchools: toBadges(a.rejectedSchools),
+        regions: [u.region],
+        offerCount: a.status === "등록" || a.status === "합격" ? 1 + also.length : also.length,
+        year: a.year || 2025,
+        programTrack: "undergrad",
+        admissionType: a.admissionType || "Regular",
+        status: a.status,
+        gpa: a.gpa?.unweighted || a.gpa?.weighted,
+        testScore: [a.testScores?.type, a.testScores?.score].filter(Boolean).join(" ") || undefined,
+        scholarship: a.scholarships?.[0],
+        review: a.review && a.review.length > 220 ? `${a.review.slice(0, 217)}...` : a.review,
+        verified: a.source === "verified",
+        sourceLabel: a.source,
+        createdAt: String(a.createdAt || ""),
+      });
+    }
   }
 
   // Also add high-spec rejection twists from all-admissions.json

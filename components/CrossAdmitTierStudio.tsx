@@ -20,7 +20,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import { formatUniversityName } from "@/lib/i18n";
+import { formatUniversityName, getDefaultRegionForLang } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
 import UniversityWorldCup, { type WorldCupUni } from "./UniversityWorldCup";
@@ -102,9 +102,13 @@ export default function CrossAdmitTierStudio() {
   const [loading, setLoading] = useState(true);
 
   // Tab 1: Tier List state
-  const [tierRegion, setTierRegion] = useState<string>("GLOBAL");
+  const [tierRegion, setTierRegion] = useState<string>(() => getDefaultRegionForLang(lang));
   const tierRef = useRef<HTMLDivElement | null>(null);
   const [exportingTier, setExportingTier] = useState(false);
+
+  useEffect(() => {
+    setTierRegion(getDefaultRegionForLang(lang));
+  }, [lang]);
 
   // Tab 3: Shorts / TikTok / FB / IG Card Studio state
   const [shortsTemplate, setShortsTemplate] = useState<ShortsTemplate>("vs916");

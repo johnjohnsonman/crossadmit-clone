@@ -5827,105 +5827,6 @@
     "createdAt": "2020-03-26T22:50:21.000Z"
   },
   {
-    "id": "v4d-6f38842ff7419e58",
-    "admittedUniversities": [
-      "브리티시컬럼비아 대학교 (UBC)",
-      "애리조나 주립대학교",
-      "미네소타 대학교 트윈시티",
-      "일리노이 대학교 (UIUC)",
-      "케이스 웨스턴 리저브 대학교",
-      "노스캐롤라이나 대학교 채플힐",
-      "노스이스턴 대학교",
-      "오하이오 주립대학교",
-      "옥스퍼드 대학교",
-      "맥길 대학교",
-      "워털루 대학교",
-      "스탠포드 대학교"
-    ],
-    "registeredUniversity": "스탠포드 대학교",
-    "admittedSlugs": [
-      "ubc",
-      "asu",
-      "umn",
-      "uiuc",
-      "case-western",
-      "unc",
-      "northeastern",
-      "ohio-state",
-      "oxford",
-      "mcgill",
-      "waterloo",
-      "stanford"
-    ],
-    "registeredSlug": "stanford",
-    "waitlistedUniversities": [
-      "미시간 대학교"
-    ],
-    "rejectedUniversities": [
-      "UC 데이비스",
-      "UC 어바인",
-      "UC 샌디에이고",
-      "UCLA",
-      "UC 버클리",
-      "워싱턴 대학교 세인트루이스",
-      "에모리 대학교",
-      "서던캘리포니아 대학교 (USC)",
-      "뉴욕 대학교 (NYU)",
-      "코넬 대학교",
-      "브라운 대학교",
-      "듀크 대학교",
-      "예일 대학교",
-      "조지타운 대학교"
-    ],
-    "waitlistedSlugs": [
-      "umich"
-    ],
-    "rejectedSlugs": [
-      "uc-davis",
-      "uci",
-      "ucsd",
-      "ucla",
-      "uc-berkeley",
-      "washu",
-      "emory",
-      "usc",
-      "nyu",
-      "cornell",
-      "brown",
-      "duke",
-      "yale",
-      "georgetown"
-    ],
-    "admittedMajors": {
-      "브리티시컬럼비아 대학교 (UBC)": "Medicine & Bio",
-      "애리조나 주립대학교": "Medicine & Bio",
-      "미네소타 대학교 트윈시티": "Medicine & Bio",
-      "일리노이 대학교 (UIUC)": "Medicine & Bio",
-      "케이스 웨스턴 리저브 대학교": "Medicine & Bio",
-      "노스캐롤라이나 대학교 채플힐": "Medicine & Bio",
-      "노스이스턴 대학교": "Medicine & Bio",
-      "오하이오 주립대학교": "Medicine & Bio",
-      "옥스퍼드 대학교": "Medicine & Bio",
-      "맥길 대학교": "Medicine & Bio",
-      "워털루 대학교": "Medicine & Bio",
-      "스탠포드 대학교": "Medicine & Bio"
-    },
-    "registeredMajor": "Medicine & Bio",
-    "reasonTags": [],
-    "quote": "Stupid international who's actually pleased with his results — Hi! After months of emotional highs and lows (and a shit ton of mental breakdowns), I finally received all of my college decisions! I know it's a long post but I learned so much, and want to share ",
-    "review": "Stupid international who's actually pleased with his results — Hi! After months of emotional highs and lows (and a shit ton of mental breakdowns), I finally received all of my college decisions! I know it's a long post but I learned so much, and want to share with those who are willing to hear :) Here, enjoy the results of a semi-competitive applicant:\n\n**Schools:** I know there's a lot :/\n\n**EA:** ASU (Rolling), UMN, UIUC, Case Western, UMich, UNC, Northeastern, Ohio State, Reed\n\n**RD:** UPitt (Rolling), Temple (Rolling), UW-Seattle, UCD, UCI, UCSD, UCLA, UCB, WashU, Amherst, Colby, Emory (Emory Scholars Deadline), USC (Scholarship Deadline), NYU, Cornell\\*\\*, Brown\\*\\*, Duke, Yale\\*\\*, Georgetown\\*\\*\n\n\\*\\* indicates that I got an interview from the school. (As for interviews, the one that I had with Yale sucked; just before I left, the interviewer basically suggested I'd be a better fit at a school like the University of Arizona rather than Yale. (While I don't know what he was implying, I still interpreted this as something negative because of the way he said it. I want to clarify that nothing's wrong with UofA, it's just what I wasn't expecting to hear.) The others were great;",
-    "specs": {
-      "scholarship": "full-tuition"
-    },
-    "admissionType": "EA",
-    "subreddit": "r/collegeresults",
-    "verified": false,
-    "year": 2020,
-    "source": "public-archive",
-    "sourceHash": "6f38842ff7419e58",
-    "createdAt": "2020-03-27T00:06:43.000Z"
-  },
-  {
     "id": "v4d-fa65a66d9e4a194a",
     "admittedUniversities": [
       "UCLA",
@@ -10938,58 +10839,6 @@
     "source": "public-archive",
     "sourceHash": "3fb9e309c8e1997c",
     "createdAt": "2022-05-02T04:17:55.000Z"
-  },
-  {
-    "id": "v4c-5248223047dc0c33",
-    "admittedUniversities": [
-      "조지 워싱턴 대학교",
-      "클레어몬트 맥케나 칼리지",
-      "듀크 대학교"
-    ],
-    "registeredUniversity": "듀크 대학교",
-    "admittedSlugs": [
-      "gwu",
-      "cmc",
-      "duke"
-    ],
-    "registeredSlug": "duke",
-    "rejectedUniversities": [
-      "하버드 대학교",
-      "예일 대학교",
-      "터프츠 대학교",
-      "에모리 대학교",
-      "마이애미 대학교",
-      "밴더빌트 대학교",
-      "서던캘리포니아 대학교 (USC)"
-    ],
-    "rejectedSlugs": [
-      "harvard",
-      "yale",
-      "tufts",
-      "emory",
-      "umiami",
-      "vanderbilt",
-      "usc"
-    ],
-    "admittedMajors": {
-      "조지 워싱턴 대학교": "Law & Policy",
-      "클레어몬트 맥케나 칼리지": "Law & Policy",
-      "듀크 대학교": "Law & Policy"
-    },
-    "registeredMajor": "Law & Policy",
-    "reasonTags": [],
-    "quote": "shit gpa scores T10 — **Demographics**\n\n* Gender: female\n* Race/Ethnicity: habesha 🇪🇹🇪🇷!!\n* Residence: Northern Virginia\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): URM, First-Gen, International/ immigrant? (Biden send my green c",
-    "review": "shit gpa scores T10 — **Demographics**\n\n* Gender: female\n* Race/Ethnicity: habesha 🇪🇹🇪🇷!!\n* Residence: Northern Virginia\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): URM, First-Gen, International/ immigrant? (Biden send my green card asap😜😘)\n\n**Intended Major(s)**: poli sci, international relations/affairs, PPE\n\n**Academics**\n\n* GPA/Rank (or percentile): 3.6 W (my school doesn’t do unweighted)\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: IGCSEs my freshman and sophomore years of high school, 7 IB subjects junior year (i was in the IBDP but moved schools so i couldn’t complete it, but my classes were very rigorous and i got all As), 4 APs senior year\n\n* Senior Year Course Load: AP Lit, AP comparative government, AP US politics, Spanish 4, Bio HN (required to take or wont graduate), AAH, Applied Calculus, and theatre arts\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT/ACT: I applied test optional\n* SAT II:\n* AP/IB: my IB score was a 41/42 my junior year (HLs: 7,7,7 SLs: 6,7,7 with an A in TOK) and i have yet to take my AP exams but i have an A in all of them as classes\n* Other (ex. IELTS, TOEFL, etc.",
-    "specs": {
-      "scholarship": "merit scholarship"
-    },
-    "admissionType": "ED",
-    "subreddit": "r/collegeresults",
-    "verified": false,
-    "year": 2022,
-    "source": "public-archive",
-    "sourceHash": "5248223047dc0c33",
-    "createdAt": "2022-05-02T18:35:45.000Z"
   },
   {
     "id": "v4c-d1a8fda7eda41dd1",
@@ -17644,73 +17493,6 @@
     "source": "public-archive",
     "sourceHash": "ffc3bc7ea6adfdd4",
     "createdAt": "2026-10-29T18:56:40.000Z"
-  },
-  {
-    "id": "v3-d2f18e525f6fcf09",
-    "admittedUniversities": [
-      "UC 버클리",
-      "서던캘리포니아 대학교 (USC)",
-      "UC 데이비스",
-      "UC 산타크루즈"
-    ],
-    "registeredUniversity": "UC 버클리",
-    "admittedSlugs": [
-      "uc-berkeley",
-      "usc",
-      "uc-davis",
-      "ucsc"
-    ],
-    "registeredSlug": "uc-berkeley",
-    "waitlistedUniversities": [
-      "시카고 대학교",
-      "UCLA",
-      "UC 샌디에이고",
-      "UC 어바인",
-      "UC 산타바바라"
-    ],
-    "rejectedUniversities": [
-      "하버드 대학교",
-      "다트머스 대학교",
-      "스탠포드 대학교",
-      "펜실베이니아 대학교 (UPenn)",
-      "컬럼비아 대학교",
-      "코넬 대학교"
-    ],
-    "waitlistedSlugs": [
-      "uchicago",
-      "ucla",
-      "ucsd",
-      "uci",
-      "ucsb"
-    ],
-    "rejectedSlugs": [
-      "harvard",
-      "dartmouth",
-      "stanford",
-      "upenn",
-      "columbia",
-      "cornell"
-    ],
-    "admittedMajors": {
-      "UC 버클리": "Computer Science",
-      "서던캘리포니아 대학교 (USC)": "Computer Science",
-      "UC 데이비스": "Computer Science",
-      "UC 산타크루즈": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "reasonTags": [],
-    "quote": "3.7 UW, still got into Dartmouth + Berkeley! — Hey r/collegeresults! this sub basically raised me during college app season. I know probably 2,000 of these threads by heart, which is embarrassing, but I know the neurotic, anxious feeling of scrolling through a",
-    "review": "3.7 UW, still got into Dartmouth + Berkeley! — Hey r/collegeresults! this sub basically raised me during college app season. I know probably 2,000 of these threads by heart, which is embarrassing, but I know the neurotic, anxious feeling of scrolling through a fuck ton of these threads and thinking, \"Well, shit, I'm not getting in.\"\n\nBut look at me: I had a 3.7 GPA, got into some pretty fucking good schools, and I only started working on my apps in junior year, tbh. I tried hard on this shit, so when i was applying I interviewed a ton of admission officers and tailored my application to what I knew they'd want to see. I'll explain how to do that later in this post.\n\n**Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Vietnamese (SE Asian). no we are not URM 😂\n* Residence: Bay Area\n* Income Bracket: Middle class\n* Type of School: Public\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): nope, zero\n\nIntended Major(s): Business, Econ, Philosophy \\[According to the Harvard SFFA trial, humanities majors like philosophy have an advantage in admissions. So I applied Philosophy to some schools, including Dartmouth.\\]\n\nEssays Linked: [https://docs.google.com/document/d/1",
-    "specs": {
-      "scholarship": "merit scholarship"
-    },
-    "admissionType": "ED",
-    "subreddit": "r/collegeresults",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "sourceHash": "d2f18e525f6fcf09",
-    "createdAt": "2026-11-18T04:01:11.000Z"
   },
   {
     "id": "v3-fa838f4102293a14",
@@ -26777,39 +26559,6 @@
     "year": 2022,
     "source": "seed",
     "createdAt": "2022-02-20T09:00:00.000Z"
-  },
-  {
-    "id": "kr-snumed-dc-4a45b70f684a20",
-    "admittedUniversities": [
-      "서울대학교",
-      "경북대학교"
-    ],
-    "admittedSlugs": [
-      "snu",
-      "knu"
-    ],
-    "admittedMajors": {
-      "서울대학교": "전기정보공학부",
-      "경북대학교": "의예과"
-    },
-    "registeredUniversity": "서울대학교",
-    "registeredSlug": "snu",
-    "registeredMajor": "전기정보공학부",
-    "reasonTags": [
-      "서울대 진학",
-      "전공 적성",
-      "서울대갤"
-    ],
-    "quote": "하 시발 의대버리고 서울대 갈걸\n좆되고있는게 너무 많아서 찾다가 관뒀는데\n\n1. 페미니즘 정책으로 인한 출산율 급감\n\n2. 난민\n\n3. 최저임금 상승으로 인한 빈부격차 상승 그리고 자영업자 폐업 및 실업률 상승, 경제성장률 감소\n\n4. 원전 폐기로 인한 전기료 상승과 대기오염, 삼림파괴\n\n5. 한미연합군사훈련 중지\n\n등등",
-    "review": "하 시발 의대버리고 서울대 갈걸\n좆되고있는게 너무 많아서 찾다가 관뒀는데\n\n1. 페미니즘 정책으로 인한 출산율 급감\n\n2. 난민\n\n3. 최저임금 상승으로 인한 빈부격차 상승 그리고 자영업자 폐업 및 실업률 상승, 경제성장률 감소\n\n4. 원전 폐기로 인한 전기료 상승과 대기오염, 삼림파괴\n\n5. 한미연합군사훈련 중지\n\n등등등....\n\n자기 대가리를 자기가 깨면서 괜찮을 것이라고 외치는데, 그 결과로 역시나 대가리가 깨져 뒈지는중 ㅇㅇ\n\n망할 짓을 하니 역시나 망하는구나, 쌤통이다 하는 생각만 든다 ㅋㅋ\n\n그냥 이딴 병신국가는 지구상에서 사라지는 것이 마땅하다",
-    "specs": {},
-    "admissionType": "수시 (학종)",
-    "subreddit": "dcinside/서울대갤",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "sourceHash": "4a45b70f684a20",
-    "createdAt": "2025-02-18T09:00:00.000Z"
   },
   {
     "id": "kr-snumed-001",
@@ -38011,38 +37760,6 @@
     "createdAt": "2023-12-15T03:09:21.000Z"
   },
   {
-    "id": "v2-340119a3797078d5",
-    "admittedUniversities": [
-      "펜실베이니아 대학교 (UPenn)",
-      "포덤 대학교"
-    ],
-    "registeredUniversity": "펜실베이니아 대학교 (UPenn)",
-    "admittedSlugs": [
-      "upenn",
-      "fordham"
-    ],
-    "registeredSlug": "upenn",
-    "admittedMajors": {
-      "펜실베이니아 대학교 (UPenn)": "Business & Economics",
-      "포덤 대학교": "Business & Economics"
-    },
-    "registeredMajor": "Business & Economics",
-    "reasonTags": [],
-    "quote": "asian debate kid who gets rejected from 15+ summer programs gets into hyp(p)sm — thought it was joever when i received a gazillion \"sorry we regret to inform you\" letters in march but guess i turned things around\n\n**Demographics**\n\n* Gender: female\n* Race/Ethn",
-    "review": "asian debate kid who gets rejected from 15+ summer programs gets into hyp(p)sm — thought it was joever when i received a gazillion \"sorry we regret to inform you\" letters in march but guess i turned things around\n\n**Demographics**\n\n* Gender: female\n* Race/Ethnicity: asian\n* Residence: northeast\n* Income Bracket: criminally middle class\n* Type of School: public title 1 school (broke asf)\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): lol\n\n**Intended Major(s)**: comparative politics\n\n**Academics**\n\n* GPA (UW/W): 4.00 uw, 4.4 w (subject to change after my lit final in 3 days ahah)\n* Rank (or percentile): 1st in my mother's heart (we don't rank)\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 14 aps (all 5s) and 5 de (mostly math/politics-related)\n* Senior Year Course Load: all aps but the easier ones bc im a baby\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT: 1540 (750rw, 790m)\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time commitments, major achievements, etc.*\n\n1. debate (pres) -- i yapped like a fucking pro (also hosted a tournament/wrote fat grant",
-    "specs": {
-      "gpa": "4.00",
-      "testScore": "SAT 1540"
-    },
-    "admissionType": "ED",
-    "subreddit": "r/collegeresults",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "sourceHash": "340119a3797078d5",
-    "createdAt": "2023-12-15T07:25:22.000Z"
-  },
-  {
     "id": "v2-6f870d82b864452c",
     "admittedUniversities": [
       "존스홉킨스 대학교",
@@ -40648,75 +40365,6 @@
     "createdAt": "2024-05-18T15:36:48.000Z"
   },
   {
-    "id": "v2-760f40354b08736d",
-    "admittedUniversities": [
-      "UC 버클리",
-      "UC 샌디에이고",
-      "UC 산타바바라",
-      "일리노이 대학교 (UIUC)",
-      "오하이오 주립대학교",
-      "콜로라도 대학교 볼더"
-    ],
-    "registeredUniversity": "UC 버클리",
-    "admittedSlugs": [
-      "uc-berkeley",
-      "ucsd",
-      "ucsb",
-      "uiuc",
-      "ohio-state",
-      "cu-boulder"
-    ],
-    "registeredSlug": "uc-berkeley",
-    "waitlistedUniversities": [
-      "웰즐리 칼리지",
-      "UCLA",
-      "케이스 웨스턴 리저브 대학교",
-      "노스이스턴 대학교"
-    ],
-    "rejectedUniversities": [
-      "컬럼비아 대학교",
-      "시카고 대학교",
-      "뉴욕 대학교 (NYU)",
-      "바너드 칼리지",
-      "서던캘리포니아 대학교 (USC)"
-    ],
-    "waitlistedSlugs": [
-      "wellesley",
-      "ucla",
-      "case-western",
-      "northeastern"
-    ],
-    "rejectedSlugs": [
-      "columbia",
-      "uchicago",
-      "nyu",
-      "barnard",
-      "usc"
-    ],
-    "admittedMajors": {
-      "UC 버클리": "Business & Economics",
-      "UC 샌디에이고": "Business & Economics",
-      "UC 산타바바라": "Business & Economics",
-      "일리노이 대학교 (UIUC)": "Business & Economics",
-      "오하이오 주립대학교": "Business & Economics",
-      "콜로라도 대학교 볼더": "Business & Economics"
-    },
-    "registeredMajor": "Business & Economics",
-    "reasonTags": [],
-    "quote": "mentally ill and depressed going to berkeley — tw // suicide \n\nduring senior year i suffered a major depressive episode + additional family circumstances, dropped three classes (AP chem, AP physics C, and multi variable calculus), got two C's first semester, a",
-    "review": "mentally ill and depressed going to berkeley — tw // suicide \n\nduring senior year i suffered a major depressive episode + additional family circumstances, dropped three classes (AP chem, AP physics C, and multi variable calculus), got two C's first semester, and made an attempt on my life \n\n**Demographics**\n\n* Gender: female\n* Race/Ethnicity: east asian\n* Residence: midwest\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): n/a\n\n**Intended Major(s)**: astronomy/astrophysics/physics\n\n**Academics**\n\n* GPA/Rank (or percentile): at the time of application - UW3.93/W4.7 (idek what my current gpa is anymore bc i got a 2.9 for my first semester senior year LMAO) \n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 8 APS rest honors \n* Senior Year Course Load: ap lit, ap macro econ, ap us gov, ap physics c (dropped during second semester), ap chem (dropped during first semester), multivariable calculus (got a C first semester and dropped second semester) \n\n**Standardized Testing**\n\n* SAT/ACT: 1550 \n* AP/IB: (5) whap, apush, chinese, bc (4) lang, physics 1, environmental science self study, human geo self study (3) csp, physics 2\n\n**Extracurriculars/Activities:** (1) intern at pl",
-    "specs": {
-      "scholarship": "merit scholarship"
-    },
-    "admissionType": "ED2",
-    "subreddit": "r/collegeresults",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "sourceHash": "760f40354b08736d",
-    "createdAt": "2024-05-27T04:39:15.000Z"
-  },
-  {
     "id": "v2-654951b8651ba8bf",
     "admittedUniversities": [
       "UC 데이비스",
@@ -42036,76 +41684,6 @@
     "createdAt": "2024-08-03T02:08:53.000Z"
   },
   {
-    "id": "v2-d3d12c251532ac6e",
-    "admittedUniversities": [
-      "UC 산타크루즈",
-      "UC 산타바바라",
-      "UC 샌디에이고",
-      "일리노이 대학교 (UIUC)"
-    ],
-    "registeredUniversity": "일리노이 대학교 (UIUC)",
-    "admittedSlugs": [
-      "ucsc",
-      "ucsb",
-      "ucsd",
-      "uiuc"
-    ],
-    "registeredSlug": "uiuc",
-    "waitlistedUniversities": [
-      "UC 어바인",
-      "UCLA",
-      "미들베리 칼리지"
-    ],
-    "rejectedUniversities": [
-      "텍사스 대학교 오스틴",
-      "다트머스 대학교",
-      "워싱턴 대학교 세인트루이스",
-      "미시간 대학교",
-      "예일 대학교",
-      "코넬 대학교",
-      "뉴욕 대학교 (NYU)",
-      "서던캘리포니아 대학교 (USC)",
-      "UC 버클리"
-    ],
-    "waitlistedSlugs": [
-      "uci",
-      "ucla",
-      "middlebury"
-    ],
-    "rejectedSlugs": [
-      "ut-austin",
-      "dartmouth",
-      "washu",
-      "umich",
-      "yale",
-      "cornell",
-      "nyu",
-      "usc",
-      "uc-berkeley"
-    ],
-    "admittedMajors": {
-      "UC 산타크루즈": "Business & Economics",
-      "UC 산타바바라": "Business & Economics",
-      "UC 샌디에이고": "Business & Economics",
-      "일리노이 대학교 (UIUC)": "Business & Economics"
-    },
-    "registeredMajor": "Business & Economics",
-    "reasonTags": [],
-    "quote": "bay area econ girl waitlist warriors to t20 reach — demographics:\n\nasian, female, bay area, upper-middle class, semi-competitive private religious hs\n\nhooks: none !\n\nintended major: business/econ\n\nacademics:\n\ngpa: 3.8 uw, 4.6 w\n\nrank: school doesn't do (found ",
-    "review": "bay area econ girl waitlist warriors to t20 reach — demographics:\n\nasian, female, bay area, upper-middle class, semi-competitive private religious hs\n\nhooks: none !\n\nintended major: business/econ\n\nacademics:\n\ngpa: 3.8 uw, 4.6 w\n\nrank: school doesn't do (found out i was top 5% at grad)\n\ntest score: sat 1530\n\naps/dual enrollment:\n\nmicro @ cc, bio (4), spanish (4), calc ab (4), csp (3) (i had the fucking flu don't ask)\n\nsnr yr: stats, lit, macro, csa\n\nextracurriculars:\n\ncompetitive dance, part time job @ fast food place, peer + neighborhood tutor, varsity cheer (traumatizing), cooking club officer (managed budgeting), finance club officer (did nothing)\n\nawards:\n\nschool science/math award, spanish scholar award, ap scholar with honors, dance scholar award, dance award (was avg at dance but we did place well in mid-tier division comps)\n\nessays: i hate them now (more on that in reflection)\n\n* personal statement 3/10 → losing my passion for & growing from dance\n* piqs: 1. 5/10 - reformating personal statement\n\n1. 9/10 - reflected on jack of all trades/master of none bc i have 50 mil art hobbies\n2. 5/10 - why i wanted to do econ (perchance asked to run budgeting for event)\n3. 5/10 - talked",
-    "specs": {
-      "gpa": "3.8",
-      "testScore": "SAT 1530"
-    },
-    "admissionType": "ED",
-    "subreddit": "r/collegeresults",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "sourceHash": "d3d12c251532ac6e",
-    "createdAt": "2024-08-23T07:31:14.000Z"
-  },
-  {
     "id": "v2-a3cfda5075f15515",
     "admittedUniversities": [
       "UC 샌디에이고",
@@ -42317,65 +41895,6 @@
     "source": "public-archive",
     "sourceHash": "5c977cde7ee7f4fa",
     "createdAt": "2025-03-20T18:27:40.000Z"
-  },
-  {
-    "id": "v2-db71c23f195a1f42",
-    "admittedUniversities": [
-      "칼턴 칼리지",
-      "UC 리버사이드"
-    ],
-    "registeredUniversity": "칼턴 칼리지",
-    "admittedSlugs": [
-      "carleton",
-      "ucr"
-    ],
-    "registeredSlug": "carleton",
-    "waitlistedUniversities": [
-      "UC 어바인",
-      "애머스트 칼리지"
-    ],
-    "rejectedUniversities": [
-      "보든 칼리지",
-      "콜비 칼리지",
-      "포모나 칼리지",
-      "스크립스 칼리지",
-      "스와스모어 칼리지",
-      "터프츠 대학교",
-      "워싱턴 대학교 세인트루이스",
-      "윌리엄스 칼리지"
-    ],
-    "waitlistedSlugs": [
-      "uci",
-      "amherst"
-    ],
-    "rejectedSlugs": [
-      "bowdoin",
-      "colby",
-      "pomona",
-      "scripps",
-      "swarthmore",
-      "tufts",
-      "washu",
-      "williams"
-    ],
-    "admittedMajors": {
-      "칼턴 칼리지": "Engineering",
-      "UC 리버사이드": "Engineering"
-    },
-    "registeredMajor": "Engineering",
-    "reasonTags": [],
-    "quote": "unconventional student w shit ECs scores a t10 lac — **Demographics**: White (middle-eastern), low-income, CA\n\n**Hooks (URM, first-gen, legacy, athlete, etc)**: LGBTQ+, 27k income, online school (practically = to homeschool)\n\n**Intended Track/Major**: Neurosci",
-    "review": "unconventional student w shit ECs scores a t10 lac — **Demographics**: White (middle-eastern), low-income, CA\n\n**Hooks (URM, first-gen, legacy, athlete, etc)**: LGBTQ+, 27k income, online school (practically = to homeschool)\n\n**Intended Track/Major**: Neuroscience/Physics/AEE\n\n**GPA and Rank:** 3.96 UW/4.2W. Class Rank: 4/33.\n\n**SAT/PSAT:** 1460 (760RW/700M)\n\n**Coursework**: 14 dual enrollment classes, 6 honors, school doesn't offer AP/IB. Finished IGETC requirements (UCs). \n\n**Activities**:\n\n* Member of Student County Board where I suggested and presented ideas to state legislators and lawmakers to improve lives of people with chronic diseases in my city. (2 hours/week) Oct 2024 - March 2024\n* Wrote resumes for my parents and helped them apply for jobs, did grocery shopping/expenses, made lunch every day and carried out household responsibilities (10 hours/week) Dec 2020 - Present\n* Member of Book Club in my school, finishing 25 books/year Goodreads challenge. Also review books on GoodReads. (3 hours/week) Oct 2023 - Present\n* Tutoring some kids at my church on and off.\n* Girls Who Code SIP w/ Raytheon, 2 week program in the summer.\n* 3 month political program with paid stipend.\n*",
-    "specs": {
-      "gpa": "3.96"
-    },
-    "admissionType": "RD",
-    "subreddit": "r/collegeresults",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "sourceHash": "db71c23f195a1f42",
-    "createdAt": "2025-03-22T00:17:26.000Z"
   },
   {
     "id": "v2-f0becab2360180ed",
@@ -43453,40 +42972,6 @@
     "source": "public-archive",
     "sourceHash": "e03a8bc86f1d37b9",
     "createdAt": "2025-03-31T23:24:24.000Z"
-  },
-  {
-    "id": "g21-cad5240b55ac3366",
-    "admittedUniversities": [
-      "UC 버클리",
-      "하버드 대학교",
-      "컬럼비아 대학교"
-    ],
-    "registeredUniversity": "UC 버클리",
-    "admittedSlugs": [
-      "uc-berkeley",
-      "harvard",
-      "columbia"
-    ],
-    "registeredSlug": "uc-berkeley",
-    "admittedMajors": {
-      "UC 버클리": "Law & Policy",
-      "하버드 대학교": "Law & Policy",
-      "컬럼비아 대학교": "Law & Policy"
-    },
-    "registeredMajor": "Law & Policy",
-    "reasonTags": [],
-    "quote": "a rant about my admissions cycle + some advice — as a disclaimer: i feel like i’m gonna get shit for this post because i’m in a position a lot of people on this sub would like to be in, but this is kinda inspired by the ",
-    "review": "a rant about my admissions cycle + some advice — as a disclaimer: i feel like i’m gonna get shit for this post because i’m in a position a lot of people on this sub would like to be in, but this is kinda inspired by the posts talking about normalizing not loving/liking your school and the person who chose berkeley over harvard and columbia. okay so, when i went to the uchicago admitted",
-    "specs": {
-      "scholarship": "merit scholarship"
-    },
-    "admissionType": "ED",
-    "subreddit": "r/ApplyingToCollege",
-    "verified": false,
-    "year": 2022,
-    "source": "public-archive",
-    "sourceHash": "cad5240b55ac3366",
-    "createdAt": "2022-04-29T14:06:45.000Z"
   },
   {
     "id": "g21-e84a4932eab11cd2",
@@ -44577,40 +44062,6 @@
     "source": "public-archive",
     "sourceHash": "84c81c1ee6671f6c",
     "createdAt": "2023-09-08T18:42:57.000Z"
-  },
-  {
-    "id": "g11-f4ee4715d33b9d5d",
-    "admittedUniversities": [
-      "스탠포드 대학교",
-      "뉴욕 대학교 (NYU)",
-      "카네기멜론 대학교 (CMU)"
-    ],
-    "registeredUniversity": "스탠포드 대학교",
-    "admittedSlugs": [
-      "stanford",
-      "nyu",
-      "cmu"
-    ],
-    "registeredSlug": "stanford",
-    "admittedMajors": {
-      "스탠포드 대학교": "General / Undecided",
-      "뉴욕 대학교 (NYU)": "General / Undecided",
-      "카네기멜론 대학교 (CMU)": "General / Undecided"
-    },
-    "registeredMajor": "General / Undecided",
-    "reasonTags": [],
-    "quote": "Results for first gen, black, female CC transfer. EDIT: I committed to Stanford as of today! This has been a crazy and wild ride. I got into a lot of amazing schools \\(NYU, BU, CMU\\) as a senior in high school, but the f",
-    "review": "Results for first gen, black, female CC transfer. EDIT: I committed to Stanford as of today! This has been a crazy and wild ride. I got into a lot of amazing schools \\(NYU, BU, CMU\\) as a senior in high school, but the financial aid fucked me and I had to go to CC first instead. I definitely do not regret doing this \\(mostly because SPOILER: I got into Stanford\\), and I encourage anyone who is on the fence about CC to do it!!\\) Schools: \\(All of these are RD. You can't apply EA/ED as a transfer, at least for the un",
-    "specs": {
-      "gpa": "3.9"
-    },
-    "admissionType": "Regular / ED·EA",
-    "subreddit": "r/collegeresults",
-    "verified": false,
-    "year": 2018,
-    "source": "public-archive",
-    "sourceHash": "f4ee4715d33b9d5d",
-    "createdAt": "2018-05-12T22:37:47.000Z"
   },
   {
     "id": "g10-e8901710c28ae567",
@@ -115899,63 +115350,6 @@
     "createdAt": "2023-05-07T17:28:18.000Z"
   },
   {
-    "id": "bridge-v4d-adm-s-3845a736846495ef",
-    "admittedUniversities": [
-      "UT Austin",
-      "University of Michigan"
-    ],
-    "registeredUniversity": "UT Austin",
-    "admittedSlugs": [
-      "ut-austin",
-      "umich"
-    ],
-    "registeredSlug": "ut-austin",
-    "admittedMajors": {
-      "UT Austin": "Computer Science",
-      "University of Michigan": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "Cornell University"
-    ],
-    "waitlistedSlugs": [
-      "cornell"
-    ],
-    "rejectedUniversities": [
-      "Harvard University",
-      "UIUC",
-      "Yale University",
-      "Princeton University",
-      "MIT",
-      "Stanford University",
-      "Columbia University",
-      "University of Pennsylvania",
-      "Carnegie Mellon University"
-    ],
-    "rejectedSlugs": [
-      "harvard",
-      "uiuc",
-      "yale",
-      "princeton",
-      "mit",
-      "stanford",
-      "columbia",
-      "upenn",
-      "cmu"
-    ],
-    "reasonTags": [],
-    "quote": "ORM in STEM Overhyped by this sub after EA results gets absolutely fucking demolished by RD — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Asian\n* Residence: East Coast\n* Income Bracket: No Aid\n* Type of School: Comp. Private\n* Hooks (Recruited Athlete, ",
-    "review": "ORM in STEM Overhyped by this sub after EA results gets absolutely fucking demolished by RD — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Asian\n* Residence: East Coast\n* Income Bracket: No Aid\n* Type of School: Comp. Private\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): 💀\n\n**Intended Major(s)**: For earlies, applied straight CS. For RD did biomedical engineering\n\n**Academics**\n\n* GPA (UW/W): 3.91/4.0, no weighted\n* Rank (or percentile): school doesn't rank, but around top 10%?\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: Max Rigor (school doesn't do APs cuz classes are \"past that\")\n* Senior Year Course Load: Chem, Multivariable Calc, English, US History, Science electives\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* ACT: 35\n* AP/IB: CS: 5\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time commitments, major achievements, etc.*\n\nCopied from Common App, but removed identifying stuff\n\n1. Computational Neuroscience Researcher, \\[T5\\]: Developed computational models to diagnose \\[disease\\] in digital records; 4 peer-reviewed papers—2 first-author; i",
-    "specs": {
-      "testScore": "ACT ACT 35"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-05-07T20:04:28.000Z"
-  },
-  {
     "id": "bridge-v4d-adm-s-f60fc57795a6bcdd",
     "admittedUniversities": [
       "Yale University",
@@ -116461,68 +115855,6 @@
     "year": 2023,
     "source": "public-archive",
     "createdAt": "2023-05-11T22:35:39.000Z"
-  },
-  {
-    "id": "bridge-v4d-adm-s-5819fb9ce23d114b",
-    "admittedUniversities": [
-      "University of Southern California",
-      "Imperial College London",
-      "King's College London",
-      "University College London",
-      "UC San Diego",
-      "UC Santa Barbara",
-      "UC Santa Cruz"
-    ],
-    "registeredUniversity": "University of Southern California",
-    "admittedSlugs": [
-      "usc",
-      "imperial",
-      "kcl",
-      "ucl",
-      "ucsd",
-      "ucsb",
-      "ucsc"
-    ],
-    "registeredSlug": "usc",
-    "admittedMajors": {
-      "University of Southern California": "Computer Science",
-      "Imperial College London": "Computer Science",
-      "King's College London": "Computer Science",
-      "University College London": "Computer Science",
-      "UC San Diego": "Computer Science",
-      "UC Santa Barbara": "Computer Science",
-      "UC Santa Cruz": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "New York University",
-      "UCLA"
-    ],
-    "waitlistedSlugs": [
-      "nyu",
-      "ucla"
-    ],
-    "rejectedUniversities": [
-      "Duke University",
-      "Brown University",
-      "University of Oxford",
-      "Columbia University"
-    ],
-    "rejectedSlugs": [
-      "duke",
-      "brown",
-      "oxford",
-      "columbia"
-    ],
-    "reasonTags": [],
-    "quote": "prestige whore learns an important life lesson after applying for five diff majors — **Demographics**Gender: MaleRace/Ethnicity: AsianResidence: Shanghai / New Jersey\n\nType of School: Used to go to a public NJ school, but then moved to a Shanghai internatioina",
-    "review": "prestige whore learns an important life lesson after applying for five diff majors — **Demographics**Gender: MaleRace/Ethnicity: AsianResidence: Shanghai / New Jersey\n\nType of School: Used to go to a public NJ school, but then moved to a Shanghai internatioinal school because of parent's jobIncome Bracket: HighHooks: Legacy to NEU & MIT (didn't apply to either tho); sibling Legacy to Duke?\n\n**Intended Major(s)**: Biochemistry / Env Science / Marine Biology / Computer Science / Filmmaking**Academics**GPA (UW/W): 3.93 / 4.34Rank (or percentile): School doesn't rank explicitly but counselor said I'm in the top decile# of Honors/AP/IB/Dual Enrollment/etc: 4 Honors, 12 APsSenior Year Course Load: AP Spanish, AP Chemistry, AP US History (this class is killing me), AP Statistics, AP English Lit, Filmmaking\n\n**Standardized Testing**List the highest scores earned and all scores that were reported.SAT I: 1520 (720RW, 800M)AP/IB: Bio (5), World History (5), English Language (5), Macro (5), Micro (5), Physics I (5), Calc BC (5)Other (ex. IELTS, TOEFL, etc.): N/A\n\n**Extracurriculars/Activities**List all extracurricular involvements, including leadership roles, time commitments, major achievemen",
-    "specs": {},
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-05-12T09:54:02.000Z"
   },
   {
     "id": "bridge-v4d-adm-s-d052022def628745",
@@ -118293,70 +117625,6 @@
     "year": 2021,
     "source": "public-archive",
     "createdAt": "2021-09-27T00:57:13.000Z"
-  },
-  {
-    "id": "bridge-v4d-adm-s-55307339f79691b1",
-    "admittedUniversities": [
-      "Georgia Tech",
-      "University of Michigan",
-      "Case Western Reserve University",
-      "University of Wisconsin-Madison",
-      "UIUC",
-      "Johns Hopkins University",
-      "Washington University in St. Louis",
-      "Northwestern University",
-      "Boston University"
-    ],
-    "registeredUniversity": "Georgia Tech",
-    "admittedSlugs": [
-      "gatech",
-      "umich",
-      "case-western",
-      "uw-madison",
-      "uiuc",
-      "jhu",
-      "washu",
-      "northwestern",
-      "bu"
-    ],
-    "registeredSlug": "gatech",
-    "admittedMajors": {
-      "Georgia Tech": "Engineering",
-      "University of Michigan": "Engineering",
-      "Case Western Reserve University": "Engineering",
-      "University of Wisconsin-Madison": "Engineering",
-      "UIUC": "Engineering",
-      "Johns Hopkins University": "Engineering",
-      "Washington University in St. Louis": "Engineering",
-      "Northwestern University": "Engineering",
-      "Boston University": "Engineering"
-    },
-    "registeredMajor": "Engineering",
-    "waitlistedUniversities": [
-      "Vanderbilt University"
-    ],
-    "waitlistedSlugs": [
-      "vanderbilt"
-    ],
-    "rejectedUniversities": [
-      "University of Pittsburgh",
-      "UT Austin",
-      "Duke University"
-    ],
-    "rejectedSlugs": [
-      "pitt",
-      "ut-austin",
-      "duke"
-    ],
-    "reasonTags": [],
-    "quote": "BME Pre-med Hispanic Last Year's Results — Posting bc I wish I had seen another similar stat URM applying for my major and BSMD programs and this was about the time I wished that I could've seen someone's post when I was applying last year.\n\n**Demographics**\n\n",
-    "review": "BME Pre-med Hispanic Last Year's Results — Posting bc I wish I had seen another similar stat URM applying for my major and BSMD programs and this was about the time I wished that I could've seen someone's post when I was applying last year.\n\n**Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Hispanic\n* Residence: Midwest\n* Income Bracket: Upper Middle Class\n* Type of School: Public\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): URM and sob story (only mentioned this in additional information sections)\n\n**Intended Major(s)**: Biomedical Engineering/Bioengineering\n\n**Academics**\n\n* GPA (UW/W): 4.00/4.929\n* Rank (or percentile): 1/460ish\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 10 completed APs by the end of junior year\n* Senior Year Course Load: All APs (6 total) and got all A's for my mid-year report\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT I: 1550 (750 RW, 800 M)\n* AP/IB: Took 10 APs before applying and got a 5 on all except one 4 (fuck lang)\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time commitments, major achievements, etc.*\n\n1. Varsit",
-    "specs": {},
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2021,
-    "source": "public-archive",
-    "createdAt": "2021-10-08T17:25:43.000Z"
   },
   {
     "id": "bridge-v4d-adm-s-101028a4001ba35b",
@@ -122199,61 +121467,6 @@
     "createdAt": "2020-03-30T19:55:52.000Z"
   },
   {
-    "id": "bridge-v4d-adm-s-d054e86724f47743",
-    "admittedUniversities": [
-      "Boston College",
-      "Northeastern University"
-    ],
-    "registeredUniversity": "Boston College",
-    "admittedSlugs": [
-      "boston-college",
-      "northeastern"
-    ],
-    "registeredSlug": "boston-college",
-    "admittedMajors": {
-      "Boston College": "Business & Economics",
-      "Northeastern University": "Business & Economics"
-    },
-    "registeredMajor": "Business & Economics",
-    "waitlistedUniversities": [
-      "New York University"
-    ],
-    "waitlistedSlugs": [
-      "nyu"
-    ],
-    "rejectedUniversities": [
-      "Carnegie Mellon University",
-      "University of Pennsylvania",
-      "Cornell University",
-      "Dartmouth College",
-      "University of Chicago",
-      "Northwestern University",
-      "UC Berkeley",
-      "University of Southern California",
-      "UCLA"
-    ],
-    "rejectedSlugs": [
-      "cmu",
-      "upenn",
-      "cornell",
-      "dartmouth",
-      "uchicago",
-      "northwestern",
-      "uc-berkeley",
-      "usc",
-      "ucla"
-    ],
-    "reasonTags": [],
-    "quote": "asian girl flopped with decisions 😳 — CA Public. Econ/Business Major\n\n3.92 UWGPA, around 4.4 W\n\n1590 SAT, Math 2 800, Phys 770\n\nExtracurriculars (vaguely): two diff jobs, a few internships, involvement in local government, activism, starting own business\n\nLOR",
-    "review": "asian girl flopped with decisions 😳 — CA Public. Econ/Business Major\n\n3.92 UWGPA, around 4.4 W\n\n1590 SAT, Math 2 800, Phys 770\n\nExtracurriculars (vaguely): two diff jobs, a few internships, involvement in local government, activism, starting own business\n\nLOR: I think this helped bring me down like I'm literally not sure if that teacher likes or hates me 🤡\n\nEssays: rushed. fuck\n\n**Rejected:** CMU, Penn, Cornell, Dartmouth, UChicago, Northwestern, UCB, USC, UCLA\n\n**Waitlisted:** NYU\n\n**Accepted:** Other UCs, Boston College, Northeastern\n\n&#x200B;\n\nReflection: I'm kind of surprised I didn't get into UCB honestly, I was really hoping for that one. Since all the UC essays were due way earlier than RD, my writing was definitely lower quality and I think that screwed me over. Luckily I got a few scholarships from the other UCs so it's not the worst outcome at all.",
-    "specs": {},
-    "admissionType": "RD",
-    "verified": false,
-    "year": 2020,
-    "source": "public-archive",
-    "createdAt": "2020-03-31T12:19:06.000Z"
-  },
-  {
     "id": "bridge-v4d-adm-s-ffc3dbe9b004aa15",
     "admittedUniversities": [
       "Amherst College",
@@ -123537,51 +122750,6 @@
     "createdAt": "2020-04-14T21:47:28.000Z"
   },
   {
-    "id": "bridge-v4d-adm-s-192daa3e587a99ee",
-    "admittedUniversities": [
-      "UCLA",
-      "UC Irvine",
-      "UC Santa Barbara",
-      "UC San Diego",
-      "UC Davis"
-    ],
-    "registeredUniversity": "UCLA",
-    "admittedSlugs": [
-      "ucla",
-      "uci",
-      "ucsb",
-      "ucsd",
-      "uc-davis"
-    ],
-    "registeredSlug": "ucla",
-    "admittedMajors": {
-      "UCLA": "Humanities & Social Sciences",
-      "UC Irvine": "Humanities & Social Sciences",
-      "UC Santa Barbara": "Humanities & Social Sciences",
-      "UC San Diego": "Humanities & Social Sciences",
-      "UC Davis": "Humanities & Social Sciences"
-    },
-    "registeredMajor": "Humanities & Social Sciences",
-    "rejectedUniversities": [
-      "UC Berkeley"
-    ],
-    "rejectedSlugs": [
-      "uc-berkeley"
-    ],
-    "reasonTags": [],
-    "quote": "slightly above avg asian girl’s fever dream of a college cycle — First gen asian student from Bay Area, CA, in a public school with class size of ~500. Middle income.\n\nApplied to: UCB, UCLA, UCI, UCSB, UCSD, UCD, SJSU. (im broke so no privates or oos) \n\nIntend",
-    "review": "slightly above avg asian girl’s fever dream of a college cycle — First gen asian student from Bay Area, CA, in a public school with class size of ~500. Middle income.\n\nApplied to: UCB, UCLA, UCI, UCSB, UCSD, UCD, SJSU. (im broke so no privates or oos) \n\nIntended major: psych with neuro/bio as intended minor \n\nSAT: 1430; 740R & 680M\nSAT Subjects: didn’t take any \n\nClass Rank: 14 of 489 UW, 22 W \n\nGPA: 3.97UW, 4.33W \n\nAP: school has a cap on the number of ap/honor classes you can take- a max of six throughout junior and senior year. sad, i know. \n\nSophomore: Chem honors counted for W GPA\nJunior: AP Lang(4), AP Chem(4) \nSenior: AP Psych, AP Calc, AP Studio Art\n\nEC: Four years of volunteering in school club, three years as an officer. Three years of summer volunteering at local library. Played piano for 10+ years; took all the ABRSM exams (pain and suffering) and passed somehow.\n\nEssays: I reread them recently and thought they were shit. But I did have my English teacher proofread them before and they said they were “great.” 🤷🏻‍♀️ Essay 1 was about me making my mom cry bc of my shitty grades as a kid. Essay 2 was about my fascination with languages. Essay 3 was about how my club chan",
-    "specs": {
-      "gpa": "3.97",
-      "testScore": "SAT SAT 1430"
-    },
-    "admissionType": "RD",
-    "verified": false,
-    "year": 2020,
-    "source": "public-archive",
-    "createdAt": "2020-04-15T07:39:58.000Z"
-  },
-  {
     "id": "bridge-v4d-adm-s-97db3d9dcd1b61ea",
     "admittedUniversities": [
       "UMass Amherst",
@@ -124356,66 +123524,6 @@
     "year": 2020,
     "source": "public-archive",
     "createdAt": "2020-05-14T19:09:54.000Z"
-  },
-  {
-    "id": "bridge-v4d-adm-s-ec8954df87648c74",
-    "admittedUniversities": [
-      "Boston University",
-      "Stony Brook University",
-      "Fordham University",
-      "Penn State University",
-      "Syracuse University"
-    ],
-    "registeredUniversity": "Boston University",
-    "admittedSlugs": [
-      "bu",
-      "stony-brook",
-      "fordham",
-      "penn-state",
-      "syracuse"
-    ],
-    "registeredSlug": "bu",
-    "admittedMajors": {
-      "Boston University": "Computer Science",
-      "Stony Brook University": "Computer Science",
-      "Fordham University": "Computer Science",
-      "Penn State University": "Computer Science",
-      "Syracuse University": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "Tulane University"
-    ],
-    "waitlistedSlugs": [
-      "tulane"
-    ],
-    "rejectedUniversities": [
-      "New York University",
-      "Boston College",
-      "University of Michigan",
-      "Lehigh University",
-      "University of North Carolina at Chapel Hill",
-      "Tufts University"
-    ],
-    "rejectedSlugs": [
-      "nyu",
-      "boston-college",
-      "umich",
-      "lehigh",
-      "unc",
-      "tufts"
-    ],
-    "reasonTags": [],
-    "quote": "Results for an asian disgrace — **Demographics**\n\nGender: Female\n\nRace/Ethnicity: Asian\n\nResidence: Northeast coast\n\nIncome Bracket: 150k\n\nType of School: Small, wealthy public high school, semi?-competitive\n\nHooks: none\n\n**Intended Major(s)**: finance\n\n**Stan",
-    "review": "Results for an asian disgrace — **Demographics**\n\nGender: Female\n\nRace/Ethnicity: Asian\n\nResidence: Northeast coast\n\nIncome Bracket: 150k\n\nType of School: Small, wealthy public high school, semi?-competitive\n\nHooks: none\n\n**Intended Major(s)**: finance\n\n**Standardized Testing**\n\nSAT: **1490** \\- Reading & Writing: **700**, Math: **790** (oct 2018 junior year, first try, one sitting, didn't prep for SATs bc I didn't feel like it)\n\nSAT II: (Freshman Year) **Bio - 740**, **Foreign Language - 800** , (senior year) **Math II - 800**\n\nAP: Psychology - 4 ( sophomore year), Microeconomics - 5, Macroeconomics - 5 (Junior Year)\n\n**Academics**\n\nGPA: 3.2 W out of 4.0W, school doesn't do unweighted GPA (Explanation for really low gpa: Basically didn't do homework, didn't study for tests - Bs & Cs, and devoted my class time to [coolmathgames.com](https://coolmathgames.com))\n\nRank: school does not release official rankings but probably in the bottom 35 - 40%\n\n\\# of Honors/AP: Course rigor was shit although I went up a grade for math, 6 - 7 honors (6 of them taken sophomore year), 3 AP (one for sophomore, junior, and senior)\n\nSenior Year Course Load: AP Stat\n\n**Extracurriculars & Awards**\n\nNationa",
-    "specs": {
-      "gpa": "3.2"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2020,
-    "source": "public-archive",
-    "createdAt": "2020-05-15T00:15:07.000Z"
   },
   {
     "id": "bridge-v4d-adm-s-fc7c37fe07b85a4d",
@@ -127163,35 +126271,6 @@
     "createdAt": "2026-06-05T05:25:29.000Z"
   },
   {
-    "id": "bridge-v4c-adm-s-0099c2b9714e4ce6",
-    "admittedUniversities": [
-      "University of Connecticut",
-      "UMass Amherst"
-    ],
-    "registeredUniversity": "University of Connecticut",
-    "admittedSlugs": [
-      "uconn",
-      "umass-amherst"
-    ],
-    "registeredSlug": "uconn",
-    "admittedMajors": {
-      "University of Connecticut": "General Studies",
-      "UMass Amherst": "General Studies"
-    },
-    "registeredMajor": "General Studies",
-    "reasonTags": [],
-    "quote": "From a person who FAILED to transfer (BOTH CYCLES), here’s my advice. — I’m pretty sure I’m writing this because I’ve reached some part of acceptance, but will forever be in bereavement. Here we go!\n\n**STAY MOTIVATED:** \n\n* Being smart is not the only thing th",
-    "review": "From a person who FAILED to transfer (BOTH CYCLES), here’s my advice. — I’m pretty sure I’m writing this because I’ve reached some part of acceptance, but will forever be in bereavement. Here we go!\n\n**STAY MOTIVATED:** \n\n* Being smart is not the only thing that top-institution students have in common; it’s the motivation as well. Being able to grind consistently, have the stamina, and get shit done is how you get and stay at the top. There’s no excuse, and if there is, make it one and done. The field is too competitive for weaknesses. Though, of course, there are exceptions with some applicants, just remember they’re not the norm.\n* The biggest issue for me was my lack of consistent motivation. Sure, my ADHD played a huge part, but schools don’t want to see this as a reliability issue. If you fuck up one semester, let that be it (and don’t let it be recent either). You still have room to create an explanation while still showing consistent work moving forward from that.\n* I ended up completing all my essays a couple of days prior to the deadline (aside from a few), and maybe they weren’t bad, but I didn't put enough thought into them because of how unhappy I was at the time. My co",
-    "specs": {
-      "gpa": "3.4"
-    },
-    "admissionType": "Transfer",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-06-06T07:18:28.000Z"
-  },
-  {
     "id": "bridge-v4c-adm-s-7cc78496a90cf569",
     "admittedUniversities": [
       "University of Southern California",
@@ -127537,35 +126616,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-05-20T02:07:37.000Z"
-  },
-  {
-    "id": "bridge-v4c-adm-s-fee962d975155a3f",
-    "admittedUniversities": [
-      "Columbia University",
-      "New York University"
-    ],
-    "registeredUniversity": "Columbia University",
-    "admittedSlugs": [
-      "columbia",
-      "nyu"
-    ],
-    "registeredSlug": "columbia",
-    "admittedMajors": {
-      "Columbia University": "Law (JD)",
-      "New York University": "Law (JD)"
-    },
-    "registeredMajor": "Law (JD)",
-    "reasonTags": [],
-    "quote": "Early Decision Apps — hi I wanted to ask if you applied ED and got in  to Columbia or NYU Law, when did you submit your applications? I am still working on my LSAT but I am trying hard to finish the exam by September. I am just wondering if submitting it as ea",
-    "review": "Early Decision Apps — hi I wanted to ask if you applied ED and got in  to Columbia or NYU Law, when did you submit your applications? I am still working on my LSAT but I am trying hard to finish the exam by September. I am just wondering if submitting it as early as possible will increase my chances. \n\n  \nFor reference I have a shit gpa 3.01 cummulative (I don't need you telling me that I'm not gonna get in or that my GPA is shit and is unlikely to get in, I also know the financial stress that ED may cause but I am okay with that). The thing that is making me stand out is the amount of work experience I have had in the field. I graduated last May and I moved to a major city, working for a very well known and powerful prosecutor. In addition to that, I will be getting LORs from my current job as well as my past law offices, US Congress members and US Senators I have worked for. \n\n  \nI'm busting my ass rn to improve my LSAT and it's roughly 160 right now. I'm trying to get to mid 170s by the time September hits, but I wanted to know when you submitted the application so it can help guide me on when I should submit my application for ED whether i make it in for Fall 2027 entry or it e",
-    "specs": {
-      "gpa": "3.01"
-    },
-    "admissionType": "JD",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-05-20T02:54:52.000Z"
   },
   {
     "id": "bridge-v4c-adm-s-628544b1c4ae31ba",
@@ -129728,55 +128778,6 @@
     "createdAt": "2021-04-07T01:52:58.000Z"
   },
   {
-    "id": "bridge-v4c-adm-s-ab1252affd143d1a",
-    "admittedUniversities": [
-      "UCLA",
-      "UC San Diego"
-    ],
-    "registeredUniversity": "UCLA",
-    "admittedSlugs": [
-      "ucla",
-      "ucsd"
-    ],
-    "registeredSlug": "ucla",
-    "admittedMajors": {
-      "UCLA": "Computer Science",
-      "UC San Diego": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "rejectedUniversities": [
-      "University of Notre Dame",
-      "Yale University",
-      "Harvard University",
-      "Princeton University",
-      "Stanford University",
-      "Duke University",
-      "Brown University",
-      "UC Berkeley"
-    ],
-    "rejectedSlugs": [
-      "notre-dame",
-      "yale",
-      "harvard",
-      "princeton",
-      "stanford",
-      "duke",
-      "brown",
-      "uc-berkeley"
-    ],
-    "reasonTags": [],
-    "quote": "Socal white boy in CS takes on some T20s — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: White as shit\n* Residence: California\n* Income Bracket: Middle Class idk specifics\n* Type of School: Large public high school\n* Hooks (Recruited Athlete, URM, First-G",
-    "review": "Socal white boy in CS takes on some T20s — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: White as shit\n* Residence: California\n* Income Bracket: Middle Class idk specifics\n* Type of School: Large public high school\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Legacy at Notre Dame\n\n**Intended Major(s)**: Computer Science\n\n**Academics**\n\n* GPA (UW/W): 4.00/4.88\n* Rank (or percentile): 1/620\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 10 APs, 3 Dual Enrollment, 3 Honors\n* Senior Year Course Load: AP Lang, AP Physics C Mechanics, AP Stats, Poli Sci 101, Poli Sci 102, Physical Education\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT I: Didn't take\n* ACT: 35 (35E, 35M, 35R, 34S)\n* SAT II: Math II (800)\n* AP/IB: AP CSA 5, AP CSP 5, AP Spanish 5, AP Calc AB 5, AP Bio 5, AP World History 5, AP Lit 3, Lang TBD, Stats TBD, Physics TBD\n* Other (ex. IELTS, TOEFL, etc.): None\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time commitments, major achievements, etc.*\n\n*\\*I'm not going to elaborate here--just a general idea of what I did\\**\n\n1. *#1* Varsity moc",
-    "specs": {
-      "testScore": "ACT ACT 35"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2021,
-    "source": "public-archive",
-    "createdAt": "2021-04-07T02:23:25.000Z"
-  },
-  {
     "id": "bridge-v4c-adm-s-b9d6c7a2508f400e",
     "admittedUniversities": [
       "Indiana University Bloomington",
@@ -130481,57 +129482,6 @@
     "createdAt": "2021-04-07T13:19:57.000Z"
   },
   {
-    "id": "bridge-v4c-adm-s-0720744947c5cde3",
-    "admittedUniversities": [
-      "University of Virginia",
-      "University of Maryland, College Park"
-    ],
-    "registeredUniversity": "University of Virginia",
-    "admittedSlugs": [
-      "uva",
-      "umd"
-    ],
-    "registeredSlug": "uva",
-    "admittedMajors": {
-      "University of Virginia": "Computer Science",
-      "University of Maryland, College Park": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "Washington University in St. Louis"
-    ],
-    "waitlistedSlugs": [
-      "washu"
-    ],
-    "rejectedUniversities": [
-      "MIT",
-      "Johns Hopkins University",
-      "Harvard University",
-      "Princeton University",
-      "Cornell University",
-      "University of Pennsylvania",
-      "Columbia University"
-    ],
-    "rejectedSlugs": [
-      "mit",
-      "jhu",
-      "harvard",
-      "princeton",
-      "cornell",
-      "upenn",
-      "columbia"
-    ],
-    "reasonTags": [],
-    "quote": "STEM guy results (got fucked everywhere) — **Demographics:** Gender, race/ethnicity, state, type of school, and hooks (URM, first-generation, legacy, athlete, etc.): *Asian Male from public school*\n\n**Intended Major(s):** *Applied Math/Statistics*\n\n**ACT/SAT/S",
-    "review": "STEM guy results (got fucked everywhere) — **Demographics:** Gender, race/ethnicity, state, type of school, and hooks (URM, first-generation, legacy, athlete, etc.): *Asian Male from public school*\n\n**Intended Major(s):** *Applied Math/Statistics*\n\n**ACT/SAT/SAT II:** *1480\n\n**UW/W GPA and Rank:** *4.3 W (no class rank)*\n\n**Coursework:** AP/IB/Dual Enrollment classes, AP/IB scores, etc: 7 *4s* (ap chem, physics 1, World history, calc bc, psychology, language, statistics)\n\nSenior year: *AP Physics C: M, AP Microeconomics, AP Macroeconomics, AP Biology, Multivar calc, linear alg*\n\n**Awards:**\n\n1. *Research Publication in Research Journal*\n2. *Research Presentation*\n3. *A regional soccer tournament finalist*\n4. *AP Scholar w/ Distinction*\n\n**Extracurriculars:** Include leadership &amp; summer activities\n\n1. *CS Research Intern in prestigious internship on epileptic seizures*\n2. Club Soccer won a couple of regional tourneys \n3. *Independent Research on properties of steel*\n4. *Math Olympiad Club Founder/co-pres*\n5. *Science Olympiad club Board Officer/Co-cap*\n6. *Science club Secretary*\n\n**Essays/LORs/Other:**\n\n*Engineering Teacher: really good; maybe 9/10*\n\n*Math Teacher: p good; 8-9/",
-    "specs": {},
-    "admissionType": "RD",
-    "verified": false,
-    "year": 2021,
-    "source": "public-archive",
-    "createdAt": "2021-04-07T13:35:14.000Z"
-  },
-  {
     "id": "bridge-v4c-adm-s-b8d60e052ac1f997",
     "admittedUniversities": [
       "Northeastern University",
@@ -130731,77 +129681,6 @@
     "year": 2021,
     "source": "public-archive",
     "createdAt": "2021-04-07T16:05:27.000Z"
-  },
-  {
-    "id": "bridge-v4c-adm-s-36703e7a910aebd0",
-    "admittedUniversities": [
-      "UT Austin",
-      "Brown University",
-      "UC Berkeley",
-      "New York University",
-      "Northeastern University",
-      "University of Maryland, College Park"
-    ],
-    "registeredUniversity": "UT Austin",
-    "admittedSlugs": [
-      "ut-austin",
-      "brown",
-      "uc-berkeley",
-      "nyu",
-      "northeastern",
-      "umd"
-    ],
-    "registeredSlug": "ut-austin",
-    "admittedMajors": {
-      "UT Austin": "Computer Science",
-      "Brown University": "Computer Science",
-      "UC Berkeley": "Computer Science",
-      "New York University": "Computer Science",
-      "Northeastern University": "Computer Science",
-      "University of Maryland, College Park": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "Boston College",
-      "Vanderbilt University"
-    ],
-    "waitlistedSlugs": [
-      "boston-college",
-      "vanderbilt"
-    ],
-    "rejectedUniversities": [
-      "University of Waterloo",
-      "University of Toronto",
-      "University of Pennsylvania",
-      "Princeton University",
-      "Harvey Mudd College",
-      "Columbia University",
-      "University of Washington",
-      "Stanford University",
-      "Georgia Tech",
-      "University of Michigan"
-    ],
-    "rejectedSlugs": [
-      "waterloo",
-      "utoronto",
-      "upenn",
-      "princeton",
-      "harvey-mudd",
-      "columbia",
-      "uw",
-      "stanford",
-      "gatech",
-      "umich"
-    ],
-    "reasonTags": [],
-    "quote": "Public Schools Make Love to Brown Male CS Major with Terrible AP Scores — For those of you who did shit on AP's, I hope this post will help your anxiety.\n\n**Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Asian (Bangladeshi to be specific)\n* Residence: NJ\n* I",
-    "review": "Public Schools Make Love to Brown Male CS Major with Terrible AP Scores — For those of you who did shit on AP's, I hope this post will help your anxiety.\n\n**Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Asian (Bangladeshi to be specific)\n* Residence: NJ\n* Income Bracket: 300k+\n* Type of School: Competitive Public School\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None :(\n\n**Intended Major(s)**: Computer Science\n\n**Academics**\n\n* GPA (UW/W): UW: 3.84, W: 4.45\n* Rank (or percentile): N/A\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: \n   * Honors:\n      * Honors Physics (9)\n      * Honors French (10)\n      * Honors US History(10)\n      * Honors Bio (10)\n      * Honors Chem (10)\n      * Honors Pre-Calc (10)\n      * Honors French (11)\n      * Honors Global Studies (11)\n   * AP:\n      * AP CS A (10)\n      * AP Micro (11)\n      * AP Stat (11)\n      * AP Calc AB (11) Took BC exam\n      * AP Lang (11)\n      * AP Physics C (12)\n   * Dual Enrollment:\n      * College Composition (12)\n   * AP Weighted (Specific To My School):\n      * Android App Development (11)\n      * Multivariable Calculus and Linear Algebra (12)\n      * Data Structures (12)\n      * VR and Game Dev",
-    "specs": {},
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2021,
-    "source": "public-archive",
-    "createdAt": "2021-04-07T16:59:56.000Z"
   },
   {
     "id": "bridge-v4c-adm-s-9c79a32bed27654f",
@@ -137331,60 +136210,6 @@
     "year": 2021,
     "source": "public-archive",
     "createdAt": "2021-04-18T16:06:17.000Z"
-  },
-  {
-    "id": "bridge-v4c-adm-s-6e3553d835ee25ab",
-    "admittedUniversities": [
-      "Yale University",
-      "Caltech",
-      "MIT",
-      "Dartmouth College"
-    ],
-    "registeredUniversity": "Yale University",
-    "admittedSlugs": [
-      "yale",
-      "caltech",
-      "mit",
-      "dartmouth"
-    ],
-    "registeredSlug": "yale",
-    "admittedMajors": {
-      "Yale University": "Computer Science",
-      "Caltech": "Computer Science",
-      "MIT": "Computer Science",
-      "Dartmouth College": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "Vanderbilt University",
-      "Washington University in St. Louis"
-    ],
-    "waitlistedSlugs": [
-      "vanderbilt",
-      "washu"
-    ],
-    "rejectedUniversities": [
-      "Stanford University",
-      "University of Chicago",
-      "UCLA"
-    ],
-    "rejectedSlugs": [
-      "stanford",
-      "uchicago",
-      "ucla"
-    ],
-    "reasonTags": [],
-    "quote": "UPDATE Post: HYPSM+, Low-income kid with cool interests — Update: I got a few DMs from a comment I made asking about my profile again and shit so I figured why not post an update, anyways for what it's worth I did send an update letter around mid February afte",
-    "review": "UPDATE Post: HYPSM+, Low-income kid with cool interests — Update: I got a few DMs from a comment I made asking about my profile again and shit so I figured why not post an update, anyways for what it's worth I did send an update letter around mid February after winning a research competition (state level, qualified for nationals) but otherwise nothing changed. Here's my final results and stuff:\n\n**Demographics**\n\n* Gender: Male\n* Race/Ethnicity: White\n* Residence: New Mexico\n* Income Bracket: <100k\n* Type of School: Public, pretty trash tbh\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): ...low income..?\n\n**Intended Major(s)**: Premed, major ambigious\n\n**Academics**\n\n* GPA (UW/W): 3.97/4.0, no AP/Honors so unweighted; took classes at two colleges (Ochem, physics, biology sequences: GPA 3.98)\n* Rank (or percentile): 1/73\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 0 AP/Honors, none offered,  \\~16 college classes (quarter system)\n* Senior Year Course Load: Ochem 1/2, upper level bio, art, physics\n\n**Standardized Testing**\n\n* ACT: 29, 31 (no time to study lmao - worked full time job, no money to buy stuff to study with too, just kinda winged it twice and got my s",
-    "specs": {
-      "gpa": "3.98",
-      "testScore": "ACT ACT 29"
-    },
-    "admissionType": "ED2",
-    "verified": false,
-    "year": 2021,
-    "source": "public-archive",
-    "createdAt": "2021-04-18T17:42:04.000Z"
   },
   {
     "id": "bridge-v4c-adm-s-e30c5bd5c7c2a966",
@@ -144805,76 +143630,6 @@
     "createdAt": "2022-06-20T05:23:57.000Z"
   },
   {
-    "id": "bridge-v4c-adm-s-d672d6bc6826ec44",
-    "admittedUniversities": [
-      "Arizona State University",
-      "University of Southern California",
-      "University of Michigan",
-      "University of North Carolina at Chapel Hill",
-      "Washington University in St. Louis"
-    ],
-    "registeredUniversity": "Arizona State University",
-    "admittedSlugs": [
-      "asu",
-      "usc",
-      "umich",
-      "unc",
-      "washu"
-    ],
-    "registeredSlug": "asu",
-    "admittedMajors": {
-      "Arizona State University": "Computer Science",
-      "University of Southern California": "Computer Science",
-      "University of Michigan": "Computer Science",
-      "University of North Carolina at Chapel Hill": "Computer Science",
-      "Washington University in St. Louis": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "Case Western Reserve University",
-      "Emory University",
-      "Vanderbilt University",
-      "Dartmouth College",
-      "Columbia University",
-      "Harvard University"
-    ],
-    "waitlistedSlugs": [
-      "case-western",
-      "emory",
-      "vanderbilt",
-      "dartmouth",
-      "columbia",
-      "harvard"
-    ],
-    "rejectedUniversities": [
-      "Northwestern University",
-      "Duke University",
-      "Johns Hopkins University",
-      "Brown University",
-      "University of Pennsylvania",
-      "Stanford University"
-    ],
-    "rejectedSlugs": [
-      "northwestern",
-      "duke",
-      "jhu",
-      "brown",
-      "upenn",
-      "stanford"
-    ],
-    "reasonTags": [],
-    "quote": "Indian Pre-Med Girl Gets Really Lucky — (accidentally deleted the first one oops)\n\n**Demographics**\n\n* Gender: F\n* Race/Ethnicity: Asian (Indian)\n* Residence: Underrepresented State\n* Income Bracket: EFC 0 \n* Type of School: Public Magnet\n* Hooks (Recruited At",
-    "review": "Indian Pre-Med Girl Gets Really Lucky — (accidentally deleted the first one oops)\n\n**Demographics**\n\n* Gender: F\n* Race/Ethnicity: Asian (Indian)\n* Residence: Underrepresented State\n* Income Bracket: EFC 0 \n* Type of School: Public Magnet\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Geographic\n\n**Intended Major(s)**: Biology/Biochemistry\n\n**Academics**\n\n* GPA (UW/W): 4.0/5.0\n* Rank (or percentile): Valedictorian\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: IB Diploma\n* Senior Year Course Load: HL - Biology, History, Lang and Lit, SL - Visual Arts, Mandarin ab initio, Math AI (limited options + school doesn't allow Math HL)\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* ACT: 36 (36E, 36M, 34R, 36S)\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time commitments, major achievements, etc.*\n\n1. Mental Health Support Club - (9,10,11,12) advocated for mental health awareness, trained new members to offer peer-to-peer support, attended suicide prevention retreats, organized events to boost student morale\n2. Self Directed Research - (10) collected patient testim",
-    "specs": {
-      "testScore": "ACT ACT 36"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2022,
-    "source": "public-archive",
-    "createdAt": "2022-06-20T18:43:40.000Z"
-  },
-  {
     "id": "bridge-v4c-adm-s-2c68c061b5b00cee",
     "admittedUniversities": [
       "UC Irvine",
@@ -145828,59 +144583,6 @@
     "createdAt": "2022-07-04T14:09:19.000Z"
   },
   {
-    "id": "bridge-v4c-adm-s-2986857d0a692370",
-    "admittedUniversities": [
-      "Southern Methodist University",
-      "University of Virginia"
-    ],
-    "registeredUniversity": "Southern Methodist University",
-    "admittedSlugs": [
-      "smu",
-      "uva"
-    ],
-    "registeredSlug": "smu",
-    "admittedMajors": {
-      "Southern Methodist University": "Law & Policy",
-      "University of Virginia": "Law & Policy"
-    },
-    "registeredMajor": "Law & Policy",
-    "waitlistedUniversities": [
-      "Cornell University",
-      "Amherst College"
-    ],
-    "waitlistedSlugs": [
-      "cornell",
-      "amherst"
-    ],
-    "rejectedUniversities": [
-      "University of Pennsylvania",
-      "Rice University",
-      "Georgetown University",
-      "Williams College",
-      "Swarthmore College",
-      "Dartmouth College"
-    ],
-    "rejectedSlugs": [
-      "upenn",
-      "rice",
-      "georgetown",
-      "williams",
-      "swarthmore",
-      "dartmouth"
-    ],
-    "reasonTags": [],
-    "quote": "International Relations gets shit on by LACs but succeeds in the end — *Throwaway account and purposely vague*\n\n**Demographics**\n\n* Gender: M\n* Race/Ethnicity: White\n* Residence: New England\n* Income Bracket: 250k+\n* Type of School: Private, non-feeder\n* Hooks",
-    "review": "International Relations gets shit on by LACs but succeeds in the end — *Throwaway account and purposely vague*\n\n**Demographics**\n\n* Gender: M\n* Race/Ethnicity: White\n* Residence: New England\n* Income Bracket: 250k+\n* Type of School: Private, non-feeder\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Legacy at Penn\n\n**Intended Major(s)**: International Relations\n\n**Academics**\n\n* GPA (UW/W): 3.93 UW and 4.69 W\n* Rank (or percentile): Top 5%\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 13 APs\n* Senior Year Course Load: AP Art History, AP Lit, AP Stats, AP Macroeconomics, AP Microeconomics, and some electives\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT I: 1510 (720RW, 790M)\n* AP/IB: World History (4), U.S. History (5), Calc AB (4), U.S. Gov (5), Comparative Gov (5), Env. Science (4), French (4), Lang (3, didn't submit), Macroeconomics (5), Microeconomics (4), Art History (3, didn't submit), Stats (3, didn't submit), Lit (5)\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time commitments, major achievements, etc.*\n\n1. *Editor in Chief--School newspaper;",
-    "specs": {
-      "gpa": "3.93"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2022,
-    "source": "public-archive",
-    "createdAt": "2022-07-05T15:58:59.000Z"
-  },
-  {
     "id": "bridge-v4c-adm-s-17ed49832ff4e593",
     "admittedUniversities": [
       "Washington University in St. Louis",
@@ -146305,69 +145007,6 @@
     "year": 2022,
     "source": "public-archive",
     "createdAt": "2022-08-08T23:43:57.000Z"
-  },
-  {
-    "id": "bridge-v4c-adm-s-74734a34e8bef192",
-    "admittedUniversities": [
-      "Purdue University",
-      "University at Buffalo",
-      "Simon Fraser University",
-      "University College London",
-      "Texas A&M University"
-    ],
-    "registeredUniversity": "Purdue University",
-    "admittedSlugs": [
-      "purdue",
-      "ubuffalo",
-      "sfu",
-      "ucl",
-      "texas-am"
-    ],
-    "registeredSlug": "purdue",
-    "admittedMajors": {
-      "Purdue University": "Engineering",
-      "University at Buffalo": "Engineering",
-      "Simon Fraser University": "Engineering",
-      "University College London": "Engineering",
-      "Texas A&M University": "Engineering"
-    },
-    "registeredMajor": "Engineering",
-    "rejectedUniversities": [
-      "MIT",
-      "Duke University",
-      "Duke Kunshan University",
-      "Tufts University",
-      "Lehigh University",
-      "UIUC",
-      "Northwestern University",
-      "Case Western Reserve University",
-      "Emory University",
-      "University of Georgia"
-    ],
-    "rejectedSlugs": [
-      "mit",
-      "duke",
-      "duke-kunshan",
-      "tufts",
-      "lehigh",
-      "uiuc",
-      "northwestern",
-      "case-western",
-      "emory",
-      "uga"
-    ],
-    "reasonTags": [],
-    "quote": "International student from ex-Soviet country applied test optional — Gender:Male\nRace:White\nResidency: somewhere in Asia\nSchool: public school \nCan afford paying around 25k/yr\n\nMajor: Electrical or Computer Engineering \n\nSTATS:\n\nGPA 4.0/4.0\nIELTS 7.0 (was prep",
-    "review": "International student from ex-Soviet country applied test optional — Gender:Male\nRace:White\nResidency: somewhere in Asia\nSchool: public school \nCan afford paying around 25k/yr\n\nMajor: Electrical or Computer Engineering \n\nSTATS:\n\nGPA 4.0/4.0\nIELTS 7.0 (was preparing for 1 week)\nSAT: had only one trial 1 year before application cycle 1340 (560RW / 780 Math). Then I couldn't take SAT after prep because all of the places were booked. Sad...\n\nLetters of recommendation:\nPhysics teacher- 10/10 (he was applying, but for PhD)\nChemistry teacher- 9/10 (she is quite old and not familiar with writing rec. letters)\nEnglish teacher - 9/10 (same reason)\nOther recommender - 10/10 (she was my moms colleague/medical research center head ; I was researching surgical cancer treatment methods there)\n\nHonors:\n1)Canadian Olympiad (cannot remember the name) winner (2k usd equivalent grant to study English with Canadian tutors)\n\n2)I STEM Olympiad Bronze Medal \n\n3)National Honor Certificate \n\n4)Republican/Regional/In-school Olympiads (1st or 2nd places)\n\n5)won Tamos Cup (local intellectual game) with over 4k/yr usd equivalent grant to local universities (local schools are bullshit for engineering)\n\nECs\nPrett",
-    "specs": {
-      "gpa": "4.0/4.0",
-      "testScore": "IELTS IELTS 7.0"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2022,
-    "source": "public-archive",
-    "createdAt": "2022-08-09T16:29:58.000Z"
   },
   {
     "id": "bridge-v4c-adm-s-fb2ef6ff534a0539",
@@ -146824,69 +145463,6 @@
     "year": 2022,
     "source": "public-archive",
     "createdAt": "2022-08-31T22:07:16.000Z"
-  },
-  {
-    "id": "bridge-v4c-adm-s-ff64ecf8c5317b21",
-    "admittedUniversities": [
-      "Arizona State University",
-      "UC Riverside",
-      "UC Santa Cruz",
-      "UC Davis",
-      "University of Maryland, College Park",
-      "University of Wisconsin-Madison"
-    ],
-    "registeredUniversity": "Arizona State University",
-    "admittedSlugs": [
-      "asu",
-      "ucr",
-      "ucsc",
-      "uc-davis",
-      "umd",
-      "uw-madison"
-    ],
-    "registeredSlug": "asu",
-    "admittedMajors": {
-      "Arizona State University": "Computer Science",
-      "UC Riverside": "Computer Science",
-      "UC Santa Cruz": "Computer Science",
-      "UC Davis": "Computer Science",
-      "University of Maryland, College Park": "Computer Science",
-      "University of Wisconsin-Madison": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "rejectedUniversities": [
-      "Cornell University",
-      "Purdue University",
-      "Georgia Tech",
-      "University of Southern California",
-      "Johns Hopkins University",
-      "University of Michigan",
-      "UIUC",
-      "Washington University in St. Louis",
-      "New York University"
-    ],
-    "rejectedSlugs": [
-      "cornell",
-      "purdue",
-      "gatech",
-      "usc",
-      "jhu",
-      "umich",
-      "uiuc",
-      "washu",
-      "nyu"
-    ],
-    "reasonTags": [],
-    "quote": "my brother's results — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Mixed Asian\n* Residence: socal\n* Income Bracket: >200k\n* Type of School: Private, non feeder\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): No\n\n**Intended Major(s",
-    "review": "my brother's results — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Mixed Asian\n* Residence: socal\n* Income Bracket: >200k\n* Type of School: Private, non feeder\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): No\n\n**Intended Major(s)**: CS/CE\n\n**Academics**\n\n* GPA (UW/W): 3.95/4.5 (4.0 UW UC GPA)\n* SAT: 1550 (760 EBRW + 790 M)\n* Rank (or percentile): N/A\n* Courseload: Highest rigor\n\n**Extracurriculars/Activities**\n\nTrying to be as vague as possible- Research w a prof at Cornell (Cornell computational linguistics lab), Independent research, science fairs, internship at a tech company (web dev), yt channel with 100k+ views, etc\n\n**Awards/Honors**\n\nusaco silver, google code jam qual, random math comp, science fair finalist (pre-ISEF), AP scholar w distinction\n\n**Letters of Recommendation**\n\n8/10\n\n**Interviews**\n\nshit\n\n**Essays**\n\n**7.5/10**\n\n**Decisions (indicate ED/EA/REA/SCEA/RD)**\n\n*Acceptances:*\n\n* *ASU*\n* *UCR*\n* UCM\n* UCSC\n* UCD CE\n* UMD (EA)\n* UW Madison (EA)\n\n*Rejections:*\n\n* rest of the UCs\n* Purdue (EA)\n* Georgia Tech (EA)\n* USC\n* Cornell (ED)\n* JHU (ED II)\n* Umich (EA)\n* UIUC CS + ling (EA)\n* washu\n* NYU tandon",
-    "specs": {
-      "testScore": "SAT SAT 1550"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2022,
-    "source": "public-archive",
-    "createdAt": "2022-09-07T00:19:33.000Z"
   },
   {
     "id": "bridge-v4c-adm-s-20a545d1289f557c",
@@ -150027,33 +148603,6 @@
     "createdAt": "2026-04-06T11:06:45.000Z"
   },
   {
-    "id": "bridge-v4c-adm-s-450c36898cac6ced",
-    "admittedUniversities": [
-      "University of British Columbia",
-      "University of Waterloo"
-    ],
-    "registeredUniversity": "University of British Columbia",
-    "admittedSlugs": [
-      "ubc",
-      "waterloo"
-    ],
-    "registeredSlug": "ubc",
-    "admittedMajors": {
-      "University of British Columbia": "Arts & Architecture",
-      "University of Waterloo": "Arts & Architecture"
-    },
-    "registeredMajor": "Arts & Architecture",
-    "reasonTags": [],
-    "quote": "UBC or Waterloo Arch undergrad? — I'm a grade 12 BC student who got into ubc bdes and is about to do my interview for waterloo. I was pretty set on going to UBC because its close to home, work life balance seems better, etc. But I keep seeing people shit on th",
-    "review": "UBC or Waterloo Arch undergrad? — I'm a grade 12 BC student who got into ubc bdes and is about to do my interview for waterloo. I was pretty set on going to UBC because its close to home, work life balance seems better, etc. But I keep seeing people shit on the program and say its hard to get a job and how much more reputable Waterloo is for undergrad architecture. Is that really true? Is there really thaat big of a difference in skill?\n\nAlso I really want to move out of BC after undergrad and do my masters in the US or maybe Ontario. My career goal is to be a licensed architect. \n\nAnyone insight from graduated bdes students about employement would be great or any advide in general pls !!",
-    "specs": {},
-    "admissionType": "OUAC / CA",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-04-08T03:27:04.000Z"
-  },
-  {
     "id": "bridge-v4c-adm-s-afc9c0533b0100fa",
     "admittedUniversities": [
       "University of British Columbia",
@@ -150941,75 +149490,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-06-06T19:06:34.000Z"
-  },
-  {
-    "id": "bridge-v4-adm-s-981258685b3670b3",
-    "admittedUniversities": [
-      "Cornell University",
-      "University of North Carolina at Chapel Hill",
-      "Indiana University Bloomington",
-      "University of Florida",
-      "Emory University",
-      "Northeastern University"
-    ],
-    "registeredUniversity": "Cornell University",
-    "admittedSlugs": [
-      "cornell",
-      "unc",
-      "indiana",
-      "ufl",
-      "emory",
-      "northeastern"
-    ],
-    "registeredSlug": "cornell",
-    "admittedMajors": {
-      "Cornell University": "Business & Economics",
-      "University of North Carolina at Chapel Hill": "Business & Economics",
-      "Indiana University Bloomington": "Business & Economics",
-      "University of Florida": "Business & Economics",
-      "Emory University": "Business & Economics",
-      "Northeastern University": "Business & Economics"
-    },
-    "registeredMajor": "Business & Economics",
-    "waitlistedUniversities": [
-      "University of Virginia",
-      "University of Michigan",
-      "UCLA"
-    ],
-    "waitlistedSlugs": [
-      "uva",
-      "umich",
-      "ucla"
-    ],
-    "rejectedUniversities": [
-      "New York University",
-      "Stanford University",
-      "University of Pennsylvania",
-      "UT Austin",
-      "University of Southern California",
-      "UC Berkeley",
-      "Duke University",
-      "Vanderbilt University"
-    ],
-    "rejectedSlugs": [
-      "nyu",
-      "stanford",
-      "upenn",
-      "ut-austin",
-      "usc",
-      "uc-berkeley",
-      "duke",
-      "vanderbilt"
-    ],
-    "reasonTags": [],
-    "quote": "business major with shit AP scores applies to 18 colleges — **Demographics**\n\n* Gender: Male 6’3”\n* Race/Ethnicity: Asian\n* Residence: NY\n* No Hooks\n\n**Intended Major(s)**: Finance + Entrepreneurship or Economics\n\n**Academics**\n\n* GPA/Rank (or percentile): 3.9",
-    "review": "business major with shit AP scores applies to 18 colleges — **Demographics**\n\n* Gender: Male 6’3”\n* Race/Ethnicity: Asian\n* Residence: NY\n* No Hooks\n\n**Intended Major(s)**: Finance + Entrepreneurship or Economics\n\n**Academics**\n\n* GPA/Rank (or percentile): 3.9 UW\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 10 APs, rest Honors\n   * (5) AP World, (4) AP Physics 1, (3) Chem, (3) CSP, (2) Lang, (N/A) Gov, (N/A) Macro, (N/A) AB Calc, (N/A) Spanish, (N/A) Stats.\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT/ACT: 1510 (730RW/780M)\n\n**Extracurriculars/Activities:** \n\n1. Founder + Exec of Agricultural NPO - Developed own education product, sold 850+, donated 4000 of product to local students\n2. Financial Officer of Environmental + Community NPO - Co-wrote $105k grant, led new local projects, volunteered on community garden.\n3. Co-teacher of elective at high school teaching how to start social venture - Curriculum designer, selected by superintendent of education, over 15 students supported + mentored.\n4. Ambassador at startup accelerator at NYU Stern - worked with digital health startup to optimize SMART goals for 250k raised in seed-fu",
-    "specs": {},
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-06-06T21:28:36.000Z"
   },
   {
     "id": "bridge-v4-adm-s-f189aa08968a5eff",
@@ -156947,33 +155427,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-12-05T12:24:08.000Z"
-  },
-  {
-    "id": "bridge-v4-adm-s-8c8885688abd0a60",
-    "admittedUniversities": [
-      "University College London",
-      "Durham University"
-    ],
-    "registeredUniversity": "University College London",
-    "admittedSlugs": [
-      "ucl",
-      "durham"
-    ],
-    "registeredSlug": "ucl",
-    "admittedMajors": {
-      "University College London": "Natural Sciences",
-      "Durham University": "Natural Sciences"
-    },
-    "registeredMajor": "Natural Sciences",
-    "reasonTags": [],
-    "quote": "When will imperial ucl durham send offer/rejection for physics? 🥺 — Has anyone heard back? And has anyone got any experience from last cycle? Im worried about imperial as well bc my esat is shit but i havent been rejected yet",
-    "review": "When will imperial ucl durham send offer/rejection for physics? 🥺 — Has anyone heard back? And has anyone got any experience from last cycle? Im worried about imperial as well bc my esat is shit but i havent been rejected yet",
-    "specs": {},
-    "admissionType": "UCAS",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-12-05T22:40:58.000Z"
   },
   {
     "id": "bridge-v4-adm-s-6079803103e3926b",
@@ -170807,47 +169260,6 @@
     "createdAt": "2026-03-19T07:05:43.000Z"
   },
   {
-    "id": "bridge-v2b-adm-s-f85ceff13b81a0c0",
-    "admittedUniversities": [
-      "Carnegie Mellon University",
-      "Johns Hopkins University",
-      "University of Virginia",
-      "Babson College"
-    ],
-    "registeredUniversity": "Carnegie Mellon University",
-    "admittedSlugs": [
-      "cmu",
-      "jhu",
-      "uva",
-      "babson"
-    ],
-    "registeredSlug": "cmu",
-    "admittedMajors": {
-      "Carnegie Mellon University": "Business & Economics",
-      "Johns Hopkins University": "Business & Economics",
-      "University of Virginia": "Business & Economics",
-      "Babson College": "Business & Economics"
-    },
-    "registeredMajor": "Business & Economics",
-    "waitlistedUniversities": [
-      "Northeastern University"
-    ],
-    "waitlistedSlugs": [
-      "northeastern"
-    ],
-    "reasonTags": [],
-    "quote": "3.6 GPA Chud gets into CMU (Yes I really do have a 3.6) — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: White\n* Residence: Mid-Atlantic / Upper South\n* Income Bracket: Upper Middle class\n* Type of School: Large Public High school about 700 students \n* Hoo",
-    "review": "3.6 GPA Chud gets into CMU (Yes I really do have a 3.6) — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: White\n* Residence: Mid-Atlantic / Upper South\n* Income Bracket: Upper Middle class\n* Type of School: Large Public High school about 700 students \n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): N/A\n\n**Intended Major(s)**: Finance \n\n**Academics**\n\n* GPA (UW/W): 3.6/3.9\n* Rank (or percentile): Not given but it is definitely not high since my gpa is shit compared to my peers.\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 13\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT: 1550 (770RW, 780M)\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time commitments, major achievements, etc.*\n\n1. *This is definitely the main reason I got in I was able to publish research to* Econometrica, Econometric Society which is well regarded as one of the best econ journals. (DM for more info) \n2. Non profit tutoring executive. I am a executive a very well regarded nonprofit for tutoring. I basically manage about 20+ centers wiht thousands of students. \n3. Financial Literacy",
-    "specs": {
-      "testScore": "SAT SAT 1550"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-19T21:14:07.000Z"
-  },
-  {
     "id": "bridge-v2b-adm-s-de28a97b60fa1422",
     "admittedUniversities": [
       "McGill University",
@@ -176367,56 +174779,6 @@
     "createdAt": "2026-03-28T05:13:59.000Z"
   },
   {
-    "id": "bridge-v2b-adm-s-dd5a02949af2804e",
-    "admittedUniversities": [
-      "University of Texas at Dallas",
-      "UIUC",
-      "Northeastern University"
-    ],
-    "registeredUniversity": "University of Texas at Dallas",
-    "admittedSlugs": [
-      "ut-dallas",
-      "uiuc",
-      "northeastern"
-    ],
-    "registeredSlug": "ut-dallas",
-    "admittedMajors": {
-      "University of Texas at Dallas": "Medicine & Bio",
-      "UIUC": "Medicine & Bio",
-      "Northeastern University": "Medicine & Bio"
-    },
-    "registeredMajor": "Medicine & Bio",
-    "rejectedUniversities": [
-      "Stanford University",
-      "University of Pennsylvania",
-      "Brown University",
-      "Northwestern University",
-      "University of Virginia",
-      "University of Wisconsin-Madison",
-      "Middlebury College"
-    ],
-    "rejectedSlugs": [
-      "stanford",
-      "upenn",
-      "brown",
-      "northwestern",
-      "uva",
-      "uw-madison",
-      "middlebury"
-    ],
-    "reasonTags": [],
-    "quote": "update on arab TWINK (got into top choice… unfortunately) — pretty happy with the results; not so happy with the financial aid.\n\n**Accepted:**  \nNorthwestern!!!!!\n\nWesleyan (forgot I applied😭)\n\n**Waitlisted:**\n\nBrown (🤗)\n\n**Rejected:**\n\nStanford\n\nUPenn\n\nFINA",
-    "review": "update on arab TWINK (got into top choice… unfortunately) — pretty happy with the results; not so happy with the financial aid.\n\n**Accepted:**  \nNorthwestern!!!!!\n\nWesleyan (forgot I applied😭)\n\n**Waitlisted:**\n\nBrown (🤗)\n\n**Rejected:**\n\nStanford\n\nUPenn\n\nFINAL REMARKS:\n\nlmao I’m never going on this app again. dm for nu essays (maybe brown if u want)\n\nfor real though: \n\nnorthwestern’s been my dream for years and i was so fucking hyped to get in… and then i saw the financial aid (expected tbh). still hurts; honestly i think I’d rather have been rejected so i wouldn’t have had to deal with with this whole mess. i talked to a northwestern fin aid counselor and the guy basically told me that i wont be going there (which i knew atp but it hurt hearing from an actual person in charge of fin aid)😥 kinda feel awful and idk if I’m gonna take brown waitlist.\n\n  \noverall I feel like an idiot for even applying to any of these schools. i basically knew that I wasn’t gonna get enough/no aid AND I’m a premed (so I need cheap tuition anyways) yet i was still hoping out hope which I now realize is like the dumbest thing ever. i wish i could go back and tell myself to enjoy senior year instead of s",
-    "specs": {
-      "testScore": "ACT ACT 34"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-28T07:04:51.000Z"
-  },
-  {
     "id": "bridge-v2b-adm-s-8ae33afe3c07fdbc",
     "admittedUniversities": [
       "University of Washington",
@@ -178924,87 +177286,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-03-29T16:14:24.000Z"
-  },
-  {
-    "id": "bridge-v2b-adm-s-4657fb8f97e93b9f",
-    "admittedUniversities": [
-      "Imperial College London",
-      "University College London",
-      "University of Manchester",
-      "University of Warwick",
-      "University of Toronto",
-      "UC San Diego"
-    ],
-    "registeredUniversity": "Imperial College London",
-    "admittedSlugs": [
-      "imperial",
-      "ucl",
-      "manchester",
-      "warwick",
-      "utoronto",
-      "ucsd"
-    ],
-    "registeredSlug": "imperial",
-    "admittedMajors": {
-      "Imperial College London": "Computer Science",
-      "University College London": "Computer Science",
-      "University of Manchester": "Computer Science",
-      "University of Warwick": "Computer Science",
-      "University of Toronto": "Computer Science",
-      "UC San Diego": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "Carnegie Mellon University",
-      "Georgia Tech",
-      "Northwestern University",
-      "UIUC"
-    ],
-    "waitlistedSlugs": [
-      "cmu",
-      "gatech",
-      "northwestern",
-      "uiuc"
-    ],
-    "rejectedUniversities": [
-      "University of Cambridge",
-      "Yale University",
-      "Duke University",
-      "Delft University of Technology",
-      "University of Waterloo",
-      "Rochester Institute of Technology",
-      "Harvey Mudd College",
-      "Cornell University",
-      "University of Pennsylvania",
-      "Columbia University",
-      "Brown University",
-      "Stanford University"
-    ],
-    "rejectedSlugs": [
-      "cambridge",
-      "yale",
-      "duke",
-      "tu-delft",
-      "waterloo",
-      "rit",
-      "harvey-mudd",
-      "cornell",
-      "upenn",
-      "columbia",
-      "brown",
-      "stanford"
-    ],
-    "reasonTags": [],
-    "quote": "\"How far will stats and nothing else get you?\" The Application (local trans girl gets into cambridge and gets yet another reason to hate the USA) — **Demographics**\n\n* Gender: Trans girl (applied as male)\n* Race/Ethnicity: White\n* Residence: International\n* In",
-    "review": "\"How far will stats and nothing else get you?\" The Application (local trans girl gets into cambridge and gets yet another reason to hate the USA) — **Demographics**\n\n* Gender: Trans girl (applied as male)\n* Race/Ethnicity: White\n* Residence: International\n* Income Bracket: Upper class, no financial aid\n* Type of School: Private, not the biggest feeder in the country but aimed at students who apply internationally\n* Hooks: none\n\n**Intended Major(s)**: Computer Science / Applied Mathematics / Computation and Linguistics (varied by university)\n\n**Academics**\n\n* GPA (UW/W): 95/100\n* Rank (or percentile): School does not publish but I'm around 10-15/250 probably\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: IB program so 6 classes\n* Senior Year Course Load: IB classes with higher levels in Math, Physics and CS.\n\n**Standardized Testing**\n\n* SAT: 1570 (780RW, 790M) first try no retakes\n* IB predicted grades: 44/45 for UK applications, 45/45 for the rest\n* 8.5 IELTS\n* 8.3/9.0 TMUA (UK math admissions test). *This is the main thing that's to thank for my UK results, I showed up to the testing center 35 minutes late due to shit planning and traffic and somehow aced it.*\n\n**Extracurriculars/Acti",
-    "specs": {
-      "testScore": "SAT SAT 1570"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-29T16:37:15.000Z"
   },
   {
     "id": "bridge-v2b-adm-s-55c4371f0d329295",
@@ -182050,68 +180331,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-04-01T00:31:00.000Z"
-  },
-  {
-    "id": "bridge-v2b-adm-s-42f2d889b682b332",
-    "admittedUniversities": [
-      "University of Southern California",
-      "UC Davis",
-      "UC San Diego"
-    ],
-    "registeredUniversity": "University of Southern California",
-    "admittedSlugs": [
-      "usc",
-      "uc-davis",
-      "ucsd"
-    ],
-    "registeredSlug": "usc",
-    "admittedMajors": {
-      "University of Southern California": "Business & Economics",
-      "UC Davis": "Business & Economics",
-      "UC San Diego": "Business & Economics"
-    },
-    "registeredMajor": "Business & Economics",
-    "rejectedUniversities": [
-      "Duke University",
-      "University of Edinburgh",
-      "University of Pennsylvania",
-      "Harvard University",
-      "Yale University",
-      "Princeton University",
-      "Stanford University",
-      "Cornell University",
-      "Columbia University",
-      "Northwestern University",
-      "UC Irvine",
-      "UCLA",
-      "New York University"
-    ],
-    "rejectedSlugs": [
-      "duke",
-      "edinburgh",
-      "upenn",
-      "harvard",
-      "yale",
-      "princeton",
-      "stanford",
-      "cornell",
-      "columbia",
-      "northwestern",
-      "uci",
-      "ucla",
-      "nyu"
-    ],
-    "reasonTags": [],
-    "quote": "International Girlboss gets dissapointed with earlies but gets happy ending — **Demographics**\n\n* Gender: F\n* Race/Ethnicity: Asian\n* Residence: Singapore\n* Income Bracket: $300k +\n* Type of School: Semi-competitive international school in Singapore (sends 1-2",
-    "review": "International Girlboss gets dissapointed with earlies but gets happy ending — **Demographics**\n\n* Gender: F\n* Race/Ethnicity: Asian\n* Residence: Singapore\n* Income Bracket: $300k +\n* Type of School: Semi-competitive international school in Singapore (sends 1-2 kids to the ivies per year)\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): N/A (mother did not attend uni but idt that qualifies as first-gen)\n\n**Intended Major(s)**:Public Policy/Econ\n\n**Academics**\n\n* Did IGCSE from freshmen - Sophmore year, pretty shit internal grades, maxed out course rigor (took advanced math and english + hardest humanities combo), 3.93 uw GPA(roughly)\n* Did IBDP as junior + senior (definitely weak point #1 in my application), Predicted low 40+ with maxed out course rigor, but a lot of people from my HS applying to US unis had like 43+ so :skull:\n* Rank (or percentile): N/A (If I had to guess probably top 15%) \\[school has 36 average\\]\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT I: 1520 (760RW, 760M) \\[superscore\\]\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time co",
-    "specs": {
-      "gpa": "3.93"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-04-01T00:55:25.000Z"
   },
   {
     "id": "bridge-v2b-adm-s-b43baacbd2b28303",
@@ -188588,87 +186807,6 @@
     "createdAt": "2026-04-23T03:30:52.000Z"
   },
   {
-    "id": "bridge-v2b-adm-s-99061bc15f47f131",
-    "admittedUniversities": [
-      "UC Riverside",
-      "UC Santa Cruz",
-      "UC Santa Barbara",
-      "University of Minnesota Twin Cities",
-      "Penn State University",
-      "Northeastern University",
-      "University of Miami",
-      "University of Florida"
-    ],
-    "registeredUniversity": "UC Riverside",
-    "admittedSlugs": [
-      "ucr",
-      "ucsc",
-      "ucsb",
-      "umn",
-      "penn-state",
-      "northeastern",
-      "umiami",
-      "ufl"
-    ],
-    "registeredSlug": "ucr",
-    "admittedMajors": {
-      "UC Riverside": "Medicine & Bio",
-      "UC Santa Cruz": "Medicine & Bio",
-      "UC Santa Barbara": "Medicine & Bio",
-      "University of Minnesota Twin Cities": "Medicine & Bio",
-      "Penn State University": "Medicine & Bio",
-      "Northeastern University": "Medicine & Bio",
-      "University of Miami": "Medicine & Bio",
-      "University of Florida": "Medicine & Bio"
-    },
-    "registeredMajor": "Medicine & Bio",
-    "waitlistedUniversities": [
-      "University of Washington",
-      "University of Wisconsin-Madison",
-      "UC Davis",
-      "UC Irvine",
-      "UC San Diego",
-      "UCLA",
-      "Boston University"
-    ],
-    "waitlistedSlugs": [
-      "uw",
-      "uw-madison",
-      "uc-davis",
-      "uci",
-      "ucsd",
-      "ucla",
-      "bu"
-    ],
-    "rejectedUniversities": [
-      "UC Berkeley",
-      "University of Michigan",
-      "University of Maryland, College Park",
-      "Emory University",
-      "Tufts University",
-      "University of North Carolina at Chapel Hill",
-      "UIUC"
-    ],
-    "rejectedSlugs": [
-      "uc-berkeley",
-      "umich",
-      "umd",
-      "emory",
-      "tufts",
-      "unc",
-      "uiuc"
-    ],
-    "reasonTags": [],
-    "quote": "Asian premed Chudcel Elden Ring addict needs to git gud fr — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Asian, Chinese, applying internationally due to no green card\n* Residence: Bay Area\n* Income Bracket: around 250k a year\n* Type of School: Public, c",
-    "review": "Asian premed Chudcel Elden Ring addict needs to git gud fr — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Asian, Chinese, applying internationally due to no green card\n* Residence: Bay Area\n* Income Bracket: around 250k a year\n* Type of School: Public, competitive as shit\n* Hooks: None lol\n\n**Intended Major(s)**: Public Health major, pre-med track\n\n**Academics**\n\n* GPA (UW/W): 3.7/4.2\n* Rank (or percentile): N/A\n* \\# of Honors/AP/IB/Dual Enrollment/etc.:\n* Senior Year Course Load: AP Calc BC (online), AP Physics C Mech (1st sem. at school, switched to online for S2), AP Gov, AP Macro, AP Psych, Honors Wind Ensemble, Honors Biomed. Interventions, Film as Lit, Asian American Lit.\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT I: 1540 750RW, 790M)\n* AP/IB: AP Mandarin - 5; AP Chem - 4; AP Stats - 5; AP World - 4; APUSH - 5; AP Bio - 5; AP Calc AB - 5\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time commitments, major achievements, etc.*\n\n1. Tennis JV - (Soph. to Senior) Team Captain (Junior Ye*ar)*\n2. Band - 4 years. 1st trumpet/section leader in Jr. year, Honors Wind",
-    "specs": {},
-    "admissionType": "ED2",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-04-24T07:06:03.000Z"
-  },
-  {
     "id": "bridge-v2b-adm-s-175358d941a0c785",
     "admittedUniversities": [
       "McGill University",
@@ -190456,47 +188594,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-05-11T19:51:12.000Z"
-  },
-  {
-    "id": "bridge-v2b-adm-s-1cf56f0e5619d34c",
-    "admittedUniversities": [
-      "Stanford University",
-      "Johns Hopkins University"
-    ],
-    "registeredUniversity": "Stanford University",
-    "admittedSlugs": [
-      "stanford",
-      "jhu"
-    ],
-    "registeredSlug": "stanford",
-    "admittedMajors": {
-      "Stanford University": "Computer Science",
-      "Johns Hopkins University": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "Princeton University"
-    ],
-    "waitlistedSlugs": [
-      "princeton"
-    ],
-    "rejectedUniversities": [
-      "Yale University"
-    ],
-    "rejectedSlugs": [
-      "yale"
-    ],
-    "reasonTags": [],
-    "quote": "2.1 High School GPA to Stanford — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Wasian\n* Residence: Colorado\n* Hooks: Low income unstable upbringing, First generation, Veteran\n\n**Intended Major(s)**:\n\nMechanical Engineering, Electrical Engineering\n\n**Acad",
-    "review": "2.1 High School GPA to Stanford — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Wasian\n* Residence: Colorado\n* Hooks: Low income unstable upbringing, First generation, Veteran\n\n**Intended Major(s)**:\n\nMechanical Engineering, Electrical Engineering\n\n**Academics**\n\n* HS GPA 2.1,\n* CC GPA 4.0 (50 credits)\n\n**Standardized Testing**\n\n* SAT/ACT:  890 (2018), 1390 (2025)\n\n**Extracurriculars/Activities:** \n\n* Aerospace Medicine Admin –  Led 20-person admin team supporting 4,000 personnel + NATO allies. Built primary care workflows across 7,800 encounters, managed $1.1M in medical logistics.\n* Flight Medicine Admin – USAF – Handled 1,000+ specialized service records (missile operators, MPs, generals). Coordinated 290 aeromedical dispositions w/ 3 flight surgeons. Zero deployment readiness lapses.\n* Medical Records Tech – USAF – Processed 800+ medical docs at near-100% capture rate. Fulfilled 65 urgent VA/legal requests w/in 72hr. Full HIPAA compliance.\n* Resiliency Instructor – USAF – Led 6 in-person suicide prevention + peer support sessions for 150+ service members. DoD-compliant curriculum.\n* COVID-19 Vaccination/Testing Support – USAF – Ran high-traffic testing tents in winter cond",
-    "specs": {
-      "gpa": "2.1"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-05-12T02:29:31.000Z"
   },
   {
     "id": "bridge-v2b-adm-s-136713566edbb1b3",
@@ -196616,41 +194713,6 @@
     "createdAt": "2022-12-18T18:42:29.000Z"
   },
   {
-    "id": "bridge-v2-adm-s-4c6ca2ddcb2009fa",
-    "admittedUniversities": [
-      "Indiana University Bloomington",
-      "Penn State University"
-    ],
-    "registeredUniversity": "Indiana University Bloomington",
-    "admittedSlugs": [
-      "indiana",
-      "penn-state"
-    ],
-    "registeredSlug": "indiana",
-    "admittedMajors": {
-      "Indiana University Bloomington": "Business & Economics",
-      "Penn State University": "Business & Economics"
-    },
-    "registeredMajor": "Business & Economics",
-    "rejectedUniversities": [
-      "Northwestern University"
-    ],
-    "rejectedSlugs": [
-      "northwestern"
-    ],
-    "reasonTags": [],
-    "quote": "Northwestern ED rejection (expected) — **Demographics**\n\n* Gender: male\n* Race/Ethnicity: asian\n* Income Bracket: 400k for 3 people\n* Type of School: large highly competitive public school in bay area\n* Hooks: negative\n* Residence: bay area (lol)\n\n**Intended M",
-    "review": "Northwestern ED rejection (expected) — **Demographics**\n\n* Gender: male\n* Race/Ethnicity: asian\n* Income Bracket: 400k for 3 people\n* Type of School: large highly competitive public school in bay area\n* Hooks: negative\n* Residence: bay area (lol)\n\n**Intended Major(s)**: computer engineering\n\n**Academics**\n\n* GPA (UW/W): 3.6 uw (the main issue is that i was hella stupid in my freshman year and got a 2.8. Also this is brought down by 0.05 points due to a C in freshman PE cuz i was a fat fuck and couldn't move my legs quick), weighted is not given\n* Rank (or percentile): no rank\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: csa, ab, bc, gov, ush, micro, chem, both phys c\n* Senior year coursework: bc, gov, micro, both phys c\n\n**Standardized Testing**\n\n* SAT: 1510 (720 RW/ 790 M)\n* AP scores: CSA (5), Calc AB (5), Chem (4)\n\n**Extracurriculars/Activities**\n\n1. co-founder of software company that automates the inventory acquisition process for small businesses; sold 500+ licenses and grossed \\~$130k in revenue\n2. co-founder of business that configures servers for customers to route internet traffic through (simple terms); leased the servers to 100+ small businesses and grossed \\~$20k in reve",
-    "specs": {
-      "testScore": "SAT SAT 1510"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2022,
-    "source": "public-archive",
-    "createdAt": "2022-12-19T04:34:19.000Z"
-  },
-  {
     "id": "bridge-v2-adm-s-4d9920c68d3dae76",
     "admittedUniversities": [
       "Cornell University",
@@ -197124,61 +195186,6 @@
     "year": 2023,
     "source": "public-archive",
     "createdAt": "2023-03-31T19:19:05.000Z"
-  },
-  {
-    "id": "bridge-v2-adm-s-cc3f31b10ce736dd",
-    "admittedUniversities": [
-      "Penn State University",
-      "UIUC"
-    ],
-    "registeredUniversity": "Penn State University",
-    "admittedSlugs": [
-      "penn-state",
-      "uiuc"
-    ],
-    "registeredSlug": "penn-state",
-    "admittedMajors": {
-      "Penn State University": "Business & Economics",
-      "UIUC": "Business & Economics"
-    },
-    "registeredMajor": "Business & Economics",
-    "rejectedUniversities": [
-      "Vanderbilt University",
-      "University of Michigan",
-      "University of Virginia",
-      "UT Austin",
-      "University of Notre Dame",
-      "Emory University",
-      "Northeastern University",
-      "Northwestern University",
-      "Georgetown University",
-      "University of North Carolina at Chapel Hill",
-      "University of Southern California",
-      "Washington University in St. Louis"
-    ],
-    "rejectedSlugs": [
-      "vanderbilt",
-      "umich",
-      "uva",
-      "ut-austin",
-      "notre-dame",
-      "emory",
-      "northeastern",
-      "northwestern",
-      "georgetown",
-      "unc",
-      "usc",
-      "washu"
-    ],
-    "reasonTags": [],
-    "quote": "bozo got smoked than baked and than toasted back to back — Sorry the format is probably gonna be shit\n\n**Demographics**\n\n* Gender: *male*\n* Race/Ethnicity: *Asian (Taiwanese)*\n* Residence: *East Asia (pretty obvious) with US citizenship*\n* Income Bracket: *\\~2",
-    "review": "bozo got smoked than baked and than toasted back to back — Sorry the format is probably gonna be shit\n\n**Demographics**\n\n* Gender: *male*\n* Race/Ethnicity: *Asian (Taiwanese)*\n* Residence: *East Asia (pretty obvious) with US citizenship*\n* Income Bracket: *\\~250k*\n* Type of School: *Private International School (very small, graduate class around 30)*\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): *None*\n\n**Intended Major(s)**: *Accounting/Econ/Business Undeclared*\n\n**Academics**\n\n* GPA (UW/W): *3.89 (9: 3.79, 10: 3.86, 11: 4, 12: 3.945) My school is weird in that only 95+ is a 4.0*\n* Rank (or percentile): *N/A*\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: *(school doesn't allow AP in Freshman and Sophomore year and also little choices) AP Modern World History (4), AP Macro (5), AP Stats (5).*\n* Senior Year Course Load: *AP Calc AB, AP Lang, AP Micro, AP Human Geo, and other irrelevant classes*\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT I: *1500 (710RW, 790M) Highest one sitting: 1490 (710RW, 780M)*\n* ACT: *N/A*\n* SAT II: *N/A*\n* AP/IB: *APMWH (4), Macro (5), Stats (5)*\n* Other (ex. IELTS, TOEFL, etc.):",
-    "specs": {},
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-03-31T19:24:47.000Z"
   },
   {
     "id": "bridge-v2-adm-s-532114236f2ed5bf",
@@ -199109,77 +197116,6 @@
     "createdAt": "2023-04-01T06:02:12.000Z"
   },
   {
-    "id": "bridge-v2-adm-s-5dd5029d9aeabb60",
-    "admittedUniversities": [
-      "University of Southern California",
-      "UC San Diego",
-      "UC Santa Barbara",
-      "UC Santa Cruz",
-      "UCLA",
-      "UC Irvine",
-      "Case Western Reserve University",
-      "University of Pittsburgh"
-    ],
-    "registeredUniversity": "University of Southern California",
-    "admittedSlugs": [
-      "usc",
-      "ucsd",
-      "ucsb",
-      "ucsc",
-      "ucla",
-      "uci",
-      "case-western",
-      "pitt"
-    ],
-    "registeredSlug": "usc",
-    "admittedMajors": {
-      "University of Southern California": "Computer Science",
-      "UC San Diego": "Computer Science",
-      "UC Santa Barbara": "Computer Science",
-      "UC Santa Cruz": "Computer Science",
-      "UCLA": "Computer Science",
-      "UC Irvine": "Computer Science",
-      "Case Western Reserve University": "Computer Science",
-      "University of Pittsburgh": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "Northeastern University"
-    ],
-    "waitlistedSlugs": [
-      "northeastern"
-    ],
-    "rejectedUniversities": [
-      "Johns Hopkins University",
-      "Duke University",
-      "Cornell University",
-      "Stanford University",
-      "Tulane University",
-      "Swarthmore College",
-      "UC Berkeley"
-    ],
-    "rejectedSlugs": [
-      "jhu",
-      "duke",
-      "cornell",
-      "stanford",
-      "tulane",
-      "swarthmore",
-      "uc-berkeley"
-    ],
-    "reasonTags": [],
-    "quote": "Got Fucked.... sort of — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Tunak tunak tun\n* Residence: CA\n* Income Bracket: \\~150k\n* Type of School: competitive public school\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): nah\n\n**Inten",
-    "review": "Got Fucked.... sort of — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: Tunak tunak tun\n* Residence: CA\n* Income Bracket: \\~150k\n* Type of School: competitive public school\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): nah\n\n**Intended Major(s)**: Neuroscience, Computer Science\n\n**Academics**\n\n* GPA (UW/W): 3.98/4.4, \\~4.7 uc gpa\n* Rank (or percentile): school doesn't rank but definitely top 20 (out of 600ish)\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 14 APs, 7 DE (includes senior yr)\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT: 1550 (750RW, 800M) - one sitting\n* PSAT: 1490 (nmf)\n* ACT: 36 (36M, 36R, 35S, 35E) - one sitting\n* AP/IB: 5s (4), 4s (4)\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time commitments, major achievements, etc.*\n\n1. Legitimate competitive research program at a t40, i'll publish my research in the next couple of months. (11)\n2. Writing and publishing articles for a international peer reviewed journal on the topic of neuroscience. I made this into a club at our school and we're hosting some fun schoolwide activities (10",
-    "specs": {
-      "testScore": "SAT SAT 1550 · ACT 36"
-    },
-    "admissionType": "EA",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-04-01T06:17:51.000Z"
-  },
-  {
     "id": "bridge-v2-adm-s-83d6ef24bd9e8a87",
     "admittedUniversities": [
       "UC Davis",
@@ -201046,58 +198982,6 @@
     "createdAt": "2023-04-02T01:39:28.000Z"
   },
   {
-    "id": "bridge-v2-adm-s-a1aee8c994d78a78",
-    "admittedUniversities": [
-      "University of North Carolina at Chapel Hill",
-      "North Carolina State University",
-      "University of Virginia"
-    ],
-    "registeredUniversity": "University of North Carolina at Chapel Hill",
-    "admittedSlugs": [
-      "unc",
-      "ncsu",
-      "uva"
-    ],
-    "registeredSlug": "unc",
-    "admittedMajors": {
-      "University of North Carolina at Chapel Hill": "Computer Science",
-      "North Carolina State University": "Computer Science",
-      "University of Virginia": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "Carnegie Mellon University",
-      "Georgia Tech",
-      "University of Michigan",
-      "Duke University"
-    ],
-    "waitlistedSlugs": [
-      "cmu",
-      "gatech",
-      "umich",
-      "duke"
-    ],
-    "rejectedUniversities": [
-      "Stanford University",
-      "Princeton University",
-      "Cornell University"
-    ],
-    "rejectedSlugs": [
-      "stanford",
-      "princeton",
-      "cornell"
-    ],
-    "reasonTags": [],
-    "quote": "Very (not) Original and Average Asian CS Male Gets Average Results — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: South Asian\n* Residence: North Carolina\n* Income Bracket: upper middle ig?\n* Type of School: Public\n* Hooks (Recruited Athlete, URM, First-G",
-    "review": "Very (not) Original and Average Asian CS Male Gets Average Results — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: South Asian\n* Residence: North Carolina\n* Income Bracket: upper middle ig?\n* Type of School: Public\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Immigrated but it was at a young age so idk if it counts\n\n**Intended Major(s)**: Computer Science / Computer Engineering (I just picked whichever one was better at the school I was applying to)\n\n**Academics**\n\n* GPA (UW/W): 4.0/ 4.66 (grade inflation this is normal at my HS)\n   * Side note: I was in the NCSSM online program which is kind of like taking CC classes but instead its at a better funded high school and they give you benefits and stuff. My GPA there was a 4.0/5.0 since I only took 4 classes (doesn't count towards my HS GPA).\n* Rank (or percentile): currently at like 10-15ish out of 500ish\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 14 AP, 14 Honors, and the 4 NCSSM courses\n* Senior Year Course Load: Calc BC and AP Lit\n\n**Standardized Testing**\n\n*List the highest scores earned and all scores that were reported.*\n\n* SAT I: 1520 (740RW, 780M) reading fucked me up hard\n* Didn't take ACT beca",
-    "specs": {},
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-04-02T01:49:22.000Z"
-  },
-  {
     "id": "bridge-v2-adm-s-d756ddc0adb72943",
     "admittedUniversities": [
       "McGill University",
@@ -201582,69 +199466,6 @@
     "year": 2023,
     "source": "public-archive",
     "createdAt": "2023-04-02T12:24:02.000Z"
-  },
-  {
-    "id": "bridge-v2-adm-s-73665cdd76c2881d",
-    "admittedUniversities": [
-      "University of Cambridge",
-      "University College London",
-      "London School of Economics",
-      "Durham University"
-    ],
-    "registeredUniversity": "University of Cambridge",
-    "admittedSlugs": [
-      "cambridge",
-      "ucl",
-      "lse",
-      "durham"
-    ],
-    "registeredSlug": "cambridge",
-    "admittedMajors": {
-      "University of Cambridge": "Computer Science",
-      "University College London": "Computer Science",
-      "London School of Economics": "Computer Science",
-      "Durham University": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "University of Chicago"
-    ],
-    "waitlistedSlugs": [
-      "uchicago"
-    ],
-    "rejectedUniversities": [
-      "Dartmouth College",
-      "Princeton University",
-      "Duke University",
-      "University of Pennsylvania",
-      "Harvard University",
-      "Columbia University",
-      "Stanford University",
-      "Yale University",
-      "Brown University"
-    ],
-    "rejectedSlugs": [
-      "dartmouth",
-      "princeton",
-      "duke",
-      "upenn",
-      "harvard",
-      "columbia",
-      "stanford",
-      "yale",
-      "brown"
-    ],
-    "reasonTags": [],
-    "quote": "Brit sees Oxbridge dreams fall and rise & gets SLAMMED by Ivy+ — A little bit of background might be useful: I'm a gap year student from the UK. Having applied to Oxford for History last year and been rejected w/o interview (I really messed up the HAT entrance",
-    "review": "Brit sees Oxbridge dreams fall and rise & gets SLAMMED by Ivy+ — A little bit of background might be useful: I'm a gap year student from the UK. Having applied to Oxford for History last year and been rejected w/o interview (I really messed up the HAT entrance exam), I decided to take the gamble and try again - but this time, applying to the US at the same time!\n\n**Demographics**\n\n* Gender: Male\n* Race/Ethnicity: British Pakistani\n* Residence: London\n* Type of School: Competitive private\n* Income: Large enough for us to probably receive no aid even from places which fully cover need for admitted students, but small enough for full $80,000/85,000 to be a real fucking pinch. Despite the fact that our income level was probably ineligible, we still applied for aid bc many of the need-aware places stated that to be eligible to apply for aid at any point in your 4 years should your circumstances change - a live concern for us for reasons I won't go into - you need to have applied at the point of admission. Make what you will of that. Did it hurt my chances? Maybe not as much as someone with greater need, but probably at least a bit.\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic,",
-    "specs": {
-      "testScore": "SAT SAT 1520"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-04-02T12:52:06.000Z"
   },
   {
     "id": "bridge-v2-adm-s-c116c279446bcfe6",
@@ -207932,95 +205753,6 @@
     "createdAt": "2023-04-20T15:42:14.000Z"
   },
   {
-    "id": "bridge-v2-adm-s-78560e02b0925b16",
-    "admittedUniversities": [
-      "UCLA",
-      "UC Irvine",
-      "UC San Diego",
-      "UC Davis",
-      "UC Santa Barbara",
-      "UC Riverside",
-      "University of Virginia",
-      "University of North Carolina at Chapel Hill"
-    ],
-    "registeredUniversity": "UCLA",
-    "admittedSlugs": [
-      "ucla",
-      "uci",
-      "ucsd",
-      "uc-davis",
-      "ucsb",
-      "ucr",
-      "uva",
-      "unc"
-    ],
-    "registeredSlug": "ucla",
-    "admittedMajors": {
-      "UCLA": "Natural Sciences",
-      "UC Irvine": "Natural Sciences",
-      "UC San Diego": "Natural Sciences",
-      "UC Davis": "Natural Sciences",
-      "UC Santa Barbara": "Natural Sciences",
-      "UC Riverside": "Natural Sciences",
-      "University of Virginia": "Natural Sciences",
-      "University of North Carolina at Chapel Hill": "Natural Sciences"
-    },
-    "registeredMajor": "Natural Sciences",
-    "waitlistedUniversities": [
-      "Cornell University",
-      "University of Pennsylvania",
-      "University of Michigan"
-    ],
-    "waitlistedSlugs": [
-      "cornell",
-      "upenn",
-      "umich"
-    ],
-    "rejectedUniversities": [
-      "Northwestern University",
-      "Harvard University",
-      "MIT",
-      "Caltech",
-      "Johns Hopkins University",
-      "Carnegie Mellon University",
-      "Swarthmore College",
-      "Yale University",
-      "Princeton University",
-      "Columbia University",
-      "Dartmouth College",
-      "Stanford University",
-      "Duke University",
-      "Brown University"
-    ],
-    "rejectedSlugs": [
-      "northwestern",
-      "harvard",
-      "mit",
-      "caltech",
-      "jhu",
-      "cmu",
-      "swarthmore",
-      "yale",
-      "princeton",
-      "columbia",
-      "dartmouth",
-      "stanford",
-      "duke",
-      "brown"
-    ],
-    "reasonTags": [],
-    "quote": "first time got taken down idk why — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: SOUTH KOREAN 대한민국 씨ㅣㅣㅣㅣ빠ㅏㅏㅏㄹㄹㄹㄹㄹ 가즈아!!!!!!1\n* Residence: \bSoCal\n* Income Bracket: 150k\n* Type of School: PUBLIC\n* Hooks: no hooks\n\n**Intended Major(s)**: Engineering major/p",
-    "review": "first time got taken down idk why — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: SOUTH KOREAN 대한민국 씨ㅣㅣㅣㅣ빠ㅏㅏㅏㄹㄹㄹㄹㄹ 가즈아!!!!!!1\n* Residence: \bSoCal\n* Income Bracket: 150k\n* Type of School: PUBLIC\n* Hooks: no hooks\n\n**Intended Major(s)**: Engineering major/poli sci minor\n\n**Academics**\n\n* GPA (UW/W): 3.94/4.0 UW (2 bs freshmen year) 4.44 W, max rigor\n* Rank (or percentile): n/a\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 13\n* Senior Year Course Load: too lazy to type this shit out\n* **Standardized Testing**\n* ACT: 35\n* AP: took 7, all 5s\n\nbruh i aint writing all those aps out\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time commitments, major achievements, etc.*\n\n1. i had a cool hobby related 2 major.......... worked with mayor n shit\n2. ASSIP @ GMU summer program -> free, 10 weeks plus we worked all throughout the next year online. -> presented at good conference\n3. National History Day\n4. UCI engineering lab -> went to a ton of conferences (No paper tho.....)\n5. Northwestern Undergraduate Humanities Journal Board Member\n6. NASA SEES -> published pretty cool\n7. SciOly/SciBowl pres -> we r good\n8. Music Volunteer organizati",
-    "specs": {
-      "testScore": "ACT ACT 35"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-04-21T05:14:42.000Z"
-  },
-  {
     "id": "bridge-v2-adm-s-ad37af16699b3758",
     "admittedUniversities": [
       "University of North Carolina at Chapel Hill",
@@ -208999,83 +206731,6 @@
     "year": 2023,
     "source": "public-archive",
     "createdAt": "2023-04-29T03:08:22.000Z"
-  },
-  {
-    "id": "bridge-v2-adm-s-f1f5cd603e2202f3",
-    "admittedUniversities": [
-      "University of Kentucky",
-      "UIUC",
-      "University of Miami",
-      "Syracuse University",
-      "Penn State University",
-      "Indiana University Bloomington"
-    ],
-    "registeredUniversity": "University of Kentucky",
-    "admittedSlugs": [
-      "uk-kentucky",
-      "uiuc",
-      "umiami",
-      "syracuse",
-      "penn-state",
-      "indiana"
-    ],
-    "registeredSlug": "uk-kentucky",
-    "admittedMajors": {
-      "University of Kentucky": "Medicine & Bio",
-      "UIUC": "Medicine & Bio",
-      "University of Miami": "Medicine & Bio",
-      "Syracuse University": "Medicine & Bio",
-      "Penn State University": "Medicine & Bio",
-      "Indiana University Bloomington": "Medicine & Bio"
-    },
-    "registeredMajor": "Medicine & Bio",
-    "waitlistedUniversities": [
-      "Wake Forest University"
-    ],
-    "waitlistedSlugs": [
-      "wake-forest"
-    ],
-    "rejectedUniversities": [
-      "Case Western Reserve University",
-      "Santa Clara University",
-      "Villanova University",
-      "Clemson University",
-      "University of Notre Dame",
-      "Boston College",
-      "Ohio State University",
-      "University of Wisconsin-Madison",
-      "New York University",
-      "Georgetown University",
-      "University of Michigan",
-      "University of Southern California",
-      "University of North Carolina at Chapel Hill"
-    ],
-    "rejectedSlugs": [
-      "case-western",
-      "santa-clara",
-      "villanova",
-      "clemson",
-      "notre-dame",
-      "boston-college",
-      "ohio-state",
-      "uw-madison",
-      "nyu",
-      "georgetown",
-      "umich",
-      "usc",
-      "unc"
-    ],
-    "reasonTags": [],
-    "quote": "High Schooler Wastes More Than 2 Grand on College Applications, Here Are The Results — Just a heads up, I had very low expectations when applying, that is why I shotgunned to 32 schools! My advice, if you have the time apply to a shit ton of schools. For me it",
-    "review": "High Schooler Wastes More Than 2 Grand on College Applications, Here Are The Results — Just a heads up, I had very low expectations when applying, that is why I shotgunned to 32 schools! My advice, if you have the time apply to a shit ton of schools. For me it helped me in the long run cause my decisions were \"weird\" in my opinion. \n\nDemographics: \n\n* Male \n* Race/Ethinicity: Pakistani (But born in the USA) \n* Residence: USA, Columbus, Ohio\n* Income Bracket: 200k a year<\n* Type of School: College Prepatory School \n* Major/Interest: Pre-med/ Biology/ Neuroscience\n\nAcademics: \n\n* GPA Unweighted: 3.31 (our school does not do weighted GPA nor has AP classes) on a 4.33 scale\n* Honors/Advanced Courses: 1 honors course (Honors Spanish), 3 Advanced Classes all my senior year (Advanced Biology, Advanced Psychology and Neuroscience, and Advanced Spanish)\n* AP Tests: none \n* College Courses: none \n* ACT/SAT: ACT is a 32 superscore (35 E, 31 M, 31 R, 29 S) and SAT 1360 (720 M and 640 EaW). Only submitted my ACT to all my schools \n\nECs (particular order I put it on CommonApp: \n\n1. Volunteer, Family Care Clinic, Shadowed doctors (examining,diagnosing, operating), documented paperwork and prescri",
-    "specs": {
-      "testScore": "SAT SAT 1360"
-    },
-    "admissionType": "EA",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-04-29T16:16:34.000Z"
   },
   {
     "id": "bridge-v2-adm-s-f76ee53cf1aeb2ae",
@@ -210111,60 +207766,6 @@
     "createdAt": "2023-07-01T22:31:40.000Z"
   },
   {
-    "id": "bridge-v2-adm-s-4b971ce768802377",
-    "admittedUniversities": [
-      "Dartmouth College",
-      "New York University",
-      "Johns Hopkins University"
-    ],
-    "registeredUniversity": "Dartmouth College",
-    "admittedSlugs": [
-      "dartmouth",
-      "nyu",
-      "jhu"
-    ],
-    "registeredSlug": "dartmouth",
-    "admittedMajors": {
-      "Dartmouth College": "Humanities & Social Sciences",
-      "New York University": "Humanities & Social Sciences",
-      "Johns Hopkins University": "Humanities & Social Sciences"
-    },
-    "registeredMajor": "Humanities & Social Sciences",
-    "waitlistedUniversities": [
-      "Brown University",
-      "University of Chicago",
-      "Northwestern University",
-      "Columbia University"
-    ],
-    "waitlistedSlugs": [
-      "brown",
-      "uchicago",
-      "northwestern",
-      "columbia"
-    ],
-    "rejectedUniversities": [
-      "Yale University",
-      "Harvard University",
-      "Princeton University",
-      "University of Pennsylvania"
-    ],
-    "rejectedSlugs": [
-      "yale",
-      "harvard",
-      "princeton",
-      "upenn"
-    ],
-    "reasonTags": [],
-    "quote": "Aloha spirit rains down on NYC — **Demographics:** Pacific Islander + Japanese + White (IOW Hawai'ian mutt). I have a micropenis.\n\n**Hooks:** URM.  FGLI.  Feeder boarding school.  Applied as ROTC.  Direct decent of royalty -- Queen Lili'uokalani -- kidding her",
-    "review": "Aloha spirit rains down on NYC — **Demographics:** Pacific Islander + Japanese + White (IOW Hawai'ian mutt). I have a micropenis.\n\n**Hooks:** URM.  FGLI.  Feeder boarding school.  Applied as ROTC.  Direct decent of royalty -- Queen Lili'uokalani -- kidding here but lk it's actually true, lol. (A very r/collegeresults factoid!)\n\n**Intended Major(s):** History\n\n**ACT/SAT/SAT II:** 1600 SAT\n\n**UW/W GPA and Rank**: 4.0 uw equivalent  (school does not rank or use 4.0 scale)\n\n**Coursework**: anti-AP school.  Everyone still takes AP exams tho so fuck those people. I submitted scores of 5/5/5/5/5/5/5/5\n\n**Awards:**\\-- 6th place in regional dance category\n\n**Extracurriculars**:\n\n\\- **Founder, Getting Lei'd**.  Founder of peer sex education initiative.  Graduated received a lei to wear around campus.  A clitoris is not a dinosaur!\n\n\\- **Founder, Bob Ross Club.**  Pretty sure nobody showed up high.\n\n\\- **Founder, Laughing Yoga Club**. We literally stood in a circle and laughed.\n\n\\- **Standup comic**.  Performed at resorts.\n\n**- Intern, State of Hawai'i**\n\n\\- **Research @ University of Hawai'i**. The oceans are dying and shit.  You are imbibing microplastics.\n\n\\-  **Fire Knife Competitor.**  F",
-    "specs": {},
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-07-01T23:44:13.000Z"
-  },
-  {
     "id": "bridge-v2-adm-s-5be5eb879e7852c6",
     "admittedUniversities": [
       "University of North Carolina at Chapel Hill",
@@ -210218,66 +207819,6 @@
     "year": 2023,
     "source": "public-archive",
     "createdAt": "2023-07-02T16:19:56.000Z"
-  },
-  {
-    "id": "bridge-v2-adm-s-8e61ac7561e3f790",
-    "admittedUniversities": [
-      "Penn State University",
-      "UC Santa Cruz",
-      "Fordham University"
-    ],
-    "registeredUniversity": "Penn State University",
-    "admittedSlugs": [
-      "penn-state",
-      "ucsc",
-      "fordham"
-    ],
-    "registeredSlug": "penn-state",
-    "admittedMajors": {
-      "Penn State University": "Computer Science",
-      "UC Santa Cruz": "Computer Science",
-      "Fordham University": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "UC San Diego",
-      "UC Riverside",
-      "George Washington University",
-      "Case Western Reserve University"
-    ],
-    "waitlistedSlugs": [
-      "ucsd",
-      "ucr",
-      "gwu",
-      "case-western"
-    ],
-    "rejectedUniversities": [
-      "University of Southern California",
-      "UCLA",
-      "Stanford University",
-      "UC Berkeley",
-      "UC Santa Barbara",
-      "UC Irvine",
-      "Tufts University"
-    ],
-    "rejectedSlugs": [
-      "usc",
-      "ucla",
-      "stanford",
-      "uc-berkeley",
-      "ucsb",
-      "uci",
-      "tufts"
-    ],
-    "reasonTags": [],
-    "quote": "Asian Playboi Carti fan who wants to major in CS Gets Fucked and Chooses CC — **Demographics**\n\nGender: Male\n\nResidence: Los Angeles\n\nIncome Bracket: $100K\n\nType of School: Large Competitive Public School (Crescenta Valley High School)\n\nHooks (Recruited Athlet",
-    "review": "Asian Playboi Carti fan who wants to major in CS Gets Fucked and Chooses CC — **Demographics**\n\nGender: Male\n\nResidence: Los Angeles\n\nIncome Bracket: $100K\n\nType of School: Large Competitive Public School (Crescenta Valley High School)\n\nHooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None\n\n**Intended Major(s):** Data Science/Computer Science/ Business Administration\n\n**Academics**\n\n* GPA (UW/W): 3.8/4.18\n* Rank (or percentile): Unknown\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 13 (3 honors, 9 APs, 1 dual enrollment)\n* Senior Year Course Load: AP Literature, AP Calculus AB, AP Macroeconomics, AP Statistics, Honors Software Development Internship, Honors Korean, dropped out of AP Physics 1 after 1 week\n\n**Standardized Testing**\n\n* SAT I: 1400 (670RW, 730M) (Did not report to USC)\n* AP/IB: APush (5), AP Euro (4), AP Bio (4), AP CSA (3), AP Lang (4)\n\n**Extracurriculars/Activities**\n\n\\#1 UCLA Python for Econ Summer Course Student\n\n\\#2 Front/back end web dev Intern Programmer\n\n\\#3 Application Development club\n\n\\#4 Clothing Reseller(900 in profit per month)\n\n\\#5 Alzheimer’s Association Event Organizer\n\n\\#6 Alzheimer’s Association Event Coordinator\n\n\\#7 Co-Author of B",
-    "specs": {},
-    "admissionType": "EA",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-07-02T22:24:31.000Z"
   },
   {
     "id": "bridge-v2-adm-s-5c8b5ef1b9af5a37",
@@ -210610,39 +208151,6 @@
     "year": 2023,
     "source": "public-archive",
     "createdAt": "2023-07-06T16:35:50.000Z"
-  },
-  {
-    "id": "bridge-v2-adm-s-e1c229eb52a0ff82",
-    "admittedUniversities": [
-      "New York University",
-      "Washington University in St. Louis",
-      "University of Missouri"
-    ],
-    "registeredUniversity": "New York University",
-    "admittedSlugs": [
-      "nyu",
-      "washu",
-      "mizzou"
-    ],
-    "registeredSlug": "nyu",
-    "admittedMajors": {
-      "New York University": "Humanities & Social Sciences",
-      "Washington University in St. Louis": "Humanities & Social Sciences",
-      "University of Missouri": "Humanities & Social Sciences"
-    },
-    "registeredMajor": "Humanities & Social Sciences",
-    "reasonTags": [],
-    "quote": "College student shares cycle from 2021 — White guy\n\nFrom Central Missouri\n\nUnremarkable public high school\n\nFamily income: ~75k total\n\nGPA: 3.7 / 4 UW (probably top 10-15%, my high school wasnt very competitive).\n\nMy gpa was lower untill senior year. I had 0 A",
-    "review": "College student shares cycle from 2021 — White guy\n\nFrom Central Missouri\n\nUnremarkable public high school\n\nFamily income: ~75k total\n\nGPA: 3.7 / 4 UW (probably top 10-15%, my high school wasnt very competitive).\n\nMy gpa was lower untill senior year. I had 0 APs/honors classes through 3 years of highschool, then took 6 AP my senior year and got all As (5s + 4s on all, ofc colleges didnt know that part) .\n\nACT: 35/36 (didnt study much at all, this was back in the day when CrackACT gave you the recent free exams) \n\nECs: \nVarsity runner on track and cross country. I was good at track, got top 3 record in school history for the 800m, and near that for the mile. \n\nWorked part time in food service and as a maintenance guy for a combined 2 years.\n\nI probably put other things down, but I cant remember anything else scholastically notable from high school. I was a *heavy* slacker till my senior year when I turned it around a bit. I brought up as much in essays, and was honest about how I am looking to grow, and not that I think Im the shit already. \n\nAcceptances: \n\nNYU\n\nWashU in Saint Louis\n\nUniversity of Missouri\n\nMissouri Science and Technology\n\nRejections:\n\nI didnt apply to very many sch",
-    "specs": {
-      "gpa": "3.7 / 4",
-      "testScore": "ACT ACT 35"
-    },
-    "admissionType": "RD",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-07-07T15:33:23.000Z"
   },
   {
     "id": "bridge-v2-adm-s-e0fdc4ccc857bf92",
@@ -212540,39 +210048,6 @@
     "createdAt": "2023-12-15T08:05:08.000Z"
   },
   {
-    "id": "bridge-v2-adm-s-f4969e19a68f4b5d",
-    "admittedUniversities": [
-      "University of Pittsburgh",
-      "University of Pennsylvania"
-    ],
-    "registeredUniversity": "University of Pittsburgh",
-    "admittedSlugs": [
-      "pitt",
-      "upenn"
-    ],
-    "registeredSlug": "pitt",
-    "admittedMajors": {
-      "University of Pittsburgh": "Natural Sciences",
-      "University of Pennsylvania": "Natural Sciences"
-    },
-    "registeredMajor": "Natural Sciences",
-    "rejectedUniversities": [
-      "New York University"
-    ],
-    "rejectedSlugs": [
-      "nyu"
-    ],
-    "reasonTags": [],
-    "quote": "low income loser finesses a W with an NYU ED acceptance + basically a full ride — imma be so for real, yo, idk how i pulled this off. \n\nDemographics\n* Gender: female \n* Race/Ethnicity: african american \n* Residence: pennsylvania \n* Hooks: first gen, low income",
-    "review": "low income loser finesses a W with an NYU ED acceptance + basically a full ride — imma be so for real, yo, idk how i pulled this off. \n\nDemographics\n* Gender: female \n* Race/Ethnicity: african american \n* Residence: pennsylvania \n* Hooks: first gen, low income.\n\nIntended Major(s): for nyu i applied for liberal studies, other colleges i applied undecided\n\nAcademics\n* GPA/Rank (or percentile): 3.9UW/4.1W\n* # of Honors/AP/IB/Dual Enrollment/etc.: all my school classes are honors, but i took 4 APS and i did 2-3 classes of dual enrollment. i submitted an AP Studio Art portfolio and got a 3…idk how i literally didn’t finish.\n* Senior Year Course Load: APUSH, AP Stats, African American Literature, etc.\n\nStandardized Testing\n* SAT/ACT: didn’t take ACT + didn’t submit SAT (it was low. as FUCK.)\n\nExtracurriculars/Activities: \n1. taking piano + guitar lessons while mentoring young musicians in songwriting\n2. NHS since 11th grade \n3. secretary of student council \n4. passion project - podcast about music and how it impacts people’s lives based on their culture, religion, etc.\n5. interact club: 20+ hrs volunteer work \n6. a program where i got to film music content, take photos at concerts, creat",
-    "specs": {},
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-12-15T09:57:57.000Z"
-  },
-  {
     "id": "bridge-v2-adm-s-340cd8824c8ecb7e",
     "admittedUniversities": [
       "UC Berkeley",
@@ -213246,88 +210721,6 @@
     "year": 2023,
     "source": "public-archive",
     "createdAt": "2023-12-20T07:06:09.000Z"
-  },
-  {
-    "id": "bridge-v2-adm-s-4af3c163e25d9fdc",
-    "admittedUniversities": [
-      "University of Ottawa",
-      "Toronto Metropolitan University",
-      "York University"
-    ],
-    "registeredUniversity": "University of Ottawa",
-    "admittedSlugs": [
-      "uottawa",
-      "tmu",
-      "york-ca"
-    ],
-    "registeredSlug": "uottawa",
-    "admittedMajors": {
-      "University of Ottawa": "Computer Science",
-      "Toronto Metropolitan University": "Computer Science",
-      "York University": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "reasonTags": [],
-    "quote": "\"\"\"toronto mans\"\"\" gets a number of first-round acceptances — here's a canadian perspective!\n\n# Demographics\n\n* Gender: Male\n* Race: White\n* Residence: Toronto, Ontario\n* Hooks: None\n\n**Intended Major(s):** Music/Psychology/Political Science (whatever takes me",
-    "review": "\"\"\"toronto mans\"\"\" gets a number of first-round acceptances — here's a canadian perspective!\n\n# Demographics\n\n* Gender: Male\n* Race: White\n* Residence: Toronto, Ontario\n* Hooks: None\n\n**Intended Major(s):** Music/Psychology/Political Science (whatever takes me tbh)\n\n# Academics\n\n* GPA: 4.0 (91% in Ontario)\n* Rank: Unknown\n* Senior Year Course Load: Mathematics of Data Management (MDM4U), English (ENG4U), Canadian and International Law (CLN4U), Computer Science (ICS4U), Music (AMU4M), Human Growth and Development Throughout the Lifespan (HHG4M; AP-level course, not writing exam)\n\ni did not write any standardised tests (thank fuck).\n\n# Extracurriculars/Activities\n\n* Squadron Commander (Warrant Officer 2nd Class), Royal Canadian Air Cadets \\[*kind of* like Canadian AFJROTC\\] (avg. 6+ hours/week including work outside of parade nights)\\*\n* Park Ranger \\[gate attendant\\], Ontario Parks (summer job 2023) (i put \"Park Ranger\" on my applications because it sounds cooler and was also the title that was listed on the online application so it technically isn't a lie 💀💀)\n* Trumpet section leader, school wind ensemble \\[top band\\] (2 years, 1 hour per week)\n* Trumpet section leader/soloist, s",
-    "specs": {
-      "gpa": "4.0"
-    },
-    "admissionType": "RD",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-12-24T23:38:47.000Z"
-  },
-  {
-    "id": "bridge-v2-adm-s-504a57fb6ca3c2ae",
-    "admittedUniversities": [
-      "UT Austin",
-      "Ohio State University",
-      "Purdue University",
-      "Fordham University",
-      "Rice University",
-      "Tulane University",
-      "University of Pennsylvania"
-    ],
-    "registeredUniversity": "UT Austin",
-    "admittedSlugs": [
-      "ut-austin",
-      "ohio-state",
-      "purdue",
-      "fordham",
-      "rice",
-      "tulane",
-      "upenn"
-    ],
-    "registeredSlug": "ut-austin",
-    "admittedMajors": {
-      "UT Austin": "Medicine & Bio",
-      "Ohio State University": "Medicine & Bio",
-      "Purdue University": "Medicine & Bio",
-      "Fordham University": "Medicine & Bio",
-      "Rice University": "Medicine & Bio",
-      "Tulane University": "Medicine & Bio",
-      "University of Pennsylvania": "Medicine & Bio"
-    },
-    "registeredMajor": "Medicine & Bio",
-    "rejectedUniversities": [
-      "Texas A&M University",
-      "Vanderbilt University"
-    ],
-    "rejectedSlugs": [
-      "texas-am",
-      "vanderbilt"
-    ],
-    "reasonTags": [],
-    "quote": "Braindead Latino applies for Neuroscience and gets into decent schools (Not clickbait) — **Demographics**\r  \n\r  \nGender: Male\r  \n\r  \nRace/Ethnicity: White/Latino\r  \n\r  \nResidence: Texas\n\nIncome: >$200k\r  \n\r  \nIntended Major(s): Neuroscience\r  \n\r  \n**Academics*",
-    "review": "Braindead Latino applies for Neuroscience and gets into decent schools (Not clickbait) — **Demographics**\r  \n\r  \nGender: Male\r  \n\r  \nRace/Ethnicity: White/Latino\r  \n\r  \nResidence: Texas\n\nIncome: >$200k\r  \n\r  \nIntended Major(s): Neuroscience\r  \n\r  \n**Academics**\r  \n\r  \nGPA/Rank (or percentile): 3.7 UW / 3.95 W / 21% (Magnet school is crazy lol)\r  \n\r  \n\\# of Honors/AP/IB/Dual Enrollment/etc.: Completed 1 Honors, 5 APs\r  \n\r  \nSenior Year Course Load: DC English, Choir, AP Calc AB, AP Macro, AP Gov, AP Bio, Baseball\r  \n\r  \n**Standardized Testing**\r  \n\r\r  \n\rSAT/ACT: 1360, 1320, 1240 (Accidentally submitted all of them fuck you CollegeBoard)\r  \n\r\r\r  \nAP/IB: 4 on AP Spanish, 5 on AP World History, 4 on AP Physics 1, 2 on APUSH, 4 on AP Psych\r  \n\r\r  \n\r**Extracurriculars/Activities:**\n\n***Varsity Choir Co-President***\n\n\\- Choir member for 7 years (4 in HS), 3x Districts, 2x Region, 1x Pre-Area\n\n\r***Varsity Cross Country***\n\n\\- Varsity for 4 years (lowkey ass lol)\n\n***Teacher Appreciation Club***\n\n\\- Promoted to Activities Director, organized all activities in the club\n\n***Amateur Mayan Archaeology***\n\n\\- Explored numerous Mayan ruins in the Yucatan peninsula of Mexico\n\n\\- 10th-12th Grade\n\n*",
-    "specs": {},
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-12-28T07:36:30.000Z"
   },
   {
     "id": "bridge-v2-adm-s-42ff6b691686c176",
@@ -215653,35 +213046,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-02-01T08:40:41.000Z"
-  },
-  {
-    "id": "bridge-v2-adm-s-c57566b9a2127fc4",
-    "admittedUniversities": [
-      "Penn State University",
-      "Northeastern University"
-    ],
-    "registeredUniversity": "Penn State University",
-    "admittedSlugs": [
-      "penn-state",
-      "northeastern"
-    ],
-    "registeredSlug": "penn-state",
-    "admittedMajors": {
-      "Penn State University": "Engineering",
-      "Northeastern University": "Engineering"
-    },
-    "registeredMajor": "Engineering",
-    "reasonTags": [],
-    "quote": "Indian dude with shit grades — Demographics: Indian male, Extremely competitive public high school \n\nIntended Major(s): Economics\n\n\rSAT: 1490 (790M/700RW)\n\n\rUW/W GPA: Not GPA but, 90% in 10th, 75% in 11th, 93% predicted for 12th\n\n\rCoursework: School doesn't of",
-    "review": "Indian dude with shit grades — Demographics: Indian male, Extremely competitive public high school \n\nIntended Major(s): Economics\n\n\rSAT: 1490 (790M/700RW)\n\n\rUW/W GPA: Not GPA but, 90% in 10th, 75% in 11th, 93% predicted for 12th\n\n\rCoursework: School doesn't offer APs but I wrote AP microeconomics and got a 5\n\n\rAwards: 3rd place International Commerce Olympiad, 1st place science Olympiad - all first level, qualified for second but couldn't attend.\n\n\rExtracurriculars:\n\n* \rDrummer, Trinity College London, NPS HSR  \nPlaying rock classics for 8+ years. Got distinction in Classical+Jazz Exam Grade 3. Will appear for Grade 7. Part of school band, have won many fests.\n* Event Head and Organizer, INCEPTRA - Inter-School Event at NPS HSR\r  \n\rPitched/organized a stock+scam analysis event for 300+ people. Created custom Visual Basic script to track performance. Trained volunteers on markets.\n* \rOrigami Creator, Teacher and 3D Model Renderer, Personal Origami+Blender Gallery Link: https://www.flickr.com/photos/192865100@N03/albums  \nCreate custom Origami designs. Curated lessons for 150 students across multiple underfunded schools. Took a 3D Blender modeling course.\n* Interact Fellow, Rotary Cl",
-    "specs": {
-      "testScore": "SAT SAT 1490"
-    },
-    "admissionType": "ED2",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-02-01T11:21:02.000Z"
   },
   {
     "id": "bridge-v2-adm-s-1446885ac748d92d",
@@ -225361,57 +222725,6 @@
     "createdAt": "2024-04-25T20:26:19.000Z"
   },
   {
-    "id": "bridge-v2-adm-s-36d025e56482321c",
-    "admittedUniversities": [
-      "UC Berkeley",
-      "UC Davis",
-      "UC San Diego",
-      "Stanford University",
-      "University of Southern California",
-      "Yale University",
-      "Princeton University",
-      "Harvard University",
-      "UCLA",
-      "University of Pennsylvania"
-    ],
-    "registeredUniversity": "UC Berkeley",
-    "admittedSlugs": [
-      "uc-berkeley",
-      "uc-davis",
-      "ucsd",
-      "stanford",
-      "usc",
-      "yale",
-      "princeton",
-      "harvard",
-      "ucla",
-      "upenn"
-    ],
-    "registeredSlug": "uc-berkeley",
-    "admittedMajors": {
-      "UC Berkeley": "Law & Policy",
-      "UC Davis": "Law & Policy",
-      "UC San Diego": "Law & Policy",
-      "Stanford University": "Law & Policy",
-      "University of Southern California": "Law & Policy",
-      "Yale University": "Law & Policy",
-      "Princeton University": "Law & Policy",
-      "Harvard University": "Law & Policy",
-      "UCLA": "Law & Policy",
-      "University of Pennsylvania": "Law & Policy"
-    },
-    "registeredMajor": "Law & Policy",
-    "reasonTags": [],
-    "quote": "black polisci transfer fakes it til she makes it! — **Demographics**  \n• Gender: fem/nonbinary/who gives a shit\n\n• Race/Ethnicity: black\n\n• Residence: bay area\n\n• Income: middle/upper class\n\n• Hooks: good community college, URM (queer asf, black, religious min",
-    "review": "black polisci transfer fakes it til she makes it! — **Demographics**  \n• Gender: fem/nonbinary/who gives a shit\n\n• Race/Ethnicity: black\n\n• Residence: bay area\n\n• Income: middle/upper class\n\n• Hooks: good community college, URM (queer asf, black, religious minority), immigrant dad, neurodivergent, I’M BASICALLY CHECKING ALL THE BOXES LOL  \n**Type of School**: 2nd year at community college. Did 1 year at a CSU  \n**Intended Major**: political science  \n**Academics**  \n• total college GPA (UW/W): 3.89/4.0 (currently suffering transferitis & it'll prolly go down)\n\n• Standardized Testing: Test optional bc covid 😍\n\n• high school AP courses: doesn’t matter cuz i was in community college\n\n• Rank (or percentile): N/A  \n\n**Extracurriculars/Activities** (only putting recent stuff, not high school)  \n• student government\n\n• Founding member of politics club\n\n• former speech & debate captain, state champion, and current coach at 2 different high schools\n\n• published book\n\n• social media intern for a nonprofit\n\n• student office asssistant job\n\n• international student english tutor\n\n• kpop club founding member lol\n\n• studied abroad to learn french  \n**Awards/Honors**: speech & debate state champi",
-    "specs": {},
-    "admissionType": "RD",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-04-25T22:34:25.000Z"
-  },
-  {
     "id": "bridge-v2-adm-s-46d88d810528d1c4",
     "admittedUniversities": [
       "UMass Amherst",
@@ -233503,58 +230816,6 @@
     "createdAt": "2025-03-20T20:06:09.000Z"
   },
   {
-    "id": "bridge-v2-adm-s-6dc11d115a78dffe",
-    "admittedUniversities": [
-      "UIUC",
-      "UC Santa Cruz"
-    ],
-    "registeredUniversity": "UIUC",
-    "admittedSlugs": [
-      "uiuc",
-      "ucsc"
-    ],
-    "registeredSlug": "uiuc",
-    "admittedMajors": {
-      "UIUC": "Natural Sciences",
-      "UC Santa Cruz": "Natural Sciences"
-    },
-    "registeredMajor": "Natural Sciences",
-    "waitlistedUniversities": [
-      "UC Santa Barbara",
-      "UC San Diego",
-      "UC Davis"
-    ],
-    "waitlistedSlugs": [
-      "ucsb",
-      "ucsd",
-      "uc-davis"
-    ],
-    "rejectedUniversities": [
-      "UCLA",
-      "UC Irvine",
-      "UC Berkeley",
-      "Northeastern University"
-    ],
-    "rejectedSlugs": [
-      "ucla",
-      "uci",
-      "uc-berkeley",
-      "northeastern"
-    ],
-    "reasonTags": [],
-    "quote": "no idea where i went wrong — Demographics:\n\nGender: male\nResidence: CA resident\nSchool: public hs\nHooks: low income (-1500 sai)\n\nGPA: 3.84/4.21 UW/W. UC: 3.8UW/4.1W/4.4W uncapped\nextenuating circumstances that hurt my gpa only during 1 year (4.0 for the others",
-    "review": "no idea where i went wrong — Demographics:\n\nGender: male\nResidence: CA resident\nSchool: public hs\nHooks: low income (-1500 sai)\n\nGPA: 3.84/4.21 UW/W. UC: 3.8UW/4.1W/4.4W uncapped\nextenuating circumstances that hurt my gpa only during 1 year (4.0 for the others) basically had to talk a family member out of depression/suicide for the entire year. in hindsight i could have elaborated on this in my essays but i didnt bc it seemed like a trauma dump so i kept it pretty barebones\n\nintended major: cog sci/art for mega reaches\n\nACT: 33\n\n10 APs with almost maximum course rigor\n\nECs:\n\n1) research at a t5 university related to my major for 3 years \n2) visual arts commissions\n3) intern at food bank; got them a 90k grant\n4) sport\n5) taught art at t5 uni\n6) social media marketing lead \n7) work experience \n8) graphic designer\n9) math tutor\n10) content creator for a popular video game\n11) ap class ta, more art stuff, clubs\n\nAwards:\nrandom art competitions i dont wanna dox myself\n\nEssays: 8/10-9/10 not horrible.\n\n*LORs: 9/10 explains my Bs junior year hopefully\n\nSchools:\nrejections: \n-  t5 uni i taught and researched at (ed)\n- ucla, uc irvine, uc berkeley (portal astrology)\n- northeastern (defer ->",
-    "specs": {
-      "gpa": "3.84/4.",
-      "testScore": "ACT ACT 33"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-22T03:24:44.000Z"
-  },
-  {
     "id": "bridge-v2-adm-s-460b53ef723829d9",
     "admittedUniversities": [
       "UCLA",
@@ -234697,52 +231958,6 @@
     "createdAt": "2025-03-26T02:49:47.000Z"
   },
   {
-    "id": "bridge-v2-adm-s-6b9df824ca3ef5d4",
-    "admittedUniversities": [
-      "Boston College",
-      "Northeastern University",
-      "Middlebury College"
-    ],
-    "registeredUniversity": "Boston College",
-    "admittedSlugs": [
-      "boston-college",
-      "northeastern",
-      "middlebury"
-    ],
-    "registeredSlug": "boston-college",
-    "admittedMajors": {
-      "Boston College": "General Studies",
-      "Northeastern University": "General Studies",
-      "Middlebury College": "General Studies"
-    },
-    "registeredMajor": "General Studies",
-    "waitlistedUniversities": [
-      "Boston University",
-      "UMass Amherst"
-    ],
-    "waitlistedSlugs": [
-      "bu",
-      "umass-amherst"
-    ],
-    "rejectedUniversities": [
-      "Carnegie Mellon University"
-    ],
-    "rejectedSlugs": [
-      "cmu"
-    ],
-    "reasonTags": [],
-    "quote": "I can’t do this anymore — To all those who laugh and joke about the seriousness and concern I’m about to express, You are warranted in doing so. That said, this is not a joke, not a shit post, and not a manifesto. \n\nEight years. That’s how long I have spent re",
-    "review": "I can’t do this anymore — To all those who laugh and joke about the seriousness and concern I’m about to express, You are warranted in doing so. That said, this is not a joke, not a shit post, and not a manifesto. \n\nEight years. That’s how long I have spent revamping my life: studying, working, doing everything I can to create the picturesque definition of an Ivy League applicant. I lost friends, made enemies, skipped parties and lost a large portion of my social life as a sacrifice. I went into this process with the hopes of coming out on top. I’m a competitor, I hate to lose, and even more so, I hate to see others win. Call it selfish, call it conceited, egotistical, childish, or whatever. This innate drive to beat others and be the sole, triumphant winner is the essence of my character. I have pushed though obstacles, intentional, domestic, and internal. I have grown. And in doing so, I now come to reason it was all for nothing. \n\nIvy day, the peak image of college success. Of college readiness, academic prestige, and domestic reverence. In writing this, as a student, brother, and son, I’ve come to reason, I’ve failed at all three. I don’t believe , that in these 48 hours, I wil",
-    "specs": {
-      "gpa": "4.45"
-    },
-    "admissionType": "RD",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-26T03:13:37.000Z"
-  },
-  {
     "id": "bridge-v2-adm-s-495b4d46c6a9c66b",
     "admittedUniversities": [
       "New York University",
@@ -235654,65 +232869,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-03-27T23:22:06.000Z"
-  },
-  {
-    "id": "bridge-v2-adm-s-0c7010577eb81f3b",
-    "admittedUniversities": [
-      "Northeastern University",
-      "UC San Diego"
-    ],
-    "registeredUniversity": "Northeastern University",
-    "admittedSlugs": [
-      "northeastern",
-      "ucsd"
-    ],
-    "registeredSlug": "northeastern",
-    "admittedMajors": {
-      "Northeastern University": "Medicine & Bio",
-      "UC San Diego": "Medicine & Bio"
-    },
-    "registeredMajor": "Medicine & Bio",
-    "waitlistedUniversities": [
-      "Washington University in St. Louis",
-      "UCLA",
-      "Emory University",
-      "Cornell University",
-      "University of Michigan"
-    ],
-    "waitlistedSlugs": [
-      "washu",
-      "ucla",
-      "emory",
-      "cornell",
-      "umich"
-    ],
-    "rejectedUniversities": [
-      "Columbia University",
-      "Northwestern University",
-      "Case Western Reserve University",
-      "Vanderbilt University",
-      "University of Southern California",
-      "UC Berkeley"
-    ],
-    "rejectedSlugs": [
-      "columbia",
-      "northwestern",
-      "case-western",
-      "vanderbilt",
-      "usc",
-      "uc-berkeley"
-    ],
-    "reasonTags": [],
-    "quote": "Legacy and Asian Researcher gets fucked by t20s and IVYS — **Demographics**\n\n* Gender: M\n* Race/Ethnicity: Asian\n* Residence: New England Area\n* Income Bracket: 200k+\n* Type of School: Competitive public\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, ",
-    "review": "Legacy and Asian Researcher gets fucked by t20s and IVYS — **Demographics**\n\n* Gender: M\n* Race/Ethnicity: Asian\n* Residence: New England Area\n* Income Bracket: 200k+\n* Type of School: Competitive public\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): Legacy at Columbia\n\n**Intended Major(s)**: molecular/cellular bio\n\n**Academics**\n\n* GPA (UW/W): 3.9/4.7\n* Rank (or percentile): N/A but >10%\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 14 APS, rest honors\n* Senior Year Course Load: AP chem, AP micro, AP macro, AP art history, AP calc BC, AP Lit\n\n**Standardized Testing**\n\nSat: 1520\n\n5 on AP Psych, Comp Gov, US Gov, AP Precalc\n\n4 on AP Bio, AP CSP, AP Lang, APUSH\n\n**Extracurriculars/Activities**\n\n*List all extracurricular involvements, including leadership roles, time commitments, major achievements, etc*\n\n1. Pulmonary Fibrosis research intern - Columbia (11)\n\n\\- collaborated with 2 PHDs on novel fibrosis treatment. In charge of measuring oxygen saturation data from mice using S collar. Analyzed in database. Presented project to the lab.\n\n2. Gastric Cancer research intern - Columbia (11-12)\n\n\\- After my presentation, invited by PI to pursue individual experiment. I",
-    "specs": {
-      "testScore": "SAT SAT 1520"
-    },
-    "admissionType": "ED2",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-27T23:26:40.000Z"
   },
   {
     "id": "bridge-v2-adm-s-cf379a8ee5bb2cef",
@@ -237443,94 +234599,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-03-28T12:25:39.000Z"
-  },
-  {
-    "id": "bridge-v2-adm-s-385a677c030011c7",
-    "admittedUniversities": [
-      "University of Michigan",
-      "University of Virginia",
-      "University of Maryland, College Park",
-      "UIUC",
-      "Case Western Reserve University"
-    ],
-    "registeredUniversity": "University of Michigan",
-    "admittedSlugs": [
-      "umich",
-      "uva",
-      "umd",
-      "uiuc",
-      "case-western"
-    ],
-    "registeredSlug": "umich",
-    "admittedMajors": {
-      "University of Michigan": "Computer Science",
-      "University of Virginia": "Computer Science",
-      "University of Maryland, College Park": "Computer Science",
-      "UIUC": "Computer Science",
-      "Case Western Reserve University": "Computer Science"
-    },
-    "registeredMajor": "Computer Science",
-    "waitlistedUniversities": [
-      "University of North Carolina at Chapel Hill",
-      "Ohio State University",
-      "Carnegie Mellon University",
-      "UC San Diego",
-      "UCLA",
-      "University of Pennsylvania"
-    ],
-    "waitlistedSlugs": [
-      "unc",
-      "ohio-state",
-      "cmu",
-      "ucsd",
-      "ucla",
-      "upenn"
-    ],
-    "rejectedUniversities": [
-      "Rutgers University-New Brunswick",
-      "Columbia University",
-      "MIT",
-      "Dartmouth College",
-      "Princeton University",
-      "Cornell University",
-      "University of Wisconsin-Madison",
-      "Georgia Tech",
-      "Washington University in St. Louis",
-      "New York University",
-      "Brown University",
-      "Yale University",
-      "Northwestern University",
-      "Vanderbilt University",
-      "UC Berkeley"
-    ],
-    "rejectedSlugs": [
-      "rutgers",
-      "columbia",
-      "mit",
-      "dartmouth",
-      "princeton",
-      "cornell",
-      "uw-madison",
-      "gatech",
-      "washu",
-      "nyu",
-      "brown",
-      "yale",
-      "northwestern",
-      "vanderbilt",
-      "uc-berkeley"
-    ],
-    "reasonTags": [],
-    "quote": "Asian Male conquers EA but demolished RD — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: South Asian\n* Residence: NJ/USA\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None\n\n**Intended Major(s)**: CS everywhere unless noted\n\n**Acad",
-    "review": "Asian Male conquers EA but demolished RD — **Demographics**\n\n* Gender: Male\n* Race/Ethnicity: South Asian\n* Residence: NJ/USA\n* Hooks (Recruited Athlete, URM, First-Gen, Geographic, Legacy, etc.): None\n\n**Intended Major(s)**: CS everywhere unless noted\n\n**Academics**\n\n* GPA: 3.78 UW / 5.11 W. UC GPA: 3.93 UW/ 4.56 W\n* \\# of Honors/AP/IB/Dual Enrollment/etc.: 14 APS\n* Senior Year Course Load: Multivariable Calculus, AP Physics EM, AP Psych, AP Gov, Ap Lit\n\n**Standardized Testing**\n\n* SAT: Superscore: 1570 (780 M 790 Reading) Regular: 1540\n\n**Extracurriculars/Activities:**\n\n* Bunch of research shit did a project soph year and junior year independently with machine learning in medicine.\n* Research Intern @ Rutgers in machine learning\n* High state position for some club\n* Intern @ U.S Senator's office\n* School research club founder, TSA president, president of some other clubs\n* Leadership team for district hackathon\n* Position @ political nonprofit\n* Intern/Mentee @ AT&T (thru school)\n* Columbia SHP\n\n**Awards/Honors:**\n\n* Award for my research from American Psychological Association\n* Presented at national research conference\n* 1st place at tri-state science fair in category of cs\n* N",
-    "specs": {
-      "gpa": "3.78"
-    },
-    "admissionType": "ED",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-28T13:00:18.000Z"
   },
   {
     "id": "bridge-v2-adm-s-33184f1d0f429c86",
@@ -240043,68 +237111,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-03-29T05:51:20.000Z"
-  },
-  {
-    "id": "bridge-v2-adm-s-acb28aa0278a5c58",
-    "admittedUniversities": [
-      "University of Southern California",
-      "UC Irvine",
-      "UC Davis"
-    ],
-    "registeredUniversity": "University of Southern California",
-    "admittedSlugs": [
-      "usc",
-      "uci",
-      "uc-davis"
-    ],
-    "registeredSlug": "usc",
-    "admittedMajors": {
-      "University of Southern California": "Medicine & Bio",
-      "UC Irvine": "Medicine & Bio",
-      "UC Davis": "Medicine & Bio"
-    },
-    "registeredMajor": "Medicine & Bio",
-    "waitlistedUniversities": [
-      "UCLA",
-      "Bowdoin College",
-      "University of Notre Dame",
-      "UC San Diego"
-    ],
-    "waitlistedSlugs": [
-      "ucla",
-      "bowdoin",
-      "notre-dame",
-      "ucsd"
-    ],
-    "rejectedUniversities": [
-      "Columbia University",
-      "Cornell University",
-      "Brown University",
-      "Dartmouth College",
-      "University of Pennsylvania",
-      "Emory University",
-      "UC Berkeley"
-    ],
-    "rejectedSlugs": [
-      "columbia",
-      "cornell",
-      "brown",
-      "dartmouth",
-      "upenn",
-      "emory",
-      "uc-berkeley"
-    ],
-    "reasonTags": [],
-    "quote": "TASS scholar gets rejected/waitlisted everywhere — i hate my life. i actually do. ive done everything and anything i could possibly have done the past few years just for me to get fucking rejected and waitlisted everywhere.\n\nHere are my stats:\ndemographic: int",
-    "review": "TASS scholar gets rejected/waitlisted everywhere — i hate my life. i actually do. ive done everything and anything i could possibly have done the past few years just for me to get fucking rejected and waitlisted everywhere.\n\nHere are my stats:\ndemographic: international\nSchool: HYPER competitive private school \nSAT: 1550 \nGPA: 97.1/100% UW\nAPs: 9 APs, mostly 5s, lowest score was a 4\nMajor: sociology\n\nECS)\n1. TASS (telluride association summer seminars) at Cornell University \n—> <3% acceptance rate (1 of 12 globally)\n\n2. DEIB Club President, Founder \n—> collaborated w Cornell's Anti-Imperialist Club\n—> is integrated into the school's administrative system \n—> held two global conventions congregating student leaders and university professors from NYC, New Mexico, Pakistan, Russia, China, Korea, etc... \n—> co-wrote school's official DEIB statement\n\n3. Publication Editor-in-Chief \n—> Managed all editorial aspects, printing 70+ copies of annual issues and coordinating weekly journalism workshops to mentor & inspire reporters\n\n4. Chair of this huge non-profit event (not going to mention the institution because people are gonna recognise me) that raised $10,000+ USD for cancer research an",
-    "specs": {
-      "testScore": "SAT SAT 1550"
-    },
-    "admissionType": "RD",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-29T06:16:07.000Z"
   },
   {
     "id": "bridge-v2-adm-s-344b5adaaaca4330",
@@ -247491,33 +244497,6 @@
     "createdAt": "2022-04-07T22:22:37.000Z"
   },
   {
-    "id": "bridge-g21-adm-s-f5bc9715ca608c50",
-    "admittedUniversities": [
-      "Brown University",
-      "University of Pennsylvania"
-    ],
-    "registeredUniversity": "Brown University",
-    "admittedSlugs": [
-      "brown",
-      "upenn"
-    ],
-    "registeredSlug": "brown",
-    "admittedMajors": {
-      "Brown University": "General Studies",
-      "University of Pennsylvania": "General Studies"
-    },
-    "registeredMajor": "General Studies",
-    "reasonTags": [],
-    "quote": "ROOMATE APPRECIATION POST I LOVE YOU SO MUCH IM SO PROUD ❤️ — my roomate just got into brown and penn and jonny hopkins and literally every T20 as an int. and i’m so proud 🥲. NO REJECTIONS 😭😭 (only acceptances and waitlist with 30 smth idk applications). th",
-    "review": "ROOMATE APPRECIATION POST I LOVE YOU SO MUCH IM SO PROUD ❤️ — my roomate just got into brown and penn and jonny hopkins and literally every T20 as an int. and i’m so proud 🥲. NO REJECTIONS 😭😭 (only acceptances and waitlist with 30 smth idk applications). this woman be studying while i’m napping snoring in the background and absolutely slaying the fuck out of her academic, social and discord kitte",
-    "specs": {},
-    "admissionType": "RD",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-04-02T04:55:18.000Z"
-  },
-  {
     "id": "bridge-g21-adm-s-ad6bc63b481f4692",
     "admittedUniversities": [
       "UCLA",
@@ -254390,33 +251369,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-06-05T00:08:38.000Z"
-  },
-  {
-    "id": "bridge-g20-adm-s-af93e20b65bb9289",
-    "admittedUniversities": [
-      "University of North Carolina at Chapel Hill",
-      "UC Irvine"
-    ],
-    "registeredUniversity": "University of North Carolina at Chapel Hill",
-    "admittedSlugs": [
-      "unc",
-      "uci"
-    ],
-    "registeredSlug": "unc",
-    "admittedMajors": {
-      "University of North Carolina at Chapel Hill": "Business & Economics",
-      "UC Irvine": "Business & Economics"
-    },
-    "registeredMajor": "Business & Economics",
-    "reasonTags": [],
-    "quote": "UCI vs UNC Pre-Med Need Some Advice :) — Hi, I was accepted to UNC from UCI, and now I'm not sure if I should go. I'm not really happy here, and the social life is shit, but I have a research position I'm gonna start this fall if I stay, I tutor at a middle sc",
-    "review": "UCI vs UNC Pre-Med Need Some Advice :) — Hi, I was accepted to UNC from UCI, and now I'm not sure if I should go. I'm not really happy here, and the social life is shit, but I have a research position I'm gonna start this fall if I stay, I tutor at a middle school, (Might be a learning assistant too), my family lives here, and I'd be a Biochem major. At UNC, I'd have to restart",
-    "specs": {},
-    "admissionType": "Transfer",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-06-05T01:55:23.000Z"
   },
   {
     "id": "bridge-g20-adm-s-e5fd31d74d015b7f",
@@ -264605,33 +261557,6 @@
     "createdAt": "2025-05-02T06:41:32.000Z"
   },
   {
-    "id": "bridge-g15-adm-s-872ac1fea37cdad9",
-    "admittedUniversities": [
-      "Purdue University",
-      "UC Santa Cruz"
-    ],
-    "registeredUniversity": "Purdue University",
-    "admittedSlugs": [
-      "purdue",
-      "ucsc"
-    ],
-    "registeredSlug": "purdue",
-    "admittedMajors": {
-      "Purdue University": "Computer Science & AI",
-      "UC Santa Cruz": "Computer Science & AI"
-    },
-    "registeredMajor": "Computer Science & AI",
-    "reasonTags": [],
-    "quote": "hype up purdue. my hg just got into purdue off the waitlist for ai. she got into ucsc for computer science. she fucking loves california but ranking wise purdue is so much better. and the course offered at purdue would be better for her aswell. now ive never b",
-    "review": "hype up purdue. my hg just got into purdue off the waitlist for ai. she got into ucsc for computer science. she fucking loves california but ranking wise purdue is so much better. and the course offered at purdue would be better for her aswell. now ive never been to indiana so i don't know what you guys have going on there. so can anyone in purdue/indiana hype it up so she feels better about choosing it. (internship opportunities/party scene/student population wise)",
-    "specs": {},
-    "admissionType": "Regular / ED·EA",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-05-02T15:27:15.000Z"
-  },
-  {
     "id": "bridge-g15-adm-s-fb3612ff4a11a93d",
     "admittedUniversities": [
       "Vanderbilt University",
@@ -268317,33 +265242,6 @@
     "createdAt": "2023-06-02T00:45:25.000Z"
   },
   {
-    "id": "bridge-g15-adm-s-b521e89d69f17f80",
-    "admittedUniversities": [
-      "UCLA",
-      "UC Berkeley"
-    ],
-    "registeredUniversity": "UCLA",
-    "admittedSlugs": [
-      "ucla",
-      "uc-berkeley"
-    ],
-    "registeredSlug": "ucla",
-    "admittedMajors": {
-      "UCLA": "History / Humanities",
-      "UC Berkeley": "History / Humanities"
-    },
-    "registeredMajor": "History / Humanities",
-    "reasonTags": [],
-    "quote": "I hate this feeling. I got into UCLA and Berkeley for sociology. While I got into Davis w/regents for design. I have no idea where to commit to and it’s actually giving me so much stress. I visited all the campuses but they all felt the same to me. Nothing rea",
-    "review": "I hate this feeling. I got into UCLA and Berkeley for sociology. While I got into Davis w/regents for design. I have no idea where to commit to and it’s actually giving me so much stress. I visited all the campuses but they all felt the same to me. Nothing really stood out for some reason. When I went to Davis welcome day it was straight up shit. I did not enjoy the campus. Berkeley and UCLA were whatever but it was really nice. I’m terrified of doing quarter system because I been doing the semester system my whole",
-    "specs": {},
-    "admissionType": "Transfer",
-    "verified": false,
-    "year": 2022,
-    "source": "public-archive",
-    "createdAt": "2022-05-23T06:37:52.000Z"
-  },
-  {
     "id": "bridge-g15-adm-s-e7840fff450c8782",
     "admittedUniversities": [
       "UC San Diego",
@@ -271420,33 +268318,6 @@
     "createdAt": "2022-06-11T18:49:10.000Z"
   },
   {
-    "id": "bridge-g14-adm-s-0ba2382235ed5c0f",
-    "admittedUniversities": [
-      "University of Southern California",
-      "UC Irvine"
-    ],
-    "registeredUniversity": "University of Southern California",
-    "admittedSlugs": [
-      "usc",
-      "uci"
-    ],
-    "registeredSlug": "usc",
-    "admittedMajors": {
-      "University of Southern California": "General / Undecided",
-      "UC Irvine": "General / Undecided"
-    },
-    "registeredMajor": "General / Undecided",
-    "reasonTags": [],
-    "quote": "USC SUCCESSFUL APPEAL. Just got an email saying that I got into USC for the spring. The same day I got my lease offer from UCI. I had a feeling I was going to get a decision from USC or UCLA and it happened. Glad I didn’t sign that shit LETS GOOOOOO",
-    "review": "USC SUCCESSFUL APPEAL. Just got an email saying that I got into USC for the spring. The same day I got my lease offer from UCI. I had a feeling I was going to get a decision from USC or UCLA and it happened. Glad I didn’t sign that shit LETS GOOOOOO",
-    "specs": {},
-    "admissionType": "Transfer",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-07-11T00:40:53.000Z"
-  },
-  {
     "id": "bridge-g14-adm-s-9550fc7554a5c211",
     "admittedUniversities": [
       "UC Berkeley",
@@ -273765,33 +270636,6 @@
     "year": 2023,
     "source": "public-archive",
     "createdAt": "2023-08-31T23:13:38.000Z"
-  },
-  {
-    "id": "bridge-g12-adm-s-0bb45c590c21c21e",
-    "admittedUniversities": [
-      "Columbia University",
-      "Amherst College"
-    ],
-    "registeredUniversity": "Columbia University",
-    "admittedSlugs": [
-      "columbia",
-      "amherst"
-    ],
-    "registeredSlug": "columbia",
-    "admittedMajors": {
-      "Columbia University": "Engineering",
-      "Amherst College": "Engineering"
-    },
-    "registeredMajor": "Engineering",
-    "reasonTags": [],
-    "quote": "I wrote a risky, soul-baring essay and was accepted to Columbia University & Amherst College. I used to work at a brothel in Nevada, I've done porn, and I realized that I couldn't be honest about what I wanted in life without talking about those things. So, I ",
-    "review": "I wrote a risky, soul-baring essay and was accepted to Columbia University & Amherst College. I used to work at a brothel in Nevada, I've done porn, and I realized that I couldn't be honest about what I wanted in life without talking about those things. So, I decided to be honest. In my most risky essay, I wrote about what I learned working at the brothel (I pasted the essay below). In the other essays, I wrote about how my relationship with my sexuality came to be, my experiences with love, my family, my father in",
-    "specs": {},
-    "admissionType": "Transfer",
-    "verified": false,
-    "year": 2023,
-    "source": "public-archive",
-    "createdAt": "2023-09-04T18:59:03.000Z"
   },
   {
     "id": "bridge-g12-adm-s-97dcef18919d56ac",
@@ -279537,36 +276381,6 @@
     "createdAt": "2026-05-14T18:21:33.000Z"
   },
   {
-    "id": "bridge-g8-adm-s-fd13c5b199771703",
-    "admittedUniversities": [
-      "University College London",
-      "University of Oxford",
-      "Imperial College London"
-    ],
-    "registeredUniversity": "University College London",
-    "admittedSlugs": [
-      "ucl",
-      "oxford",
-      "imperial"
-    ],
-    "registeredSlug": "ucl",
-    "admittedMajors": {
-      "University College London": "General / Undecided",
-      "University of Oxford": "General / Undecided",
-      "Imperial College London": "General / Undecided"
-    },
-    "registeredMajor": "General / Undecided",
-    "reasonTags": [],
-    "quote": "Reapplying to Oxford . Long story short, I think I fucked up my Oxford interviews and am getting rejected I've received an offer from UCL and i am waiting for Oxford and imperial - however, I really want to go to Oxford. When do I have to decide if I want to t",
-    "review": "Reapplying to Oxford . Long story short, I think I fucked up my Oxford interviews and am getting rejected I've received an offer from UCL and i am waiting for Oxford and imperial - however, I really want to go to Oxford. When do I have to decide if I want to take a gap year / study somewhere else? Does this mean I'll not be able to get my deposit back if I change my decision (if I decide to firm a uni)",
-    "specs": {},
-    "admissionType": "UCAS",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-12-19T17:43:57.000Z"
-  },
-  {
     "id": "bridge-g8-adm-s-4959f744d7e6b80b",
     "admittedUniversities": [
       "University College London",
@@ -279841,33 +276655,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-06-15T16:12:29.000Z"
-  },
-  {
-    "id": "bridge-g8-adm-s-2eac5cd17bff648a",
-    "admittedUniversities": [
-      "University of Bristol",
-      "King's College London"
-    ],
-    "registeredUniversity": "University of Bristol",
-    "admittedSlugs": [
-      "bristol",
-      "kcl"
-    ],
-    "registeredSlug": "bristol",
-    "admittedMajors": {
-      "University of Bristol": "Engineering",
-      "King's College London": "Engineering"
-    },
-    "registeredMajor": "Engineering",
-    "reasonTags": [],
-    "quote": "Regretting Uni choice . I think I really fucked up, I got into Bristol and KCL for engineering and ended up going to KCL. Honestly, I’m really enjoying the course, I’ve made good friends and the content is quite interesting, but the more I read up on it online",
-    "review": "Regretting Uni choice . I think I really fucked up, I got into Bristol and KCL for engineering and ended up going to KCL. Honestly, I’m really enjoying the course, I’ve made good friends and the content is quite interesting, but the more I read up on it online the more I realise I might’ve fucked up because KCL isn’t known for engineering. Bristol might’ve been way better in terms of employability and it’s been on my mind for months. Is there any point in trying to transfer or dropping out and reapplying",
-    "specs": {},
-    "admissionType": "UCAS",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-12-27T15:24:33.000Z"
   },
   {
     "id": "bridge-g8-adm-s-c5f9e3347290e5b8",

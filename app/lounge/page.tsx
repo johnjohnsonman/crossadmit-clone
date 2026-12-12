@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, MapPin, Map, Building2 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
-import { pickText, formatUniversityName } from "@/lib/i18n";
+import { pickText, formatUniversityName, getDefaultRegionForLang } from "@/lib/i18n";
 import type { StudyInKoreaInfo, UniversityNotice, WorldRegion } from "@/lib/types";
 
 interface LoungeSummary {
@@ -43,9 +43,14 @@ const REGION_IDS = [
 ] as const;
 
 export default function LoungeDirectoryPage() {
-  const { lang, t } = useApp();
+  const { lang, langChangeNonce, t } = useApp();
   const [universities, setUniversities] = useState<LoungeSummary[]>([]);
-  const [region, setRegion] = useState<string>("ALL");
+  const [region, setRegion] = useState<string>(() => getDefaultRegionForLang(lang));
+
+  useEffect(() => {
+    setRegion(getDefaultRegionForLang(lang));
+    setVisibleCount(60);
+  }, [lang, langChangeNonce]);
   const [search, setSearch] = useState<string>("");
   const [studyKoreaOnly, setStudyKoreaOnly] = useState<boolean>(false);
   const [visibleCount, setVisibleCount] = useState<number>(60);

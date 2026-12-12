@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import type { Lang } from "@/lib/types";
-import { I18N, isSupportedLang, type UIStrings } from "@/lib/i18n";
+import { I18N, isSupportedLang, getDefaultRegionForLang, type UIStrings } from "@/lib/i18n";
 
 export interface VerifiedUniversitySession {
   slug: string | null;
@@ -15,6 +15,7 @@ export interface VerifiedUniversitySession {
 
 interface AppContextValue {
   lang: Lang;
+  langChangeNonce: number;
   setLang: (lang: Lang) => void;
   verifiedOnly: boolean;
   setVerifiedOnly: (v: boolean) => void;
@@ -35,6 +36,7 @@ export function AppProvider({
   initialLang?: Lang;
 }) {
   const [lang, setLangState] = useState<Lang>(initialLang);
+  const [langChangeNonce, setLangChangeNonce] = useState<number>(0);
   const [verifiedOnly, setVerifiedOnly] = useState<boolean>(false);
   const [verifiedUniversity, setVerifiedUniversityState] =
     useState<VerifiedUniversitySession | null>(null);
@@ -45,6 +47,7 @@ export function AppProvider({
       if (isSupportedLang(urlLang)) {
         setLangState(urlLang);
         window.localStorage.setItem("crossadmit_lang", urlLang);
+        window.localStorage.setItem("crossadmit_home_region", getDefaultRegionForLang(urlLang));
         document.documentElement.lang = urlLang;
       } else {
         const saved = window.localStorage.getItem("crossadmit_lang");
@@ -67,8 +70,10 @@ export function AppProvider({
 
   const setLang = (next: Lang) => {
     setLangState(next);
+    setLangChangeNonce((n) => n + 1);
     try {
       window.localStorage.setItem("crossadmit_lang", next);
+      window.localStorage.setItem("crossadmit_home_region", getDefaultRegionForLang(next));
       document.documentElement.lang = next;
     } catch {
       // ignore
@@ -99,6 +104,7 @@ export function AppProvider({
     <AppContext.Provider
       value={{
         lang,
+        langChangeNonce,
         setLang,
         verifiedOnly,
         setVerifiedOnly,
@@ -119,6 +125,7 @@ export function useApp() {
   if (!ctx) {
     return {
       lang: "ko" as Lang,
+      langChangeNonce: 0,
       setLang: () => {},
       verifiedOnly: false,
       setVerifiedOnly: () => {},

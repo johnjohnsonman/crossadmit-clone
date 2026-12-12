@@ -18,7 +18,7 @@ import {
   Check,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import { formatUniversityName } from "@/lib/i18n";
+import { formatUniversityName, getDefaultRegionForLang } from "@/lib/i18n";
 import { pickLang, REGION_LABELS, SITE_COPY } from "@/lib/siteTranslations";
 import UniversityEmblem from "./UniversityEmblem";
 import type { LocalizedText, WorldRegion } from "@/lib/types";
@@ -122,11 +122,20 @@ export default function UniversityVideosClient({
   totalVideoCount?: number;
   universities: VideoUniversitySummary[];
 }) {
-  const { lang } = useApp();
+  const { lang, langChangeNonce } = useApp();
   const isKo = lang === "ko";
 
   const [allVideos, setAllVideos] = useState<AggregatedUniversityVideo[]>(videos);
-  const [regionTab, setRegionTab] = useState<string>("ALL");
+  const [regionTab, setRegionTab] = useState<string>(() => getDefaultRegionForLang(lang));
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("region") || p.get("univ")) return;
+    }
+    setRegionTab(getDefaultRegionForLang(lang));
+    setVisibleCount(36);
+  }, [lang, langChangeNonce]);
   const [selectedTopics, setSelectedTopics] = useState<VideoTopicKey[]>([]);
   const [selectedUnivs, setSelectedUnivs] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>("");

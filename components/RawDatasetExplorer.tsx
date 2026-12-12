@@ -29,7 +29,8 @@ import {
 import type { LiveWireRecord, LiveWireSchoolFacet } from "@/app/api/livewire/route";
 import UniversityEmblem from "./UniversityEmblem";
 import { useApp } from "./AppContext";
-import { formatUniversityName } from "@/lib/i18n";
+import { formatUniversityName, getDefaultRegionForLang } from "@/lib/i18n";
+import type { Lang } from "@/lib/types";
 
 interface SummaryStats {
   total: number;
@@ -64,20 +65,120 @@ const REGION_TABS: Array<{ key: string; label: string }> = [
   { key: "MEA", label: "중동·아프리카" },
 ];
 
-const POPULAR_SINGLE_SCHOOLS: Array<{ slug: string; label: string }> = [
-  { slug: "snu", label: "서울대" },
-  { slug: "yonsei", label: "연세대" },
-  { slug: "korea", label: "고려대" },
-  { slug: "skku", label: "성균관대" },
-  { slug: "hanyang", label: "한양대" },
-  { slug: "sogang", label: "서강대" },
-  { slug: "cau", label: "중앙대" },
-  { slug: "khu", label: "경희대" },
-  { slug: "kaist", label: "KAIST" },
-  { slug: "ewha", label: "이화여대" },
-  { slug: "harvard", label: "Harvard" },
-  { slug: "ucla", label: "UCLA" },
-];
+function getPopularSchoolsForLang(lang: Lang): Array<{ slug: string; label: string }> {
+  if (lang === "ja") {
+    return [
+      { slug: "utokyo", label: "東京大学" },
+      { slug: "kyoto", label: "京都大学" },
+      { slug: "waseda", label: "早稲田大学" },
+      { slug: "keio", label: "慶應義塾大学" },
+      { slug: "osaka", label: "大阪大学" },
+      { slug: "tohoku", label: "東北大学" },
+      { slug: "science-tokyo", label: "東京科学大" },
+      { slug: "nagoya", label: "名古屋大学" },
+      { slug: "hitotsubashi", label: "一橋大学" },
+      { slug: "kyushu", label: "九州大学" },
+    ];
+  }
+  if (lang === "zh") {
+    return [
+      { slug: "tsinghua", label: "清华大学" },
+      { slug: "peking", label: "北京大学" },
+      { slug: "fudan", label: "复旦大学" },
+      { slug: "sjtu", label: "上海交大" },
+      { slug: "zju", label: "浙江大学" },
+      { slug: "ustc", label: "中科大" },
+      { slug: "hku", label: "香港大学" },
+      { slug: "cuhk", label: "港中文" },
+      { slug: "snu", label: "首尔大学" },
+      { slug: "yonsei", label: "延世大学" },
+    ];
+  }
+  if (lang === "hi") {
+    return [
+      { slug: "iit-bombay", label: "IIT Bombay" },
+      { slug: "iit-delhi", label: "IIT Delhi" },
+      { slug: "iit-madras", label: "IIT Madras" },
+      { slug: "iit-kanpur", label: "IIT Kanpur" },
+      { slug: "iisc", label: "IISc" },
+      { slug: "iim-ahmedabad", label: "IIM Ahmedabad" },
+      { slug: "iim-bangalore", label: "IIM Bangalore" },
+      { slug: "bits-pilani", label: "BITS Pilani" },
+      { slug: "iiit-hyderabad", label: "IIIT-H" },
+      { slug: "aiims-delhi", label: "AIIMS Delhi" },
+    ];
+  }
+  if (lang === "pt") {
+    return [
+      { slug: "usp", label: "USP" },
+      { slug: "unicamp", label: "UNICAMP" },
+      { slug: "ita-br", label: "ITA" },
+      { slug: "ufrj", label: "UFRJ" },
+      { slug: "fgv", label: "FGV" },
+      { slug: "ufmg", label: "UFMG" },
+      { slug: "puc-rio", label: "PUC-Rio" },
+      { slug: "ufrgs", label: "UFRGS" },
+      { slug: "unesp", label: "UNESP" },
+      { slug: "harvard", label: "Harvard" },
+    ];
+  }
+  if (lang === "es") {
+    return [
+      { slug: "unam", label: "UNAM" },
+      { slug: "tec-monterrey", label: "Tec de Monterrey" },
+      { slug: "uc-chile", label: "UC Chile" },
+      { slug: "uchile", label: "U. de Chile" },
+      { slug: "uba", label: "UBA" },
+      { slug: "uniandes", label: "Uniandes" },
+      { slug: "unal", label: "UNAL" },
+      { slug: "pucp", label: "PUCP" },
+      { slug: "ipn-mx", label: "IPN" },
+      { slug: "itam", label: "ITAM" },
+    ];
+  }
+  if (lang === "de" || lang === "fr") {
+    return [
+      { slug: "eth-zurich", label: "ETH Zurich" },
+      { slug: "epfl", label: "EPFL" },
+      { slug: "tum", label: "TU Munich" },
+      { slug: "lmu-munich", label: "LMU Munich" },
+      { slug: "sorbonne", label: "Sorbonne" },
+      { slug: "polytechnique", label: "Polytechnique" },
+      { slug: "hec-paris", label: "HEC Paris" },
+      { slug: "oxford", label: "Oxford" },
+      { slug: "cambridge", label: "Cambridge" },
+      { slug: "tu-delft", label: "TU Delft" },
+    ];
+  }
+  if (lang === "en") {
+    return [
+      { slug: "harvard", label: "Harvard" },
+      { slug: "stanford", label: "Stanford" },
+      { slug: "mit", label: "MIT" },
+      { slug: "ucla", label: "UCLA" },
+      { slug: "uc-berkeley", label: "UC Berkeley" },
+      { slug: "oxford", label: "Oxford" },
+      { slug: "cambridge", label: "Cambridge" },
+      { slug: "columbia", label: "Columbia" },
+      { slug: "upenn", label: "UPenn" },
+      { slug: "princeton", label: "Princeton" },
+    ];
+  }
+  return [
+    { slug: "snu", label: "서울대" },
+    { slug: "yonsei", label: "연세대" },
+    { slug: "korea", label: "고려대" },
+    { slug: "skku", label: "성균관대" },
+    { slug: "hanyang", label: "한양대" },
+    { slug: "sogang", label: "서강대" },
+    { slug: "cau", label: "중앙대" },
+    { slug: "khu", label: "경희대" },
+    { slug: "kaist", label: "KAIST" },
+    { slug: "ewha", label: "이화여대" },
+    { slug: "harvard", label: "Harvard" },
+    { slug: "ucla", label: "UCLA" },
+  ];
+}
 
 // Common Korean / English abbreviations for effortless search
 const SCHOOL_ALIASES: Record<string, string[]> = {
@@ -171,7 +272,8 @@ function matchesSchoolFacet(facet: LiveWireSchoolFacet, term: string): boolean {
 
 export default function RawDatasetExplorer() {
   const searchParams = useSearchParams();
-  const { lang, t } = useApp();
+  const { lang, langChangeNonce, t } = useApp();
+  const popularSchools = useMemo(() => getPopularSchoolsForLang(lang), [lang]);
 
   const [records, setRecords] = useState<LiveWireRecord[]>([]);
   const [schoolFacets, setSchoolFacets] = useState<LiveWireSchoolFacet[]>([]);
@@ -215,9 +317,19 @@ export default function RawDatasetExplorer() {
     "ALL" | "ENROLLED" | "ADMITTED" | "HAS_WAITLIST" | "HAS_REJECTED" | "REJECTED_ONLY"
   >((searchParams.get("outcome") as "ALL" | "ENROLLED" | "ADMITTED" | "HAS_WAITLIST" | "HAS_REJECTED" | "REJECTED_ONLY") || "ALL");
 
-  const [regionFilter, setRegionFilter] = useState<string>(
-    (searchParams.get("region") || "ALL").toUpperCase()
-  );
+  const hasUrlRegion = Boolean(searchParams.get("region"));
+  const [regionFilter, setRegionFilter] = useState<string>(() => {
+    const param = searchParams.get("region");
+    if (param) return param.toUpperCase();
+    if (initialSchools.length > 0) return "ALL";
+    return getDefaultRegionForLang(lang);
+  });
+
+  useEffect(() => {
+    if (hasUrlRegion || initialSchools.length > 0) return;
+    setRegionFilter(getDefaultRegionForLang(lang));
+    setVisibleCount(INITIAL_BATCH);
+  }, [lang, langChangeNonce, hasUrlRegion, initialSchools.length]);
   const [offerFilter, setOfferFilter] = useState<"ALL" | "2+" | "3+" | "4+">(
     (searchParams.get("offers") as "ALL" | "2+" | "3+" | "4+") || "ALL"
   );
@@ -939,7 +1051,7 @@ export default function RawDatasetExplorer() {
               >
                 {t.raw.allOffers}
               </button>
-              {POPULAR_SINGLE_SCHOOLS.map((chip) => {
+              {popularSchools.map((chip) => {
                 const meta = facetBySlug.get(chip.slug);
                 const active = selectedSchools.includes(chip.slug);
                 return (

@@ -22,7 +22,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import { formatUniversityName } from "@/lib/i18n";
+import { formatUniversityName, getDefaultWorldCupScopeForLang } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
 import type { WorldRegion } from "@/lib/types";
 import type { AutocompleteUniversity } from "./UniversityAutocomplete";
@@ -273,15 +273,15 @@ export default function UniversityWorldCup({
   initialScope,
   initialTheme,
 }: UniversityWorldCupProps) {
-  const { lang } = useApp();
+  const { lang, langChangeNonce } = useApp();
   const isKo = lang === "ko";
 
   const validInitialScope = useMemo(() => {
-    if (!initialScope) return "GLOBAL";
+    if (!initialScope) return getDefaultWorldCupScopeForLang(lang);
     const upper = initialScope.toUpperCase();
     const direct = SCOPE_OPTIONS.find((s) => s.key === upper || s.code === upper);
-    return direct ? direct.key : "GLOBAL";
-  }, [initialScope]);
+    return direct ? direct.key : getDefaultWorldCupScopeForLang(lang);
+  }, [initialScope, lang]);
 
   const validInitialTheme = useMemo<ThemeKey>(() => {
     if (!initialTheme) return "all";
@@ -461,6 +461,15 @@ export default function UniversityWorldCup({
       initTournament(scopeKey, themeKey, desiredSize);
     }
   }, [universities.length, rounds.length, scopeKey, themeKey, desiredSize, initTournament]);
+
+  // Auto-sync country scope when user switches language in Navbar (unless explicit ?country= URL param)
+  useEffect(() => {
+    if (langChangeNonce === 0 || initialScope || universities.length === 0) return;
+    const nextScope = getDefaultWorldCupScopeForLang(lang);
+    setScopeKey(nextScope);
+    initTournament(nextScope, themeKey, desiredSize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang, langChangeNonce]);
 
   // Cleanup timers on unmount
   useEffect(() => {

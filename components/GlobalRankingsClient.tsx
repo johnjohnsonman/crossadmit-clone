@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import UniversityEmblem from "./UniversityEmblem";
-import { formatUniversityName } from "@/lib/i18n";
+import { formatUniversityName, getDefaultRegionForLang } from "@/lib/i18n";
 import { COUNTRY_LABELS_KO } from "@/lib/usNewsRankings";
 import type { RankedUniversityRow } from "@/app/api/rankings/route";
 
@@ -35,10 +35,15 @@ const REGION_IDS = [
 ] as const;
 
 export default function GlobalRankingsClient() {
-  const { lang, t } = useApp();
+  const { lang, langChangeNonce, t } = useApp();
 
-  const [region, setRegion] = useState("ALL");
+  const [region, setRegion] = useState<string>(() => getDefaultRegionForLang(lang));
   const [sort, setSort] = useState("preference");
+
+  // Auto-sync region whenever language changes (e.g. ja -> JP, zh -> CN, hi -> IN, es/pt -> LATAM)
+  useEffect(() => {
+    setRegion(getDefaultRegionForLang(lang));
+  }, [lang, langChangeNonce]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);

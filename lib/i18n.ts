@@ -31,6 +31,66 @@ export function isSupportedLang(value: string | null | undefined): value is Lang
   return (SUPPORTED_LANG_CODES as string[]).includes(value);
 }
 
+/**
+ * Maps each UI language setting to its primary default region/country
+ * so switching language in the Navbar immediately surfaces that country's universities, DB, VS, and videos.
+ */
+export function getDefaultRegionForLang(
+  lang: Lang
+): "KR" | "US" | "JP" | "CN" | "IN" | "LATAM" | "EU" | "ASIA" {
+  switch (lang) {
+    case "ko":
+      return "KR";
+    case "ja":
+      return "JP";
+    case "zh":
+      return "CN";
+    case "hi":
+      return "IN";
+    case "es":
+    case "pt":
+      return "LATAM";
+    case "de":
+    case "fr":
+      return "EU";
+    case "vi":
+    case "id":
+    case "th":
+      return "ASIA";
+    case "en":
+    default:
+      return "US";
+  }
+}
+
+export function getDefaultWorldCupScopeForLang(lang: Lang): string {
+  switch (lang) {
+    case "ko":
+      return "CC:KR";
+    case "ja":
+      return "CC:JP";
+    case "zh":
+      return "CC:CN";
+    case "hi":
+      return "CC:IN";
+    case "pt":
+      return "CC:BR";
+    case "es":
+      return "REG:LATAM";
+    case "de":
+      return "CC:DE";
+    case "fr":
+      return "CC:FR";
+    case "vi":
+    case "id":
+    case "th":
+      return "REG:ASIA";
+    case "en":
+    default:
+      return "GLOBAL";
+  }
+}
+
 export interface UIStrings {
   flag: string;
   code: string;
