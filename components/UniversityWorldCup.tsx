@@ -462,12 +462,17 @@ export default function UniversityWorldCup({
     }
   }, [universities.length, rounds.length, scopeKey, themeKey, desiredSize, initTournament]);
 
-  // Auto-sync country scope when user switches language in Navbar (unless explicit ?country= URL param)
+  // Auto-sync country scope when language hydrates (?lang=ja / localStorage) OR user switches language in Navbar (unless explicit ?country= URL param)
+  const lastSyncedLangRef = useRef<string>(lang);
   useEffect(() => {
-    if (langChangeNonce === 0 || initialScope || universities.length === 0) return;
+    if (initialScope) return;
+    if (langChangeNonce === 0 && lastSyncedLangRef.current === lang) return;
+    lastSyncedLangRef.current = lang;
     const nextScope = getDefaultWorldCupScopeForLang(lang);
     setScopeKey(nextScope);
-    initTournament(nextScope, themeKey, desiredSize);
+    if (universities.length > 0) {
+      initTournament(nextScope, themeKey, desiredSize);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang, langChangeNonce]);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Map as MapIcon,
@@ -14,7 +14,13 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import { pickText, formatUniversityName, formatShortLabel, getDefaultRegionForLang } from "@/lib/i18n";
+import {
+  pickText,
+  formatUniversityName,
+  formatShortLabel,
+  getDefaultRegionForLang,
+  isSupportedLang,
+} from "@/lib/i18n";
 import { pickLang, REGION_LABELS, SITE_COPY, localizeMatchupTag } from "@/lib/siteTranslations";
 import InteractiveVsHero from "./InteractiveVsHero";
 import { FeaturedDbShelf } from "./FeaturedDbCarousels";
@@ -90,48 +96,43 @@ export default function CrossAdmitHomeClient({
     getDefaultRegionForLang(lang)
   );
   const [autoGeoCountry, setAutoGeoCountry] = useState<string | null>(null);
+  const explicitRegionLockRef = useRef<boolean>(false);
+  const prevLangRef = useRef(lang);
 
-  // Immediately sync region when user explicitly switches language in the Navbar!
-  useEffect(() => {
-    if (langChangeNonce === 0) return;
-    const nextReg = getDefaultRegionForLang(lang);
-    setSelectedRegion(nextReg);
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("region", nextReg);
-      window.history.replaceState({}, "", url.toString());
-    }
-  }, [lang, langChangeNonce]);
-
-  // Initialize Region from URL (?region=...) -> saved preference -> language default / Vercel Geo IP
+  // Initialize Region on mount: explicit ?region= > ?lang= (parsed directly to avoid stale closure) > saved language/region > Geo IP
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const paramReg = (params.get("region") || "").toUpperCase();
     if (VALID_HOME_REGIONS.has(paramReg)) {
+      explicitRegionLockRef.current = true;
       setSelectedRegion(paramReg as HomeRegion);
       return;
     }
     const urlLang = params.get("lang");
-    if (urlLang) {
-      setSelectedRegion(getDefaultRegionForLang(lang));
+    if (isSupportedLang(urlLang)) {
+      const targetReg = getDefaultRegionForLang(urlLang);
+      setSelectedRegion(targetReg);
+      window.localStorage.setItem("crossadmit_home_region", targetReg);
       return;
     }
-    const saved = window.localStorage.getItem("crossadmit_home_region");
-    if (saved && VALID_HOME_REGIONS.has(saved)) {
-      setSelectedRegion(saved as HomeRegion);
+    const savedLang = window.localStorage.getItem("crossadmit_lang");
+    const savedReg = window.localStorage.getItem("crossadmit_home_region");
+    if (savedReg && VALID_HOME_REGIONS.has(savedReg)) {
+      setSelectedRegion(savedReg as HomeRegion);
       return;
     }
-    const langDefault = getDefaultRegionForLang(lang);
+    const effectiveLang = isSupportedLang(savedLang) ? savedLang : lang;
+    const langDefault = getDefaultRegionForLang(effectiveLang);
     setSelectedRegion(langDefault);
-    if (lang === "en") {
+    if (effectiveLang === "en") {
       fetch("/api/geo")
         .then((r) => r.json())
         .then((geo) => {
           const reg = geo?.region as HomeRegion | undefined;
           const cc = geo?.countryCode as string | null;
           if (cc) setAutoGeoCountry(cc);
-          if (reg && VALID_HOME_REGIONS.has(reg) && reg !== "ALL") {
+          if (reg && VALID_HOME_REGIONS.has(reg) && reg !== "ALL" && !explicitRegionLockRef.current) {
             setSelectedRegion(reg);
           }
         })
@@ -140,7 +141,31 @@ export default function CrossAdmitHomeClient({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Immediately sync region whenever language hydrates (?lang=ja / localStorage) OR user switches language in Navbar!
+  useEffect(() => {
+    const langChanged = lang !== prevLangRef.current;
+    prevLangRef.current = lang;
+    const nextReg = getDefaultRegionForLang(lang);
+    if (langChangeNonce > 0) {
+      // Explicit Navbar switch ALWAYS overrides any previous ?region= lock
+      explicitRegionLockRef.current = false;
+      setSelectedRegion(nextReg);
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem("crossadmit_home_region", nextReg);
+        const url = new URL(window.location.href);
+        url.searchParams.set("region", nextReg);
+        window.history.replaceState({}, "", url.toString());
+      }
+      return;
+    }
+    // Hydration sync (ONLY when AppProvider actually transitions lang, e.g. "ko" -> "ja" via ?lang=ja or localStorage)
+    if (langChanged && !explicitRegionLockRef.current) {
+      setSelectedRegion(nextReg);
+    }
+  }, [lang, langChangeNonce]);
+
   const handleSelectRegion = (reg: HomeRegion) => {
+    explicitRegionLockRef.current = true;
     setSelectedRegion(reg);
     if (typeof window !== "undefined") {
       window.localStorage.setItem("crossadmit_home_region", reg);
@@ -229,7 +254,7 @@ export default function CrossAdmitHomeClient({
     return matched.length >= 3 ? matched : allRawRecords;
   }, [allRawRecords, selectedRegion]);
 
-  // Scope VS comparisons to selected Region
+  // Scope VS comparisons to selected Region (pure regional matchups when >= 4 exist, no unrelated KR clutter!)
   const regionComparisons = useMemo(() => {
     if (selectedRegion === "ALL") return comparisons;
     const inRegion: ComputedComparison[] = [];
@@ -243,7 +268,8 @@ export default function CrossAdmitHomeClient({
         rest.push(c);
       }
     }
-    return inRegion.length >= 2 ? [...inRegion, ...rest] : comparisons;
+    if (inRegion.length >= 4) return inRegion;
+    return inRegion.length >= 1 ? [...inRegion, ...rest] : comparisons;
   }, [comparisons, selectedRegion, uniBySlug]);
 
   const visibleComparisons = useMemo(() => {

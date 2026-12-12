@@ -103,21 +103,30 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   const allComparisons = buildAllComparisons(false);
   const topComp = allComparisons.slice(0, 28);
   const seenCompId = new Set(topComp.map((c) => c.id));
-  // Guarantee non-KR global regions (LATAM, MEA, IN, ASIA, JP, CN, UK, EU) have comparisons in the SSR snapshot
+  // Guarantee EVERY global region (JP, CN, UK, EU, IN, LATAM, MEA, ASIA, US, KR) has at least 6 valid non-100% displayable comparisons!
   const uniRegionBySlug = new Map(allUnis.map((u) => [u.slug, u.region]));
+  const isDisplayableComp = (c: ComputedComparison) =>
+    Boolean(c.isCurated) || (c.percentage1 !== 100 && c.percentage2 !== 100);
   const perRegionCompCount = new Map<string, number>();
-  for (const c of allComparisons.slice(28)) {
-    if (seenCompId.has(c.id)) continue;
+  for (const c of topComp) {
+    if (!isDisplayableComp(c)) continue;
     const r1 = c.slug1 ? uniRegionBySlug.get(c.slug1) : undefined;
     const r2 = c.slug2 ? uniRegionBySlug.get(c.slug2) : undefined;
-    const reg = r1 && r1 !== "KR" && r1 !== "US" ? r1 : r2 && r2 !== "KR" && r2 !== "US" ? r2 : null;
-    if (!reg) continue;
-    const cnt = perRegionCompCount.get(reg) || 0;
-    if (cnt >= 6) continue;
-    perRegionCompCount.set(reg, cnt + 1);
-    topComp.push(c);
-    seenCompId.add(c.id);
-    if (topComp.length >= 78) break;
+    if (r1) perRegionCompCount.set(r1, (perRegionCompCount.get(r1) || 0) + 1);
+    if (r2 && r2 !== r1) perRegionCompCount.set(r2, (perRegionCompCount.get(r2) || 0) + 1);
+  }
+  const requiredRegions: WorldRegion[] = ["JP", "CN", "UK", "EU", "IN", "LATAM", "MEA", "ASIA", "US", "KR"];
+  for (const targetReg of requiredRegions) {
+    for (const c of allComparisons) {
+      if ((perRegionCompCount.get(targetReg) || 0) >= 6) break;
+      if (seenCompId.has(c.id) || !isDisplayableComp(c)) continue;
+      const r1 = c.slug1 ? uniRegionBySlug.get(c.slug1) : undefined;
+      const r2 = c.slug2 ? uniRegionBySlug.get(c.slug2) : undefined;
+      if (r1 !== targetReg && r2 !== targetReg) continue;
+      topComp.push(c);
+      seenCompId.add(c.id);
+      perRegionCompCount.set(targetReg, (perRegionCompCount.get(targetReg) || 0) + 1);
+    }
   }
   const comparisons: ComputedComparison[] = topComp.map((c) => ({
     ...c,
@@ -125,6 +134,41 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     reasonsRight: [],
     subBreakdown: [],
   }));
+
+  // Ensure every university referenced by SSR comparisons or Hero default presets is included in `universities` immediately (no undefined region before lazy picker load!)
+  const ssrUniSlugs = new Set(universities.map((u) => u.slug));
+  const mustIncludeSlugs = new Set<string>([
+    "utokyo", "kyoto", "waseda", "keio", "osaka", "tohoku", "hitotsubashi", "nagoya", "kyushu", "science-tokyo",
+    "tsinghua", "peking", "fudan", "sjtu", "zju", "ustc", "hku", "hkust",
+    "iit-bombay", "iit-delhi", "iit-madras", "iit-kanpur", "iisc", "bits-pilani", "iiit-hyderabad",
+    "usp", "unicamp", "fgv", "unam", "tec-monterrey", "itam", "uc-chile", "uchile", "uniandes", "unal", "uba",
+    "harvard", "stanford", "mit", "oxford", "cambridge", "eth-zurich", "epfl", "nus", "ntu-sg", "kaust", "kfupm",
+  ]);
+  for (const c of comparisons) {
+    if (c.slug1) mustIncludeSlugs.add(c.slug1);
+    if (c.slug2) mustIncludeSlugs.add(c.slug2);
+  }
+  const allUniBySlug = new Map(allUnis.map((u) => [u.slug, u]));
+  for (const slug of mustIncludeSlugs) {
+    if (ssrUniSlugs.has(slug)) continue;
+    const u = allUniBySlug.get(slug);
+    if (!u) continue;
+    ssrUniSlugs.add(u.slug);
+    universities.push({
+      slug: u.slug,
+      name: u.name,
+      shortName: u.shortName,
+      country: u.country,
+      countryCode: u.countryCode,
+      region: u.region,
+      city: u.city,
+      color: u.color,
+      logoUrl: u.logoUrl,
+      yieldRate: u.yieldRate,
+      members: u.members,
+      hasMedical: u.hasMedical,
+    });
+  }
 
   const bySlug = new Map<string, UniversityProfile>();
   const byName = new Map<string, UniversityProfile>();

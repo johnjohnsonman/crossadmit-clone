@@ -72,9 +72,24 @@ export function AppProvider({
     setLangState(next);
     setLangChangeNonce((n) => n + 1);
     try {
+      const nextReg = getDefaultRegionForLang(next);
       window.localStorage.setItem("crossadmit_lang", next);
-      window.localStorage.setItem("crossadmit_home_region", getDefaultRegionForLang(next));
+      window.localStorage.setItem("crossadmit_home_region", nextReg);
       document.documentElement.lang = next;
+      // Keep URL query params consistent so refreshing never reverts to the previous ?lang= or ?region=
+      const url = new URL(window.location.href);
+      let urlChanged = false;
+      if (url.searchParams.has("lang")) {
+        url.searchParams.set("lang", next);
+        urlChanged = true;
+      }
+      if (url.searchParams.has("region")) {
+        url.searchParams.set("region", nextReg);
+        urlChanged = true;
+      }
+      if (urlChanged) {
+        window.history.replaceState({}, "", url.toString());
+      }
     } catch {
       // ignore
     }
