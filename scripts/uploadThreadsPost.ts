@@ -21,23 +21,39 @@ import { assertSocialLanguageConsistency } from "./lib/socialLanguageGuard";
 const THREADS_BASE = "https://graph.threads.net/v1.0";
 const BUCKET_NAME = "crossadmit-social";
 
-export function loadEnvLocal(): Record<string, string> {
+function parseEnvFile(filePath: string): Record<string, string> {
   const out: Record<string, string> = {};
-  const p = path.join(process.cwd(), ".env.local");
-  if (!fs.existsSync(p)) return out;
-  for (const line of fs.readFileSync(p, "utf-8").split(/\r?\n/)) {
+  if (!fs.existsSync(filePath)) return out;
+  for (const line of fs.readFileSync(filePath, "utf-8").split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#")) continue;
     const eq = trimmed.indexOf("=");
     if (eq <= 0) continue;
-    out[trimmed.slice(0, eq).trim()] = trimmed
+    const key = trimmed.slice(0, eq).trim();
+    const val = trimmed
       .slice(eq + 1)
       .trim()
       .replace(/^["']|["']$/g, "")
       .replace(/\\r|\\n/g, "")
       .trim();
+    if (!val || /^여기에_.*_복붙$/.test(val)) continue;
+    out[key] = val;
   }
   return out;
+}
+
+export function loadEnvLocal(): Record<string, string> {
+  // Load shared Marketing OS Threads/X tokens first, then override with local project .env.local
+  const sharedPath = path.resolve(process.cwd(), "..", "marketing-os", ".env.local");
+  const shared = parseEnvFile(sharedPath);
+  const sharedSocial: Record<string, string> = {};
+  for (const [k, v] of Object.entries(shared)) {
+    if (k.startsWith("THREADS_") || k.startsWith("X_")) {
+      sharedSocial[k] = v;
+    }
+  }
+  const local = parseEnvFile(path.join(process.cwd(), ".env.local"));
+  return { ...sharedSocial, ...local };
 }
 
 async function uploadPublicImage(
@@ -170,12 +186,21 @@ export async function publishToThreads(
     return { postId: "dry-run", dryRun: true };
   }
 
-  const userId = env.THREADS_CROSSADMIT_USER_ID || "";
   const token = env.THREADS_CROSSADMIT_ACCESS_TOKEN || "";
-  if (!userId || !token) {
-    throw new Error(
-      "Missing THREADS_CROSSADMIT_USER_ID or THREADS_CROSSADMIT_ACCESS_TOKEN in .env.local"
+  if (!token) {
+    throw new Error("Missing THREADS_CROSSADMIT_ACCESS_TOKEN in .env.local");
+  }
+  let userId = env.THREADS_CROSSADMIT_USER_ID || "";
+  if (!userId) {
+    const meRes = await fetch(
+      `${THREADS_BASE}/me?fields=id,username&access_token=${encodeURIComponent(token)}`
     );
+    const meJson = (await meRes.json()) as { id?: string; username?: string; error?: unknown };
+    if (!meRes.ok || !meJson.id) {
+      throw new Error(`Failed to resolve Threads user ID via /me: ${JSON.stringify(meJson)}`);
+    }
+    userId = meJson.id;
+    console.log(`[Threads] Auto-resolved @${meJson.username || "unknown"} (id=${userId})`);
   }
 
   let postId: string;
@@ -207,8 +232,106 @@ export async function publishToThreads(
   return { postId, replyId };
 }
 
+async function fetchThreadPermalink(postId: string, token: string): Promise<string | undefined> {
+  try {
+    const r = await fetch(
+      `${THREADS_BASE}/${postId}?fields=id,permalink&access_token=${encodeURIComponent(token)}`
+    );
+    const j = (await r.json()) as { permalink?: string };
+    return j.permalink;
+  } catch {
+    return undefined;
+  }
+}
+
+export async function publishDirectThreadsText(opts: {
+  brand: "crossadmit" | "chairpark" | "chairpedia" | "mukbo" | "bailey";
+  text: string;
+  replyText?: string;
+}): Promise<{ username: string; postId: string; permalink?: string; replyId?: string }> {
+  const env = { ...loadEnvLocal(), ...process.env };
+  const keyMap = {
+    crossadmit: "THREADS_CROSSADMIT_ACCESS_TOKEN",
+    chairpark: "THREADS_CHAIRPARK_ACCESS_TOKEN",
+    chairpedia: "THREADS_CHAIRPEDIA_ACCESS_TOKEN",
+    mukbo: "THREADS_MUKBO_ACCESS_TOKEN",
+    bailey: "THREADS_BAILEY_ACCESS_TOKEN",
+  } as const;
+  const token = env[keyMap[opts.brand]] || "";
+  if (!token) throw new Error(`Missing ${keyMap[opts.brand]}`);
+
+  const meRes = await fetch(
+    `${THREADS_BASE}/me?fields=id,username&access_token=${encodeURIComponent(token)}`
+  );
+  const meJson = (await meRes.json()) as { id?: string; username?: string };
+  if (!meRes.ok || !meJson.id) {
+    throw new Error(`Threads /me failed: ${JSON.stringify(meJson)}`);
+  }
+
+  const postId = await createAndPublishContainer(meJson.id, token, {
+    media_type: "TEXT",
+    text: opts.text.slice(0, 500),
+  });
+  const permalink = await fetchThreadPermalink(postId, token);
+
+  let replyId: string | undefined;
+  if (opts.replyText) {
+    await new Promise((r) => setTimeout(r, 2500));
+    replyId = await createAndPublishContainer(meJson.id, token, {
+      media_type: "TEXT",
+      text: opts.replyText.slice(0, 500),
+      reply_to_id: postId,
+    });
+  }
+  return { username: meJson.username || opts.brand, postId, permalink, replyId };
+}
+
 async function main() {
   const args = process.argv.slice(2);
+  if (args.includes("--check")) {
+    const env = { ...loadEnvLocal(), ...process.env };
+    const brands = [
+      "THREADS_CROSSADMIT_ACCESS_TOKEN",
+      "THREADS_CHAIRPARK_ACCESS_TOKEN",
+      "THREADS_CHAIRPEDIA_ACCESS_TOKEN",
+      "THREADS_MUKBO_ACCESS_TOKEN",
+      "THREADS_BAILEY_ACCESS_TOKEN",
+    ];
+    for (const key of brands) {
+      const tok = env[key];
+      if (!tok) {
+        console.log(`- ${key}: (미설정)`);
+        continue;
+      }
+      const r = await fetch(
+        `${THREADS_BASE}/me?fields=id,username&access_token=${encodeURIComponent(tok)}`
+      );
+      const j = (await r.json()) as { id?: string; username?: string; error?: { message?: string } };
+      if (r.ok && j.id) {
+        console.log(`✓ ${key}: @${j.username} (id=${j.id})`);
+      } else {
+        console.log(`✗ ${key}: 오류 - ${j.error?.message || r.status}`);
+      }
+    }
+    return;
+  }
+  const directText = args.find((a) => a.startsWith("--text="))?.slice(7);
+  const directBrand = (args.find((a) => a.startsWith("--brand="))?.slice(8) || "crossadmit") as
+    | "crossadmit"
+    | "chairpark"
+    | "chairpedia"
+    | "mukbo"
+    | "bailey";
+  const directReply = args.find((a) => a.startsWith("--reply="))?.slice(8);
+  if (directText) {
+    const res = await publishDirectThreadsText({
+      brand: directBrand,
+      text: directText.replace(/\\n/g, "\n"),
+      replyText: directReply ? directReply.replace(/\\n/g, "\n") : undefined,
+    });
+    console.log(`[Threads Direct] Published @${res.username}:`, res);
+    return;
+  }
   if (args.includes("--refresh-token")) {
     const env = { ...loadEnvLocal(), ...process.env };
     const token = env.THREADS_CROSSADMIT_ACCESS_TOKEN || "";
