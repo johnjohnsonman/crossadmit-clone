@@ -9,11 +9,28 @@ interface VisitorStats {
   total: number;
 }
 
-const SESSION_FLAG = "crossadmit_visit_counted_kst_v1";
+const STORAGE_FLAG = "crossadmit_visit_counted_kst_v2";
+const MIN_DWELL_MS = 1500;
 
 function getKstDateKey(): string {
   const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
   return kst.toISOString().slice(0, 10);
+}
+
+function isLikelyAutomatedBrowser(): boolean {
+  if (typeof window === "undefined" || typeof navigator === "undefined") return true;
+  if (navigator.webdriver) return true;
+  const ua = navigator.userAgent || "";
+  if (
+    /headless|phantom|selenium|puppeteer|playwright|bot|crawler|spider|lighthouse|pagespeed/i.test(
+      ua
+    )
+  ) {
+    return true;
+  }
+  if (!navigator.languages || navigator.languages.length === 0) return true;
+  if (window.outerWidth === 0 && window.outerHeight === 0) return true;
+  return false;
 }
 
 export default function VisitorCounterPill() {
@@ -23,19 +40,12 @@ export default function VisitorCounterPill() {
   useEffect(() => {
     let active = true;
     const todayKey = getKstDateKey();
-    const alreadyCounted =
-      typeof window !== "undefined" &&
-      window.sessionStorage.getItem(SESSION_FLAG) === todayKey;
 
-    const method = alreadyCounted ? "GET" : "POST";
-
-    fetch("/api/visitors", { method })
+    // 1. Always paint live counter quickly via read-only GET
+    fetch("/api/visitors", { method: "GET" })
       .then((r) => r.json())
       .then((j) => {
         if (!active || !j?.success) return;
-        if (!alreadyCounted && typeof window !== "undefined") {
-          window.sessionStorage.setItem(SESSION_FLAG, todayKey);
-        }
         setStats({
           today: Number(j.today || 0),
           total: Number(j.total || 0),
@@ -43,8 +53,97 @@ export default function VisitorCounterPill() {
       })
       .catch(() => {});
 
+    // 2. Only count once per KST day AND only after verified human interaction + 1.5s dwell
+    let alreadyCounted = false;
+    try {
+      alreadyCounted =
+        window.localStorage.getItem(STORAGE_FLAG) === todayKey ||
+        window.sessionStorage.getItem(STORAGE_FLAG) === todayKey;
+    } catch {
+      // ignore storage restrictions
+    }
+
+    if (alreadyCounted || isLikelyAutomatedBrowser()) {
+      return () => {
+        active = false;
+      };
+    }
+
+    const mountTs = Date.now();
+    let interacted = false;
+    let dwellReached = false;
+    let submitted = false;
+
+    const trySubmitHumanVisit = () => {
+      if (!active || submitted || !interacted || !dwellReached) return;
+      if (document.visibilityState !== "visible") return;
+      submitted = true;
+      cleanupListeners();
+
+      fetch("/api/visitors", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-ca-human": "1",
+        },
+        body: JSON.stringify({
+          dwellMs: Date.now() - mountTs,
+          interacted: true,
+        }),
+      })
+        .then((r) => r.json())
+        .then((j) => {
+          if (!active || !j?.success) return;
+          try {
+            window.localStorage.setItem(STORAGE_FLAG, todayKey);
+            window.sessionStorage.setItem(STORAGE_FLAG, todayKey);
+          } catch {
+            // ignore
+          }
+          if (typeof j.today === "number" && typeof j.total === "number") {
+            setStats({
+              today: Number(j.today),
+              total: Number(j.total),
+            });
+          }
+        })
+        .catch(() => {});
+    };
+
+    const onHumanEvent = () => {
+      interacted = true;
+      trySubmitHumanVisit();
+    };
+
+    const events: Array<keyof WindowEventMap> = [
+      "pointermove",
+      "pointerdown",
+      "scroll",
+      "keydown",
+      "touchstart",
+    ];
+    for (const ev of events) {
+      window.addEventListener(ev, onHumanEvent, { passive: true, once: true });
+    }
+    const onVisChange = () => trySubmitHumanVisit();
+    document.addEventListener("visibilitychange", onVisChange);
+
+    const dwellTimer = window.setTimeout(() => {
+      dwellReached = true;
+      trySubmitHumanVisit();
+    }, MIN_DWELL_MS);
+
+    const cleanupListeners = () => {
+      for (const ev of events) {
+        window.removeEventListener(ev, onHumanEvent);
+      }
+      document.removeEventListener("visibilitychange", onVisChange);
+    };
+
     return () => {
       active = false;
+      window.clearTimeout(dwellTimer);
+      cleanupListeners();
     };
   }, []);
 

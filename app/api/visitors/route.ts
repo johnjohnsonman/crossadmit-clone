@@ -6,6 +6,10 @@ const COUNTER_SLUG = "__system__";
 // Verified historical cumulative visitors of crossadmit.com (10+ years prior to v2 live counter)
 const HISTORICAL_VISITOR_OFFSET = 3_353_000;
 
+// Filter ALL bots (search crawlers, AI bots, scrapers, headless browsers, uptime monitors) from human visitor counts
+const ANY_BOT_UA =
+  /(?:bot\b|crawler|spider|slurp|scraper|headless|phantom|selenium|puppeteer|playwright|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|statuscake|datadog|newrelic|curl\/|wget\/|python|httpx|aiohttp|axios|node-fetch|go-http-client|java\/|okhttp|postman|insomnia|bytespider|petalbot|baiduspider|sogou|yisouspider|360spider|googlebot|bingbot|yandex|duckduck|yeti|naverbot|gptbot|oai-searchbot|chatgpt-user|perplexitybot|claudebot|anthropic-ai|applebot|facebookexternalhit|twitterbot|slackbot|kakaotalk-scrap|linkedinbot|telegrambot|discordbot|amazonbot|semrush|ahrefs|mj12|dotbot|ccbot)/i;
+
 interface VisitorPayload {
   total: number;
   today: number;
@@ -13,16 +17,69 @@ interface VisitorPayload {
   updatedAt: string;
   byCountry?: Record<string, number>;
   todayByCountry?: Record<string, number>;
+  filteredBotsToday?: number;
 }
 
-// Fast warm-instance fallback/cache
+// Fast warm-instance fallback/cache + per-KST-day non-PII IP dedup set
 let memState: VisitorPayload | null = null;
 let lastReadTs = 0;
+let dedupDateKst = "";
+const countedIpHashesToday = new Set<string>();
 
 function getKstDateString(): string {
   const now = new Date();
   const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
   return kst.toISOString().slice(0, 10);
+}
+
+function hashIpFast(ip: string, dateKey: string): string {
+  const str = `${dateKey}:${ip}:ca_v2`;
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= ch + i;
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  return `${(h1 >>> 0).toString(36)}_${(h2 >>> 0).toString(36)}`;
+}
+
+function getClientIp(request: Request): string {
+  const xff = request.headers.get("x-forwarded-for");
+  if (xff) return xff.split(",")[0].trim();
+  return request.headers.get("x-real-ip") || "unknown";
+}
+
+function isBotVisitorRequest(request: Request): boolean {
+  const ua = (request.headers.get("user-agent") || "").trim();
+  if (!ua || ua.length < 20 || ANY_BOT_UA.test(ua)) return true;
+
+  // Must come from same-origin browser page with explicit human-interaction marker
+  const secFetchSite = (request.headers.get("sec-fetch-site") || "").toLowerCase();
+  if (secFetchSite && secFetchSite !== "same-origin") return true;
+  if (request.headers.get("x-ca-human") !== "1") return true;
+
+  const acceptLang = (request.headers.get("accept-language") || "").trim();
+  if (!acceptLang) return true;
+
+  // Spoofed desktop Chrome check (matches middleware fingerprint)
+  const isInAppOrMobile =
+    /mobile|android|iphone|ipad|crios|fxios|wv\)|kakaotalk|naver|instagram|fban|fbav|line\/|micromessenger|wechat/i.test(
+      ua
+    );
+  if (!isInAppOrMobile) {
+    const cm = ua.match(/Chrome\/(\d+)\./i);
+    if (cm) {
+      const major = Number(cm[1]);
+      if (major < 85) return true;
+      if (major >= 100 && !request.headers.get("sec-ch-ua") && !request.headers.get("sec-fetch-mode")) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 function sanitizeCountryMap(raw: unknown): Record<string, number> {
@@ -70,6 +127,8 @@ async function readStateFromDb(): Promise<VisitorPayload> {
           updatedAt: typeof p.updatedAt === "string" ? p.updatedAt : new Date().toISOString(),
           byCountry: sanitizeCountryMap(p.byCountry),
           todayByCountry: isSameDay ? sanitizeCountryMap(p.todayByCountry) : {},
+          filteredBotsToday:
+            isSameDay && typeof p.filteredBotsToday === "number" ? p.filteredBotsToday : 0,
         };
         memState = state;
         lastReadTs = Date.now();
@@ -82,7 +141,13 @@ async function readStateFromDb(): Promise<VisitorPayload> {
 
   if (memState) {
     if (memState.dateKst !== todayStr) {
-      memState = { ...memState, today: 0, todayByCountry: {}, dateKst: todayStr };
+      memState = {
+        ...memState,
+        today: 0,
+        todayByCountry: {},
+        filteredBotsToday: 0,
+        dateKst: todayStr,
+      };
     }
     return memState;
   }
@@ -94,6 +159,7 @@ async function readStateFromDb(): Promise<VisitorPayload> {
     updatedAt: new Date().toISOString(),
     byCountry: {},
     todayByCountry: {},
+    filteredBotsToday: 0,
   };
   memState = init;
   return init;
@@ -125,30 +191,70 @@ async function writeStateToDb(state: VisitorPayload): Promise<void> {
   }
 }
 
+function buildPublicResponse(state: VisitorPayload, extra?: Record<string, unknown>) {
+  return {
+    success: true,
+    ...state,
+    liveTotal: state.total,
+    historicalOffset: HISTORICAL_VISITOR_OFFSET,
+    total: HISTORICAL_VISITOR_OFFSET + state.total,
+    topCountries: topCountriesList(state.byCountry),
+    todayTopCountries: topCountriesList(state.todayByCountry),
+    ...extra,
+  };
+}
+
 export async function GET() {
   const todayStr = getKstDateString();
   const state =
     memState && memState.dateKst === todayStr && Date.now() - lastReadTs < 15_000
       ? memState
       : await readStateFromDb();
-  return NextResponse.json(
-    {
-      success: true,
-      ...state,
-      liveTotal: state.total,
-      historicalOffset: HISTORICAL_VISITOR_OFFSET,
-      total: HISTORICAL_VISITOR_OFFSET + state.total,
-      topCountries: topCountriesList(state.byCountry),
-      todayTopCountries: topCountriesList(state.todayByCountry),
-    },
-    { headers: { "Cache-Control": "public, max-age=10, s-maxage=15" } }
-  );
+  return NextResponse.json(buildPublicResponse(state), {
+    headers: { "Cache-Control": "public, max-age=10, s-maxage=15" },
+  });
 }
 
 export async function POST(request: Request) {
-  const current = await readStateFromDb();
   const todayStr = getKstDateString();
+  if (dedupDateKst !== todayStr) {
+    dedupDateKst = todayStr;
+    countedIpHashesToday.clear();
+  }
+
+  // 1. Validate genuine human interaction & filter all bots/crawlers
+  let bodyValid = false;
+  try {
+    const body = (await request.json()) as { dwellMs?: number; interacted?: boolean };
+    if (body && body.interacted === true && Number(body.dwellMs || 0) >= 1200) {
+      bodyValid = true;
+    }
+  } catch {
+    bodyValid = false;
+  }
+
+  const isBot = !bodyValid || isBotVisitorRequest(request);
+  const current = await readStateFromDb();
   const isSameDay = current.dateKst === todayStr;
+
+  if (isBot) {
+    return NextResponse.json(buildPublicResponse(current, { counted: false, reason: "bot_filtered" }), {
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+
+  // 2. Per-IP daily dedup (max 1 counted visit per IP per KST day in this warm isolate)
+  const ip = getClientIp(request);
+  const ipHash = hashIpFast(ip, todayStr);
+  if (ip !== "unknown" && countedIpHashesToday.has(ipHash)) {
+    return NextResponse.json(buildPublicResponse(current, { counted: false, reason: "already_counted" }), {
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+  if (ip !== "unknown") {
+    if (countedIpHashesToday.size > 25_000) countedIpHashesToday.clear();
+    countedIpHashesToday.add(ipHash);
+  }
 
   const rawCountry =
     request.headers.get("x-vercel-ip-country") ||
@@ -169,19 +275,10 @@ export async function POST(request: Request) {
     updatedAt: new Date().toISOString(),
     byCountry,
     todayByCountry,
+    filteredBotsToday: isSameDay ? current.filteredBotsToday || 0 : 0,
   };
   await writeStateToDb(next);
-  return NextResponse.json(
-    {
-      success: true,
-      ...next,
-      liveTotal: next.total,
-      historicalOffset: HISTORICAL_VISITOR_OFFSET,
-      total: HISTORICAL_VISITOR_OFFSET + next.total,
-      country,
-      topCountries: topCountriesList(byCountry),
-      todayTopCountries: topCountriesList(todayByCountry),
-    },
-    { headers: { "Cache-Control": "no-store" } }
-  );
+  return NextResponse.json(buildPublicResponse(next, { counted: true, country }), {
+    headers: { "Cache-Control": "no-store" },
+  });
 }
