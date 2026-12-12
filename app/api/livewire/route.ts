@@ -27,6 +27,7 @@ export interface LiveWireSchoolBadge {
   shortName: string;
   color: string;
   logoUrl?: string;
+  major?: string;
   region?: WorldRegion;
   country?: string;
   countryCode?: string;
@@ -226,12 +227,25 @@ function buildUnifiedRecords(
     names: string[] | undefined,
     slugs: string[] | undefined,
     excludeKeys: Set<string>,
-    regionSet: Set<WorldRegion>
+    regionSet: Set<WorldRegion>,
+    admittedMajors?: Record<string, string>
   ): LiveWireSchoolBadge[] => {
     const out: LiveWireSchoolBadge[] = [];
     const seen = new Set<string>(excludeKeys);
     const list = names || [];
     const slugList = slugs || [];
+    let majorLookup: Map<string, string> | null = null;
+    if (admittedMajors && typeof admittedMajors === "object") {
+      majorLookup = new Map();
+      for (const [k, v] of Object.entries(admittedMajors)) {
+        const val = (v || "").trim();
+        if (!val || /^(전공\s*미상|미정|undecided|unknown|-)$/i.test(val)) continue;
+        const lk = k.trim().toLowerCase();
+        majorLookup.set(lk, val);
+        const stripped = lk.replace(/\([^)]*캠\)$/, "").trim();
+        if (stripped && !majorLookup.has(stripped)) majorLookup.set(stripped, val);
+      }
+    }
     for (let i = 0; i < list.length; i++) {
       const nm = list[i];
       const sl = slugList[i];
@@ -240,6 +254,26 @@ function buildUnifiedRecords(
       if (seen.has(dedupKey)) continue;
       seen.add(dedupKey);
       if (u?.region) regionSet.add(u.region);
+      let badgeMajor: string | undefined;
+      if (majorLookup) {
+        const keys = [
+          nm,
+          sl,
+          u?.name.ko,
+          u?.name.ko?.replace(/\([^)]*캠\)$/, "").trim(),
+          u?.name.en,
+          u?.shortName,
+          u?.slug,
+        ];
+        for (const k of keys) {
+          if (!k) continue;
+          const hit = majorLookup.get(k.trim().toLowerCase());
+          if (hit) {
+            badgeMajor = hit;
+            break;
+          }
+        }
+      }
       out.push({
         name: u ? (u.region === "KR" ? u.name.ko : u.name.en) : nm,
         nameLocalized: u?.name,
@@ -247,6 +281,7 @@ function buildUnifiedRecords(
         shortName: u?.shortName || nm.slice(0, 8),
         color: u?.color || "#334155",
         logoUrl: u?.logoUrl,
+        major: badgeMajor,
         region: u?.region,
         country: u?.country,
         countryCode: u?.countryCode,
@@ -338,7 +373,13 @@ function buildUnifiedRecords(
     const regRegion: WorldRegion = regUni?.region || (/[가-힣]/.test(s.registeredUniversity) ? "KR" : "US");
     regionSet.add(regRegion);
 
-    const alsoList = toBadgeList(s.admittedUniversities, s.admittedSlugs, new Set([regKey]), regionSet);
+    const alsoList = toBadgeList(
+      s.admittedUniversities,
+      s.admittedSlugs,
+      new Set([regKey]),
+      regionSet,
+      s.admittedMajors
+    );
     const admittedKeys = new Set<string>([regKey, ...alsoList.map((b) => (b.slug || b.name).toLowerCase())]);
     const waitlistedList = toBadgeList(s.waitlistedUniversities, s.waitlistedSlugs, admittedKeys, regionSet);
     const rejectedList = toBadgeList(

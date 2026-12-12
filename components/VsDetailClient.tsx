@@ -856,16 +856,50 @@ export default function VsDetailClient({
                       s.specs?.apIb || "",
                       s.specs?.scholarship ? `🏆 ${s.specs.scholarship}` : "",
                     ].filter(Boolean);
-                    const others =
+                    const findOtherMajor = (
+                      candidates: Array<string | undefined>
+                    ): string | undefined => {
+                      if (!s.admittedMajors || typeof s.admittedMajors !== "object") return undefined;
+                      const map = new Map<string, string>();
+                      for (const [k, v] of Object.entries(s.admittedMajors)) {
+                        const val = (v || "").trim();
+                        if (!val || /^(전공\s*미상|미정|undecided|unknown|-)$/i.test(val)) continue;
+                        const lk = k.trim().toLowerCase();
+                        map.set(lk, val);
+                        const stripped = lk.replace(/\([^)]*캠\)$/, "").trim();
+                        if (stripped && !map.has(stripped)) map.set(stripped, val);
+                      }
+                      for (const c of candidates) {
+                        if (!c) continue;
+                        const hit = map.get(c.trim().toLowerCase());
+                        if (hit) return hit;
+                      }
+                      return undefined;
+                    };
+                    const others: Array<{ label: string; major?: string }> =
                       s.admittedDetails && s.admittedDetails.length > 0
                         ? s.admittedDetails
                             .filter((d) => d.slug !== s.registeredSlug && d.displayName !== s.registeredUniversity)
-                            .map((d) =>
-                              lang === "ko"
-                                ? formatUniversityName(d.name, lang, d.region)
-                                : d.shortName || formatUniversityName(d.name, lang, d.region)
-                            )
-                        : s.admittedUniversities.filter((u) => u !== s.registeredUniversity);
+                            .map((d) => ({
+                              label:
+                                lang === "ko"
+                                  ? formatUniversityName(d.name, lang, d.region)
+                                  : d.shortName || formatUniversityName(d.name, lang, d.region),
+                              major: findOtherMajor([
+                                d.displayName,
+                                d.name.ko,
+                                d.name.ko?.replace(/\([^)]*캠\)$/, "").trim(),
+                                d.name.en,
+                                d.shortName,
+                                d.slug,
+                              ]),
+                            }))
+                        : s.admittedUniversities
+                            .filter((u) => u !== s.registeredUniversity)
+                            .map((u) => ({
+                              label: u,
+                              major: findOtherMajor([u]),
+                            }));
                     const reviewText = s.review || s.quote || "";
 
                     return (
@@ -917,13 +951,19 @@ export default function VsDetailClient({
                             </div>
                           </td>
                           <td className="px-3 py-3">
-                            <div className="flex flex-wrap gap-1 max-w-[230px]">
+                            <div className="flex flex-wrap gap-1 max-w-[260px]">
                               {others.slice(0, 3).map((o, idx) => (
                                 <span
                                   key={idx}
-                                  className="bg-stone-100 border border-stone-300 rounded px-1.5 py-0.5 text-[11px] font-semibold text-stone-700 whitespace-nowrap"
+                                  className="inline-flex items-center gap-1 bg-stone-100 border border-stone-300 rounded px-1.5 py-0.5 text-[11px] font-semibold text-stone-700 whitespace-nowrap"
+                                  title={o.major ? `${o.label} · ${o.major}` : o.label}
                                 >
-                                  {o}
+                                  <span>{o.label}</span>
+                                  {o.major && (
+                                    <span className="text-[10px] font-bold text-sky-800 max-w-[96px] truncate">
+                                      ({o.major})
+                                    </span>
+                                  )}
                                 </span>
                               ))}
                               {others.length > 3 && (
@@ -953,7 +993,8 @@ export default function VsDetailClient({
                                     ✓ 최종 선택: {s.registeredUniversity} ({s.registeredMajor})
                                   </div>
                                   <div className="text-stone-600 font-semibold">
-                                    동시 합격 ({others.length}곳): {others.join(", ")}
+                                    동시 합격 ({others.length}곳):{" "}
+                                    {others.map((o) => (o.major ? `${o.label} (${o.major})` : o.label)).join(", ")}
                                   </div>
                                 </div>
 

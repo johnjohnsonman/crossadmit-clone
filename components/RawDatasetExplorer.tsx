@@ -1746,7 +1746,7 @@ export default function RawDatasetExplorer() {
                                         ? "bg-[#FEF08A] border-[#18181B] text-[#111111] font-black"
                                         : "bg-white hover:bg-[#FEF9C3] border-stone-200 hover:border-[#18181B] text-stone-700"
                                     }`}
-                                    title={`${other.name} (${lang === "ko" ? "합격" : "Admitted"})`}
+                                    title={`${other.name}${other.major ? ` · ${other.major}` : ""} (${lang === "ko" ? "합격" : "Admitted"})`}
                                   >
                                     {other.logoUrl ? (
                                       <img
@@ -1762,6 +1762,11 @@ export default function RawDatasetExplorer() {
                                       />
                                     )}
                                     <span>{other.shortName}</span>
+                                    {other.major && (
+                                      <span className="text-[10px] font-semibold text-stone-500 max-w-[90px] truncate">
+                                        · {other.major}
+                                      </span>
+                                    )}
                                   </button>
                                 );
                               })}
@@ -1919,7 +1924,10 @@ export default function RawDatasetExplorer() {
                                         />
                                       </span>
                                     )}
-                                    <span>✓ {row.registeredUniversity}</span>
+                                    <span>
+                                      ✓ {row.registeredUniversity}
+                                      {row.major ? ` (${row.major})` : ""}
+                                    </span>
                                   </span>
                                   {row.alsoAdmitted.map((other) => (
                                     <span
@@ -1935,6 +1943,11 @@ export default function RawDatasetExplorer() {
                                         />
                                       )}
                                       <span>{other.name}</span>
+                                      {other.major && (
+                                        <span className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[10px] font-black text-sky-900">
+                                          {other.major}
+                                        </span>
+                                      )}
                                     </span>
                                   ))}
                                 </div>
