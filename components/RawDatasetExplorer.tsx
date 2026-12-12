@@ -30,6 +30,13 @@ import type { LiveWireRecord, LiveWireSchoolFacet } from "@/app/api/livewire/rou
 import UniversityEmblem from "./UniversityEmblem";
 import { useApp } from "./AppContext";
 import { formatUniversityName, getDefaultRegionForLang } from "@/lib/i18n";
+import { pickLang } from "@/lib/siteTranslations";
+import {
+  SPECIAL_TRACKS,
+  isSpecialTrackKey,
+  matchesSpecialTrack,
+  type SpecialTrackKey,
+} from "@/lib/specialTracks";
 import type { Lang } from "@/lib/types";
 
 interface SummaryStats {
@@ -317,19 +324,25 @@ export default function RawDatasetExplorer() {
     "ALL" | "ENROLLED" | "ADMITTED" | "HAS_WAITLIST" | "HAS_REJECTED" | "REJECTED_ONLY"
   >((searchParams.get("outcome") as "ALL" | "ENROLLED" | "ADMITTED" | "HAS_WAITLIST" | "HAS_REJECTED" | "REJECTED_ONLY") || "ALL");
 
+  const urlTrackParam = searchParams.get("track");
+  const initialTrack: SpecialTrackKey | "ALL" = isSpecialTrackKey(urlTrackParam)
+    ? urlTrackParam.toLowerCase() as SpecialTrackKey
+    : "ALL";
+  const [trackFilter, setTrackFilter] = useState<SpecialTrackKey | "ALL">(initialTrack);
+
   const hasUrlRegion = Boolean(searchParams.get("region"));
   const [regionFilter, setRegionFilter] = useState<string>(() => {
     const param = searchParams.get("region");
     if (param) return param.toUpperCase();
-    if (initialSchools.length > 0) return "ALL";
+    if (initialSchools.length > 0 || initialTrack !== "ALL") return "ALL";
     return getDefaultRegionForLang(lang);
   });
 
   useEffect(() => {
-    if (hasUrlRegion || initialSchools.length > 0) return;
+    if (hasUrlRegion || initialSchools.length > 0 || trackFilter !== "ALL") return;
     setRegionFilter(getDefaultRegionForLang(lang));
     setVisibleCount(INITIAL_BATCH);
-  }, [lang, langChangeNonce, hasUrlRegion, initialSchools.length]);
+  }, [lang, langChangeNonce, hasUrlRegion, initialSchools.length, trackFilter]);
   const [offerFilter, setOfferFilter] = useState<"ALL" | "2+" | "3+" | "4+">(
     (searchParams.get("offers") as "ALL" | "2+" | "3+" | "4+") || "ALL"
   );
@@ -456,6 +469,30 @@ export default function RawDatasetExplorer() {
     return Array.from(set).sort((a, b) => b - a);
   }, [records]);
 
+  const specialTrackCounts = useMemo(() => {
+    const counts: Record<SpecialTrackKey, number> = {
+      law: 0,
+      mba: 0,
+      med: 0,
+      dent: 0,
+      pharm: 0,
+      oriental: 0,
+      vet: 0,
+      grad: 0,
+    };
+    for (const r of records) {
+      for (const tr of SPECIAL_TRACKS) {
+        if (matchesSpecialTrack(r, tr.key)) counts[tr.key] += 1;
+      }
+    }
+    return counts;
+  }, [records]);
+
+  const activeTrackMeta = useMemo(
+    () => (trackFilter !== "ALL" ? SPECIAL_TRACKS.find((t) => t.key === trackFilter) || null : null),
+    [trackFilter]
+  );
+
   // Base filtered records BEFORE applying singleRoleFilter / pairChoiceSide (for accurate tab counts)
   const baseFiltered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -469,6 +506,10 @@ export default function RawDatasetExplorer() {
     return records.filter((r) => {
       for (const slug of selectedSchools) {
         if (!recordIncludesSchool(r, slug)) return false;
+      }
+
+      if (trackFilter !== "ALL" && !matchesSpecialTrack(r, trackFilter)) {
+        return false;
       }
 
       if (regionFilter !== "ALL") {
@@ -538,6 +579,7 @@ export default function RawDatasetExplorer() {
   }, [
     records,
     selectedSchools,
+    trackFilter,
     regionFilter,
     offerFilter,
     outcomeFilter,
@@ -706,6 +748,7 @@ export default function RawDatasetExplorer() {
   }, [
     filtered.length,
     selectedSchools,
+    trackFilter,
     singleRoleFilter,
     pairChoiceSide,
     regionFilter,
@@ -742,6 +785,7 @@ export default function RawDatasetExplorer() {
     setSchoolSearchInput("");
     setSingleRoleFilter("ALL");
     setPairChoiceSide("ALL");
+    setTrackFilter("ALL");
     setRegionFilter("ALL");
     setOfferFilter("ALL");
     setOutcomeFilter("ALL");
@@ -1084,6 +1128,73 @@ export default function RawDatasetExplorer() {
                 );
               })}
             </div>
+          </div>
+
+          {/* Row 1.5: Special Categories & Professional Schools (Law, MBA, Med/MD, Dent/DDS, Pharm, Oriental, Vet, PhD) */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-stone-200/80">
+            <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 mr-1">
+              {pickLang(lang, {
+                ko: "특별 카테고리",
+                en: "Pro & Grad Tracks",
+                zh: "专业学院",
+                ja: "専門大学院",
+                es: "Especiales",
+                pt: "Especiais",
+              })}
+              :
+            </span>
+            <button
+              type="button"
+              onClick={() => setTrackFilter("ALL")}
+              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition ${
+                trackFilter === "ALL"
+                  ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                  : "bg-white text-stone-600 border-stone-300 hover:bg-stone-100"
+              }`}
+            >
+              <span>{lang === "ko" ? "전체" : "All"}</span>
+            </button>
+            {SPECIAL_TRACKS.map((tr) => {
+              const active = trackFilter === tr.key;
+              const cnt = specialTrackCounts[tr.key] || 0;
+              return (
+                <button
+                  key={tr.key}
+                  type="button"
+                  onClick={() => {
+                    const next = active ? "ALL" : tr.key;
+                    setTrackFilter(next);
+                    if (next !== "ALL") {
+                      setRegionFilter("ALL");
+                    }
+                    setExpandedRowId(null);
+                  }}
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition ${
+                    active
+                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B] shadow-[2px_2px_0px_#FDE047]"
+                      : `${tr.accentBg} ${tr.accentText} ${tr.accentBorder} hover:border-[#18181B]`
+                  }`}
+                  title={pickLang(lang, tr.description)}
+                >
+                  <span>{tr.icon}</span>
+                  <span>{pickLang(lang, tr.label)}</span>
+                  {cnt > 0 && (
+                    <span className={`text-[10px] font-mono tabular ${active ? "text-[#FDE047]/90" : "opacity-75"}`}>
+                      {cnt.toLocaleString()}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+            {activeTrackMeta?.vsPairHref && (
+              <Link
+                href={activeTrackMeta.vsPairHref}
+                className="ml-auto inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] px-2.5 py-1 text-xs font-black text-[#111111]"
+              >
+                <BarChart3 className="w-3.5 h-3.5" />
+                <span>{pickLang(lang, activeTrackMeta.shortLabel)} vs 서울대 통계 →</span>
+              </Link>
+            )}
           </div>
 
           {/* Row 2: Region + Offer Count + Year + Admission Type + Toggles + Search */}

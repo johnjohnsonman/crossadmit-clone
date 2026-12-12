@@ -22,6 +22,7 @@ import {
   isSupportedLang,
 } from "@/lib/i18n";
 import { pickLang, REGION_LABELS, SITE_COPY, localizeMatchupTag } from "@/lib/siteTranslations";
+import { SPECIAL_TRACKS } from "@/lib/specialTracks";
 import InteractiveVsHero from "./InteractiveVsHero";
 import { FeaturedDbShelf } from "./FeaturedDbCarousels";
 import UniversityEmblem from "./UniversityEmblem";
@@ -51,7 +52,17 @@ const HOME_REGIONS: Array<{
 ];
 
 const VALID_HOME_REGIONS = new Set<string>(HOME_REGIONS.map((r) => r.id));
-const VIRTUAL_TRACK_SLUGS = new Set(["med", "dent", "pharm", "oriental", "vet"]);
+const VIRTUAL_TRACK_SLUGS = new Set([
+  "med",
+  "dent",
+  "pharm",
+  "oriental",
+  "vet",
+  "law",
+  "mba",
+  "medgrad",
+  "dentgrad",
+]);
 
 function regionMatches(uniRegion: WorldRegion | undefined, selected: HomeRegion): boolean {
   if (selected === "ALL") return true;
@@ -307,38 +318,64 @@ export default function CrossAdmitHomeClient({
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-12 sm:space-y-16">
-      {/* 0. CLEAN WRAPPED REGION BAR (Zero Horizontal Scroll, Zero Clipped Text) */}
-      <section aria-label="Region selector" className="space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-white border-2 border-[#18181B] rounded-xl px-3.5 py-2.5 shadow-[3px_3px_0px_0px_#18181B]">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
-              {pickLang(lang, SITE_COPY.regionPrefix)}
-            </span>
-            {HOME_REGIONS.map((r) => {
-              const active = selectedRegion === r.id;
-              return (
-                <button
-                  key={r.id}
-                  type="button"
-                  onClick={() => handleSelectRegion(r.id)}
-                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black transition cursor-pointer border ${
-                    active
-                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                      : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-[#FEF9C3] hover:text-[#111111]"
-                  }`}
-                >
-                  <span>{r.flag}</span>
-                  <span>{pickLang(lang, REGION_LABELS[r.id])}</span>
-                </button>
-              );
-            })}
+      {/* 0. CLEAN WRAPPED REGION BAR + SPECIAL PROFESSIONAL TRACKS (Zero Horizontal Scroll) */}
+      <section aria-label="Region and special track selector" className="space-y-2">
+        <div className="bg-white border-2 border-[#18181B] rounded-xl px-3.5 py-2.5 shadow-[3px_3px_0px_0px_#18181B] space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
+                {pickLang(lang, SITE_COPY.regionPrefix)}
+              </span>
+              {HOME_REGIONS.map((r) => {
+                const active = selectedRegion === r.id;
+                return (
+                  <button
+                    key={r.id}
+                    type="button"
+                    onClick={() => handleSelectRegion(r.id)}
+                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black transition cursor-pointer border ${
+                      active
+                        ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                        : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-[#FEF9C3] hover:text-[#111111]"
+                    }`}
+                  >
+                    <span>{r.flag}</span>
+                    <span>{pickLang(lang, REGION_LABELS[r.id])}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {autoGeoCountry && (
+              <span className="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-stone-100 text-stone-500 font-black text-[10px] shrink-0">
+                <span>{activeRegionMeta.flag}</span>
+                <span>GEO:{autoGeoCountry}</span>
+              </span>
+            )}
           </div>
-          {autoGeoCountry && (
-            <span className="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-stone-100 text-stone-500 font-black text-[10px] shrink-0">
-              <span>{activeRegionMeta.flag}</span>
-              <span>GEO:{autoGeoCountry}</span>
+
+          <div className="pt-2 border-t border-stone-200/80 flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
+              {pickLang(lang, {
+                ko: "특별 트랙",
+                en: "Pro & Grad",
+                zh: "专业学院",
+                ja: "専門大学院",
+                es: "Posgrado",
+                pt: "Pós & Prof.",
+              })}
             </span>
-          )}
+            {SPECIAL_TRACKS.map((tr) => (
+              <Link
+                key={tr.key}
+                href={`/raw?track=${tr.key}&region=ALL`}
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black transition border ${tr.accentBg} ${tr.accentText} ${tr.accentBorder} hover:border-[#18181B] hover:bg-[#FEF9C3] hover:text-[#111111]`}
+                title={pickLang(lang, tr.description)}
+              >
+                <span>{tr.icon}</span>
+                <span>{pickLang(lang, tr.shortLabel)}</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

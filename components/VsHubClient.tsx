@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { formatShortLabel, formatUniversityName, pickText } from "@/lib/i18n";
-import { localizeMatchupTag } from "@/lib/siteTranslations";
+import { localizeMatchupTag, pickLang } from "@/lib/siteTranslations";
+import { SPECIAL_TRACKS } from "@/lib/specialTracks";
 import InteractiveVsHero from "./InteractiveVsHero";
 import UniversityEmblem from "./UniversityEmblem";
 import type { ComputedComparison } from "@/lib/dataStore";
@@ -259,6 +260,31 @@ export default function VsHubClient({
             </span>
           </button>
         </div>
+      </div>
+
+      {/* Special Categories Quick Bar (Law, MBA, Med/MD, Dent/DDS, Pharm, Oriental, Vet, PhD) */}
+      <div className="flex flex-wrap items-center gap-1.5 bg-white border-2 border-[#18181B] rounded-xl px-3.5 py-2.5 shadow-[3px_3px_0px_#18181B]">
+        <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
+          {pickLang(lang, {
+            ko: "특별 카테고리",
+            en: "Pro & Grad Tracks",
+            zh: "专业学院",
+            ja: "専門大学院",
+            es: "Posgrado",
+            pt: "Pós & Prof.",
+          })}
+        </span>
+        {SPECIAL_TRACKS.map((tr) => (
+          <Link
+            key={tr.key}
+            href={`/raw?track=${tr.key}&region=ALL`}
+            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black transition border ${tr.accentBg} ${tr.accentText} ${tr.accentBorder} hover:border-[#18181B] hover:bg-[#FEF9C3] hover:text-[#111111]`}
+            title={pickLang(lang, tr.description)}
+          >
+            <span>{tr.icon}</span>
+            <span>{pickLang(lang, tr.label)}</span>
+          </Link>
+        ))}
       </div>
 
       {/* 2. Core Stage: Either Clean Focused VS Comparator OR Interactive Blind Guess Quiz */}
