@@ -44,6 +44,13 @@ const MATCHUP_TAG_MAP: Record<string, MultiLangMap> = {
   "아시아 · 싱가포르": { ko: "아시아 · 싱가포르", en: "Singapore Top 2", zh: "亚洲 · 新加坡", ja: "アジア・シンガポール", es: "Singapur Top", pt: "Singapura Top" },
   "북미 · 캐나다": { ko: "북미 · 캐나다", en: "Canada Top 2", zh: "北美 · 加拿大", ja: "北米・カナダ", es: "Canadá Top", pt: "Canadá Top", fr: "Canada Top" },
   "한국 유학": { ko: "한국 유학", en: "Study in Korea", zh: "韩国留学", ja: "韓国留学", es: "Estudiar en Corea", pt: "Estudar na Coreia", vi: "Du học Hàn Quốc" },
+  "글로벌 비교": { ko: "글로벌 비교", en: "Global Comparison", zh: "全球对比", ja: "グローバル比較", es: "Comparación Global", pt: "Comparação Global", fr: "Comparaison Mondiale", de: "Globaler Vergleich", hi: "वैश्विक तुलना" },
+  "일본 사립 최강전 (소케이)": { ko: "일본 사립 최강전 (소케이)", en: "Japan Private Derby (Sokei)", zh: "日本私立最强战 (早庆)", ja: "早慶戦 (私立トップ)", es: "Clásico Privado Japón", pt: "Clássico Privado Japão" },
+  "일본 명문": { ko: "일본 명문", en: "Japan Elite", zh: "日本名校", ja: "日本名門", es: "Élite Japón", pt: "Elite Japão" },
+  "중국 명문": { ko: "중국 명문", en: "China Top Derby", zh: "中国顶尖对决", ja: "中国名門対決", es: "Élite China", pt: "Elite China" },
+  "영국 명문": { ko: "영국 명문", en: "UK Elite", zh: "英国名校", ja: "英国名門", es: "Élite Reino Unido", pt: "Elite Reino Unido" },
+  "미국 명문": { ko: "미국 명문", en: "US Top Matchup", zh: "美国名校对决", ja: "米国名門対決", es: "Top EE.UU.", pt: "Top EUA" },
+  "인도 명문": { ko: "인도 명문", en: "India Elite", zh: "印度名校", ja: "インド名門", hi: "भारत शीर्ष" },
 };
 
 export function localizeMatchupTag(tag: string, lang: Lang): string {

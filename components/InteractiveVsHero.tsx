@@ -300,12 +300,22 @@ function getRegionQuickPresets(
 
 export default function InteractiveVsHero({
   universities,
+  initialComparisons,
   compact = false,
   hideInlineRaw = false,
   externalPair,
   selectedRegion,
 }: {
   universities: AutocompleteUniversity[];
+  initialComparisons?: Array<{
+    id: string;
+    slug1?: string;
+    slug2?: string;
+    percentage1: number;
+    percentage2: number;
+    totalAdmitted: number;
+    ciMargin?: string;
+  }>;
   compact?: boolean;
   hideInlineRaw?: boolean;
   externalPair?: { left: string; right: string; nonce: number } | null;
@@ -347,6 +357,31 @@ export default function InteractiveVsHero({
   useEffect(() => {
     if (!leftSlug || !rightSlug || leftSlug === rightSlug) return;
     let active = true;
+    // Instant 0ms stat hydration from SSR comparisons (never flash SNU 86% on Tokyo vs Kyoto or Harvard vs Stanford!)
+    if (!verifiedOnly && initialComparisons && initialComparisons.length > 0) {
+      const matched = initialComparisons.find(
+        (c) =>
+          (c.slug1 === leftSlug && c.slug2 === rightSlug) ||
+          (c.slug1 === rightSlug && c.slug2 === leftSlug)
+      );
+      if (matched) {
+        const directOrder = matched.slug1 === leftSlug;
+        const leftPct = directOrder ? matched.percentage1 : matched.percentage2;
+        const rightPct = directOrder ? matched.percentage2 : matched.percentage1;
+        const total = matched.totalAdmitted || 0;
+        const choseLeft = Math.round((total * leftPct) / 100);
+        setStats({
+          leftPct,
+          rightPct,
+          choseLeft,
+          choseRight: Math.max(0, total - choseLeft),
+          totalAdmitted: total,
+          ciMargin: matched.ciMargin || "±5.0%",
+          dataSource: "curated",
+          matchedComparisonId: matched.id,
+        });
+      }
+    }
     setLoading(true);
     setPreviewFilter("ALL");
     setExpandedId(null);
@@ -373,7 +408,7 @@ export default function InteractiveVsHero({
     return () => {
       active = false;
     };
-  }, [leftSlug, rightSlug, verifiedOnly]);
+  }, [leftSlug, rightSlug, verifiedOnly, initialComparisons]);
 
   const leftUni = universities.find((u) => u.slug === leftSlug) || universities[0];
   const rightUni = universities.find((u) => u.slug === rightSlug) || universities[1];

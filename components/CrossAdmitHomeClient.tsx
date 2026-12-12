@@ -345,6 +345,7 @@ export default function CrossAdmitHomeClient({
       {/* 1. HERO SECTION — BIG FULL-WIDTH VS ARENA (Single Focus Above the Fold) */}
       <InteractiveVsHero
         universities={universities}
+        initialComparisons={comparisons}
         compact={false}
         hideInlineRaw
         selectedRegion={selectedRegion}
