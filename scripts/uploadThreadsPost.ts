@@ -147,6 +147,7 @@ export interface SocialPostManifest {
   lang: string;
   url: string;
   imagePath?: string;
+  carouselImages?: string[];
   threads: {
     text: string;
     replyText?: string;
@@ -157,10 +158,27 @@ export interface SocialPostManifest {
   };
 }
 
+async function createContainerOnly(
+  userId: string,
+  token: string,
+  params: Record<string, string>
+): Promise<string> {
+  const createBody = new URLSearchParams({ ...params, access_token: token });
+  const cRes = await fetch(`${THREADS_BASE}/${userId}/threads`, {
+    method: "POST",
+    body: createBody,
+  });
+  const cJson = (await cRes.json()) as { id?: string; error?: unknown };
+  if (!cRes.ok || !cJson.id) {
+    throw new Error(`Threads item container create failed (${cRes.status}): ${JSON.stringify(cJson)}`);
+  }
+  return cJson.id;
+}
+
 export async function publishToThreads(
   manifestPath: string,
   opts?: { dryRun?: boolean }
-): Promise<{ postId: string; replyId?: string; dryRun?: boolean }> {
+): Promise<{ postId: string; permalink?: string; replyId?: string; dryRun?: boolean }> {
   const env = { ...loadEnvLocal(), ...process.env };
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8")) as SocialPostManifest;
 
@@ -180,6 +198,7 @@ export async function publishToThreads(
 
   if (opts?.dryRun) {
     console.log("[Threads DRY-RUN] Main post:\n", manifest.threads.text);
+    console.log("[Threads DRY-RUN] Slides:", manifest.carouselImages?.length || (manifest.imagePath ? 1 : 0));
     if (manifest.threads.replyText) {
       console.log("[Threads DRY-RUN] Auto self-reply:\n", manifest.threads.replyText);
     }
@@ -203,8 +222,28 @@ export async function publishToThreads(
     console.log(`[Threads] Auto-resolved @${meJson.username || "unknown"} (id=${userId})`);
   }
 
+  const validCarouselPaths = (manifest.carouselImages || []).filter((p) => fs.existsSync(p));
   let postId: string;
-  if (manifest.imagePath && fs.existsSync(manifest.imagePath)) {
+
+  if (validCarouselPaths.length >= 2) {
+    // Publish authentic multi-photo real-campus Carousel (editorial cover + real campus photos!)
+    const childIds: string[] = [];
+    for (const imgPath of validCarouselPaths.slice(0, 10)) {
+      const publicUrl = await uploadPublicImage(env, imgPath);
+      const childId = await createContainerOnly(userId, token, {
+        media_type: "IMAGE",
+        image_url: publicUrl,
+        is_carousel_item: "true",
+      });
+      childIds.push(childId);
+    }
+    await new Promise((r) => setTimeout(r, 4000));
+    postId = await createAndPublishContainer(userId, token, {
+      media_type: "CAROUSEL",
+      children: childIds.join(","),
+      text: manifest.threads.text,
+    });
+  } else if (manifest.imagePath && fs.existsSync(manifest.imagePath)) {
     const publicImageUrl = await uploadPublicImage(env, manifest.imagePath);
     postId = await createAndPublishContainer(userId, token, {
       media_type: "IMAGE",
@@ -218,6 +257,8 @@ export async function publishToThreads(
     });
   }
 
+  const permalink = await fetchThreadPermalink(postId, token);
+
   let replyId: string | undefined;
   if (manifest.threads.replyText) {
     await new Promise((r) => setTimeout(r, 2500));
@@ -228,8 +269,10 @@ export async function publishToThreads(
     });
   }
 
-  console.log(`[Threads] Published postId=${postId}${replyId ? ` replyId=${replyId}` : ""}`);
-  return { postId, replyId };
+  console.log(
+    `[Threads] Published postId=${postId}${permalink ? ` url=${permalink}` : ""}${replyId ? ` replyId=${replyId}` : ""}`
+  );
+  return { postId, permalink, replyId };
 }
 
 async function fetchThreadPermalink(postId: string, token: string): Promise<string | undefined> {
