@@ -16,7 +16,7 @@
     "admittedMajors": {
       "덕성여자대학교": "약학과",
       "동덕여자대학교": "약학과",
-      "서울여자대학교": "약학과"
+      "서울여자대학교": "수학교육과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [],
@@ -530,11 +530,11 @@
     ],
     "registeredSlug": "dongshin",
     "admittedMajors": {
-      "동신대학교": "한의예과",
+      "동신대학교": "자연과학통합(Natural Sciences)",
       "원광대학교": "한의예과",
       "대전대학교": "한의예과"
     },
-    "registeredMajor": "한의예과",
+    "registeredMajor": "자연과학통합(Natural Sciences)",
     "reasonTags": [],
     "quote": "원광대 한의예과 예비와 대전대 한의예과 동시합격 후 전남 나주 지역인재 장학과 광주 한방병원 실습 연계를 보고 동신대학교 한의예과에 등록했습니다.",
     "review": "원광대 한의예과 예비와 대전대 한의예과 동시합격 후 전남 나주 지역인재 장학과 광주 한방병원 실습 연계를 보고 동신대학교 한의예과에 등록했습니다.",
@@ -596,7 +596,7 @@
     "admittedMajors": {
       "우석대학교": "약학과",
       "원광대학교": "약학과",
-      "전북대학교": "약학과"
+      "전북대학교": "자연계열"
     },
     "registeredMajor": "약학과",
     "reasonTags": [],
@@ -724,7 +724,7 @@
     "admittedMajors": {
       "호서대학교": "반도체공학과",
       "선문대학교": "반도체공학과",
-      "남서울대학교": "반도체공학과"
+      "남서울대학교": "공과대학"
     },
     "registeredMajor": "반도체공학과",
     "reasonTags": [],
@@ -979,11 +979,11 @@
     ],
     "registeredSlug": "cu-kr",
     "admittedMajors": {
-      "대구가톨릭대학교": "약학과",
+      "대구가톨릭대학교": "미래자동차공학과",
       "영남대학교": "약학과",
       "계명대학교": "약학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "미래자동차공학과",
     "reasonTags": [],
     "quote": "영남대 약학과 예비와 계명대 약학과를 함께 합격했으나 대구 지역 약사 동문 네트워크와 장학 조건이 좋아 대구가톨릭대학교 약학과에 등록했습니다.",
     "review": "영남대 약학과 예비와 계명대 약학과를 함께 합격했으나 대구 지역 약사 동문 네트워크와 장학 조건이 좋아 대구가톨릭대학교 약학과에 등록했습니다.",
@@ -1011,11 +1011,11 @@
     ],
     "registeredSlug": "dhu-kr",
     "admittedMajors": {
-      "대구한의대학교": "한의예과",
+      "대구한의대학교": "화장품공학부",
       "대전대학교": "한의예과",
       "원광대학교": "한의예과"
     },
-    "registeredMajor": "한의예과",
+    "registeredMajor": "화장품공학부",
     "reasonTags": [],
     "quote": "대전대 한의예과와 원광대 한의예과에 동시 합격했으나 한방병원 실습 규모와 대구·경북 본가 접근성이 좋아 대구한의대학교 한의예과를 선택했습니다.",
     "review": "대전대 한의예과와 원광대 한의예과에 동시 합격했으나 한방병원 실습 규모와 대구·경북 본가 접근성이 좋아 대구한의대학교 한의예과를 선택했습니다.",
@@ -1044,7 +1044,7 @@
     "registeredSlug": "cha",
     "admittedMajors": {
       "차의과학대학교": "약학과",
-      "단국대학교": "약학과",
+      "단국대학교": "동물생명·축산학과",
       "가천대학교": "약학과"
     },
     "registeredMajor": "약학과",
@@ -1076,7 +1076,7 @@
     "registeredSlug": "kosin",
     "admittedMajors": {
       "고신대학교": "의예과",
-      "부산대학교": "의예과",
+      "부산대학교": "공과대학",
       "동아대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -1109,8 +1109,8 @@
     "registeredSlug": "eulji",
     "admittedMajors": {
       "을지대학교": "간호학과(성남)",
-      "가천대학교": "간호학과(성남)",
-      "차의과학대학교": "간호학과(성남)"
+      "가천대학교": "간호학과",
+      "차의과학대학교": "간호학과"
     },
     "registeredMajor": "간호학과(성남)",
     "reasonTags": [],
@@ -1143,8 +1143,8 @@
     "registeredSlug": "ulsan-med",
     "admittedMajors": {
       "울산대학교": "의예과",
-      "서울대학교": "의예과",
-      "연세대학교(서울캠)": "의예과",
+      "서울대학교": "공과대학",
+      "연세대학교(서울캠)": "자연계열",
       "성균관대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -1179,7 +1179,7 @@
     "admittedMajors": {
       "한경국립대학교": "전기전자제어공학과",
       "수원대학교": "전기전자제어공학과",
-      "대진대학교": "전기전자제어공학과"
+      "대진대학교": "공과대학"
     },
     "registeredMajor": "전기전자제어공학과",
     "reasonTags": [],
@@ -1210,8 +1210,8 @@
     "registeredSlug": "ut-kr",
     "admittedMajors": {
       "국립한국교통대학교": "철도운전시스템공학과",
-      "충북대학교": "철도운전시스템공학과",
-      "한밭대학교": "철도운전시스템공학과"
+      "충북대학교": "공과대학",
+      "한밭대학교": "공과대학"
     },
     "registeredMajor": "철도운전시스템공학과",
     "reasonTags": [],
@@ -1241,11 +1241,11 @@
     ],
     "registeredSlug": "mokpo-u",
     "admittedMajors": {
-      "국립목포대학교": "약학과",
+      "국립목포대학교": "자연과학통합(Natural Sciences)",
       "조선대학교": "약학과",
       "원광대학교": "약학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "자연과학통합(Natural Sciences)",
     "reasonTags": [],
     "quote": "조선대 약학과와 원광대 약학과에 동시 합격했으나 국립대 학비와 소수정예 약대 장학 지원이 좋아 국립목포대학교 약학과를 선택했습니다.",
     "review": "조선대 약학과와 원광대 약학과에 동시 합격했으나 국립대 학비와 소수정예 약대 장학 지원이 좋아 국립목포대학교 약학과를 선택했습니다.",
@@ -1274,11 +1274,11 @@
     ],
     "registeredSlug": "scnu-kr",
     "admittedMajors": {
-      "국립순천대학교": "약학과",
-      "전남대학교": "약학과",
+      "국립순천대학교": "화학과",
+      "전남대학교": "자연계열",
       "조선대학교": "약학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "화학과",
     "reasonTags": [],
     "quote": "전남대 자연계열과 조선대 약학과 추합을 함께 받았습니다. 국립대 등록금과 전남 동부권 통학 편의를 고려해 국립순천대학교 약학과에 최종 등록했습니다.",
     "review": "전남대 자연계열과 조선대 약학과 추합을 함께 받았습니다. 국립대 등록금과 전남 동부권 통학 편의를 고려해 국립순천대학교 약학과에 최종 등록했습니다.",
@@ -1341,8 +1341,8 @@
     "registeredSlug": "changwon-u",
     "admittedMajors": {
       "창원대학교": "메카트로닉스융합부품공학과",
-      "경상국립대학교": "메카트로닉스융합부품공학과",
-      "경남대학교": "메카트로닉스융합부품공학과"
+      "경상국립대학교": "공과대학",
+      "경남대학교": "기계공학과"
     },
     "registeredMajor": "메카트로닉스융합부품공학과",
     "reasonTags": [],
@@ -1406,7 +1406,7 @@
     "registeredSlug": "hanbat",
     "admittedMajors": {
       "한밭대학교": "컴퓨터공학과",
-      "충북대학교": "컴퓨터공학과",
+      "충북대학교": "자연계열",
       "청주대학교": "컴퓨터공학과"
     },
     "registeredMajor": "컴퓨터공학과",
@@ -1438,8 +1438,8 @@
     "registeredSlug": "hanbat",
     "admittedMajors": {
       "한밭대학교": "기계공학과",
-      "한남대학교": "기계공학과",
-      "배재대학교": "기계공학과"
+      "한남대학교": "공과대학",
+      "배재대학교": "공과대학"
     },
     "registeredMajor": "기계공학과",
     "reasonTags": [],
@@ -1471,7 +1471,7 @@
     "admittedMajors": {
       "금오공과대학교": "전자공학부",
       "경북대학교": "전자공학부",
-      "대구대학교": "전자공학부"
+      "대구대학교": "공과대학"
     },
     "registeredMajor": "전자공학부",
     "reasonTags": [],
@@ -1502,7 +1502,7 @@
     "registeredSlug": "kumoh",
     "admittedMajors": {
       "금오공과대학교": "기계공학과",
-      "영남대학교": "기계공학과",
+      "영남대학교": "기계공학부",
       "계명대학교": "기계공학과"
     },
     "registeredMajor": "기계공학과",
@@ -1600,7 +1600,7 @@
     "registeredSlug": "dongguk-wise",
     "admittedMajors": {
       "동국대학교 WISE캠퍼스": "한의예과",
-      "대구한의대학교": "한의예과",
+      "대구한의대학교": "화장품공학부",
       "대전대학교": "한의예과"
     },
     "registeredMajor": "한의예과",
@@ -1665,7 +1665,7 @@
     "admittedMajors": {
       "고려대학교 세종캠퍼스": "약학과",
       "충남대학교": "약학과",
-      "단국대학교": "약학과"
+      "단국대학교": "자원환경공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [],
@@ -1732,7 +1732,7 @@
       "연세대학교 미래캠퍼스": "의예과",
       "한림대학교": "의예과",
       "순천향대학교": "의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -1798,7 +1798,7 @@
     "registeredSlug": "hanyang-erica",
     "admittedMajors": {
       "한양대학교 ERICA": "로봇공학과",
-      "아주대학교": "로봇공학과",
+      "아주대학교": "기계공학과",
       "인하대학교": "로봇공학과",
       "서울과학기술대학교": "로봇공학과"
     },
@@ -1960,7 +1960,7 @@
     "registeredSlug": "bnue",
     "admittedMajors": {
       "부산교육대학교": "초등교육과",
-      "부산대학교": "초등교육과",
+      "부산대학교": "경영학과",
       "서울시립대학교": "초등교육과"
     },
     "registeredMajor": "초등교육과",
@@ -2185,8 +2185,8 @@
     "registeredSlug": "knuch",
     "admittedMajors": {
       "한국전통문화대학교": "전통건축학과",
-      "충남대학교": "전통건축학과",
-      "공주대학교": "전통건축학과"
+      "충남대학교": "건축학과",
+      "공주대학교": "건축학과"
     },
     "registeredMajor": "전통건축학과",
     "reasonTags": [],
@@ -2218,8 +2218,8 @@
     "registeredSlug": "mmu-kr",
     "admittedMajors": {
       "국립목포해양대학교": "해상운송학부",
-      "전남대학교": "해상운송학부",
-      "조선대학교": "해상운송학부"
+      "전남대학교": "공과대학",
+      "조선대학교": "기계공학과"
     },
     "registeredMajor": "해상운송학부",
     "reasonTags": [],
@@ -2284,8 +2284,8 @@
     "registeredSlug": "kmou",
     "admittedMajors": {
       "국립한국해양대학교": "항해융합학부(해사대학)",
-      "부산대학교": "항해융합학부(해사대학)",
-      "부경대학교": "항해융합학부(해사대학)"
+      "부산대학교": "공과대학",
+      "부경대학교": "공과대학"
     },
     "registeredMajor": "항해융합학부(해사대학)",
     "reasonTags": [],
@@ -2351,9 +2351,9 @@
     "registeredSlug": "koreatech",
     "admittedMajors": {
       "한국기술교육대학교": "기계공학부",
-      "충남대학교": "기계공학부",
+      "충남대학교": "기계공학과",
       "아주대학교": "기계공학부",
-      "인하대학교": "기계공학부"
+      "인하대학교": "공과대학"
     },
     "registeredMajor": "기계공학부",
     "reasonTags": [],
@@ -2385,7 +2385,7 @@
     "registeredSlug": "kau",
     "admittedMajors": {
       "한국항공대학교": "항공우주공학과",
-      "아주대학교": "항공우주공학과",
+      "아주대학교": "기계공학과",
       "서울과학기술대학교": "항공우주공학과"
     },
     "registeredMajor": "항공우주공학과",
@@ -2417,7 +2417,7 @@
     "registeredSlug": "kau",
     "admittedMajors": {
       "한국항공대학교": "항공운항학과",
-      "인하대학교": "항공운항학과",
+      "인하대학교": "항공우주공학과",
       "건국대학교(서울캠)": "항공운항학과"
     },
     "registeredMajor": "항공운항학과",
@@ -2646,8 +2646,8 @@
     "registeredSlug": "dgist",
     "admittedMajors": {
       "DGIST": "반도체공학과(삼성전자 계약)",
-      "고려대학교(서울캠)": "반도체공학과(삼성전자 계약)",
-      "GIST": "반도체공학과(삼성전자 계약)"
+      "고려대학교(서울캠)": "신소재공학부",
+      "GIST": "반도체공학과"
     },
     "registeredMajor": "반도체공학과(삼성전자 계약)",
     "reasonTags": [],
@@ -2682,7 +2682,7 @@
     "admittedMajors": {
       "DGIST": "융복합대학 기초학부",
       "성균관대학교": "융복합대학 기초학부",
-      "한양대학교": "융복합대학 기초학부",
+      "한양대학교": "기계공학부",
       "경북대학교": "융복합대학 기초학부"
     },
     "registeredMajor": "융복합대학 기초학부",
@@ -2791,7 +2791,7 @@
     ],
     "admittedMajors": {
       "UNIST": "이공계열(반도체·AI)",
-      "연세대학교(서울캠)": "이공계열(반도체·AI)",
+      "연세대학교(서울캠)": "전기전자공학부",
       "고려대학교(서울캠)": "이공계열(반도체·AI)"
     },
     "registeredMajor": "이공계열(반도체·AI)",
@@ -2865,7 +2865,7 @@
     "admittedMajors": {
       "경찰대학": "법학과",
       "서울대학교": "법학과",
-      "연세대학교(서울캠)": "법학과"
+      "연세대학교(서울캠)": "경제학부"
     },
     "registeredMajor": "법학과",
     "reasonTags": [],
@@ -2999,7 +2999,7 @@
     "registeredSlug": "afa-kr",
     "admittedMajors": {
       "공군사관학교": "항공우주공학과",
-      "고려대학교(서울캠)": "항공우주공학과",
+      "고려대학교(서울캠)": "기계공학부",
       "KAIST": "항공우주공학과"
     },
     "registeredMajor": "항공우주공학과",
@@ -3068,7 +3068,7 @@
     "admittedMajors": {
       "해군사관학교": "해양학과",
       "한양대학교": "해양학과",
-      "부산대학교": "해양학과"
+      "부산대학교": "기계공학부"
     },
     "registeredMajor": "해양학과",
     "reasonTags": [],
@@ -19191,7 +19191,7 @@
     ],
     "admittedMajors": {
       "전남대학교": "화학공학부",
-      "조선대학교": "수의예과",
+      "조선대학교": "수학과",
       "충남대학교": "화학공학부"
     },
     "rejectedUniversities": [
@@ -19367,7 +19367,7 @@
     ],
     "admittedMajors": {
       "전남대학교": "화학공학부",
-      "조선대학교": "수의예과",
+      "조선대학교": "화학공학과",
       "원광대학교": "화학공학부"
     },
     "rejectedUniversities": [
@@ -19544,7 +19544,7 @@
     ],
     "admittedMajors": {
       "전남대학교": "화학공학부",
-      "조선대학교": "수의예과",
+      "조선대학교": "기계공학부",
       "전북대학교": "화학공학부"
     },
     "rejectedUniversities": [
@@ -19634,7 +19634,7 @@
     "admittedMajors": {
       "충남대학교": "수의예과",
       "충북대학교": "컴퓨터융합학부",
-      "순천향대학교": "수의예과"
+      "순천향대학교": "수학과"
     },
     "rejectedUniversities": [
       "아주대학교"
@@ -19810,7 +19810,7 @@
     "admittedMajors": {
       "충북대학교": "수의예과",
       "충남대학교": "컴퓨터융합학부",
-      "한국기술교육대학교": "수의예과"
+      "한국기술교육대학교": "도시공학과"
     },
     "rejectedUniversities": [
       "아주대학교"
@@ -19989,7 +19989,7 @@
     "admittedMajors": {
       "충북대학교": "수의예과",
       "충남대학교": "컴퓨터융합학부",
-      "단국대학교": "수의예과"
+      "단국대학교": "수학과"
     },
     "rejectedUniversities": [
       "아주대학교"
@@ -20962,7 +20962,7 @@
     "admittedMajors": {
       "경상국립대학교": "수의예과",
       "창원대학교": "경영학과",
-      "인제대학교": "수의예과"
+      "인제대학교": "컴퓨터공학과"
     },
     "rejectedUniversities": [
       "인하대학교"
@@ -23149,9 +23149,9 @@
       "eulji"
     ],
     "admittedMajors": {
-      "한동대학교": "수의예과",
+      "한동대학교": "안전공학과",
       "제주대학교": "전산전자공학부",
-      "을지대학교": "수의예과"
+      "을지대학교": "전기전자공학부"
     },
     "rejectedUniversities": [
       "경북대학교"
@@ -23161,7 +23161,7 @@
     ],
     "registeredUniversity": "한동대학교",
     "registeredSlug": "handong",
-    "registeredMajor": "수의예과",
+    "registeredMajor": "안전공학과",
     "reasonTags": [
       "학과 커리큘럼",
       "취업·인프라",
@@ -26608,7 +26608,7 @@
       "knu"
     ],
     "admittedMajors": {
-      "서울대학교": "첨단융합학부",
+      "서울대학교": "공과대학",
       "경북대학교": "의예과"
     },
     "registeredUniversity": "경북대학교",
@@ -26833,7 +26833,7 @@
     ],
     "admittedMajors": {
       "서울대학교": "수리과학부",
-      "중앙대학교": "의예과"
+      "중앙대학교": "정보통신공학과"
     },
     "rejectedUniversities": [
       "성균관대학교"
@@ -26843,7 +26843,7 @@
     ],
     "registeredUniversity": "중앙대학교",
     "registeredSlug": "cau",
-    "registeredMajor": "의예과",
+    "registeredMajor": "정보통신공학과",
     "reasonTags": [
       "의예과 진학",
       "전문직 안정성",
@@ -27916,7 +27916,7 @@
     ],
     "admittedMajors": {
       "서울대학교": "재료공학부",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "자연계열"
     },
     "registeredUniversity": "서울대학교",
     "registeredSlug": "snu",
@@ -28176,7 +28176,7 @@
     ],
     "admittedMajors": {
       "서울대학교": "항공우주공학과",
-      "중앙대학교": "의예과",
+      "중앙대학교": "금융공학·퀀트",
       "성균관대학교": "항공우주공학과"
     },
     "rejectedUniversities": [
@@ -28187,7 +28187,7 @@
     ],
     "registeredUniversity": "중앙대학교",
     "registeredSlug": "cau",
-    "registeredMajor": "의예과",
+    "registeredMajor": "금융공학·퀀트",
     "reasonTags": [
       "의예과 진학",
       "전문직 안정성",
@@ -28610,7 +28610,7 @@
       "jnu"
     ],
     "admittedMajors": {
-      "서울대학교": "재료공학부",
+      "서울대학교": "공과대학",
       "전남대학교": "의예과"
     },
     "rejectedUniversities": [
@@ -28958,7 +28958,7 @@
       "yonsei"
     ],
     "admittedMajors": {
-      "서울대학교": "건설환경공학부",
+      "서울대학교": "공과대학",
       "계명대학교": "의예과",
       "연세대학교": "건설환경공학부"
     },
@@ -29517,7 +29517,7 @@
     ],
     "admittedMajors": {
       "서울대학교": "전기정보공학부",
-      "중앙대학교": "의예과"
+      "중앙대학교": "기계공학과"
     },
     "rejectedUniversities": [
       "가톨릭대학교"
@@ -29527,7 +29527,7 @@
     ],
     "registeredUniversity": "중앙대학교",
     "registeredSlug": "cau",
-    "registeredMajor": "의예과",
+    "registeredMajor": "기계공학과",
     "reasonTags": [
       "의예과 진학",
       "전문직 안정성",
@@ -30636,7 +30636,7 @@
       "knu"
     ],
     "admittedMajors": {
-      "서울대학교": "원자핵공학과",
+      "서울대학교": "공과대학",
       "경북대학교": "의예과"
     },
     "registeredUniversity": "경북대학교",
@@ -30861,7 +30861,7 @@
     ],
     "admittedMajors": {
       "서울대학교": "첨단융합학부",
-      "중앙대학교": "의예과"
+      "중앙대학교": "동물생명·축산학과"
     },
     "rejectedUniversities": [
       "울산대학교"
@@ -30871,7 +30871,7 @@
     ],
     "registeredUniversity": "중앙대학교",
     "registeredSlug": "cau",
-    "registeredMajor": "의예과",
+    "registeredMajor": "동물생명·축산학과",
     "reasonTags": [
       "의예과 진학",
       "전문직 안정성",
@@ -46499,7 +46499,7 @@
     "registeredSlug": "jbnu",
     "admittedMajors": {
       "전북대학교": "수의학과",
-      "강원대학교": "수의학과"
+      "강원대학교": "섬유공학과"
     },
     "registeredMajor": "수의학과",
     "reasonTags": [
@@ -53794,10 +53794,10 @@
     ],
     "registeredSlug": "dankook",
     "admittedMajors": {
-      "단국대학교": "치의예과",
+      "단국대학교": "기계공학과",
       "강릉대학교": "치의예과"
     },
-    "registeredMajor": "치의예과",
+    "registeredMajor": "기계공학과",
     "reasonTags": [
       "정시"
     ],
@@ -61221,7 +61221,7 @@
     "registeredSlug": "cku",
     "admittedMajors": {
       "가톨릭관동대학교": "의학과",
-      "대구한의대학교": "한의학과"
+      "대구한의대학교": "화장품공학부"
     },
     "registeredMajor": "의학과",
     "reasonTags": [
@@ -62288,9 +62288,9 @@
     ],
     "registeredUniversity": "단국대학교(천안캠)",
     "registeredSlug": "dankook-cheonan",
-    "registeredMajor": "치의예과",
+    "registeredMajor": "물리학과",
     "admittedMajors": {
-      "단국대학교(천안캠)": "치의예과",
+      "단국대학교(천안캠)": "물리학과",
       "원광대학교": "치의예과",
       "조선대학교": "치의예과"
     },
@@ -62326,11 +62326,11 @@
     ],
     "registeredUniversity": "단국대학교(천안캠)",
     "registeredSlug": "dankook-cheonan",
-    "registeredMajor": "약학과",
+    "registeredMajor": "물리학과",
     "admittedMajors": {
-      "단국대학교(천안캠)": "약학과",
+      "단국대학교(천안캠)": "물리학과",
       "충남대학교": "약학과",
-      "순천향대학교": "약학과",
+      "순천향대학교": "항공우주공학과",
       "충북대학교": "약학과"
     },
     "reasonTags": [
@@ -103233,8 +103233,8 @@
     "registeredSlug": "jnu",
     "admittedMajors": {
       "전남대학교": "수의예과",
-      "연세대학교 미래캠퍼스": "수의예과",
-      "고려대학교 세종캠퍼스": "수의예과",
+      "연세대학교 미래캠퍼스": "자원환경공학과",
+      "고려대학교 세종캠퍼스": "컴퓨터교육과",
       "제주대학교": "수의예과"
     },
     "registeredMajor": "수의예과",
@@ -105602,8 +105602,8 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
-      "중앙대학교": "의예과",
-      "부산교육대학교": "의예과",
+      "중앙대학교": "컴퓨터공학과",
+      "부산교육대학교": "초등컴퓨터교육전공",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -106702,10 +106702,10 @@
       "eulji"
     ],
     "admittedMajors": {
-      "중앙대학교": "약학과",
-      "서일대학교": "약학과"
+      "중앙대학교": "전자공학과",
+      "서일대학교": "농업·식물생명과학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "전자공학과",
     "reasonTags": [
       "전공 적합성",
       "취업·진로",
@@ -285291,7 +285291,7 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "연세대학교(서울캠)": "수의예과"
+      "연세대학교(서울캠)": "화공생명공학부"
     },
     "registeredMajor": "수의예과",
     "reasonTags": [],
@@ -285662,7 +285662,7 @@
     "registeredSlug": "wku",
     "admittedMajors": {
       "원광대학교": "치의예과",
-      "고신대학교": "치의예과"
+      "고신대학교": "금융공학·퀀트"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [],
@@ -314447,10 +314447,10 @@
     ],
     "registeredSlug": "dongshin",
     "admittedMajors": {
-      "동신대학교": "한의예과",
-      "유원대학교": "한의예과"
+      "동신대학교": "정보통신공학과",
+      "유원대학교": "물리학과"
     },
-    "registeredMajor": "한의예과",
+    "registeredMajor": "정보통신공학과",
     "rejectedUniversities": [
       "호남대학교",
       "상지대학교"
@@ -318529,11 +318529,11 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "제약학과",
+      "중앙대학교": "물리학과",
       "서울대학교": "화학생물공학부",
       "연세대학교(서울캠)": "제약학과"
     },
-    "registeredMajor": "제약학과",
+    "registeredMajor": "물리학과",
     "reasonTags": [
       "전공적성",
       "진로안정"
@@ -318703,7 +318703,7 @@
     "admittedMajors": {
       "가천대학교": "제약학과",
       "서울대학교": "생명과학부",
-      "KAIST": "제약학과"
+      "KAIST": "토목공학과"
     },
     "registeredMajor": "제약학과",
     "reasonTags": [
@@ -319076,7 +319076,7 @@
     "admittedMajors": {
       "아주대학교": "약학과",
       "서울대학교": "생명과학부",
-      "KAIST": "약학과"
+      "KAIST": "에너지공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -319660,7 +319660,7 @@
     "admittedMajors": {
       "성균관대학교": "제약학과",
       "서울대학교": "생명과학부",
-      "KAIST": "제약학과"
+      "KAIST": "미래자동차공학과"
     },
     "registeredMajor": "제약학과",
     "reasonTags": [
@@ -320134,11 +320134,11 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "제약학과",
+      "중앙대학교": "항공우주공학과",
       "서울대학교": "전기정보공학부",
       "고려대학교(서울캠)": "제약학과"
     },
-    "registeredMajor": "제약학과",
+    "registeredMajor": "항공우주공학과",
     "reasonTags": [
       "장학금",
       "연구환경"
@@ -320340,11 +320340,11 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "제약학과",
+      "중앙대학교": "자유전공학부",
       "서울대학교": "화학부",
-      "KAIST": "제약학과"
+      "KAIST": "자유전공학부"
     },
-    "registeredMajor": "제약학과",
+    "registeredMajor": "자유전공학부",
     "reasonTags": [
       "캠퍼스·입지",
       "동문네트워크"
@@ -320772,7 +320772,7 @@
     "admittedMajors": {
       "국립강릉원주대학교": "치의예과",
       "서울대학교": "컴퓨터공학부",
-      "KAIST": "치의예과"
+      "KAIST": "생명화학공학과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -320907,11 +320907,11 @@
     ],
     "registeredSlug": "dankook",
     "admittedMajors": {
-      "단국대학교": "치의예과",
+      "단국대학교": "조선해양공학과",
       "서울대학교": "전기정보공학부",
-      "고려대학교(서울캠)": "치의예과"
+      "고려대학교(서울캠)": "섬유공학과"
     },
-    "registeredMajor": "치의예과",
+    "registeredMajor": "조선해양공학과",
     "reasonTags": [
       "커리큘럼",
       "취업아웃풋"
@@ -321073,7 +321073,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "전기정보공학부",
-      "단국대학교": "치의예과"
+      "단국대학교": "동물생명·축산학과"
     },
     "registeredMajor": "전기정보공학부",
     "reasonTags": [
@@ -321109,7 +321109,7 @@
     "admittedMajors": {
       "부산대학교": "치의예과",
       "서울대학교": "전기정보공학부",
-      "고려대학교(서울캠)": "치의예과"
+      "고려대학교(서울캠)": "산업경영공학과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -321142,11 +321142,11 @@
     ],
     "registeredSlug": "dankook",
     "admittedMajors": {
-      "단국대학교": "치의학과",
+      "단국대학교": "동물생명·축산학과",
       "서울대학교": "생명과학부",
       "연세대학교(서울캠)": "치의학과"
     },
-    "registeredMajor": "치의학과",
+    "registeredMajor": "동물생명·축산학과",
     "reasonTags": [
       "전공적성",
       "진로안정"
@@ -321411,10 +321411,10 @@
     ],
     "registeredSlug": "dankook",
     "admittedMajors": {
-      "단국대학교": "치의예과",
+      "단국대학교": "전자공학과",
       "서울대학교": "전기정보공학부"
     },
-    "registeredMajor": "치의예과",
+    "registeredMajor": "전자공학과",
     "reasonTags": [
       "전공적성",
       "진로안정"
@@ -321443,10 +321443,10 @@
     ],
     "registeredSlug": "dankook",
     "admittedMajors": {
-      "단국대학교": "치의학과",
+      "단국대학교": "물리학과",
       "서울대학교": "기계공학부"
     },
-    "registeredMajor": "치의학과",
+    "registeredMajor": "물리학과",
     "reasonTags": [
       "전공적성",
       "진로안정"
@@ -321647,7 +321647,7 @@
     "admittedMajors": {
       "연세대학교(서울캠)": "치의예과",
       "서울대학교": "생명과학부",
-      "KAIST": "치의예과"
+      "KAIST": "자연과학통합(Natural Sciences)"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -322047,10 +322047,10 @@
     ],
     "registeredSlug": "dankook",
     "admittedMajors": {
-      "단국대학교": "치의예과",
+      "단국대학교": "도시공학과",
       "서울대학교": "화학생물공학부"
     },
-    "registeredMajor": "치의예과",
+    "registeredMajor": "도시공학과",
     "reasonTags": [
       "전공적성",
       "진로안정"
@@ -322116,7 +322116,7 @@
     "admittedMajors": {
       "전남대학교": "치의학과",
       "서울대학교": "기계공학부",
-      "KAIST": "치의학과"
+      "KAIST": "토목공학과"
     },
     "registeredMajor": "치의학과",
     "reasonTags": [
@@ -322149,11 +322149,11 @@
     ],
     "registeredSlug": "dankook",
     "admittedMajors": {
-      "단국대학교": "치의예과",
+      "단국대학교": "교통공학과",
       "서울대학교": "화학생물공학부",
-      "고려대학교(서울캠)": "치의예과"
+      "고려대학교(서울캠)": "자원환경공학과"
     },
-    "registeredMajor": "치의예과",
+    "registeredMajor": "교통공학과",
     "reasonTags": [
       "캠퍼스·입지",
       "동문네트워크"
@@ -322351,7 +322351,7 @@
     "admittedMajors": {
       "국립강릉원주대학교": "치의학과",
       "서울대학교": "전기정보공학부",
-      "KAIST": "치의학과"
+      "KAIST": "화학생물공학부"
     },
     "registeredMajor": "치의학과",
     "reasonTags": [
@@ -322592,7 +322592,7 @@
     "admittedMajors": {
       "경희대학교(서울캠)": "한의학과",
       "서울대학교": "자유전공학부",
-      "연세대학교(서울캠)": "한의학과"
+      "연세대학교(서울캠)": "화공생명공학부"
     },
     "registeredMajor": "한의학과",
     "reasonTags": [
@@ -323303,7 +323303,7 @@
     "admittedMajors": {
       "가천대학교": "한의예과",
       "서울대학교": "경제학부",
-      "고려대학교(서울캠)": "한의예과"
+      "고려대학교(서울캠)": "반도체공학과(SK하이닉스)"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -323517,7 +323517,7 @@
     "admittedMajors": {
       "동국대학교(서울캠)": "한의예과",
       "서울대학교": "경제학부",
-      "연세대학교(서울캠)": "한의예과"
+      "연세대학교(서울캠)": "화공생명공학부"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -323554,7 +323554,7 @@
     "admittedMajors": {
       "원광대학교": "한의예과",
       "서울대학교": "화학생물공학부",
-      "연세대학교(서울캠)": "한의예과"
+      "연세대학교(서울캠)": "생명시스템대학"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -323759,7 +323759,7 @@
     "admittedMajors": {
       "원광대학교": "한의학과",
       "서울대학교": "생명과학부",
-      "연세대학교(서울캠)": "한의학과"
+      "연세대학교(서울캠)": "생명시스템대학"
     },
     "registeredMajor": "한의학과",
     "reasonTags": [
@@ -323897,7 +323897,7 @@
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
       "서울대학교": "자유전공학부",
-      "고려대학교(서울캠)": "한의예과"
+      "고려대학교(서울캠)": "섬유공학과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -323965,7 +323965,7 @@
     "admittedMajors": {
       "가천대학교": "한의학과",
       "서울대학교": "생명과학부",
-      "연세대학교(서울캠)": "한의학과"
+      "연세대학교(서울캠)": "화공생명공학부"
     },
     "registeredMajor": "한의학과",
     "reasonTags": [
@@ -324000,7 +324000,7 @@
     "admittedMajors": {
       "상지대학교": "한의예과",
       "서울대학교": "자유전공학부",
-      "연세대학교(서울캠)": "한의예과"
+      "연세대학교(서울캠)": "자연계열"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -324167,7 +324167,7 @@
     "admittedMajors": {
       "상지대학교": "한의학과",
       "서울대학교": "경제학부",
-      "연세대학교(서울캠)": "한의학과"
+      "연세대학교(서울캠)": "자연계열"
     },
     "registeredMajor": "한의학과",
     "reasonTags": [
@@ -324240,7 +324240,7 @@
     "admittedMajors": {
       "원광대학교": "한의예과",
       "서울대학교": "기계공학부",
-      "연세대학교(서울캠)": "한의예과"
+      "연세대학교(서울캠)": "자연계열"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -324447,7 +324447,7 @@
     "admittedMajors": {
       "전남대학교": "수의학과",
       "서울대학교": "식물생산과학부",
-      "연세대학교(서울캠)": "수의학과"
+      "연세대학교(서울캠)": "공과대학"
     },
     "registeredMajor": "수의학과",
     "reasonTags": [
@@ -324551,7 +324551,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "화학생물공학부",
-      "강원대학교": "수의예과"
+      "강원대학교": "신소재공학과"
     },
     "registeredMajor": "화학생물공학부",
     "reasonTags": [
@@ -325056,11 +325056,11 @@
     ],
     "registeredSlug": "pnu",
     "admittedMajors": {
-      "부산대학교": "수의예과",
+      "부산대학교": "전기·컴퓨터공학(EECS)",
       "서울대학교": "식물생산과학부",
       "건국대학교(서울캠)": "수의예과"
     },
-    "registeredMajor": "수의예과",
+    "registeredMajor": "전기·컴퓨터공학(EECS)",
     "reasonTags": [
       "전공적성",
       "진로안정"
@@ -325090,10 +325090,10 @@
     ],
     "registeredSlug": "kangwon",
     "admittedMajors": {
-      "강원대학교": "수의예과",
+      "강원대학교": "디스플레이공학과",
       "서울대학교": "화학생물공학부"
     },
-    "registeredMajor": "수의예과",
+    "registeredMajor": "디스플레이공학과",
     "reasonTags": [
       "장학금",
       "연구환경"
@@ -325191,7 +325191,7 @@
     "admittedMajors": {
       "제주대학교": "수의학과",
       "서울대학교": "화학생물공학부",
-      "고려대학교(서울캠)": "수의학과"
+      "고려대학교(서울캠)": "산업공학과"
     },
     "registeredMajor": "수의학과",
     "reasonTags": [
@@ -325227,7 +325227,7 @@
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
       "서울대학교": "산림과학부",
-      "연세대학교(서울캠)": "수의예과"
+      "연세대학교(서울캠)": "생명시스템대학"
     },
     "registeredMajor": "수의예과",
     "reasonTags": [
@@ -325259,10 +325259,10 @@
     ],
     "registeredSlug": "pnu",
     "admittedMajors": {
-      "부산대학교": "수의예과",
+      "부산대학교": "화학과",
       "서울대학교": "생명과학부"
     },
-    "registeredMajor": "수의예과",
+    "registeredMajor": "화학과",
     "reasonTags": [
       "커리큘럼",
       "취업아웃풋"
@@ -325295,7 +325295,7 @@
     "admittedMajors": {
       "전남대학교": "수의학과",
       "서울대학교": "산림과학부",
-      "연세대학교(서울캠)": "수의학과"
+      "연세대학교(서울캠)": "화공생명공학부"
     },
     "registeredMajor": "수의학과",
     "reasonTags": [
@@ -325360,10 +325360,10 @@
     ],
     "registeredSlug": "pnu",
     "admittedMajors": {
-      "부산대학교": "수의학과",
+      "부산대학교": "도시공학과",
       "서울대학교": "응용생물화학부"
     },
-    "registeredMajor": "수의학과",
+    "registeredMajor": "도시공학과",
     "reasonTags": [
       "장학금",
       "연구환경"
@@ -325604,7 +325604,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "화학생물공학부",
-      "부산대학교": "수의예과",
+      "부산대학교": "자유전공학부",
       "연세대학교(서울캠)": "화학생물공학부"
     },
     "registeredMajor": "화학생물공학부",
@@ -325709,10 +325709,10 @@
     ],
     "registeredSlug": "pnu",
     "admittedMajors": {
-      "부산대학교": "수의학과",
+      "부산대학교": "정보통신공학과",
       "서울대학교": "응용생물화학부"
     },
-    "registeredMajor": "수의학과",
+    "registeredMajor": "정보통신공학과",
     "reasonTags": [
       "커리큘럼",
       "취업아웃풋"
@@ -325775,7 +325775,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "생명과학부",
-      "강원대학교": "수의학과"
+      "강원대학교": "물리학과"
     },
     "registeredMajor": "생명과학부",
     "reasonTags": [
@@ -325912,7 +325912,7 @@
     "admittedMajors": {
       "울산대학교": "의학과",
       "서울대학교": "수리과학부",
-      "KAIST": "의학과"
+      "KAIST": "환경공학과"
     },
     "registeredMajor": "의학과",
     "reasonTags": [
@@ -326149,7 +326149,7 @@
     "admittedMajors": {
       "연세대학교(서울캠)": "의학과",
       "서울대학교": "첨단융합학부",
-      "KAIST": "의학과"
+      "KAIST": "생명화학공학과"
     },
     "registeredMajor": "의학과",
     "reasonTags": [
@@ -326182,7 +326182,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "수리과학부",
-      "연세대학교(서울캠)": "의학과"
+      "연세대학교(서울캠)": "전기전자공학부"
     },
     "registeredMajor": "수리과학부",
     "reasonTags": [
@@ -326317,7 +326317,7 @@
     "admittedMajors": {
       "고려대학교(서울캠)": "의학과",
       "서울대학교": "전기정보공학부",
-      "KAIST": "의학과"
+      "KAIST": "전기·컴퓨터공학(EECS)"
     },
     "registeredMajor": "의학과",
     "reasonTags": [
@@ -326381,10 +326381,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "원자력공학과",
       "서울대학교": "전기정보공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "원자력공학과",
     "reasonTags": [
       "커리큘럼",
       "취업아웃풋"
@@ -326891,10 +326891,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "컴퓨터교육과",
       "서울대학교": "전기정보공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "컴퓨터교육과",
     "reasonTags": [
       "장학금",
       "연구환경"
@@ -326990,10 +326990,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의학과",
+      "중앙대학교": "동물생명·축산학과",
       "서울대학교": "기계공학부"
     },
-    "registeredMajor": "의학과",
+    "registeredMajor": "동물생명·축산학과",
     "reasonTags": [
       "전공적성",
       "진로안정"
@@ -327060,7 +327060,7 @@
     "admittedMajors": {
       "인제대학교": "의학과",
       "서울대학교": "첨단융합학부",
-      "KAIST": "의학과"
+      "KAIST": "항공우주공학과"
     },
     "registeredMajor": "의학과",
     "reasonTags": [
@@ -327560,7 +327560,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "수리과학부",
-      "중앙대학교": "의예과",
+      "중앙대학교": "생명공학과",
       "고려대학교(서울캠)": "수리과학부"
     },
     "registeredMajor": "수리과학부",
@@ -327598,7 +327598,7 @@
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
       "서울대학교": "기계공학부",
-      "KAIST": "의예과"
+      "KAIST": "화학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -327695,7 +327695,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "첨단융합학부",
-      "중앙대학교": "의학과"
+      "중앙대학교": "에너지공학과"
     },
     "registeredMajor": "첨단융합학부",
     "reasonTags": [
@@ -327730,7 +327730,7 @@
     "admittedMajors": {
       "충북대학교": "의학과",
       "서울대학교": "기계공학부",
-      "KAIST": "의학과"
+      "KAIST": "에너지공학과"
     },
     "registeredMajor": "의학과",
     "reasonTags": [
@@ -327829,7 +327829,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "전기정보공학부",
-      "중앙대학교": "의예과",
+      "중앙대학교": "디스플레이공학과",
       "연세대학교(서울캠)": "전기정보공학부"
     },
     "registeredMajor": "전기정보공학부",
@@ -327999,7 +327999,7 @@
     "admittedMajors": {
       "성균관대학교": "의예과",
       "서울대학교": "컴퓨터공학부",
-      "KAIST": "의예과"
+      "KAIST": "전산학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -328300,7 +328300,7 @@
     "admittedMajors": {
       "전북대학교": "의예과",
       "연세대학교(서울캠)": "치의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -328370,11 +328370,11 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "토목공학과",
       "경북대학교": "치의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "공과대학"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "토목공학과",
     "reasonTags": [
       "장학금",
       "연구환경"
@@ -328407,7 +328407,7 @@
     "admittedMajors": {
       "아주대학교": "의예과",
       "원광대학교": "치의예과",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "전기전자공학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -328477,7 +328477,7 @@
     "admittedMajors": {
       "충북대학교": "의예과",
       "전북대학교": "치의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -328644,7 +328644,7 @@
     "admittedMajors": {
       "한양대학교": "의예과",
       "국립강릉원주대학교": "치의예과",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "공과대학"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -328713,7 +328713,7 @@
     "admittedMajors": {
       "부산대학교": "치의예과",
       "아주대학교": "의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -328781,7 +328781,7 @@
     "admittedMajors": {
       "고려대학교(서울캠)": "의예과",
       "전북대학교": "치의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -328849,8 +328849,8 @@
     "registeredSlug": "sch",
     "admittedMajors": {
       "순천향대학교": "의예과",
-      "단국대학교": "치의예과",
-      "연세대학교(서울캠)": "의예과"
+      "단국대학교": "게임공학과",
+      "연세대학교(서울캠)": "생명시스템대학"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -328886,7 +328886,7 @@
     "admittedMajors": {
       "아주대학교": "의예과",
       "경북대학교": "치의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -329051,7 +329051,7 @@
     "registeredSlug": "jbnu",
     "admittedMajors": {
       "전북대학교": "의예과",
-      "단국대학교": "치의예과"
+      "단국대학교": "컴퓨터공학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -329083,7 +329083,7 @@
     "registeredSlug": "knu",
     "admittedMajors": {
       "경북대학교": "의예과",
-      "단국대학교": "치의예과"
+      "단국대학교": "생명과학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -329149,7 +329149,7 @@
     "registeredSlug": "jnu",
     "admittedMajors": {
       "전남대학교": "의예과",
-      "단국대학교": "치의예과"
+      "단국대학교": "정보통신공학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -329584,7 +329584,7 @@
     "admittedMajors": {
       "부산대학교": "의예과",
       "전북대학교": "치의예과",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "화공생명공학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -329652,7 +329652,7 @@
     "admittedMajors": {
       "울산대학교": "의예과",
       "조선대학교": "치의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -329818,7 +329818,7 @@
     "admittedMajors": {
       "충북대학교": "의예과",
       "부산대학교": "치의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -329854,7 +329854,7 @@
     "admittedMajors": {
       "전남대학교": "의예과",
       "국립강릉원주대학교": "치의예과",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "자연계열"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -329887,11 +329887,11 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "도시공학과",
       "국립강릉원주대학교": "치의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "전기정보공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "도시공학과",
     "reasonTags": [
       "캠퍼스·입지",
       "동문네트워크"
@@ -330026,8 +330026,8 @@
     "registeredSlug": "gwnu",
     "admittedMajors": {
       "국립강릉원주대학교": "치의예과",
-      "중앙대학교": "약학과",
-      "서울대학교": "치의예과"
+      "중앙대학교": "고분자공학과",
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -330126,11 +330126,11 @@
     ],
     "registeredSlug": "dankook",
     "admittedMajors": {
-      "단국대학교": "치의예과",
+      "단국대학교": "생명과학과",
       "가천대학교": "약학과",
-      "서울대학교": "치의예과"
+      "서울대학교": "화학생물공학부"
     },
-    "registeredMajor": "치의예과",
+    "registeredMajor": "생명과학과",
     "reasonTags": [
       "캠퍼스·입지",
       "동문네트워크"
@@ -330334,7 +330334,7 @@
     "admittedMajors": {
       "경희대학교(서울캠)": "치의예과",
       "부산대학교": "약학과",
-      "서울대학교": "치의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -330433,7 +330433,7 @@
     "registeredSlug": "duksung",
     "admittedMajors": {
       "덕성여자대학교": "약학과",
-      "단국대학교": "치의예과",
+      "단국대학교": "섬유공학과",
       "연세대학교(서울캠)": "약학과"
     },
     "registeredMajor": "약학과",
@@ -330572,11 +330572,11 @@
     ],
     "registeredSlug": "dankook",
     "admittedMajors": {
-      "단국대학교": "치의예과",
+      "단국대학교": "안전공학과",
       "연세대학교(서울캠)": "약학과",
       "경희대학교(서울캠)": "치의예과"
     },
-    "registeredMajor": "치의예과",
+    "registeredMajor": "안전공학과",
     "reasonTags": [
       "전공적성",
       "진로안정"
@@ -331289,7 +331289,7 @@
     "admittedMajors": {
       "원광대학교": "치의예과",
       "전남대학교": "약학과",
-      "서울대학교": "치의예과"
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -331358,8 +331358,8 @@
     "registeredSlug": "pnu",
     "admittedMajors": {
       "부산대학교": "치의예과",
-      "중앙대학교": "약학과",
-      "서울대학교": "치의예과"
+      "중앙대학교": "컴퓨터교육과",
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -331393,11 +331393,11 @@
     ],
     "registeredSlug": "dankook",
     "admittedMajors": {
-      "단국대학교": "치의예과",
+      "단국대학교": "화학과",
       "가천대학교": "약학과",
-      "서울대학교": "치의예과"
+      "서울대학교": "수리과학부"
     },
-    "registeredMajor": "치의예과",
+    "registeredMajor": "화학과",
     "reasonTags": [
       "장학금",
       "연구환경"
@@ -331530,7 +331530,7 @@
     "registeredSlug": "pnu",
     "admittedMajors": {
       "부산대학교": "치의예과",
-      "중앙대학교": "약학과",
+      "중앙대학교": "수학과",
       "연세대학교(서울캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
@@ -331634,7 +331634,7 @@
     "admittedMajors": {
       "원광대학교": "한의예과",
       "덕성여자대학교": "약학과",
-      "성균관대학교": "한의예과"
+      "성균관대학교": "컴퓨터공학 / AI"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -331670,7 +331670,7 @@
     "admittedMajors": {
       "부산대학교": "한의예과",
       "아주대학교": "약학과",
-      "성균관대학교": "한의예과"
+      "성균관대학교": "금융공학·퀀트"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -331808,7 +331808,7 @@
     "admittedMajors": {
       "우석대학교": "한의예과",
       "덕성여자대학교": "약학과",
-      "중앙대학교": "한의예과"
+      "중앙대학교": "클라우드·네트워크공학과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -331942,7 +331942,7 @@
     "admittedMajors": {
       "가천대학교": "한의예과",
       "경희대학교(서울캠)": "약학과",
-      "중앙대학교": "한의예과"
+      "중앙대학교": "섬유공학과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -331977,11 +331977,11 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "약학과",
+      "중앙대학교": "생명공학과",
       "동국대학교(서울캠)": "한의예과",
       "경희대학교(서울캠)": "약학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "생명공학과",
     "reasonTags": [
       "전공적성",
       "진로안정"
@@ -332086,7 +332086,7 @@
     "admittedMajors": {
       "우석대학교": "한의예과",
       "동국대학교(서울캠)": "약학과",
-      "중앙대학교": "한의예과"
+      "중앙대학교": "식품공학과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -332122,7 +332122,7 @@
     "admittedMajors": {
       "전남대학교": "약학과",
       "부산대학교": "한의예과",
-      "중앙대학교": "약학과"
+      "중앙대학교": "에너지공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -332190,8 +332190,8 @@
     "registeredSlug": "woosuk",
     "admittedMajors": {
       "우석대학교": "한의예과",
-      "중앙대학교": "약학과",
-      "성균관대학교": "한의예과"
+      "중앙대학교": "전자공학과",
+      "성균관대학교": "신소재공학과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -332263,7 +332263,7 @@
     "admittedMajors": {
       "이화여자대학교": "약학과",
       "상지대학교": "한의예과",
-      "중앙대학교": "약학과"
+      "중앙대학교": "원자력공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -332299,7 +332299,7 @@
     "admittedMajors": {
       "숙명여자대학교": "약학과",
       "가천대학교": "한의예과",
-      "중앙대학교": "약학과"
+      "중앙대학교": "응용수학·계산과학"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -332335,7 +332335,7 @@
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
       "한양대학교 ERICA": "약학과",
-      "성균관대학교": "한의예과"
+      "성균관대학교": "게임공학과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -332399,10 +332399,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "약학과",
+      "중앙대학교": "메카트로닉스공학과",
       "상지대학교": "한의예과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "메카트로닉스공학과",
     "reasonTags": [
       "장학금",
       "연구환경"
@@ -332505,7 +332505,7 @@
     "admittedMajors": {
       "우석대학교": "한의예과",
       "이화여자대학교": "약학과",
-      "중앙대학교": "한의예과"
+      "중앙대학교": "반도체공학과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -332575,7 +332575,7 @@
     "admittedMajors": {
       "성균관대학교": "약학과",
       "상지대학교": "한의예과",
-      "중앙대학교": "약학과"
+      "중앙대학교": "기계공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -332610,7 +332610,7 @@
     "admittedMajors": {
       "숙명여자대학교": "약학과",
       "우석대학교": "한의예과",
-      "중앙대학교": "약학과"
+      "중앙대학교": "디스플레이공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -332642,10 +332642,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "약학과",
+      "중앙대학교": "화학과",
       "우석대학교": "한의예과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "화학과",
     "reasonTags": [
       "전공적성",
       "진로안정"
@@ -332815,7 +332815,7 @@
     "admittedMajors": {
       "동국대학교(서울캠)": "약학과",
       "경희대학교(서울캠)": "한의예과",
-      "중앙대학교": "약학과"
+      "중앙대학교": "생명자원공학부"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -332883,7 +332883,7 @@
     "admittedMajors": {
       "부산대학교": "한의예과",
       "성균관대학교": "약학과",
-      "중앙대학교": "한의예과"
+      "중앙대학교": "자유전공학부"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -333087,7 +333087,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "중앙대학교": "약학과"
+      "중앙대학교": "게임공학과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -333461,7 +333461,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "신소재공학부",
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "공과대학",
       "KAIST": "신소재공학부"
     },
     "registeredMajor": "신소재공학부",
@@ -333881,7 +333881,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "심리학과",
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "전기전자공학부",
       "성균관대학교": "심리학과"
     },
     "registeredMajor": "심리학과",
@@ -334641,7 +334641,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "기계공학부",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "생명시스템대학"
     },
     "registeredMajor": "기계공학부",
     "reasonTags": [
@@ -334881,7 +334881,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "데이터사이언스학과",
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "자연계열",
       "KAIST": "데이터사이언스학과"
     },
     "registeredMajor": "데이터사이언스학과",
@@ -335457,7 +335457,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "컴퓨터공학부",
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "전기전자공학부",
       "고려대학교(서울캠)": "컴퓨터공학부"
     },
     "registeredMajor": "컴퓨터공학부",
@@ -336284,7 +336284,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "화학생물공학부",
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "자연계열",
       "성균관대학교": "화학생물공학부"
     },
     "registeredMajor": "화학생물공학부",
@@ -336452,7 +336452,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "인공지능학과",
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "전기전자공학부",
       "고려대학교(서울캠)": "인공지능학과"
     },
     "registeredMajor": "인공지능학과",
@@ -336554,7 +336554,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "경제학과",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "화공생명공학부"
     },
     "registeredMajor": "경제학과",
     "reasonTags": [
@@ -338944,7 +338944,7 @@
     "registeredSlug": "korea",
     "admittedMajors": {
       "고려대학교(서울캠)": "반도체공학과",
-      "서울대학교": "의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "반도체공학과",
     "reasonTags": [
@@ -340167,7 +340167,7 @@
     "registeredSlug": "korea",
     "admittedMajors": {
       "고려대학교(서울캠)": "국제학부(DIS)",
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "자연계열",
       "한양대학교": "국제학부(DIS)"
     },
     "registeredMajor": "국제학부(DIS)",
@@ -340820,7 +340820,7 @@
     "registeredSlug": "korea",
     "admittedMajors": {
       "고려대학교(서울캠)": "심리학과",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "화공생명공학부"
     },
     "registeredMajor": "심리학과",
     "reasonTags": [
@@ -340989,7 +340989,7 @@
     "registeredSlug": "korea",
     "admittedMajors": {
       "고려대학교(서울캠)": "의예과",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "공과대학"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -341292,7 +341292,7 @@
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
       "고려대학교(서울캠)": "전기전자공학부",
-      "서강대학교": "의예과"
+      "서강대학교": "수학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -343760,7 +343760,7 @@
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
       "고려대학교(서울캠)": "정치외교학과",
-      "서강대학교": "의예과"
+      "서강대학교": "자연과학통합(Natural Sciences)"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -344273,7 +344273,7 @@
     "registeredSlug": "korea",
     "admittedMajors": {
       "고려대학교(서울캠)": "경제학과",
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "공과대학",
       "성균관대학교": "경제학과"
     },
     "registeredMajor": "경제학과",
@@ -344411,7 +344411,7 @@
     "registeredSlug": "korea",
     "admittedMajors": {
       "고려대학교(서울캠)": "심리학과",
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "생명시스템대학",
       "서강대학교": "심리학과"
     },
     "registeredMajor": "심리학과",
@@ -345402,7 +345402,7 @@
     "registeredSlug": "kaist",
     "admittedMajors": {
       "KAIST": "정치외교학과",
-      "서울대학교": "의예과",
+      "서울대학교": "수리과학부",
       "POSTECH": "정치외교학과"
     },
     "registeredMajor": "정치외교학과",
@@ -350285,7 +350285,7 @@
     "registeredSlug": "postech",
     "admittedMajors": {
       "POSTECH": "정치외교학과",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "공과대학"
     },
     "registeredMajor": "정치외교학과",
     "reasonTags": [
@@ -350823,7 +350823,7 @@
     "registeredSlug": "postech",
     "admittedMajors": {
       "POSTECH": "전기및전자공학부",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "전기전자공학부"
     },
     "registeredMajor": "전기및전자공학부",
     "reasonTags": [
@@ -351852,7 +351852,7 @@
     "registeredSlug": "postech",
     "admittedMajors": {
       "POSTECH": "전기전자공학부",
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "공과대학",
       "KAIST": "전기전자공학부"
     },
     "registeredMajor": "전기전자공학부",
@@ -354482,7 +354482,7 @@
     "admittedMajors": {
       "성균관대학교": "의예과",
       "서강대학교": "화학생물공학부",
-      "중앙대학교": "의예과"
+      "중앙대학교": "식품공학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -355430,7 +355430,7 @@
     "admittedMajors": {
       "성균관대학교": "의예과",
       "한양대학교": "데이터사이언스학과",
-      "중앙대학교": "의예과"
+      "중앙대학교": "화학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -355603,7 +355603,7 @@
     "admittedMajors": {
       "성균관대학교": "의예과",
       "한양대학교": "인공지능학과",
-      "중앙대학교": "의예과"
+      "중앙대학교": "고분자공학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -355772,7 +355772,7 @@
     "admittedMajors": {
       "성균관대학교": "의예과",
       "한양대학교": "인공지능학과",
-      "중앙대학교": "의예과"
+      "중앙대학교": "응용수학·계산과학"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -357491,7 +357491,7 @@
     "admittedMajors": {
       "한양대학교": "의예과",
       "성균관대학교": "정치외교학과",
-      "서강대학교": "의예과"
+      "서강대학교": "생명과학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -360200,7 +360200,7 @@
     "admittedMajors": {
       "한양대학교": "의예과",
       "서강대학교": "생명과학부",
-      "중앙대학교": "의예과"
+      "중앙대학교": "화학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -360306,7 +360306,7 @@
     "registeredSlug": "hanyang",
     "admittedMajors": {
       "한양대학교": "데이터사이언스학과",
-      "중앙대학교": "의예과",
+      "중앙대학교": "안전공학과",
       "서울시립대학교": "데이터사이언스학과"
     },
     "registeredMajor": "데이터사이언스학과",
@@ -360616,7 +360616,7 @@
     "registeredSlug": "hanyang",
     "admittedMajors": {
       "한양대학교": "심리학과",
-      "중앙대학교": "의예과"
+      "중앙대학교": "토목공학과"
     },
     "registeredMajor": "심리학과",
     "reasonTags": [
@@ -360652,7 +360652,7 @@
     "registeredSlug": "hanyang",
     "admittedMajors": {
       "한양대학교": "인공지능학과",
-      "중앙대학교": "의예과",
+      "중앙대학교": "항공우주공학과",
       "서울시립대학교": "인공지능학과"
     },
     "registeredMajor": "인공지능학과",
@@ -360685,7 +360685,7 @@
     "registeredSlug": "hanyang",
     "admittedMajors": {
       "한양대학교": "의예과",
-      "중앙대학교": "의예과"
+      "중앙대학교": "자원환경공학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -361365,7 +361365,7 @@
     "registeredSlug": "hanyang",
     "admittedMajors": {
       "한양대학교": "정치외교학과",
-      "중앙대학교": "의예과",
+      "중앙대학교": "물리학과",
       "성균관대학교": "정치외교학과"
     },
     "registeredMajor": "정치외교학과",
@@ -361500,10 +361500,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "토목공학과",
       "한양대학교": "컴퓨터공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "토목공학과",
     "reasonTags": [
       "전공적성",
       "진로안정"
@@ -361570,7 +361570,7 @@
     "registeredSlug": "hanyang",
     "admittedMajors": {
       "한양대학교": "데이터사이언스학과",
-      "중앙대학교": "의예과",
+      "중앙대학교": "생명자원공학부",
       "성균관대학교": "데이터사이언스학과"
     },
     "registeredMajor": "데이터사이언스학과",
@@ -361841,7 +361841,7 @@
     "registeredSlug": "hanyang",
     "admittedMajors": {
       "한양대학교": "기계공학부",
-      "중앙대학교": "의예과"
+      "중앙대학교": "식품공학과"
     },
     "registeredMajor": "기계공학부",
     "reasonTags": [
@@ -362537,7 +362537,7 @@
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
       "중앙대학교": "경제학과",
-      "이화여자대학교": "한의예과"
+      "이화여자대학교": "신소재공학부"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -362641,7 +362641,7 @@
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
       "중앙대학교": "정치외교학과",
-      "한국외국어대학교": "한의예과"
+      "한국외국어대학교": "응용수학·계산과학"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -362879,10 +362879,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "반도체공학과",
       "경희대학교(서울캠)": "화학생물공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "반도체공학과",
     "reasonTags": [
       "캠퍼스·입지",
       "동문네트워크"
@@ -363300,11 +363300,11 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "섬유공학과",
       "경희대학교(서울캠)": "정치외교학과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "생화학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "섬유공학과",
     "reasonTags": [
       "캠퍼스·입지",
       "동문네트워크"
@@ -363813,10 +363813,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "메카트로닉스공학과",
       "경희대학교(서울캠)": "의예과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "메카트로닉스공학과",
     "reasonTags": [
       "캠퍼스·입지",
       "동문네트워크"
@@ -363980,11 +363980,11 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "도시공학과",
       "경희대학교(서울캠)": "컴퓨터공학부",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "생명과학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "도시공학과",
     "reasonTags": [
       "캠퍼스·입지",
       "동문네트워크"
@@ -364224,7 +364224,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "기계공학부",
-      "중앙대학교": "의예과"
+      "중앙대학교": "게임공학과"
     },
     "registeredMajor": "기계공학부",
     "reasonTags": [
@@ -364258,11 +364258,11 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "교통공학과",
       "경희대학교(서울캠)": "의예과",
       "이화여자대학교": "의예과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "교통공학과",
     "reasonTags": [
       "커리큘럼",
       "취업아웃풋"
@@ -364327,7 +364327,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "중앙대학교": "의예과"
+      "중앙대학교": "자유전공학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -364392,10 +364392,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "자원환경공학과",
       "경희대학교(서울캠)": "인공지능학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "자원환경공학과",
     "reasonTags": [
       "커리큘럼",
       "취업아웃풋"
@@ -364943,7 +364943,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "전기전자공학부",
-      "중앙대학교": "의예과"
+      "중앙대학교": "응용수학·계산과학"
     },
     "registeredMajor": "전기전자공학부",
     "reasonTags": [
@@ -367437,7 +367437,7 @@
     "registeredSlug": "ewha",
     "admittedMajors": {
       "이화여자대학교": "경제학과",
-      "중앙대학교": "의예과",
+      "중앙대학교": "섬유공학과",
       "한국외국어대학교": "경제학과"
     },
     "registeredMajor": "경제학과",
@@ -367778,10 +367778,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "정보통신공학과",
       "이화여자대학교": "전기전자공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "정보통신공학과",
     "reasonTags": [
       "장학금",
       "연구환경"
@@ -368084,11 +368084,11 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "생명자원공학부",
       "이화여자대학교": "경영학과",
-      "숙명여자대학교": "의예과"
+      "숙명여자대학교": "자연과학통합(Natural Sciences)"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "생명자원공학부",
     "reasonTags": [
       "캠퍼스·입지",
       "동문네트워크"
@@ -368194,7 +368194,7 @@
     "admittedMajors": {
       "이화여자대학교": "의예과",
       "중앙대학교": "데이터사이언스학과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "신소재공학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -368227,7 +368227,7 @@
     "registeredSlug": "ewha",
     "admittedMajors": {
       "이화여자대학교": "의예과",
-      "중앙대학교": "의예과"
+      "중앙대학교": "금융공학·퀀트"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -368324,7 +368324,7 @@
     "registeredSlug": "ewha",
     "admittedMajors": {
       "이화여자대학교": "컴퓨터공학부",
-      "중앙대학교": "의예과"
+      "중앙대학교": "미래자동차공학과"
     },
     "registeredMajor": "컴퓨터공학부",
     "reasonTags": [
@@ -368355,10 +368355,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "화학과",
       "이화여자대학교": "신소재공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "화학과",
     "reasonTags": [
       "장학금",
       "연구환경"
@@ -368392,7 +368392,7 @@
     "registeredSlug": "ewha",
     "admittedMajors": {
       "이화여자대학교": "심리학과",
-      "중앙대학교": "의예과",
+      "중앙대학교": "전자공학과",
       "경희대학교(서울캠)": "심리학과"
     },
     "registeredMajor": "심리학과",
@@ -368464,7 +368464,7 @@
     "registeredSlug": "ewha",
     "admittedMajors": {
       "이화여자대학교": "인공지능학과",
-      "중앙대학교": "의예과",
+      "중앙대학교": "농업·식물생명과학과",
       "경희대학교(서울캠)": "인공지능학과"
     },
     "registeredMajor": "인공지능학과",
@@ -375627,7 +375627,7 @@
     "admittedMajors": {
       "부산대학교": "치의예과",
       "경북대학교": "전기전자공학부",
-      "충남대학교": "치의예과"
+      "충남대학교": "메카트로닉스공학부"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -376207,7 +376207,7 @@
     "admittedMajors": {
       "부산대학교": "치의예과",
       "경북대학교": "심리학과",
-      "충남대학교": "치의예과"
+      "충남대학교": "미래자동차공학과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -376275,7 +376275,7 @@
     "admittedMajors": {
       "부산대학교": "치의예과",
       "경북대학교": "경영학과",
-      "충남대학교": "치의예과"
+      "충남대학교": "물리학과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -377193,7 +377193,7 @@
     "admittedMajors": {
       "경북대학교": "치의예과",
       "부산대학교": "조선해양공학과",
-      "충남대학교": "치의예과"
+      "충남대학교": "동물생명·축산학과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -377636,7 +377636,7 @@
     "admittedMajors": {
       "부산대학교": "치의예과",
       "경북대학교": "심리학과",
-      "충남대학교": "치의예과"
+      "충남대학교": "동물생명·축산학과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -381788,7 +381788,7 @@
     "admittedMajors": {
       "아주대학교": "약학과",
       "인하대학교": "심리학과",
-      "건국대학교(서울캠)": "약학과"
+      "건국대학교(서울캠)": "조선해양공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -382809,7 +382809,7 @@
     "admittedMajors": {
       "아주대학교": "약학과",
       "인하대학교": "아태물류학부",
-      "단국대학교": "약학과"
+      "단국대학교": "환경공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -557076,7 +557076,7 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과"
+      "동국대학교(서울캠)": "산업공학과"
     },
     "registeredMajor": "수의예과",
     "quote": "건국대학교(서울캠) 수의예과 vs 동국대학교(서울캠) 마지막까지 고민하다가 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.65등급].",
@@ -557336,7 +557336,7 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과"
+      "동국대학교(서울캠)": "메카트로닉스공학과"
     },
     "registeredMajor": "수의예과",
     "quote": "[2025 수시 교과] 동국대학교(서울캠) 대신 건국대학교(서울캠) 수의예과 선택 [1.45등급 · 반액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -557461,8 +557461,8 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과",
-      "경희대학교(서울캠)": "수의예과"
+      "동국대학교(서울캠)": "생명과학과",
+      "경희대학교(서울캠)": "신소재공학과"
     },
     "registeredMajor": "수의예과",
     "quote": "[2026 정시 일반] 동국대학교(서울캠), 경희대학교(서울캠) 대신 건국대학교(서울캠) 수의예과 선택. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -557551,8 +557551,8 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과",
-      "경희대학교(서울캠)": "수의예과"
+      "동국대학교(서울캠)": "산업공학과",
+      "경희대학교(서울캠)": "응용수학·계산과학"
     },
     "registeredMajor": "수의예과",
     "quote": "동국대학교(서울캠), 경희대학교(서울캠)와 함께 합격했지만 건국대학교(서울캠) 수의예과에서 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 (준비: 의약학 계열 필수 과목(생명·화학) 이수 성적과 보건 봉사·탐구 일관성을 강조하며 수능 최저와 면접을 동시에 대비했습니다).",
@@ -558470,7 +558470,7 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과"
+      "동국대학교(서울캠)": "디스플레이공학과"
     },
     "registeredMajor": "수의예과",
     "quote": "건국대학교(서울캠) 수의예과 vs 동국대학교(서울캠) 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.71등급].",
@@ -558732,7 +558732,7 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과"
+      "동국대학교(서울캠)": "건축공학과"
     },
     "registeredMajor": "수의예과",
     "quote": "동국대학교(서울캠)에도 붙었지만 외국인 지원 체계와 성적우수 장학금 조건이 더 유리해 건국대학교(서울캠) 수의예과로 확정했습니다 [1.73등급 · 성적우수 장학금].",
@@ -558974,10 +558974,10 @@
     "registeredSlug": "dongguk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과",
-      "한국외국어대학교": "수의예과"
+      "동국대학교(서울캠)": "섬유공학과",
+      "한국외국어대학교": "물리학과"
     },
-    "registeredMajor": "수의예과",
+    "registeredMajor": "섬유공학과",
     "quote": "[2024 수시 학생부종합] 건국대학교(서울캠), 한국외국어대학교 대신 동국대학교(서울캠) 수의예과 선택 [1.94등급 · 전액 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "[2024 수시 학생부종합] 건국대학교(서울캠), 한국외국어대학교 대신 동국대학교(서울캠) 수의예과 선택 [1.94등급 · 전액 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -559004,9 +559004,9 @@
     "registeredSlug": "dongguk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과"
+      "동국대학교(서울캠)": "물리학과"
     },
-    "registeredMajor": "수의예과",
+    "registeredMajor": "물리학과",
     "quote": "동국대학교(서울캠) 수의예과 vs 건국대학교(서울캠) 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "동국대학교(서울캠) 수의예과 vs 건국대학교(서울캠) 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -559444,9 +559444,9 @@
     "registeredSlug": "dongguk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과"
+      "동국대학교(서울캠)": "응용수학·계산과학"
     },
-    "registeredMajor": "수의예과",
+    "registeredMajor": "응용수학·계산과학",
     "quote": "[유학생 선택] 건국대학교(서울캠)와 동시합격 후 동국대학교(서울캠) 수의예과 최종 등록 [1.14등급]. TOPIK 장학금 혜택과 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "[유학생 선택] 건국대학교(서울캠)와 동시합격 후 동국대학교(서울캠) 수의예과 최종 등록 [1.14등급]. TOPIK 장학금 혜택과 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -559591,9 +559591,9 @@
     "registeredSlug": "dongguk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과"
+      "동국대학교(서울캠)": "화학생물공학부"
     },
-    "registeredMajor": "수의예과",
+    "registeredMajor": "화학생물공학부",
     "quote": "건국대학교(서울캠)와 복수합격 후 동국대학교(서울캠) 수의예과 최종 등록했습니다 [1.99등급 · 전액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "review": "건국대학교(서울캠)와 복수합격 후 동국대학교(서울캠) 수의예과 최종 등록했습니다 [1.99등급 · 전액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "specs": {
@@ -559648,9 +559648,9 @@
     "registeredSlug": "dongguk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과"
+      "동국대학교(서울캠)": "안전공학과"
     },
-    "registeredMajor": "수의예과",
+    "registeredMajor": "안전공학과",
     "quote": "[Study in Korea] 건국대학교(서울캠) vs 동국대학교(서울캠) (수의예과) 복수합격 비교 끝에 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.87등급].",
     "review": "[Study in Korea] 건국대학교(서울캠) vs 동국대학교(서울캠) (수의예과) 복수합격 비교 끝에 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.87등급].",
     "specs": {
@@ -559915,10 +559915,10 @@
     "registeredSlug": "dongguk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과",
-      "중앙대학교": "수의예과"
+      "동국대학교(서울캠)": "기계공학부",
+      "중앙대학교": "수학교육과"
     },
-    "registeredMajor": "수의예과",
+    "registeredMajor": "기계공학부",
     "quote": "[2025 정시 일반] 건국대학교(서울캠), 중앙대학교 대신 동국대학교(서울캠) 수의예과 선택. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "[2025 정시 일반] 건국대학교(서울캠), 중앙대학교 대신 동국대학교(서울캠) 수의예과 선택. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -560032,9 +560032,9 @@
     "registeredSlug": "dongguk",
     "admittedMajors": {
       "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "수의예과"
+      "동국대학교(서울캠)": "전기전자공학부"
     },
-    "registeredMajor": "수의예과",
+    "registeredMajor": "전기전자공학부",
     "quote": "건국대학교(서울캠)와 복수합격 후 동국대학교(서울캠) 수의예과 최종 등록했습니다. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "건국대학교(서울캠)와 복수합격 후 동국대학교(서울캠) 수의예과 최종 등록했습니다. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -563150,7 +563150,7 @@
     "registeredSlug": "ewha",
     "admittedMajors": {
       "이화여자대학교": "약학과",
-      "중앙대학교": "약학과"
+      "중앙대학교": "자유전공학부"
     },
     "registeredMajor": "약학과",
     "quote": "중앙대학교와 함께 합격했지만 이화여자대학교 약학과에서 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 (준비: 교과 내신 관리와 함께 의생명 논문 리뷰 및 환자 소통 사례를 정리해 면접 꼬리질문에 침착하게 답할 수 있었습니다).",
@@ -563332,8 +563332,8 @@
     "registeredSlug": "ewha",
     "admittedMajors": {
       "이화여자대학교": "약학과",
-      "중앙대학교": "약학과",
-      "서강대학교": "약학과"
+      "중앙대학교": "교통공학과",
+      "서강대학교": "안전공학과"
     },
     "registeredMajor": "약학과",
     "quote": "중앙대학교, 서강대학교에도 붙었지만 외국인 지원 체계와 반액 장학금 조건이 더 유리해 이화여자대학교 약학과로 확정했습니다 [1.79등급 · 반액 장학금].",
@@ -564460,9 +564460,9 @@
     "registeredSlug": "cau",
     "admittedMajors": {
       "이화여자대학교": "약학과",
-      "중앙대학교": "약학과"
+      "중앙대학교": "토목공학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "토목공학과",
     "quote": "중앙대학교 약학과 vs 이화여자대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.58등급].",
     "review": "중앙대학교 약학과 vs 이화여자대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.58등급].",
     "specs": {
@@ -564488,9 +564488,9 @@
     "registeredSlug": "cau",
     "admittedMajors": {
       "이화여자대학교": "약학과",
-      "중앙대학교": "약학과"
+      "중앙대학교": "전기전자공학부"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "전기전자공학부",
     "quote": "[유학생 선택] 이화여자대학교와 동시합격 후 중앙대학교 약학과 최종 등록 [1.56등급]. TOPIK 장학금 혜택과 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "review": "[유학생 선택] 이화여자대학교와 동시합격 후 중앙대학교 약학과 최종 등록 [1.56등급]. TOPIK 장학금 혜택과 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "specs": {
@@ -564578,10 +564578,10 @@
     "registeredSlug": "cau",
     "admittedMajors": {
       "이화여자대학교": "약학과",
-      "중앙대학교": "약학과",
+      "중앙대학교": "클라우드·네트워크공학과",
       "한양대학교": "약학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "클라우드·네트워크공학과",
     "quote": "이화여자대학교, 한양대학교와 복수합격 후 중앙대학교 약학과 최종 등록했습니다. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "이화여자대학교, 한양대학교와 복수합격 후 중앙대학교 약학과 최종 등록했습니다. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -564640,10 +564640,10 @@
     "registeredSlug": "cau",
     "admittedMajors": {
       "이화여자대학교": "약학과",
-      "중앙대학교": "약학과",
-      "서강대학교": "약학과"
+      "중앙대학교": "교통공학과",
+      "서강대학교": "자연과학통합(Natural Sciences)"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "교통공학과",
     "quote": "[2024 수시 학생부종합] 이화여자대학교, 서강대학교 대신 중앙대학교 약학과 선택 [1.49등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "[2024 수시 학생부종합] 이화여자대학교, 서강대학교 대신 중앙대학교 약학과 선택 [1.49등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -564730,10 +564730,10 @@
     "registeredSlug": "cau",
     "admittedMajors": {
       "이화여자대학교": "약학과",
-      "중앙대학교": "약학과",
-      "서강대학교": "약학과"
+      "중앙대학교": "조선해양공학과",
+      "서강대학교": "자유전공학부"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "조선해양공학과",
     "quote": "이화여자대학교, 서강대학교와 함께 합격했지만 중앙대학교 약학과에서 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 (준비: 생명과학·화학 심화 탐구와 의료 윤리·보건 이슈 독서 세특을 탄탄히 연결했고, MMI 인적성 면접 모의 연습을 꾸준히 했습니다).",
     "review": "이화여자대학교, 서강대학교와 함께 합격했지만 중앙대학교 약학과에서 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 (준비: 생명과학·화학 심화 탐구와 의료 윤리·보건 이슈 독서 세특을 탄탄히 연결했고, MMI 인적성 면접 모의 연습을 꾸준히 했습니다).",
     "specs": {
@@ -564761,10 +564761,10 @@
     "registeredSlug": "cau",
     "admittedMajors": {
       "이화여자대학교": "약학과",
-      "중앙대학교": "약학과",
+      "중앙대학교": "자원환경공학과",
       "경희대학교(서울캠)": "약학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "자원환경공학과",
     "quote": "이화여자대학교, 경희대학교(서울캠)에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 중앙대학교 약학과로 확정했습니다 [1.12등급].",
     "review": "이화여자대학교, 경희대학교(서울캠)에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 중앙대학교 약학과로 확정했습니다 [1.12등급].",
     "specs": {
@@ -565482,10 +565482,10 @@
     "registeredSlug": "cau",
     "admittedMajors": {
       "이화여자대학교": "약학과",
-      "중앙대학교": "약학과",
+      "중앙대학교": "물리학과",
       "한양대학교": "약학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "물리학과",
     "quote": "[2025 정시 일반] 이화여자대학교, 한양대학교 대신 중앙대학교 약학과 선택 [반액 장학금]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "[2025 정시 일반] 이화여자대학교, 한양대학교 대신 중앙대학교 약학과 선택 [반액 장학금]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -565512,9 +565512,9 @@
     "registeredSlug": "cau",
     "admittedMajors": {
       "이화여자대학교": "약학과",
-      "중앙대학교": "약학과"
+      "중앙대학교": "안전공학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "안전공학과",
     "quote": "[Study in Korea] 이화여자대학교 vs 중앙대학교 (약학과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.81등급].",
     "review": "[Study in Korea] 이화여자대학교 vs 중앙대학교 (약학과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.81등급].",
     "specs": {
@@ -651195,7 +651195,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "SKKU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "한의예과",
     "quote": "[Study in Korea] 서울대학교 vs SKKU 한의예과 (한의예과) 복수합격 비교 끝에 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.24등급].",
@@ -651223,7 +651223,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "KHU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 복수합격 후 KHU 한의예과 한의예과 최종 등록했습니다 [1.97등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -651251,7 +651251,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "CAU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 함께 합격했지만 CAU 한의예과 한의예과에서 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 (준비: 과학탐구 고득점과 영어 1등급 안정화에 집중했고, 지역 의료·임상 사례 분석 보고서를 중심으로 서류를 완성했습니다).",
@@ -651280,7 +651280,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Hanyang 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 복수합격 후 Hanyang 한의예과 한의예과 최종 등록했습니다 [1.07등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -651308,7 +651308,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Yonsei 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 함께 합격했지만 Yonsei 한의예과 한의예과에서 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 (준비: 생명과학·화학 심화 탐구와 의료 윤리·보건 이슈 독서 세특을 탄탄히 연결했고, MMI 인적성 면접 모의 연습을 꾸준히 했습니다).",
@@ -651336,7 +651336,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "KHU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "[2025 수시 교과] 서울대학교 대신 KHU 한의예과 한의예과 선택 [1.18등급 · 반액 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -651365,7 +651365,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "KHU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 복수합격 후 KHU 한의예과 한의예과 최종 등록했습니다 [1.95등급]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -651393,7 +651393,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "CAU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 함께 합격했지만 CAU 한의예과 한의예과에서 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 (준비: 수능 국수영과탐 밸런스를 끝까지 유지하면서 의약학계열 환산식에 유리한 군 조합을 전략적으로 설계했습니다).",
@@ -651421,7 +651421,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Yonsei 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 함께 합격했지만 Yonsei 한의예과 한의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 생명과학·화학 심화 탐구와 의료 윤리·보건 이슈 독서 세특을 탄탄히 연결했고, MMI 인적성 면접 모의 연습을 꾸준히 했습니다).",
@@ -651449,7 +651449,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Yonsei 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 함께 합격했지만 Yonsei 한의예과 한의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 수능 국수영과탐 밸런스를 끝까지 유지하면서 의약학계열 환산식에 유리한 군 조합을 전략적으로 설계했습니다).",
@@ -651478,7 +651478,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Korea U. 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 복수합격 후 Korea U. 한의예과 한의예과 최종 등록했습니다. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -651506,7 +651506,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "KHU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 함께 합격했지만 KHU 한의예과 한의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 의약학 계열 필수 과목(생명·화학) 이수 성적과 보건 봉사·탐구 일관성을 강조하며 수능 최저와 면접을 동시에 대비했습니다).",
@@ -651534,7 +651534,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "KHU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 함께 합격했지만 KHU 한의예과 한의예과에서 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 (준비: 교과 내신 관리와 함께 의생명 논문 리뷰 및 환자 소통 사례를 정리해 면접 꼬리질문에 침착하게 답할 수 있었습니다).",
@@ -651563,7 +651563,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "KNU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 함께 합격했지만 KNU 한의예과 한의예과에서 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 (준비: 생명과학·화학 심화 탐구와 의료 윤리·보건 이슈 독서 세특을 탄탄히 연결했고, MMI 인적성 면접 모의 연습을 꾸준히 했습니다).",
@@ -651591,7 +651591,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "KNU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 복수합격 후 KNU 한의예과 한의예과 최종 등록했습니다 [1.92등급]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -651619,7 +651619,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Korea U. 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "Korea U. 한의예과 한의예과 vs 서울대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.23등급 · 전액 장학금].",
@@ -651648,7 +651648,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "SKKU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "[유학생 선택] 서울대학교와 동시합격 후 SKKU 한의예과 한의예과 최종 등록 [1.58등급]. TOPIK 장학금 혜택과 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -651676,7 +651676,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "CAU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "한의예과",
     "quote": "[유학생 선택] 서울대학교와 동시합격 후 CAU 한의예과 한의예과 최종 등록 [1.10등급]. TOPIK 장학금 혜택과 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -651704,7 +651704,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "KNU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "한의예과",
     "quote": "[Study in Korea] 서울대학교 vs KNU 한의예과 (한의예과) 복수합격 비교 끝에 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.26등급].",
@@ -651732,7 +651732,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "SKKU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 함께 합격했지만 SKKU 한의예과 한의예과에서 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 (준비: 과학탐구 고득점과 영어 1등급 안정화에 집중했고, 지역 의료·임상 사례 분석 보고서를 중심으로 서류를 완성했습니다).",
@@ -651760,7 +651760,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Korea U. 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "Korea U. 한의예과 한의예과 vs 서울대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.25등급].",
@@ -651788,7 +651788,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Yonsei 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 복수합격 후 Yonsei 한의예과 한의예과 최종 등록했습니다 [1.26등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -651816,7 +651816,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "SKKU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "한의예과",
     "quote": "[Study in Korea] 서울대학교 vs SKKU 한의예과 (한의예과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.13등급].",
@@ -651844,7 +651844,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Korea U. 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "[2024 정시 일반] 서울대학교 대신 Korea U. 한의예과 한의예과 선택. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -651872,7 +651872,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Hanyang 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "한의예과",
     "quote": "[유학생 선택] 서울대학교와 동시합격 후 Hanyang 한의예과 한의예과 최종 등록 [1.46등급 · 국가장학금]. 국가장학금 혜택과 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -651901,7 +651901,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "PNU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "한의예과",
     "quote": "[Study in Korea] 서울대학교 vs PNU 한의예과 (한의예과) 복수합격 비교 끝에 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.85등급].",
@@ -651929,7 +651929,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "KHU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "한의예과",
     "quote": "KHU 한의예과 한의예과 vs 서울대학교 마지막까지 고민하다가 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -651957,7 +651957,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Hanyang 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "한의예과",
     "quote": "[2024 수시 논술] 서울대학교 대신 Hanyang 한의예과 한의예과 선택 [1.19등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -651985,7 +651985,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Hanyang 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교에도 붙었지만 외국인 지원 체계와 성적우수 장학금 조건이 더 유리해 Hanyang 한의예과 한의예과로 확정했습니다 [1.19등급 · 성적우수 장학금].",
@@ -652014,7 +652014,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "PNU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 함께 합격했지만 PNU 한의예과 한의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 수능 국수영과탐 밸런스를 끝까지 유지하면서 의약학계열 환산식에 유리한 군 조합을 전략적으로 설계했습니다).",
@@ -652042,7 +652042,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "KHU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "[Study in Korea] 서울대학교 vs KHU 한의예과 (한의예과) 복수합격 비교 끝에 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.84등급].",
@@ -652070,7 +652070,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "Yonsei 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 복수합격 후 Yonsei 한의예과 한의예과 최종 등록했습니다 [1.48등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -652098,7 +652098,7 @@
     "registeredSlug": "oriental",
     "admittedMajors": {
       "KHU 한의예과": "한의예과",
-      "서울대학교": "한의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "한의예과",
     "quote": "서울대학교와 함께 합격했지만 KHU 한의예과 한의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 교과 내신 관리와 함께 의생명 논문 리뷰 및 환자 소통 사례를 정리해 면접 꼬리질문에 침착하게 답할 수 있었습니다).",
@@ -652746,7 +652746,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Korea U. 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "치의예과",
     "quote": "[2025 정시 일반] 서울대학교 대신 Korea U. 치의예과 치의예과 선택. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -652774,7 +652774,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "PNU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교와 함께 합격했지만 PNU 치의예과 치의예과에서 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 (준비: 의약학 계열 필수 과목(생명·화학) 이수 성적과 보건 봉사·탐구 일관성을 강조하며 수능 최저와 면접을 동시에 대비했습니다).",
@@ -652802,7 +652802,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Hanyang 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "치의예과",
     "quote": "Hanyang 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -652830,7 +652830,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "KNU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "KNU 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [국가장학금].",
@@ -652859,7 +652859,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Hanyang 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[2025 수시 논술] 서울대학교 대신 Hanyang 치의예과 치의예과 선택 [1.10등급 · 성적우수 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -652888,7 +652888,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Hanyang 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 Hanyang 치의예과 치의예과로 확정했습니다 [1.84등급].",
@@ -652916,7 +652916,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "SKKU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "SKKU 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.14등급].",
@@ -652944,7 +652944,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "PNU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "PNU 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.60등급].",
@@ -652972,7 +652972,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "KHU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "치의예과",
     "quote": "KHU 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.21등급].",
@@ -653000,7 +653000,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "SKKU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[2025 수시 교과] 서울대학교 대신 SKKU 치의예과 치의예과 선택 [1.09등급 · 반액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -653029,7 +653029,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "KHU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[Study in Korea] 서울대학교 vs KHU 치의예과 (치의예과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.09등급].",
@@ -653057,7 +653057,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "CAU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "치의예과",
     "quote": "[Study in Korea] 서울대학교 vs CAU 치의예과 (치의예과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.12등급].",
@@ -653085,7 +653085,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "SKKU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[2025 정시 일반] 서울대학교 대신 SKKU 치의예과 치의예과 선택. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -653113,7 +653113,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "CAU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[2026 정시 일반] 서울대학교 대신 CAU 치의예과 치의예과 선택. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -653141,7 +653141,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Korea U. 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "Korea U. 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -653169,7 +653169,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "PNU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 PNU 치의예과 치의예과로 확정했습니다 [1.34등급].",
@@ -653197,7 +653197,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "CAU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "CAU 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.51등급 · 전액 장학금].",
@@ -653226,7 +653226,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "CAU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "치의예과",
     "quote": "[2026 수시 논술] 서울대학교 대신 CAU 치의예과 치의예과 선택 [1.77등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -653254,7 +653254,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "CAU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "CAU 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.59등급].",
@@ -653282,7 +653282,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "CAU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 CAU 치의예과 치의예과로 확정했습니다 [1.28등급].",
@@ -653310,7 +653310,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "PNU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "치의예과",
     "quote": "[유학생 선택] 서울대학교와 동시합격 후 PNU 치의예과 치의예과 최종 등록 [1.48등급]. TOPIK 장학금 혜택과 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -653338,7 +653338,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Hanyang 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "Hanyang 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.18등급 · 전액 장학금].",
@@ -653367,7 +653367,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Hanyang 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교와 복수합격 후 Hanyang 치의예과 치의예과 최종 등록했습니다 [1.29등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -653395,7 +653395,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Yonsei 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[유학생 선택] 서울대학교와 동시합격 후 Yonsei 치의예과 치의예과 최종 등록 [1.77등급 · 전액 장학금]. 전액 장학금 혜택과 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -653424,7 +653424,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Korea U. 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "치의예과",
     "quote": "[유학생 선택] 서울대학교와 동시합격 후 Korea U. 치의예과 치의예과 최종 등록 [1.30등급 · 성적우수 장학금]. 성적우수 장학금 혜택과 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -653453,7 +653453,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Yonsei 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교와 복수합격 후 Yonsei 치의예과 치의예과 최종 등록했습니다 [1.55등급 · 국가장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -653482,7 +653482,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Yonsei 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "치의예과",
     "quote": "[2026 정시 일반] 서울대학교 대신 Yonsei 치의예과 치의예과 선택. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -653510,7 +653510,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "PNU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교와 복수합격 후 PNU 치의예과 치의예과 최종 등록했습니다. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -653538,7 +653538,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "CAU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교와 함께 합격했지만 CAU 치의예과 치의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 교과 내신 관리와 함께 의생명 논문 리뷰 및 환자 소통 사례를 정리해 면접 꼬리질문에 침착하게 답할 수 있었습니다).",
@@ -653566,7 +653566,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Hanyang 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "치의예과",
     "quote": "Hanyang 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.70등급].",
@@ -653594,7 +653594,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "SKKU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[Study in Korea] 서울대학교 vs SKKU 치의예과 (치의예과) 복수합격 비교 끝에 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.60등급].",
@@ -653622,7 +653622,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "KNU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교와 복수합격 후 KNU 치의예과 치의예과 최종 등록했습니다. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -653650,7 +653650,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Hanyang 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[Study in Korea] 서울대학교 vs Hanyang 치의예과 (치의예과) 복수합격 비교 끝에 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.08등급].",
@@ -653678,7 +653678,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "CAU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[Study in Korea] 서울대학교 vs CAU 치의예과 (치의예과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.40등급].",
@@ -653706,7 +653706,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "CAU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "전기정보공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[2025 수시 교과] 서울대학교 대신 CAU 치의예과 치의예과 선택 [1.24등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -653734,7 +653734,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Yonsei 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교와 함께 합격했지만 Yonsei 치의예과 치의예과에서 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 (준비: 생명과학·화학 심화 탐구와 의료 윤리·보건 이슈 독서 세특을 탄탄히 연결했고, MMI 인적성 면접 모의 연습을 꾸준히 했습니다).",
@@ -653762,7 +653762,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Korea U. 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[Study in Korea] 서울대학교 vs Korea U. 치의예과 (치의예과) 복수합격 비교 끝에 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.67등급].",
@@ -653790,7 +653790,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Hanyang 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교와 복수합격 후 Hanyang 치의예과 치의예과 최종 등록했습니다 [1.62등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -653818,7 +653818,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "CAU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[2025 정시 일반] 서울대학교 대신 CAU 치의예과 치의예과 선택. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -653846,7 +653846,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Yonsei 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "치의예과",
     "quote": "Yonsei 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.95등급].",
@@ -653874,7 +653874,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Korea U. 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교와 복수합격 후 Korea U. 치의예과 치의예과 최종 등록했습니다 [1.68등급 · 반액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -653903,7 +653903,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "PNU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교와 함께 합격했지만 PNU 치의예과 치의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 의약학 계열 필수 과목(생명·화학) 이수 성적과 보건 봉사·탐구 일관성을 강조하며 수능 최저와 면접을 동시에 대비했습니다).",
@@ -653932,7 +653932,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "KNU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "치의예과",
     "quote": "KNU 치의예과 치의예과 vs 서울대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [반액 장학금].",
@@ -653961,7 +653961,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "SKKU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[2024 수시 교과] 서울대학교 대신 SKKU 치의예과 치의예과 선택 [1.16등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -653989,7 +653989,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "PNU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "치의예과",
     "quote": "[2025 수시 논술] 서울대학교 대신 PNU 치의예과 치의예과 선택 [1.66등급 · 성적우수 장학금]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -654018,7 +654018,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "KHU 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "서울대학교와 복수합격 후 KHU 치의예과 치의예과 최종 등록했습니다 [1.89등급 · 성적우수 장학금]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -654047,7 +654047,7 @@
     "registeredSlug": "dent",
     "admittedMajors": {
       "Korea U. 치의예과": "치의예과",
-      "서울대학교": "치의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "치의예과",
     "quote": "[유학생 선택] 서울대학교와 동시합격 후 Korea U. 치의예과 치의예과 최종 등록 [1.54등급]. TOPIK 장학금 혜택과 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -654669,7 +654669,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "의예과",
-      "POSTECH": "의예과"
+      "POSTECH": "전기·컴퓨터공학(EECS)"
     },
     "registeredMajor": "의예과",
     "quote": "[2025 수시 논술] POSTECH 대신 서울대학교 의예과 선택 [1.47등급 · 국가장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -654754,7 +654754,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "의예과",
-      "POSTECH": "의예과"
+      "POSTECH": "생명화학공학과"
     },
     "registeredMajor": "의예과",
     "quote": "[유학생 선택] POSTECH와 동시합격 후 서울대학교 의예과 최종 등록 [1.29등급]. TOPIK 장학금 혜택과 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -655180,7 +655180,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "의예과",
-      "POSTECH": "의예과"
+      "POSTECH": "화학생물공학부"
     },
     "registeredMajor": "의예과",
     "quote": "[2026 수시 학생부종합] POSTECH 대신 서울대학교 의예과 선택 [1.38등급]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -655351,7 +655351,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "의예과",
-      "POSTECH": "의예과"
+      "POSTECH": "수학과"
     },
     "registeredMajor": "의예과",
     "quote": "POSTECH와 복수합격 후 서울대학교 의예과 최종 등록했습니다 [반액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -655409,7 +655409,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "의예과",
-      "POSTECH": "의예과"
+      "POSTECH": "교통공학과"
     },
     "registeredMajor": "의예과",
     "quote": "POSTECH에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 서울대학교 의예과로 확정했습니다 [1.66등급].",
@@ -655520,10 +655520,10 @@
     ],
     "registeredSlug": "postech",
     "admittedMajors": {
-      "서울대학교": "의예과",
-      "POSTECH": "의예과"
+      "서울대학교": "화학생물공학부",
+      "POSTECH": "게임공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "게임공학과",
     "quote": "POSTECH 의예과 vs 서울대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.75등급].",
     "review": "POSTECH 의예과 vs 서울대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.75등급].",
     "specs": {
@@ -655576,10 +655576,10 @@
     ],
     "registeredSlug": "postech",
     "admittedMajors": {
-      "서울대학교": "의예과",
-      "POSTECH": "의예과"
+      "서울대학교": "자연과학대학",
+      "POSTECH": "생명과학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "생명과학과",
     "quote": "[2026 수시 학생부종합] 서울대학교 대신 POSTECH 의예과 선택 [1.84등급 · 반액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "review": "[2026 수시 학생부종합] 서울대학교 대신 POSTECH 의예과 선택 [1.84등급 · 반액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "specs": {
@@ -655690,10 +655690,10 @@
     ],
     "registeredSlug": "postech",
     "admittedMajors": {
-      "서울대학교": "의예과",
-      "POSTECH": "의예과"
+      "서울대학교": "자연과학대학",
+      "POSTECH": "응용수학·계산과학"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "응용수학·계산과학",
     "quote": "POSTECH 의예과 vs 서울대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.79등급].",
     "review": "POSTECH 의예과 vs 서울대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.79등급].",
     "specs": {
@@ -655746,10 +655746,10 @@
     ],
     "registeredSlug": "postech",
     "admittedMajors": {
-      "서울대학교": "의예과",
-      "POSTECH": "의예과"
+      "서울대학교": "자연과학대학",
+      "POSTECH": "안전공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "안전공학과",
     "quote": "POSTECH 의예과 vs 서울대학교 마지막까지 고민하다가 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "review": "POSTECH 의예과 vs 서울대학교 마지막까지 고민하다가 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "specs": {
@@ -659048,7 +659048,7 @@
     ],
     "registeredSlug": "hanyang",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "공과대학",
       "한양대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -659162,7 +659162,7 @@
     ],
     "registeredSlug": "hanyang",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "공과대학",
       "한양대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -659788,7 +659788,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "게임공학과"
     },
     "registeredMajor": "의예과",
     "quote": "[Study in Korea] 서강대학교 vs 연세대학교(서울캠) (의예과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.60등급].",
@@ -659957,7 +659957,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "생화학과"
     },
     "registeredMajor": "의예과",
     "quote": "[2026 수시 논술] 서강대학교 대신 연세대학교(서울캠) 의예과 선택 [1.51등급 · 성적우수 장학금]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -660015,7 +660015,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "생화학과"
     },
     "registeredMajor": "의예과",
     "quote": "서강대학교와 함께 합격했지만 연세대학교(서울캠) 의예과에서 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 (준비: 수능 국수영과탐 밸런스를 끝까지 유지하면서 의약학계열 환산식에 유리한 군 조합을 전략적으로 설계했습니다).",
@@ -660185,7 +660185,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "생명과학부"
     },
     "registeredMajor": "의예과",
     "quote": "서강대학교와 복수합격 후 연세대학교(서울캠) 의예과 최종 등록했습니다 [1.96등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -660213,7 +660213,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "자연과학통합(Natural Sciences)"
     },
     "registeredMajor": "의예과",
     "quote": "[Study in Korea] 서강대학교 vs 연세대학교(서울캠) (의예과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.90등급].",
@@ -660353,7 +660353,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "고분자공학과"
     },
     "registeredMajor": "의예과",
     "quote": "서강대학교와 복수합격 후 연세대학교(서울캠) 의예과 최종 등록했습니다 [1.29등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -660663,10 +660663,10 @@
     ],
     "registeredSlug": "sogang",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "연세대학교(서울캠)": "전기전자공학부",
+      "서강대학교": "환경공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "환경공학과",
     "quote": "연세대학교(서울캠)에도 붙었지만 외국인 지원 체계와 반액 장학금 조건이 더 유리해 서강대학교 의예과로 확정했습니다 [1.42등급 · 반액 장학금].",
     "review": "연세대학교(서울캠)에도 붙었지만 외국인 지원 체계와 반액 장학금 조건이 더 유리해 서강대학교 의예과로 확정했습니다 [1.42등급 · 반액 장학금].",
     "specs": {
@@ -660778,10 +660778,10 @@
     ],
     "registeredSlug": "sogang",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "연세대학교(서울캠)": "공과대학",
+      "서강대학교": "도시공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "도시공학과",
     "quote": "서강대학교 의예과 vs 연세대학교(서울캠) 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.21등급 · 국가장학금].",
     "review": "서강대학교 의예과 vs 연세대학교(서울캠) 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.21등급 · 국가장학금].",
     "specs": {
@@ -660892,10 +660892,10 @@
     ],
     "registeredSlug": "sogang",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "연세대학교(서울캠)": "화공생명공학부",
+      "서강대학교": "동물생명·축산학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "동물생명·축산학과",
     "quote": "서강대학교 의예과 vs 연세대학교(서울캠) 마지막까지 고민하다가 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.72등급].",
     "review": "서강대학교 의예과 vs 연세대학교(서울캠) 마지막까지 고민하다가 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.72등급].",
     "specs": {
@@ -661317,7 +661317,7 @@
     "registeredSlug": "korea",
     "admittedMajors": {
       "고려대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "인공지능학과"
     },
     "registeredMajor": "의예과",
     "quote": "서강대학교와 복수합격 후 고려대학교(서울캠) 의예과 최종 등록했습니다 [1.32등급]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -661345,7 +661345,7 @@
     "registeredSlug": "korea",
     "admittedMajors": {
       "고려대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "섬유공학과"
     },
     "registeredMajor": "의예과",
     "quote": "서강대학교와 함께 합격했지만 고려대학교(서울캠) 의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 생명과학·화학 심화 탐구와 의료 윤리·보건 이슈 독서 세특을 탄탄히 연결했고, MMI 인적성 면접 모의 연습을 꾸준히 했습니다).",
@@ -661542,7 +661542,7 @@
     "registeredSlug": "korea",
     "admittedMajors": {
       "고려대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "생명공학과"
     },
     "registeredMajor": "의예과",
     "quote": "[Study in Korea] 서강대학교 vs 고려대학교(서울캠) (의예과) 복수합격 비교 끝에 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.18등급].",
@@ -661827,7 +661827,7 @@
     "registeredSlug": "korea",
     "admittedMajors": {
       "고려대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "생화학과"
     },
     "registeredMajor": "의예과",
     "quote": "[유학생 선택] 서강대학교와 동시합격 후 고려대학교(서울캠) 의예과 최종 등록 [1.64등급 · 성적우수 장학금]. 성적우수 장학금 혜택과 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -662223,9 +662223,9 @@
     "registeredSlug": "sogang",
     "admittedMajors": {
       "고려대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "신소재공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "신소재공학과",
     "quote": "[2025 수시 논술] 고려대학교(서울캠) 대신 서강대학교 의예과 선택 [1.74등급 · 성적우수 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "[2025 수시 논술] 고려대학교(서울캠) 대신 서강대학교 의예과 선택 [1.74등급 · 성적우수 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -662395,9 +662395,9 @@
     "registeredSlug": "sogang",
     "admittedMajors": {
       "고려대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "동물생명·축산학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "동물생명·축산학과",
     "quote": "고려대학교(서울캠)와 함께 합격했지만 서강대학교 의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 수능 국수영과탐 밸런스를 끝까지 유지하면서 의약학계열 환산식에 유리한 군 조합을 전략적으로 설계했습니다).",
     "review": "고려대학교(서울캠)와 함께 합격했지만 서강대학교 의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 수능 국수영과탐 밸런스를 끝까지 유지하면서 의약학계열 환산식에 유리한 군 조합을 전략적으로 설계했습니다).",
     "specs": {
@@ -662452,9 +662452,9 @@
     "registeredSlug": "sogang",
     "admittedMajors": {
       "고려대학교(서울캠)": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "생화학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "생화학과",
     "quote": "고려대학교(서울캠)와 복수합격 후 서강대학교 의예과 최종 등록했습니다. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "review": "고려대학교(서울캠)와 복수합격 후 서강대학교 의예과 최종 등록했습니다. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "specs": {
@@ -662735,10 +662735,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "항공우주공학과",
+      "한국외국어대학교": "정보통신공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "항공우주공학과",
     "quote": "한국외국어대학교와 복수합격 후 중앙대학교 의예과 최종 등록했습니다 [1.99등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "review": "한국외국어대학교와 복수합격 후 중앙대학교 의예과 최종 등록했습니다 [1.99등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "specs": {
@@ -662961,10 +662961,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "에너지공학과",
+      "한국외국어대학교": "중국언어문화학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "에너지공학과",
     "quote": "중앙대학교 의예과 vs 한국외국어대학교 마지막까지 고민하다가 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.83등급].",
     "review": "중앙대학교 의예과 vs 한국외국어대학교 마지막까지 고민하다가 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.83등급].",
     "specs": {
@@ -663160,10 +663160,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "전기·컴퓨터공학(EECS)",
+      "한국외국어대학교": "의공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "전기·컴퓨터공학(EECS)",
     "quote": "[2025 수시 학생부종합] 한국외국어대학교 대신 중앙대학교 의예과 선택 [1.23등급 · 반액 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "[2025 수시 학생부종합] 한국외국어대학교 대신 중앙대학교 의예과 선택 [1.23등급 · 반액 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -663246,10 +663246,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "건축공학과",
+      "한국외국어대학교": "전기전자공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "건축공학과",
     "quote": "한국외국어대학교에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 중앙대학교 의예과로 확정했습니다 [1.63등급].",
     "review": "한국외국어대학교에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 중앙대학교 의예과로 확정했습니다 [1.63등급].",
     "specs": {
@@ -663274,10 +663274,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "응용수학·계산과학",
+      "한국외국어대학교": "메카트로닉스공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "응용수학·계산과학",
     "quote": "중앙대학교 의예과 vs 한국외국어대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "중앙대학교 의예과 vs 한국외국어대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -663330,10 +663330,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "생명자원공학부",
+      "한국외국어대학교": "항공우주공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "생명자원공학부",
     "quote": "[2025 수시 학생부종합] 한국외국어대학교 대신 중앙대학교 의예과 선택 [1.11등급 · 전액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "review": "[2025 수시 학생부종합] 한국외국어대학교 대신 중앙대학교 의예과 선택 [1.11등급 · 전액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "specs": {
@@ -663473,10 +663473,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "의공학과",
+      "한국외국어대학교": "조선해양공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "의공학과",
     "quote": "[2024 수시 교과] 한국외국어대학교 대신 중앙대학교 의예과 선택 [1.97등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "review": "[2024 수시 교과] 한국외국어대학교 대신 중앙대학교 의예과 선택 [1.97등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "specs": {
@@ -663501,10 +663501,10 @@
     ],
     "registeredSlug": "hufs",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "수학과",
+      "한국외국어대학교": "생화학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "생화학과",
     "quote": "중앙대학교와 복수합격 후 한국외국어대학교 의예과 최종 등록했습니다 [1.81등급]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "중앙대학교와 복수합격 후 한국외국어대학교 의예과 최종 등록했습니다 [1.81등급]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -663586,10 +663586,10 @@
     ],
     "registeredSlug": "hufs",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "미래자동차공학과",
+      "한국외국어대학교": "조선해양공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "조선해양공학과",
     "quote": "중앙대학교에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 한국외국어대학교 의예과로 확정했습니다 [1.82등급].",
     "review": "중앙대학교에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 한국외국어대학교 의예과로 확정했습니다 [1.82등급].",
     "specs": {
@@ -663643,10 +663643,10 @@
     ],
     "registeredSlug": "hufs",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "산업공학과",
+      "한국외국어대학교": "생명공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "생명공학과",
     "quote": "한국외국어대학교 의예과 vs 중앙대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.60등급].",
     "review": "한국외국어대학교 의예과 vs 중앙대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.60등급].",
     "specs": {
@@ -663785,10 +663785,10 @@
     ],
     "registeredSlug": "hufs",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "생화학과",
+      "한국외국어대학교": "정보통신공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "정보통신공학과",
     "quote": "[유학생 선택] 중앙대학교와 동시합격 후 한국외국어대학교 의예과 최종 등록 [1.98등급 · 반액 장학금]. 반액 장학금 혜택과 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "[유학생 선택] 중앙대학교와 동시합격 후 한국외국어대학교 의예과 최종 등록 [1.98등급 · 반액 장학금]. 반액 장학금 혜택과 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -663982,10 +663982,10 @@
     ],
     "registeredSlug": "hufs",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "한국외국어대학교": "의예과"
+      "중앙대학교": "자유전공학부",
+      "한국외국어대학교": "반도체공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "반도체공학과",
     "quote": "[2026 정시 일반] 중앙대학교 대신 한국외국어대학교 의예과 선택 [전액 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "[2026 정시 일반] 중앙대학교 대신 한국외국어대학교 의예과 선택 [전액 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -664322,10 +664322,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "서울시립대학교": "의예과"
+      "중앙대학교": "신소재공학과",
+      "서울시립대학교": "물리학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "신소재공학과",
     "quote": "서울시립대학교와 복수합격 후 중앙대학교 의예과 최종 등록했습니다 [1.25등급]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "서울시립대학교와 복수합격 후 중앙대학교 의예과 최종 등록했습니다 [1.25등급]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -664605,10 +664605,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "서울시립대학교": "의예과"
+      "중앙대학교": "수학과",
+      "서울시립대학교": "교통공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "수학과",
     "quote": "서울시립대학교에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 중앙대학교 의예과로 확정했습니다 [1.27등급].",
     "review": "서울시립대학교에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 중앙대학교 의예과로 확정했습니다 [1.27등급].",
     "specs": {
@@ -664859,10 +664859,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "서울시립대학교": "의예과"
+      "중앙대학교": "물리학과",
+      "서울시립대학교": "식품공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "물리학과",
     "quote": "서울시립대학교에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 중앙대학교 의예과로 확정했습니다 [1.93등급].",
     "review": "서울시립대학교에도 붙었지만 외국인 지원 체계와 TOPIK 장학금 조건이 더 유리해 중앙대학교 의예과로 확정했습니다 [1.93등급].",
     "specs": {
@@ -664971,10 +664971,10 @@
     ],
     "registeredSlug": "uos",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "서울시립대학교": "의예과"
+      "중앙대학교": "전기·컴퓨터공학(EECS)",
+      "서울시립대학교": "토목공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "토목공학과",
     "quote": "서울시립대학교 의예과 vs 중앙대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.08등급].",
     "review": "서울시립대학교 의예과 vs 중앙대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.08등급].",
     "specs": {
@@ -665311,10 +665311,10 @@
     ],
     "registeredSlug": "uos",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "서울시립대학교": "의예과"
+      "중앙대학교": "생명자원공학부",
+      "서울시립대학교": "산업공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "산업공학과",
     "quote": "중앙대학교와 복수합격 후 서울시립대학교 의예과 최종 등록했습니다 [1.20등급 · 성적우수 장학금]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "중앙대학교와 복수합격 후 서울시립대학교 의예과 최종 등록했습니다 [1.20등급 · 성적우수 장학금]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -665397,10 +665397,10 @@
     ],
     "registeredSlug": "uos",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "서울시립대학교": "의예과"
+      "중앙대학교": "동물생명·축산학과",
+      "서울시립대학교": "항공우주공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "항공우주공학과",
     "quote": "[Study in Korea] 중앙대학교 vs 서울시립대학교 (의예과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.51등급 · 성적우수 장학금].",
     "review": "[Study in Korea] 중앙대학교 vs 서울시립대학교 (의예과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.51등급 · 성적우수 장학금].",
     "specs": {
@@ -665512,10 +665512,10 @@
     ],
     "registeredSlug": "uos",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "서울시립대학교": "의예과"
+      "중앙대학교": "자유전공학부",
+      "서울시립대학교": "전기전자공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "전기전자공학부",
     "quote": "[2025 수시 교과] 중앙대학교 대신 서울시립대학교 의예과 선택 [1.47등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "review": "[2025 수시 교과] 중앙대학교 대신 서울시립대학교 의예과 선택 [1.47등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "specs": {
@@ -665540,10 +665540,10 @@
     ],
     "registeredSlug": "uos",
     "admittedMajors": {
-      "중앙대학교": "의예과",
-      "서울시립대학교": "의예과"
+      "중앙대학교": "자연과학통합(Natural Sciences)",
+      "서울시립대학교": "화학공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "화학공학과",
     "quote": "중앙대학교와 복수합격 후 서울시립대학교 의예과 최종 등록했습니다 [1.29등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "review": "중앙대학교와 복수합격 후 서울시립대학교 의예과 최종 등록했습니다 [1.29등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "specs": {
@@ -665625,7 +665625,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "조선해양공학과"
     },
     "registeredMajor": "의예과",
     "quote": "한국외국어대학교와 복수합격 후 경희대학교(서울캠) 의예과 최종 등록했습니다 [1.41등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -665653,7 +665653,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "산업공학과"
     },
     "registeredMajor": "의예과",
     "quote": "[2024 수시 학생부종합] 한국외국어대학교 대신 경희대학교(서울캠) 의예과 선택 [1.35등급 · 전액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -665907,7 +665907,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "한국외국어대학교": "한의예과"
+      "한국외국어대학교": "Social Science & AI융합학부"
     },
     "registeredMajor": "한의예과",
     "quote": "한국외국어대학교와 함께 합격했지만 경희대학교(서울캠) 한의예과에서 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 (준비: 의약학 계열 필수 과목(생명·화학) 이수 성적과 보건 봉사·탐구 일관성을 강조하며 수능 최저와 면접을 동시에 대비했습니다).",
@@ -666020,7 +666020,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "메카트로닉스공학과"
     },
     "registeredMajor": "의예과",
     "quote": "한국외국어대학교와 함께 합격했지만 경희대학교(서울캠) 의예과에서 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 (준비: 수능 국수영과탐 밸런스를 끝까지 유지하면서 의약학계열 환산식에 유리한 군 조합을 전략적으로 설계했습니다).",
@@ -666076,7 +666076,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "섬유공학과"
     },
     "registeredMajor": "의예과",
     "quote": "[Study in Korea] 한국외국어대학교 vs 경희대학교(서울캠) (의예과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.08등급 · 전액 장학금].",
@@ -666161,7 +666161,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "자연과학통합(Natural Sciences)"
     },
     "registeredMajor": "의예과",
     "quote": "한국외국어대학교와 복수합격 후 경희대학교(서울캠) 의예과 최종 등록했습니다 [1.53등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -666217,7 +666217,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "한국외국어대학교": "한의예과"
+      "한국외국어대학교": "도시공학과"
     },
     "registeredMajor": "한의예과",
     "quote": "[Study in Korea] 한국외국어대학교 vs 경희대학교(서울캠) (한의예과) 복수합격 비교 끝에 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.56등급].",
@@ -666302,7 +666302,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "생명과학부"
     },
     "registeredMajor": "의예과",
     "quote": "[Study in Korea] 한국외국어대학교 vs 경희대학교(서울캠) (의예과) 복수합격 비교 끝에 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 [1.38등급 · 전액 장학금].",
@@ -666331,7 +666331,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "게임공학과"
     },
     "registeredMajor": "의예과",
     "quote": "경희대학교(서울캠) 의예과 vs 한국외국어대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.45등급].",
@@ -666388,7 +666388,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "금융공학·퀀트"
     },
     "registeredMajor": "의예과",
     "quote": "경희대학교(서울캠) 의예과 vs 한국외국어대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.95등급 · 성적우수 장학금].",
@@ -666446,7 +666446,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "농업·식물생명과학과"
     },
     "registeredMajor": "의예과",
     "quote": "한국외국어대학교와 복수합격 후 경희대학교(서울캠) 의예과 최종 등록했습니다 [1.84등급 · 국가장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -666475,7 +666475,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "한국외국어대학교": "한의예과"
+      "한국외국어대학교": "산업공학과"
     },
     "registeredMajor": "한의예과",
     "quote": "한국외국어대학교와 복수합격 후 경희대학교(서울캠) 한의예과 최종 등록했습니다 [1.87등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -666559,7 +666559,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "응용수학·계산과학"
     },
     "registeredMajor": "의예과",
     "quote": "경희대학교(서울캠) 의예과 vs 한국외국어대학교 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [국가장학금].",
@@ -666929,9 +666929,9 @@
     "registeredSlug": "hufs",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "컴퓨터공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "컴퓨터공학부",
     "quote": "[Study in Korea] 경희대학교(서울캠) vs 한국외국어대학교 (의예과) 복수합격 비교 끝에 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.90등급].",
     "review": "[Study in Korea] 경희대학교(서울캠) vs 한국외국어대학교 (의예과) 복수합격 비교 끝에 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.90등급].",
     "specs": {
@@ -666985,9 +666985,9 @@
     "registeredSlug": "hufs",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "자유전공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "자유전공학부",
     "quote": "[2025 수시 교과] 경희대학교(서울캠) 대신 한국외국어대학교 의예과 선택 [1.33등급 · 반액 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "[2025 수시 교과] 경희대학교(서울캠) 대신 한국외국어대학교 의예과 선택 [1.33등급 · 반액 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -667014,9 +667014,9 @@
     "registeredSlug": "hufs",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "한국외국어대학교": "한의예과"
+      "한국외국어대학교": "수학교육과"
     },
-    "registeredMajor": "한의예과",
+    "registeredMajor": "수학교육과",
     "quote": "경희대학교(서울캠)와 복수합격 후 한국외국어대학교 한의예과 최종 등록했습니다 [1.25등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "경희대학교(서울캠)와 복수합격 후 한국외국어대학교 한의예과 최종 등록했습니다 [1.25등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -667126,9 +667126,9 @@
     "registeredSlug": "hufs",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "생명과학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "생명과학부",
     "quote": "[2026 수시 교과] 경희대학교(서울캠) 대신 한국외국어대학교 의예과 선택 [1.93등급 · 전액 장학금]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "[2026 수시 교과] 경희대학교(서울캠) 대신 한국외국어대학교 의예과 선택 [1.93등급 · 전액 장학금]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -667184,7 +667184,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "정보통신공학과"
     },
     "registeredMajor": "의예과",
     "quote": "서울시립대학교와 함께 합격했지만 경희대학교(서울캠) 의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 수능 국수영과탐 밸런스를 끝까지 유지하면서 의약학계열 환산식에 유리한 군 조합을 전략적으로 설계했습니다).",
@@ -667296,7 +667296,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "서울시립대학교": "한의예과"
+      "서울시립대학교": "전기·컴퓨터공학(EECS)"
     },
     "registeredMajor": "한의예과",
     "quote": "서울시립대학교와 함께 합격했지만 경희대학교(서울캠) 한의예과에서 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 (준비: 수능 국수영과탐 밸런스를 끝까지 유지하면서 의약학계열 환산식에 유리한 군 조합을 전략적으로 설계했습니다).",
@@ -667353,7 +667353,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "서울시립대학교": "한의예과"
+      "서울시립대학교": "에너지공학과"
     },
     "registeredMajor": "한의예과",
     "quote": "서울시립대학교와 함께 합격했지만 경희대학교(서울캠) 한의예과에서 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 (준비: 의약학 계열 필수 과목(생명·화학) 이수 성적과 보건 봉사·탐구 일관성을 강조하며 수능 최저와 면접을 동시에 대비했습니다).",
@@ -667382,7 +667382,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "생명과학과"
     },
     "registeredMajor": "의예과",
     "quote": "서울시립대학교와 복수합격 후 경희대학교(서울캠) 의예과 최종 등록했습니다 [1.74등급]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -667496,7 +667496,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "서울시립대학교": "한의예과"
+      "서울시립대학교": "신소재공학과"
     },
     "registeredMajor": "한의예과",
     "quote": "서울시립대학교와 복수합격 후 경희대학교(서울캠) 한의예과 최종 등록했습니다 [1.40등급 · 반액 장학금]. 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -667666,7 +667666,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "인공지능학과"
     },
     "registeredMajor": "의예과",
     "quote": "[2026 정시 일반] 서울시립대학교 대신 경희대학교(서울캠) 의예과 선택. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -667694,7 +667694,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "농업·식물생명과학과"
     },
     "registeredMajor": "의예과",
     "quote": "경희대학교(서울캠) 의예과 vs 서울시립대학교 마지막까지 고민하다가 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다 [1.92등급].",
@@ -667722,7 +667722,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "서울시립대학교": "한의예과"
+      "서울시립대학교": "원자력공학과"
     },
     "registeredMajor": "한의예과",
     "quote": "서울시립대학교와 복수합격 후 경희대학교(서울캠) 한의예과 최종 등록했습니다 [1.55등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -667750,7 +667750,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "환경공학과"
     },
     "registeredMajor": "의예과",
     "quote": "서울시립대학교와 복수합격 후 경희대학교(서울캠) 의예과 최종 등록했습니다. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
@@ -667891,7 +667891,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "컴퓨터과학과"
     },
     "registeredMajor": "의예과",
     "quote": "[2024 수시 논술] 서울시립대학교 대신 경희대학교(서울캠) 의예과 선택 [1.08등급 · 반액 장학금]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
@@ -667948,7 +667948,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "서울시립대학교": "한의예과"
+      "서울시립대학교": "자원환경공학과"
     },
     "registeredMajor": "한의예과",
     "quote": "[유학생 선택] 서울시립대학교와 동시합격 후 경희대학교(서울캠) 한의예과 최종 등록 [1.06등급]. TOPIK 장학금 혜택과 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
@@ -668033,9 +668033,9 @@
     "registeredSlug": "uos",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "의공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "의공학과",
     "quote": "경희대학교(서울캠)와 복수합격 후 서울시립대학교 의예과 최종 등록했습니다 [1.56등급 · 전액 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "경희대학교(서울캠)와 복수합격 후 서울시립대학교 의예과 최종 등록했습니다 [1.56등급 · 전액 장학금]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -668232,9 +668232,9 @@
     "registeredSlug": "uos",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "서울시립대학교": "한의예과"
+      "서울시립대학교": "기계공학과"
     },
-    "registeredMajor": "한의예과",
+    "registeredMajor": "기계공학과",
     "quote": "경희대학교(서울캠)와 함께 합격했지만 서울시립대학교 한의예과에서 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 (준비: 의약학 계열 필수 과목(생명·화학) 이수 성적과 보건 봉사·탐구 일관성을 강조하며 수능 최저와 면접을 동시에 대비했습니다).",
     "review": "경희대학교(서울캠)와 함께 합격했지만 서울시립대학교 한의예과에서 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다 (준비: 의약학 계열 필수 과목(생명·화학) 이수 성적과 보건 봉사·탐구 일관성을 강조하며 수능 최저와 면접을 동시에 대비했습니다).",
     "specs": {
@@ -668316,9 +668316,9 @@
     "registeredSlug": "uos",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "생명공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "생명공학과",
     "quote": "서울시립대학교 의예과 vs 경희대학교(서울캠) 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.18등급 · 반액 장학금].",
     "review": "서울시립대학교 의예과 vs 경희대학교(서울캠) 마지막까지 고민하다가 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다 [1.18등급 · 반액 장학금].",
     "specs": {
@@ -668345,9 +668345,9 @@
     "registeredSlug": "uos",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "자유전공학부"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "자유전공학부",
     "quote": "[유학생 선택] 경희대학교(서울캠)와 동시합격 후 서울시립대학교 의예과 최종 등록 [1.38등급]. TOPIK 장학금 혜택과 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "review": "[유학생 선택] 경희대학교(서울캠)와 동시합격 후 서울시립대학교 의예과 최종 등록 [1.38등급]. TOPIK 장학금 혜택과 6년 장기 학업 과정인 만큼 통학/거주 여건과 본과 커리큘럼·장학 혜택을 종합 검토했습니다.",
     "specs": {
@@ -668514,9 +668514,9 @@
     "registeredSlug": "uos",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "컴퓨터교육과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "컴퓨터교육과",
     "quote": "[2026 수시 교과] 경희대학교(서울캠) 대신 서울시립대학교 의예과 선택 [1.78등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "[2026 수시 교과] 경희대학교(서울캠) 대신 서울시립대학교 의예과 선택 [1.78등급]. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -668570,9 +668570,9 @@
     "registeredSlug": "uos",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "에너지공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "에너지공학과",
     "quote": "[2025 수시 학생부종합] 경희대학교(서울캠) 대신 서울시립대학교 의예과 선택 [1.08등급]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "[2025 수시 학생부종합] 경희대학교(서울캠) 대신 서울시립대학교 의예과 선택 [1.08등급]. 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -668626,9 +668626,9 @@
     "registeredSlug": "uos",
     "admittedMajors": {
       "경희대학교(서울캠)": "한의예과",
-      "서울시립대학교": "한의예과"
+      "서울시립대학교": "신소재공학과"
     },
-    "registeredMajor": "한의예과",
+    "registeredMajor": "신소재공학과",
     "quote": "[유학생 선택] 경희대학교(서울캠)와 동시합격 후 서울시립대학교 한의예과 최종 등록 [1.39등급 · 성적우수 장학금]. 성적우수 장학금 혜택과 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "review": "[유학생 선택] 경희대학교(서울캠)와 동시합격 후 서울시립대학교 한의예과 최종 등록 [1.39등급 · 성적우수 장학금]. 성적우수 장학금 혜택과 임상 역량과 의과학 연구 지원, 선배 의사 동문 네트워크를 보고 최종 등록을 확정했습니다.",
     "specs": {
@@ -668683,9 +668683,9 @@
     "registeredSlug": "uos",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "서울시립대학교": "의예과"
+      "서울시립대학교": "식품공학과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "식품공학과",
     "quote": "경희대학교(서울캠)와 복수합격 후 서울시립대학교 의예과 최종 등록했습니다. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "review": "경희대학교(서울캠)와 복수합격 후 서울시립대학교 의예과 최종 등록했습니다. 부속병원 임상 실습 인프라와 국가고시·전공의 수련 환경을 최우선으로 비교해 결정했습니다.",
     "specs": {
@@ -744401,7 +744401,7 @@
     "admittedMajors": {
       "가톨릭대학교": "의예과",
       "울산대학교": "의예과",
-      "연세대학교(서울캠)": "의예과"
+      "연세대학교(서울캠)": "전기전자공학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -744768,7 +744768,7 @@
     "admittedMajors": {
       "가톨릭대학교": "의예과",
       "울산대학교": "의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "생명과학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -747004,7 +747004,7 @@
     "admittedMajors": {
       "가톨릭대학교": "의예과",
       "울산대학교": "의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "자연과학대학"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -747275,7 +747275,7 @@
     "admittedMajors": {
       "가톨릭대학교": "의예과",
       "울산대학교": "의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "공과대학"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -748049,7 +748049,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과",
+      "가톨릭대학교": "클라우드·네트워크공학과",
       "고려대학교(서울캠)": "약학과"
     },
     "registeredMajor": "약학과",
@@ -748119,7 +748119,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "생명과학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -748153,7 +748153,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "신소재공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -748287,7 +748287,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "토목공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -748321,7 +748321,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과",
+      "가톨릭대학교": "생명과학과",
       "고려대학교(서울캠)": "약학과"
     },
     "registeredMajor": "약학과",
@@ -748358,7 +748358,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과",
+      "가톨릭대학교": "물리학과",
       "고려대학교(서울캠)": "약학과"
     },
     "registeredMajor": "약학과",
@@ -748594,7 +748594,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "농업·식물생명과학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -748895,7 +748895,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과",
+      "가톨릭대학교": "항공우주공학과",
       "고려대학교(서울캠)": "약학과"
     },
     "registeredMajor": "약학과",
@@ -749437,7 +749437,7 @@
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
       "가톨릭대학교": "의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "화학생물공학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -749472,7 +749472,7 @@
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
       "가톨릭대학교": "의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -749541,7 +749541,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "미래자동차공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -749573,7 +749573,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "생명공학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -749672,7 +749672,7 @@
     "admittedMajors": {
       "연세대학교(서울캠)": "의예과",
       "가톨릭대학교": "의예과",
-      "서울대학교": "의예과"
+      "서울대학교": "수리과학부"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -749736,7 +749736,7 @@
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "전기전자공학부"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -750274,10 +750274,10 @@
     "registeredSlug": "catholic-med",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과",
+      "가톨릭대학교": "고분자공학과",
       "서울대학교": "약학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "고분자공학과",
     "reasonTags": [
       "메디컬·서울",
       "정시(가군)"
@@ -750405,7 +750405,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "전기전자공학부",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -750472,7 +750472,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "생명시스템대학",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -750505,9 +750505,9 @@
     "registeredSlug": "catholic-med",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "산업공학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "산업공학과",
     "reasonTags": [
       "메디컬·서울",
       "정시(가군)"
@@ -750601,9 +750601,9 @@
     "registeredSlug": "catholic-med",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "원자력공학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "원자력공학과",
     "reasonTags": [
       "메디컬·서울",
       "수시(논술)"
@@ -750731,10 +750731,10 @@
     "registeredSlug": "catholic-med",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과",
+      "가톨릭대학교": "생명과학과",
       "서울대학교": "약학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "생명과학과",
     "reasonTags": [
       "메디컬·서울",
       "수시(교과)"
@@ -750766,10 +750766,10 @@
     "registeredSlug": "catholic-med",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과",
+      "가톨릭대학교": "생화학과",
       "서울대학교": "약학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "생화학과",
     "reasonTags": [
       "메디컬·서울",
       "정시(나군)"
@@ -750830,7 +750830,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "전기전자공학부",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -750862,7 +750862,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "화공생명공학부",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -750966,7 +750966,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "공과대학",
       "가톨릭대학교": "의예과",
       "고려대학교(서울캠)": "의예과"
     },
@@ -751034,7 +751034,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "전기전자공학부",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -751101,7 +751101,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "공과대학",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -751238,7 +751238,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "생명시스템대학",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -751270,7 +751270,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "생명시스템대학",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -751302,7 +751302,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "자연계열",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -751335,9 +751335,9 @@
     "registeredSlug": "catholic-med",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "메카트로닉스공학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "메카트로닉스공학과",
     "reasonTags": [
       "메디컬·서울",
       "정시(나군)"
@@ -751468,7 +751468,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "화공생명공학부",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -751632,9 +751632,9 @@
     "registeredSlug": "catholic-med",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "클라우드·네트워크공학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "클라우드·네트워크공학과",
     "reasonTags": [
       "메디컬·서울",
       "정시(가군)"
@@ -751664,9 +751664,9 @@
     "registeredSlug": "catholic-med",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
+      "가톨릭대학교": "물리학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "물리학과",
     "reasonTags": [
       "메디컬·서울",
       "정시(가군)"
@@ -751695,7 +751695,7 @@
     ],
     "registeredSlug": "catholic-med",
     "admittedMajors": {
-      "연세대학교(서울캠)": "의예과",
+      "연세대학교(서울캠)": "전기전자공학부",
       "가톨릭대학교": "의예과"
     },
     "registeredMajor": "의예과",
@@ -794657,7 +794657,7 @@
     "registeredSlug": "sookmyung",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부",
+      "건국대학교(서울캠)": "컴퓨터교육과",
       "이화여자대학교": "약학부"
     },
     "registeredMajor": "약학부",
@@ -794995,7 +794995,7 @@
     "registeredSlug": "sookmyung",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부",
+      "건국대학교(서울캠)": "안전공학과",
       "이화여자대학교": "약학부"
     },
     "registeredMajor": "약학부",
@@ -795258,7 +795258,7 @@
     "registeredSlug": "sookmyung",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부"
+      "건국대학교(서울캠)": "신소재공학부"
     },
     "registeredMajor": "약학부",
     "reasonTags": [
@@ -795322,7 +795322,7 @@
     "registeredSlug": "sookmyung",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부"
+      "건국대학교(서울캠)": "정보통신공학과"
     },
     "registeredMajor": "약학부",
     "reasonTags": [
@@ -795423,7 +795423,7 @@
     "registeredSlug": "sookmyung",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부",
+      "건국대학교(서울캠)": "도시공학과",
       "이화여자대학교": "약학부"
     },
     "registeredMajor": "약학부",
@@ -795525,7 +795525,7 @@
     "registeredSlug": "sookmyung",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부",
+      "건국대학교(서울캠)": "섬유공학과",
       "이화여자대학교": "약학부"
     },
     "registeredMajor": "약학부",
@@ -796300,10 +796300,10 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부",
-      "홍익대학교": "약학부"
+      "건국대학교(서울캠)": "금융공학·퀀트",
+      "홍익대학교": "생화학과"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "금융공학·퀀트",
     "reasonTags": [
       "건동홍숙 비교",
       "수시(교과)"
@@ -796399,10 +796399,10 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부",
+      "건국대학교(서울캠)": "식품공학과",
       "이화여자대학교": "약학부"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "식품공학과",
     "reasonTags": [
       "건동홍숙 비교",
       "정시(다군)"
@@ -796531,9 +796531,9 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부"
+      "건국대학교(서울캠)": "의공학과"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "의공학과",
     "reasonTags": [
       "건동홍숙 비교",
       "수시(학종)"
@@ -796903,10 +796903,10 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부",
+      "건국대학교(서울캠)": "반도체공학과",
       "동국대학교(서울캠)": "약학부"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "반도체공학과",
     "reasonTags": [
       "건동홍숙 비교",
       "수시(논술)"
@@ -797006,9 +797006,9 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부"
+      "건국대학교(서울캠)": "축산식품생명공학과"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "축산식품생명공학과",
     "reasonTags": [
       "건동홍숙 비교",
       "수시(학종)"
@@ -797367,9 +797367,9 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부"
+      "건국대학교(서울캠)": "축산식품생명공학과"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "축산식품생명공학과",
     "reasonTags": [
       "건동홍숙 비교",
       "수시(교과)"
@@ -797471,10 +797471,10 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부",
-      "홍익대학교": "약학부"
+      "건국대학교(서울캠)": "생명과학특성학과",
+      "홍익대학교": "에너지공학과"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "생명과학특성학과",
     "reasonTags": [
       "건동홍숙 비교",
       "정시(가군)"
@@ -797541,10 +797541,10 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부",
+      "건국대학교(서울캠)": "기계공학과",
       "이화여자대학교": "약학부"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "기계공학과",
     "reasonTags": [
       "건동홍숙 비교",
       "정시(다군)"
@@ -797574,9 +797574,9 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부"
+      "건국대학교(서울캠)": "수학교육과"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "수학교육과",
     "reasonTags": [
       "건동홍숙 비교",
       "정시(가군)"
@@ -797947,9 +797947,9 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부"
+      "건국대학교(서울캠)": "자원환경공학과"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "자원환경공학과",
     "reasonTags": [
       "건동홍숙 비교",
       "정시(나군)"
@@ -798081,9 +798081,9 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부"
+      "건국대학교(서울캠)": "항공우주공학과"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "항공우주공학과",
     "reasonTags": [
       "건동홍숙 비교",
       "수시(교과)"
@@ -798177,9 +798177,9 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부"
+      "건국대학교(서울캠)": "토목공학과"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "토목공학과",
     "reasonTags": [
       "건동홍숙 비교",
       "정시(다군)"
@@ -798246,10 +798246,10 @@
     "registeredSlug": "konkuk",
     "admittedMajors": {
       "숙명여자대학교": "약학부",
-      "건국대학교(서울캠)": "약학부",
+      "건국대학교(서울캠)": "교통공학과",
       "동국대학교(서울캠)": "약학부"
     },
-    "registeredMajor": "약학부",
+    "registeredMajor": "교통공학과",
     "reasonTags": [
       "건동홍숙 비교",
       "정시(나군)"
@@ -872096,7 +872096,7 @@
     "registeredSlug": "cha",
     "admittedMajors": {
       "차의과학대학교": "의예과",
-      "서강대학교": "의예과"
+      "서강대학교": "의공학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -878047,10 +878047,10 @@
     ],
     "registeredSlug": "handong",
     "admittedMajors": {
-      "한동대학교": "수의예과",
-      "을지대학교": "수의예과"
+      "한동대학교": "게임공학과",
+      "을지대학교": "항공우주공학과"
     },
-    "registeredMajor": "수의예과",
+    "registeredMajor": "게임공학과",
     "reasonTags": [
       "Pohang",
       "정시(가군)"
@@ -896272,9 +896272,9 @@
     "registeredSlug": "chu-jeju",
     "admittedMajors": {
       "계명대학교": "약학과",
-      "제주한라대학교": "약학과"
+      "제주한라대학교": "생화학과"
     },
-    "registeredMajor": "약학과",
+    "registeredMajor": "생화학과",
     "reasonTags": [
       "Jeju",
       "수시(교과)"
@@ -969238,9 +969238,9 @@
     "registeredSlug": "shinhan-u",
     "admittedMajors": {
       "세명대학교": "한의예과",
-      "신한대학교": "한의예과"
+      "신한대학교": "반도체공학과"
     },
-    "registeredMajor": "한의예과",
+    "registeredMajor": "반도체공학과",
     "reasonTags": [
       "Uijeongbu",
       "정시(다군)"
@@ -987246,7 +987246,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "수의예과",
-      "연세대학교(서울캠)": "수의예과"
+      "연세대학교(서울캠)": "자연계열"
     },
     "registeredMajor": "수의예과",
     "reasonTags": [
@@ -987736,7 +987736,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "수의예과",
-      "연세대학교(서울캠)": "수의예과"
+      "연세대학교(서울캠)": "전기전자공학부"
     },
     "registeredMajor": "수의예과",
     "reasonTags": [
@@ -992076,7 +992076,7 @@
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "약학과",
-      "KAIST": "약학과"
+      "KAIST": "인공지능학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -1003730,7 +1003730,7 @@
     ],
     "registeredSlug": "khu",
     "admittedMajors": {
-      "중앙대학교": "한의예과",
+      "중앙대학교": "식품공학과",
       "경희대학교(서울캠)": "한의예과"
     },
     "registeredMajor": "한의예과",
@@ -1004570,7 +1004570,7 @@
     ],
     "registeredSlug": "khu",
     "admittedMajors": {
-      "중앙대학교": "치의예과",
+      "중앙대학교": "원자력공학과",
       "경희대학교(서울캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
@@ -1004745,10 +1004745,10 @@
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
-      "중앙대학교": "의예과",
+      "중앙대학교": "정보통신공학과",
       "경희대학교(서울캠)": "의예과"
     },
-    "registeredMajor": "의예과",
+    "registeredMajor": "정보통신공학과",
     "reasonTags": [
       "Study in Korea",
       "외국인 유학생",
@@ -1006146,7 +1006146,7 @@
     "registeredSlug": "khu",
     "admittedMajors": {
       "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "의예과"
+      "한국외국어대학교": "안전공학과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -1012025,7 +1012025,7 @@
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
-      "건국대학교(서울캠)": "약학과",
+      "건국대학교(서울캠)": "동물생명·축산학과",
       "동국대학교(서울캠)": "약학과"
     },
     "registeredMajor": "약학과",
@@ -1021230,7 +1021230,7 @@
     ],
     "registeredSlug": "yonsei",
     "admittedMajors": {
-      "이화여자대학교": "치의예과",
+      "이화여자대학교": "화학공학과",
       "연세대학교(서울캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
