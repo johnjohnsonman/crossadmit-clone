@@ -234,6 +234,20 @@ export default function CrossAdmitDetailPage() {
         </div>
       </section>
 
+      {/* Anonymous VS Debate Comment Board (Right below % Scoreboard, above Raw Data) */}
+      {comparison.slug1 && comparison.slug2 && (
+        <VsDebateComments
+          leftSlug={comparison.slug1}
+          rightSlug={comparison.slug2}
+          leftName={comparison.university1}
+          rightName={comparison.university2}
+          leftShort={comparison.short1 || comparison.university1}
+          rightShort={comparison.short2 || comparison.university2}
+          leftColor={comparison.color1 || "#1D4ED8"}
+          rightColor={comparison.color2 || "#DC2626"}
+        />
+      )}
+
       {/* Sub-breakdown by Major/Track */}
       {comparison.subBreakdown && comparison.subBreakdown.length > 0 && (
         <section className="nb-box bg-white p-5 space-y-3">
@@ -416,19 +430,6 @@ export default function CrossAdmitDetailPage() {
             ))}
           </div>
         </section>
-      )}
-      {/* Anonymous VS Debate Comment Board */}
-      {comparison.slug1 && comparison.slug2 && (
-        <VsDebateComments
-          leftSlug={comparison.slug1}
-          rightSlug={comparison.slug2}
-          leftName={comparison.university1}
-          rightName={comparison.university2}
-          leftShort={comparison.short1 || comparison.university1}
-          rightShort={comparison.short2 || comparison.university2}
-          leftColor={comparison.color1 || "#1D4ED8"}
-          rightColor={comparison.color2 || "#DC2626"}
-        />
       )}
     </main>
   );

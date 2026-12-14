@@ -643,7 +643,21 @@ export default function VsDetailClient({
         </div>
       </section>
 
-      {/* 2. RAW SELECTION DATASET TABLE (IMMEDIATELY BELOW VS SCOREBOARD) */}
+      {/* 1.5 Anonymous VS Debate Comment Board (Right below % Scoreboard, above Raw Data) */}
+      <VsDebateComments
+        leftSlug={left.slug}
+        rightSlug={right.slug}
+        leftName={leftDisplay}
+        rightName={rightDisplay}
+        leftShort={left.shortName}
+        rightShort={right.shortName}
+        leftColor={left.color}
+        rightColor={right.color}
+        leftLogoUrl={left.logoUrl}
+        rightLogoUrl={right.logoUrl}
+      />
+
+      {/* 2. RAW SELECTION DATASET TABLE */}
       <section id="raw-data" className="nb-box bg-white overflow-hidden">
         <div className="px-5 py-4 bg-[#18181B] text-white flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -1297,20 +1311,6 @@ export default function VsDetailClient({
           </div>
         ))}
       </section>
-
-      {/* 6. Anonymous VS Debate Comment Board */}
-      <VsDebateComments
-        leftSlug={left.slug}
-        rightSlug={right.slug}
-        leftName={leftDisplay}
-        rightName={rightDisplay}
-        leftShort={left.shortName}
-        rightShort={right.shortName}
-        leftColor={left.color}
-        rightColor={right.color}
-        leftLogoUrl={left.logoUrl}
-        rightLogoUrl={right.logoUrl}
-      />
 
       {/* 7. Related Comparisons */}
       {relatedPairs.length > 0 && (
