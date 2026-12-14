@@ -81,7 +81,8 @@ export function convertCrossAdmitToAdmission(
 
   const specialSkills: string[] = [];
   if (sub.specs?.scholarship) specialSkills.push(`🏆 ${sub.specs.scholarship}`);
-  if (sub.specs?.extracurricular) specialSkills.push(sub.specs.extracurricular);
+  const extraSingle = (sub.specs as { extracurricular?: string } | undefined)?.extracurricular;
+  if (extraSingle) specialSkills.push(extraSingle);
   if (Array.isArray(sub.specs?.extracurriculars)) {
     for (const ec of sub.specs.extracurriculars) {
       if (ec && !specialSkills.includes(ec)) specialSkills.push(ec);
@@ -91,13 +92,12 @@ export function convertCrossAdmitToAdmission(
   return {
     id: sub.id,
     university: uni ? (uni.region === "KR" ? uni.name.ko : uni.name.en) : sub.registeredUniversity,
-    universityEn: uni?.name.en,
+    universityEn: uni?.name.en || sub.registeredUniversity,
     universitySlug: uni?.slug || sub.registeredSlug,
     major: sub.registeredMajor || "전공 미상",
     year: sub.year || 2026,
     admissionType: sub.admissionType || "복수합격",
     status: "등록",
-    verified: Boolean(sub.verified),
     username: sub.verified ? "인증 합격자" : "익명",
     gpa: sub.specs?.gpa ? { unweighted: sub.specs.gpa, ap: apList } : apList ? { ap: apList } : undefined,
     testScores: testScoreStr ? { type: testType, score: testScoreStr } : undefined,
@@ -106,7 +106,7 @@ export function convertCrossAdmitToAdmission(
     waitlistedSchools: sub.waitlistedUniversities,
     rejectedSchools: sub.rejectedUniversities,
     review: sub.review || sub.quote || "",
-    source: sub.source || "crossadmit",
+    source: sub.verified ? "verified" : sub.source === "direct" ? "user" : "web",
     createdAt: sub.createdAt ? new Date(sub.createdAt) : new Date(`${sub.year || 2026}-01-01T00:00:00.000Z`),
     likes: 0,
     comments: [],
