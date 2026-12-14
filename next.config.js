@@ -22,6 +22,8 @@ const nextConfig = {
       "./data/curated-matchups.json",
       "./data/universities.json",
       "./data/universities-lite.json",
+      "./data/livewire-prebuilt.json.gz",
+      "./data/livewire-meta.json",
     ],
     "/admissions/**/*": [
       "./data/all-admissions.json",

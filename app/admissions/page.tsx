@@ -173,12 +173,35 @@ function AdmissionsDatasetInner() {
     ]
   );
 
+  // Shared globally CDN-cached metadata fetch (~15ms cold, ~40ms CDN HIT)
+  useEffect(() => {
+    if (cachedAdmMeta) return;
+    let active = true;
+    fetch("/api/livewire?mode=meta")
+      .then((res) => res.json())
+      .then((json) => {
+        if (!active || !json.success || !json.schoolFacets) return;
+        cachedAdmMeta = {
+          schoolFacets: json.schoolFacets || [],
+          regionCounts: json.regionCounts || {},
+          summary: json.summary || null,
+        };
+        setSchoolFacets(cachedAdmMeta.schoolFacets);
+        setRegionCounts(cachedAdmMeta.regionCounts);
+        setSummary(cachedAdmMeta.summary);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
     const qs = buildQueryParams({
       offset: 0,
       limit: PAGE_SIZE,
-      includeMeta: !cachedAdmMeta,
+      includeMeta: false,
       includeMap: showMap,
     });
     fetch(`/api/livewire?${qs.toString()}`, { signal: controller.signal })
@@ -190,16 +213,6 @@ function AdmissionsDatasetInner() {
           setTotalFiltered(typeof json.totalFiltered === "number" ? json.totalFiltered : (json.records || []).length);
           setHasMore(Boolean(json.hasMore));
           if (Array.isArray(json.mapCounts)) setMapCounts(json.mapCounts);
-          if (json.schoolFacets) {
-            cachedAdmMeta = {
-              schoolFacets: json.schoolFacets || [],
-              regionCounts: json.regionCounts || {},
-              summary: json.summary || null,
-            };
-            setSchoolFacets(cachedAdmMeta.schoolFacets);
-            setRegionCounts(cachedAdmMeta.regionCounts);
-            setSummary(cachedAdmMeta.summary);
-          }
         }
       })
       .catch((err) => {

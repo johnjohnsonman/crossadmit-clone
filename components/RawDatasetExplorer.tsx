@@ -481,17 +481,50 @@ export default function RawDatasetExplorer() {
     ]
   );
 
-  // Fast server-side query whenever filters or sort change (~30-120KB CDN-cached!)
+  // Load shared CDN-cached metadata ONCE in parallel (~15ms cold, ~40ms CDN HIT!)
+  useEffect(() => {
+    if (cachedRawMeta) return;
+    let active = true;
+    fetch("/api/livewire?mode=meta")
+      .then((r) => r.json())
+      .then((json) => {
+        if (!active || !json.success || !json.schoolFacets) return;
+        const meta: RawMetaCache = {
+          schoolFacets: json.schoolFacets || [],
+          regionCounts: json.regionCounts || {},
+          admissionTypeFacets: json.admissionTypeFacets || [],
+          majorFacets: json.majorFacets || [],
+          summary: json.summary || null,
+          availableYears: json.availableYears || [],
+          specialTrackCounts: json.specialTrackCounts || EMPTY_TRACK_COUNTS,
+        };
+        cachedRawMeta = meta;
+        setSchoolFacets(meta.schoolFacets);
+        setRegionCounts(meta.regionCounts);
+        setAdmissionTypeFacets(meta.admissionTypeFacets);
+        setMajorFacets(meta.majorFacets);
+        setSummary(meta.summary);
+        setAvailableYears(meta.availableYears);
+        setSpecialTrackCounts(meta.specialTrackCounts);
+      })
+      .catch(() => {
+        // non-fatal; query still renders rows
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Fast server-side rows-only query whenever filters or sort change (~90KB raw / ~18KB brotli!)
   useEffect(() => {
     const controller = new AbortController();
-    const needMeta = !cachedRawMeta || Boolean(submittedIdParam && !freshConsumedRef.current);
     const shouldFresh = Boolean(submittedIdParam && !freshConsumedRef.current);
     if (shouldFresh) freshConsumedRef.current = true;
 
     const qs = buildQueryParams({
       offset: 0,
       limit: INITIAL_BATCH,
-      includeMeta: needMeta,
+      includeMeta: false,
       fresh: shouldFresh,
     });
 
@@ -506,26 +539,6 @@ export default function RawDatasetExplorer() {
           setHasMore(Boolean(json.hasMore));
           setSingleSchoolStats(json.singleSchoolStats || null);
           setPairChoiceSummary(json.pairChoiceSummary || null);
-
-          if (json.schoolFacets) {
-            const meta: RawMetaCache = {
-              schoolFacets: json.schoolFacets || [],
-              regionCounts: json.regionCounts || {},
-              admissionTypeFacets: json.admissionTypeFacets || [],
-              majorFacets: json.majorFacets || [],
-              summary: json.summary || null,
-              availableYears: json.availableYears || [],
-              specialTrackCounts: json.specialTrackCounts || EMPTY_TRACK_COUNTS,
-            };
-            cachedRawMeta = meta;
-            setSchoolFacets(meta.schoolFacets);
-            setRegionCounts(meta.regionCounts);
-            setAdmissionTypeFacets(meta.admissionTypeFacets);
-            setMajorFacets(meta.majorFacets);
-            setSummary(meta.summary);
-            setAvailableYears(meta.availableYears);
-            setSpecialTrackCounts(meta.specialTrackCounts);
-          }
         }
       })
       .catch((err) => {
