@@ -30,6 +30,7 @@ import { pickText, formatUniversityName } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
 import VsReasonsSection, { type VsReasonsMeta } from "./VsReasonsSection";
+import VsDebateComments from "./VsDebateComments";
 import type { UniversityProfile, CrossAdmitSubmission, LocalizedText, WorldRegion } from "@/lib/types";
 import type { VsReasonItem } from "@/lib/vsReasons";
 
@@ -1296,6 +1297,20 @@ export default function VsDetailClient({
           </div>
         ))}
       </section>
+
+      {/* 6. Anonymous VS Debate Comment Board */}
+      <VsDebateComments
+        leftSlug={left.slug}
+        rightSlug={right.slug}
+        leftName={leftDisplay}
+        rightName={rightDisplay}
+        leftShort={left.shortName}
+        rightShort={right.shortName}
+        leftColor={left.color}
+        rightColor={right.color}
+        leftLogoUrl={left.logoUrl}
+        rightLogoUrl={right.logoUrl}
+      />
 
       {/* 7. Related Comparisons */}
       {relatedPairs.length > 0 && (

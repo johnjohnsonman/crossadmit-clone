@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ThumbsUp, CheckCircle2, Building2, FilePlus2 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
+import VsDebateComments from "@/components/VsDebateComments";
 import { pickText } from "@/lib/i18n";
 import type { ComputedComparison } from "@/lib/dataStore";
 import type { CrossAdmitSubmission } from "@/lib/types";
@@ -415,6 +416,19 @@ export default function CrossAdmitDetailPage() {
             ))}
           </div>
         </section>
+      )}
+      {/* Anonymous VS Debate Comment Board */}
+      {comparison.slug1 && comparison.slug2 && (
+        <VsDebateComments
+          leftSlug={comparison.slug1}
+          rightSlug={comparison.slug2}
+          leftName={comparison.university1}
+          rightName={comparison.university2}
+          leftShort={comparison.short1 || comparison.university1}
+          rightShort={comparison.short2 || comparison.university2}
+          leftColor={comparison.color1 || "#1D4ED8"}
+          rightColor={comparison.color2 || "#DC2626"}
+        />
       )}
     </main>
   );
