@@ -38,20 +38,20 @@ const HOME_REGIONS: Array<{
   labelKo: string;
   labelEn: string;
 }> = [
-  { id: "KR", flag: "🇰🇷", labelKo: "한국", labelEn: "Korea" },
-  { id: "US", flag: "🇺🇸", labelKo: "미국·캐나다", labelEn: "US / CA" },
+  { id: "US", flag: "🇺🇸", labelKo: "미국", labelEn: "USA" },
   { id: "JP", flag: "🇯🇵", labelKo: "일본", labelEn: "Japan" },
+  { id: "KR", flag: "🇰🇷", labelKo: "한국", labelEn: "Korea" },
+  { id: "CA", flag: "🇨🇦", labelKo: "캐나다", labelEn: "Canada" },
+  { id: "EU", flag: "🇪🇺", labelKo: "유럽", labelEn: "Europe" },
   { id: "CN", flag: "🇨🇳", labelKo: "중국", labelEn: "China" },
-  { id: "UK", flag: "🇬🇧", labelKo: "영국", labelEn: "UK" },
   { id: "IN", flag: "🇮🇳", labelKo: "인도", labelEn: "India" },
   { id: "LATAM", flag: "🌎", labelKo: "남미", labelEn: "LatAm" },
-  { id: "MEA", flag: "🌍", labelKo: "중동·아프리카", labelEn: "MENA" },
   { id: "ASIA", flag: "🌏", labelKo: "아태", labelEn: "APAC" },
-  { id: "EU", flag: "🇪🇺", labelKo: "유럽", labelEn: "Europe" },
+  { id: "MEA", flag: "🌍", labelKo: "중동·아프리카", labelEn: "MENA" },
   { id: "ALL", flag: "🌐", labelKo: "글로벌 전체", labelEn: "Global" },
 ];
 
-const VALID_HOME_REGIONS = new Set<string>(HOME_REGIONS.map((r) => r.id));
+const VALID_HOME_REGIONS = new Set<string>([...HOME_REGIONS.map((r) => r.id), "UK"]);
 const VIRTUAL_TRACK_SLUGS = new Set([
   "med",
   "dent",
@@ -67,7 +67,9 @@ const VIRTUAL_TRACK_SLUGS = new Set([
 function regionMatches(uniRegion: WorldRegion | undefined, selected: HomeRegion): boolean {
   if (selected === "ALL") return true;
   if (!uniRegion) return false;
-  if (selected === "US") return uniRegion === "US" || uniRegion === "CA";
+  if (selected === "US") return uniRegion === "US";
+  if (selected === "CA") return uniRegion === "CA";
+  if (selected === "EU") return uniRegion === "EU" || uniRegion === "UK";
   if (selected === "ASIA") return uniRegion === "ASIA" || uniRegion === "AU";
   return uniRegion === selected;
 }
@@ -124,11 +126,11 @@ export default function CrossAdmitHomeClient({
     if (isSupportedLang(urlLang)) {
       const targetReg = getDefaultRegionForLang(urlLang);
       setSelectedRegion(targetReg);
-      window.localStorage.setItem("crossadmit_home_region", targetReg);
+      window.localStorage.setItem("crossadmit_home_region_v2", targetReg);
       return;
     }
     const savedLang = window.localStorage.getItem("crossadmit_lang");
-    const savedReg = window.localStorage.getItem("crossadmit_home_region");
+    const savedReg = window.localStorage.getItem("crossadmit_home_region_v2");
     if (savedReg && VALID_HOME_REGIONS.has(savedReg)) {
       setSelectedRegion(savedReg as HomeRegion);
       return;
@@ -143,7 +145,7 @@ export default function CrossAdmitHomeClient({
           const reg = geo?.region as HomeRegion | undefined;
           const cc = geo?.countryCode as string | null;
           if (cc) setAutoGeoCountry(cc);
-          if (reg && VALID_HOME_REGIONS.has(reg) && reg !== "ALL" && !explicitRegionLockRef.current) {
+          if (reg && VALID_HOME_REGIONS.has(reg) && reg !== "ALL" && reg !== "KR" && !explicitRegionLockRef.current) {
             setSelectedRegion(reg);
           }
         })
@@ -162,7 +164,7 @@ export default function CrossAdmitHomeClient({
       explicitRegionLockRef.current = false;
       setSelectedRegion(nextReg);
       if (typeof window !== "undefined") {
-        window.localStorage.setItem("crossadmit_home_region", nextReg);
+        window.localStorage.setItem("crossadmit_home_region_v2", nextReg);
         const url = new URL(window.location.href);
         url.searchParams.set("region", nextReg);
         window.history.replaceState({}, "", url.toString());
@@ -179,7 +181,7 @@ export default function CrossAdmitHomeClient({
     explicitRegionLockRef.current = true;
     setSelectedRegion(reg);
     if (typeof window !== "undefined") {
-      window.localStorage.setItem("crossadmit_home_region", reg);
+      window.localStorage.setItem("crossadmit_home_region_v2", reg);
       const url = new URL(window.location.href);
       if (reg === "ALL") url.searchParams.delete("region");
       else url.searchParams.set("region", reg);
@@ -317,13 +319,13 @@ export default function CrossAdmitHomeClient({
   const realSchoolCount = Math.max(1142, universities.length - 5);
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-12 sm:space-y-16">
+    <main className="max-w-7xl mx-auto px-3 sm:px-4 py-3.5 sm:py-8 space-y-8 sm:space-y-14">
       {/* 0. CLEAN WRAPPED REGION BAR + SPECIAL PROFESSIONAL TRACKS (Zero Horizontal Scroll) */}
       <section aria-label="Region and special track selector" className="space-y-2">
-        <div className="bg-white border-2 border-[#18181B] rounded-xl px-3.5 py-2.5 shadow-[3px_3px_0px_0px_#18181B] space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
+        <div className="bg-white border-2 border-[#18181B] rounded-xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 shadow-[3px_3px_0px_0px_#18181B] space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+              <span className="hidden sm:inline text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
                 {pickLang(lang, SITE_COPY.regionPrefix)}
               </span>
               {HOME_REGIONS.map((r) => {
@@ -333,7 +335,7 @@ export default function CrossAdmitHomeClient({
                     key={r.id}
                     type="button"
                     onClick={() => handleSelectRegion(r.id)}
-                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black transition cursor-pointer border ${
+                    className={`inline-flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1 text-[11.5px] sm:text-xs font-black transition cursor-pointer border ${
                       active
                         ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
                         : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-[#FEF9C3] hover:text-[#111111]"
@@ -353,8 +355,8 @@ export default function CrossAdmitHomeClient({
             )}
           </div>
 
-          <div className="pt-2 border-t border-stone-200/80 flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
+          <div className="pt-1.5 sm:pt-2 border-t border-stone-200/80 flex flex-wrap items-center gap-1 sm:gap-1.5">
+            <span className="hidden sm:inline text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
               {pickLang(lang, {
                 ko: "특별 트랙",
                 en: "Pro & Grad",
@@ -368,7 +370,7 @@ export default function CrossAdmitHomeClient({
               <Link
                 key={tr.key}
                 href={`/raw?track=${tr.key}&region=ALL`}
-                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black transition border ${tr.accentBg} ${tr.accentText} ${tr.accentBorder} hover:border-[#18181B] hover:bg-[#FEF9C3] hover:text-[#111111]`}
+                className={`inline-flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-black transition border ${tr.accentBg} ${tr.accentText} ${tr.accentBorder} hover:border-[#18181B] hover:bg-[#FEF9C3] hover:text-[#111111]`}
                 title={pickLang(lang, tr.description)}
               >
                 <span>{tr.icon}</span>

@@ -285,7 +285,11 @@ export async function GET(request: Request) {
     }
 
     if (region !== "ALL") {
-      rows = rows.filter((r) => r.region === region);
+      if (region === "EU") {
+        rows = rows.filter((r) => r.region === "EU" || r.region === "UK");
+      } else {
+        rows = rows.filter((r) => r.region === region);
+      }
     }
 
     if (q) {

@@ -392,7 +392,132 @@ export default function SchoolRawDbPanel({
         </div>
       ) : (
         <>
-          <div className="overflow-x-auto">
+          {/* Mobile Zero-Horizontal-Scroll Card Feed (< 768px) */}
+          <div className="md:hidden divide-y divide-stone-200">
+            {visibleRows.map((row) => {
+              const isExpanded = expandedId === row.id;
+              const specTags = [
+                row.gpa ? `내신/GPA ${row.gpa}` : null,
+                row.testScore || null,
+                row.apIb || null,
+              ].filter(Boolean) as string[];
+              const regDisplay = row.registeredNameLocalized
+                ? formatUniversityName(row.registeredNameLocalized, lang, row.registeredRegion)
+                : row.registeredUniversity;
+
+              return (
+                <article
+                  key={`m-school-${row.id}`}
+                  onClick={() => setExpandedId(isExpanded ? null : row.id)}
+                  className={`p-3.5 space-y-2 cursor-pointer transition ${
+                    isExpanded ? "bg-[#FEFCE8]" : "bg-white"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="font-mono text-xs font-black text-stone-800 tabular">{row.year}</span>
+                      <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700">
+                        {row.admissionType && row.admissionType !== "-" ? row.admissionType : "일반"}
+                      </span>
+                      <span
+                        className={`rounded px-1.5 py-0.5 text-[11px] font-black tabular border ${
+                          row.offerCount >= 4
+                            ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
+                            : row.offerCount === 3
+                            ? "bg-[#A3E635] text-[#111111] border-[#18181B]"
+                            : row.offerCount === 2
+                            ? "bg-sky-50 text-sky-900 border-sky-200"
+                            : "bg-stone-50 text-stone-500 border-stone-200"
+                        }`}
+                      >
+                        {row.offerCount >= 2 ? `${row.offerCount}관왕` : "단독"}
+                      </span>
+                    </div>
+                    <Link
+                      href={row.detailHref}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-[11px] font-black text-[#111111] shrink-0"
+                    >
+                      <span>상세</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </Link>
+                  </div>
+
+                  <div className="flex items-start gap-2">
+                    <UniversityEmblem
+                      shortName={row.registeredShort}
+                      color={row.registeredColor}
+                      logoUrl={row.registeredLogoUrl}
+                      countryCode={row.registeredCountryCode}
+                      size="sm"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[14.5px] font-black text-[#111111] flex items-center gap-1 flex-wrap break-words">
+                        <span>{regDisplay}</span>
+                        {row.verified && <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
+                      </div>
+                      <div className="text-xs font-semibold text-stone-500 break-words">{row.major}</div>
+                    </div>
+                  </div>
+
+                  {row.alsoAdmitted.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span className="text-[11px] font-black text-stone-400">함께 합격</span>
+                      {row.alsoAdmitted.map((other) => {
+                        const isCurrentSchool = other.slug?.toLowerCase() === schoolSlug.toLowerCase();
+                        return (
+                          <span
+                            key={`m-${row.id}-${other.name}`}
+                            className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-bold ${
+                              isCurrentSchool
+                                ? "bg-[#FEF08A] border-[#18181B] text-[#111111] font-black"
+                                : "bg-white border-stone-200 text-stone-700"
+                            }`}
+                          >
+                            {other.logoUrl && (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={other.logoUrl}
+                                alt={other.shortName}
+                                loading="lazy"
+                                className="w-3.5 h-3.5 object-contain shrink-0"
+                              />
+                            )}
+                            <span>{other.shortName}</span>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {(specTags.length > 0 || row.scholarship) && (
+                    <div className="flex flex-wrap gap-1">
+                      {specTags.map((sp, i) => (
+                        <span
+                          key={i}
+                          className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-sky-900"
+                        >
+                          {sp}
+                        </span>
+                      ))}
+                      {row.scholarship && (
+                        <span className="rounded bg-lime-100 border border-lime-300 px-1.5 py-0.5 text-[11px] font-bold text-lime-900">
+                          {row.scholarship}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  <p className={`text-[13px] font-medium text-stone-700 leading-relaxed break-words ${isExpanded ? "" : "line-clamp-3"}`}>
+                    {row.review || (row.offerCount >= 2 ? "복수합격 후 최종 선택 등록" : "합격 기록")}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Desktop Full Table (>= 768px) */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[#FAFAF9] border-b border-stone-200 text-[11px] font-black text-stone-500">

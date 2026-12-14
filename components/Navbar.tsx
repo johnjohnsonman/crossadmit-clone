@@ -162,6 +162,63 @@ export default function Navbar() {
           </div>
         </div>
 
+        {/* Always-Visible Mobile 1-Tap Quick Nav Bar (< 1024px, Zero Horizontal Scroll) */}
+        <nav
+          aria-label="Mobile quick navigation"
+          className="lg:hidden border-t border-stone-200 bg-[#FAFAF9] px-2 py-1.5"
+        >
+          <div className="grid grid-cols-5 gap-1">
+            {[
+              {
+                href: "/vs",
+                label: lang === "ko" ? "VS 비교" : "VS",
+                icon: BarChart3,
+                active: pathname === "/" || pathname === "/vs" || pathname?.startsWith("/vs/"),
+              },
+              {
+                href: "/raw",
+                label: lang === "ko" ? "합격 DB" : "Raw DB",
+                icon: Database,
+                active: Boolean(pathname?.startsWith("/raw") || pathname?.startsWith("/admissions")),
+              },
+              {
+                href: "/rankings",
+                label: lang === "ko" ? "랭킹" : "Ranks",
+                icon: Award,
+                active: Boolean(pathname?.startsWith("/rankings") || pathname?.startsWith("/tier")),
+              },
+              {
+                href: "/lounge",
+                label: lang === "ko" ? "게시판" : "Boards",
+                icon: Building2,
+                active: Boolean(pathname?.startsWith("/lounge") || pathname?.startsWith("/univ")),
+              },
+              {
+                href: "/match",
+                label: lang === "ko" ? "매칭" : "Match",
+                icon: Target,
+                active: Boolean(pathname?.startsWith("/match")),
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`rounded-lg py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-black transition ${
+                    item.active
+                      ? "bg-[#18181B] text-[#FDE047]"
+                      : "bg-white border border-stone-200 text-stone-700"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate max-w-full leading-tight">{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+
         {/* Mobile Dropdown */}
         {mobileOpen && (
           <div className="lg:hidden border-t-[3px] border-[#111111] bg-[#FFFBEB] px-4 py-3 space-y-2.5">

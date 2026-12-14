@@ -174,16 +174,17 @@ function getQuickPresets(lang: Lang): Array<{ label: string; left: string; right
 }
 
 function getRegionDefaultPair(region: HomeRegion | undefined, lang: Lang): [string, string] {
-  if (region === "KR") return ["snu", "yonsei"];
   if (region === "US") return ["harvard", "stanford"];
-  if (region === "UK") return ["oxford", "cambridge"];
   if (region === "JP") return ["utokyo", "kyoto"];
+  if (region === "KR") return ["snu", "yonsei"];
+  if (region === "CA") return ["utoronto", "waterloo"];
+  if (region === "EU") return ["oxford", "cambridge"];
+  if (region === "UK") return ["oxford", "cambridge"];
   if (region === "CN") return ["tsinghua", "peking"];
   if (region === "IN") return ["iit-bombay", "iit-delhi"];
   if (region === "LATAM") return lang === "es" ? ["unam", "tec-monterrey"] : ["usp", "unicamp"];
   if (region === "MEA") return ["kaust", "kfupm"];
   if (region === "ASIA") return ["nus", "ntu-sg"];
-  if (region === "EU") return ["eth-zurich", "epfl"];
   return getDefaultPair(lang);
 }
 
@@ -274,13 +275,23 @@ function getRegionQuickPresets(
       { label: "SNU vs NUS", left: "snu", right: "nus" },
     ];
   }
+  if (region === "CA") {
+    return [
+      { label: "UofT vs Waterloo", left: "utoronto", right: "waterloo" },
+      { label: "UofT vs McGill", left: "utoronto", right: "mcgill" },
+      { label: "UBC vs UofT", left: "ubc", right: "utoronto" },
+      { label: "Waterloo vs UBC", left: "waterloo", right: "ubc" },
+      { label: "McGill vs UBC", left: "mcgill", right: "ubc" },
+    ];
+  }
   if (region === "EU") {
     return [
+      { label: "Oxford vs Cambridge", left: "oxford", right: "cambridge" },
       { label: "ETH Zurich vs EPFL", left: "eth-zurich", right: "epfl" },
+      { label: "Imperial vs UCL", left: "imperial", right: "ucl" },
       { label: "ETH Zurich vs TUM", left: "eth-zurich", right: "tum" },
-      { label: "TUM vs LMU Munich", left: "tum", right: "lmu" },
+      { label: "LSE vs UCL", left: "lse", right: "ucl" },
       { label: "Sorbonne vs Polytechnique", left: "sorbonne", right: "polytechnique" },
-      { label: "ETH Zurich vs MIT", left: "eth-zurich", right: "mit" },
     ];
   }
   if (region === "KR") {
@@ -779,7 +790,134 @@ export default function InteractiveVsHero({
               )}
             </div>
           ) : (
-            <div className={`overflow-x-auto transition-opacity ${loading ? "opacity-50" : ""}`}>
+            <div className={`transition-opacity ${loading ? "opacity-50" : ""}`}>
+              {/* Mobile Zero-Horizontal-Scroll Preview Cards (< 768px) */}
+              <div className="md:hidden divide-y divide-stone-200">
+                {filteredPreview.slice(0, 6).map((row) => {
+                  const isLeftChoice =
+                    row.choiceSide === "LEFT" ||
+                    (!row.choiceSide &&
+                      (row.registeredSlug === leftUni.slug || row.registeredUniversity === leftUni.name.ko));
+                  const isRightChoice =
+                    row.choiceSide === "RIGHT" ||
+                    (!row.choiceSide &&
+                      (row.registeredSlug === rightUni.slug || row.registeredUniversity === rightUni.name.ko));
+                  const choiceColor = isLeftChoice
+                    ? leftUni.color
+                    : isRightChoice
+                    ? rightUni.color
+                    : "#18181B";
+                  const enrolledDisplay = row.registeredNameLocalized
+                    ? formatUniversityName(row.registeredNameLocalized, lang, row.registeredRegion)
+                    : row.registeredUniversity;
+                  const others =
+                    row.admittedDetails && row.admittedDetails.length > 0
+                      ? row.admittedDetails
+                          .filter((d) => d.slug !== row.registeredSlug && d.displayName !== row.registeredUniversity)
+                          .map((d) => formatUniversityName(d.name, lang, d.region) || d.shortName)
+                      : (row.admittedUniversities || []).filter((u) => u !== row.registeredUniversity);
+                  const specParts = [row.specs?.gpa, row.specs?.testScore, row.specs?.scholarship].filter(Boolean);
+                  const fullReview = row.review || row.quote || "";
+                  const isExpanded = expandedId === row.id;
+
+                  return (
+                    <article
+                      key={`m-hero-${row.id}`}
+                      onClick={() => setExpandedId(isExpanded ? null : row.id)}
+                      className={`p-3.5 space-y-2 cursor-pointer transition ${
+                        isExpanded ? "bg-[#FEFCE8]" : "bg-white"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="font-mono text-xs font-black text-stone-800 tabular">
+                            {row.year ? `${row.year}` : "-"}
+                          </span>
+                          <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700">
+                            {row.admissionType && row.admissionType !== "-" ? row.admissionType : t.hero.regularRound}
+                          </span>
+                        </div>
+                        {row.detailHref && (
+                          <Link
+                            href={row.detailHref}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-[11px] font-black text-[#111111] shrink-0"
+                          >
+                            <span>{t.hero.viewDetailBtn}</span>
+                          </Link>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        {row.registeredLogoUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={row.registeredLogoUrl}
+                            alt={enrolledDisplay}
+                            loading="lazy"
+                            className="w-6 h-6 object-contain shrink-0"
+                          />
+                        ) : (
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0"
+                            style={{ backgroundColor: choiceColor }}
+                          />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="text-sm font-black text-[#111111] flex items-center gap-1 flex-wrap break-words">
+                            <span>{enrolledDisplay}</span>
+                            {row.verified && <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
+                          </div>
+                          <div className="text-xs font-semibold text-stone-500 break-words">
+                            {row.registeredMajor || t.hero.undeclared}
+                          </div>
+                        </div>
+                      </div>
+
+                      {others.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span className="text-[11px] font-black text-stone-400 mr-0.5">{t.hero.alsoAdmittedLabel}</span>
+                          {others.slice(0, 3).map((u) => (
+                            <span
+                              key={u}
+                              className="rounded bg-stone-50 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700"
+                            >
+                              {u}
+                            </span>
+                          ))}
+                          {others.length > 3 && (
+                            <span className="text-[11px] font-bold text-stone-400">+{others.length - 3}</span>
+                          )}
+                        </div>
+                      )}
+
+                      {specParts.length > 0 && (
+                        <div className="flex flex-wrap gap-1">
+                          {specParts.map((sp, i) => (
+                            <span
+                              key={i}
+                              className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-sky-900"
+                            >
+                              {sp}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <p
+                        className={`text-xs sm:text-[13px] text-stone-700 font-medium leading-relaxed break-words ${
+                          isExpanded ? "" : "line-clamp-2"
+                        }`}
+                      >
+                        {fullReview || t.hero.defaultReview}
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table (>= 768px) */}
+              <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#FAFAF9] border-b border-stone-200 text-[11px] font-black text-stone-500">
@@ -1002,6 +1140,7 @@ export default function InteractiveVsHero({
                   })}
                 </tbody>
               </table>
+              </div>
 
               <div className="bg-[#FAFAF9] border-t border-stone-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-bold text-stone-500">

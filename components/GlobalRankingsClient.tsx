@@ -21,12 +21,11 @@ import type { RankedUniversityRow } from "@/app/api/rankings/route";
 const REGION_IDS = [
   "ALL",
   "US",
-  "KR",
   "JP",
-  "CN",
-  "UK",
-  "EU",
+  "KR",
   "CA",
+  "EU",
+  "CN",
   "IN",
   "ASIA",
   "AU",
@@ -237,8 +236,120 @@ export default function GlobalRankingsClient() {
             {t.rankings.empty}
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <>
+            {/* Mobile Zero-Horizontal-Scroll Ranking Cards (< 768px) */}
+            <div className="md:hidden divide-y divide-stone-200">
+              {pagedRows.map((u, idx) => {
+                const rank = (page - 1) * pageSize + idx + 1;
+                const displayName = formatUniversityName(u.name, lang, u.countryCode || u.region);
+                const rivalLabel = u.topRival
+                  ? lang === "ko" && u.topRival.region === "KR"
+                    ? u.topRival.nameKo
+                    : u.topRival.nameEn
+                  : null;
+                const cInfo = COUNTRY_LABELS_KO[u.countryCode] || {
+                  flag: "🌐",
+                  ko: u.country,
+                  en: u.country,
+                };
+                const countryLabel = lang === "ko" ? cInfo.ko : cInfo.en;
+                const showUsNat = u.countryCode === "US" && u.usNewsNationalRank != null;
+
+                return (
+                  <article key={`m-rank-${u.slug}`} className="p-3.5 space-y-2.5 bg-white">
+                    <div className="flex items-start justify-between gap-2.5">
+                      <Link href={`/univ/${u.slug}`} className="flex items-center gap-2.5 min-w-0 flex-1">
+                        <span
+                          className={`inline-flex items-center justify-center w-7 h-7 rounded-lg font-black tabular text-xs shrink-0 ${
+                            rank === 1
+                              ? "bg-[#FDE047] text-[#111111] border-2 border-[#18181B]"
+                              : rank === 2
+                              ? "bg-stone-200 text-[#111111] border border-stone-400"
+                              : rank === 3
+                              ? "bg-amber-200 text-[#111111] border border-amber-500"
+                              : "bg-stone-100 text-stone-600"
+                          }`}
+                        >
+                          {rank}
+                        </span>
+                        <UniversityEmblem
+                          shortName={u.shortName}
+                          color={u.color}
+                          logoUrl={u.logoUrl}
+                          countryCode={u.countryCode}
+                          size="sm"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="font-black text-[14.5px] text-[#111111] leading-snug break-words">
+                            {displayName}
+                          </div>
+                          <div className="text-[11px] font-semibold text-stone-500 truncate">
+                            {cInfo.flag} {u.city}, {countryLabel}
+                          </div>
+                        </div>
+                      </Link>
+                      <div className="text-right shrink-0">
+                        <div className="text-base font-black tabular text-[#111111]">
+                          {u.preferenceScore.toFixed(1)}%
+                        </div>
+                        <div className="text-[10px] font-bold text-stone-400 tabular">
+                          Yield {u.yieldRate}%
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="h-2 w-full rounded-full bg-stone-200 overflow-hidden">
+                      <div
+                        className="h-full rounded-full"
+                        style={{
+                          width: `${Math.min(100, Math.max(8, u.preferenceScore))}%`,
+                          backgroundColor: u.color || "#18181B",
+                        }}
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {u.caTotal > 0 && (
+                          <span className="rounded bg-stone-100 border border-stone-200 px-2 py-0.5 font-black text-[#111111] tabular">
+                            {lang === "ko" ? "맞대결" : "H2H"} {u.caWinRate}% (n={u.caTotal})
+                          </span>
+                        )}
+                        <span className="rounded bg-indigo-50 border border-indigo-200 px-2 py-0.5 font-bold text-indigo-800 tabular">
+                          {showUsNat
+                            ? `${countryLabel} #${u.usNewsNationalRank}`
+                            : u.usNewsGlobalRank != null
+                            ? `US News #${u.usNewsGlobalRank}`
+                            : u.countryRank != null
+                            ? `${countryLabel} #${u.countryRank}`
+                            : countryLabel}
+                        </span>
+                        <Link
+                          href={`/raw?school=${encodeURIComponent(u.slug)}`}
+                          className="rounded bg-white border border-stone-200 px-2 py-0.5 font-bold text-stone-700 tabular"
+                        >
+                          DB {u.admissionsCount.toLocaleString()}
+                        </Link>
+                      </div>
+
+                      {u.topRival && rivalLabel && (
+                        <Link
+                          href={`/vs/${encodeURIComponent(u.slug)}-vs-${encodeURIComponent(u.topRival.slug)}`}
+                          className="rounded-lg border border-[#18181B] bg-[#FFFBEB] px-2.5 py-1 text-[11px] font-black text-[#111111] inline-flex items-center gap-1"
+                        >
+                          <span>vs {rivalLabel}</span>
+                          <ArrowUpRight className="w-3 h-3 shrink-0" />
+                        </Link>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Desktop Full Table (>= 768px) */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b-2 border-[#18181B] bg-[#FAFAF9] text-[11px] font-black text-stone-500 uppercase">
                   <th className="py-3 px-3.5 w-14 text-center">#</th>
@@ -436,6 +547,7 @@ export default function GlobalRankingsClient() {
               </tbody>
             </table>
           </div>
+          </>
         )}
 
         {/* Pagination */}

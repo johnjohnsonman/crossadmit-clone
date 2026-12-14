@@ -78,7 +78,9 @@ async function main() {
   const allowMixed = process.argv.includes("--allow-mixed-lang");
   const meta = JSON.parse(fs.readFileSync(path.resolve(fileArg), "utf-8")) as {
     lang?: string;
+    aspect?: string;
     mp4Path: string;
+    thumbnailPath?: string;
     youtube: { title: string; description: string; tags: string[]; pinnedComment?: string };
   };
 
@@ -171,6 +173,35 @@ async function main() {
     throw new Error(`YouTube binary upload failed (${putRes.status}): ${JSON.stringify(putJson)}`);
   }
 
+  // Step 2.5 (Optional): Upload custom thumbnail for 16:9 long-form videos (or if thumbnailPath is present & < 2MB)
+  let thumbnailSet = false;
+  if (meta.aspect === "16:9" && meta.thumbnailPath && fs.existsSync(meta.thumbnailPath)) {
+    try {
+      let thumbBuf: Buffer = fs.readFileSync(meta.thumbnailPath);
+      let thumbMime = meta.thumbnailPath.toLowerCase().endsWith(".jpg") ? "image/jpeg" : "image/png";
+      if (thumbBuf.length > 1_900_000) {
+        const sharpMod = (await import("sharp")).default;
+        thumbBuf = await sharpMod(thumbBuf).jpeg({ quality: 88 }).toBuffer();
+        thumbMime = "image/jpeg";
+      }
+      const tRes = await fetch(
+        `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(putJson.id)}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": thumbMime,
+            "Content-Length": String(thumbBuf.length),
+          },
+          body: new Uint8Array(thumbBuf),
+        }
+      );
+      thumbnailSet = tRes.ok;
+    } catch {
+      thumbnailSet = false;
+    }
+  }
+
   // Step 3 (Optional): Auto-post top engagement comment with exact VS link if youtube.force-ssl scope is granted
   let commentPosted = false;
   if (meta.youtube.pinnedComment) {
@@ -198,6 +229,7 @@ async function main() {
     }
   }
 
+  const isLongForm = meta.aspect === "16:9";
   console.log(
     JSON.stringify(
       {
@@ -205,8 +237,11 @@ async function main() {
         platform: "youtube",
         channel: actualChannel.snippet?.customUrl || actualChannel.snippet?.title,
         videoId: putJson.id,
-        url: `https://www.youtube.com/shorts/${putJson.id}`,
+        url: isLongForm
+          ? `https://www.youtube.com/watch?v=${putJson.id}`
+          : `https://www.youtube.com/shorts/${putJson.id}`,
         privacy,
+        thumbnailSet,
         commentPosted,
       },
       null,

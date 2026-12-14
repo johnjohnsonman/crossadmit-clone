@@ -58,18 +58,17 @@ interface AdmissionTypeFacet {
 
 const REGION_TABS: Array<{ key: string; label: string }> = [
   { key: "ALL", label: "전체" },
-  { key: "KR", label: "한국" },
-  { key: "US", label: "미국" },
-  { key: "UK", label: "영국" },
-  { key: "EU", label: "유럽" },
-  { key: "CA", label: "캐나다" },
-  { key: "JP", label: "일본" },
-  { key: "CN", label: "중국" },
-  { key: "IN", label: "인도" },
-  { key: "LATAM", label: "중남미" },
-  { key: "ASIA", label: "아시아" },
-  { key: "AU", label: "호주·NZ" },
-  { key: "MEA", label: "중동·아프리카" },
+  { key: "US", label: "🇺🇸 미국" },
+  { key: "JP", label: "🇯🇵 일본" },
+  { key: "KR", label: "🇰🇷 한국" },
+  { key: "CA", label: "🇨🇦 캐나다" },
+  { key: "EU", label: "🇪🇺 유럽" },
+  { key: "CN", label: "🇨🇳 중국" },
+  { key: "IN", label: "🇮🇳 인도" },
+  { key: "LATAM", label: "🌎 남미" },
+  { key: "ASIA", label: "🌏 아시아" },
+  { key: "AU", label: "🇦🇺 호주·NZ" },
+  { key: "MEA", label: "🌍 중동·아프리카" },
 ];
 
 function getPopularSchoolsForLang(lang: Lang): Array<{ slug: string; label: string }> {
@@ -513,9 +512,14 @@ export default function RawDatasetExplorer() {
       }
 
       if (regionFilter !== "ALL") {
+        const matchesRegionCode = (code: string | undefined) => {
+          if (!code) return false;
+          if (regionFilter === "EU") return code === "EU" || code === "UK";
+          return code === regionFilter;
+        };
         const inRegion =
-          r.registeredRegion === regionFilter ||
-          (r.regions && r.regions.includes(regionFilter as LiveWireRecord["registeredRegion"]));
+          matchesRegionCode(r.registeredRegion) ||
+          Boolean(r.regions && r.regions.some((reg) => matchesRegionCode(reg)));
         if (!inRegion) return false;
       }
 
@@ -1682,8 +1686,225 @@ export default function RawDatasetExplorer() {
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <>
+            {/* Mobile-First Zero-Horizontal-Scroll Card Feed (< 768px) */}
+            <div className="md:hidden divide-y divide-stone-200">
+              {visibleRows.map((row, idx) => {
+                const isExpanded = expandedRowId === row.id;
+                const specTags = [
+                  row.gpa ? `내신/GPA ${row.gpa}` : null,
+                  row.testScore || null,
+                  row.apIb || null,
+                ].filter(Boolean) as string[];
+                const regDisplay = row.registeredNameLocalized
+                  ? formatUniversityName(row.registeredNameLocalized, lang, row.registeredRegion)
+                  : row.registeredUniversity;
+
+                return (
+                  <article
+                    key={`m-${row.id}`}
+                    onClick={() => setExpandedRowId(isExpanded ? null : row.id)}
+                    className={`p-3.5 space-y-2.5 transition cursor-pointer ${
+                      isExpanded ? "bg-[#FEFCE8]" : idx % 2 === 1 ? "bg-[#FCFCFB]" : "bg-white"
+                    }`}
+                  >
+                    {/* Top Meta Row */}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center flex-wrap gap-1.5">
+                        {submittedId && row.id === submittedId && (
+                          <span className="rounded bg-[#18181B] text-[#FDE047] px-1.5 py-0.5 text-[10px] font-black">
+                            NEW
+                          </span>
+                        )}
+                        <span className="font-mono text-xs font-black text-stone-800 tabular">
+                          {row.year}
+                        </span>
+                        <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700">
+                          {row.admissionType && row.admissionType !== "-" ? row.admissionType : "일반"}
+                        </span>
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[11px] font-black tabular border ${
+                            row.status === "불합격"
+                              ? "bg-rose-100 text-rose-900 border-rose-300"
+                              : row.status === "대기"
+                              ? "bg-amber-100 text-amber-900 border-amber-300"
+                              : row.offerCount >= 4
+                              ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
+                              : row.offerCount === 3
+                              ? "bg-[#A3E635] text-[#111111] border-[#18181B]"
+                              : row.offerCount === 2
+                              ? "bg-sky-50 text-sky-900 border-sky-200"
+                              : "bg-stone-50 text-stone-600 border-stone-200"
+                          }`}
+                        >
+                          {row.status === "불합격"
+                            ? lang === "ko"
+                              ? "✕ 불합격"
+                              : "✕ Rej"
+                            : row.status === "대기"
+                            ? lang === "ko"
+                              ? "⏳ 대기"
+                              : "⏳ WL"
+                            : row.offerCount >= 2
+                            ? `${row.offerCount}관왕`
+                            : row.status === "등록"
+                            ? lang === "ko"
+                              ? "✓ 등록"
+                              : "✓ Enr"
+                            : lang === "ko"
+                            ? "✓ 합격"
+                            : "✓ Adm"}
+                        </span>
+                      </div>
+                      <Link
+                        href={row.detailHref}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-[11px] font-black text-[#111111] shrink-0"
+                      >
+                        <span>{lang === "ko" ? "상세" : "View"}</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </Link>
+                    </div>
+
+                    {/* Primary Enrolled University & Major */}
+                    <div className="flex items-start gap-2.5">
+                      <UniversityEmblem
+                        shortName={row.registeredShort}
+                        color={row.registeredColor}
+                        logoUrl={row.registeredLogoUrl}
+                        countryCode={row.registeredCountryCode}
+                        size="sm"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[15px] font-black text-[#111111] leading-snug flex items-center gap-1 flex-wrap break-words">
+                          <span>{regDisplay}</span>
+                          {row.verified && (
+                            <BadgeCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                          )}
+                        </div>
+                        <div className="text-xs font-bold text-stone-600 mt-0.5 break-words">
+                          {row.major}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Also Admitted / Waitlisted / Rejected Pills */}
+                    {(row.alsoAdmitted.length > 0 ||
+                      (row.waitlistedSchools && row.waitlistedSchools.length > 0) ||
+                      (row.rejectedSchools && row.rejectedSchools.length > 0)) && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[11px] font-black text-stone-400">
+                          {lang === "ko" ? "함께 합격" : "Also"}
+                        </span>
+                        {row.alsoAdmitted.map((other) => (
+                          <button
+                            key={`m-${row.id}-adm-${other.name}`}
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (other.slug) setSingleSchoolFilter(other.slug);
+                            }}
+                            className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-bold max-w-full ${
+                              other.slug && selectedSchools.includes(other.slug)
+                                ? "bg-[#FEF08A] border-[#18181B] text-[#111111] font-black"
+                                : "bg-white border-stone-200 text-stone-700"
+                            }`}
+                          >
+                            {other.logoUrl ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={other.logoUrl}
+                                alt={other.shortName}
+                                loading="lazy"
+                                className="w-3.5 h-3.5 object-contain shrink-0"
+                              />
+                            ) : (
+                              <span
+                                className="w-2 h-2 rounded-full shrink-0"
+                                style={{ backgroundColor: other.color }}
+                              />
+                            )}
+                            <span className="truncate">{other.shortName}</span>
+                            {other.major && (
+                              <span className="text-[10px] font-semibold text-stone-500 truncate max-w-[110px]">
+                                · {other.major}
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                        {(row.waitlistedSchools || []).slice(0, 3).map((wl) => (
+                          <span
+                            key={`m-${row.id}-wl-${wl.name}`}
+                            className="inline-flex items-center rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10.5px] font-bold text-amber-900"
+                          >
+                            ⏳ {wl.shortName}
+                          </span>
+                        ))}
+                        {(row.rejectedSchools || []).slice(0, 3).map((rej) => (
+                          <span
+                            key={`m-${row.id}-rej-${rej.name}`}
+                            className="inline-flex items-center rounded-md border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[10.5px] font-bold text-rose-800"
+                          >
+                            ✕ {rej.shortName}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Specs & Scholarship */}
+                    {(specTags.length > 0 || row.scholarship) && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {specTags.map((sp, i) => (
+                          <span
+                            key={i}
+                            className="rounded-md bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-900"
+                          >
+                            {sp}
+                          </span>
+                        ))}
+                        {row.scholarship && (
+                          <span className="rounded-md bg-lime-100 border border-lime-300 px-2 py-0.5 text-[11px] font-bold text-lime-900">
+                            {row.scholarship}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Readable Review Quote */}
+                    <p
+                      className={`text-[13px] font-medium text-stone-700 leading-relaxed break-words ${
+                        isExpanded || expandAllReviews ? "whitespace-pre-line" : "line-clamp-3"
+                      }`}
+                    >
+                      {row.review || (
+                        <span className="text-stone-400">
+                          {row.offerCount >= 2 ? "복수합격 후 최종 선택 등록" : "합격 기록"}
+                        </span>
+                      )}
+                    </p>
+
+                    {isExpanded && (
+                      <div className="pt-2 border-t border-amber-200 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold text-stone-500">
+                          {row.sourceLabel}
+                        </span>
+                        <Link
+                          href={row.detailHref}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#18181B] text-[#FDE047] px-3 py-1.5 text-xs font-black"
+                        >
+                          <span>{lang === "ko" ? "전체 상세 페이지 보기 →" : "Full Record →"}</span>
+                        </Link>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Desktop Full Table View (>= 768px) */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
               <thead className="sticky top-0 z-10 bg-[#FAFAF9] border-b-2 border-stone-200 text-[11px] font-black text-stone-600">
                 <tr>
                   <th className="py-2.5 px-3 w-[48px] text-right">#</th>
@@ -2150,8 +2371,9 @@ export default function RawDatasetExplorer() {
                 })}
               </tbody>
             </table>
+            </div>
 
-            {/* Auto-Infinite-Scroll Sentinel */}
+            {/* Auto-Infinite-Scroll Sentinel (works on both Mobile & Desktop) */}
             <div ref={sentinelRef} className="px-4 py-5 bg-[#FAFAF9] border-t border-stone-200 text-center">
               {remainingCount > 0 ? (
                 <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-stone-500">
@@ -2172,7 +2394,7 @@ export default function RawDatasetExplorer() {
                 </div>
               )}
             </div>
-          </div>
+          </>
         )}
       </section>
 

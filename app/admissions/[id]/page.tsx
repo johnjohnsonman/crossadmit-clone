@@ -600,7 +600,7 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
             </div>
 
             {/* 2. ALL ADMITTED SCHOOLS TROPHY LOGO WALL (동시 합격 학교 로고 쫙 보기!) */}
-            <div className="p-6 sm:p-8 bg-[#FAFAF9] border-b border-stone-200 space-y-4">
+            <div className="p-4 sm:p-8 bg-[#FAFAF9] border-b border-stone-200 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-amber-500" />
@@ -621,7 +621,7 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
                 )}
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                 {offerSchools.map((school) => {
                   const vsHref =
                     !school.isEnrolled && offerSchools[0].slug && school.slug
@@ -634,7 +634,7 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
 
                   const cardBody = (
                     <div
-                      className={`h-full rounded-2xl p-4 flex flex-col items-center text-center gap-2.5 transition ${
+                      className={`h-full rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center gap-2 transition ${
                         school.isEnrolled
                           ? "bg-white border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B]"
                           : "bg-white border border-stone-200 hover:border-[#18181B] hover:shadow-[2px_2px_0px_#18181B]"
@@ -767,7 +767,7 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
             </div>
 
             {/* 3. SPECS, SCORES, ACTIVITIES & REVIEW */}
-            <div className="p-6 sm:p-8 space-y-6">
+            <div className="p-4 sm:p-8 space-y-5 sm:space-y-6">
               {/* Structured Spec Cards */}
               {(formattedTestScore ||
                 gpa?.unweighted ||

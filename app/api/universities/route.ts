@@ -18,7 +18,11 @@ export async function GET(request: Request) {
       : getUniversities();
 
     if (region && region !== "ALL") {
-      list = list.filter((u) => u.region === region);
+      if (region === "EU") {
+        list = list.filter((u) => u.region === "EU" || u.region === "UK");
+      } else {
+        list = list.filter((u) => u.region === region);
+      }
     }
     if (studyInKorea) {
       list = list.filter((u) => Boolean(u.studyInKorea));

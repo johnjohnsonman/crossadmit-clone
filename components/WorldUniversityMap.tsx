@@ -59,16 +59,15 @@ const REGION_VIEWS: Record<
   { label: string; center: [number, number]; zoom: number }
 > = {
   ALL: { label: "🌍 전 세계", center: [22, 24], zoom: 1.5 },
-  KR: { label: "🇰🇷 한국", center: [127.7, 36.4], zoom: 6.5 },
   US: { label: "🇺🇸 미국", center: [-96, 38.5], zoom: 3.6 },
-  UK: { label: "🇬🇧 영국", center: [-1.8, 53.0], zoom: 5.4 },
-  EU: { label: "🇪🇺 유럽", center: [10.0, 49.5], zoom: 4.1 },
   JP: { label: "🇯🇵 일본", center: [138.2, 36.2], zoom: 5.3 },
+  KR: { label: "🇰🇷 한국", center: [127.7, 36.4], zoom: 6.5 },
+  CA: { label: "🇨🇦 캐나다", center: [-96.0, 48.0], zoom: 3.4 },
+  EU: { label: "🇪🇺 유럽", center: [8.0, 50.0], zoom: 4.1 },
   CN: { label: "🇨🇳 중국", center: [113.0, 34.0], zoom: 4.2 },
   IN: { label: "🇮🇳 인도", center: [79.0, 21.5], zoom: 4.4 },
   LATAM: { label: "🌎 중남미", center: [-68.0, -10.0], zoom: 2.7 },
   ASIA: { label: "🌏 동남아·홍콩·대만", center: [110.0, 12.0], zoom: 3.7 },
-  CA: { label: "🇨🇦 캐나다", center: [-96.0, 48.0], zoom: 3.4 },
   AU: { label: "🇦🇺 호주·NZ", center: [145.0, -32.0], zoom: 3.7 },
   MEA: { label: "🌍 중동·아프리카", center: [36.0, 14.0], zoom: 2.8 },
 };
@@ -326,7 +325,13 @@ export default function WorldUniversityMap({
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = universities.filter((u) => {
-      if (region !== "ALL" && u.region !== region) return false;
+      if (region !== "ALL") {
+        if (region === "EU") {
+          if (u.region !== "EU" && u.region !== "UK") return false;
+        } else if (u.region !== region) {
+          return false;
+        }
+      }
       if (onlyStudyKorea && !u.studyInKorea?.englishTrack) return false;
       if (onlyGks && !u.studyInKorea?.gksAvailable) return false;
       if (onlyMedical && !u.hasMedical) return false;

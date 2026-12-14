@@ -92,23 +92,25 @@ const TOPIC_BY_ID = Object.fromEntries(TOPIC_META.map((t) => [t.id, t])) as Reco
 
 const REGION_TABS: Array<{ id: HomeRegion; flag: string }> = [
   { id: "ALL", flag: "🌐" },
-  { id: "KR", flag: "🇰🇷" },
   { id: "US", flag: "🇺🇸" },
-  { id: "UK", flag: "🇬🇧" },
   { id: "JP", flag: "🇯🇵" },
+  { id: "KR", flag: "🇰🇷" },
+  { id: "CA", flag: "🇨🇦" },
+  { id: "EU", flag: "🇪🇺" },
   { id: "CN", flag: "🇨🇳" },
   { id: "IN", flag: "🇮🇳" },
   { id: "LATAM", flag: "🌎" },
-  { id: "MEA", flag: "🌍" },
   { id: "ASIA", flag: "🌏" },
-  { id: "EU", flag: "🇪🇺" },
+  { id: "MEA", flag: "🌍" },
 ];
 
 type SortMode = "recommended" | "views" | "univ" | "shuffle";
 
 function matchesRegion(reg: WorldRegion, tab: string): boolean {
   if (tab === "ALL") return true;
-  if (tab === "US") return reg === "US" || reg === "CA";
+  if (tab === "US") return reg === "US";
+  if (tab === "CA") return reg === "CA";
+  if (tab === "EU") return reg === "EU" || reg === "UK";
   if (tab === "ASIA") return reg === "ASIA" || reg === "AU";
   return reg === tab;
 }

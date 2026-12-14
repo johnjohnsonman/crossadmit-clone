@@ -2,16 +2,17 @@ import { NextResponse } from "next/server";
 
 export type HomeRegion =
   | "ALL"
-  | "KR"
   | "US"
-  | "UK"
   | "JP"
+  | "KR"
+  | "CA"
+  | "EU"
+  | "UK"
   | "CN"
   | "IN"
   | "LATAM"
   | "MEA"
-  | "ASIA"
-  | "EU";
+  | "ASIA";
 
 const LATAM_COUNTRIES = new Set([
   "BR", "MX", "AR", "CL", "CO", "PE", "UY", "EC", "CR", "PA", "VE", "PY", "BO", "GT", "DO", "HN", "SV", "NI", "PR",
@@ -26,22 +27,22 @@ const ASIA_COUNTRIES = new Set([
 ]);
 
 const EU_COUNTRIES = new Set([
-  "DE", "FR", "CH", "NL", "IT", "ES", "SE", "NO", "DK", "FI", "BE", "AT", "IE", "PL", "CZ", "PT", "GR", "HU", "RO", "UA",
+  "GB", "UK", "DE", "FR", "CH", "NL", "IT", "ES", "SE", "NO", "DK", "FI", "BE", "AT", "IE", "PL", "CZ", "PT", "GR", "HU", "RO", "UA",
 ]);
 
 function mapCountryToRegion(cc: string): HomeRegion {
   const c = cc.toUpperCase();
-  if (c === "KR") return "KR";
-  if (c === "US" || c === "CA") return "US";
-  if (c === "GB" || c === "UK") return "UK";
+  if (c === "US") return "US";
+  if (c === "CA") return "CA";
   if (c === "JP") return "JP";
+  if (c === "KR") return "KR";
+  if (EU_COUNTRIES.has(c)) return "EU";
   if (c === "CN") return "CN";
   if (c === "IN") return "IN";
   if (LATAM_COUNTRIES.has(c)) return "LATAM";
   if (MEA_COUNTRIES.has(c)) return "MEA";
   if (ASIA_COUNTRIES.has(c)) return "ASIA";
-  if (EU_COUNTRIES.has(c)) return "EU";
-  return "ALL";
+  return "US";
 }
 
 export async function GET(request: Request) {

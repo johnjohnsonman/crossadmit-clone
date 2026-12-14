@@ -41,7 +41,7 @@ const UniversityOfferMap = dynamic(
 );
 
 const PAGE_SIZE = 50;
-const REGION_ORDER = ["ALL", "KR", "US", "UK", "EU", "CA", "JP", "CN", "IN", "LATAM", "ASIA", "AU", "MEA"] as const;
+const REGION_ORDER = ["ALL", "US", "JP", "KR", "CA", "EU", "CN", "IN", "LATAM", "ASIA", "AU", "MEA"] as const;
 
 const TRACK_LABELS: Record<ProgramTrack | "ALL", string> = {
   ALL: "전체 과정",
@@ -151,6 +151,7 @@ function AdmissionsDatasetInner() {
 
   const regionFilteredFacets = useMemo(() => {
     if (regionFilter === "ALL") return schoolFacets;
+    if (regionFilter === "EU") return schoolFacets.filter((f) => f.region === "EU" || f.region === "UK");
     return schoolFacets.filter((f) => f.region === regionFilter);
   }, [schoolFacets, regionFilter]);
 
@@ -158,9 +159,11 @@ function AdmissionsDatasetInner() {
     const q = query.trim().toLowerCase();
     const list = records.filter((r) => {
       if (regionFilter !== "ALL") {
+        const matches = (code: string | undefined) =>
+          regionFilter === "EU" ? code === "EU" || code === "UK" : code === regionFilter;
         const inRegion =
-          r.registeredRegion === regionFilter ||
-          (r.regions && r.regions.includes(regionFilter as LiveWireRecord["registeredRegion"]));
+          matches(r.registeredRegion) ||
+          Boolean(r.regions && r.regions.some((reg) => matches(reg)));
         if (!inRegion) return false;
       }
       if (offerFilter === "2+" && r.offerCount < 2) return false;
@@ -629,8 +632,134 @@ function AdmissionsDatasetInner() {
                   </button>
                 </div>
               ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-[13px] border-collapse">
+                <>
+                  {/* Mobile Zero-Horizontal-Scroll Cards (< 768px) */}
+                  <div className="md:hidden divide-y divide-stone-200">
+                    {visibleRecords.map((r) => {
+                      const isExpanded = expandedRowId === r.id;
+                      const firstOtherSlug = r.alsoAdmitted.find((a) => a.slug)?.slug;
+                      const vsHref =
+                        r.registeredSlug && firstOtherSlug
+                          ? `/vs/${r.registeredSlug}-vs-${firstOtherSlug}`
+                          : null;
+                      const specParts = [
+                        r.gpa ? `GPA ${r.gpa}` : "",
+                        r.testScore || "",
+                        r.apIb || "",
+                        r.scholarship ? `🏆 ${r.scholarship}` : "",
+                      ].filter(Boolean);
+
+                      return (
+                        <article
+                          key={`m-adm-${r.id}`}
+                          onClick={() => setExpandedRowId(isExpanded ? null : r.id)}
+                          className={`p-3.5 space-y-2 cursor-pointer transition ${
+                            isExpanded ? "bg-[#FFFBEB]" : "bg-white"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5 flex-wrap text-xs">
+                              <span className="font-mono font-black tabular text-stone-800">{r.year}</span>
+                              <span>{COUNTRY_VIEWS[r.registeredRegion]?.flag || "🌐"}</span>
+                              <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700">
+                                {r.admissionType || "일반"}
+                              </span>
+                            </div>
+                            <Link
+                              href={r.detailHref}
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-[11px] font-black text-[#111111] shrink-0"
+                            >
+                              <span>상세 →</span>
+                            </Link>
+                          </div>
+
+                          <div className="flex items-center gap-2.5">
+                            {r.registeredLogoUrl ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={r.registeredLogoUrl}
+                                alt={r.registeredShort}
+                                className="w-7 h-7 object-contain bg-white border border-stone-300 rounded p-0.5 shrink-0"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <span
+                                className="w-3 h-3 rounded-full shrink-0"
+                                style={{ backgroundColor: r.registeredColor }}
+                              />
+                            )}
+                            <div className="min-w-0 flex-1">
+                              <div className="font-black text-sm text-[#111111] break-words">
+                                {r.registeredUniversity}
+                              </div>
+                              <div className="text-xs font-semibold text-stone-500 break-words">
+                                {r.major}
+                              </div>
+                            </div>
+                          </div>
+
+                          {r.alsoAdmitted.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-1">
+                              <span className="text-[11px] font-black text-stone-400">동시합격</span>
+                              {r.alsoAdmitted.map((a) => (
+                                <span
+                                  key={a.name}
+                                  className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700"
+                                >
+                                  {a.shortName}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          {specParts.length > 0 && (
+                            <div className="flex flex-wrap gap-1">
+                              {specParts.map((sp, i) => (
+                                <span
+                                  key={i}
+                                  className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-sky-900"
+                                >
+                                  {sp}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          {r.review && (
+                            <p className={`text-[13px] font-medium text-stone-700 leading-relaxed break-words ${isExpanded ? "" : "line-clamp-3"}`}>
+                              “{r.review}”
+                            </p>
+                          )}
+
+                          {isExpanded && (
+                            <div className="pt-2 border-t border-amber-200 flex flex-wrap gap-2">
+                              <Link
+                                href={r.detailHref}
+                                onClick={(e) => e.stopPropagation()}
+                                className="nb-btn bg-[#111111] text-[#FDE047] px-3 py-1 text-xs font-black"
+                              >
+                                상세 페이지 열기 →
+                              </Link>
+                              {vsHref && (
+                                <Link
+                                  href={vsHref}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="nb-btn bg-[#FDE047] px-3 py-1 text-xs font-black"
+                                >
+                                  VS 비교 분석
+                                </Link>
+                              )}
+                            </div>
+                          )}
+                        </article>
+                      );
+                    })}
+                  </div>
+
+                  {/* Desktop Full Table (>= 768px) */}
+                  <div className="hidden md:block overflow-x-auto">
+                    <table className="w-full text-[13px] border-collapse">
                     <thead>
                       <tr className="bg-stone-100 border-b-2 border-[#18181B] text-xs font-black text-stone-700 whitespace-nowrap">
                         <th className="w-8 px-2.5 py-3 text-center">#</th>
@@ -904,6 +1033,7 @@ function AdmissionsDatasetInner() {
                     </tbody>
                   </table>
                 </div>
+                </>
               )}
 
               {/* Pagination Load More Footer */}

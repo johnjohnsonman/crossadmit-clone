@@ -37,10 +37,8 @@ export function isSupportedLang(value: string | null | undefined): value is Lang
  */
 export function getDefaultRegionForLang(
   lang: Lang
-): "KR" | "US" | "JP" | "CN" | "IN" | "LATAM" | "EU" | "ASIA" {
+): "US" | "JP" | "KR" | "CA" | "EU" | "CN" | "IN" | "LATAM" | "ASIA" {
   switch (lang) {
-    case "ko":
-      return "KR";
     case "ja":
       return "JP";
     case "zh":
@@ -57,6 +55,7 @@ export function getDefaultRegionForLang(
     case "id":
     case "th":
       return "ASIA";
+    case "ko":
     case "en":
     default:
       return "US";

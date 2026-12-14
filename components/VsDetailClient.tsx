@@ -826,7 +826,190 @@ export default function VsDetailClient({
           </div>
         ) : (
           <>
-            <div className="overflow-x-auto">
+            {/* Mobile Zero-Horizontal-Scroll Raw Selection Cards (< 768px) */}
+            <div className="md:hidden divide-y divide-stone-200">
+              {filteredRawRows.slice(0, rawVisible).map((s) => {
+                const isLeftChoice =
+                  s.choiceSide === "LEFT" ||
+                  (!s.choiceSide &&
+                    (s.registeredSlug === left.slug || s.registeredUniversity === left.name.ko));
+                const isRightChoice =
+                  s.choiceSide === "RIGHT" ||
+                  (!s.choiceSide &&
+                    (s.registeredSlug === right.slug || s.registeredUniversity === right.name.ko));
+                const choiceColor = isLeftChoice
+                  ? left.color
+                  : isRightChoice
+                    ? right.color
+                    : "#18181B";
+                const matchedUniLogo = allUnis.find(
+                  (u) => u.slug === s.registeredSlug || u.name.ko === s.registeredUniversity
+                )?.logoUrl;
+                const choiceLogo =
+                  s.registeredLogoUrl ||
+                  matchedUniLogo ||
+                  (isLeftChoice ? left.logoUrl : isRightChoice ? right.logoUrl : undefined);
+                const enrolledDisplay = s.registeredNameLocalized
+                  ? formatUniversityName(s.registeredNameLocalized, lang, s.registeredRegion)
+                  : s.registeredUniversity;
+                const expanded = expandedRawId === s.id;
+                const specParts = [
+                  s.specs?.gpa || "",
+                  s.specs?.testScore || "",
+                  s.specs?.apIb || "",
+                  s.specs?.scholarship ? `🏆 ${s.specs.scholarship}` : "",
+                ].filter(Boolean);
+                const findOtherMajor = (candidates: Array<string | undefined>): string | undefined => {
+                  if (!s.admittedMajors || typeof s.admittedMajors !== "object") return undefined;
+                  const map = new Map<string, string>();
+                  for (const [k, v] of Object.entries(s.admittedMajors)) {
+                    const val = (v || "").trim();
+                    if (!val || /^(전공\s*미상|미정|undecided|unknown|-)$/i.test(val)) continue;
+                    const lk = k.trim().toLowerCase();
+                    map.set(lk, val);
+                    const stripped = lk.replace(/\([^)]*캠\)$/, "").trim();
+                    if (stripped && !map.has(stripped)) map.set(stripped, val);
+                  }
+                  for (const c of candidates) {
+                    if (!c) continue;
+                    const hit = map.get(c.trim().toLowerCase());
+                    if (hit) return hit;
+                  }
+                  return undefined;
+                };
+                const others: Array<{ label: string; major?: string }> =
+                  s.admittedDetails && s.admittedDetails.length > 0
+                    ? s.admittedDetails
+                        .filter((d) => d.slug !== s.registeredSlug && d.displayName !== s.registeredUniversity)
+                        .map((d) => ({
+                          label:
+                            lang === "ko"
+                              ? formatUniversityName(d.name, lang, d.region)
+                              : d.shortName || formatUniversityName(d.name, lang, d.region),
+                          major: findOtherMajor([
+                            d.displayName,
+                            d.name.ko,
+                            d.name.ko?.replace(/\([^)]*캠\)$/, "").trim(),
+                            d.name.en,
+                            d.shortName,
+                            d.slug,
+                          ]),
+                        }))
+                    : s.admittedUniversities
+                        .filter((u) => u !== s.registeredUniversity)
+                        .map((u) => ({ label: u, major: findOtherMajor([u]) }));
+                const reviewText = s.review || s.quote || "";
+
+                return (
+                  <article
+                    key={`m-${s.id}`}
+                    onClick={() => setExpandedRawId(expanded ? null : s.id)}
+                    className={`p-3.5 space-y-2.5 cursor-pointer transition ${
+                      expanded ? "bg-[#FFFBEB]" : "bg-white"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center flex-wrap gap-1.5">
+                        <span className="font-mono text-xs font-black text-stone-800 tabular">
+                          {s.year || "—"}
+                        </span>
+                        <span className="bg-stone-100 border border-stone-300 rounded px-1.5 py-0.5 text-[11px] font-bold text-stone-700">
+                          {s.admissionType || "수시/정시"}
+                        </span>
+                      </div>
+                      <Link
+                        href={s.detailHref || `/admissions/${encodeURIComponent(s.id)}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-[11px] font-black text-[#111111] shrink-0"
+                      >
+                        <span>상세 →</span>
+                      </Link>
+                    </div>
+
+                    <div className="flex items-center gap-2.5">
+                      {choiceLogo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={choiceLogo}
+                          alt={s.registeredUniversity}
+                          className="w-8 h-8 object-contain bg-white border border-stone-300 rounded-lg p-0.5 shrink-0"
+                        />
+                      ) : (
+                        <span
+                          className="w-3 h-3 rounded-full shrink-0"
+                          style={{ backgroundColor: choiceColor }}
+                        />
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[15px] font-black leading-snug break-words" style={{ color: choiceColor }}>
+                          ✓ {enrolledDisplay}
+                        </div>
+                        <div className="text-xs font-bold text-stone-600 break-words">
+                          {s.registeredMajor || (lang === "ko" ? "전공 미상" : "Undeclared")}
+                        </div>
+                      </div>
+                    </div>
+
+                    {others.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[11px] font-black text-stone-400">동시 합격</span>
+                        {others.map((o, idx) => (
+                          <span
+                            key={idx}
+                            className="inline-flex items-center gap-1 bg-stone-100 border border-stone-200 rounded-md px-2 py-0.5 text-[11px] font-bold text-stone-700 max-w-full"
+                          >
+                            <span className="truncate">{o.label}</span>
+                            {o.major && (
+                              <span className="text-[10.5px] font-bold text-sky-800 truncate max-w-[120px]">
+                                ({o.major})
+                              </span>
+                            )}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {specParts.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {specParts.map((sp, i) => (
+                          <span
+                            key={i}
+                            className="rounded-md bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-900"
+                          >
+                            {sp}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {reviewText && (
+                      <p
+                        className={`text-[13px] font-medium text-stone-700 leading-relaxed break-words ${
+                          expanded ? "" : "line-clamp-3"
+                        }`}
+                      >
+                        “{reviewText}”
+                      </p>
+                    )}
+
+                    {expanded && (
+                      <div className="pt-2 border-t border-amber-200 flex justify-end">
+                        <Link
+                          href={s.detailHref || `/admissions/${encodeURIComponent(s.id)}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="nb-btn bg-[#18181B] text-[#FDE047] px-3.5 py-1.5 text-xs font-black"
+                        >
+                          개별 상세 페이지 보기 →
+                        </Link>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Desktop Full Table View (>= 768px) */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-[13px] border-collapse">
                 <thead>
                   <tr className="bg-stone-100 border-b-2 border-[#18181B] text-xs font-black text-stone-700 whitespace-nowrap">
@@ -1177,8 +1360,26 @@ export default function VsDetailClient({
           ))}
         </div>
 
-        {/* Structured Spec Rows */}
-        <div className="overflow-x-auto">
+        {/* Structured Spec Rows — Mobile Stacked Cards (< 640px) + Desktop Table (>= 640px) */}
+        <div className="sm:hidden divide-y divide-stone-200">
+          {specRows.map((row) => (
+            <div key={`m-spec-${row.label}`} className="p-3.5 space-y-2 bg-white">
+              <div className="text-xs font-black text-stone-500">{row.label}</div>
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div className="rounded-lg bg-[#FFFBEB] border border-stone-200 p-2.5 space-y-1">
+                  <div className="text-[11px] font-black text-stone-500 truncate">{leftDisplay}</div>
+                  <div className="font-bold text-[#111111] break-words leading-snug">{row.leftVal}</div>
+                </div>
+                <div className="rounded-lg bg-[#FAFAF9] border border-stone-200 p-2.5 space-y-1">
+                  <div className="text-[11px] font-black text-stone-500 truncate">{rightDisplay}</div>
+                  <div className="font-bold text-[#111111] break-words leading-snug">{row.rightVal}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden sm:block overflow-x-auto">
           <table className="w-full text-xs sm:text-sm border-collapse">
             <thead>
               <tr className="bg-[#FEF9C3] border-b-[2.5px] border-[#111111]">

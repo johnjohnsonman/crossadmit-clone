@@ -47,7 +47,7 @@ export function AppProvider({
       if (isSupportedLang(urlLang)) {
         setLangState(urlLang);
         window.localStorage.setItem("crossadmit_lang", urlLang);
-        window.localStorage.setItem("crossadmit_home_region", getDefaultRegionForLang(urlLang));
+        window.localStorage.setItem("crossadmit_home_region_v2", getDefaultRegionForLang(urlLang));
         document.documentElement.lang = urlLang;
       } else {
         const saved = window.localStorage.getItem("crossadmit_lang");
@@ -74,7 +74,7 @@ export function AppProvider({
     try {
       const nextReg = getDefaultRegionForLang(next);
       window.localStorage.setItem("crossadmit_lang", next);
-      window.localStorage.setItem("crossadmit_home_region", nextReg);
+      window.localStorage.setItem("crossadmit_home_region_v2", nextReg);
       document.documentElement.lang = next;
       // Keep URL query params consistent so refreshing never reverts to the previous ?lang= or ?region=
       const url = new URL(window.location.href);

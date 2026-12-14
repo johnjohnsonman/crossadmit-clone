@@ -8,16 +8,17 @@ export function pickLang(lang: Lang, map: MultiLangMap): string {
 }
 
 export const REGION_LABELS: Record<HomeRegion, MultiLangMap> = {
-  KR: { ko: "한국", en: "Korea", zh: "韩国", ja: "韓国", es: "Corea", pt: "Coreia", fr: "Corée", de: "Korea", vi: "Hàn Quốc", id: "Korea", th: "เกาหลี", hi: "कोरिया" },
-  US: { ko: "미국·캐나다", en: "US / CA", zh: "美加", ja: "北米", es: "EE.UU./CA", pt: "EUA/CA", fr: "USA/CA", de: "USA/CA", vi: "Mỹ/Canada", id: "AS/Kanada", th: "อเมริกาเหนือ", hi: "अमेरिका/कनाडा" },
+  US: { ko: "미국", en: "USA", zh: "美国", ja: "アメリカ", es: "EE.UU.", pt: "EUA", fr: "États-Unis", de: "USA", vi: "Mỹ", id: "AS", th: "สหรัฐฯ", hi: "अमेरिका" },
   JP: { ko: "일본", en: "Japan", zh: "日本", ja: "日本", es: "Japón", pt: "Japão", fr: "Japon", de: "Japan", vi: "Nhật Bản", id: "Jepang", th: "ญี่ปุ่น", hi: "जापान" },
-  CN: { ko: "중국", en: "China", zh: "中国", ja: "中国", es: "China", pt: "China", fr: "Chine", de: "China", vi: "Trung Quốc", id: "Tiongkok", th: "จีน", hi: "चीन" },
+  KR: { ko: "한국", en: "Korea", zh: "韩国", ja: "韓国", es: "Corea", pt: "Coreia", fr: "Corée", de: "Korea", vi: "Hàn Quốc", id: "Korea", th: "เกาหลี", hi: "कोरिया" },
+  CA: { ko: "캐나다", en: "Canada", zh: "加拿大", ja: "カナダ", es: "Canadá", pt: "Canadá", fr: "Canada", de: "Kanada", vi: "Canada", id: "Kanada", th: "แคนาดา", hi: "कनाडा" },
+  EU: { ko: "유럽", en: "Europe", zh: "欧洲", ja: "ヨーロッパ", es: "Europa", pt: "Europa", fr: "Europe", de: "Europa", vi: "Châu Âu", id: "Eropa", th: "ยุโรป", hi: "यूरोप" },
   UK: { ko: "영국", en: "UK", zh: "英国", ja: "イギリス", es: "Reino Unido", pt: "Reino Unido", fr: "Royaume-Uni", de: "UK", vi: "Anh", id: "Inggris", th: "สหราชอาณาจักร", hi: "यूके" },
+  CN: { ko: "중국", en: "China", zh: "中国", ja: "中国", es: "China", pt: "China", fr: "Chine", de: "China", vi: "Trung Quốc", id: "Tiongkok", th: "จีน", hi: "चीन" },
   IN: { ko: "인도", en: "India", zh: "印度", ja: "インド", es: "India", pt: "Índia", fr: "Inde", de: "Indien", vi: "Ấn Độ", id: "India", th: "อินเดีย", hi: "भारत" },
   LATAM: { ko: "남미", en: "LatAm", zh: "拉美", ja: "中南米", es: "LatAm", pt: "América Latina", fr: "Am. Latine", de: "LatAm", vi: "Mỹ Latinh", id: "Amerika Latin", th: "ลาตินอเมริกา", hi: "लैटिन अमेरिका" },
-  MEA: { ko: "중동·아프리카", en: "MENA", zh: "中东非", ja: "中東・アフリカ", es: "MENA", pt: "Oriente Médio", fr: "MENA", de: "MENA", vi: "Trung Đông", id: "Timur Tengah", th: "ตะวันออกกลาง", hi: "मध्य पूर्व" },
   ASIA: { ko: "아태", en: "APAC", zh: "亚太", ja: "アジア太平洋", es: "APAC", pt: "Ásia-Pacífico", fr: "APAC", de: "APAC", vi: "Châu Á-TBD", id: "Asia-Pasifik", th: "เอเชียแปซิฟิก", hi: "एशिया-प्रशांत" },
-  EU: { ko: "유럽", en: "Europe", zh: "欧洲", ja: "ヨーロッパ", es: "Europa", pt: "Europa", fr: "Europe", de: "Europa", vi: "Châu Âu", id: "Eropa", th: "ยุโรป", hi: "यूरोप" },
+  MEA: { ko: "중동·아프리카", en: "MENA", zh: "中东非", ja: "中東・アフリカ", es: "MENA", pt: "Oriente Médio", fr: "MENA", de: "MENA", vi: "Trung Đông", id: "Timur Tengah", th: "ตะวันออกกลาง", hi: "मध्य पूर्व" },
   ALL: { ko: "글로벌 전체", en: "Global", zh: "全球", ja: "グローバル", es: "Global", pt: "Global", fr: "Monde", de: "Global", vi: "Toàn cầu", id: "Global", th: "ทั่วโลก", hi: "वैश्विक" },
 };
 
