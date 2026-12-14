@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest, type NextFetchEvent } from "next/server";
 
 /**
  * CrossAdmit Edge Security & Global Anti-Scraping Shield (v2)
@@ -116,7 +116,53 @@ function rateLimitedHtml(retryAfter: number) {
   });
 }
 
-export function middleware(req: NextRequest) {
+// Lightweight Edge batch buffer: counts blocked scraper hits + SEO/AI crawler hits
+// while still returning 403 immediately so Vercel SSR bandwidth & DB remain 100% protected.
+let pendingBotHits = 0;
+let pendingBotByCountry: Record<string, number> = {};
+let lastBotFlushTs = 0;
+
+function recordEdgeHit(
+  req: NextRequest,
+  event: NextFetchEvent,
+  country: string,
+  kind: "blocked_bot" | "seo_bot"
+) {
+  const cc = country || "UNKNOWN";
+  pendingBotHits += 1;
+  pendingBotByCountry[cc] = (pendingBotByCountry[cc] || 0) + 1;
+
+  const now = Date.now();
+  // Flush in crisp batches (every 10 hits or every 6 seconds) with 0ms user latency via waitUntil
+  if (pendingBotHits < 10 && now - lastBotFlushTs < 6_000) return;
+
+  const batchCount = pendingBotHits;
+  const byCountry = pendingBotByCountry;
+  pendingBotHits = 0;
+  pendingBotByCountry = {};
+  lastBotFlushTs = now;
+
+  const edgeSecret =
+    process.env.SYNC_ADMIN_KEY || process.env.ADMIN_SECRET || "ca_edge_counter_v2";
+  const targetUrl = new URL("/api/visitors", req.nextUrl.origin);
+
+  event.waitUntil(
+    fetch(targetUrl.toString(), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-ca-edge-secret": edgeSecret,
+      },
+      body: JSON.stringify({
+        batchCount,
+        byCountry,
+        source: kind,
+      }),
+    }).catch(() => {})
+  );
+}
+
+export function middleware(req: NextRequest, event: NextFetchEvent) {
   const { pathname } = req.nextUrl;
 
   // Always allow static / metadata / sitemap / llms endpoints untouched
@@ -131,14 +177,18 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // Allow authenticated internal admin / cron / OG image / geo routes
+  // Allow authenticated internal admin / edge counter / cron / OG image / geo routes
   const adminKey = process.env.SYNC_ADMIN_KEY || process.env.ADMIN_SECRET;
   const reqAdmin = req.headers.get("x-admin-secret");
+  const edgeKey = adminKey || "ca_edge_counter_v2";
+  const reqEdge = req.headers.get("x-ca-edge-secret");
   const isVercelCron = req.headers.get("x-vercel-cron") === "1";
   const isAuthAdmin = Boolean(adminKey && reqAdmin && reqAdmin === adminKey);
+  const isAuthEdge = Boolean(reqEdge && reqEdge === edgeKey);
 
   if (
     isAuthAdmin ||
+    isAuthEdge ||
     isVercelCron ||
     pathname.startsWith("/api/og/") ||
     pathname.startsWith("/api/geo")
@@ -172,6 +222,7 @@ export function middleware(req: NextRequest) {
       !isVerifiedSeoAiBot &&
       (!ua || BLOCKED_SCRAPER_UA.test(ua) || (isHighScrapeCountry && isSpoofedDesktopChrome(req, ua)))
     ) {
+      recordEdgeHit(req, event, country, "blocked_bot");
       return NextResponse.json(
         {
           success: false,
@@ -196,15 +247,15 @@ export function middleware(req: NextRequest) {
       );
     }
 
-    // 3. Tight rate limit on /api/visitors POST so bots can never spam visitor metrics
+    // 3. Generous safety limit on /api/visitors POST (allows page-view + bot-inclusive counting)
     if (pathname === "/api/visitors" && method === "POST") {
-      if (!ua || BLOCKED_SCRAPER_UA.test(ua) || isVerifiedSeoAiBot || secFetchSite === "cross-site") {
+      if (secFetchSite === "cross-site") {
         return NextResponse.json(
           { success: true, counted: false },
           { status: 200, headers: { "Cache-Control": "no-store" } }
         );
       }
-      const visCheck = checkRateLimit(`vis:${ip}`, 6, 10 * 60 * 1000);
+      const visCheck = checkRateLimit(`vis:${ip}`, 120, 60 * 1000);
       if (!visCheck.ok) {
         return NextResponse.json(
           { success: true, counted: false },
@@ -252,22 +303,26 @@ export function middleware(req: NextRequest) {
 
   // ── B. ALL HTML PAGES (Global Shield + Protected DB Routes) ──────────────────
   if (isVerifiedSeoAiBot) {
+    recordEdgeHit(req, event, country, "seo_bot");
     return NextResponse.next();
   }
 
-  // 1. Block known bulk scrapers / Chinese bot crawlers / empty UAs site-wide
+  // 1. Block known bulk scrapers / Chinese bot crawlers / empty UAs site-wide (still count hits safely!)
   if (!ua || BLOCKED_SCRAPER_UA.test(ua)) {
+    recordEdgeHit(req, event, country, "blocked_bot");
     return forbiddenHtml();
   }
 
   // 2. Block spoofed desktop Chrome scrapers on protected DB pages or from high-scrape hubs (CN/SG/HK)
   if ((isProtectedHtml || isHighScrapeCountry) && isSpoofedDesktopChrome(req, ua)) {
+    recordEdgeHit(req, event, country, "blocked_bot");
     return forbiddenHtml();
   }
 
   // 3. Block confirmed Chinese scraping datacenter hubs on /raw and /admissions/*
   const isWeihaiScraper = country === "CN" && (city.includes("weihai") || city.includes("harbin"));
   if (isWeihaiScraper && (pathname === "/raw" || pathname.startsWith("/admissions/"))) {
+    recordEdgeHit(req, event, country, "blocked_bot");
     return forbiddenHtml();
   }
 

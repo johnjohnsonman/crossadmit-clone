@@ -222,52 +222,66 @@ export async function POST(request: Request) {
     countedIpHashesToday.clear();
   }
 
-  // 1. Validate genuine human interaction & filter all bots/crawlers
-  let bodyValid = false;
+  let body: {
+    batchCount?: number;
+    byCountry?: Record<string, number>;
+    source?: string;
+    dwellMs?: number;
+    interacted?: boolean;
+  } = {};
   try {
-    const body = (await request.json()) as { dwellMs?: number; interacted?: boolean };
-    if (body && body.interacted === true && Number(body.dwellMs || 0) >= 1200) {
-      bodyValid = true;
-    }
+    body = (await request.json()) as typeof body;
   } catch {
-    bodyValid = false;
+    body = {};
   }
 
-  const isBot = !bodyValid || isBotVisitorRequest(request);
   const current = await readStateFromDb();
   const isSameDay = current.dateKst === todayStr;
+  const byCountry = { ...(current.byCountry || {}) };
+  const todayByCountry = isSameDay ? { ...(current.todayByCountry || {}) } : {};
 
-  if (isBot) {
-    return NextResponse.json(buildPublicResponse(current, { counted: false, reason: "bot_filtered" }), {
+  // 1. Authenticated Edge batch flush (blocked Chinese scrapers + SEO/AI crawlers — DB & bandwidth stayed protected!)
+  const edgeKey = process.env.SYNC_ADMIN_KEY || process.env.ADMIN_SECRET || "ca_edge_counter_v2";
+  const reqEdge = request.headers.get("x-ca-edge-secret");
+  if (reqEdge && reqEdge === edgeKey && typeof body.batchCount === "number" && body.batchCount > 0) {
+    const add = Math.min(500, Math.max(1, Math.floor(body.batchCount)));
+    if (body.byCountry && typeof body.byCountry === "object") {
+      for (const [k, v] of Object.entries(body.byCountry)) {
+        const cc = String(k).trim().toUpperCase().slice(0, 8) || "UNKNOWN";
+        const n = Math.min(500, Math.max(0, Math.floor(Number(v) || 0)));
+        if (n > 0) {
+          byCountry[cc] = (byCountry[cc] || 0) + n;
+          todayByCountry[cc] = (todayByCountry[cc] || 0) + n;
+        }
+      }
+    }
+    const isBotBatch = body.source === "blocked_bot" || body.source === "seo_bot";
+    const next: VisitorPayload = {
+      total: current.total + add,
+      today: (isSameDay ? current.today : 0) + add,
+      dateKst: todayStr,
+      updatedAt: new Date().toISOString(),
+      byCountry,
+      todayByCountry,
+      filteredBotsToday: (isSameDay ? current.filteredBotsToday || 0 : 0) + (isBotBatch ? add : 0),
+    };
+    await writeStateToDb(next);
+    return NextResponse.json(buildPublicResponse(next, { counted: true, added: add, source: body.source }), {
       headers: { "Cache-Control": "no-store" },
     });
   }
 
-  // 2. Per-IP daily dedup (max 1 counted visit per IP per KST day in this warm isolate)
-  const ip = getClientIp(request);
-  const ipHash = hashIpFast(ip, todayStr);
-  if (ip !== "unknown" && countedIpHashesToday.has(ipHash)) {
-    return NextResponse.json(buildPublicResponse(current, { counted: false, reason: "already_counted" }), {
-      headers: { "Cache-Control": "no-store" },
-    });
-  }
-  if (ip !== "unknown") {
-    if (countedIpHashesToday.size > 25_000) countedIpHashesToday.clear();
-    countedIpHashesToday.add(ipHash);
-  }
-
+  // 2. Normal page-view hit (counts every page navigation / visit immediately without strict daily IP throttling)
   const rawCountry =
     request.headers.get("x-vercel-ip-country") ||
     request.headers.get("cf-ipcountry") ||
     "UNKNOWN";
   const country = rawCountry.trim().toUpperCase().slice(0, 8) || "UNKNOWN";
 
-  const byCountry = { ...(current.byCountry || {}) };
   byCountry[country] = (byCountry[country] || 0) + 1;
-
-  const todayByCountry = isSameDay ? { ...(current.todayByCountry || {}) } : {};
   todayByCountry[country] = (todayByCountry[country] || 0) + 1;
 
+  const isBotHit = isBotVisitorRequest(request);
   const next: VisitorPayload = {
     total: current.total + 1,
     today: (isSameDay ? current.today : 0) + 1,
@@ -275,7 +289,7 @@ export async function POST(request: Request) {
     updatedAt: new Date().toISOString(),
     byCountry,
     todayByCountry,
-    filteredBotsToday: isSameDay ? current.filteredBotsToday || 0 : 0,
+    filteredBotsToday: (isSameDay ? current.filteredBotsToday || 0 : 0) + (isBotHit ? 1 : 0),
   };
   await writeStateToDb(next);
   return NextResponse.json(buildPublicResponse(next, { counted: true, country }), {
