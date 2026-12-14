@@ -19,6 +19,7 @@ import {
   getCrossAdmitSubmissions,
   getUniversities,
 } from "@/lib/dataStore";
+import { resolveAdmissionById } from "@/lib/admissionLookup";
 import type { AdmissionRecord, CrossAdmitSubmission, UniversityProfile } from "@/lib/types";
 import AdmissionComments from "@/components/admission/AdmissionComments";
 import LikeButton from "@/components/admission/LikeButton";
@@ -197,7 +198,8 @@ const BASE_URL = "https://www.crossadmit.com";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const resolvedParams = await Promise.resolve(params);
-  const record = getAdmissionRecords().find((r) => r.id === resolvedParams.id);
+  const resolved = await resolveAdmissionById(resolvedParams.id);
+  const record = resolved?.record;
   if (!record) {
     return {
       title: "Admissions Profile | CrossAdmit",
@@ -261,12 +263,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function AdmissionDetailPage({ params }: PageProps) {
   const resolvedParams = await Promise.resolve(params);
-  const allRecords = getAdmissionRecords();
-  const record = allRecords.find((r) => r.id === resolvedParams.id);
-
-  if (!record) {
+  const resolved = await resolveAdmissionById(resolvedParams.id);
+  if (!resolved) {
     notFound();
   }
+  const record = resolved.record;
+  const allRecords = getAdmissionRecords();
 
   const allUnis = getUniversities();
   const { find: findUni } = buildUniLookup(allUnis);
@@ -275,7 +277,9 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
     findUni(record.university) ||
     findUni(record.universityEn);
   const allCrossSubs = getCrossAdmitSubmissions();
-  const linkedCross = findLinkedCrossAdmit(record.id, allCrossSubs, record, primaryUniHint?.slug);
+  const linkedCross =
+    resolved.linkedCross ||
+    findLinkedCrossAdmit(record.id, allCrossSubs, record, primaryUniHint?.slug);
 
   const primaryUni =
     primaryUniHint ||

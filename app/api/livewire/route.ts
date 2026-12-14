@@ -395,7 +395,7 @@ function buildUnifiedRecords(
 
     records.push({
       id: s.id,
-      detailHref: linkedAdmId ? `/admissions/${linkedAdmId}` : `/card/${s.id}`,
+      detailHref: `/admissions/${encodeURIComponent(linkedAdmId || s.id)}`,
       registeredUniversity: regUni
         ? regUni.region === "KR"
           ? regUni.name.ko

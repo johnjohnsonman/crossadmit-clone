@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { AdmissionRecord, Comment } from "@/lib/types";
 import { getAdmissionRecords, saveAdmissionRecords } from "@/lib/dataStore";
+import { resolveAdmissionById } from "@/lib/admissionLookup";
 
 function loadAdmissionData(): AdmissionRecord[] {
   return getAdmissionRecords().map((record) => ({
@@ -23,17 +24,16 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const records = loadAdmissionData();
-  const record = records.find((r) => r.id === id);
+  const resolved = await resolveAdmissionById(id);
 
-  if (!record) {
+  if (!resolved) {
     return NextResponse.json(
       { error: "Record not found" },
       { status: 404 }
     );
   }
 
-  return NextResponse.json(record);
+  return NextResponse.json(resolved.record);
 }
 
 // 좋아요 추가
@@ -45,15 +45,21 @@ export async function POST(
     const { id } = await params;
     const body = await request.json();
     const { action, comment } = body;
-    
-    const records = loadAdmissionData();
-    const recordIndex = records.findIndex((r) => r.id === id);
 
+    const records = loadAdmissionData();
+    let recordIndex = records.findIndex((r) => r.id === id);
+
+    // If this ID lives in crossadmit.json (not yet materialized in all-admissions), resolve and attach cleanly
     if (recordIndex === -1) {
-      return NextResponse.json(
-        { error: "Record not found" },
-        { status: 404 }
-      );
+      const resolved = await resolveAdmissionById(id);
+      if (!resolved) {
+        return NextResponse.json(
+          { error: "Record not found" },
+          { status: 404 }
+        );
+      }
+      records.push(resolved.record);
+      recordIndex = records.length - 1;
     }
 
     if (action === "like") {
