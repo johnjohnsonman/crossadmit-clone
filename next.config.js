@@ -21,6 +21,7 @@ const nextConfig = {
       "./data/crossadmit.json",
       "./data/curated-matchups.json",
       "./data/universities.json",
+      "./data/universities-lite.json",
     ],
     "/admissions/**/*": [
       "./data/all-admissions.json",

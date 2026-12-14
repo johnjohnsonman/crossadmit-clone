@@ -88,8 +88,31 @@ function writeJson<T>(filename: string, data: T): void {
   }
 }
 
+export type UniversityLite = Pick<
+  UniversityProfile,
+  | "slug"
+  | "name"
+  | "shortName"
+  | "color"
+  | "logoUrl"
+  | "region"
+  | "country"
+  | "countryCode"
+  | "city"
+  | "lat"
+  | "lng"
+  | "yieldRate"
+  | "coverPhotoUrl"
+>;
+
 export function getUniversities(): UniversityProfile[] {
   return readJson<UniversityProfile[]>("universities.json", []);
+}
+
+export function getUniversitiesLite(): UniversityLite[] {
+  const lite = readJson<UniversityLite[]>("universities-lite.json", []);
+  if (lite.length > 0) return lite;
+  return getUniversities();
 }
 
 export function saveUniversities(list: UniversityProfile[]): void {

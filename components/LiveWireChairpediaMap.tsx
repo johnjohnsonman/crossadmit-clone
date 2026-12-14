@@ -55,6 +55,7 @@ interface MapSchoolNode {
 export default function LiveWireChairpediaMap({
   filteredRecords,
   schoolFacets,
+  serverMapCounts,
   regionFilter,
   selectedSchoolSlug,
   focusedRecord,
@@ -64,6 +65,7 @@ export default function LiveWireChairpediaMap({
 }: {
   filteredRecords: LiveWireRecord[];
   schoolFacets: LiveWireSchoolFacet[];
+  serverMapCounts?: Array<{ slug: string; enrolled: number; also: number }>;
   regionFilter: string;
   selectedSchoolSlug: string;
   focusedRecord: LiveWireRecord | null;
@@ -83,21 +85,27 @@ export default function LiveWireChairpediaMap({
     [schoolFacets]
   );
 
-  // Aggregate live marker counts from CURRENT filtered records
+  // Aggregate live marker counts from serverMapCounts (full dataset) or CURRENT filtered records
   const nodes = useMemo<MapSchoolNode[]>(() => {
     const counts = new Map<string, { enrolled: number; also: number }>();
 
-    for (const r of filteredRecords) {
-      if (r.registeredSlug && facetBySlug.has(r.registeredSlug)) {
-        const c = counts.get(r.registeredSlug) || { enrolled: 0, also: 0 };
-        c.enrolled++;
-        counts.set(r.registeredSlug, c);
+    if (serverMapCounts && serverMapCounts.length > 0) {
+      for (const item of serverMapCounts) {
+        counts.set(item.slug, { enrolled: item.enrolled, also: item.also });
       }
-      for (const a of r.alsoAdmitted) {
-        if (a.slug && facetBySlug.has(a.slug)) {
-          const c = counts.get(a.slug) || { enrolled: 0, also: 0 };
-          c.also++;
-          counts.set(a.slug, c);
+    } else {
+      for (const r of filteredRecords) {
+        if (r.registeredSlug && facetBySlug.has(r.registeredSlug)) {
+          const c = counts.get(r.registeredSlug) || { enrolled: 0, also: 0 };
+          c.enrolled++;
+          counts.set(r.registeredSlug, c);
+        }
+        for (const a of r.alsoAdmitted) {
+          if (a.slug && facetBySlug.has(a.slug)) {
+            const c = counts.get(a.slug) || { enrolled: 0, also: 0 };
+            c.also++;
+            counts.set(a.slug, c);
+          }
         }
       }
     }
@@ -106,7 +114,10 @@ export default function LiveWireChairpediaMap({
     for (const [slug, c] of counts.entries()) {
       const f = facetBySlug.get(slug);
       if (!f || !Number.isFinite(f.lat) || !Number.isFinite(f.lng)) continue;
-      if (regionFilter !== "ALL" && f.region !== regionFilter && !focusedRecord) continue;
+      const matchesReg =
+        regionFilter === "ALL" ||
+        (regionFilter === "EU" ? f.region === "EU" || f.region === "UK" : f.region === regionFilter);
+      if (!matchesReg && !focusedRecord) continue;
       out.push({
         slug: f.slug,
         name: f.name,
@@ -125,7 +136,7 @@ export default function LiveWireChairpediaMap({
     }
 
     return out.sort((a, b) => b.totalCount - a.totalCount);
-  }, [filteredRecords, facetBySlug, regionFilter, focusedRecord]);
+  }, [filteredRecords, serverMapCounts, facetBySlug, regionFilter, focusedRecord]);
 
   // Initialize MapLibre GL map
   useEffect(() => {

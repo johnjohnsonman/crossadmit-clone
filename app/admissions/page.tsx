@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useMemo, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
@@ -81,17 +81,39 @@ function escapeCsvCell(v: string | number | undefined): string {
   return s;
 }
 
+interface AdmMetaCache {
+  schoolFacets: LiveWireSchoolFacet[];
+  regionCounts: Record<string, number>;
+  summary: SummaryStats | null;
+}
+
+let cachedAdmMeta: AdmMetaCache | null = null;
+
 function AdmissionsDatasetInner() {
   const searchParams = useSearchParams();
 
   const [records, setRecords] = useState<LiveWireRecord[]>([]);
-  const [schoolFacets, setSchoolFacets] = useState<LiveWireSchoolFacet[]>([]);
-  const [regionCounts, setRegionCounts] = useState<Record<string, number>>({});
-  const [summary, setSummary] = useState<SummaryStats | null>(null);
+  const [totalFiltered, setTotalFiltered] = useState<number>(0);
+  const [hasMore, setHasMore] = useState<boolean>(false);
+  const [mapCounts, setMapCounts] = useState<Array<{ slug: string; enrolled: number; also: number }>>([]);
+  const [schoolFacets, setSchoolFacets] = useState<LiveWireSchoolFacet[]>(
+    () => cachedAdmMeta?.schoolFacets || []
+  );
+  const [regionCounts, setRegionCounts] = useState<Record<string, number>>(
+    () => cachedAdmMeta?.regionCounts || {}
+  );
+  const [summary, setSummary] = useState<SummaryStats | null>(() => cachedAdmMeta?.summary || null);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
 
   // Filters
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedQuery(query), 200);
+    return () => clearTimeout(t);
+  }, [query]);
+
   const [regionFilter, setRegionFilter] = useState<string>(
     (searchParams.get("region") || "ALL").toUpperCase()
   );
@@ -111,30 +133,110 @@ function AdmissionsDatasetInner() {
   const [showMap, setShowMap] = useState<boolean>(
     searchParams.get("view") === "map"
   );
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [expandedRowId, setExpandedRowId] = useState<string | null>(null);
   const [focusedRecord, setFocusedRecord] = useState<LiveWireRecord | null>(null);
 
+  const buildQueryParams = useCallback(
+    (opts: { offset: number; limit: number; includeMeta?: boolean; includeMap?: boolean; isExport?: boolean }) => {
+      const p = new URLSearchParams();
+      p.set("mode", "query");
+      p.set("offset", String(opts.offset));
+      p.set("limit", String(opts.limit));
+      if (opts.includeMeta) p.set("meta", "1");
+      if (opts.includeMap) p.set("includeMap", "1");
+      if (opts.isExport) p.set("export", "1");
+      if (regionFilter !== "ALL") p.set("region", regionFilter);
+      if (schoolSlug !== "ALL") p.set("schools", schoolSlug);
+      if (offerFilter !== "ALL") p.set("offers", offerFilter);
+      if (trackFilter !== "ALL") p.set("programTrack", trackFilter);
+      if (yearFilter !== "ALL") p.set("year", yearFilter);
+      if (testFilter !== "ALL") p.set("test", testFilter);
+      if (specsOnly) p.set("specs", "1");
+      if (reviewOnly) p.set("review", "1");
+      if (scholarshipOnly) p.set("scholarship", "1");
+      if (debouncedQuery.trim()) p.set("q", debouncedQuery.trim());
+      if (sortBy !== "rich") p.set("sort", sortBy);
+      return p;
+    },
+    [
+      regionFilter,
+      schoolSlug,
+      offerFilter,
+      trackFilter,
+      yearFilter,
+      testFilter,
+      specsOnly,
+      reviewOnly,
+      scholarshipOnly,
+      debouncedQuery,
+      sortBy,
+    ]
+  );
+
   useEffect(() => {
-    const load = async () => {
-      try {
-        const res = await fetch("/api/livewire");
-        const json = await res.json();
+    const controller = new AbortController();
+    const qs = buildQueryParams({
+      offset: 0,
+      limit: PAGE_SIZE,
+      includeMeta: !cachedAdmMeta,
+      includeMap: showMap,
+    });
+    fetch(`/api/livewire?${qs.toString()}`, { signal: controller.signal })
+      .then((res) => res.json())
+      .then((json) => {
+        if (controller.signal.aborted) return;
         if (json.success) {
           setRecords(json.records || []);
-          setSchoolFacets(json.schoolFacets || []);
-          setRegionCounts(json.regionCounts || {});
-          setSummary(json.summary || null);
+          setTotalFiltered(typeof json.totalFiltered === "number" ? json.totalFiltered : (json.records || []).length);
+          setHasMore(Boolean(json.hasMore));
+          if (Array.isArray(json.mapCounts)) setMapCounts(json.mapCounts);
+          if (json.schoolFacets) {
+            cachedAdmMeta = {
+              schoolFacets: json.schoolFacets || [],
+              regionCounts: json.regionCounts || {},
+              summary: json.summary || null,
+            };
+            setSchoolFacets(cachedAdmMeta.schoolFacets);
+            setRegionCounts(cachedAdmMeta.regionCounts);
+            setSummary(cachedAdmMeta.summary);
+          }
         }
-      } finally {
-        setLoading(false);
+      })
+      .catch((err) => {
+        if (err?.name !== "AbortError") console.error("[/admissions] query failed:", err);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, [buildQueryParams, showMap]);
+
+  const handleLoadMore = async () => {
+    if (loadingMore || !hasMore) return;
+    setLoadingMore(true);
+    try {
+      const qs = buildQueryParams({
+        offset: records.length,
+        limit: PAGE_SIZE,
+        includeMeta: false,
+      });
+      const res = await fetch(`/api/livewire?${qs.toString()}`);
+      const json = await res.json();
+      if (json.success && Array.isArray(json.records)) {
+        setRecords((prev) => {
+          const seen = new Set(prev.map((r) => r.id));
+          return [...prev, ...json.records.filter((r: LiveWireRecord) => !seen.has(r.id))];
+        });
+        setHasMore(Boolean(json.hasMore));
       }
-    };
-    load();
-  }, []);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   const resetFilters = () => {
     setQuery("");
+    setDebouncedQuery("");
     setRegionFilter("ALL");
     setSchoolSlug("ALL");
     setOfferFilter("ALL");
@@ -146,7 +248,6 @@ function AdmissionsDatasetInner() {
     setScholarshipOnly(false);
     setSortBy("rich");
     setFocusedRecord(null);
-    setVisibleCount(PAGE_SIZE);
   };
 
   const regionFilteredFacets = useMemo(() => {
@@ -155,83 +256,8 @@ function AdmissionsDatasetInner() {
     return schoolFacets.filter((f) => f.region === regionFilter);
   }, [schoolFacets, regionFilter]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = records.filter((r) => {
-      if (regionFilter !== "ALL") {
-        const matches = (code: string | undefined) =>
-          regionFilter === "EU" ? code === "EU" || code === "UK" : code === regionFilter;
-        const inRegion =
-          matches(r.registeredRegion) ||
-          Boolean(r.regions && r.regions.some((reg) => matches(reg)));
-        if (!inRegion) return false;
-      }
-      if (offerFilter === "2+" && r.offerCount < 2) return false;
-      if (offerFilter === "3+" && r.offerCount < 3) return false;
-      if (offerFilter === "4+" && r.offerCount < 4) return false;
-      if (offerFilter === "1" && r.offerCount !== 1) return false;
-
-      if (schoolSlug !== "ALL") {
-        const isReg = r.registeredSlug === schoolSlug;
-        const isAlso = r.alsoAdmitted.some((a) => a.slug === schoolSlug);
-        if (!isReg && !isAlso) return false;
-      }
-      if (trackFilter !== "ALL" && r.programTrack !== trackFilter) return false;
-      if (yearFilter === "2022-") {
-        if (r.year > 2022) return false;
-      } else if (yearFilter !== "ALL" && String(r.year) !== yearFilter) {
-        return false;
-      }
-      if (testFilter !== "ALL" && r.testCategory !== testFilter) return false;
-      if (specsOnly && !r.gpa && !r.testScore) return false;
-      if (reviewOnly && !r.review) return false;
-      if (scholarshipOnly && !r.scholarship) return false;
-
-      if (q) {
-        const hay = [
-          r.registeredUniversity,
-          r.registeredShort,
-          r.registeredCountry,
-          r.major,
-          r.admissionType,
-          r.gpa || "",
-          r.testScore || "",
-          r.scholarship || "",
-          r.review || "",
-          ...r.alsoAdmitted.map((a) => `${a.name} ${a.shortName}`),
-          ...(r.extracurriculars || []),
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    if (sortBy === "offers") {
-      return [...list].sort((a, b) => b.offerCount - a.offerCount || b.year - a.year);
-    }
-    if (sortBy === "year") {
-      return [...list].sort((a, b) => b.year - a.year || b.offerCount - a.offerCount);
-    }
-    return list;
-  }, [
-    records,
-    regionFilter,
-    offerFilter,
-    schoolSlug,
-    trackFilter,
-    yearFilter,
-    testFilter,
-    specsOnly,
-    reviewOnly,
-    scholarshipOnly,
-    query,
-    sortBy,
-  ]);
-
   const dynamicBottomTickerItems = useMemo<TickerItem[]>(() => {
-    const source = filtered.filter((r) => r.offerCount >= 2).slice(0, 20);
+    const source = records.filter((r) => r.offerCount >= 2).slice(0, 20);
     if (source.length < 4) return [];
     return source.map((r) => {
       const otherSlug = r.alsoAdmitted.find((a) => a.slug)?.slug;
@@ -253,9 +279,21 @@ function AdmissionsDatasetInner() {
         year: r.year,
       };
     });
-  }, [filtered]);
+  }, [records]);
 
-  const handleExportCsv = () => {
+  const handleExportCsv = async () => {
+    let exportList = records;
+    if (records.length < totalFiltered) {
+      const qs = buildQueryParams({
+        offset: 0,
+        limit: Math.min(5000, Math.max(totalFiltered, 500)),
+        includeMeta: false,
+        isExport: true,
+      });
+      const res = await fetch(`/api/livewire?${qs.toString()}`);
+      const json = await res.json();
+      if (json.success && Array.isArray(json.records)) exportList = json.records;
+    }
     const header = [
       "year",
       "region",
@@ -269,7 +307,7 @@ function AdmissionsDatasetInner() {
       "scholarship",
       "review",
     ];
-    const rows = filtered.map((r) => [
+    const rows = exportList.map((r) => [
       r.year,
       r.registeredRegion,
       r.offerCount,
@@ -289,12 +327,12 @@ function AdmissionsDatasetInner() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `crossadmit-dataset-${regionFilter.toLowerCase()}-${filtered.length}rows.csv`;
+    a.download = `crossadmit-dataset-${regionFilter.toLowerCase()}-${exportList.length}rows.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
 
-  const visibleRecords = filtered.slice(0, visibleCount);
+  const visibleRecords = records;
   const hasActiveFilter =
     query !== "" ||
     regionFilter !== "ALL" ||
@@ -311,7 +349,6 @@ function AdmissionsDatasetInner() {
     setRegionFilter(reg);
     setSchoolSlug("ALL");
     setFocusedRecord(null);
-    setVisibleCount(PAGE_SIZE);
   };
 
   const handleLocateRecordOnMap = (r: LiveWireRecord, e: React.MouseEvent) => {
@@ -380,7 +417,7 @@ function AdmissionsDatasetInner() {
                 title="현재 필터링된 데이터셋을 CSV 파일로 내려받기"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>CSV ({filtered.length.toLocaleString()})</span>
+                <span>CSV ({totalFiltered.toLocaleString()})</span>
               </button>
 
               <Link
@@ -432,7 +469,6 @@ function AdmissionsDatasetInner() {
                     type="button"
                     onClick={() => {
                       setOfferFilter(o.key);
-                      setVisibleCount(PAGE_SIZE);
                     }}
                     className={`border-2 border-[#111111] px-2.5 py-1 text-[11px] font-black cursor-pointer ${
                       active ? "bg-[#FDE047] text-[#111111]" : "bg-white text-stone-700"
@@ -454,7 +490,6 @@ function AdmissionsDatasetInner() {
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
-                  setVisibleCount(PAGE_SIZE);
                 }}
                 placeholder="대학, 학과, SAT/GPA/GMAT/수능, 장학금, 후기 키워드 필터..."
                 className="w-full border-2 border-[#111111] bg-[#FFFBEB] pl-8 pr-2.5 py-1.5 text-xs font-bold focus:outline-none focus:bg-[#FEF9C3]"
@@ -466,7 +501,6 @@ function AdmissionsDatasetInner() {
               onChange={(e) => {
                 setSchoolSlug(e.target.value);
                 setFocusedRecord(null);
-                setVisibleCount(PAGE_SIZE);
               }}
               className="border-2 border-[#111111] bg-white px-2 py-1.5 text-xs font-bold max-w-[200px]"
             >
@@ -482,7 +516,6 @@ function AdmissionsDatasetInner() {
               value={trackFilter}
               onChange={(e) => {
                 setTrackFilter(e.target.value as ProgramTrack | "ALL");
-                setVisibleCount(PAGE_SIZE);
               }}
               className="border-2 border-[#111111] bg-white px-2 py-1.5 text-xs font-bold"
             >
@@ -497,7 +530,6 @@ function AdmissionsDatasetInner() {
               value={testFilter}
               onChange={(e) => {
                 setTestFilter(e.target.value as TestCategory | "ALL");
-                setVisibleCount(PAGE_SIZE);
               }}
               className="border-2 border-[#111111] bg-white px-2 py-1.5 text-xs font-bold"
             >
@@ -512,7 +544,6 @@ function AdmissionsDatasetInner() {
               value={yearFilter}
               onChange={(e) => {
                 setYearFilter(e.target.value);
-                setVisibleCount(PAGE_SIZE);
               }}
               className="border-2 border-[#111111] bg-white px-2 py-1.5 text-xs font-bold"
             >
@@ -577,15 +608,15 @@ function AdmissionsDatasetInner() {
           {showMap && (
             <div className="lg:col-span-5 lg:order-2 lg:sticky lg:top-24">
               <UniversityOfferMap
-                filteredRecords={filtered}
+                filteredRecords={visibleRecords}
                 schoolFacets={schoolFacets}
+                serverMapCounts={mapCounts}
                 regionFilter={regionFilter}
                 selectedSchoolSlug={schoolSlug}
                 focusedRecord={focusedRecord}
                 onSelectSchool={(slug) => {
                   setSchoolSlug(slug);
                   setFocusedRecord(null);
-                  setVisibleCount(PAGE_SIZE);
                 }}
                 onClearFocusedRecord={() => setFocusedRecord(null)}
                 onSelectRegion={handleSelectRegion}
@@ -600,7 +631,7 @@ function AdmissionsDatasetInner() {
               <div className="px-3.5 py-2 bg-[#111111] text-white flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                 <span>
                   SHOWING <strong>{visibleRecords.length}</strong> /{" "}
-                  <strong>{filtered.length.toLocaleString()}</strong> ROWS (행 클릭 시 원문 후기·활동 펼침)
+                  <strong>{totalFiltered.toLocaleString()}</strong> ROWS (행 클릭 시 원문 후기·활동 펼침)
                 </span>
                 <div className="flex items-center gap-2">
                   <ArrowUpDown className="w-3 h-3 text-[#FDE047]" />
@@ -620,7 +651,7 @@ function AdmissionsDatasetInner() {
                 <div className="p-12 text-center text-sm font-black">
                   데이터셋을 불러오는 중입니다...
                 </div>
-              ) : filtered.length === 0 ? (
+              ) : totalFiltered === 0 ? (
                 <div className="p-10 text-center space-y-3">
                   <div className="text-sm font-black">조건에 일치하는 행이 없습니다.</div>
                   <button
@@ -1037,15 +1068,17 @@ function AdmissionsDatasetInner() {
               )}
 
               {/* Pagination Load More Footer */}
-              {visibleCount < filtered.length && (
+              {hasMore && (
                 <div className="p-3 bg-[#FFFBEB] border-t-2 border-[#111111] text-center">
                   <button
                     type="button"
-                    onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                    className="nb-btn bg-[#111111] text-[#FDE047] px-5 py-2 text-xs font-black cursor-pointer"
+                    disabled={loadingMore}
+                    onClick={() => void handleLoadMore()}
+                    className="nb-btn bg-[#111111] text-[#FDE047] disabled:opacity-50 px-5 py-2 text-xs font-black cursor-pointer"
                   >
-                    +50행 더 불러오기 ({visibleCount.toLocaleString()} /{" "}
-                    {filtered.length.toLocaleString()})
+                    {loadingMore
+                      ? "불러오는 중..."
+                      : `+50행 더 불러오기 (${visibleRecords.length.toLocaleString()} / ${totalFiltered.toLocaleString()})`}
                   </button>
                 </div>
               )}

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -34,7 +34,6 @@ import { pickLang } from "@/lib/siteTranslations";
 import {
   SPECIAL_TRACKS,
   isSpecialTrackKey,
-  matchesSpecialTrack,
   type SpecialTrackKey,
 } from "@/lib/specialTracks";
 import type { Lang } from "@/lib/types";
@@ -226,8 +225,39 @@ const SCHOOL_ALIASES: Record<string, string[]> = {
   kyoto: ["교토대", "kyoto"],
 };
 
-const INITIAL_BATCH = 150;
-const AUTO_LOAD_STEP = 150;
+const INITIAL_BATCH = 60;
+const AUTO_LOAD_STEP = 80;
+const EXPAND_BATCH = 250;
+
+interface SingleSchoolStats {
+  total: number;
+  enrolled: number;
+  admittedTotal: number;
+  waitlisted: number;
+  rejected: number;
+  topCompanions: Array<{ slug: string; count: number; facet?: LiveWireSchoolFacet }>;
+}
+
+interface PairChoiceSummary {
+  total: number;
+  choseA: number;
+  choseB: number;
+  choseOther: number;
+  pctA: number;
+  pctB: number;
+}
+
+interface RawMetaCache {
+  schoolFacets: LiveWireSchoolFacet[];
+  regionCounts: Record<string, number>;
+  admissionTypeFacets: AdmissionTypeFacet[];
+  majorFacets: AdmissionTypeFacet[];
+  summary: SummaryStats | null;
+  availableYears: number[];
+  specialTrackCounts: Record<SpecialTrackKey, number>;
+}
+
+let cachedRawMeta: RawMetaCache | null = null;
 
 function escapeCsvCell(v: string | number | undefined): string {
   const s = String(v ?? "").replace(/\r?\n/g, " ");
@@ -254,11 +284,6 @@ function getSchoolRoleInRecord(
   return null;
 }
 
-function recordIncludesSchool(r: LiveWireRecord, slug: string): boolean {
-  if (!slug || slug === "ALL") return true;
-  return getSchoolRoleInRecord(r, slug) !== null;
-}
-
 function matchesSchoolFacet(facet: LiveWireSchoolFacet, term: string): boolean {
   const q = term.trim().toLowerCase();
   if (!q) return true;
@@ -276,18 +301,51 @@ function matchesSchoolFacet(facet: LiveWireSchoolFacet, term: string): boolean {
   return aliases.some((a) => a.toLowerCase().includes(q) || q.includes(a.toLowerCase()));
 }
 
+const EMPTY_TRACK_COUNTS: Record<SpecialTrackKey, number> = {
+  law: 0,
+  mba: 0,
+  med: 0,
+  dent: 0,
+  pharm: 0,
+  oriental: 0,
+  vet: 0,
+  grad: 0,
+};
+
 export default function RawDatasetExplorer() {
   const searchParams = useSearchParams();
   const { lang, langChangeNonce, t } = useApp();
   const popularSchools = useMemo(() => getPopularSchoolsForLang(lang), [lang]);
 
   const [records, setRecords] = useState<LiveWireRecord[]>([]);
-  const [schoolFacets, setSchoolFacets] = useState<LiveWireSchoolFacet[]>([]);
-  const [regionCounts, setRegionCounts] = useState<Record<string, number>>({});
-  const [admissionTypeFacets, setAdmissionTypeFacets] = useState<AdmissionTypeFacet[]>([]);
-  const [majorFacets, setMajorFacets] = useState<AdmissionTypeFacet[]>([]);
-  const [summary, setSummary] = useState<SummaryStats | null>(null);
+  const [totalFiltered, setTotalFiltered] = useState<number>(0);
+  const [hasMore, setHasMore] = useState<boolean>(false);
+  const [schoolFacets, setSchoolFacets] = useState<LiveWireSchoolFacet[]>(
+    () => cachedRawMeta?.schoolFacets || []
+  );
+  const [regionCounts, setRegionCounts] = useState<Record<string, number>>(
+    () => cachedRawMeta?.regionCounts || {}
+  );
+  const [admissionTypeFacets, setAdmissionTypeFacets] = useState<AdmissionTypeFacet[]>(
+    () => cachedRawMeta?.admissionTypeFacets || []
+  );
+  const [majorFacets, setMajorFacets] = useState<AdmissionTypeFacet[]>(
+    () => cachedRawMeta?.majorFacets || []
+  );
+  const [summary, setSummary] = useState<SummaryStats | null>(() => cachedRawMeta?.summary || null);
+  const [availableYears, setAvailableYears] = useState<number[]>(
+    () => cachedRawMeta?.availableYears || []
+  );
+  const [specialTrackCounts, setSpecialTrackCounts] = useState<Record<SpecialTrackKey, number>>(
+    () => cachedRawMeta?.specialTrackCounts || EMPTY_TRACK_COUNTS
+  );
+  const [singleSchoolStats, setSingleSchoolStats] = useState<SingleSchoolStats | null>(null);
+  const [pairChoiceSummary, setPairChoiceSummary] = useState<PairChoiceSummary | null>(null);
+
   const [loading, setLoading] = useState(true);
+  const [fetching, setFetching] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [exporting, setExporting] = useState(false);
 
   // Initial selected schools from URL (?schools=skku,hanyang or ?left=yonsei&right=korea or ?school=skku)
   const initialSchools = useMemo(() => {
@@ -312,9 +370,6 @@ export default function RawDatasetExplorer() {
   const [schoolSearchInput, setSchoolSearchInput] = useState<string>("");
   const [schoolDropdownOpen, setSchoolDropdownOpen] = useState<boolean>(false);
 
-  // Sub-filter within selected school(s):
-  // - Single school mode: "ALL" (지원 전체: 등록+합격+대기+불합격), "ENROLLED", "ADMITTED", "WAITLISTED", "REJECTED"
-  // - Pair mode (2 schools): "ALL", "A" (첫번째 대학 선택), "B" (두번째 대학 선택)
   const [singleRoleFilter, setSingleRoleFilter] = useState<
     "ALL" | "ENROLLED" | "ADMITTED" | "WAITLISTED" | "REJECTED"
   >("ALL");
@@ -325,7 +380,7 @@ export default function RawDatasetExplorer() {
 
   const urlTrackParam = searchParams.get("track");
   const initialTrack: SpecialTrackKey | "ALL" = isSpecialTrackKey(urlTrackParam)
-    ? urlTrackParam.toLowerCase() as SpecialTrackKey
+    ? (urlTrackParam.toLowerCase() as SpecialTrackKey)
     : "ALL";
   const [trackFilter, setTrackFilter] = useState<SpecialTrackKey | "ALL">(initialTrack);
 
@@ -340,8 +395,8 @@ export default function RawDatasetExplorer() {
   useEffect(() => {
     if (hasUrlRegion || initialSchools.length > 0 || trackFilter !== "ALL") return;
     setRegionFilter(getDefaultRegionForLang(lang));
-    setVisibleCount(INITIAL_BATCH);
   }, [lang, langChangeNonce, hasUrlRegion, initialSchools.length, trackFilter]);
+
   const [offerFilter, setOfferFilter] = useState<"ALL" | "2+" | "3+" | "4+">(
     (searchParams.get("offers") as "ALL" | "2+" | "3+" | "4+") || "ALL"
   );
@@ -352,11 +407,16 @@ export default function RawDatasetExplorer() {
   const [reviewOnly, setReviewOnly] = useState<boolean>(searchParams.get("review") === "1");
   const [scholarshipOnly, setScholarshipOnly] = useState<boolean>(false);
   const [query, setQuery] = useState<string>(searchParams.get("q") || "");
+  const [debouncedQuery, setDebouncedQuery] = useState<string>(searchParams.get("q") || "");
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedQuery(query), 200);
+    return () => clearTimeout(timer);
+  }, [query]);
 
   const submittedIdParam = searchParams.get("submitted");
   const [submittedId, setSubmittedId] = useState<string | null>(submittedIdParam);
 
-  // Sorting & viewing modes
   const initialSort =
     searchParams.get("sort") === "latest" || Boolean(submittedIdParam) ? "latest" : "rich";
   const [sortBy, setSortBy] = useState<
@@ -364,38 +424,154 @@ export default function RawDatasetExplorer() {
   >(initialSort);
   const [expandAllReviews, setExpandAllReviews] = useState<boolean>(false);
   const [expandedRowId, setExpandedRowId] = useState<string | null>(submittedIdParam);
-  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_BATCH);
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
   const [copiedUrl, setCopiedUrl] = useState<boolean>(false);
 
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const schoolPickerRef = useRef<HTMLDivElement | null>(null);
+  const freshConsumedRef = useRef<boolean>(false);
 
+  const buildQueryParams = useCallback(
+    (opts: { offset: number; limit: number; includeMeta?: boolean; isExport?: boolean; fresh?: boolean }) => {
+      const p = new URLSearchParams();
+      p.set("mode", "query");
+      p.set("offset", String(opts.offset));
+      p.set("limit", String(opts.limit));
+      if (opts.includeMeta) p.set("meta", "1");
+      if (opts.isExport) p.set("export", "1");
+      if (opts.fresh) {
+        p.set("fresh", "1");
+        p.set("t", String(Date.now()));
+      }
+      if (selectedSchools.length > 0) p.set("schools", selectedSchools.join(","));
+      if (singleRoleFilter !== "ALL") p.set("singleRole", singleRoleFilter);
+      if (pairChoiceSide !== "ALL") p.set("pairSide", pairChoiceSide);
+      if (trackFilter !== "ALL") p.set("track", trackFilter);
+      if (regionFilter !== "ALL") p.set("region", regionFilter);
+      if (offerFilter !== "ALL") p.set("offers", offerFilter);
+      if (outcomeFilter !== "ALL") p.set("outcome", outcomeFilter);
+      if (yearFilter !== "ALL") p.set("year", yearFilter);
+      if (typeFilter !== "ALL") p.set("type", typeFilter);
+      if (majorFilter !== "ALL") p.set("major", majorFilter);
+      if (specsOnly) p.set("specs", "1");
+      if (reviewOnly) p.set("review", "1");
+      if (scholarshipOnly) p.set("scholarship", "1");
+      if (debouncedQuery.trim()) p.set("q", debouncedQuery.trim());
+      if (sortBy !== "rich") p.set("sort", sortBy);
+      if (submittedId) p.set("submitted", submittedId);
+      return p;
+    },
+    [
+      selectedSchools,
+      singleRoleFilter,
+      pairChoiceSide,
+      trackFilter,
+      regionFilter,
+      offerFilter,
+      outcomeFilter,
+      yearFilter,
+      typeFilter,
+      majorFilter,
+      specsOnly,
+      reviewOnly,
+      scholarshipOnly,
+      debouncedQuery,
+      sortBy,
+      submittedId,
+    ]
+  );
+
+  // Fast server-side query whenever filters or sort change (~30-120KB CDN-cached!)
   useEffect(() => {
-    let active = true;
-    const livewireUrl = submittedIdParam
-      ? `/api/livewire?fresh=1&t=${Date.now()}`
-      : "/api/livewire";
-    fetch(livewireUrl)
+    const controller = new AbortController();
+    const needMeta = !cachedRawMeta || Boolean(submittedIdParam && !freshConsumedRef.current);
+    const shouldFresh = Boolean(submittedIdParam && !freshConsumedRef.current);
+    if (shouldFresh) freshConsumedRef.current = true;
+
+    const qs = buildQueryParams({
+      offset: 0,
+      limit: INITIAL_BATCH,
+      includeMeta: needMeta,
+      fresh: shouldFresh,
+    });
+
+    setFetching(true);
+    fetch(`/api/livewire?${qs.toString()}`, { signal: controller.signal })
       .then((r) => r.json())
       .then((json) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         if (json.success) {
           setRecords(json.records || []);
-          setSchoolFacets(json.schoolFacets || []);
-          setRegionCounts(json.regionCounts || {});
-          setAdmissionTypeFacets(json.admissionTypeFacets || []);
-          setMajorFacets(json.majorFacets || []);
-          setSummary(json.summary || null);
+          setTotalFiltered(typeof json.totalFiltered === "number" ? json.totalFiltered : (json.records || []).length);
+          setHasMore(Boolean(json.hasMore));
+          setSingleSchoolStats(json.singleSchoolStats || null);
+          setPairChoiceSummary(json.pairChoiceSummary || null);
+
+          if (json.schoolFacets) {
+            const meta: RawMetaCache = {
+              schoolFacets: json.schoolFacets || [],
+              regionCounts: json.regionCounts || {},
+              admissionTypeFacets: json.admissionTypeFacets || [],
+              majorFacets: json.majorFacets || [],
+              summary: json.summary || null,
+              availableYears: json.availableYears || [],
+              specialTrackCounts: json.specialTrackCounts || EMPTY_TRACK_COUNTS,
+            };
+            cachedRawMeta = meta;
+            setSchoolFacets(meta.schoolFacets);
+            setRegionCounts(meta.regionCounts);
+            setAdmissionTypeFacets(meta.admissionTypeFacets);
+            setMajorFacets(meta.majorFacets);
+            setSummary(meta.summary);
+            setAvailableYears(meta.availableYears);
+            setSpecialTrackCounts(meta.specialTrackCounts);
+          }
+        }
+      })
+      .catch((err) => {
+        if (err?.name !== "AbortError") {
+          console.error("[RawDatasetExplorer] query failed:", err);
         }
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+          setFetching(false);
+        }
       });
-    return () => {
-      active = false;
-    };
-  }, [submittedIdParam]);
+
+    return () => controller.abort();
+  }, [buildQueryParams, submittedIdParam]);
+
+  const loadMore = useCallback(
+    async (step = AUTO_LOAD_STEP) => {
+      if (loadingMore || fetching || !hasMore) return;
+      setLoadingMore(true);
+      try {
+        const qs = buildQueryParams({
+          offset: records.length,
+          limit: step,
+          includeMeta: false,
+        });
+        const res = await fetch(`/api/livewire?${qs.toString()}`);
+        const json = await res.json();
+        if (json.success && Array.isArray(json.records)) {
+          setRecords((prev) => {
+            const seen = new Set(prev.map((r) => r.id));
+            const next = json.records.filter((r: LiveWireRecord) => !seen.has(r.id));
+            return [...prev, ...next];
+          });
+          setTotalFiltered(typeof json.totalFiltered === "number" ? json.totalFiltered : totalFiltered);
+          setHasMore(Boolean(json.hasMore));
+        }
+      } catch (err) {
+        console.error("[RawDatasetExplorer] loadMore failed:", err);
+      } finally {
+        setLoadingMore(false);
+      }
+    },
+    [loadingMore, fetching, hasMore, buildQueryParams, records.length, totalFiltered]
+  );
 
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 500);
@@ -460,329 +636,26 @@ export default function RawDatasetExplorer() {
     setExpandedRowId(null);
   };
 
-  const availableYears = useMemo(() => {
-    const set = new Set<number>();
-    for (const r of records) {
-      if (r.year) set.add(r.year);
-    }
-    return Array.from(set).sort((a, b) => b - a);
-  }, [records]);
-
-  const specialTrackCounts = useMemo(() => {
-    const counts: Record<SpecialTrackKey, number> = {
-      law: 0,
-      mba: 0,
-      med: 0,
-      dent: 0,
-      pharm: 0,
-      oriental: 0,
-      vet: 0,
-      grad: 0,
-    };
-    for (const r of records) {
-      for (const tr of SPECIAL_TRACKS) {
-        if (matchesSpecialTrack(r, tr.key)) counts[tr.key] += 1;
-      }
-    }
-    return counts;
-  }, [records]);
-
   const activeTrackMeta = useMemo(
     () => (trackFilter !== "ALL" ? SPECIAL_TRACKS.find((t) => t.key === trackFilter) || null : null),
     [trackFilter]
   );
 
-  // Base filtered records BEFORE applying singleRoleFilter / pairChoiceSide (for accurate tab counts)
-  const baseFiltered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    // Expand keyword aliases if user types e.g. "성대" or "연대" in the right search bar
-    const matchedAliasSlugs = q
-      ? Object.entries(SCHOOL_ALIASES)
-          .filter(([, aliases]) => aliases.some((a) => a.toLowerCase() === q))
-          .map(([slug]) => slug)
-      : [];
-
-    return records.filter((r) => {
-      for (const slug of selectedSchools) {
-        if (!recordIncludesSchool(r, slug)) return false;
-      }
-
-      if (trackFilter !== "ALL" && !matchesSpecialTrack(r, trackFilter)) {
-        return false;
-      }
-
-      if (regionFilter !== "ALL") {
-        const matchesRegionCode = (code: string | undefined) => {
-          if (!code) return false;
-          if (regionFilter === "EU") return code === "EU" || code === "UK";
-          return code === regionFilter;
-        };
-        const inRegion =
-          matchesRegionCode(r.registeredRegion) ||
-          Boolean(r.regions && r.regions.some((reg) => matchesRegionCode(reg)));
-        if (!inRegion) return false;
-      }
-
-      if (offerFilter === "2+" && r.offerCount < 2) return false;
-      if (offerFilter === "3+" && r.offerCount < 3) return false;
-      if (offerFilter === "4+" && r.offerCount < 4) return false;
-
-      if (outcomeFilter === "ENROLLED" && r.status !== "등록") return false;
-      if (outcomeFilter === "ADMITTED" && r.status !== "등록" && r.status !== "합격") return false;
-      if (outcomeFilter === "HAS_WAITLIST" && r.status !== "대기" && (r.waitlistedSchools || []).length === 0) return false;
-      if (outcomeFilter === "HAS_REJECTED" && r.status !== "불합격" && (r.rejectedSchools || []).length === 0) return false;
-      if (outcomeFilter === "REJECTED_ONLY" && r.status !== "불합격") return false;
-
-      if (yearFilter === "2022-") {
-        if (r.year > 2022) return false;
-      } else if (yearFilter !== "ALL" && String(r.year) !== yearFilter) {
-        return false;
-      }
-
-      if (typeFilter !== "ALL" && r.admissionType !== typeFilter) return false;
-      if (majorFilter !== "ALL") {
-        const cat = r.majorCategory || "";
-        const mLow = (r.major || "").toLowerCase();
-        if (cat !== majorFilter && !mLow.includes(majorFilter.toLowerCase())) return false;
-      }
-      if (specsOnly && !r.gpa && !r.testScore && !r.scholarship) return false;
-      if (reviewOnly && !r.review) return false;
-      if (scholarshipOnly && !r.scholarship) return false;
-
-      if (q) {
-        if (matchedAliasSlugs.some((slug) => recordIncludesSchool(r, slug))) {
-          return true;
-        }
-        const hay = [
-          r.registeredUniversity,
-          r.registeredShort,
-          r.registeredCountry,
-          r.major,
-          r.admissionType,
-          r.gpa || "",
-          r.testScore || "",
-          r.scholarship || "",
-          r.review || "",
-          ...r.alsoAdmitted.map((a) => `${a.name} ${a.shortName}`),
-          ...(r.waitlistedSchools || []).map((w) => `${w.name} ${w.shortName}`),
-          ...(r.rejectedSchools || []).map((j) => `${j.name} ${j.shortName}`),
-          ...(r.extracurriculars || []),
-        ]
-          .join(" ")
-          .toLowerCase();
-        // Prevent pure Medical School queries ("의예", "의예과", "의대", "의학과") from falsely matching 한의예과/치의예과/수의예과
-        if (/^(?:의예|의예과|의대|의학과)$/.test(q)) {
-          if (!/(?<![한치수])(?:의예|의대|의학과|의과대)/.test(hay)) return false;
-        } else if (!hay.includes(q)) {
-          return false;
-        }
-      }
-
-      return true;
-    });
-  }, [
-    records,
-    selectedSchools,
-    trackFilter,
-    regionFilter,
-    offerFilter,
-    outcomeFilter,
-    yearFilter,
-    typeFilter,
-    majorFilter,
-    specsOnly,
-    reviewOnly,
-    scholarshipOnly,
-    query,
-  ]);
-
-  // Single-school stats (Applied = Enrolled + Admitted + Waitlisted + Rejected)
-  const singleSchoolStats = useMemo(() => {
-    if (!isSingleMode || !primarySchoolSlug) return null;
-    let enrolled = 0;
-    let admittedTotal = 0;
-    let waitlisted = 0;
-    let rejected = 0;
-    const companionCounts = new Map<string, number>();
-
-    for (const r of baseFiltered) {
-      const role = getSchoolRoleInRecord(r, primarySchoolSlug);
-      if (role === "ENROLLED") {
-        enrolled++;
-        admittedTotal++;
-      } else if (role === "ADMITTED") {
-        admittedTotal++;
-      } else if (role === "WAITLISTED") {
-        waitlisted++;
-      } else if (role === "REJECTED") {
-        rejected++;
-      }
-
-      if (role === "ENROLLED" || role === "ADMITTED") {
-        if (r.registeredSlug && r.registeredSlug !== primarySchoolSlug && (r.status === "등록" || r.status === "합격")) {
-          companionCounts.set(r.registeredSlug, (companionCounts.get(r.registeredSlug) || 0) + 1);
-        }
-        for (const a of r.alsoAdmitted) {
-          if (a.slug && a.slug !== primarySchoolSlug) {
-            companionCounts.set(a.slug, (companionCounts.get(a.slug) || 0) + 1);
-          }
-        }
-      }
-    }
-
-    const topCompanions = Array.from(companionCounts.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 6)
-      .map(([slug, count]) => ({
-        slug,
-        count,
-        facet: facetBySlug.get(slug),
-      }))
-      .filter((x) => Boolean(x.facet));
-
-    return {
-      total: baseFiltered.length,
-      enrolled,
-      admittedTotal,
-      waitlisted,
-      rejected,
-      topCompanions,
-    };
-  }, [isSingleMode, primarySchoolSlug, baseFiltered, facetBySlug]);
-
-  // Pair summary counts when 2 schools are selected
-  const pairChoiceSummary = useMemo(() => {
-    if (!isPairMode || !primarySchoolSlug || !secondSchoolSlug) return null;
-    let choseA = 0;
-    let choseB = 0;
-    let choseOther = 0;
-    for (const r of baseFiltered) {
-      if (r.registeredSlug === primarySchoolSlug) choseA++;
-      else if (r.registeredSlug === secondSchoolSlug) choseB++;
-      else choseOther++;
-    }
-    const direct = choseA + choseB;
-    return {
-      total: baseFiltered.length,
-      choseA,
-      choseB,
-      choseOther,
-      pctA: direct > 0 ? Math.round((choseA / direct) * 100) : 50,
-      pctB: direct > 0 ? 100 - Math.round((choseA / direct) * 100) : 50,
-    };
-  }, [isPairMode, primarySchoolSlug, secondSchoolSlug, baseFiltered]);
-
-  // Final filtered & sorted rows
-  const filtered = useMemo(() => {
-    const list = baseFiltered.filter((r) => {
-      if (isSingleMode && primarySchoolSlug && singleRoleFilter !== "ALL") {
-        const role = getSchoolRoleInRecord(r, primarySchoolSlug);
-        if (singleRoleFilter === "ENROLLED" && role !== "ENROLLED") return false;
-        if (singleRoleFilter === "ADMITTED" && role !== "ENROLLED" && role !== "ADMITTED") return false;
-        if (singleRoleFilter === "WAITLISTED" && role !== "WAITLISTED") return false;
-        if (singleRoleFilter === "REJECTED" && role !== "REJECTED") return false;
-      }
-      if (isPairMode && primarySchoolSlug && secondSchoolSlug) {
-        if (pairChoiceSide === "A" && !(r.registeredSlug === primarySchoolSlug && r.status === "등록")) return false;
-        if (pairChoiceSide === "B" && !(r.registeredSlug === secondSchoolSlug && r.status === "등록")) return false;
-      }
-      return true;
-    });
-
-    if (sortBy === "latest") {
-      return [...list].sort((a, b) => {
-        if (submittedId) {
-          if (a.id === submittedId) return -1;
-          if (b.id === submittedId) return 1;
-        }
-        const uA = a.isUserSubmitted || a.id.startsWith("user-ca-") ? 1 : 0;
-        const uB = b.isUserSubmitted || b.id.startsWith("user-ca-") ? 1 : 0;
-        if (uB !== uA) return uB - uA;
-        const tA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-        const tB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-        if (tB !== tA) return tB - tA;
-        return b.year - a.year;
-      });
-    }
-    if (sortBy === "year_desc") {
-      return [...list].sort((a, b) => b.year - a.year || b.offerCount - a.offerCount);
-    }
-    if (sortBy === "year_asc") {
-      return [...list].sort((a, b) => a.year - b.year || b.offerCount - a.offerCount);
-    }
-    if (sortBy === "offers_desc") {
-      return [...list].sort((a, b) => b.offerCount - a.offerCount || b.year - a.year);
-    }
-    if (sortBy === "univ_asc") {
-      return [...list].sort((a, b) => a.registeredUniversity.localeCompare(b.registeredUniversity, "ko"));
-    }
-
-    if (isPairMode && primarySchoolSlug && secondSchoolSlug) {
-      return [...list].sort((a, b) => {
-        const dA = a.registeredSlug === primarySchoolSlug || a.registeredSlug === secondSchoolSlug ? 1 : 0;
-        const dB = b.registeredSlug === primarySchoolSlug || b.registeredSlug === secondSchoolSlug ? 1 : 0;
-        if (dB !== dA) return dB - dA;
-        const rA = (a.gpa || a.testScore ? 2 : 0) + (a.review ? 2 : 0) + (a.admissionType !== "-" ? 1 : 0);
-        const rB = (b.gpa || b.testScore ? 2 : 0) + (b.review ? 2 : 0) + (b.admissionType !== "-" ? 1 : 0);
-        if (rB !== rA) return rB - rA;
-        return b.year - a.year;
-      });
-    }
-
-    return list;
-  }, [
-    baseFiltered,
-    isSingleMode,
-    isPairMode,
-    primarySchoolSlug,
-    secondSchoolSlug,
-    singleRoleFilter,
-    pairChoiceSide,
-    sortBy,
-    submittedId,
-  ]);
-
-  // Show ALL immediately if <= 300 rows; otherwise start at 150 + auto infinite scroll
-  useEffect(() => {
-    if (filtered.length <= 300) {
-      setVisibleCount(filtered.length);
-    } else {
-      setVisibleCount(INITIAL_BATCH);
-    }
-  }, [
-    filtered.length,
-    selectedSchools,
-    trackFilter,
-    singleRoleFilter,
-    pairChoiceSide,
-    regionFilter,
-    offerFilter,
-    outcomeFilter,
-    yearFilter,
-    typeFilter,
-    majorFilter,
-    specsOnly,
-    reviewOnly,
-    scholarshipOnly,
-    query,
-    sortBy,
-  ]);
-
   // Automatic seamless infinite scroll
   useEffect(() => {
     const el = sentinelRef.current;
-    if (!el || visibleCount >= filtered.length) return;
+    if (!el || !hasMore || loadingMore || fetching) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setVisibleCount((prev) => Math.min(filtered.length, prev + AUTO_LOAD_STEP));
+          void loadMore(AUTO_LOAD_STEP);
         }
       },
       { rootMargin: "900px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [visibleCount, filtered.length]);
+  }, [hasMore, loadingMore, fetching, loadMore]);
 
   const resetFilters = () => {
     setSelectedSchools([]);
@@ -800,79 +673,107 @@ export default function RawDatasetExplorer() {
     setReviewOnly(false);
     setScholarshipOnly(false);
     setQuery("");
+    setDebouncedQuery("");
     setSortBy("rich");
     setExpandedRowId(null);
   };
 
-  const handleExportCsv = () => {
-    const header = [
-      "year",
-      "admission_type",
-      "region",
-      "status",
-      "offer_count",
-      "primary_university",
-      "major",
-      "also_admitted",
-      "waitlisted_schools",
-      "rejected_schools",
-      "gpa",
-      "test_score",
-      "scholarship",
-      "review",
-    ];
-    const rows = filtered.map((r) => [
-      r.year,
-      r.admissionType,
-      r.registeredRegion,
-      r.status,
-      r.offerCount,
-      r.registeredUniversity,
-      r.major,
-      r.alsoAdmitted.map((a) => a.name).join(" | "),
-      (r.waitlistedSchools || []).map((w) => w.name).join(" | "),
-      (r.rejectedSchools || []).map((j) => j.name).join(" | "),
-      r.gpa || "",
-      r.testScore || "",
-      r.scholarship || "",
-      r.review || "",
-    ]);
-    const csv =
-      "\uFEFF" +
-      [header, ...rows].map((row) => row.map(escapeCsvCell).join(",")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `crossadmit-raw-${filtered.length}rows.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const fetchRowsForExport = async (): Promise<LiveWireRecord[]> => {
+    if (records.length >= totalFiltered) return records;
+    const qs = buildQueryParams({
+      offset: 0,
+      limit: Math.min(5000, Math.max(totalFiltered, 500)),
+      includeMeta: false,
+      isExport: true,
+    });
+    const res = await fetch(`/api/livewire?${qs.toString()}`);
+    const json = await res.json();
+    return json.success && Array.isArray(json.records) ? json.records : records;
   };
 
-  const handleExportJson = () => {
-    const slim = filtered.map((r) => ({
-      year: r.year,
-      admissionType: r.admissionType,
-      region: r.registeredRegion,
-      status: r.status,
-      offerCount: r.offerCount,
-      primaryUniversity: r.registeredUniversity,
-      major: r.major,
-      alsoAdmitted: r.alsoAdmitted.map((a) => a.name),
-      waitlistedSchools: (r.waitlistedSchools || []).map((w) => w.name),
-      rejectedSchools: (r.rejectedSchools || []).map((j) => j.name),
-      gpa: r.gpa || null,
-      testScore: r.testScore || null,
-      scholarship: r.scholarship || null,
-      review: r.review || null,
-    }));
-    const blob = new Blob([JSON.stringify(slim, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `crossadmit-raw-${filtered.length}rows.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const handleExportCsv = async () => {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      const exportList = await fetchRowsForExport();
+      const header = [
+        "year",
+        "admission_type",
+        "region",
+        "status",
+        "offer_count",
+        "primary_university",
+        "major",
+        "also_admitted",
+        "waitlisted_schools",
+        "rejected_schools",
+        "gpa",
+        "test_score",
+        "scholarship",
+        "review",
+      ];
+      const rows = exportList.map((r) => [
+        r.year,
+        r.admissionType,
+        r.registeredRegion,
+        r.status,
+        r.offerCount,
+        r.registeredUniversity,
+        r.major,
+        r.alsoAdmitted.map((a) => a.name).join(" | "),
+        (r.waitlistedSchools || []).map((w) => w.name).join(" | "),
+        (r.rejectedSchools || []).map((j) => j.name).join(" | "),
+        r.gpa || "",
+        r.testScore || "",
+        r.scholarship || "",
+        r.review || "",
+      ]);
+      const csv =
+        "\uFEFF" +
+        [header, ...rows].map((row) => row.map(escapeCsvCell).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `crossadmit-raw-${exportList.length}rows.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleExportJson = async () => {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      const exportList = await fetchRowsForExport();
+      const slim = exportList.map((r) => ({
+        year: r.year,
+        admissionType: r.admissionType,
+        region: r.registeredRegion,
+        status: r.status,
+        offerCount: r.offerCount,
+        primaryUniversity: r.registeredUniversity,
+        major: r.major,
+        alsoAdmitted: r.alsoAdmitted.map((a) => a.name),
+        waitlistedSchools: (r.waitlistedSchools || []).map((w) => w.name),
+        rejectedSchools: (r.rejectedSchools || []).map((j) => j.name),
+        gpa: r.gpa || null,
+        testScore: r.testScore || null,
+        scholarship: r.scholarship || null,
+        review: r.review || null,
+      }));
+      const blob = new Blob([JSON.stringify(slim, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `crossadmit-raw-${exportList.length}rows.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } finally {
+      setExporting(false);
+    }
   };
 
   const handleCopyShareUrl = async () => {
@@ -917,8 +818,8 @@ export default function RawDatasetExplorer() {
     scholarshipOnly ||
     query !== "";
 
-  const visibleRows = filtered.slice(0, visibleCount);
-  const remainingCount = Math.max(0, filtered.length - visibleRows.length);
+  const visibleRows = records;
+  const remainingCount = Math.max(0, totalFiltered - visibleRows.length);
 
   return (
     <main className="max-w-[1640px] mx-auto px-3 sm:px-5 py-4 space-y-3">
@@ -936,7 +837,7 @@ export default function RawDatasetExplorer() {
             <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-0.5 text-xs font-black tabular text-[#FDE047]">
               {loading
                 ? t.hero.loading
-                : `${filtered.length.toLocaleString()} / ${(summary?.total || records.length).toLocaleString()}`}
+                : `${totalFiltered.toLocaleString()} / ${(summary?.total || totalFiltered).toLocaleString()}`}
             </span>
           </div>
 
@@ -1628,9 +1529,11 @@ export default function RawDatasetExplorer() {
         <div className="px-4 py-2 bg-white border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-stone-500">
           <div className="flex flex-wrap items-center gap-2">
             <span className="tabular text-[#111111] font-black">
-              {visibleRows.length.toLocaleString()} / {filtered.length.toLocaleString()}건 표시 중
+              {visibleRows.length.toLocaleString()} / {totalFiltered.toLocaleString()}건 표시 중
             </span>
-            {remainingCount > 0 ? (
+            {fetching && !loading ? (
+              <span className="text-amber-600 font-black animate-pulse">· 빠르게 불러오는 중...</span>
+            ) : remainingCount > 0 ? (
               <span>· 아래로 스크롤하면 끊김 없이 자동으로 계속 불러옵니다</span>
             ) : (
               <span>· 필터된 전체 로우 데이터를 모두 표시했습니다</span>
@@ -1641,11 +1544,18 @@ export default function RawDatasetExplorer() {
             {remainingCount > 0 && (
               <button
                 type="button"
-                onClick={() => setVisibleCount(filtered.length)}
-                className="inline-flex items-center gap-1 rounded-md border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] px-2.5 py-0.5 text-[11px] font-black text-[#111111] cursor-pointer"
+                disabled={loadingMore}
+                onClick={() => void loadMore(Math.min(remainingCount, EXPAND_BATCH))}
+                className="inline-flex items-center gap-1 rounded-md border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] disabled:opacity-50 px-2.5 py-0.5 text-[11px] font-black text-[#111111] cursor-pointer"
               >
                 <Sparkles className="w-3 h-3" />
-                <span>전체 {filtered.length.toLocaleString()}건 한 번에 다 펼치기</span>
+                <span>
+                  {loadingMore
+                    ? "불러오는 중..."
+                    : remainingCount <= EXPAND_BATCH
+                    ? `남은 ${remainingCount.toLocaleString()}건 전부 펼치기`
+                    : `${EXPAND_BATCH}건 더 불러오기`}
+                </span>
               </button>
             )}
             <select
@@ -1669,10 +1579,16 @@ export default function RawDatasetExplorer() {
 
         {/* Full-Width Spreadsheet-Style Raw Table */}
         {loading ? (
-          <div className="p-16 text-center text-sm font-black text-stone-500">
-            {t.raw.loading}
+          <div className="p-4 sm:p-6 space-y-2.5">
+            <div className="text-center text-xs font-black text-stone-500 pb-2">{t.raw.loading}</div>
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-12 rounded-lg bg-stone-100 animate-pulse border border-stone-200/70"
+              />
+            ))}
           </div>
-        ) : filtered.length === 0 ? (
+        ) : totalFiltered === 0 ? (
           <div className="p-14 text-center space-y-3">
             <div className="text-sm font-black text-stone-700">
               {t.raw.empty}
@@ -2378,19 +2294,26 @@ export default function RawDatasetExplorer() {
               {remainingCount > 0 ? (
                 <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-stone-500">
                   <span>
-                    스크롤하면 다음 기록이 자동 로드됩니다 (남은 {remainingCount.toLocaleString()}건)
+                    {loadingMore
+                      ? "다음 기록을 빠르게 불러오는 중입니다..."
+                      : `스크롤하면 다음 기록이 자동 로드됩니다 (남은 ${remainingCount.toLocaleString()}건)`}
                   </span>
                   <button
                     type="button"
-                    onClick={() => setVisibleCount(filtered.length)}
-                    className="rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] px-3 py-1 text-xs font-black text-[#111111] cursor-pointer"
+                    disabled={loadingMore}
+                    onClick={() => void loadMore(Math.min(remainingCount, EXPAND_BATCH))}
+                    className="rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] disabled:opacity-50 px-3 py-1 text-xs font-black text-[#111111] cursor-pointer"
                   >
-                    남은 {remainingCount.toLocaleString()}건 한 번에 다 펼치기
+                    {loadingMore
+                      ? "불러오는 중..."
+                      : remainingCount <= EXPAND_BATCH
+                      ? `남은 ${remainingCount.toLocaleString()}건 전부 펼치기`
+                      : `${EXPAND_BATCH}건 더 불러오기`}
                   </button>
                 </div>
               ) : (
                 <div className="text-xs font-black text-stone-500">
-                  총 {filtered.length.toLocaleString()}건의 로우 데이터를 모두 확인했습니다.
+                  총 {totalFiltered.toLocaleString()}건의 로우 데이터를 모두 확인했습니다.
                 </div>
               )}
             </div>
@@ -2401,7 +2324,7 @@ export default function RawDatasetExplorer() {
       {showBackToTop && (
         <div className="fixed bottom-12 right-5 z-40 flex items-center gap-2">
           <div className="hidden sm:block rounded-full bg-[#18181B]/90 text-white px-3 py-1.5 text-[11px] font-black tabular shadow-lg">
-            {visibleRows.length.toLocaleString()} / {filtered.length.toLocaleString()}건
+            {visibleRows.length.toLocaleString()} / {totalFiltered.toLocaleString()}건
           </div>
           <button
             type="button"

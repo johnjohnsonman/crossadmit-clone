@@ -2,16 +2,22 @@ import { NextResponse } from "next/server";
 import {
   getCrossAdmitSubmissions,
   getAdmissionRecords,
-  getUniversities,
+  getUniversitiesLite,
+  type UniversityLite,
 } from "@/lib/dataStore";
 import {
   fetchLiveCrossAdmitsFromSupabase,
   fetchLiveAdmissionsFromSupabase,
 } from "@/lib/supabase";
 import { buildHomeSsrSnapshot } from "@/lib/homeSnapshot";
+import {
+  SPECIAL_TRACKS,
+  isSpecialTrackKey,
+  matchesSpecialTrack,
+  type SpecialTrackKey,
+} from "@/lib/specialTracks";
 import type {
   LocalizedText,
-  UniversityProfile,
   WorldRegion,
   CrossAdmitSubmission,
   AdmissionRecord,
@@ -163,28 +169,46 @@ function classifyTestCategory(testScore?: string, apIb?: string): TestCategory |
 
 function findUni(
   nameOrSlug: string | undefined,
-  bySlug: Map<string, UniversityProfile>,
-  byName: Map<string, UniversityProfile>
-): UniversityProfile | undefined {
+  bySlug: Map<string, UniversityLite>,
+  byName: Map<string, UniversityLite>
+): UniversityLite | undefined {
   if (!nameOrSlug) return undefined;
   const key = nameOrSlug.trim().toLowerCase();
   return bySlug.get(key) || byName.get(key);
 }
 
-function buildUnifiedRecords(
-  liveCrossSubs: CrossAdmitSubmission[] = [],
-  liveAdmRecords: AdmissionRecord[] = []
-): {
+interface UnifiedDataset {
   records: LiveWireRecord[];
   schoolFacets: LiveWireSchoolFacet[];
+  facetBySlug: Map<string, LiveWireSchoolFacet>;
+  bySchoolSlug: Map<string, LiveWireRecord[]>;
+  byRegion: Map<string, LiveWireRecord[]>;
   regionCounts: Record<string, number>;
   admissionTypeFacets: Array<{ label: string; count: number }>;
   majorFacets: Array<{ label: string; count: number }>;
   topPairs: Array<{ pairSlug: string; leftShort: string; rightShort: string; leftName: string; rightName: string; count: number }>;
-} {
-  const universities = getUniversities();
-  const bySlug = new Map<string, UniversityProfile>();
-  const byName = new Map<string, UniversityProfile>();
+  summary: {
+    total: number;
+    multi2Plus: number;
+    multi3Plus: number;
+    multi4Plus: number;
+    withSpecs: number;
+    withReview: number;
+    withScholarship: number;
+    withRejected: number;
+    withWaitlisted: number;
+  };
+  availableYears: number[];
+  specialTrackCounts: Record<SpecialTrackKey, number>;
+}
+
+function buildUnifiedRecords(
+  liveCrossSubs: CrossAdmitSubmission[] = [],
+  liveAdmRecords: AdmissionRecord[] = []
+): UnifiedDataset {
+  const universities = getUniversitiesLite();
+  const bySlug = new Map<string, UniversityLite>();
+  const byName = new Map<string, UniversityLite>();
 
   for (const u of universities) {
     bySlug.set(u.slug.toLowerCase(), u);
@@ -571,7 +595,7 @@ function buildUnifiedRecords(
   const majorCategoryMap = new Map<string, number>();
 
   const touchFacet = (
-    u: UniversityProfile,
+    u: UniversityLite,
     role: "enrolled" | "admitted" | "waitlisted" | "rejected"
   ) => {
     let cur = schoolCounts.get(u.slug);
@@ -606,19 +630,73 @@ function buildUnifiedRecords(
     else cur.rejectedCount++;
   };
 
+  const bySchoolSlug = new Map<string, LiveWireRecord[]>();
+  const byRegion = new Map<string, LiveWireRecord[]>();
+  const yearSet = new Set<number>();
+  const specialTrackCounts: Record<SpecialTrackKey, number> = {
+    law: 0,
+    mba: 0,
+    med: 0,
+    dent: 0,
+    pharm: 0,
+    oriental: 0,
+    vet: 0,
+    grad: 0,
+  };
+  let multi2Plus = 0;
+  let multi3Plus = 0;
+  let multi4Plus = 0;
+  let withSpecs = 0;
+  let withReview = 0;
+  let withScholarship = 0;
+  let withRejected = 0;
+  let withWaitlisted = 0;
+
   for (const r of records) {
+    if (r.year) yearSet.add(r.year);
+    if (r.offerCount >= 2) multi2Plus++;
+    if (r.offerCount >= 3) multi3Plus++;
+    if (r.offerCount >= 4) multi4Plus++;
+    if (r.gpa || r.testScore) withSpecs++;
+    if (r.review) withReview++;
+    if (r.scholarship) withScholarship++;
+    if (r.status === "불합격" || r.rejectedSchools.length > 0) withRejected++;
+    if (r.status === "대기" || r.waitlistedSchools.length > 0) withWaitlisted++;
+
+    for (const tr of SPECIAL_TRACKS) {
+      if (matchesSpecialTrack(r, tr.key)) specialTrackCounts[tr.key]++;
+    }
+
     if (r.admissionType && r.admissionType !== "-") {
       admissionTypeMap.set(r.admissionType, (admissionTypeMap.get(r.admissionType) || 0) + 1);
     }
     if (r.majorCategory && r.majorCategory !== "기타/전공 미상") {
       majorCategoryMap.set(r.majorCategory, (majorCategoryMap.get(r.majorCategory) || 0) + 1);
     }
+
+    let addedEu = false;
     for (const reg of r.regions) {
       regionCounts[reg] = (regionCounts[reg] || 0) + 1;
+      let rArr = byRegion.get(reg);
+      if (!rArr) {
+        rArr = [];
+        byRegion.set(reg, rArr);
+      }
+      rArr.push(r);
+      if (reg === "EU") addedEu = true;
     }
+    if (!addedEu && r.regions.includes("UK")) {
+      let euArr = byRegion.get("EU");
+      if (!euArr) {
+        euArr = [];
+        byRegion.set("EU", euArr);
+      }
+      euArr.push(r);
+    }
+
     const touchedInRow = new Set<string>();
     if (r.registeredSlug) {
-      const u = bySlug.get(r.registeredSlug);
+      const u = bySlug.get(r.registeredSlug.toLowerCase());
       if (u) {
         const primaryRole =
           r.status === "등록"
@@ -630,14 +708,18 @@ function buildUnifiedRecords(
             : "rejected";
         touchFacet(u, primaryRole);
         touchedInRow.add(u.slug);
+      } else {
+        touchedInRow.add(r.registeredSlug.toLowerCase());
       }
     }
     for (const a of r.alsoAdmitted) {
       if (a.slug && !touchedInRow.has(a.slug)) {
-        const u = bySlug.get(a.slug);
+        const u = bySlug.get(a.slug.toLowerCase());
         if (u) {
           touchFacet(u, "admitted");
           touchedInRow.add(u.slug);
+        } else {
+          touchedInRow.add(a.slug.toLowerCase());
         }
       }
       if (r.registeredSlug && a.slug && r.registeredSlug !== a.slug && (r.status === "등록" || r.status === "합격")) {
@@ -661,25 +743,43 @@ function buildUnifiedRecords(
     }
     for (const w of r.waitlistedSchools) {
       if (w.slug && !touchedInRow.has(w.slug)) {
-        const u = bySlug.get(w.slug);
+        const u = bySlug.get(w.slug.toLowerCase());
         if (u) {
           touchFacet(u, "waitlisted");
           touchedInRow.add(u.slug);
+        } else {
+          touchedInRow.add(w.slug.toLowerCase());
         }
       }
     }
     for (const j of r.rejectedSchools) {
       if (j.slug && !touchedInRow.has(j.slug)) {
-        const u = bySlug.get(j.slug);
+        const u = bySlug.get(j.slug.toLowerCase());
         if (u) {
           touchFacet(u, "rejected");
           touchedInRow.add(u.slug);
+        } else {
+          touchedInRow.add(j.slug.toLowerCase());
         }
       }
+    }
+
+    for (const slug of touchedInRow) {
+      const sk = slug.toLowerCase();
+      let arr = bySchoolSlug.get(sk);
+      if (!arr) {
+        arr = [];
+        bySchoolSlug.set(sk, arr);
+      }
+      arr.push(r);
     }
   }
 
   const schoolFacets = Array.from(schoolCounts.values()).sort((a, b) => b.count - a.count);
+  const facetBySlug = new Map<string, LiveWireSchoolFacet>();
+  for (const f of schoolFacets) {
+    facetBySlug.set(f.slug.toLowerCase(), f);
+  }
   const topPairs = Array.from(pairCounts.values())
     .sort((a, b) => b.count - a.count)
     .slice(0, 12);
@@ -690,72 +790,159 @@ function buildUnifiedRecords(
   const majorFacets = Array.from(majorCategoryMap.entries())
     .map(([label, count]) => ({ label, count }))
     .sort((a, b) => b.count - a.count);
+  const availableYears = Array.from(yearSet).sort((a, b) => b - a);
+  const summary = {
+    total: records.length,
+    multi2Plus,
+    multi3Plus,
+    multi4Plus,
+    withSpecs,
+    withReview,
+    withScholarship,
+    withRejected,
+    withWaitlisted,
+  };
 
-  return { records, schoolFacets, regionCounts, admissionTypeFacets, majorFacets, topPairs };
+  return {
+    records,
+    schoolFacets,
+    facetBySlug,
+    bySchoolSlug,
+    byRegion,
+    regionCounts,
+    admissionTypeFacets,
+    majorFacets,
+    topPairs,
+    summary,
+    availableYears,
+    specialTrackCounts,
+  };
 }
 
-let cachedPayload: {
+let baseDatasetCache: UnifiedDataset | null = null;
+let liveDatasetCache: {
   at: number;
-  data: ReturnType<typeof buildUnifiedRecords>;
+  sig: string;
+  data: UnifiedDataset;
 } | null = null;
 
+const searchTextCache = new WeakMap<LiveWireRecord, string>();
+
 const CDN_HEADERS = {
-  "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+  "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
 };
 
-const REGIONAL_KR_SLUGS = new Set([
-  "pnu", "knu", "jnu", "cnu-daejeon", "jbnu", "cbnu", "gnu", "kangwon", "jejunu",
-  "pknu", "yu", "kmu", "donga", "chosun", "wku", "ulsan-med", "hallym", "sch",
-  "inje", "handong", "koreatech", "changwon-u", "snue", "ginue", "knue",
-]);
+const SCHOOL_ALIASES: Record<string, string[]> = {
+  snu: ["서울대", "설대", "snu", "seoul national"],
+  yonsei: ["연세대", "연대", "yonsei"],
+  korea: ["고려대", "고대", "korea", "ku"],
+  skku: ["성균관대", "성대", "skku", "sungkyunkwan"],
+  hanyang: ["한양대", "한대", "hanyang", "hyu"],
+  sogang: ["서강대", "서강", "sogang"],
+  cau: ["중앙대", "중대", "cau", "chung-ang"],
+  khu: ["경희대", "경희", "khu", "kyung hee"],
+  hufs: ["한국외대", "외대", "hufs"],
+  uos: ["서울시립대", "시립대", "uos"],
+  konkuk: ["건국대", "건대", "konkuk"],
+  dongguk: ["동국대", "동대", "dongguk"],
+  hongik: ["홍익대", "홍대", "hongik"],
+  ewha: ["이화여대", "이대", "ewha"],
+  sookmyung: ["숙명여대", "숙대", "sookmyung"],
+  kaist: ["카이스트", "과기원", "kaist"],
+  postech: ["포스텍", "포항공대", "포공", "postech"],
+  gist: ["지스트", "광주과기원", "gist"],
+  dgist: ["디지스트", "대구과기원", "dgist"],
+  unist: ["유니스트", "울산과기원", "unist"],
+  ajou: ["아주대", "ajou"],
+  inha: ["인하대", "inha"],
+  knu: ["경북대", "경대", "knu"],
+  pnu: ["부산대", "부대", "pnu"],
+  "uc-berkeley": ["버클리", "ucb", "berkeley", "uc berkeley"],
+  ucla: ["유씨엘에이", "ucla"],
+  usc: ["남가주", "usc", "southern california"],
+  harvard: ["하버드", "harvard"],
+  stanford: ["스탠포드", "스탠퍼드", "stanford"],
+  mit: ["엠아이티", "mit"],
+  upenn: ["유펜", "펜실베이니아", "upenn", "penn"],
+  columbia: ["컬럼비아", "콜롬비아", "columbia"],
+  cornell: ["코넬", "cornell"],
+  nyu: ["뉴욕대", "nyu"],
+  utokyo: ["도쿄대", "동경대", "utokyo"],
+  kyoto: ["교토대", "kyoto"],
+};
 
-function selectFeaturedRecords(records: LiveWireRecord[]): LiveWireRecord[] {
-  const rich = records.filter((r) => (r.review?.length || 0) >= 65);
-  const snuMed = rich.filter((r) => {
-    const hasSnu = r.registeredSlug === "snu" || r.alsoAdmitted.some((a) => a.slug === "snu");
-    if (!hasSnu) return false;
-    const hay = `${r.major} ${r.review || ""}`.replace(/한의예과?|한의학과?|한의대|치의예과?|치의학과?|수의예과?|수의학과?/g, " ");
-    return /(?<![한치수])(?:의예|의대|의학과)/.test(hay);
-  }).slice(0, 16);
-
-  const twists = rich.filter((r) => {
-    const hasRej = (r.rejectedSchools?.length || 0) >= 2 || r.status === "불합격";
-    const high = /3\.9|4\.0|내신\s*1\.[0-4]/.test(r.gpa || "") || /15[2-9]\d|1600|\b3[456]\b|9[89]\./.test(r.testScore || "");
-    return hasRej && high;
-  }).slice(0, 16);
-
-  const multi4 = rich.filter((r) => r.offerCount >= 4).slice(0, 14);
-  const scholar = rich.filter((r) => Boolean(r.scholarship)).slice(0, 14);
-  const regional = rich.filter((r) => r.registeredRegion === "KR" && Boolean(r.registeredSlug && REGIONAL_KR_SLUGS.has(r.registeredSlug))).slice(0, 14);
-  const multiRecent = records.filter((r) => r.offerCount >= 2).slice(0, 16);
-
-  const seen = new Set<string>();
-  const out: LiveWireRecord[] = [];
-  for (const list of [snuMed, twists, multi4, scholar, regional, multiRecent]) {
-    for (const r of list) {
-      if (seen.has(r.id)) continue;
-      seen.add(r.id);
-      // Trim review to 420 chars for ultra-light featured payload (~45KB total!)
-      out.push({
-        ...r,
-        review: r.review && r.review.length > 420 ? `${r.review.slice(0, 417)}...` : r.review,
-      });
-    }
+function getSchoolRoleInRecord(
+  r: LiveWireRecord,
+  slug: string
+): "ENROLLED" | "ADMITTED" | "WAITLISTED" | "REJECTED" | null {
+  if (!slug || slug === "ALL") return null;
+  const sl = slug.toLowerCase();
+  if (r.registeredSlug?.toLowerCase() === sl) {
+    if (r.status === "등록") return "ENROLLED";
+    if (r.status === "대기") return "WAITLISTED";
+    if (r.status === "불합격") return "REJECTED";
+    return "ADMITTED";
   }
-  return out;
+  if (r.alsoAdmitted.some((a) => a.slug?.toLowerCase() === sl)) return "ADMITTED";
+  if ((r.waitlistedSchools || []).some((w) => w.slug?.toLowerCase() === sl)) return "WAITLISTED";
+  if ((r.rejectedSchools || []).some((j) => j.slug?.toLowerCase() === sl)) return "REJECTED";
+  return null;
 }
 
-async function getUnifiedRecordsCached(forceFresh = false) {
+function getRecordSearchText(r: LiveWireRecord): string {
+  let cached = searchTextCache.get(r);
+  if (cached !== undefined) return cached;
+  cached = [
+    r.registeredUniversity,
+    r.registeredShort,
+    r.registeredCountry,
+    r.major,
+    r.admissionType,
+    r.gpa || "",
+    r.testScore || "",
+    r.scholarship || "",
+    r.review || "",
+    ...r.alsoAdmitted.map((a) => `${a.name} ${a.shortName}`),
+    ...(r.waitlistedSchools || []).map((w) => `${w.name} ${w.shortName}`),
+    ...(r.rejectedSchools || []).map((j) => `${j.name} ${j.shortName}`),
+    ...(r.extracurriculars || []),
+  ]
+    .join(" ")
+    .toLowerCase();
+  searchTextCache.set(r, cached);
+  return cached;
+}
+
+async function getUnifiedRecordsCached(forceFresh = false): Promise<UnifiedDataset> {
   const now = Date.now();
-  if (!forceFresh && cachedPayload && now - cachedPayload.at < 60_000) {
-    return cachedPayload.data;
+  if (!forceFresh && liveDatasetCache && now - liveDatasetCache.at < 120_000) {
+    return liveDatasetCache.data;
   }
+
   const [liveCa, liveAdm] = await Promise.all([
     fetchLiveCrossAdmitsFromSupabase(forceFresh),
     fetchLiveAdmissionsFromSupabase(forceFresh),
   ]);
+
+  const sig = `${liveCa.length}:${liveCa[0]?.id || ""}|${liveAdm.length}:${liveAdm[0]?.id || ""}`;
+
+  // If live Supabase rows haven't changed since last build, reuse existing index immediately!
+  if (!forceFresh && liveDatasetCache && liveDatasetCache.sig === sig) {
+    liveDatasetCache.at = now;
+    return liveDatasetCache.data;
+  }
+
+  // If no live Supabase rows exist, build & reuse the immutable local base cache once per Lambda lifetime
+  if (liveCa.length === 0 && liveAdm.length === 0) {
+    if (!baseDatasetCache) {
+      baseDatasetCache = buildUnifiedRecords([], []);
+    }
+    liveDatasetCache = { at: now, sig, data: baseDatasetCache };
+    return baseDatasetCache;
+  }
+
   const data = buildUnifiedRecords(liveCa, liveAdm);
-  cachedPayload = { at: now, data };
+  liveDatasetCache = { at: now, sig, data };
   return data;
 }
 
@@ -768,7 +955,7 @@ export async function GET(request: Request) {
       ? { "Cache-Control": "no-store, max-age=0" }
       : CDN_HEADERS;
 
-    // Ultra-fast path (<15ms cold, <1ms warm): ticker & featured bypass building all 9,000+ unified rows!
+    // Ultra-fast path (<15ms cold, <1ms warm): ticker & featured bypass building all 83,000+ unified rows!
     if (mode === "ticker") {
       const snap = buildHomeSsrSnapshot();
       const krRich = snap.featuredRecords
@@ -845,25 +1032,395 @@ export async function GET(request: Request) {
       );
     }
 
-    const { records, schoolFacets, regionCounts, admissionTypeFacets, majorFacets, topPairs } =
-      await getUnifiedRecordsCached(forceFresh);
+    const dataset = await getUnifiedRecordsCached(forceFresh);
+    const {
+      records,
+      schoolFacets,
+      facetBySlug,
+      bySchoolSlug,
+      byRegion,
+      regionCounts,
+      admissionTypeFacets,
+      majorFacets,
+      topPairs,
+      summary,
+      availableYears,
+      specialTrackCounts,
+    } = dataset;
+
+    // Fast Server-Side Filtered + Paginated Query Mode (used by /raw and /admissions — ~30-120KB CDN-cached!)
+    if (mode === "query") {
+      const schoolsParam = (searchParams.get("schools") || "").trim();
+      const selectedSchools = schoolsParam
+        ? Array.from(
+            new Set(
+              schoolsParam
+                .split(",")
+                .map((s) => s.trim().toLowerCase())
+                .filter((s) => Boolean(s) && s !== "all")
+            )
+          )
+        : [];
+      const singleRoleFilter = (searchParams.get("singleRole") || "ALL").toUpperCase();
+      const pairChoiceSide = (searchParams.get("pairSide") || "ALL").toUpperCase();
+      const trackParam = searchParams.get("track");
+      const trackFilter: SpecialTrackKey | "ALL" = isSpecialTrackKey(trackParam)
+        ? (trackParam.toLowerCase() as SpecialTrackKey)
+        : "ALL";
+      const programTrack = (searchParams.get("programTrack") || "ALL").toLowerCase();
+      const testFilter = searchParams.get("test") || "ALL";
+      const regionFilter = (searchParams.get("region") || "ALL").toUpperCase();
+      const offerFilter = searchParams.get("offers") || "ALL";
+      const outcomeFilter = (searchParams.get("outcome") || "ALL").toUpperCase();
+      const yearFilter = searchParams.get("year") || "ALL";
+      const typeFilter = searchParams.get("type") || "ALL";
+      const majorFilter = searchParams.get("major") || "ALL";
+      const specsOnly = searchParams.get("specs") === "1";
+      const reviewOnly = searchParams.get("review") === "1";
+      const scholarshipOnly = searchParams.get("scholarship") === "1";
+      const qRaw = (searchParams.get("q") || "").trim();
+      const q = qRaw.toLowerCase();
+      const sortBy = searchParams.get("sort") || "rich";
+      const submittedId = searchParams.get("submitted") || null;
+      const isExport = searchParams.get("export") === "1";
+      const includeMeta = searchParams.get("meta") === "1";
+      const includeMap = searchParams.get("includeMap") === "1";
+      const offset = Math.max(0, parseInt(searchParams.get("offset") || "0", 10) || 0);
+      const maxLimit = isExport ? 5000 : 500;
+      const defaultLimit = isExport ? 5000 : 60;
+      const limit = Math.min(
+        maxLimit,
+        Math.max(1, parseInt(searchParams.get("limit") || String(defaultLimit), 10) || defaultLimit)
+      );
+
+      // Start from the smallest inverted-index pool for O(k) filtering!
+      let candidatePool: LiveWireRecord[] = records;
+      let preFilteredSchool: string | null = null;
+      let preFilteredRegion = false;
+
+      if (selectedSchools.length > 0) {
+        let bestSlug = selectedSchools[0];
+        let bestArr = bySchoolSlug.get(bestSlug) || [];
+        for (let i = 1; i < selectedSchools.length; i++) {
+          const arr = bySchoolSlug.get(selectedSchools[i]) || [];
+          if (arr.length < bestArr.length) {
+            bestArr = arr;
+            bestSlug = selectedSchools[i];
+          }
+        }
+        candidatePool = bestArr;
+        preFilteredSchool = bestSlug;
+      } else if (regionFilter !== "ALL") {
+        candidatePool = byRegion.get(regionFilter) || [];
+        preFilteredRegion = true;
+      }
+
+      const matchedAliasSlugs = q
+        ? Object.entries(SCHOOL_ALIASES)
+            .filter(([, aliases]) => aliases.some((a) => a.toLowerCase() === q))
+            .map(([slug]) => slug)
+        : [];
+      const isPureMedQuery = /^(?:의예|의예과|의대|의학과)$/.test(q);
+      const majorFilterLower = majorFilter !== "ALL" ? majorFilter.toLowerCase() : "";
+
+      const baseFiltered = candidatePool.filter((r) => {
+        for (const slug of selectedSchools) {
+          if (slug === preFilteredSchool) continue;
+          if (getSchoolRoleInRecord(r, slug) === null) return false;
+        }
+
+        if (trackFilter !== "ALL" && !matchesSpecialTrack(r, trackFilter)) {
+          return false;
+        }
+
+        if (programTrack !== "all" && r.programTrack !== programTrack) {
+          return false;
+        }
+
+        if (testFilter !== "ALL" && r.testCategory !== testFilter) {
+          return false;
+        }
+
+        if (regionFilter !== "ALL" && !preFilteredRegion) {
+          const matchesReg = (code: string | undefined) => {
+            if (!code) return false;
+            if (regionFilter === "EU") return code === "EU" || code === "UK";
+            return code === regionFilter;
+          };
+          const inRegion =
+            matchesReg(r.registeredRegion) ||
+            Boolean(r.regions && r.regions.some((reg) => matchesReg(reg)));
+          if (!inRegion) return false;
+        }
+
+        if (offerFilter === "2+" && r.offerCount < 2) return false;
+        if (offerFilter === "3+" && r.offerCount < 3) return false;
+        if (offerFilter === "4+" && r.offerCount < 4) return false;
+        if (offerFilter === "1" && r.offerCount !== 1) return false;
+
+        if (outcomeFilter === "ENROLLED" && r.status !== "등록") return false;
+        if (outcomeFilter === "ADMITTED" && r.status !== "등록" && r.status !== "합격") return false;
+        if (outcomeFilter === "HAS_WAITLIST" && r.status !== "대기" && (r.waitlistedSchools || []).length === 0) return false;
+        if (outcomeFilter === "HAS_REJECTED" && r.status !== "불합격" && (r.rejectedSchools || []).length === 0) return false;
+        if (outcomeFilter === "REJECTED_ONLY" && r.status !== "불합격") return false;
+
+        if (yearFilter === "2022-") {
+          if (r.year > 2022) return false;
+        } else if (yearFilter !== "ALL" && String(r.year) !== yearFilter) {
+          return false;
+        }
+
+        if (typeFilter !== "ALL" && r.admissionType !== typeFilter) return false;
+        if (majorFilter !== "ALL") {
+          const cat = r.majorCategory || "";
+          const mLow = (r.major || "").toLowerCase();
+          if (cat !== majorFilter && !mLow.includes(majorFilterLower)) return false;
+        }
+        if (specsOnly && !r.gpa && !r.testScore && !r.scholarship) return false;
+        if (reviewOnly && !r.review) return false;
+        if (scholarshipOnly && !r.scholarship) return false;
+
+        if (q) {
+          if (matchedAliasSlugs.some((slug) => getSchoolRoleInRecord(r, slug) !== null)) {
+            return true;
+          }
+          const hay = getRecordSearchText(r);
+          if (isPureMedQuery) {
+            if (!/(?<![한치수])(?:의예|의대|의학과|의과대)/.test(hay)) return false;
+          } else if (!hay.includes(q)) {
+            return false;
+          }
+        }
+
+        return true;
+      });
+
+      const isSingleMode = selectedSchools.length === 1;
+      const isPairMode = selectedSchools.length === 2;
+      const primarySchoolSlug = selectedSchools[0] || null;
+      const secondSchoolSlug = selectedSchools[1] || null;
+
+      let singleSchoolStats: {
+        total: number;
+        enrolled: number;
+        admittedTotal: number;
+        waitlisted: number;
+        rejected: number;
+        topCompanions: Array<{ slug: string; count: number; facet: LiveWireSchoolFacet }>;
+      } | null = null;
+
+      if (isSingleMode && primarySchoolSlug) {
+        let enrolled = 0;
+        let admittedTotal = 0;
+        let waitlisted = 0;
+        let rejected = 0;
+        const companionCounts = new Map<string, number>();
+
+        for (const r of baseFiltered) {
+          const role = getSchoolRoleInRecord(r, primarySchoolSlug);
+          if (role === "ENROLLED") {
+            enrolled++;
+            admittedTotal++;
+          } else if (role === "ADMITTED") {
+            admittedTotal++;
+          } else if (role === "WAITLISTED") {
+            waitlisted++;
+          } else if (role === "REJECTED") {
+            rejected++;
+          }
+
+          if (role === "ENROLLED" || role === "ADMITTED") {
+            const rs = r.registeredSlug?.toLowerCase();
+            if (rs && rs !== primarySchoolSlug && (r.status === "등록" || r.status === "합격")) {
+              companionCounts.set(rs, (companionCounts.get(rs) || 0) + 1);
+            }
+            for (const a of r.alsoAdmitted) {
+              const as = a.slug?.toLowerCase();
+              if (as && as !== primarySchoolSlug) {
+                companionCounts.set(as, (companionCounts.get(as) || 0) + 1);
+              }
+            }
+          }
+        }
+
+        const topCompanions = Array.from(companionCounts.entries())
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6)
+          .map(([slug, count]) => {
+            const facet = facetBySlug.get(slug);
+            return facet ? { slug: facet.slug, count, facet } : null;
+          })
+          .filter((x): x is { slug: string; count: number; facet: LiveWireSchoolFacet } => Boolean(x));
+
+        singleSchoolStats = {
+          total: baseFiltered.length,
+          enrolled,
+          admittedTotal,
+          waitlisted,
+          rejected,
+          topCompanions,
+        };
+      }
+
+      let pairChoiceSummary: {
+        total: number;
+        choseA: number;
+        choseB: number;
+        choseOther: number;
+        pctA: number;
+        pctB: number;
+      } | null = null;
+
+      if (isPairMode && primarySchoolSlug && secondSchoolSlug) {
+        let choseA = 0;
+        let choseB = 0;
+        let choseOther = 0;
+        for (const r of baseFiltered) {
+          const rs = r.registeredSlug?.toLowerCase();
+          if (rs === primarySchoolSlug) choseA++;
+          else if (rs === secondSchoolSlug) choseB++;
+          else choseOther++;
+        }
+        const direct = choseA + choseB;
+        const pctA = direct > 0 ? Math.round((choseA / direct) * 100) : 50;
+        pairChoiceSummary = {
+          total: baseFiltered.length,
+          choseA,
+          choseB,
+          choseOther,
+          pctA,
+          pctB: 100 - pctA,
+        };
+      }
+
+      const finalFiltered =
+        (isSingleMode && singleRoleFilter !== "ALL") || (isPairMode && pairChoiceSide !== "ALL")
+          ? baseFiltered.filter((r) => {
+              if (isSingleMode && primarySchoolSlug && singleRoleFilter !== "ALL") {
+                const role = getSchoolRoleInRecord(r, primarySchoolSlug);
+                if (singleRoleFilter === "ENROLLED" && role !== "ENROLLED") return false;
+                if (singleRoleFilter === "ADMITTED" && role !== "ENROLLED" && role !== "ADMITTED") return false;
+                if (singleRoleFilter === "WAITLISTED" && role !== "WAITLISTED") return false;
+                if (singleRoleFilter === "REJECTED" && role !== "REJECTED") return false;
+              }
+              if (isPairMode && primarySchoolSlug && secondSchoolSlug) {
+                const rs = r.registeredSlug?.toLowerCase();
+                if (pairChoiceSide === "A" && !(rs === primarySchoolSlug && r.status === "등록")) return false;
+                if (pairChoiceSide === "B" && !(rs === secondSchoolSlug && r.status === "등록")) return false;
+              }
+              return true;
+            })
+          : baseFiltered;
+
+      let sorted = finalFiltered;
+      if (sortBy === "latest") {
+        sorted = [...finalFiltered].sort((a, b) => {
+          if (submittedId) {
+            if (a.id === submittedId) return -1;
+            if (b.id === submittedId) return 1;
+          }
+          const uA = a.isUserSubmitted || a.id.startsWith("user-ca-") ? 1 : 0;
+          const uB = b.isUserSubmitted || b.id.startsWith("user-ca-") ? 1 : 0;
+          if (uB !== uA) return uB - uA;
+          const tA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+          const tB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+          if (tB !== tA) return tB - tA;
+          return b.year - a.year;
+        });
+      } else if (sortBy === "year_desc" || sortBy === "year") {
+        sorted = [...finalFiltered].sort((a, b) => b.year - a.year || b.offerCount - a.offerCount);
+      } else if (sortBy === "year_asc") {
+        sorted = [...finalFiltered].sort((a, b) => a.year - b.year || b.offerCount - a.offerCount);
+      } else if (sortBy === "offers_desc" || sortBy === "offers") {
+        sorted = [...finalFiltered].sort((a, b) => b.offerCount - a.offerCount || b.year - a.year);
+      } else if (sortBy === "univ_asc") {
+        sorted = [...finalFiltered].sort((a, b) => a.registeredUniversity.localeCompare(b.registeredUniversity, "ko"));
+      } else if (isPairMode && primarySchoolSlug && secondSchoolSlug) {
+        sorted = [...finalFiltered].sort((a, b) => {
+          const rsA = a.registeredSlug?.toLowerCase();
+          const rsB = b.registeredSlug?.toLowerCase();
+          const dA = rsA === primarySchoolSlug || rsA === secondSchoolSlug ? 1 : 0;
+          const dB = rsB === primarySchoolSlug || rsB === secondSchoolSlug ? 1 : 0;
+          if (dB !== dA) return dB - dA;
+          const rA = (a.gpa || a.testScore ? 2 : 0) + (a.review ? 2 : 0) + (a.admissionType !== "-" ? 1 : 0);
+          const rB = (b.gpa || b.testScore ? 2 : 0) + (b.review ? 2 : 0) + (b.admissionType !== "-" ? 1 : 0);
+          if (rB !== rA) return rB - rA;
+          return b.year - a.year;
+        });
+      }
+
+      const pageRecords = sorted.slice(offset, offset + limit);
+      const totalFiltered = sorted.length;
+
+      let mapCounts: Array<{ slug: string; enrolled: number; also: number }> | undefined;
+      if (includeMap) {
+        const mc = new Map<string, { enrolled: number; also: number }>();
+        for (const r of sorted) {
+          if (r.registeredSlug) {
+            const k = r.registeredSlug.toLowerCase();
+            if (facetBySlug.has(k)) {
+              const cur = mc.get(k) || { enrolled: 0, also: 0 };
+              cur.enrolled++;
+              mc.set(k, cur);
+            }
+          }
+          for (const a of r.alsoAdmitted) {
+            if (a.slug) {
+              const k = a.slug.toLowerCase();
+              if (facetBySlug.has(k)) {
+                const cur = mc.get(k) || { enrolled: 0, also: 0 };
+                cur.also++;
+                mc.set(k, cur);
+              }
+            }
+          }
+        }
+        mapCounts = Array.from(mc.entries()).map(([slug, v]) => ({
+          slug: facetBySlug.get(slug)?.slug || slug,
+          enrolled: v.enrolled,
+          also: v.also,
+        }));
+      }
+
+      const body: Record<string, unknown> = {
+        success: true,
+        totalFiltered,
+        offset,
+        limit,
+        hasMore: offset + pageRecords.length < totalFiltered,
+        singleSchoolStats,
+        pairChoiceSummary,
+        records: pageRecords,
+      };
+
+      if (mapCounts) {
+        body.mapCounts = mapCounts;
+      }
+
+      if (includeMeta) {
+        body.summary = summary;
+        body.regionCounts = regionCounts;
+        body.schoolFacets = schoolFacets;
+        body.admissionTypeFacets = admissionTypeFacets;
+        body.majorFacets = majorFacets;
+        body.availableYears = availableYears;
+        body.specialTrackCounts = specialTrackCounts;
+      }
+
+      return NextResponse.json(body, { headers: respHeaders });
+    }
 
     const schoolParam = (searchParams.get("school") || "").trim().toLowerCase();
     if (schoolParam) {
-      const matched = records.filter(
-        (r) =>
-          r.registeredSlug?.toLowerCase() === schoolParam ||
-          r.alsoAdmitted.some((a) => a.slug?.toLowerCase() === schoolParam) ||
-          r.waitlistedSchools.some((w) => w.slug?.toLowerCase() === schoolParam) ||
-          r.rejectedSchools.some((j) => j.slug?.toLowerCase() === schoolParam)
-      );
-      const facetMap = new Map(schoolFacets.map((f) => [f.slug.toLowerCase(), f]));
+      const matched = bySchoolSlug.get(schoolParam) || [];
       let enrolled = 0;
       let coAdmitOther = 0;
       const companionMap = new Map<string, number>();
       const typeMap = new Map<string, number>();
+      const yearSet = new Set<number>();
 
       for (const r of matched) {
+        if (r.year) yearSet.add(r.year);
         if (r.admissionType && r.admissionType !== "-") {
           typeMap.set(r.admissionType, (typeMap.get(r.admissionType) || 0) + 1);
         }
@@ -888,7 +1445,7 @@ export async function GET(request: Request) {
         .sort((a, b) => b[1] - a[1])
         .slice(0, 8)
         .map(([slugKey, count]) => {
-          const f = facetMap.get(slugKey);
+          const f = facetBySlug.get(slugKey);
           return f
             ? {
                 slug: f.slug,
@@ -907,10 +1464,48 @@ export async function GET(request: Request) {
         .sort((a, b) => b.count - a.count)
         .slice(0, 20);
 
+      // Optional server-side filtering & pagination for fast SchoolRawDbPanel loading
+      const roleFilter = (searchParams.get("role") || "ALL").toUpperCase();
+      const companionSlug = (searchParams.get("companion") || "").trim().toLowerCase();
+      const yearFilter = searchParams.get("year") || "ALL";
+      const typeFilter = searchParams.get("type") || "ALL";
+      const specsOnly = searchParams.get("specs") === "1";
+      const q = (searchParams.get("q") || "").trim().toLowerCase();
+      const returnAll = searchParams.get("all") === "1";
+      const offset = Math.max(0, parseInt(searchParams.get("offset") || "0", 10) || 0);
+      const limitParam = searchParams.get("limit");
+      const limit = returnAll
+        ? matched.length
+        : Math.min(300, Math.max(1, parseInt(limitParam || "40", 10) || 40));
+
+      const filteredSchool = matched.filter((r) => {
+        const isEnrolledHere = r.registeredSlug?.toLowerCase() === schoolParam;
+        if (roleFilter === "ENROLLED" && !isEnrolledHere) return false;
+        if (roleFilter === "CO_ADMIT" && isEnrolledHere) return false;
+        if (companionSlug) {
+          const hasComp =
+            r.registeredSlug?.toLowerCase() === companionSlug ||
+            r.alsoAdmitted.some((a) => a.slug?.toLowerCase() === companionSlug);
+          if (!hasComp) return false;
+        }
+        if (yearFilter !== "ALL" && String(r.year) !== yearFilter) return false;
+        if (typeFilter !== "ALL" && r.admissionType !== typeFilter) return false;
+        if (specsOnly && !r.gpa && !r.testScore && !r.scholarship) return false;
+        if (q && !getRecordSearchText(r).includes(q)) return false;
+        return true;
+      });
+
+      const pageRecords = filteredSchool.slice(offset, offset + limit);
+
       return NextResponse.json(
         {
           success: true,
           school: schoolParam,
+          totalFiltered: filteredSchool.length,
+          offset,
+          limit,
+          hasMore: offset + pageRecords.length < filteredSchool.length,
+          availableYears: Array.from(yearSet).sort((a, b) => b - a),
           schoolStats: {
             total: matched.length,
             enrolled,
@@ -918,7 +1513,7 @@ export async function GET(request: Request) {
             topCompanions,
           },
           admissionTypeFacets: schoolAdmissionTypes,
-          records: matched,
+          records: pageRecords,
         },
         { headers: CDN_HEADERS }
       );
@@ -927,17 +1522,7 @@ export async function GET(request: Request) {
     return NextResponse.json(
       {
         success: true,
-        summary: {
-          total: records.length,
-          multi2Plus: records.filter((r) => r.offerCount >= 2).length,
-          multi3Plus: records.filter((r) => r.offerCount >= 3).length,
-          multi4Plus: records.filter((r) => r.offerCount >= 4).length,
-          withSpecs: records.filter((r) => Boolean(r.gpa || r.testScore)).length,
-          withReview: records.filter((r) => Boolean(r.review)).length,
-          withScholarship: records.filter((r) => Boolean(r.scholarship)).length,
-          withRejected: records.filter((r) => r.status === "불합격" || r.rejectedSchools.length > 0).length,
-          withWaitlisted: records.filter((r) => r.status === "대기" || r.waitlistedSchools.length > 0).length,
-        },
+        summary,
         regionCounts,
         schoolFacets,
         admissionTypeFacets,

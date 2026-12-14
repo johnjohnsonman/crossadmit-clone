@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Fragment, useEffect, useMemo, useState } from "react";
+import React, { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Database,
@@ -53,9 +53,13 @@ export default function SchoolRawDbPanel({
 }) {
   const { lang } = useApp();
   const [records, setRecords] = useState<LiveWireRecord[]>([]);
+  const [totalFiltered, setTotalFiltered] = useState<number>(0);
+  const [hasMore, setHasMore] = useState<boolean>(false);
+  const [availableYears, setAvailableYears] = useState<number[]>([]);
   const [stats, setStats] = useState<SchoolStatsPayload | null>(null);
   const [typeFacets, setTypeFacets] = useState<Array<{ label: string; count: number }>>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
 
   const [roleFilter, setRoleFilter] = useState<"ALL" | "ENROLLED" | "CO_ADMIT">("ALL");
   const [companionSlug, setCompanionSlug] = useState<string | null>(null);
@@ -63,94 +67,97 @@ export default function SchoolRawDbPanel({
   const [typeFilter, setTypeFilter] = useState<string>("ALL");
   const [specsOnly, setSpecsOnly] = useState<boolean>(false);
   const [query, setQuery] = useState<string>("");
-  const [visibleCount, setVisibleCount] = useState<number>(initialRows);
+  const [debouncedQuery, setDebouncedQuery] = useState<string>("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   useEffect(() => {
-    let active = true;
-    setLoading(true);
+    const t = setTimeout(() => setDebouncedQuery(query), 200);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  useEffect(() => {
     setRoleFilter("ALL");
     setCompanionSlug(null);
     setYearFilter("ALL");
     setTypeFilter("ALL");
     setSpecsOnly(false);
     setQuery("");
-    setVisibleCount(initialRows);
+    setDebouncedQuery("");
     setExpandedId(null);
+    setLoading(true);
+  }, [schoolSlug]);
 
-    fetch(`/api/livewire?school=${encodeURIComponent(schoolSlug)}`)
+  const buildSchoolParams = useCallback(
+    (offset: number, limit: number) => {
+      const p = new URLSearchParams();
+      p.set("school", schoolSlug);
+      p.set("offset", String(offset));
+      p.set("limit", String(limit));
+      if (roleFilter !== "ALL") p.set("role", roleFilter);
+      if (companionSlug) p.set("companion", companionSlug);
+      if (yearFilter !== "ALL") p.set("year", yearFilter);
+      if (typeFilter !== "ALL") p.set("type", typeFilter);
+      if (specsOnly) p.set("specs", "1");
+      if (debouncedQuery.trim()) p.set("q", debouncedQuery.trim());
+      return p;
+    },
+    [schoolSlug, roleFilter, companionSlug, yearFilter, typeFilter, specsOnly, debouncedQuery]
+  );
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const qs = buildSchoolParams(0, Math.max(initialRows, 24));
+    fetch(`/api/livewire?${qs.toString()}`, { signal: controller.signal })
       .then((r) => r.json())
       .then((json) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         if (json.success) {
           const list: LiveWireRecord[] = json.records || [];
           setRecords(list);
+          setTotalFiltered(typeof json.totalFiltered === "number" ? json.totalFiltered : list.length);
+          setHasMore(Boolean(json.hasMore));
+          if (Array.isArray(json.availableYears)) setAvailableYears(json.availableYears);
           setStats(json.schoolStats || null);
           setTypeFacets(json.admissionTypeFacets || []);
-          if (onCountLoaded) onCountLoaded(list.length);
+          if (onCountLoaded) {
+            onCountLoaded(json.schoolStats?.total ?? json.totalFiltered ?? list.length);
+          }
         }
       })
+      .catch((err) => {
+        if (err?.name !== "AbortError") console.error("[SchoolRawDbPanel] query failed:", err);
+      })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
 
-    return () => {
-      active = false;
-    };
+    return () => controller.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [schoolSlug, initialRows]);
+  }, [buildSchoolParams, initialRows]);
 
-  const availableYears = useMemo(() => {
-    const set = new Set<number>();
-    for (const r of records) {
-      if (r.year) set.add(r.year);
+  const handleLoadMore = async (step = 80) => {
+    if (loadingMore || !hasMore) return;
+    setLoadingMore(true);
+    try {
+      const qs = buildSchoolParams(records.length, step);
+      const res = await fetch(`/api/livewire?${qs.toString()}`);
+      const json = await res.json();
+      if (json.success && Array.isArray(json.records)) {
+        setRecords((prev) => {
+          const seen = new Set(prev.map((r) => r.id));
+          return [...prev, ...json.records.filter((r: LiveWireRecord) => !seen.has(r.id))];
+        });
+        setHasMore(Boolean(json.hasMore));
+      }
+    } finally {
+      setLoadingMore(false);
     }
-    return Array.from(set).sort((a, b) => b - a);
-  }, [records]);
+  };
 
   const activeCompanion = useMemo(
     () => stats?.topCompanions.find((c) => c.slug === companionSlug) || null,
     [stats, companionSlug]
   );
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return records.filter((r) => {
-      const isEnrolledHere = r.registeredSlug?.toLowerCase() === schoolSlug.toLowerCase();
-      if (roleFilter === "ENROLLED" && !isEnrolledHere) return false;
-      if (roleFilter === "CO_ADMIT" && isEnrolledHere) return false;
-
-      if (companionSlug) {
-        const hasComp =
-          r.registeredSlug?.toLowerCase() === companionSlug.toLowerCase() ||
-          r.alsoAdmitted.some((a) => a.slug?.toLowerCase() === companionSlug.toLowerCase());
-        if (!hasComp) return false;
-      }
-
-      if (yearFilter !== "ALL" && String(r.year) !== yearFilter) return false;
-      if (typeFilter !== "ALL" && r.admissionType !== typeFilter) return false;
-      if (specsOnly && !r.gpa && !r.testScore && !r.scholarship) return false;
-
-      if (q) {
-        const hay = [
-          r.registeredUniversity,
-          r.registeredShort,
-          r.major,
-          r.admissionType,
-          r.gpa || "",
-          r.testScore || "",
-          r.scholarship || "",
-          r.review || "",
-          ...r.alsoAdmitted.map((a) => `${a.name} ${a.shortName}`),
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-
-      return true;
-    });
-  }, [records, schoolSlug, roleFilter, companionSlug, yearFilter, typeFilter, specsOnly, query]);
 
   const rawPageHref = companionSlug
     ? `/raw?left=${encodeURIComponent(schoolSlug)}&right=${encodeURIComponent(companionSlug)}`
@@ -162,8 +169,8 @@ export default function SchoolRawDbPanel({
       )}`
     : `/crossadmit/register?left=${encodeURIComponent(schoolSlug)}`;
 
-  const visibleRows = filtered.slice(0, visibleCount);
-  const remaining = Math.max(0, filtered.length - visibleRows.length);
+  const visibleRows = records;
+  const remaining = Math.max(0, totalFiltered - visibleRows.length);
 
   return (
     <section id="school-raw-db" className="nb-box bg-white overflow-hidden">
@@ -178,7 +185,7 @@ export default function SchoolRawDbPanel({
             {schoolName} 포함 실제 합격 · 복수합격 로우 데이터
           </h2>
           <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-0.5 text-xs font-black tabular text-[#FDE047]">
-            {loading ? "로딩중..." : `${filtered.length.toLocaleString()}건`}
+            {loading ? "로딩중..." : `${totalFiltered.toLocaleString()}건`}
           </span>
         </div>
 
@@ -208,7 +215,6 @@ export default function SchoolRawDbPanel({
               type="button"
               onClick={() => {
                 setRoleFilter("ALL");
-                setVisibleCount(initialRows);
               }}
               className={`rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition ${
                 roleFilter === "ALL"
@@ -216,13 +222,12 @@ export default function SchoolRawDbPanel({
                   : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
               }`}
             >
-              전체 포함 ({(stats?.total ?? records.length).toLocaleString()})
+              전체 포함 ({(stats?.total ?? totalFiltered).toLocaleString()})
             </button>
             <button
               type="button"
               onClick={() => {
                 setRoleFilter("ENROLLED");
-                setVisibleCount(initialRows);
               }}
               className={`rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition ${
                 roleFilter === "ENROLLED"
@@ -237,7 +242,6 @@ export default function SchoolRawDbPanel({
               type="button"
               onClick={() => {
                 setRoleFilter("CO_ADMIT");
-                setVisibleCount(initialRows);
               }}
               className={`rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition ${
                 roleFilter === "CO_ADMIT"
@@ -255,7 +259,6 @@ export default function SchoolRawDbPanel({
               value={yearFilter}
               onChange={(e) => {
                 setYearFilter(e.target.value);
-                setVisibleCount(initialRows);
               }}
               className="rounded-lg border border-stone-300 bg-white px-2 py-1 text-xs font-bold"
             >
@@ -271,7 +274,6 @@ export default function SchoolRawDbPanel({
               value={typeFilter}
               onChange={(e) => {
                 setTypeFilter(e.target.value);
-                setVisibleCount(initialRows);
               }}
               className="rounded-lg border border-stone-300 bg-white px-2 py-1 text-xs font-bold max-w-[145px]"
             >
@@ -287,7 +289,6 @@ export default function SchoolRawDbPanel({
               type="button"
               onClick={() => {
                 setSpecsOnly((v) => !v);
-                setVisibleCount(initialRows);
               }}
               className={`rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer ${
                 specsOnly
@@ -305,7 +306,6 @@ export default function SchoolRawDbPanel({
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
-                  setVisibleCount(initialRows);
                 }}
                 placeholder="학과·내신·수능·후기 검색..."
                 className="rounded-lg border border-stone-300 bg-white pl-8 pr-2.5 py-1 text-xs font-bold w-48 focus:outline-none focus:border-[#18181B]"
@@ -327,7 +327,6 @@ export default function SchoolRawDbPanel({
                     type="button"
                     onClick={() => {
                       setCompanionSlug(active ? null : comp.slug);
-                      setVisibleCount(initialRows);
                     }}
                     className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-bold cursor-pointer transition ${
                       active
@@ -372,13 +371,18 @@ export default function SchoolRawDbPanel({
 
       {/* Table Content */}
       {loading ? (
-        <div className="p-10 text-center text-xs sm:text-sm font-bold text-stone-500">
-          {schoolName} 합격·복수합격 로우 데이터를 불러오는 중입니다...
+        <div className="p-4 sm:p-6 space-y-2">
+          <div className="text-center text-xs font-bold text-stone-500 pb-1">
+            {schoolName} 합격·복수합격 로우 데이터를 불러오는 중입니다...
+          </div>
+          {Array.from({ length: 5 }).map((_, i) => (
+            <div key={i} className="h-11 rounded-lg bg-stone-100 animate-pulse" />
+          ))}
         </div>
-      ) : filtered.length === 0 ? (
+      ) : totalFiltered === 0 ? (
         <div className="p-10 text-center space-y-3">
           <div className="text-sm font-black text-stone-700">
-            {records.length === 0
+            {(stats?.total ?? 0) === 0
               ? `아직 ${schoolName}의 개별 합격 기록이 없습니다. 첫 번째 기록을 남겨보세요!`
               : "선택한 필터 조건에 맞는 기록이 없습니다."}
           </div>
@@ -748,17 +752,22 @@ export default function SchoolRawDbPanel({
               {remaining > 0 ? (
                 <button
                   type="button"
-                  onClick={() => setVisibleCount(filtered.length)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-[#18181B] text-[#FDE047] px-3.5 py-1.5 text-xs font-black cursor-pointer"
+                  disabled={loadingMore}
+                  onClick={() => void handleLoadMore(Math.min(remaining, 80))}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-[#18181B] text-[#FDE047] disabled:opacity-50 px-3.5 py-1.5 text-xs font-black cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>
-                    전체 {filtered.length.toLocaleString()}건 여기서 다 펼치기 (+{remaining.toLocaleString()}건)
+                    {loadingMore
+                      ? "불러오는 중..."
+                      : remaining <= 80
+                      ? `남은 ${remaining.toLocaleString()}건 전부 펼치기`
+                      : `80건 더 불러오기 (남은 ${remaining.toLocaleString()}건)`}
                   </span>
                 </button>
               ) : (
                 <span className="font-bold text-stone-500">
-                  {schoolName} 조건 일치 {filtered.length.toLocaleString()}건 모두 표시 중
+                  {schoolName} 조건 일치 {totalFiltered.toLocaleString()}건 모두 표시 중
                 </span>
               )}
               <Link
