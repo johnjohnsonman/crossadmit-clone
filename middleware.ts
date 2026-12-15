@@ -228,6 +228,7 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
   const isHighScrapeCountry = HIGH_SCRAPE_COUNTRIES.has(country);
   const isNextPrefetch =
     req.headers.get("next-router-prefetch") === "1" ||
+    Boolean(req.headers.get("next-router-segment-prefetch")) ||
     req.headers.get("purpose") === "prefetch";
 
   // ── A. API ROUTES ────────────────────────────────────────────────────────────
@@ -345,14 +346,14 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
     return forbiddenHtml();
   }
 
-  // 4. Sliding-window rate limit (skip Next.js hover prefetches so real humans never hit 429)
+  // 4. Sliding-window rate limit (skip Next.js hover/segment prefetches so real humans NEVER hit 429 on <Link> clicks)
   if (!isNextPrefetch) {
     if (isProtectedHtml) {
-      const dbLimit = isHighScrapeCountry ? 6 : 25;
+      const dbLimit = isHighScrapeCountry ? 12 : 90;
       const dbCheck = checkRateLimit(`h:${ip}`, dbLimit, 60 * 1000);
       if (!dbCheck.ok) return rateLimitedHtml(dbCheck.retryAfter);
     } else {
-      const pageLimit = isHighScrapeCountry ? 12 : 45;
+      const pageLimit = isHighScrapeCountry ? 25 : 180;
       const pageCheck = checkRateLimit(`p:${ip}`, pageLimit, 60 * 1000);
       if (!pageCheck.ok) return rateLimitedHtml(pageCheck.retryAfter);
     }

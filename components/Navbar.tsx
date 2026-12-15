@@ -31,42 +31,49 @@ export default function Navbar() {
     {
       href: "/vs",
       label: t.nav.home,
+      compactLabel: lang === "ko" ? "VS 비교" : lang === "zh" ? "高校对比" : lang === "ja" ? "大学比較" : "VS",
       icon: BarChart3,
       match: (p: string) => p === "/vs" || p.startsWith("/vs/") || p.startsWith("/crossadmit"),
     },
     {
       href: "/raw",
       label: t.nav.raw,
+      compactLabel: lang === "ko" ? "로우 DB" : lang === "zh" ? "原始库" : lang === "ja" ? "生データ" : "Raw DB",
       icon: Database,
       match: (p: string) => p.startsWith("/raw") || p.startsWith("/admissions"),
     },
     {
       href: "/match",
       label: t.nav.match || "스펙 매칭",
+      compactLabel: lang === "ko" ? "스펙 매칭" : lang === "zh" ? "背景匹配" : lang === "ja" ? "マッチ" : "Match",
       icon: Target,
       match: (p: string) => p.startsWith("/match"),
     },
     {
       href: "/rankings",
       label: t.nav.rankings,
+      compactLabel: lang === "ko" ? "랭킹" : lang === "zh" ? "榜单" : lang === "ja" ? "順位" : "Rankings",
       icon: Award,
       match: (p: string) => p.startsWith("/rankings") || p.startsWith("/tier"),
     },
     {
       href: "/map",
       label: t.nav.map,
+      compactLabel: lang === "ko" ? "지도" : lang === "zh" ? "地图" : lang === "ja" ? "地図" : "Map",
       icon: Map,
       match: (p: string) => p.startsWith("/map"),
     },
     {
       href: "/youtube",
       label: pickLang(lang, SITE_COPY.navYoutube),
+      compactLabel: lang === "ko" ? "유튜브" : "YouTube",
       icon: PlaySquare,
       match: (p: string) => p.startsWith("/videos") || p.startsWith("/youtube"),
     },
     {
       href: "/lounge",
       label: t.nav.lounge,
+      compactLabel: lang === "ko" ? "라운지" : lang === "zh" ? "社区" : lang === "ja" ? "掲示板" : "Lounges",
       icon: Building2,
       match: (p: string) =>
         p.startsWith("/lounge") ||
@@ -86,6 +93,14 @@ export default function Navbar() {
           : lang === "vi"
           ? "Cẩm nang"
           : "Guides",
+      compactLabel:
+        lang === "ko"
+          ? "자료실"
+          : lang === "zh"
+          ? "指南"
+          : lang === "ja"
+          ? "ガイド"
+          : "Guides",
       icon: BookOpen,
       match: (p: string) => p.startsWith("/guides"),
     },
@@ -95,7 +110,7 @@ export default function Navbar() {
     <div className="sticky top-0 z-50">
       {/* Streamlined Production Header */}
       <header className="bg-white/95 backdrop-blur border-b-2 border-[#18181B]">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+        <div className="max-w-[1540px] mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
           {/* Brand Logo + Compact Live Visitor Counter */}
           <div className="flex items-center gap-2 shrink-0">
             <Link href="/" className="flex items-center gap-2 shrink-0 group">
@@ -106,8 +121,8 @@ export default function Navbar() {
             <VisitorCounterPill />
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
+          {/* Desktop Navigation (compact labels on xl 1280-1535px, full labels + icons on 2xl 1536px+ — NEVER overlaps Submit!) */}
+          <nav className="hidden xl:flex flex-1 items-center justify-center gap-0.5 2xl:gap-1 min-w-0 overflow-hidden px-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = item.match(pathname || "/");
@@ -115,20 +130,21 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-lg px-2 py-1.5 text-xs xl:text-[13px] font-bold flex items-center gap-1 whitespace-nowrap transition ${
+                  className={`rounded-lg px-2 2xl:px-2.5 py-1.5 text-xs 2xl:text-[13px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 transition ${
                     active
                       ? "bg-[#18181B] text-[#FDE047] font-black"
                       : "text-stone-700 hover:bg-stone-100 hover:text-[#111111]"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span>{item.label}</span>
+                  <Icon className="w-3.5 h-3.5 shrink-0 hidden 2xl:block" />
+                  <span className="2xl:hidden">{item.compactLabel}</span>
+                  <span className="hidden 2xl:inline">{item.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right Controls: Primary CTA + Scalable Language Dropdown + Mobile Menu */}
+          {/* Right Controls: Primary CTA + Scalable Language Dropdown + Mobile/Tablet Menu */}
           <div className="flex items-center gap-2 shrink-0">
             {verifiedUniversity && (
               <Link
@@ -154,7 +170,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileOpen((o) => !o)}
-              className="lg:hidden nb-btn bg-white p-1.5 cursor-pointer"
+              className="xl:hidden nb-btn bg-white p-1.5 cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -162,10 +178,10 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Always-Visible Mobile 1-Tap Quick Nav Bar (< 1024px, Zero Horizontal Scroll) */}
+        {/* Always-Visible Mobile/Tablet 1-Tap Quick Nav Bar (< 1280px, Zero Horizontal Scroll) */}
         <nav
           aria-label="Mobile quick navigation"
-          className="lg:hidden border-t border-stone-200 bg-[#FAFAF9] px-2 py-1.5"
+          className="xl:hidden border-t border-stone-200 bg-[#FAFAF9] px-2 py-1.5"
         >
           <div className="grid grid-cols-5 gap-1">
             {[
@@ -219,9 +235,9 @@ export default function Navbar() {
           </div>
         </nav>
 
-        {/* Mobile Dropdown */}
+        {/* Mobile/Tablet Dropdown */}
         {mobileOpen && (
-          <div className="lg:hidden border-t-[3px] border-[#111111] bg-[#FFFBEB] px-4 py-3 space-y-2.5">
+          <div className="xl:hidden border-t-[3px] border-[#111111] bg-[#FFFBEB] px-4 py-3 space-y-2.5">
             <div className="grid grid-cols-2 gap-2">
               {navItems.map((item) => {
                 const Icon = item.icon;

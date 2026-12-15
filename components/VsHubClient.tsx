@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   ArrowUp,
@@ -31,6 +32,7 @@ export default function VsHubClient({
 }: {
   initialSnapshot: VsHubSsrSnapshot;
 }) {
+  const router = useRouter();
   const { lang, verifiedOnly, toggleVerifiedOnly, t } = useApp();
   const isKo = lang === "ko";
 
@@ -617,7 +619,8 @@ export default function VsHubClient({
               return (
                 <article
                   key={c.id}
-                  className="bg-white border-2 border-stone-200 hover:border-[#18181B] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:shadow-[0_5px_0_#18181B] hover:-translate-y-0.5 transition"
+                  onClick={() => router.push(targetHref)}
+                  className="bg-white border-2 border-stone-200 hover:border-[#18181B] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:shadow-[0_5px_0_#18181B] hover:-translate-y-0.5 transition cursor-pointer"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2 text-[11px]">
@@ -641,7 +644,12 @@ export default function VsHubClient({
                       </span>
                     </div>
 
-                    <Link href={targetHref} className="flex items-center gap-3 group">
+                    <Link
+                      href={targetHref}
+                      prefetch={false}
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center gap-3 group"
+                    >
                       <UniversityEmblem
                         shortName={formatShortLabel(c.short1, lang)}
                         color={u1?.color || "#1D4ED8"}
@@ -697,8 +705,11 @@ export default function VsHubClient({
                       {c.slug1 && c.slug2 ? (
                         <button
                           type="button"
-                          onClick={() => handleLoadIntoComparator(c.slug1, c.slug2)}
-                          className="font-bold text-stone-500 hover:text-[#111111] inline-flex items-center gap-1 cursor-pointer transition"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleLoadIntoComparator(c.slug1, c.slug2);
+                          }}
+                          className="font-bold text-stone-500 hover:text-[#111111] inline-flex items-center gap-1 cursor-pointer transition px-1.5 py-1 -ml-1.5 rounded-md hover:bg-stone-100"
                         >
                           <ArrowUp className="w-3.5 h-3.5" />
                           <span>{isKo ? "위에서 바로 비교" : "Compare above"}</span>
@@ -708,7 +719,9 @@ export default function VsHubClient({
                       )}
                       <Link
                         href={targetHref}
-                        className="font-black text-[#111111] hover:underline inline-flex items-center gap-1"
+                        prefetch={false}
+                        onClick={(e) => e.stopPropagation()}
+                        className="font-black text-[#111111] hover:bg-[#FEF9C3] border border-transparent hover:border-[#18181B] rounded-lg px-2.5 py-1 inline-flex items-center gap-1 transition"
                       >
                         <span>{isKo ? "상세 통계" : "Full stats"}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
