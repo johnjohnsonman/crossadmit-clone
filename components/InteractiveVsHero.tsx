@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeftRight,
@@ -48,6 +48,7 @@ interface RawPairRow {
     displayName: string;
     shortName: string;
     slug?: string;
+    major?: string;
     region?: WorldRegion;
     logoUrl?: string;
   }>;
@@ -332,31 +333,115 @@ export default function InteractiveVsHero({
   externalPair?: { left: string; right: string; nonce: number } | null;
   selectedRegion?: HomeRegion;
 }) {
-  const { lang, verifiedOnly, t } = useApp();
-  const [leftSlug, setLeftSlug] = useState<string>("snu");
-  const [rightSlug, setRightSlug] = useState<string>("yonsei");
+  const { lang, langChangeNonce, verifiedOnly, t } = useApp();
+  const validSlugs = useMemo(() => new Set(universities.map((u) => u.slug)), [universities]);
+  const [leftSlug, setLeftSlug] = useState<string>(() => getRegionDefaultPair(selectedRegion, lang)[0]);
+  const [rightSlug, setRightSlug] = useState<string>(() => getRegionDefaultPair(selectedRegion, lang)[1]);
+  const [pairInitialized, setPairInitialized] = useState<boolean>(false);
+  const prevLangNonceRef = useRef<number>(langChangeNonce);
+  const prevRegionRef = useRef<HomeRegion | undefined>(selectedRegion);
+
   const [stats, setStats] = useState<VsStatsResult>({
-    leftPct: 86.0,
-    rightPct: 14.0,
-    choseLeft: 43,
-    choseRight: 7,
-    totalAdmitted: 50,
-    ciMargin: "±9.6%",
+    leftPct: 50.0,
+    rightPct: 50.0,
+    choseLeft: 0,
+    choseRight: 0,
+    totalAdmitted: 0,
+    ciMargin: "±5.0%",
     dataSource: "curated",
-    matchedComparisonId: "snu-vs-yonsei",
+    matchedComparisonId: null,
   });
   const [pairRows, setPairRows] = useState<RawPairRow[]>([]);
   const [totalPairCount, setTotalPairCount] = useState<number>(0);
   const [rawPageHref, setRawPageHref] = useState<string | null>(null);
   const [previewFilter, setPreviewFilter] = useState<"ALL" | "LEFT" | "RIGHT">("ALL");
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
 
+  // Restore exact pair from URL (?left=...&right=...) or sessionStorage on mount / browser Back!
   useEffect(() => {
+    if (typeof window === "undefined") {
+      setPairInitialized(true);
+      return;
+    }
+    let restoredLeft: string | null = null;
+    let restoredRight: string | null = null;
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const qLeft = sp.get("left")?.trim();
+      const qRight = sp.get("right")?.trim();
+      if (qLeft && qRight && qLeft !== qRight && validSlugs.has(qLeft) && validSlugs.has(qRight)) {
+        restoredLeft = qLeft;
+        restoredRight = qRight;
+      } else {
+        const key = `crossadmit_vs_pair:${window.location.pathname}`;
+        const raw = window.sessionStorage.getItem(key);
+        if (raw) {
+          const parsed = JSON.parse(raw) as { left?: string; right?: string };
+          if (
+            parsed.left &&
+            parsed.right &&
+            parsed.left !== parsed.right &&
+            validSlugs.has(parsed.left) &&
+            validSlugs.has(parsed.right)
+          ) {
+            restoredLeft = parsed.left;
+            restoredRight = parsed.right;
+          }
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    if (restoredLeft && restoredRight) {
+      setLeftSlug(restoredLeft);
+      setRightSlug(restoredRight);
+    } else {
+      const [dLeft, dRight] = getRegionDefaultPair(selectedRegion, lang);
+      setLeftSlug(dLeft);
+      setRightSlug(dRight);
+    }
+    prevLangNonceRef.current = langChangeNonce;
+    prevRegionRef.current = selectedRegion;
+    setPairInitialized(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Only reset to region/language default when user ACTIVELY switches region or language after mount
+  // (Uses langChangeNonce so initial localStorage hydration on Back navigation NEVER overwrites the restored pair!)
+  useEffect(() => {
+    if (!pairInitialized) return;
+    if (prevLangNonceRef.current === langChangeNonce && prevRegionRef.current === selectedRegion) return;
+    prevLangNonceRef.current = langChangeNonce;
+    prevRegionRef.current = selectedRegion;
     const [dLeft, dRight] = getRegionDefaultPair(selectedRegion, lang);
     setLeftSlug(dLeft);
     setRightSlug(dRight);
-  }, [lang, selectedRegion]);
+  }, [lang, langChangeNonce, selectedRegion, pairInitialized]);
+
+  // Persist current VS pair into sessionStorage + URL (?left=...&right=... on /vs) so Back from Full Breakdown restores it!
+  useEffect(() => {
+    if (!pairInitialized || typeof window === "undefined") return;
+    if (!leftSlug || !rightSlug || leftSlug === rightSlug) return;
+    try {
+      const path = window.location.pathname;
+      window.sessionStorage.setItem(
+        `crossadmit_vs_pair:${path}`,
+        JSON.stringify({ left: leftSlug, right: rightSlug })
+      );
+      if (path === "/vs") {
+        const url = new URL(window.location.href);
+        if (url.searchParams.get("left") !== leftSlug || url.searchParams.get("right") !== rightSlug) {
+          url.searchParams.set("left", leftSlug);
+          url.searchParams.set("right", rightSlug);
+          window.history.replaceState(window.history.state, "", url.pathname + url.search);
+        }
+      }
+    } catch {
+      // ignore history/storage errors
+    }
+  }, [leftSlug, rightSlug, pairInitialized]);
 
   useEffect(() => {
     if (externalPair && externalPair.left && externalPair.right && externalPair.left !== externalPair.right) {
@@ -366,9 +451,18 @@ export default function InteractiveVsHero({
   }, [externalPair]);
 
   useEffect(() => {
-    if (!leftSlug || !rightSlug || leftSlug === rightSlug) return;
-    let active = true;
-    // Instant 0ms stat hydration from SSR comparisons (never flash SNU 86% on Tokyo vs Kyoto or Harvard vs Stanford!)
+    if (!pairInitialized || !leftSlug || !rightSlug || leftSlug === rightSlug) return;
+    const controller = new AbortController();
+
+    // Immediately clear stale rows from the previous pair so mismatched rows NEVER show under a new VS title!
+    setPairRows([]);
+    setTotalPairCount(0);
+    setRawPageHref(null);
+    setPreviewFilter("ALL");
+    setExpandedId(null);
+    setLoading(true);
+
+    // Instant 0ms stat hydration from SSR comparisons when an exact match exists
     if (!verifiedOnly && initialComparisons && initialComparisons.length > 0) {
       const matched = initialComparisons.find(
         (c) =>
@@ -393,17 +487,16 @@ export default function InteractiveVsHero({
         });
       }
     }
-    setLoading(true);
-    setPreviewFilter("ALL");
-    setExpandedId(null);
+
     fetch(
       `/api/vs?left=${encodeURIComponent(leftSlug)}&right=${encodeURIComponent(rightSlug)}&verified=${
         verifiedOnly ? "true" : "false"
-      }`
+      }`,
+      { signal: controller.signal }
     )
       .then((r) => r.json())
       .then((json) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         if (json.success) {
           if (json.stats) setStats(json.stats);
           const rows: RawPairRow[] = Array.isArray(json.pairSubmissions) ? json.pairSubmissions : [];
@@ -412,14 +505,18 @@ export default function InteractiveVsHero({
           setRawPageHref(json.rawPageHref || null);
         }
       })
-      .catch(() => {})
+      .catch((err) => {
+        if (err?.name !== "AbortError") {
+          console.error("[InteractiveVsHero] /api/vs fetch failed:", err);
+        }
+      })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
     return () => {
-      active = false;
+      controller.abort();
     };
-  }, [leftSlug, rightSlug, verifiedOnly, initialComparisons]);
+  }, [leftSlug, rightSlug, verifiedOnly, initialComparisons, pairInitialized]);
 
   const leftUni = universities.find((u) => u.slug === leftSlug) || universities[0];
   const rightUni = universities.find((u) => u.slug === rightSlug) || universities[1];
@@ -814,7 +911,10 @@ export default function InteractiveVsHero({
                     row.admittedDetails && row.admittedDetails.length > 0
                       ? row.admittedDetails
                           .filter((d) => d.slug !== row.registeredSlug && d.displayName !== row.registeredUniversity)
-                          .map((d) => formatUniversityName(d.name, lang, d.region) || d.shortName)
+                          .map((d) => {
+                            const label = formatUniversityName(d.name, lang, d.region) || d.shortName;
+                            return d.major ? `${label} · ${d.major}` : label;
+                          })
                       : (row.admittedUniversities || []).filter((u) => u !== row.registeredUniversity);
                   const specParts = [row.specs?.gpa, row.specs?.testScore, row.specs?.scholarship].filter(Boolean);
                   const fullReview = row.review || row.quote || "";
@@ -952,7 +1052,10 @@ export default function InteractiveVsHero({
                       row.admittedDetails && row.admittedDetails.length > 0
                         ? row.admittedDetails
                             .filter((d) => d.slug !== row.registeredSlug && d.displayName !== row.registeredUniversity)
-                            .map((d) => formatUniversityName(d.name, lang, d.region) || d.shortName)
+                            .map((d) => {
+                              const label = formatUniversityName(d.name, lang, d.region) || d.shortName;
+                              return d.major ? `${label} · ${d.major}` : label;
+                            })
                         : (row.admittedUniversities || []).filter((u) => u !== row.registeredUniversity);
                     const specParts = [
                       row.specs?.gpa,

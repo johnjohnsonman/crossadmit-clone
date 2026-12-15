@@ -116,25 +116,44 @@ function rateLimitedHtml(retryAfter: number) {
   });
 }
 
-// Lightweight Edge batch buffer: counts blocked scraper hits + SEO/AI crawler hits
-// while still returning 403 immediately so Vercel SSR bandwidth & DB remain 100% protected.
+// Lightweight Edge batch buffer (Middle Ground A):
+// Counts unique bot IPs ONCE per KST day (never 1:1 on 100k-page crawls!) while still
+// blocking scrapers with 403 immediately so Vercel SSR bandwidth & DB remain 100% protected.
 let pendingBotHits = 0;
 let pendingBotByCountry: Record<string, number> = {};
 let lastBotFlushTs = 0;
+let botDedupDateKst = "";
+const seenBotIpsToday = new Set<string>();
+
+function getKstDateKey(): string {
+  const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10);
+}
 
 function recordEdgeHit(
   req: NextRequest,
   event: NextFetchEvent,
+  ip: string,
   country: string,
   kind: "blocked_bot" | "seo_bot"
 ) {
+  const todayKst = getKstDateKey();
+  if (botDedupDateKst !== todayKst) {
+    botDedupDateKst = todayKst;
+    seenBotIpsToday.clear();
+  }
+  const ipKey = ip && ip !== "unknown" ? ip : `${country}:${kind}`;
+  if (seenBotIpsToday.has(ipKey)) return;
+  if (seenBotIpsToday.size > 25_000) return;
+  seenBotIpsToday.add(ipKey);
+
   const cc = country || "UNKNOWN";
   pendingBotHits += 1;
   pendingBotByCountry[cc] = (pendingBotByCountry[cc] || 0) + 1;
 
   const now = Date.now();
-  // Flush in crisp batches (every 10 hits or every 6 seconds) with 0ms user latency via waitUntil
-  if (pendingBotHits < 10 && now - lastBotFlushTs < 6_000) return;
+  // Flush in crisp batches (every 5 unique bot IPs or every 10 seconds) with 0ms user latency via waitUntil
+  if (pendingBotHits < 5 && now - lastBotFlushTs < 10_000) return;
 
   const batchCount = pendingBotHits;
   const byCountry = pendingBotByCountry;
@@ -222,7 +241,7 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
       !isVerifiedSeoAiBot &&
       (!ua || BLOCKED_SCRAPER_UA.test(ua) || (isHighScrapeCountry && isSpoofedDesktopChrome(req, ua)))
     ) {
-      recordEdgeHit(req, event, country, "blocked_bot");
+      recordEdgeHit(req, event, ip, country, "blocked_bot");
       return NextResponse.json(
         {
           success: false,
@@ -303,26 +322,26 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
 
   // ── B. ALL HTML PAGES (Global Shield + Protected DB Routes) ──────────────────
   if (isVerifiedSeoAiBot) {
-    recordEdgeHit(req, event, country, "seo_bot");
+    recordEdgeHit(req, event, ip, country, "seo_bot");
     return NextResponse.next();
   }
 
-  // 1. Block known bulk scrapers / Chinese bot crawlers / empty UAs site-wide (still count hits safely!)
+  // 1. Block known bulk scrapers / Chinese bot crawlers / empty UAs site-wide (still count unique bot IP once/day!)
   if (!ua || BLOCKED_SCRAPER_UA.test(ua)) {
-    recordEdgeHit(req, event, country, "blocked_bot");
+    recordEdgeHit(req, event, ip, country, "blocked_bot");
     return forbiddenHtml();
   }
 
   // 2. Block spoofed desktop Chrome scrapers on protected DB pages or from high-scrape hubs (CN/SG/HK)
   if ((isProtectedHtml || isHighScrapeCountry) && isSpoofedDesktopChrome(req, ua)) {
-    recordEdgeHit(req, event, country, "blocked_bot");
+    recordEdgeHit(req, event, ip, country, "blocked_bot");
     return forbiddenHtml();
   }
 
   // 3. Block confirmed Chinese scraping datacenter hubs on /raw and /admissions/*
   const isWeihaiScraper = country === "CN" && (city.includes("weihai") || city.includes("harbin"));
   if (isWeihaiScraper && (pathname === "/raw" || pathname.startsWith("/admissions/"))) {
-    recordEdgeHit(req, event, country, "blocked_bot");
+    recordEdgeHit(req, event, ip, country, "blocked_bot");
     return forbiddenHtml();
   }
 

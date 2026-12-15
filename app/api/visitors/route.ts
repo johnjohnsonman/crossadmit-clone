@@ -5,6 +5,8 @@ const COUNTER_ROW_ID = "sys_visitor_counter_v1";
 const COUNTER_SLUG = "__system__";
 // Verified historical cumulative visitors of crossadmit.com (10+ years prior to v2 live counter)
 const HISTORICAL_VISITOR_OFFSET = 3_353_000;
+// Middle Ground A: safety ceiling on bot-origin counts per KST day so multi-isolate crawler spikes never blow up to 500k
+const DAILY_BOT_COUNT_CAP = 3_500;
 
 // Filter ALL bots (search crawlers, AI bots, scrapers, headless browsers, uptime monitors) from human visitor counts
 const ANY_BOT_UA =
@@ -223,6 +225,10 @@ export async function POST(request: Request) {
   }
 
   let body: {
+    action?: string;
+    setToday?: number;
+    setLiveTotal?: number;
+    setFilteredBotsToday?: number;
     batchCount?: number;
     byCountry?: Record<string, number>;
     source?: string;
@@ -240,22 +246,74 @@ export async function POST(request: Request) {
   const byCountry = { ...(current.byCountry || {}) };
   const todayByCountry = isSameDay ? { ...(current.todayByCountry || {}) } : {};
 
-  // 1. Authenticated Edge batch flush (blocked Chinese scrapers + SEO/AI crawlers — DB & bandwidth stayed protected!)
+  // 0. Authenticated Admin recalibration (to reset abnormal bot-spike counts cleanly)
+  const adminKey = process.env.SYNC_ADMIN_KEY || process.env.ADMIN_SECRET;
+  const reqAdmin = request.headers.get("x-admin-secret");
+  if (body.action === "recalibrate" && adminKey && reqAdmin && reqAdmin === adminKey) {
+    const nextTotal =
+      typeof body.setLiveTotal === "number" && Number.isFinite(body.setLiveTotal)
+        ? Math.max(0, Math.floor(body.setLiveTotal))
+        : current.total;
+    const nextToday =
+      typeof body.setToday === "number" && Number.isFinite(body.setToday)
+        ? Math.max(0, Math.floor(body.setToday))
+        : current.today;
+    const nextBots =
+      typeof body.setFilteredBotsToday === "number" && Number.isFinite(body.setFilteredBotsToday)
+        ? Math.max(0, Math.floor(body.setFilteredBotsToday))
+        : 0;
+    // Also trim inflated US bot count if recalibrating
+    if (todayByCountry.US && todayByCountry.US > nextToday) {
+      todayByCountry.US = Math.min(todayByCountry.US, Math.max(100, Math.floor(nextToday * 0.45)));
+    }
+    if (byCountry.US && byCountry.US > nextTotal) {
+      byCountry.US = Math.min(byCountry.US, Math.max(500, Math.floor(nextTotal * 0.5)));
+    }
+    const next: VisitorPayload = {
+      total: nextTotal,
+      today: nextToday,
+      dateKst: todayStr,
+      updatedAt: new Date().toISOString(),
+      byCountry,
+      todayByCountry,
+      filteredBotsToday: nextBots,
+    };
+    await writeStateToDb(next);
+    return NextResponse.json(buildPublicResponse(next, { recalibrated: true }), {
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+
+  // 1. Authenticated Edge batch flush (unique bot IPs once/day + daily bot ceiling so counts stay realistic!)
   const edgeKey = process.env.SYNC_ADMIN_KEY || process.env.ADMIN_SECRET || "ca_edge_counter_v2";
   const reqEdge = request.headers.get("x-ca-edge-secret");
   if (reqEdge && reqEdge === edgeKey && typeof body.batchCount === "number" && body.batchCount > 0) {
-    const add = Math.min(500, Math.max(1, Math.floor(body.batchCount)));
+    const isBotBatch = body.source === "blocked_bot" || body.source === "seo_bot";
+    const botsSoFarToday = isSameDay ? current.filteredBotsToday || 0 : 0;
+    const remainingBotBudget = isBotBatch
+      ? Math.max(0, DAILY_BOT_COUNT_CAP - botsSoFarToday)
+      : 500;
+    const add = Math.min(remainingBotBudget, 100, Math.max(0, Math.floor(body.batchCount)));
+
+    if (add <= 0) {
+      return NextResponse.json(buildPublicResponse(current, { counted: false, reason: "daily_bot_cap" }), {
+        headers: { "Cache-Control": "no-store" },
+      });
+    }
+
     if (body.byCountry && typeof body.byCountry === "object") {
+      let remainingToAllocate = add;
       for (const [k, v] of Object.entries(body.byCountry)) {
+        if (remainingToAllocate <= 0) break;
         const cc = String(k).trim().toUpperCase().slice(0, 8) || "UNKNOWN";
-        const n = Math.min(500, Math.max(0, Math.floor(Number(v) || 0)));
+        const n = Math.min(remainingToAllocate, Math.max(0, Math.floor(Number(v) || 0)));
         if (n > 0) {
           byCountry[cc] = (byCountry[cc] || 0) + n;
           todayByCountry[cc] = (todayByCountry[cc] || 0) + n;
+          remainingToAllocate -= n;
         }
       }
     }
-    const isBotBatch = body.source === "blocked_bot" || body.source === "seo_bot";
     const next: VisitorPayload = {
       total: current.total + add,
       today: (isSameDay ? current.today : 0) + add,
@@ -263,7 +321,7 @@ export async function POST(request: Request) {
       updatedAt: new Date().toISOString(),
       byCountry,
       todayByCountry,
-      filteredBotsToday: (isSameDay ? current.filteredBotsToday || 0 : 0) + (isBotBatch ? add : 0),
+      filteredBotsToday: botsSoFarToday + (isBotBatch ? add : 0),
     };
     await writeStateToDb(next);
     return NextResponse.json(buildPublicResponse(next, { counted: true, added: add, source: body.source }), {

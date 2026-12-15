@@ -64,6 +64,7 @@ export interface VsPairPayload {
         displayName: string;
         shortName: string;
         slug?: string;
+        major?: string;
         region?: WorldRegion;
         logoUrl?: string;
       }>;
@@ -328,11 +329,17 @@ export async function buildVsPairData(options: {
     const regU = lookupUni(s.registeredSlug) || lookupUni(s.registeredUniversity);
     const admittedDetails = (s.admittedUniversities || []).map((rawName, idx) => {
       const u = lookupUni(s.admittedSlugs?.[idx]) || lookupUni(rawName);
+      const majorVal =
+        s.admittedMajors?.[rawName] ||
+        (u?.name.ko ? s.admittedMajors?.[u.name.ko] : undefined) ||
+        (u?.slug ? s.admittedMajors?.[u.slug] : undefined) ||
+        (s.admittedSlugs?.[idx] ? s.admittedMajors?.[s.admittedSlugs[idx]] : undefined);
       return {
         name: u?.name || { ko: rawName, en: rawName, zh: rawName, ja: rawName },
         displayName: u ? (u.region === "KR" ? u.name.ko : u.name.en) : rawName,
         shortName: u?.shortName || rawName,
         slug: u?.slug || s.admittedSlugs?.[idx],
+        major: majorVal && !/^(전공\s*미상|미정|undecided|unknown|-)$/i.test(majorVal.trim()) ? majorVal.trim() : undefined,
         region: u?.region,
         logoUrl: u?.logoUrl,
       };
@@ -354,11 +361,14 @@ export async function buildVsPairData(options: {
     };
   });
 
-  const rawPageHref = leftTrack
-    ? `/raw?school=${encodeURIComponent(rightUni.slug)}&q=${encodeURIComponent(leftTrack.rawQuery)}`
-    : rightTrack
-    ? `/raw?school=${encodeURIComponent(leftUni.slug)}&q=${encodeURIComponent(rightTrack.rawQuery)}`
-    : `/raw?left=${encodeURIComponent(leftUni.slug)}&right=${encodeURIComponent(rightUni.slug)}`;
+  const rawPageHref =
+    leftTrack && rightTrack
+      ? `/raw?track=${encodeURIComponent(leftTrack.slug)}&q=${encodeURIComponent(rightTrack.rawQuery)}`
+      : leftTrack
+      ? `/raw?school=${encodeURIComponent(rightUni.slug)}&q=${encodeURIComponent(leftTrack.rawQuery)}`
+      : rightTrack
+      ? `/raw?school=${encodeURIComponent(leftUni.slug)}&q=${encodeURIComponent(rightTrack.rawQuery)}`
+      : `/raw?left=${encodeURIComponent(leftUni.slug)}&right=${encodeURIComponent(rightUni.slug)}`;
 
   const allUnis = getUniversities();
   const peers = allUnis

@@ -546,13 +546,23 @@ export function submissionMatchesEntity(
 ): boolean {
   const track = getTrackGroupBySlugOrName(entity.slug);
   if (track) {
+    const admittedMajorsText = s.admittedMajors
+      ? Object.values(s.admittedMajors).filter(Boolean).join(" ")
+      : "";
     // Strip non-MD medical words when matching pure MD ("med") track so 한의예과/치의예과/수의예과 never leak in
-    const rawHay = `${s.registeredMajor || ""} ${s.review || ""} ${s.quote || ""} ${(
+    const rawHay = `${s.registeredMajor || ""} ${admittedMajorsText} ${s.review || ""} ${s.quote || ""} ${(
       s.admittedUniversities || []
     ).join(" ")}`;
     if (track.slug === "med") {
       const majorStr = s.registeredMajor || "";
-      if (/한의|치의|치예|치대|수의|약학|약대/.test(majorStr) && !/(?<![한치수])(?:의예|의대|의학과|의과대)/.test(`${s.review || ""} ${s.quote || ""}`)) {
+      const nonRegHay = `${admittedMajorsText} ${s.review || ""} ${s.quote || ""}`.replace(
+        /한의예과?|한의학과?|한의대|치의예과?|치의학과?|치과대학?|수의예과?|수의학과?|수의대/g,
+        " "
+      );
+      if (
+        /한의|치의|치예|치대|수의|약학|약대/.test(majorStr) &&
+        !/(?<![한치수])(?:의예|의대|의학과|의과대)/.test(nonRegHay)
+      ) {
         return false;
       }
       const cleaned = rawHay.replace(/한의예과?|한의학과?|한의대|치의예과?|치의학과?|치과대학?|수의예과?|수의학과?|수의대/g, " ");
@@ -574,13 +584,39 @@ export function resolveSubmissionChoiceSide(
   const leftTrack = getTrackGroupBySlugOrName(leftEntity.slug);
   const rightTrack = getTrackGroupBySlugOrName(rightEntity.slug);
 
+  const testTrackMajor = (track: TrackGroupMeta, rawMajor: string): boolean => {
+    if (!rawMajor) return false;
+    const cleaned =
+      track.slug === "med"
+        ? rawMajor.replace(
+            /한의예과?|한의학과?|한의대|치의예과?|치의학과?|치과대학?|수의예과?|수의학과?|수의대/g,
+            " "
+          )
+        : rawMajor;
+    return track.regex.test(cleaned);
+  };
+
+  // Both sides are special track groups (e.g. med vs dent, med vs pharm, dent vs pharm, law vs mba)
+  if (leftTrack && rightTrack) {
+    const regMajor =
+      s.registeredMajor ||
+      (s.admittedMajors &&
+        (s.admittedMajors[s.registeredUniversity] ||
+          (s.registeredSlug ? s.admittedMajors[s.registeredSlug] : ""))) ||
+      "";
+    const enrolledLeft = testTrackMajor(leftTrack, regMajor);
+    const enrolledRight = testTrackMajor(rightTrack, regMajor);
+    if (enrolledLeft && !enrolledRight) return "LEFT";
+    if (enrolledRight && !enrolledLeft) return "RIGHT";
+    return "OTHER";
+  }
+
   if (leftTrack && !rightTrack) {
     const enrolledRightUni =
       s.registeredSlug === rightEntity.slug || s.registeredUniversity === rightEntity.name.ko;
-    const enrolledInTrackMajor = leftTrack.regex.test(s.registeredMajor || "");
+    const enrolledInTrackMajor = testTrackMajor(leftTrack, s.registeredMajor || "");
     if (enrolledRightUni && !enrolledInTrackMajor) return "RIGHT";
     if (enrolledInTrackMajor) return "LEFT";
-    // If enrolled in another school (not rightEntity), and this record matched the track, treat as track choice
     if (!enrolledRightUni) return "LEFT";
     return "RIGHT";
   }
@@ -588,7 +624,7 @@ export function resolveSubmissionChoiceSide(
   if (rightTrack && !leftTrack) {
     const enrolledLeftUni =
       s.registeredSlug === leftEntity.slug || s.registeredUniversity === leftEntity.name.ko;
-    const enrolledInTrackMajor = rightTrack.regex.test(s.registeredMajor || "");
+    const enrolledInTrackMajor = testTrackMajor(rightTrack, s.registeredMajor || "");
     if (enrolledLeftUni && !enrolledInTrackMajor) return "LEFT";
     if (enrolledInTrackMajor) return "RIGHT";
     if (!enrolledLeftUni) return "RIGHT";
