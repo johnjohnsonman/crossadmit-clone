@@ -182,16 +182,28 @@ async function main() {
   if (mode === "reel") {
     console.log("Staging MP4 for Meta fetch...");
     const videoUrl = await uploadPublicMedia(env, meta.mp4Path, "video/mp4");
+    const reelParams: Record<string, string> = {
+      media_type: "REELS",
+      video_url: videoUrl,
+      caption: meta.instagram.caption,
+      share_to_feed: "true",
+      access_token: igToken,
+    };
+    const coverCandidate =
+      (meta as { thumbPath?: string; coverPath?: string }).coverPath ||
+      (meta as { thumbPath?: string }).thumbPath ||
+      (Array.isArray(meta.slidePaths) ? meta.slidePaths[0] : "");
+    if (coverCandidate && fs.existsSync(coverCandidate)) {
+      console.log("Staging bright Reel cover image:", coverCandidate);
+      reelParams.cover_url = await uploadPublicMedia(env, coverCandidate, "image/jpeg");
+    } else {
+      // Safe fallback past any intro transition so IG never picks a black frame 0
+      reelParams.thumb_offset = "1000";
+    }
     const cRes = await fetch(`${GRAPH_BASE}/${igUserId}/media`, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        media_type: "REELS",
-        video_url: videoUrl,
-        caption: meta.instagram.caption,
-        share_to_feed: "true",
-        access_token: igToken,
-      }),
+      body: new URLSearchParams(reelParams),
     });
     const cJson = (await cRes.json()) as { id?: string; error?: unknown };
     if (!cRes.ok || !cJson.id) {

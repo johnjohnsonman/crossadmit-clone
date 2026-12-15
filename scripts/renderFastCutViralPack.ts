@@ -570,7 +570,7 @@ async function renderBeatClip(
   };
 
   const fadeFilters: string[] = [];
-  if (isFirst) fadeFilters.push("fade=t=in:st=0:d=0.14");
+  // NEVER fade in from black on first beat — prevents 100% black Instagram Reel thumbnails at frame 0!
   if (isLast) fadeFilters.push(`fade=t=out:st=${Math.max(0.1, clipDur - 0.25).toFixed(2)}:d=0.25`);
   const fadeChain = fadeFilters.length > 0 ? `,${fadeFilters.join(",")}` : "";
 

@@ -587,7 +587,8 @@ async function renderBeatClip(
   }
 
   const fadeOutStart = Math.max(0.1, clipDur - 0.18).toFixed(2);
-  const vf = `[0:v]${perspExpr},format=rgba[bg];[bg][1:v]overlay=0:0:format=auto,fade=t=in:st=0:d=0.18,fade=t=out:st=${fadeOutStart}:d=0.18,format=yuv420p[vout]`;
+  // NEVER fade in from black at t=0.0s — Instagram Reels uses frame 0 as default cover thumbnail!
+  const vf = `[0:v]${perspExpr},format=rgba[bg];[bg][1:v]overlay=0:0:format=auto,fade=t=out:st=${fadeOutStart}:d=0.18,format=yuv420p[vout]`;
   const af = `[2:a]aresample=44100,aformat=channel_layouts=stereo,apad=pad_dur=${padSec}[aout]`;
 
   execFileSync(
