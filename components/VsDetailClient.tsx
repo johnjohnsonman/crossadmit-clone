@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { toPng } from "html-to-image";
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -17,8 +16,6 @@ import {
   BookOpen,
   Share2,
   Check,
-  Download,
-  Image as ImageIcon,
   Database,
   Search,
   ChevronDown,
@@ -101,8 +98,6 @@ export default function VsDetailClient({
   const initialUsedRef = useRef<boolean>(Boolean(initialData));
   const [imgErr, setImgErr] = useState<Record<string, boolean>>({});
   const [copiedLink, setCopiedLink] = useState(false);
-  const [exportingPng, setExportingPng] = useState(false);
-  const scoreboardRef = useRef<HTMLElement | null>(null);
 
   // Raw Selection Dataset Table filters (placed directly beneath VS Hero)
   const [choiceFilter, setChoiceFilter] = useState<"ALL" | "LEFT" | "RIGHT">("ALL");
@@ -248,26 +243,6 @@ export default function VsDetailClient({
       setTimeout(() => setCopiedLink(false), 2000);
     } catch {
       // ignore clipboard errors
-    }
-  };
-
-  const handleDownloadScoreboardPng = async () => {
-    if (!scoreboardRef.current || !data) return;
-    setExportingPng(true);
-    try {
-      const pngUrl = await toPng(scoreboardRef.current, {
-        cacheBust: true,
-        pixelRatio: 2,
-        backgroundColor: "#FFFFFF",
-      });
-      const link = document.createElement("a");
-      link.download = `crossadmit-${data.left.slug}-vs-${data.right.slug}.png`;
-      link.href = pngUrl;
-      link.click();
-    } catch (err) {
-      console.error("PNG export failed:", err);
-    } finally {
-      setExportingPng(false);
     }
   };
 
@@ -457,30 +432,6 @@ export default function VsDetailClient({
             {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
             <span>{copiedLink ? "링크 복사됨" : "비교 링크 복사"}</span>
           </button>
-          <a
-            href={`/api/og/vs?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(right.slug)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
-          >
-            <ImageIcon className="w-3.5 h-3.5" />
-            <span>OG 카드 보기</span>
-          </a>
-          <button
-            type="button"
-            onClick={handleDownloadScoreboardPng}
-            disabled={exportingPng}
-            className="nb-btn bg-[#A3E635] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>{exportingPng ? "PNG 생성 중..." : "PNG 저장"}</span>
-          </button>
-          <Link
-            href={`/tier?tab=shorts&left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(right.slug)}`}
-            className="nb-btn bg-[#18181B] text-[#FDE047] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
-          >
-            <span>🎬 틱톡·쇼츠·페북 카드 만들기</span>
-          </Link>
           <Link
             href={`/univ/${left.slug}`}
             className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
@@ -499,7 +450,7 @@ export default function VsDetailClient({
       </div>
 
       {/* 1. Spacious, High-Contrast Logo vs Logo Hero Scoreboard */}
-      <section ref={scoreboardRef} className="nb-box bg-white p-6 sm:p-10 space-y-7">
+      <section className="nb-box bg-white p-6 sm:p-10 space-y-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="bg-[#FDE047] border border-[#18181B] rounded-md px-2.5 py-0.5 text-xs font-black">
             HEAD-TO-HEAD COMPARISON
