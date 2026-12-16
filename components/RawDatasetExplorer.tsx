@@ -2412,8 +2412,8 @@ export default function RawDatasetExplorer() {
                     </h3>
                     <p className="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed">
                       {lang === "ko"
-                        ? "구독 없는 1회 결제($9.90 / 약 ₩13,900)로 1년 동안 전 세계 83,577+건 전체 로우 DB 열람과 CSV·JSON 내보내기를 즉시 해제하세요."
-                        : "One-time payment ($9.90 — no recurring subscription) unlocks all 83,577+ records and instant CSV/JSON exports for 1 full admissions year."}
+                        ? "구독 없는 1회 결제($9.90 / 약 ₩13,900)로 3년 동안(수시·정시·편입·대학원까지) 전 세계 83,577+건 전체 로우 DB 열람과 CSV·JSON 내보내기를 즉시 해제하세요."
+                        : "One-time payment ($9.90 — no recurring subscription) unlocks 3 full years of all 83,577+ records, future updates, and instant CSV/JSON exports."}
                     </p>
                   </div>
 
@@ -2431,8 +2431,8 @@ export default function RawDatasetExplorer() {
                             ? "결제창 여는 중..."
                             : "Opening checkout..."
                           : lang === "ko"
-                          ? "시즌 패스 $9.90 (1년) 바로 열기 →"
-                          : "Unlock Season Pass ($9.90) →"}
+                          ? "3년 무제한 패스 $9.90 바로 열기 →"
+                          : "Unlock 3-Year Pass ($9.90) →"}
                       </span>
                     </button>
                     <Link

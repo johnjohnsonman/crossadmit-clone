@@ -80,8 +80,8 @@ export default function PremiumPassClient() {
         </h1>
         <p className="text-sm sm:text-base text-stone-300 font-medium max-w-2xl leading-relaxed">
           {isKo
-            ? "자동갱신 월 구독이 아닙니다. 단 한 번의 결제로 1년 입시 시즌 동안 의대·SKY·아이비리그·도쿄대·MBA·로스쿨 전 세계 동시합격 스펙·후기 원본과 CSV/JSON 데이터 추출을 무제한 이용하세요."
-            : "No recurring subscription traps. One simple payment unlocks all 83,577+ raw admissions profiles, full CSV/JSON exports, and deep Medical/Law/MBA/Ivy cross-admit filters."}
+            ? "자동갱신 월 구독이 아닙니다. 단 한 번의 결제($9.90)로 3년 내내(수시·정시·편입·대학원·유학까지) 의대·SKY·아이비리그·도쿄대·MBA·로스쿨 전 세계 동시합격 스펙·후기 원본과 CSV/JSON 데이터 추출을 무제한 이용하세요."
+            : "No recurring subscription traps. One simple $9.90 payment unlocks 3 full years of all 83,577+ raw admissions profiles, full CSV/JSON exports, and deep Medical/Law/MBA/Ivy cross-admit filters."}
         </p>
 
         {unlocked && (
@@ -90,8 +90,8 @@ export default function PremiumPassClient() {
               <ShieldCheck className="w-5 h-5" />
               <span>
                 {isKo
-                  ? `현재 ${activeTier === "pro" ? "Pro 평생 패스" : "시즌 패스"} 활성화됨${activeEmail ? ` (${activeEmail})` : ""}`
-                  : `${activeTier === "pro" ? "Lifetime Pro Pass" : "Season Pass"} Active${activeEmail ? ` (${activeEmail})` : ""}`}
+                  ? `현재 ${activeTier === "pro" ? "Pro 평생 패스" : "3년 무제한 패스"} 활성화됨${activeEmail ? ` (${activeEmail})` : ""}`
+                  : `${activeTier === "pro" ? "Lifetime Pro Pass" : "3-Year All-Access Pass"} Active${activeEmail ? ` (${activeEmail})` : ""}`}
               </span>
             </div>
             <Link
@@ -196,6 +196,10 @@ export default function PremiumPassClient() {
               </li>
               <li className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                <span>{isKo ? "3년 내내 추가되는 2027·2028 신규 합격 DB 자동 무료 포함" : "3 full years including all 2027–2029 dataset updates free"}</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                 <span>{isKo ? "카드·애플페이·구글페이 글로벌 즉시 결제 (Polar.sh 보안)" : "Instant Apple Pay, Google Pay & Card via Polar.sh"}</span>
               </li>
             </ul>
@@ -214,8 +218,8 @@ export default function PremiumPassClient() {
                   ? "안전 결제창으로 이동 중..."
                   : "Opening secure checkout..."
                 : isKo
-                ? "시즌 패스 $9.90 바로 열기 →"
-                : "Unlock Season Pass ($9.90) →"}
+                ? "3년 패스 $9.90 바로 열기 →"
+                : "Unlock 3-Year Pass ($9.90) →"}
             </span>
           </button>
         </div>
@@ -247,7 +251,7 @@ export default function PremiumPassClient() {
             <ul className="space-y-2.5 text-xs sm:text-sm font-semibold text-stone-700 pt-2 border-t border-stone-200">
               <li className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>{isKo ? "시즌 패스의 모든 혜택 평생 무제한 이용" : "Everything in Season Pass — Lifetime access"}</span>
+                <span>{isKo ? "3년 패스의 모든 혜택 평생 무제한 이용" : "Everything in 3-Year Pass — Lifetime access"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
