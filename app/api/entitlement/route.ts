@@ -195,10 +195,16 @@ export async function POST(request: Request) {
               metadata?: Record<string, string>;
             }>;
           };
+          const allowedProductIds = [
+            (process.env.POLAR_SEASON_PRODUCT_ID || "").trim(),
+            (process.env.POLAR_PRO_PRODUCT_ID || "").trim(),
+          ].filter(Boolean);
           const matched = (oj.items || []).find(
             (o) =>
               (o.customer?.email || "").toLowerCase() === email &&
               (o.paid === true || o.status === "paid") &&
+              (allowedProductIds.length === 0 ||
+                (o.product_id && allowedProductIds.includes(o.product_id))) &&
               (!o.metadata?.site || o.metadata.site === "crossadmit")
           );
           if (matched) {

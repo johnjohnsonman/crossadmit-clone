@@ -16,7 +16,11 @@ function verifyStandardWebhook(
 ): boolean {
   if (!webhookId || !webhookTimestamp || !webhookSignature) return false;
   try {
-    const cleanSecret = secret.startsWith("whsec_") ? secret.slice(6) : secret;
+    const cleanSecret = secret.startsWith("whsec_")
+      ? secret.slice(6)
+      : secret.startsWith("polar_whs_")
+      ? secret.slice(10)
+      : secret;
     // Polar / Standard Webhooks uses either raw utf8 or base64 secret depending on setup
     const signedPayload = `${webhookId}.${webhookTimestamp}.${rawBody}`;
     const candidates = [
@@ -75,6 +79,19 @@ export async function POST(request: Request) {
 
     if (!isPaidEvent) {
       return NextResponse.json({ success: true, ignored: eventType });
+    }
+
+    // Isolate CrossAdmit products from sibling apps (e.g. Mukbo) sharing the same Polar org
+    const allowedProductIds = [
+      (process.env.POLAR_SEASON_PRODUCT_ID || "").trim(),
+      (process.env.POLAR_PRO_PRODUCT_ID || "").trim(),
+    ].filter(Boolean);
+    if (
+      allowedProductIds.length > 0 &&
+      d.product_id &&
+      !allowedProductIds.includes(d.product_id)
+    ) {
+      return NextResponse.json({ success: true, ignored: "other_app_product" });
     }
 
     const email = (d.customer_email || d.customer?.email || "").trim().toLowerCase();
