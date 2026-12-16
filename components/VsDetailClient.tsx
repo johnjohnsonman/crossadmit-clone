@@ -237,8 +237,27 @@ export default function VsDetailClient({
 
   const handleCopyShareLink = async () => {
     try {
-      const shareUrl = typeof window !== "undefined" ? window.location.href : "";
-      await navigator.clipboard.writeText(shareUrl);
+      const origin = typeof window !== "undefined" ? window.location.origin : "https://www.crossadmit.com";
+      const pathname = typeof window !== "undefined" ? window.location.pathname : `/vs/${leftSlug}-vs-${rightSlug}`;
+      const shareUrl = `${origin}${pathname}?ref=vs_share`;
+      let payloadText = shareUrl;
+      if (data) {
+        const lName = formatUniversityName(data.left.name, lang, data.left.countryCode);
+        const rName = formatUniversityName(data.right.name, lang, data.right.countryCode);
+        const lPct = data.stats.leftPct.toFixed(1);
+        const rPct = data.stats.rightPct.toFixed(1);
+        const sampleLabel =
+          data.stats.dataSource === "estimated"
+            ? lang === "ko"
+              ? "추정"
+              : "est."
+            : `n=${data.stats.totalAdmitted.toLocaleString()}`;
+        payloadText =
+          lang === "ko"
+            ? `[CrossAdmit 동시합격 ${sampleLabel}] ${lName} ${lPct}% vs ${rName} ${rPct}% — ${shareUrl}`
+            : `[CrossAdmit ${sampleLabel}] ${lName} ${lPct}% vs ${rName} ${rPct}% — ${shareUrl}`;
+      }
+      await navigator.clipboard.writeText(payloadText);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2000);
     } catch {
@@ -430,7 +449,15 @@ export default function VsDetailClient({
             className="nb-btn bg-[#FDE047] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
           >
             {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
-            <span>{copiedLink ? "링크 복사됨" : "비교 링크 복사"}</span>
+            <span>
+              {copiedLink
+                ? lang === "ko"
+                  ? "통계+링크 복사됨"
+                  : "Stat & link copied"
+                : lang === "ko"
+                  ? "통계·링크 복사"
+                  : "Copy stat & link"}
+            </span>
           </button>
           <Link
             href={`/univ/${left.slug}`}
@@ -580,16 +607,42 @@ export default function VsDetailClient({
 
         <div className="bg-[#18181B] text-white rounded-xl px-5 py-3.5 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-3">
           <span>
-            두 대학에 동시 합격하셨나요? 익명으로 최종 등록 대학을 기록하면 통계가 실시간으로 정교해집니다.
+            {stats.dataSource === "estimated" || stats.totalAdmitted < 15
+              ? lang === "ko"
+                ? stats.dataSource === "estimated"
+                  ? `아직 실측 동시합격 기록이 없는 조합입니다 — 두 대학 모두 합격했다면 15초 익명 기록으로 첫 실측 데이터를 열어주세요.`
+                  : `현재 실측 표본 n=${stats.totalAdmitted.toLocaleString()}건 — 두 대학 모두 합격했다면 15초 익명 기록으로 정확도를 높여주세요.`
+                : lang === "zh"
+                  ? `当前实测样本 ${stats.dataSource === "estimated" ? "待补充" : `n=${stats.totalAdmitted}`} — 同时录取这两所？花15秒匿名提交让统计更精准。`
+                  : lang === "ja"
+                    ? `現在の実測データ ${stats.dataSource === "estimated" ? "募集中" : `n=${stats.totalAdmitted}件`} — 両方に合格したら15秒の匿名記録で精度アップにご協力ください。`
+                    : stats.dataSource === "estimated"
+                      ? `No direct cross-admit records yet — got into both ${leftDisplay} & ${rightDisplay}? Add your 15-second anonymous choice.`
+                      : `Only n=${stats.totalAdmitted.toLocaleString()} cross-admits recorded — got into both? Add your 15-second anonymous choice to sharpen this split.`
+              : lang === "ko"
+                ? "두 대학에 동시 합격하셨나요? 15초 익명 기록으로 최종 선택을 남기면 통계가 실시간으로 정교해집니다."
+                : lang === "zh"
+                  ? "同时拿到两所大学的录取了吗？花15秒匿名记录你的最终选择，实时更新偏好统计。"
+                  : lang === "ja"
+                    ? "両方の大学に合格しましたか？15秒の匿名記録で最終進学先を共有すると統計がリアルタイム更新されます。"
+                    : `Admitted to both ${leftDisplay} and ${rightDisplay}? Add your 15-second anonymous choice to update this live split.`}
           </span>
           <Link
             href={`/crossadmit/register?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(
               right.slug
-            )}`}
+            )}&ref=vs_cta`}
             className="bg-[#A3E635] text-[#111111] rounded-lg px-4 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shrink-0"
           >
             <FilePlus2 className="w-4 h-4" />
-            <span>이 조합으로 내 선택 기록하기 →</span>
+            <span>
+              {lang === "ko"
+                ? "15초 익명 선택 기록하기 →"
+                : lang === "zh"
+                  ? "15秒匿名记录选择 →"
+                  : lang === "ja"
+                    ? "15秒で匿名記録する →"
+                    : "Add 15s anonymous choice →"}
+            </span>
           </Link>
         </div>
       </section>
