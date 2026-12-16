@@ -120,9 +120,9 @@ export async function POST(request: Request) {
       year,
     } = body;
 
-    if (!Array.isArray(admittedUniversities) || admittedUniversities.length < 2 || admittedUniversities.length > 10) {
+    if (!Array.isArray(admittedUniversities) || admittedUniversities.length < 1 || admittedUniversities.length > 10) {
       return NextResponse.json(
-        { success: false, error: "최소 2개 이상, 최대 10개 이하의 합격 대학을 선택해 주세요." },
+        { success: false, error: "최소 1개 이상, 최대 10개 이하의 합격 대학을 선택해 주세요." },
         { status: 400 }
       );
     }
