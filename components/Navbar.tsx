@@ -158,6 +158,14 @@ export default function Navbar() {
             )}
 
             <Link
+              href="/premium"
+              className="hidden sm:inline-flex rounded-lg border-2 border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-2.5 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap"
+              title={lang === "ko" ? "CrossAdmit 3년 무제한 패스 ($9.90)" : "CrossAdmit 3-Year Pass ($9.90)"}
+            >
+              <span>⚡ {lang === "ko" ? "3년 패스" : "Pass $9.90"}</span>
+            </Link>
+
+            <Link
               href="/crossadmit/register"
               className="hidden sm:inline-flex nb-btn bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap"
             >

@@ -390,6 +390,67 @@ export default function CrossAdmitHomeClient({
         selectedRegion={selectedRegion}
       />
 
+      {/* 1.5 HIGH-VISIBILITY MONETIZATION STRIP (3-Year Pass $9.90 + B2B Partners) */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="nb-box bg-[#FFFBEB] border-2 border-[#18181B] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-black">
+              <span className="rounded bg-[#18181B] text-[#FDE047] px-2 py-0.5">
+                {lang === "ko" ? "⚡ 3년 무제한 패스" : "⚡ 3-YEAR ALL-ACCESS PASS"}
+              </span>
+              <span className="text-amber-900">
+                {lang === "ko" ? "$9.90 (약 ₩13,900 · 기관용 $199/월)" : "$9.90 one-time (vs $199/mo Enterprise)"}
+              </span>
+            </div>
+            <h2 className="text-base sm:text-lg font-black text-[#111111]">
+              {lang === "ko"
+                ? "83,577+건 전체 실측 합격 DB · CSV 추출 즉시 열람"
+                : "Unlock all 83,577+ verified raw records & CSV exports"}
+            </h2>
+            <p className="text-xs font-semibold text-stone-600">
+              {lang === "ko"
+                ? "자동갱신 없는 1회 결제로 수시·정시·의치약·로스쿨·MBA·유학까지 3년 내내 무제한 이용하세요."
+                : "One-time payment (no subscription) — 3 full years of Med, Law, MBA & global cross-admit profiles."}
+            </p>
+          </div>
+          <Link
+            href="/premium"
+            className="nb-btn bg-[#18181B] hover:bg-stone-800 text-[#FDE047] px-4 py-2.5 text-xs font-black whitespace-nowrap text-center shrink-0"
+          >
+            {lang === "ko" ? "3년 패스 $9.90 →" : "Unlock $9.90 →"}
+          </Link>
+        </div>
+
+        <div className="nb-box bg-[#18181B] text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-black">
+              <span className="rounded bg-[#A3E635] text-[#111111] px-2 py-0.5">
+                {lang === "ko" ? "💼 학원 · 유학원 · 파트너" : "💼 ACADEMIES · AGENCIES · BRANDS"}
+              </span>
+              <span className="text-[#FDE047]">
+                {lang === "ko" ? "누적 337만+ 방문 · 월 30만원~" : "3.37M+ Visitors · From $220/mo"}
+              </span>
+            </div>
+            <h2 className="text-base sm:text-lg font-black text-white">
+              {lang === "ko"
+                ? "입시컨설팅 · 한국 유학 파트너 독점 노출 & 단가표"
+                : "Sponsor top VS pages & Study-in-Korea student funnels"}
+            </h2>
+            <p className="text-xs font-medium text-stone-300">
+              {lang === "ko"
+                ? "특정 대학 VS·라운지 상단 고정, 성과형 CPA 상담 리드, 기관용 Enterprise($199/월) 도입 안내."
+                : "Pin your academy, housing, or visa service right where dual-admitted students decide."}
+            </p>
+          </div>
+          <Link
+            href="/partners"
+            className="nb-btn bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-4 py-2.5 text-xs font-black whitespace-nowrap text-center shrink-0"
+          >
+            {lang === "ko" ? "광고·파트너 보기 →" : "Partner Plans →"}
+          </Link>
+        </div>
+      </section>
+
       {/* 2. FEATURED DB SECTION — Static 3x2 Curated Admissions Cards (Zero Horizontal Scroll) */}
       <div className="border-t border-stone-200/80 pt-10 sm:pt-12">
         <FeaturedDbShelf records={regionRecords} totalCount={totalRawCount} />
