@@ -28,6 +28,7 @@ import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
 import VsReasonsSection, { type VsReasonsMeta } from "./VsReasonsSection";
 import VsDebateComments from "./VsDebateComments";
+import AffiliateToolkitStrip from "./AffiliateToolkitStrip";
 import type { UniversityProfile, CrossAdmitSubmission, LocalizedText, WorldRegion } from "@/lib/types";
 import type { VsReasonItem } from "@/lib/vsReasons";
 
@@ -1516,6 +1517,12 @@ export default function VsDetailClient({
           </div>
         ))}
       </section>
+
+      {/* 6.5 Student Essential Partner Toolkit */}
+      <AffiliateToolkitStrip
+        context={left.region === "KR" && right.region === "KR" ? "study-in-korea" : "global"}
+        sourcePath={`/vs/${left.slug}-vs-${right.slug}`}
+      />
 
       {/* 7. Related Comparisons */}
       {relatedPairs.length > 0 && (

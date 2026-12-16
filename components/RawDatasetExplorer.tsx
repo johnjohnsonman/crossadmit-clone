@@ -25,10 +25,14 @@ import {
   X,
   Plus,
   Building2,
+  Lock,
+  Crown,
 } from "lucide-react";
 import type { LiveWireRecord, LiveWireSchoolFacet } from "@/app/api/livewire/route";
 import UniversityEmblem from "./UniversityEmblem";
 import { useApp } from "./AppContext";
+import { usePassEntitlement } from "./usePassEntitlement";
+import { FREE_RAW_LIMIT, PASS_PLANS } from "@/lib/premium";
 import { formatUniversityName, getDefaultRegionForLang } from "@/lib/i18n";
 import { pickLang } from "@/lib/siteTranslations";
 import {
@@ -315,6 +319,9 @@ const EMPTY_TRACK_COUNTS: Record<SpecialTrackKey, number> = {
 export default function RawDatasetExplorer() {
   const searchParams = useSearchParams();
   const { lang, langChangeNonce, t } = useApp();
+  const { unlocked: passUnlocked, tier: passTier, startCheckout } = usePassEntitlement();
+  const [checkoutBusy, setCheckoutBusy] = useState(false);
+  const [paywallToast, setPaywallToast] = useState<string | null>(null);
   const popularSchools = useMemo(() => getPopularSchoolsForLang(lang), [lang]);
 
   const [records, setRecords] = useState<LiveWireRecord[]>([]);
@@ -654,10 +661,10 @@ export default function RawDatasetExplorer() {
     [trackFilter]
   );
 
-  // Automatic seamless infinite scroll
+  // Automatic seamless infinite scroll (only when CrossAdmit Pass is unlocked!)
   useEffect(() => {
     const el = sentinelRef.current;
-    if (!el || !hasMore || loadingMore || fetching) return;
+    if (!el || !passUnlocked || !hasMore || loadingMore || fetching) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -668,7 +675,7 @@ export default function RawDatasetExplorer() {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [hasMore, loadingMore, fetching, loadMore]);
+  }, [passUnlocked, hasMore, loadingMore, fetching, loadMore]);
 
   const resetFilters = () => {
     setSelectedSchools([]);
@@ -691,11 +698,22 @@ export default function RawDatasetExplorer() {
     setExpandedRowId(null);
   };
 
+  const handleQuickPassCheckout = async (tier: "season" | "pro") => {
+    setCheckoutBusy(true);
+    setPaywallToast(null);
+    const res = await startCheckout(tier, { returnPath: typeof window !== "undefined" ? window.location.pathname + window.location.search : "/raw" });
+    if (!res.ok) {
+      setPaywallToast(res.error);
+      setCheckoutBusy(false);
+    }
+  };
+
   const fetchRowsForExport = async (): Promise<LiveWireRecord[]> => {
-    if (records.length >= totalFiltered) return records;
+    const maxExport = passTier === "pro" ? PASS_PLANS.pro.exportLimit : PASS_PLANS.season.exportLimit;
+    if (records.length >= Math.min(totalFiltered, maxExport)) return records.slice(0, maxExport);
     const qs = buildQueryParams({
       offset: 0,
-      limit: Math.min(5000, Math.max(totalFiltered, 500)),
+      limit: Math.min(maxExport, Math.max(totalFiltered, 500)),
       includeMeta: false,
       isExport: true,
     });
@@ -705,6 +723,15 @@ export default function RawDatasetExplorer() {
   };
 
   const handleExportCsv = async () => {
+    if (!passUnlocked) {
+      setPaywallToast(
+        lang === "ko"
+          ? "CSV · JSON 일괄 내보내기는 CrossAdmit 패스($9.90 1회 결제)에서 바로 이용할 수 있습니다."
+          : "Bulk CSV & JSON export is included with the $9.90 one-time CrossAdmit Season Pass."
+      );
+      sentinelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     if (exporting) return;
     setExporting(true);
     try {
@@ -757,6 +784,15 @@ export default function RawDatasetExplorer() {
   };
 
   const handleExportJson = async () => {
+    if (!passUnlocked) {
+      setPaywallToast(
+        lang === "ko"
+          ? "CSV · JSON 일괄 내보내기는 CrossAdmit 패스($9.90 1회 결제)에서 바로 이용할 수 있습니다."
+          : "Bulk CSV & JSON export is included with the $9.90 one-time CrossAdmit Season Pass."
+      );
+      sentinelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     if (exporting) return;
     setExporting(true);
     try {
@@ -831,8 +867,9 @@ export default function RawDatasetExplorer() {
     scholarshipOnly ||
     query !== "";
 
-  const visibleRows = records;
+  const visibleRows = passUnlocked ? records : records.slice(0, FREE_RAW_LIMIT);
   const remainingCount = Math.max(0, totalFiltered - visibleRows.length);
+  const isPaywallGated = !passUnlocked && totalFiltered > FREE_RAW_LIMIT;
 
   return (
     <main className="max-w-[1640px] mx-auto px-3 sm:px-5 py-4 space-y-3">
@@ -868,7 +905,7 @@ export default function RawDatasetExplorer() {
               onClick={handleExportCsv}
               className="rounded-lg bg-white text-[#111111] hover:bg-[#FEF9C3] px-2.5 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5" />
+              {passUnlocked ? <Download className="w-3.5 h-3.5" /> : <Lock className="w-3 h-3 text-amber-600" />}
               <span>{t.raw.exportCsv}</span>
             </button>
             <button
@@ -876,9 +913,28 @@ export default function RawDatasetExplorer() {
               onClick={handleExportJson}
               className="rounded-lg bg-white/10 border border-white/20 hover:bg-white/20 text-white px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
             >
-              <FileJson className="w-3.5 h-3.5" />
+              {passUnlocked ? <FileJson className="w-3.5 h-3.5" /> : <Lock className="w-3 h-3 text-[#FDE047]" />}
               <span>JSON</span>
             </button>
+            <Link
+              href="/premium"
+              className={`rounded-lg px-2.5 py-1.5 text-xs font-black inline-flex items-center gap-1 transition ${
+                passUnlocked
+                  ? "bg-emerald-400/20 border border-emerald-400/50 text-emerald-300"
+                  : "bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111]"
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>
+                {passUnlocked
+                  ? lang === "ko"
+                    ? "PASS 활성"
+                    : "PASS ACTIVE"
+                  : lang === "ko"
+                  ? "전체 열람 ($9.90)"
+                  : "Unlock All ($9.90)"}
+              </span>
+            </Link>
             <Link
               href="/crossadmit/register"
               className="rounded-lg bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
@@ -1546,6 +1602,12 @@ export default function RawDatasetExplorer() {
             </span>
             {fetching && !loading ? (
               <span className="text-amber-600 font-black animate-pulse">· 빠르게 불러오는 중...</span>
+            ) : isPaywallGated ? (
+              <span className="text-amber-700 font-black">
+                {lang === "ko"
+                  ? `· 무료 미리보기 ${FREE_RAW_LIMIT}건 표시 중 (나머지 ${remainingCount.toLocaleString()}건 Pass로 즉시 열람)`
+                  : `· Showing ${FREE_RAW_LIMIT} free rows (${remainingCount.toLocaleString()} more with Pass)`}
+              </span>
             ) : remainingCount > 0 ? (
               <span>· 아래로 스크롤하면 끊김 없이 자동으로 계속 불러옵니다</span>
             ) : (
@@ -1554,7 +1616,21 @@ export default function RawDatasetExplorer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {remainingCount > 0 && (
+            {remainingCount > 0 && isPaywallGated && (
+              <button
+                type="button"
+                onClick={() => sentinelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })}
+                className="inline-flex items-center gap-1 rounded-md border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] px-2.5 py-0.5 text-[11px] font-black text-[#111111] cursor-pointer"
+              >
+                <Lock className="w-3 h-3" />
+                <span>
+                  {lang === "ko"
+                    ? `나머지 ${remainingCount.toLocaleString()}건 잠금 해제 ($9.90)`
+                    : `Unlock ${remainingCount.toLocaleString()} more ($9.90)`}
+                </span>
+              </button>
+            )}
+            {remainingCount > 0 && !isPaywallGated && (
               <button
                 type="button"
                 disabled={loadingMore}
@@ -2302,10 +2378,73 @@ export default function RawDatasetExplorer() {
             </table>
             </div>
 
-            {/* Auto-Infinite-Scroll Sentinel (works on both Mobile & Desktop) */}
-            <div ref={sentinelRef} className="px-4 py-5 bg-[#FAFAF9] border-t border-stone-200 text-center">
-              {remainingCount > 0 ? (
-                <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-stone-500">
+            {/* Auto-Infinite-Scroll Sentinel OR Value-First CrossAdmit Pass Soft Paywall */}
+            <div ref={sentinelRef} className="px-4 py-6 bg-[#FAFAF9] border-t border-stone-200">
+              {isPaywallGated ? (
+                <div className="max-w-2xl mx-auto rounded-2xl border-2 border-[#18181B] bg-[#FFFBEB] p-5 sm:p-6 shadow-[4px_4px_0_#18181B] text-left space-y-4">
+                  {paywallToast && (
+                    <div className="rounded-lg bg-[#18181B] text-[#FDE047] px-3 py-2 text-xs font-black">
+                      {paywallToast}
+                    </div>
+                  )}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#18181B] text-[#FDE047] px-2.5 py-1 text-[11px] font-black">
+                      <Lock className="w-3.5 h-3.5" />
+                      <span>
+                        {lang === "ko"
+                          ? `${remainingCount.toLocaleString()}건의 실측 스펙·후기 잠금 해제`
+                          : `UNLOCK ${remainingCount.toLocaleString()} MORE REAL RECORDS`}
+                      </span>
+                    </span>
+                    <Link
+                      href="/premium"
+                      className="text-[11px] font-black text-stone-600 hover:text-[#111111] underline"
+                    >
+                      {lang === "ko" ? "이미 결제하셨나요? 이메일 복원 →" : "Already have a Pass? Restore →"}
+                    </Link>
+                  </div>
+
+                  <div className="space-y-1">
+                    <h3 className="text-base sm:text-lg font-black text-[#111111]">
+                      {lang === "ko"
+                        ? `현재 조건에 맞는 ${remainingCount.toLocaleString()}건의 합격 스펙·후기가 더 있습니다`
+                        : `${remainingCount.toLocaleString()} more real cross-admit profiles match your filter`}
+                    </h3>
+                    <p className="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed">
+                      {lang === "ko"
+                        ? "구독 없는 1회 결제($9.90 / 약 ₩13,900)로 1년 동안 전 세계 83,577+건 전체 로우 DB 열람과 CSV·JSON 내보내기를 즉시 해제하세요."
+                        : "One-time payment ($9.90 — no recurring subscription) unlocks all 83,577+ records and instant CSV/JSON exports for 1 full admissions year."}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      disabled={checkoutBusy}
+                      onClick={() => void handleQuickPassCheckout("season")}
+                      className="nb-btn bg-[#18181B] hover:bg-stone-800 text-[#FDE047] px-5 py-2.5 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    >
+                      <Crown className="w-4 h-4" />
+                      <span>
+                        {checkoutBusy
+                          ? lang === "ko"
+                            ? "결제창 여는 중..."
+                            : "Opening checkout..."
+                          : lang === "ko"
+                          ? "시즌 패스 $9.90 (1년) 바로 열기 →"
+                          : "Unlock Season Pass ($9.90) →"}
+                      </span>
+                    </button>
+                    <Link
+                      href="/premium"
+                      className="rounded-lg border-2 border-[#18181B] bg-white hover:bg-stone-100 px-4 py-2.5 text-xs font-black text-[#111111]"
+                    >
+                      {lang === "ko" ? "Pro 평생 패스 · 혜택 비교" : "Compare Season & Pro Plans"}
+                    </Link>
+                  </div>
+                </div>
+              ) : remainingCount > 0 ? (
+                <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-stone-500 text-center">
                   <span>
                     {loadingMore
                       ? "다음 기록을 빠르게 불러오는 중입니다..."
@@ -2325,7 +2464,7 @@ export default function RawDatasetExplorer() {
                   </button>
                 </div>
               ) : (
-                <div className="text-xs font-black text-stone-500">
+                <div className="text-xs font-black text-stone-500 text-center">
                   총 {totalFiltered.toLocaleString()}건의 로우 데이터를 모두 확인했습니다.
                 </div>
               )}

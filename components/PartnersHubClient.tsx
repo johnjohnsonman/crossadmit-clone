@@ -253,8 +253,8 @@ export default function PartnersHubClient() {
             </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
               {isEn
-                ? "Reach 3.35M+ High-Intent Global & Study-in-Korea Applicants"
-                : "335만+ 글로벌 수험생 · 한국 유학(Study in Korea) 핵심 수요와 귀사를 직접 연결합니다"}
+                ? "Reach 3.37M+ High-Intent Global & Study-in-Korea Applicants"
+                : "337만+ 글로벌 수험생 · 한국 유학(Study in Korea) 핵심 수요와 귀사를 직접 연결합니다"}
             </h1>
             <p className="text-xs sm:text-sm text-stone-300 font-medium leading-relaxed">
               {isEn
@@ -286,10 +286,10 @@ export default function PartnersHubClient() {
         {/* Live Scale KPI Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-white/15">
           {[
-            { num: "3.35M+", label: isEn ? "Cumulative Visitors" : "누적 방문자 수", sub: "10년+ 글로벌 오가닉" },
-            { num: "1,700+", label: isEn ? "Daily Active Visits" : "일 평균 실시간 유입", sub: "중국·미국·한국·아시아" },
+            { num: "3.37M+", label: isEn ? "Cumulative Visitors" : "누적 방문자 수", sub: "10년+ 글로벌 오가닉" },
+            { num: "83,577+", label: isEn ? "Verified Raw Records" : "실측 합격·복수합격 DB", sub: "학부·의치약·로스쿨·MBA" },
             { num: "1,142", label: isEn ? "Universities (120 Countries)" : "글로벌 대학 (한국 252)", sub: "12개 언어 자동 지원" },
-            { num: "100 / 100", label: isEn ? "SEO & AI Search (GEO)" : "구글 1페이지 · AI 검색", sub: "31,200+ 합격 DB 색인" },
+            { num: "100 / 100", label: isEn ? "SEO & AI Search (GEO)" : "구글 1페이지 · AI 검색", sub: "ChatGPT·Perplexity 인용" },
           ].map((k) => (
             <div key={k.label} className="rounded-xl border border-white/15 bg-white/5 p-3.5">
               <div className="text-xl sm:text-2xl font-black text-[#FDE047] tabular">{k.num}</div>

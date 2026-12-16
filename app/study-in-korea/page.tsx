@@ -3,6 +3,8 @@ import StudyInKoreaClient, {
   type StudyInKoreaComparison,
   type StudyInKoreaUniversity,
 } from "@/components/StudyInKoreaClient";
+import AffiliateToolkitStrip from "@/components/AffiliateToolkitStrip";
+import LeadMagnetModal from "@/components/LeadMagnetModal";
 import { getUniversities, buildAllComparisons } from "@/lib/dataStore";
 
 const BASE_URL = "https://www.crossadmit.com";
@@ -172,6 +174,10 @@ export default function StudyInKoreaPage() {
         universities={krUnis}
         featuredComparisons={featuredComparisons}
       />
+      <div className="max-w-7xl mx-auto px-4 pb-6">
+        <AffiliateToolkitStrip context="study-in-korea" sourcePath="/study-in-korea" />
+      </div>
+      <LeadMagnetModal sourcePath="/study-in-korea" />
     </>
   );
 }

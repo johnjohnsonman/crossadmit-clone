@@ -72,10 +72,50 @@ export async function POST(request: Request) {
       }
     }
 
+    // Optional Resend instant welcome email when RESEND_API_KEY is configured and contact is an email
+    let emailSent = false;
+    const resendKey = process.env.RESEND_API_KEY;
+    if (resendKey && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
+      try {
+        const isKo = lang === "ko";
+        const fromAddr = process.env.RESEND_FROM_EMAIL || "CrossAdmit <hello@crossadmit.com>";
+        const subject = isKo
+          ? "[CrossAdmit] 2026 입시 · 한국 유학 스타터킷 PDF 및 안내"
+          : "[CrossAdmit] Your 2026 Admissions & Study-in-Korea Starter Kit PDF";
+        const html = isKo
+          ? `<div style="font-family:sans-serif;max-width:560px;line-height:1.6;color:#111">
+              <h2 style="margin:0 0 12px">CrossAdmit 2026 스타터킷이 도착했습니다</h2>
+              <p>안녕하세요${name ? ` ${name}님` : ""}, CrossAdmit에 신청해 주신 자료를 보내드립니다.</p>
+              <p><a href="https://www.crossadmit.com/resources/Study-in-Korea-2026-Starter-Kit.pdf" style="display:inline-block;background:#18181B;color:#FDE047;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700">2026 유학 · 입시 스타터킷 PDF 다운로드 →</a></p>
+              <hr style="border:none;border-top:1px solid #e5e5e5;margin:20px 0"/>
+              <p style="font-size:13px;color:#555">83,577건 전체 실제 합격자 로우 데이터와 CSV/JSON 내보내기를 무제한으로 열람하려면 <a href="https://www.crossadmit.com/premium" style="color:#111;font-weight:700">CrossAdmit Pass ($9.90)</a>를 확인해 보세요.</p>
+            </div>`
+          : `<div style="font-family:sans-serif;max-width:560px;line-height:1.6;color:#111">
+              <h2 style="margin:0 0 12px">Your CrossAdmit 2026 Starter Kit is Ready</h2>
+              <p>Hi${name ? ` ${name}` : ""}, thanks for requesting the CrossAdmit starter kit.</p>
+              <p><a href="https://www.crossadmit.com/resources/Study-in-Korea-2026-Starter-Kit.pdf" style="display:inline-block;background:#18181B;color:#FDE047;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700">Download 2026 Starter Kit PDF →</a></p>
+              <hr style="border:none;border-top:1px solid #e5e5e5;margin:20px 0"/>
+              <p style="font-size:13px;color:#555">Want full access to all 83,577+ verified admission records &amp; CSV/JSON exports? Explore <a href="https://www.crossadmit.com/premium" style="color:#111;font-weight:700">CrossAdmit Pass ($9.90)</a>.</p>
+            </div>`;
+        const emailRes = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ from: fromAddr, to: [contact], subject, html }),
+        });
+        emailSent = emailRes.ok;
+      } catch (e) {
+        console.warn("[API /guides/lead] Resend email skipped:", e);
+      }
+    }
+
     return NextResponse.json({
       success: true,
       referenceId: refId,
       savedToSupabase,
+      emailSent,
       createdAt: nowIso,
     });
   } catch (err) {

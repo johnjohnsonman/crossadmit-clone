@@ -210,7 +210,8 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
     isAuthEdge ||
     isVercelCron ||
     pathname.startsWith("/api/og/") ||
-    pathname.startsWith("/api/geo")
+    pathname.startsWith("/api/geo") ||
+    pathname.startsWith("/api/webhooks/")
   ) {
     return NextResponse.next();
   }

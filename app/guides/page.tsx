@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import GuidesHubClient from "@/components/GuidesHubClient";
 import StructuredData from "@/components/StructuredData";
+import AffiliateToolkitStrip from "@/components/AffiliateToolkitStrip";
+import LeadMagnetModal from "@/components/LeadMagnetModal";
 import { GUIDE_ARTICLES } from "@/lib/guidesData";
 
 export const revalidate = 300;
@@ -43,6 +45,10 @@ export default function GuidesPage() {
     <>
       <StructuredData data={itemListSchema} />
       <GuidesHubClient />
+      <div className="max-w-7xl mx-auto px-4 pb-6">
+        <AffiliateToolkitStrip context="study-in-korea" sourcePath="/guides" />
+      </div>
+      <LeadMagnetModal sourcePath="/guides" />
     </>
   );
 }

@@ -110,6 +110,11 @@ export default function Footer() {
               ))}
               <li><Link href="/en" className="hover:text-[#A3E635]">{t.footer.linkGlobalEn}</Link></li>
               <li>
+                <Link href="/premium" className="text-[#A3E635] font-black hover:underline">
+                  {lang === "ko" ? "⚡ CrossAdmit Pass ($9.90 · 전체 83,577건 열람)" : "⚡ CrossAdmit Pass ($9.90 · Full Dataset Unlock)"}
+                </Link>
+              </li>
+              <li>
                 <Link href="/partners" className="text-[#FDE047] font-black hover:underline">
                   {lang === "ko" ? "💼 광고 · 파트너 입점 문의 (PDF 단가표)" : "💼 Advertising & Partners (Media Kit PDF)"}
                 </Link>
