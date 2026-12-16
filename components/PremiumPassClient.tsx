@@ -111,8 +111,8 @@ export default function PremiumPassClient() {
         </div>
       )}
 
-      {/* 3-Tier Pricing Cards */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+      {/* 4-Tier Pricing Cards (with High-Ticket Enterprise Anchor) */}
+      <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
         {/* Tier 1: Free */}
         <div className="nb-box bg-white p-6 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
@@ -285,6 +285,54 @@ export default function PremiumPassClient() {
                 : "Get Lifetime Pro ($29) →"}
             </span>
           </button>
+        </div>
+
+        {/* Tier 4: Academy / Agency / Institution Enterprise Anchor ($199/mo) */}
+        <div className="nb-box bg-[#18181B] text-white p-6 flex flex-col justify-between space-y-6">
+          <div className="space-y-4">
+            <span className="inline-flex items-center gap-1 rounded-md bg-white/10 border border-white/20 text-[#FDE047] px-2.5 py-1 text-[11px] font-black">
+              <Sparkles className="w-3 h-3" />
+              <span>{isKo ? "B2B 기관 · 입시학원 · 유학원" : "B2B ENTERPRISE · ACADEMIES"}</span>
+            </span>
+            <div>
+              <h2 className="text-xl font-black text-white">
+                {isKo ? "학원 · 기관 Enterprise" : "Academy & Institution"}
+              </h2>
+              <div className="mt-2 flex items-baseline gap-2">
+                <span className="text-4xl font-black tabular text-[#FDE047]">$199</span>
+                <span className="text-xs font-bold text-stone-300">
+                  {isKo ? "/ 월 (약 ₩269,000)" : "/ month"}
+                </span>
+              </div>
+              <p className="text-xs font-bold text-stone-400 mt-1">
+                {isKo
+                  ? "입시컨설팅·유학원·대학 입학처 팀 전용"
+                  : "For admissions consultancies, agencies & universities"}
+              </p>
+            </div>
+
+            <ul className="space-y-2.5 text-xs sm:text-sm font-semibold text-stone-200 pt-2 border-t border-white/15">
+              <li className="flex items-start gap-2">
+                <Check className="w-4 h-4 text-[#A3E635] shrink-0 mt-0.5" />
+                <span>{isKo ? "최대 10명 팀원 동시 이용 + 무제한 Excel/CSV 일괄 추출" : "Up to 10 team seats + unlimited bulk CSV/Excel exports"}</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="w-4 h-4 text-[#A3E635] shrink-0 mt-0.5" />
+                <span>{isKo ? "지정 대학 VS 비교 페이지 · 라운지 공식 파트너 배지" : "Official partner spotlight on target VS & university pages"}</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="w-4 h-4 text-[#A3E635] shrink-0 mt-0.5" />
+                <span>{isKo ? "분기별 학과·의치한·유학 입시 리포트 & 세금계산서 발행" : "Quarterly custom admissions reports & corporate invoicing"}</span>
+              </li>
+            </ul>
+          </div>
+
+          <Link
+            href="/partners#partner-inquiry-form"
+            className="w-full text-center rounded-xl border-2 border-[#FDE047] bg-[#FDE047] hover:bg-[#FEF08A] py-3 text-sm font-black text-[#111111] transition"
+          >
+            {isKo ? "기관 · 학원 도입 문의 →" : "Contact Enterprise Sales →"}
+          </Link>
         </div>
       </section>
 
