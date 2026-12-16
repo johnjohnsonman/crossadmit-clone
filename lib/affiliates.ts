@@ -145,7 +145,7 @@ export const AFFILIATE_PARTNERS: AffiliatePartner[] = [
     ctaJa: "講師を探す →",
     badge: "SCHOLARSHIP PREP",
     accentBg: "#E9D5FF",
-    contexts: ["study-in-korea", "prep"],
+    contexts: ["study-in-korea", "prep", "global"],
     url: process.env.NEXT_PUBLIC_AFF_PREPLY_URL || `https://preply.com/?${UTM}`,
   },
   {

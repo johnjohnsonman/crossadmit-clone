@@ -35,7 +35,7 @@ function trackAffiliateClick(partnerId: string, context: AffiliateContext, sourc
 export default function AffiliateToolkitStrip({
   context,
   sourcePath,
-  limit = 3,
+  limit = 4,
 }: AffiliateToolkitStripProps) {
   const { lang } = useApp();
   const partners = getPartnersForContext(context, limit);
@@ -87,7 +87,7 @@ export default function AffiliateToolkitStrip({
         <span className="text-[11px] font-bold text-stone-400">{disclosure}</span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <div className={`grid grid-cols-1 sm:grid-cols-2 ${partners.length >= 4 ? "lg:grid-cols-4" : "md:grid-cols-3"} gap-3.5`}>
         {partners.map((partner) => {
           const text = pick(partner);
           return (
