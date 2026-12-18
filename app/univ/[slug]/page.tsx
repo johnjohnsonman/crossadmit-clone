@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import UniversityLoungeClient from "@/components/UniversityLoungeClient";
+import AmazonContextualShelf from "@/components/AmazonContextualShelf";
 import StructuredData from "@/components/StructuredData";
 import {
   getUniversityBySlugOrName,
@@ -219,6 +220,15 @@ export default async function UniversityLoungePage({ params }: PageProps) {
         initialAdmissions={admissions}
         initialRawCount={initialRawCount}
       />
+      <div className="max-w-6xl mx-auto px-4 pb-6">
+        <AmazonContextualShelf
+          mode="univ"
+          sourcePath={`/univ/${baseUni.slug}`}
+          uniNameEn={baseUni.name.en}
+          uniLabel={baseUni.name.en}
+          uniLabelKo={baseUni.name.ko}
+        />
+      </div>
     </>
   );
 }

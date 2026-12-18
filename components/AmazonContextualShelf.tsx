@@ -45,6 +45,7 @@ export interface AmazonContextualShelfProps {
   /** For mode="univ" or mode="congrats": single university */
   uniNameEn?: string;
   uniLabel?: string;
+  uniLabelKo?: string;
   /** For mode="track": active track key (med, law, mba, grad, etc.) */
   track?: string;
 }
@@ -58,6 +59,7 @@ export default function AmazonContextualShelf({
   rightUniLabel,
   uniNameEn,
   uniLabel,
+  uniLabelKo,
   track,
 }: AmazonContextualShelfProps) {
   const { lang } = useApp();
@@ -265,6 +267,7 @@ export default function AmazonContextualShelf({
 
   // ── MODE: UNIVERSITY LOUNGE PAGE (/univ/[slug]) ──
   if (mode === "univ" && uniNameEn) {
+    const displayUniLabel = lang === "ko" ? uniLabelKo || uniLabel || uniNameEn : uniLabel || uniNameEn;
     const hoodieUrl = buildAmazonSearchUrl(buildUniversityMerchQuery(uniNameEn, "hoodie"), amazonCountry);
     const dormUrl = buildAmazonSearchUrl("college dorm move in essentials Twin XL", amazonCountry);
     return (
@@ -276,8 +279,8 @@ export default function AmazonContextualShelf({
             </span>
             <h2 className="text-sm sm:text-base font-black text-[#111111]">
               {lang === "ko"
-                ? `${uniLabel || uniNameEn} 신입생 공식 굿즈 & 기숙사 준비물`
-                : `${uniLabel || uniNameEn} Official Merch & Dorm Essentials`}
+                ? `${displayUniLabel} 신입생 공식 굿즈 & 기숙사 준비물`
+                : `${displayUniLabel} Official Merch & Dorm Essentials`}
             </h2>
           </div>
           <Link href="/store" className="text-xs font-black underline text-[#111111]">
@@ -295,7 +298,7 @@ export default function AmazonContextualShelf({
           >
             <div className="min-w-0">
               <div className="text-xs font-black text-[#111111] truncate">
-                🎓 {uniLabel || uniNameEn} {lang === "ko" ? "공식 후드티" : "Official Hoodie"}
+                🎓 {displayUniLabel} {lang === "ko" ? "공식 후드티" : "Official Hoodie"}
               </div>
               <div className="text-[11px] text-stone-500 font-medium">
                 {mp.flag} {mp.label}

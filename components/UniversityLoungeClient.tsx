@@ -28,7 +28,6 @@ import { useApp } from "@/components/AppContext";
 import { pickText, formatUniversityName } from "@/lib/i18n";
 import UniversityEmblem from "@/components/UniversityEmblem";
 import SchoolRawDbPanel from "@/components/SchoolRawDbPanel";
-import AmazonContextualShelf from "@/components/AmazonContextualShelf";
 import type { UniversityProfile, AdmissionRecord, UniversityVideo, UniversityPhoto } from "@/lib/types";
 import type { ComputedComparison } from "@/lib/dataStore";
 
@@ -1756,14 +1755,6 @@ function UniversityLoungeDetailInner({
           </aside>
         </div>
       )}
-
-      {/* Contextual Amazon Official Campus Merch & Dorm Essentials */}
-      <AmazonContextualShelf
-        mode="univ"
-        sourcePath={`/univ/${university.slug}`}
-        uniNameEn={university.name.en}
-        uniLabel={displayName}
-      />
 
       {/* Full-Screen Campus Photo Lightbox Viewer */}
       {lightboxIdx !== null && galleryPhotos[lightboxIdx] && (
