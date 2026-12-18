@@ -2419,29 +2419,22 @@ export default function RawDatasetExplorer() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      disabled={checkoutBusy}
-                      onClick={() => void handleQuickPassCheckout("season")}
-                      className="nb-btn bg-[#18181B] hover:bg-stone-800 text-[#FDE047] px-5 py-2.5 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    <Link
+                      href={`/premium?from=raw&locked=${remainingCount}`}
+                      className="nb-btn bg-[#18181B] hover:bg-stone-800 text-[#FDE047] px-5 py-2.5 text-xs sm:text-sm font-black inline-flex items-center gap-1.5"
                     >
                       <Crown className="w-4 h-4" />
                       <span>
-                        {checkoutBusy
-                          ? lang === "ko"
-                            ? "결제창 여는 중..."
-                            : "Opening checkout..."
-                          : lang === "ko"
-                          ? "3년 무제한 패스 $9.90 바로 열기 →"
-                          : "Unlock 3-Year Pass ($9.90) →"}
+                        {lang === "ko"
+                          ? `3년 패스 혜택 · 전체 ${totalFiltered.toLocaleString()}건 열람 안내 보기 →`
+                          : `See Pass Details & Unlock All ${totalFiltered.toLocaleString()} Records →`}
                       </span>
-                    </button>
-                    <Link
-                      href="/premium"
-                      className="rounded-lg border-2 border-[#18181B] bg-white hover:bg-stone-100 px-4 py-2.5 text-xs font-black text-[#111111]"
-                    >
-                      {lang === "ko" ? "Pro 평생 패스 · 혜택 비교" : "Compare Season & Pro Plans"}
                     </Link>
+                    <span className="text-[11px] font-bold text-stone-600">
+                      {lang === "ko"
+                        ? "자동결제 없음 · 1회 결제($9.90) · 7일 환불"
+                        : "One-time $9.90 · No auto-renewal · 7-day refund"}
+                    </span>
                   </div>
                 </div>
               ) : remainingCount > 0 ? (
