@@ -29,6 +29,7 @@ import UniversityAutocomplete, { type AutocompleteUniversity } from "./Universit
 import VsReasonsSection, { type VsReasonsMeta } from "./VsReasonsSection";
 import VsDebateComments from "./VsDebateComments";
 import AffiliateToolkitStrip from "./AffiliateToolkitStrip";
+import AmazonContextualShelf from "./AmazonContextualShelf";
 import type { UniversityProfile, CrossAdmitSubmission, LocalizedText, WorldRegion } from "@/lib/types";
 import type { VsReasonItem } from "@/lib/vsReasons";
 
@@ -1522,6 +1523,16 @@ export default function VsDetailClient({
       <AffiliateToolkitStrip
         context={left.region === "KR" && right.region === "KR" ? "study-in-korea" : "global"}
         sourcePath={`/vs/${left.slug}-vs-${right.slug}`}
+      />
+
+      {/* 6.6 Contextual Amazon Merch & Prime Student Shelf */}
+      <AmazonContextualShelf
+        mode="vs"
+        sourcePath={`/vs/${left.slug}-vs-${right.slug}`}
+        leftUniNameEn={left.name.en}
+        rightUniNameEn={right.name.en}
+        leftUniLabel={formatUniversityName(left.name, lang, left.countryCode)}
+        rightUniLabel={formatUniversityName(right.name, lang, right.countryCode)}
       />
 
       {/* 7. Related Comparisons */}

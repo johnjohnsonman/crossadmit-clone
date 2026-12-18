@@ -72,6 +72,9 @@ export default function Footer() {
             <p className="text-stone-500">
               © 2026–2027 CrossAdmit. Statistical transparency for university applicants worldwide.
             </p>
+            <p className="text-[11px] text-stone-400">
+              As an Amazon Associate, CrossAdmit earns from qualifying purchases.
+            </p>
           </div>
 
           <div className="space-y-2">
@@ -84,6 +87,17 @@ export default function Footer() {
               <li><Link href="/map" className="hover:text-[#FDE047]">{t.nav.map}</Link></li>
               <li><Link href="/lounge" className="hover:text-[#FDE047]">{t.nav.lounge}</Link></li>
               <li><Link href="/study-in-korea" className="hover:text-[#FDE047]">Study in Korea</Link></li>
+              <li>
+                <Link href="/store" className="text-[#FDE047] font-black hover:underline">
+                  {lang === "ko"
+                    ? "🛍️ 합격자 캠퍼스 스토어 (Amazon 굿즈·기숙사)"
+                    : lang === "zh"
+                    ? "🛍️ 录取生校园商店 (Amazon 周边·宿舍)"
+                    : lang === "ja"
+                    ? "🛍️ 合格者キャンパスストア (Amazon グッズ)"
+                    : "🛍️ Admit & Campus Store (Amazon Merch & Dorm)"}
+                </Link>
+              </li>
               <li>
                 <Link href="/guides" className="text-[#A3E635] font-black hover:underline">
                   {lang === "ko"

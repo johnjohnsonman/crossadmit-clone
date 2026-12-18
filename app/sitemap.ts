@@ -29,6 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/study-in-korea?lang=ja`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/study-in-korea?lang=vi`, lastModified: now, changeFrequency: "daily", priority: 0.88 },
     { url: `${baseUrl}/guides`, lastModified: now, changeFrequency: "daily", priority: 0.94 },
+    { url: `${baseUrl}/store`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/premium`, lastModified: now, changeFrequency: "weekly", priority: 0.88 },
     { url: `${baseUrl}/partners`, lastModified: now, changeFrequency: "weekly", priority: 0.88 },
     { url: `${baseUrl}/crossadmit`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/crossadmit/register`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },

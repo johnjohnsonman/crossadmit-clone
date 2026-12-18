@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import type { LiveWireRecord, LiveWireSchoolFacet } from "@/app/api/livewire/route";
 import UniversityEmblem from "./UniversityEmblem";
+import AmazonContextualShelf from "./AmazonContextualShelf";
 import { useApp } from "./AppContext";
 import { usePassEntitlement } from "./usePassEntitlement";
 import { FREE_RAW_LIMIT, PASS_PLANS } from "@/lib/premium";
@@ -2472,6 +2473,13 @@ export default function RawDatasetExplorer() {
           </>
         )}
       </section>
+
+      {/* Contextual Amazon Track & Prep Shelf */}
+      <AmazonContextualShelf
+        mode="track"
+        sourcePath="/raw"
+        track={trackFilter === "ALL" ? undefined : trackFilter}
+      />
 
       {showBackToTop && (
         <div className="fixed bottom-12 right-5 z-40 flex items-center gap-2">

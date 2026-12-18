@@ -12,6 +12,7 @@ import {
   Target,
   Play,
   GraduationCap,
+  ShoppingBag,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import {
@@ -897,6 +898,46 @@ export default function CrossAdmitHomeClient({
             </span>
           </Link>
         </div>
+
+        {/* Amazon Admit & Campus Store Highlight Strip */}
+        <Link
+          href="/store"
+          className="rounded-2xl border-2 border-[#18181B] bg-gradient-to-r from-[#FFFBEB] via-white to-[#ECFCCB] hover:shadow-[0_5px_0_#18181B] hover:-translate-y-0.5 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition group"
+        >
+          <div className="flex items-start sm:items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-[#18181B] text-[#FDE047] flex items-center justify-center shrink-0">
+              <ShoppingBag className="w-5 h-5" />
+            </div>
+            <div className="space-y-0.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="rounded bg-[#18181B] text-[#FDE047] px-2 py-0.5 text-[10px] font-black tracking-wide uppercase">
+                  AMAZON CAMPUS STORE
+                </span>
+                <span className="rounded bg-[#A3E635] text-[#111111] border border-[#18181B]/20 px-2 py-0.5 text-[10px] font-black">
+                  {lang === "ko" ? "프라임 스튜던트 6개월 무료" : "Prime Student 6M Free"}
+                </span>
+              </div>
+              <h3 className="text-base sm:text-lg font-black text-[#111111] group-hover:underline">
+                {lang === "ko"
+                  ? "합격자 캠퍼스 스토어 — 전 세계 1,142개 대학 공식 후드티 · 기숙사 · 의대/로스쿨/유학 필수템"
+                  : lang === "zh"
+                  ? "录取生校园商店 — 1,142 所大学官方卫衣 · 宿舍好物 · 留韩必备 (Amazon 8国直达)"
+                  : lang === "ja"
+                  ? "合格者キャンパスストア — 世界1,142大学の公式フーディー・寮・留学グッズ (Amazon)"
+                  : "Admit & Campus Store — Official Merch for 1,142 Universities, Dorm Move-In & Exam Prep"}
+              </h3>
+              <p className="text-xs font-medium text-stone-600">
+                {lang === "ko"
+                  ? "미국·영국·일본·캐나다·유럽·싱가포르 8개국 Amazon 자동 연결 · 대학명 입력 즉시 공식 굿즈 검색"
+                  : "Auto-routed to your regional Amazon store (US · UK · JP · CA · DE · FR · ES · SG)"}
+              </p>
+            </div>
+          </div>
+          <span className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2.5 text-xs font-black inline-flex items-center justify-center gap-1.5 shrink-0">
+            <span>{lang === "ko" ? "스토어 열기" : "Open Store"}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </Link>
       </section>
     </main>
   );

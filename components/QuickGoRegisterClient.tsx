@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
+import AmazonContextualShelf from "@/components/AmazonContextualShelf";
 import { pickText } from "@/lib/i18n";
 import type { WorldRegion } from "@/lib/types";
 
@@ -103,6 +104,7 @@ export default function QuickGoRegisterClient() {
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [submittedSummary, setSubmittedSummary] = useState<{
     enrolledName: string;
+    enrolledNameEn: string;
     admittedNames: string[];
     pairSlug: string | null;
   } | null>(null);
@@ -239,6 +241,7 @@ export default function QuickGoRegisterClient() {
       setSubmittedId(json.id);
       setSubmittedSummary({
         enrolledName: pickText(enrolledUni.name, uiLang),
+        enrolledNameEn: enrolledUni.name.en,
         admittedNames: selectedList.map((u) => pickText(u.name, uiLang)),
         pairSlug,
       });
@@ -405,6 +408,13 @@ export default function QuickGoRegisterClient() {
               </span>
             </button>
           </div>
+
+          <AmazonContextualShelf
+            mode="congrats"
+            sourcePath="/crossadmit/register"
+            uniNameEn={submittedSummary.enrolledNameEn}
+            uniLabel={submittedSummary.enrolledName}
+          />
 
           <div className="text-center pt-1">
             <button

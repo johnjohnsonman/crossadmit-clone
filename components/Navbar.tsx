@@ -264,6 +264,32 @@ export default function Navbar() {
                   </Link>
                 );
               })}
+              <Link
+                href="/store"
+                onClick={() => setMobileOpen(false)}
+                className={`nb-btn px-3 py-2 text-xs font-black flex items-center gap-1.5 ${
+                  pathname?.startsWith("/store")
+                    ? "bg-[#111111] text-[#FDE047]"
+                    : "bg-[#FFFBEB] text-[#111111]"
+                }`}
+              >
+                <span className="truncate">
+                  {lang === "ko" ? "🛍️ 캠퍼스 스토어" : "🛍️ Campus Store"}
+                </span>
+              </Link>
+              <Link
+                href="/premium"
+                onClick={() => setMobileOpen(false)}
+                className={`nb-btn px-3 py-2 text-xs font-black flex items-center gap-1.5 ${
+                  pathname?.startsWith("/premium")
+                    ? "bg-[#111111] text-[#FDE047]"
+                    : "bg-[#FDE047] text-[#111111]"
+                }`}
+              >
+                <span className="truncate">
+                  {lang === "ko" ? "⚡ 3년 패스 ($9.90)" : "⚡ 3-Year Pass ($9.90)"}
+                </span>
+              </Link>
             </div>
             <div className="flex gap-2 pt-1">
               <Link

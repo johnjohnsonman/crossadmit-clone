@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Clock, FileDown, Sparkles } from "lucide-react";
 import StructuredData from "@/components/StructuredData";
 import SimpleConciergeForm from "@/components/SimpleConciergeForm";
 import AffiliateToolkitStrip from "@/components/AffiliateToolkitStrip";
+import AmazonContextualShelf from "@/components/AmazonContextualShelf";
 import { GUIDE_ARTICLES, getGuideBySlug } from "@/lib/guidesData";
 
 export const revalidate = 300;
@@ -211,6 +212,9 @@ export default async function GuideDetailPage({
 
       {/* Student Essential Partner Toolkit */}
       <AffiliateToolkitStrip context="study-in-korea" sourcePath={`/guides/${art.slug}`} />
+
+      {/* Contextual Amazon Study in Korea Prep & Travel Gear */}
+      <AmazonContextualShelf mode="korea" sourcePath={`/guides/${art.slug}`} />
 
       {/* Big & Simple 30-Sec Concierge Form on Every Guide Article */}
       <SimpleConciergeForm
