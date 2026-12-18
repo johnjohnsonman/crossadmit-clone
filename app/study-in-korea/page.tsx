@@ -90,20 +90,17 @@ export default function StudyInKoreaPage() {
           (c.slug1 === rSlug && c.slug2 === lSlug)
       );
 
-      let leftPct = 50;
+      let leftPct = 0;
       let totalAdmitted = 0;
 
       if (matched) {
         const flipped = matched.slug1 === rSlug && matched.slug2 === lSlug;
         leftPct = flipped ? matched.percentage2 : matched.percentage1;
         totalAdmitted = matched.totalAdmitted;
-      } else {
-        const diff = (left.yieldRate - right.yieldRate) / 10;
-        leftPct = Math.min(92, Math.max(8, Math.round((1 / (1 + Math.exp(-diff))) * 100)));
       }
 
-      const cleanLeft = Number(leftPct.toFixed(1));
-      const cleanRight = Number((100 - cleanLeft).toFixed(1));
+      const cleanLeft = totalAdmitted > 0 ? Number(leftPct.toFixed(1)) : 0;
+      const cleanRight = totalAdmitted > 0 ? Number((100 - cleanLeft).toFixed(1)) : 0;
 
       return {
         pairSlug: `${left.slug}-vs-${right.slug}`,

@@ -27,7 +27,7 @@ interface VsStatsResult {
   choseRight: number;
   totalAdmitted: number;
   ciMargin: string;
-  dataSource: "curated" | "direct" | "estimated";
+  dataSource: "curated" | "direct" | "none" | "estimated";
   matchedComparisonId: string | null;
 }
 
@@ -482,8 +482,19 @@ export default function InteractiveVsHero({
           choseRight: Math.max(0, total - choseLeft),
           totalAdmitted: total,
           ciMargin: matched.ciMargin || "±5.0%",
-          dataSource: "curated",
+          dataSource: total > 0 ? "curated" : "none",
           matchedComparisonId: matched.id,
+        });
+      } else {
+        setStats({
+          leftPct: 0,
+          rightPct: 0,
+          choseLeft: 0,
+          choseRight: 0,
+          totalAdmitted: 0,
+          ciMargin: "데이터 없음",
+          dataSource: "none",
+          matchedComparisonId: null,
         });
       }
     }
@@ -565,7 +576,9 @@ export default function InteractiveVsHero({
   }
 
   const pairUrl = `/vs/${encodeURIComponent(leftUni.slug)}-vs-${encodeURIComponent(rightUni.slug)}`;
-  const leftWins = stats.leftPct >= stats.rightPct;
+  const hasRealData = stats.totalAdmitted > 0 && stats.dataSource !== "none" && stats.dataSource !== "estimated";
+  const noDataLabel = lang === "ko" ? "데이터 없음" : lang === "zh" ? "暂无数据" : lang === "ja" ? "データなし" : "No data";
+  const leftWins = hasRealData && stats.leftPct >= stats.rightPct;
   const leftDisplayName = formatUniversityName(leftUni.name, lang, leftUni.countryCode);
   const rightDisplayName = formatUniversityName(rightUni.name, lang, rightUni.countryCode);
   const leftShortDisplay = formatShortLabel(leftUni.shortName, lang);
@@ -606,8 +619,14 @@ export default function InteractiveVsHero({
           </p>
         </div>
         <div className="text-xs sm:text-sm font-bold text-stone-600 bg-stone-100 border border-stone-200 rounded-lg px-3.5 py-2 tabular self-start shrink-0">
-          {stats.dataSource === "estimated"
-            ? t.hero.estimatedBadge
+          {!hasRealData
+            ? lang === "ko"
+              ? "데이터 없음 (n=0)"
+              : lang === "zh"
+                ? "暂无实测数据 (n=0)"
+                : lang === "ja"
+                  ? "実測データなし (n=0)"
+                  : "No data yet (n=0)"
             : `${t.hero.samplePrefix} n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`}
         </div>
       </div>
@@ -634,12 +653,12 @@ export default function InteractiveVsHero({
           </div>
 
           <div
-            className={`text-5xl sm:text-6xl font-black tracking-tight tabular leading-none transition-opacity ${
+            className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tracking-tight tabular leading-none transition-opacity ${
               loading ? "opacity-40" : ""
             }`}
-            style={{ color: leftWins ? leftUni.color : "#71717A" }}
+            style={{ color: hasRealData ? (leftWins ? leftUni.color : "#71717A") : "#A1A1AA" }}
           >
-            {stats.leftPct.toFixed(1)}%
+            {hasRealData ? `${stats.leftPct.toFixed(1)}%` : noDataLabel}
           </div>
 
           <div className="w-full pt-2 space-y-1.5 text-left">
@@ -700,12 +719,12 @@ export default function InteractiveVsHero({
           </div>
 
           <div
-            className={`text-5xl sm:text-6xl font-black tracking-tight tabular leading-none transition-opacity ${
+            className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tracking-tight tabular leading-none transition-opacity ${
               loading ? "opacity-40" : ""
             }`}
-            style={{ color: !leftWins ? rightUni.color : "#71717A" }}
+            style={{ color: hasRealData ? (!leftWins ? rightUni.color : "#71717A") : "#A1A1AA" }}
           >
-            {stats.rightPct.toFixed(1)}%
+            {hasRealData ? `${stats.rightPct.toFixed(1)}%` : noDataLabel}
           </div>
 
           <div className="w-full pt-2 space-y-1.5 text-left">
@@ -734,18 +753,32 @@ export default function InteractiveVsHero({
       {/* Sleek Full-Width Percentage Bar */}
       <div className="space-y-4">
         <div className="h-11 rounded-xl border-2 border-[#18181B] bg-stone-100 flex text-sm font-black tabular overflow-hidden">
-          <div
-            className="flex items-center justify-start pl-4 text-white transition-all duration-300 truncate"
-            style={{ width: `${stats.leftPct}%`, backgroundColor: leftUni.color }}
-          >
-            {leftDisplayName} {stats.leftPct.toFixed(1)}%
-          </div>
-          <div
-            className="flex items-center justify-end pr-4 text-white transition-all duration-300 truncate"
-            style={{ width: `${stats.rightPct}%`, backgroundColor: rightUni.color }}
-          >
-            {stats.rightPct.toFixed(1)}% {rightDisplayName}
-          </div>
+          {hasRealData ? (
+            <>
+              <div
+                className="flex items-center justify-start pl-4 text-white transition-all duration-300 truncate"
+                style={{ width: `${stats.leftPct}%`, backgroundColor: leftUni.color }}
+              >
+                {leftDisplayName} {stats.leftPct.toFixed(1)}%
+              </div>
+              <div
+                className="flex items-center justify-end pr-4 text-white transition-all duration-300 truncate"
+                style={{ width: `${stats.rightPct}%`, backgroundColor: rightUni.color }}
+              >
+                {stats.rightPct.toFixed(1)}% {rightDisplayName}
+              </div>
+            </>
+          ) : (
+            <div className="w-full flex items-center justify-center text-xs sm:text-sm font-bold text-stone-500 px-3 text-center">
+              {lang === "ko"
+                ? "데이터 없음 · 아직 실측 동시합격 기록이 없습니다 (첫 번째 기록을 남겨주세요)"
+                : lang === "zh"
+                  ? "暂无数据 · 尚无实测同时录取记录"
+                  : lang === "ja"
+                    ? "データなし · まだ実測データがありません"
+                    : "No data yet · Be the first to submit a real cross-admit record"}
+            </div>
+          )}
         </div>
 
         {/* Clean Action Row */}
@@ -782,7 +815,7 @@ export default function InteractiveVsHero({
               <span>{t.hero.detailRawCta}</span>
             </Link>
             <Link
-              href={`/crossadmit/register?left=${encodeURIComponent(leftUni.slug)}&right=${encodeURIComponent(
+              href={`/go?left=${encodeURIComponent(leftUni.slug)}&right=${encodeURIComponent(
                 rightUni.slug
               )}`}
               className="nb-btn bg-[#A3E635] text-[#111111] px-4 py-2.5 text-sm font-black inline-flex items-center gap-1.5"

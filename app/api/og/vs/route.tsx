@@ -22,10 +22,10 @@ export async function GET(request: Request) {
   const leftLoc = leftUni ? `${leftUni.city}, ${leftUni.countryCode}` : "Global";
   const rightLoc = rightUni ? `${rightUni.city}, ${rightUni.countryCode}` : "Global";
 
-  let leftPct = 50;
-  let rightPct = 50;
+  let leftPct = 0;
+  let rightPct = 0;
   let totalAdmitted = 0;
-  let badgeText = "YIELD ESTIMATE";
+  let badgeText = "NO DATA YET (n=0)";
 
   if (leftUni && rightUni) {
     const comparisons = buildAllComparisons(false);
@@ -64,14 +64,11 @@ export async function GET(request: Request) {
           rightPct = Number((100 - leftPct).toFixed(1));
           badgeText = `DIRECT RECORDS n=${totalAdmitted.toLocaleString()}`;
         }
-      } else {
-        const diff = (leftUni.yieldRate - rightUni.yieldRate) / 10;
-        const prob = 1 / (1 + Math.exp(-diff));
-        leftPct = Math.min(92.0, Math.max(8.0, Math.round(prob * 1000) / 10));
-        rightPct = Number((100 - leftPct).toFixed(1));
       }
     }
   }
+
+  const hasData = totalAdmitted > 0;
 
   const pairSlug = `${leftUni?.slug || leftParam}-vs-${rightUni?.slug || rightParam}`;
 
@@ -180,13 +177,13 @@ export async function GET(request: Request) {
                 <div
                   style={{
                     display: "flex",
-                    fontSize: "74px",
+                    fontSize: hasData ? "74px" : "44px",
                     fontWeight: 900,
-                    color: leftPct >= rightPct ? leftColor : "#52525B",
+                    color: hasData ? (leftPct >= rightPct ? leftColor : "#52525B") : "#71717A",
                     lineHeight: 1,
                   }}
                 >
-                  {`${leftPct.toFixed(1)}%`}
+                  {hasData ? `${leftPct.toFixed(1)}%` : "NO DATA"}
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -234,13 +231,13 @@ export async function GET(request: Request) {
                 <div
                   style={{
                     display: "flex",
-                    fontSize: "74px",
+                    fontSize: hasData ? "74px" : "44px",
                     fontWeight: 900,
-                    color: rightPct > leftPct ? rightColor : "#52525B",
+                    color: hasData ? (rightPct > leftPct ? rightColor : "#52525B") : "#71717A",
                     lineHeight: 1,
                   }}
                 >
-                  {`${rightPct.toFixed(1)}%`}
+                  {hasData ? `${rightPct.toFixed(1)}%` : "NO DATA"}
                 </div>
                 <div
                   style={{
@@ -277,39 +274,51 @@ export async function GET(request: Request) {
               width: "100%",
               height: "44px",
               border: "4px solid #111111",
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "#F5F5F4",
               overflow: "hidden",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                paddingLeft: "16px",
-                width: `${leftPct}%`,
-                backgroundColor: leftColor,
-                color: "#FFFFFF",
-                fontSize: "18px",
-                fontWeight: 900,
-              }}
-            >
-              {`${leftShort} ${leftPct.toFixed(1)}%`}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "flex-end",
-                paddingRight: "16px",
-                width: `${rightPct}%`,
-                backgroundColor: rightColor,
-                color: "#FFFFFF",
-                fontSize: "18px",
-                fontWeight: 900,
-              }}
-            >
-              {`${rightPct.toFixed(1)}% ${rightShort}`}
-            </div>
+            {hasData ? (
+              <>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    paddingLeft: "16px",
+                    width: `${leftPct}%`,
+                    height: "100%",
+                    backgroundColor: leftColor,
+                    color: "#FFFFFF",
+                    fontSize: "18px",
+                    fontWeight: 900,
+                  }}
+                >
+                  {`${leftShort} ${leftPct.toFixed(1)}%`}
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "flex-end",
+                    paddingRight: "16px",
+                    width: `${rightPct}%`,
+                    height: "100%",
+                    backgroundColor: rightColor,
+                    color: "#FFFFFF",
+                    fontSize: "18px",
+                    fontWeight: 900,
+                  }}
+                >
+                  {`${rightPct.toFixed(1)}% ${rightShort}`}
+                </div>
+              </>
+            ) : (
+              <div style={{ display: "flex", fontSize: "18px", fontWeight: 900, color: "#57534E" }}>
+                No dual-admit records yet — be the first to submit at crossadmit.com/go
+              </div>
+            )}
           </div>
         </div>
 

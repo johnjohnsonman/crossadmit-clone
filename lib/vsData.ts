@@ -38,7 +38,7 @@ export interface VsPairPayload {
     choseRight: number;
     totalAdmitted: number;
     ciMargin: string;
-    dataSource: "curated" | "direct" | "estimated";
+    dataSource: "curated" | "direct" | "none" | "estimated";
     matchedComparisonId: string | null;
   };
   subBreakdown: Array<{ label: string; leftPct: number; rightPct: number; n: number }>;
@@ -186,13 +186,13 @@ export async function buildVsPairData(options: {
   }
   const directDecisiveTotal = directChoseLeft + directChoseRight;
 
-  let leftPct = 50.0;
-  let rightPct = 50.0;
+  let leftPct = 0;
+  let rightPct = 0;
   let totalAdmitted = 0;
   let choseLeft = 0;
   let choseRight = 0;
-  let dataSource: "curated" | "direct" | "estimated" = "estimated";
-  let ciMargin = "±6.0%";
+  let dataSource: "curated" | "direct" | "none" | "estimated" = "none";
+  let ciMargin = "데이터 없음";
   let matchedComparisonId: string | null = null;
   let subBreakdown: Array<{ label: string; leftPct: number; rightPct: number; n: number }> = [];
   let curatedReasonsLeftRaw: CuratedReasonRaw[] = [];
@@ -236,12 +236,10 @@ export async function buildVsPairData(options: {
   }
 
   if (totalAdmitted === 0) {
-    const diff = (leftUni.yieldRate - rightUni.yieldRate) / 10;
-    const prob = 1 / (1 + Math.exp(-diff));
-    leftPct = Math.min(92.0, Math.max(8.0, Math.round(prob * 1000) / 10));
-    rightPct = Number((100 - leftPct).toFixed(1));
-    ciMargin = "Yield 모델 추정";
-    dataSource = "estimated";
+    leftPct = 0;
+    rightPct = 0;
+    ciMargin = "데이터 없음";
+    dataSource = "none";
   }
 
   // Dedupe & rank submissions cleanly

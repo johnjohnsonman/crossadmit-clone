@@ -48,7 +48,7 @@ interface VsApiResponse {
     choseRight: number;
     totalAdmitted: number;
     ciMargin: string;
-    dataSource: "curated" | "direct" | "estimated";
+    dataSource: "curated" | "direct" | "none" | "estimated";
     matchedComparisonId: string | null;
   };
   subBreakdown: Array<{ label: string; leftPct: number; rightPct: number; n: number }>;
@@ -248,16 +248,17 @@ export default function VsDetailClient({
         const rName = formatUniversityName(data.right.name, lang, data.right.countryCode);
         const lPct = data.stats.leftPct.toFixed(1);
         const rPct = data.stats.rightPct.toFixed(1);
-        const sampleLabel =
-          data.stats.dataSource === "estimated"
-            ? lang === "ko"
-              ? "추정"
-              : "est."
-            : `n=${data.stats.totalAdmitted.toLocaleString()}`;
-        payloadText =
-          lang === "ko"
-            ? `[CrossAdmit 동시합격 ${sampleLabel}] ${lName} ${lPct}% vs ${rName} ${rPct}% — ${shareUrl}`
-            : `[CrossAdmit ${sampleLabel}] ${lName} ${lPct}% vs ${rName} ${rPct}% — ${shareUrl}`;
+        const hasData =
+          data.stats.totalAdmitted > 0 &&
+          data.stats.dataSource !== "none" &&
+          data.stats.dataSource !== "estimated";
+        payloadText = hasData
+          ? lang === "ko"
+            ? `[CrossAdmit 동시합격 n=${data.stats.totalAdmitted.toLocaleString()}] ${lName} ${lPct}% vs ${rName} ${rPct}% — ${shareUrl}`
+            : `[CrossAdmit n=${data.stats.totalAdmitted.toLocaleString()}] ${lName} ${lPct}% vs ${rName} ${rPct}% — ${shareUrl}`
+          : lang === "ko"
+            ? `[CrossAdmit 데이터 없음] ${lName} vs ${rName} — 첫 동시합격 기록 남기기: ${shareUrl}`
+            : `[CrossAdmit No Data Yet] ${lName} vs ${rName} — Submit the first record: ${shareUrl}`;
       }
       await navigator.clipboard.writeText(payloadText);
       setCopiedLink(true);
@@ -295,7 +296,11 @@ export default function VsDetailClient({
   const leftDisplay = formatUniversityName(left.name, lang, left.countryCode);
   const rightDisplay = formatUniversityName(right.name, lang, right.countryCode);
   const totalPairCount = data.totalPairSubmissionsCount ?? pairSubmissions.length;
-  const leftWins = stats.leftPct >= stats.rightPct;
+  const hasRealData =
+    stats.totalAdmitted > 0 && stats.dataSource !== "none" && stats.dataSource !== "estimated";
+  const noDataLabel =
+    lang === "ko" ? "데이터 없음" : lang === "zh" ? "暂无数据" : lang === "ja" ? "データなし" : "No data";
+  const leftWins = hasRealData && stats.leftPct >= stats.rightPct;
 
   const formatOfficialRate = (u: UniversityProfile) => {
     const s = u.officialStats;
@@ -485,8 +490,10 @@ export default function VsDetailClient({
             HEAD-TO-HEAD COMPARISON
           </span>
           <span className="bg-stone-100 border border-stone-200 rounded-lg px-3 py-1 text-xs sm:text-sm font-bold text-stone-600 tabular">
-            {stats.dataSource === "estimated"
-              ? "Yield 모델 추정 · 첫 실측 기록 참여 가능"
+            {!hasRealData
+              ? lang === "ko"
+                ? "데이터 없음 (n=0) · 첫 실측 기록 참여 가능"
+                : "No data yet (n=0)"
               : `실측 표본 n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`}
           </span>
         </div>
@@ -514,13 +521,13 @@ export default function VsDetailClient({
             </div>
             <div>
               <div
-                className="text-5xl sm:text-6xl font-black tabular leading-none"
-                style={{ color: leftWins ? left.color : "#71717A" }}
+                className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tabular leading-none`}
+                style={{ color: hasRealData ? (leftWins ? left.color : "#71717A") : "#A1A1AA" }}
               >
-                {stats.leftPct.toFixed(1)}%
+                {hasRealData ? `${stats.leftPct.toFixed(1)}%` : noDataLabel}
               </div>
               <div className="text-xs font-bold text-stone-500 mt-1.5">
-                {stats.choseLeft > 0 ? `${stats.choseLeft}명 선택` : "선택 비율"}
+                {hasRealData ? (stats.choseLeft > 0 ? `${stats.choseLeft}명 선택` : "선택 비율") : lang === "ko" ? "실측 기록 없음" : "0 records"}
               </div>
             </div>
             {allUnis.length > 0 && (
@@ -568,13 +575,13 @@ export default function VsDetailClient({
             </div>
             <div>
               <div
-                className="text-5xl sm:text-6xl font-black tabular leading-none"
-                style={{ color: !leftWins ? right.color : "#71717A" }}
+                className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tabular leading-none`}
+                style={{ color: hasRealData ? (!leftWins ? right.color : "#71717A") : "#A1A1AA" }}
               >
-                {stats.rightPct.toFixed(1)}%
+                {hasRealData ? `${stats.rightPct.toFixed(1)}%` : noDataLabel}
               </div>
               <div className="text-xs font-bold text-stone-500 mt-1.5">
-                {stats.choseRight > 0 ? `${stats.choseRight}명 선택` : "선택 비율"}
+                {hasRealData ? (stats.choseRight > 0 ? `${stats.choseRight}명 선택` : "선택 비율") : lang === "ko" ? "실측 기록 없음" : "0 records"}
               </div>
             </div>
             {allUnis.length > 0 && (
@@ -593,44 +600,58 @@ export default function VsDetailClient({
 
         {/* Full-Width Sleek Split Bar */}
         <div className="h-11 rounded-xl border-2 border-[#18181B] bg-stone-100 flex text-sm font-black tabular overflow-hidden">
-          <div
-            className="flex items-center pl-4 text-white truncate"
-            style={{ width: `${stats.leftPct}%`, backgroundColor: left.color }}
-          >
-            {leftDisplay} {stats.leftPct.toFixed(1)}%
-          </div>
-          <div
-            className="flex items-center justify-end pr-4 text-white truncate"
-            style={{ width: `${stats.rightPct}%`, backgroundColor: right.color }}
-          >
-            {stats.rightPct.toFixed(1)}% {rightDisplay}
-          </div>
+          {hasRealData ? (
+            <>
+              <div
+                className="flex items-center pl-4 text-white truncate"
+                style={{ width: `${stats.leftPct}%`, backgroundColor: left.color }}
+              >
+                {leftDisplay} {stats.leftPct.toFixed(1)}%
+              </div>
+              <div
+                className="flex items-center justify-end pr-4 text-white truncate"
+                style={{ width: `${stats.rightPct}%`, backgroundColor: right.color }}
+              >
+                {stats.rightPct.toFixed(1)}% {rightDisplay}
+              </div>
+            </>
+          ) : (
+            <div className="w-full flex items-center justify-center text-xs sm:text-sm font-bold text-stone-500 px-3 text-center">
+              {lang === "ko"
+                ? "데이터 없음 · 아직 실측 동시합격 기록이 없습니다"
+                : lang === "zh"
+                  ? "暂无数据 · 尚无实测同时录取记录"
+                  : lang === "ja"
+                    ? "データなし · まだ実測データがありません"
+                    : "No data yet · No observed cross-admit records"}
+            </div>
+          )}
         </div>
 
         <div className="bg-[#18181B] text-white rounded-xl px-5 py-3.5 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-3">
           <span>
-            {stats.dataSource === "estimated" || stats.totalAdmitted < 15
+            {!hasRealData || stats.totalAdmitted < 15
               ? lang === "ko"
-                ? stats.dataSource === "estimated"
-                  ? `아직 실측 동시합격 기록이 없는 조합입니다 — 두 대학 모두 합격했다면 15초 익명 기록으로 첫 실측 데이터를 열어주세요.`
-                  : `현재 실측 표본 n=${stats.totalAdmitted.toLocaleString()}건 — 두 대학 모두 합격했다면 15초 익명 기록으로 정확도를 높여주세요.`
+                ? !hasRealData
+                  ? `데이터 없음 — 두 대학 모두 합격했다면 로그인 없이 10초 익명 기록으로 첫 실측 데이터를 열어주세요.`
+                  : `현재 실측 표본 n=${stats.totalAdmitted.toLocaleString()}건 — 두 대학 모두 합격했다면 10초 익명 기록으로 정확도를 높여주세요.`
                 : lang === "zh"
-                  ? `当前实测样本 ${stats.dataSource === "estimated" ? "待补充" : `n=${stats.totalAdmitted}`} — 同时录取这两所？花15秒匿名提交让统计更精准。`
+                  ? `当前实测样本 ${!hasRealData ? "暂无数据" : `n=${stats.totalAdmitted}`} — 同时录取这两所？免登录10秒匿名提交让统计更精准。`
                   : lang === "ja"
-                    ? `現在の実測データ ${stats.dataSource === "estimated" ? "募集中" : `n=${stats.totalAdmitted}件`} — 両方に合格したら15秒の匿名記録で精度アップにご協力ください。`
-                    : stats.dataSource === "estimated"
-                      ? `No direct cross-admit records yet — got into both ${leftDisplay} & ${rightDisplay}? Add your 15-second anonymous choice.`
-                      : `Only n=${stats.totalAdmitted.toLocaleString()} cross-admits recorded — got into both? Add your 15-second anonymous choice to sharpen this split.`
+                    ? `現在の実測データ ${!hasRealData ? "データなし" : `n=${stats.totalAdmitted}件`} — 両方に合格したらログイン不要10秒で匿名記録できます。`
+                    : !hasRealData
+                      ? `No data yet — got into both ${leftDisplay} & ${rightDisplay}? Add your 10-second anonymous choice (no login).`
+                      : `Only n=${stats.totalAdmitted.toLocaleString()} cross-admits recorded — got into both? Add your 10-second anonymous choice to sharpen this split.`
               : lang === "ko"
-                ? "두 대학에 동시 합격하셨나요? 15초 익명 기록으로 최종 선택을 남기면 통계가 실시간으로 정교해집니다."
+                ? "두 대학에 동시 합격하셨나요? 로그인 없이 10초 익명 기록으로 최종 선택을 남기면 통계가 실시간으로 정교해집니다."
                 : lang === "zh"
-                  ? "同时拿到两所大学的录取了吗？花15秒匿名记录你的最终选择，实时更新偏好统计。"
+                  ? "同时拿到两所大学的录取了吗？免登录10秒匿名记录你的最终选择，实时更新偏好统计。"
                   : lang === "ja"
-                    ? "両方の大学に合格しましたか？15秒の匿名記録で最終進学先を共有すると統計がリアルタイム更新されます。"
-                    : `Admitted to both ${leftDisplay} and ${rightDisplay}? Add your 15-second anonymous choice to update this live split.`}
+                    ? "両方の大学に合格しましたか？ログイン不要10秒の匿名記録で最終進学先を共有すると統計がリアルタイム更新されます。"
+                    : `Admitted to both ${leftDisplay} and ${rightDisplay}? Add your 10-second anonymous choice (no login) to update this live split.`}
           </span>
           <Link
-            href={`/crossadmit/register?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(
+            href={`/go?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(
               right.slug
             )}&ref=vs_cta`}
             className="bg-[#A3E635] text-[#111111] rounded-lg px-4 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shrink-0"
@@ -638,12 +659,12 @@ export default function VsDetailClient({
             <FilePlus2 className="w-4 h-4" />
             <span>
               {lang === "ko"
-                ? "15초 익명 선택 기록하기 →"
+                ? "로그인 없이 10초 등록 →"
                 : lang === "zh"
-                  ? "15秒匿名记录选择 →"
+                  ? "免登录10秒提交 →"
                   : lang === "ja"
-                    ? "15秒で匿名記録する →"
-                    : "Add 15s anonymous choice →"}
+                    ? "ログイン不要10秒登録 →"
+                    : "Add in 10s (no login) →"}
             </span>
           </Link>
         </div>

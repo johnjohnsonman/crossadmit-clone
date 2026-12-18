@@ -118,7 +118,9 @@ export default function Navbar() {
                 CROSSADMIT
               </span>
             </Link>
-            <VisitorCounterPill />
+            <div className="hidden sm:block">
+              <VisitorCounterPill />
+            </div>
           </div>
 
           {/* Desktop Navigation (compact labels on xl 1280-1535px, full labels + icons on 2xl 1536px+ — NEVER overlaps Submit!) */}
@@ -166,11 +168,20 @@ export default function Navbar() {
             </Link>
 
             <Link
-              href="/crossadmit/register"
-              className="hidden sm:inline-flex nb-btn bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap"
+              href="/go"
+              className="inline-flex nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-black items-center gap-1 whitespace-nowrap shrink-0"
             >
-              <FilePlus2 className="w-3.5 h-3.5" />
-              <span>{t.nav.registerShort}</span>
+              <FilePlus2 className="w-3.5 h-3.5 shrink-0" />
+              <span className="sm:hidden">
+                {lang === "ko"
+                  ? "내 결과 입력"
+                  : lang === "zh"
+                    ? "记录录取"
+                    : lang === "ja"
+                      ? "結果登録"
+                      : "Add Result"}
+              </span>
+              <span className="hidden sm:inline">{t.nav.registerShort}</span>
             </Link>
 
             <LanguageDropdown />
