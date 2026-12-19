@@ -512,9 +512,11 @@ export default function SchoolRawDbPanel({
                     </div>
                   )}
 
-                  <p className={`text-[13px] font-medium text-stone-700 leading-relaxed break-words ${isExpanded ? "" : "line-clamp-3"}`}>
-                    {row.review || (row.offerCount >= 2 ? "복수합격 후 최종 선택 등록" : "합격 기록")}
-                  </p>
+                  {row.review && (
+                    <p className={`text-[13px] font-medium text-stone-700 leading-relaxed break-words ${isExpanded ? "" : "line-clamp-3"}`}>
+                      {row.review}
+                    </p>
+                  )}
                 </article>
               );
             })}
@@ -655,11 +657,7 @@ export default function SchoolRawDbPanel({
                         </td>
                         <td className="py-2.5 px-3 align-top text-stone-700 font-medium leading-relaxed">
                           <p className="line-clamp-2">
-                            {row.review || (
-                              <span className="text-stone-400">
-                                {row.offerCount >= 2 ? "복수합격 후 최종 선택 등록" : "합격 기록"}
-                              </span>
-                            )}
+                            {row.review || <span className="text-stone-400">—</span>}
                           </p>
                         </td>
                         <td className="py-2.5 px-2 align-top text-center">

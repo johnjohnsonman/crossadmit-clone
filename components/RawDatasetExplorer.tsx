@@ -1936,17 +1936,15 @@ export default function RawDatasetExplorer() {
                     )}
 
                     {/* Readable Review Quote */}
-                    <p
-                      className={`text-[13px] font-medium text-stone-700 leading-relaxed break-words ${
-                        isExpanded || expandAllReviews ? "whitespace-pre-line" : "line-clamp-3"
-                      }`}
-                    >
-                      {row.review || (
-                        <span className="text-stone-400">
-                          {row.offerCount >= 2 ? "복수합격 후 최종 선택 등록" : "합격 기록"}
-                        </span>
-                      )}
-                    </p>
+                    {row.review && (
+                      <p
+                        className={`text-[13px] font-medium text-stone-700 leading-relaxed break-words ${
+                          isExpanded || expandAllReviews ? "whitespace-pre-line" : "line-clamp-3"
+                        }`}
+                      >
+                        {row.review}
+                      </p>
+                    )}
 
                     {isExpanded && (
                       <div className="pt-2 border-t border-amber-200 flex items-center justify-between gap-2">
@@ -2253,11 +2251,7 @@ export default function RawDatasetExplorer() {
                         </td>
                         <td className="py-2.5 px-3 align-top text-stone-700 font-medium leading-relaxed">
                           <div className={expandAllReviews ? "whitespace-pre-line" : "line-clamp-2"}>
-                            {row.review || (
-                              <span className="text-stone-400">
-                                {row.offerCount >= 2 ? "복수합격 후 최종 선택 등록" : "합격 기록"}
-                              </span>
-                            )}
+                            {row.review || <span className="text-stone-400">—</span>}
                           </div>
                         </td>
                         <td className="py-2.5 px-2.5 align-top text-center">
