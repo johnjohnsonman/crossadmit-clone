@@ -80,6 +80,11 @@ export default function Footer() {
           <div className="space-y-2">
             <div className="font-black text-[#FDE047] uppercase">{t.footer.platformTitle}</div>
             <ul className="space-y-1.5 text-stone-300 font-semibold">
+              <li>
+                <Link href="/poll" className="text-[#FDE047] font-black hover:underline">
+                  {lang === "ko" ? "🔥 어디갈까요? (복수합격 실시간 투표)" : "🔥 Where Should I Go? (Live Decision Polls)"}
+                </Link>
+              </li>
               <li><Link href="/" className="hover:text-[#FDE047]">{t.footer.linkVs}</Link></li>
               <li><Link href="/rankings" className="hover:text-[#FDE047]">{t.footer.linkRankings}</Link></li>
               <li><Link href="/tier" className="hover:text-[#FDE047]">{lang === "ko" ? "승률(%) 구간표 · 16강 월드컵" : "Rate % Bands & World Cup"}</Link></li>

@@ -14,6 +14,7 @@ import {
 } from "@/lib/supabase";
 import type { CrossAdmitSubmission, CrossAdmitSpecs, AdmissionRecord } from "@/lib/types";
 import { sanitizeUserText, sanitizeStringArray, sanitizeRecordMap } from "@/lib/security";
+import { attachG2gCookie } from "@/lib/premiumServer";
 
 export async function GET(request: Request) {
   try {
@@ -258,12 +259,15 @@ export async function POST(request: Request) {
       upsertAdmissionToSupabase(newAdmRecord),
     ]);
 
-    return NextResponse.json({
+    const res = NextResponse.json({
       success: true,
       id: newSubmission.id,
       submission: newSubmission,
       persistedToSupabase: sbCa.ok && sbAdm.ok,
+      g2gUnlocked24h: true,
     });
+    attachG2gCookie(res, "admission_submit");
+    return res;
   } catch (error) {
     console.error("[API /crossadmit POST] Error:", error);
     return NextResponse.json({ success: false, error: "Failed to save submission" }, { status: 500 });

@@ -14,20 +14,28 @@ import {
   ShieldCheck,
   Award,
   Target,
-  PlaySquare,
+  Flame,
+  ShoppingBag,
   BookOpen,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import LanguageDropdown from "./LanguageDropdown";
 import VisitorCounterPill from "./VisitorCounterPill";
-import { pickLang, SITE_COPY } from "@/lib/siteTranslations";
 
 export default function Navbar() {
   const pathname = usePathname();
   const { lang, verifiedUniversity, t } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Streamlined 6 core top-level navigation items (YouTube moved inside each /univ/[slug] lounge; Map/Match/Guides in Home + Footer + Mobile Drawer)
   const navItems = [
+    {
+      href: "/poll",
+      label: lang === "ko" ? "어디갈까요?" : lang === "zh" ? "选校投票" : lang === "ja" ? "どっち行く?" : "Polls",
+      compactLabel: lang === "ko" ? "어디갈까요?" : "Polls",
+      icon: Flame,
+      match: (p: string) => p.startsWith("/poll"),
+    },
     {
       href: "/vs",
       label: t.nav.home,
@@ -37,17 +45,10 @@ export default function Navbar() {
     },
     {
       href: "/raw",
-      label: t.nav.raw,
-      compactLabel: lang === "ko" ? "로우 DB" : lang === "zh" ? "原始库" : lang === "ja" ? "生データ" : "Raw DB",
+      label: lang === "ko" ? "합격 DB" : t.nav.raw,
+      compactLabel: lang === "ko" ? "합격 DB" : lang === "zh" ? "原始库" : lang === "ja" ? "生データ" : "Raw DB",
       icon: Database,
       match: (p: string) => p.startsWith("/raw") || p.startsWith("/admissions"),
-    },
-    {
-      href: "/match",
-      label: t.nav.match || "스펙 매칭",
-      compactLabel: lang === "ko" ? "스펙 매칭" : lang === "zh" ? "背景匹配" : lang === "ja" ? "マッチ" : "Match",
-      icon: Target,
-      match: (p: string) => p.startsWith("/match"),
     },
     {
       href: "/rankings",
@@ -55,20 +56,6 @@ export default function Navbar() {
       compactLabel: lang === "ko" ? "랭킹" : lang === "zh" ? "榜单" : lang === "ja" ? "順位" : "Rankings",
       icon: Award,
       match: (p: string) => p.startsWith("/rankings") || p.startsWith("/tier"),
-    },
-    {
-      href: "/map",
-      label: t.nav.map,
-      compactLabel: lang === "ko" ? "지도" : lang === "zh" ? "地图" : lang === "ja" ? "地図" : "Map",
-      icon: Map,
-      match: (p: string) => p.startsWith("/map"),
-    },
-    {
-      href: "/youtube",
-      label: pickLang(lang, SITE_COPY.navYoutube),
-      compactLabel: lang === "ko" ? "유튜브" : "YouTube",
-      icon: PlaySquare,
-      match: (p: string) => p.startsWith("/videos") || p.startsWith("/youtube"),
     },
     {
       href: "/lounge",
@@ -82,27 +69,11 @@ export default function Navbar() {
         p.startsWith("/study-in-korea"),
     },
     {
-      href: "/guides",
-      label:
-        lang === "ko"
-          ? "가이드·자료실"
-          : lang === "zh"
-          ? "指南·资料"
-          : lang === "ja"
-          ? "ガイド·資料"
-          : lang === "vi"
-          ? "Cẩm nang"
-          : "Guides",
-      compactLabel:
-        lang === "ko"
-          ? "자료실"
-          : lang === "zh"
-          ? "指南"
-          : lang === "ja"
-          ? "ガイド"
-          : "Guides",
-      icon: BookOpen,
-      match: (p: string) => p.startsWith("/guides"),
+      href: "/store",
+      label: lang === "ko" ? "스토어" : lang === "zh" ? "商店" : lang === "ja" ? "ストア" : "Store",
+      compactLabel: lang === "ko" ? "스토어" : "Store",
+      icon: ShoppingBag,
+      match: (p: string) => p.startsWith("/store"),
     },
   ];
 
@@ -205,6 +176,12 @@ export default function Navbar() {
           <div className="grid grid-cols-5 gap-1">
             {[
               {
+                href: "/poll",
+                label: lang === "ko" ? "어디갈까요" : "Polls",
+                icon: Flame,
+                active: Boolean(pathname?.startsWith("/poll")),
+              },
+              {
                 href: "/vs",
                 label: lang === "ko" ? "VS 비교" : "VS",
                 icon: BarChart3,
@@ -224,15 +201,9 @@ export default function Navbar() {
               },
               {
                 href: "/lounge",
-                label: lang === "ko" ? "게시판" : "Boards",
+                label: lang === "ko" ? "라운지" : "Boards",
                 icon: Building2,
                 active: Boolean(pathname?.startsWith("/lounge") || pathname?.startsWith("/univ")),
-              },
-              {
-                href: "/match",
-                label: lang === "ko" ? "매칭" : "Match",
-                icon: Target,
-                active: Boolean(pathname?.startsWith("/match")),
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -276,17 +247,28 @@ export default function Navbar() {
                 );
               })}
               <Link
-                href="/store"
+                href="/match"
                 onClick={() => setMobileOpen(false)}
-                className={`nb-btn px-3 py-2 text-xs font-black flex items-center gap-1.5 ${
-                  pathname?.startsWith("/store")
-                    ? "bg-[#111111] text-[#FDE047]"
-                    : "bg-[#FFFBEB] text-[#111111]"
-                }`}
+                className="nb-btn bg-white text-[#111111] px-3 py-2 text-xs font-black flex items-center gap-1.5"
               >
-                <span className="truncate">
-                  {lang === "ko" ? "🛍️ 캠퍼스 스토어" : "🛍️ Campus Store"}
-                </span>
+                <Target className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{lang === "ko" ? "스펙 매칭" : "Spec Match"}</span>
+              </Link>
+              <Link
+                href="/map"
+                onClick={() => setMobileOpen(false)}
+                className="nb-btn bg-white text-[#111111] px-3 py-2 text-xs font-black flex items-center gap-1.5"
+              >
+                <Map className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{lang === "ko" ? "대학 지도" : "World Map"}</span>
+              </Link>
+              <Link
+                href="/guides"
+                onClick={() => setMobileOpen(false)}
+                className="nb-btn bg-white text-[#111111] px-3 py-2 text-xs font-black flex items-center gap-1.5"
+              >
+                <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{lang === "ko" ? "가이드·유학" : "Guides"}</span>
               </Link>
               <Link
                 href="/premium"

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getSupabaseAdmin } from "@/lib/supabase";
-import { PASS_COOKIE_NAME, type PassEntitlement, type PassTier } from "@/lib/premium";
+import { G2G_COOKIE_NAME, PASS_COOKIE_NAME, type PassEntitlement, type PassTier } from "@/lib/premium";
 import { signPassToken, verifyPassToken, resolveTierFromProduct } from "@/lib/premiumServer";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +31,14 @@ export async function GET() {
       return NextResponse.json({
         success: true,
         ...verified,
+      });
+    }
+    const g2gToken = store.get(G2G_COOKIE_NAME)?.value;
+    const verifiedG2g = verifyPassToken(g2gToken);
+    if (verifiedG2g && verifiedG2g.unlocked) {
+      return NextResponse.json({
+        success: true,
+        ...verifiedG2g,
       });
     }
     return NextResponse.json({

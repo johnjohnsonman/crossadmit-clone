@@ -2503,15 +2503,20 @@ export default function RawDatasetExplorer() {
                       <Crown className="w-4 h-4" />
                       <span>
                         {lang === "ko"
-                          ? `3년 패스 혜택 · 전체 ${totalFiltered.toLocaleString()}건 열람 안내 보기 →`
-                          : `See Pass Details & Unlock All ${totalFiltered.toLocaleString()} Records →`}
+                          ? `3년 패스 ($9.90) · 전체 ${totalFiltered.toLocaleString()}건 열기 →`
+                          : `3-Year Pass ($9.90) · Unlock All ${totalFiltered.toLocaleString()} →`}
                       </span>
                     </Link>
-                    <span className="text-[11px] font-bold text-stone-600">
-                      {lang === "ko"
-                        ? "자동결제 없음 · 1회 결제($9.90) · 7일 환불"
-                        : "One-time $9.90 · No auto-renewal · 7-day refund"}
-                    </span>
+                    <Link
+                      href="/crossadmit/register"
+                      className="nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-4 py-2.5 text-xs font-black inline-flex items-center gap-1"
+                    >
+                      <span>
+                        {lang === "ko"
+                          ? "🎁 또는 내 합격 10초 등록하고 24시간 무료 열기"
+                          : "🎁 Or submit result (10s) for 24h free access"}
+                      </span>
+                    </Link>
                   </div>
                 </div>
               ) : remainingCount > 0 ? (

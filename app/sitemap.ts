@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
+    { url: `${baseUrl}/poll`, lastModified: now, changeFrequency: "daily", priority: 0.98 },
     { url: `${baseUrl}/vs`, lastModified: now, changeFrequency: "daily", priority: 0.98 },
     { url: `${baseUrl}/match`, lastModified: now, changeFrequency: "daily", priority: 0.97 },
     { url: `${baseUrl}/rankings`, lastModified: now, changeFrequency: "daily", priority: 0.96 },

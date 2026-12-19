@@ -105,11 +105,32 @@ export default function VsDebateComments({
   const [replyText, setReplyText] = useState<string>("");
   const [replyBusy, setReplyBusy] = useState(false);
 
-  // Delete state
+  // Delete state + browser auto-author token (lets authors delete without password on same browser!)
   const [deleteOpenId, setDeleteOpenId] = useState<string | null>(null);
   const [deletePw, setDeletePw] = useState<string>("");
+  const [myCommentIds, setMyCommentIds] = useState<Record<string, boolean>>({});
   const [likedIds, setLikedIds] = useState<Record<string, boolean>>({});
   const [reportedIds, setReportedIds] = useState<Record<string, boolean>>({});
+
+  const getOrCreateAuthorToken = (): string => {
+    if (typeof window === "undefined") return "";
+    let t = window.localStorage.getItem("ca_author_token_v1") || "";
+    if (!t) {
+      t = `tok_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+      window.localStorage.setItem("ca_author_token_v1", t);
+    }
+    return t;
+  };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const saved = JSON.parse(window.localStorage.getItem("ca_vs_my_comments_v1") || "{}") as Record<string, boolean>;
+      if (saved && typeof saved === "object") setMyCommentIds(saved);
+    } catch {
+      // ignore
+    }
+  }, []);
 
   const neutralLabel = pickLang(lang, {
     ko: "중립",
@@ -229,12 +250,24 @@ export default function VsDebateComments({
           verifiedUni: verifiedUniversity?.shortName,
           text: text.trim(),
           password: password.trim() || undefined,
+          authorToken: getOrCreateAuthorToken(),
         }),
       });
       const j = await res.json();
       if (!res.ok || !j.success) {
         setErrorMsg(j.error || (isKo ? "등록에 실패했습니다." : "Failed to submit comment."));
         return;
+      }
+      if (j.comment?.id && typeof window !== "undefined") {
+        setMyCommentIds((prev) => {
+          const next = { ...prev, [j.comment.id]: true };
+          try {
+            window.localStorage.setItem("ca_vs_my_comments_v1", JSON.stringify(next));
+          } catch {
+            // ignore
+          }
+          return next;
+        });
       }
       setText("");
       await loadComments();
@@ -318,8 +351,8 @@ export default function VsDebateComments({
     }
   };
 
-  const handleDelete = async (commentId: string) => {
-    if (!deletePw.trim()) return;
+  const handleDelete = async (commentId: string, directByToken = false) => {
+    if (!directByToken && !deletePw.trim()) return;
     const res = await fetch("/api/vs/comments", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -328,7 +361,8 @@ export default function VsDebateComments({
         left: leftSlug,
         right: rightSlug,
         commentId,
-        password: deletePw.trim(),
+        password: directByToken ? undefined : deletePw.trim(),
+        authorToken: getOrCreateAuthorToken(),
       }),
     });
     const j = await res.json();
@@ -655,15 +689,21 @@ export default function VsDebateComments({
                     <CornerDownRight className="w-3 h-3" />
                     <span>{isKo ? `답글${c.replies.length ? ` (${c.replies.length})` : ""}` : `Reply${c.replies.length ? ` (${c.replies.length})` : ""}`}</span>
                   </button>
-                  {c.hasPassword && (
+                  {(c.hasPassword || myCommentIds[c.id]) && (
                     <button
                       type="button"
                       onClick={() => {
+                        if (myCommentIds[c.id]) {
+                          if (window.confirm(isKo ? "내 댓글을 삭제할까요?" : "Delete your comment?")) {
+                            void handleDelete(c.id, true);
+                          }
+                          return;
+                        }
                         setDeleteOpenId(deleteOpenId === c.id ? null : c.id);
                         setDeletePw("");
                       }}
                       className="text-stone-400 hover:text-rose-600 p-0.5 cursor-pointer"
-                      title={isKo ? "삭제" : "Delete"}
+                      title={myCommentIds[c.id] ? (isKo ? "내 댓글 바로 삭제" : "Delete my comment") : (isKo ? "비밀번호로 삭제" : "Delete")}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

@@ -485,6 +485,16 @@ export default function MultiSchoolVsMatrix({
                         <ArrowRight className="w-4 h-4" />
                       </button>
                       <Link
+                        href="/poll"
+                        className="nb-btn bg-[#A3E635] text-[#111111] w-full py-2.5 text-xs font-black inline-flex items-center justify-center gap-1"
+                      >
+                        <span>
+                          {isKo
+                            ? "🎁 또는 내 고민/합격 10초 올리고 24시간 무료로 열기 →"
+                            : "🎁 Or post your dilemma/result in 10s for 24h free access →"}
+                        </span>
+                      </Link>
+                      <Link
                         href="/premium"
                         className="text-xs font-bold text-stone-500 hover:text-[#111111] underline inline-flex items-center justify-center gap-1"
                       >

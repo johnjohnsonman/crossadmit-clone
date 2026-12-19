@@ -19,10 +19,17 @@ export function usePassEntitlement() {
       if (json.success) {
         const next: PassEntitlement = {
           unlocked: Boolean(json.unlocked),
-          tier: json.unlocked ? (json.tier === "pro" ? "pro" : "season") : "free",
+          tier: json.unlocked
+            ? json.tier === "pro"
+              ? "pro"
+              : json.tier === "g2g"
+              ? "g2g"
+              : "season"
+            : "free",
           email: json.email,
           orderId: json.orderId,
           unlockedAt: json.unlockedAt,
+          expiresAt: json.expiresAt,
         };
         cachedClientEntitlement = next;
         setEntitlement(next);
@@ -44,7 +51,8 @@ export function usePassEntitlement() {
   }, []);
 
   useEffect(() => {
-    if (cachedClientEntitlement) {
+    // Always re-check server when locked or when a timed G2G pass is active
+    if (cachedClientEntitlement?.unlocked && cachedClientEntitlement.tier !== "g2g") {
       setLoading(false);
       return;
     }
@@ -52,7 +60,9 @@ export function usePassEntitlement() {
       const raw = window.localStorage.getItem(PASS_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as PassEntitlement;
-        if (parsed?.unlocked) {
+        const notExpired =
+          !parsed.expiresAt || new Date(parsed.expiresAt).getTime() > Date.now();
+        if (parsed?.unlocked && notExpired) {
           cachedClientEntitlement = parsed;
           setEntitlement(parsed);
         }

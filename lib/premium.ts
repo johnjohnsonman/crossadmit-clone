@@ -2,14 +2,16 @@ export type PassTier = "season" | "pro";
 
 export interface PassEntitlement {
   unlocked: boolean;
-  tier: PassTier | "free";
+  tier: PassTier | "g2g" | "free";
   email?: string;
   orderId?: string;
   unlockedAt?: string;
+  expiresAt?: string;
 }
 
 export const FREE_RAW_LIMIT = 30;
 export const PASS_COOKIE_NAME = "ca_pass_v1";
+export const G2G_COOKIE_NAME = "ca_g2g_v1";
 export const PASS_STORAGE_KEY = "crossadmit_pass_v1";
 
 export const PASS_PLANS: Record<

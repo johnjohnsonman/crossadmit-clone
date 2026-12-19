@@ -1,5 +1,6 @@
 import crypto from "crypto";
-import type { PassEntitlement, PassTier } from "./premium";
+import type { NextResponse } from "next/server";
+import { G2G_COOKIE_NAME, type PassEntitlement, type PassTier } from "./premium";
 
 function getSigningSecret(): string {
   return (
@@ -33,10 +34,31 @@ export function verifyPassToken(token: string | undefined | null): PassEntitleme
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
     const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as PassEntitlement;
     if (!parsed || !parsed.unlocked) return null;
+    if (parsed.expiresAt && new Date(parsed.expiresAt).getTime() < Date.now()) return null;
     return parsed;
   } catch {
     return null;
   }
+}
+
+export function attachG2gCookie(res: NextResponse, source = "contribution"): PassEntitlement {
+  const now = Date.now();
+  const ent: PassEntitlement = {
+    unlocked: true,
+    tier: "g2g",
+    orderId: `g2g-${source}-${now.toString(36)}`,
+    unlockedAt: new Date(now).toISOString(),
+    expiresAt: new Date(now + 24 * 60 * 60 * 1000).toISOString(),
+  };
+  const token = signPassToken(ent);
+  res.cookies.set(G2G_COOKIE_NAME, token, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 24, // 24 hours
+  });
+  return ent;
 }
 
 export function resolveTierFromProduct(productId?: string | null, amountCents?: number | null): PassTier {

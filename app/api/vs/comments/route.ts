@@ -34,6 +34,7 @@ export interface VsDebateComment {
   hidden?: boolean;
   hasPassword?: boolean;
   passwordHash?: string;
+  authorTokenHash?: string;
   replies: VsDebateReply[];
   createdAt: string;
 }
@@ -78,9 +79,10 @@ function checkPostRate(ip: string): boolean {
   return cur.count <= 6;
 }
 
-function stripPrivateFields(c: VsDebateComment): Omit<VsDebateComment, "passwordHash"> {
-  const { passwordHash: _pw, ...pub } = c;
+function stripPrivateFields(c: VsDebateComment): Omit<VsDebateComment, "passwordHash" | "authorTokenHash"> {
+  const { passwordHash: _pw, authorTokenHash: _at, ...pub } = c;
   void _pw;
+  void _at;
   return pub;
 }
 
@@ -113,6 +115,7 @@ async function fetchCommentsForPair(pairKey: string): Promise<VsDebateComment[]>
               hidden: Boolean(p.hidden || Number(p.reports || 0) >= 3),
               hasPassword: Boolean(p.hasPassword),
               passwordHash: p.passwordHash ? String(p.passwordHash) : undefined,
+              authorTokenHash: p.authorTokenHash ? String(p.authorTokenHash) : undefined,
               replies: Array.isArray(p.replies) ? p.replies : [],
               createdAt: String(p.createdAt || row.created_at || new Date().toISOString()),
             } as VsDebateComment;
@@ -214,6 +217,7 @@ export async function POST(request: Request) {
       verifiedUni?: string;
       text?: string;
       password?: string;
+      authorToken?: string;
       commentId?: string;
       replyId?: string;
       items?: VsDebateComment[];
@@ -284,7 +288,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, hidden: Boolean(target.hidden) });
     }
 
-    // 3. DELETE with password
+    // 3. DELETE with password OR browser authorToken
     if (action === "delete" && body.commentId) {
       const list = await fetchCommentsForPair(pairKey);
       const target = list.find((c) => c.id === body.commentId);
@@ -292,7 +296,12 @@ export async function POST(request: Request) {
         return NextResponse.json({ success: false, error: "Comment not found" }, { status: 404 });
       }
       const pwHash = hashPassword(body.password);
-      if (!target.passwordHash || !pwHash || target.passwordHash !== pwHash) {
+      const tokenHash = hashPassword(body.authorToken);
+      const okByPw = Boolean(target.passwordHash && pwHash && target.passwordHash === pwHash);
+      const okByToken = Boolean(
+        target.authorTokenHash && tokenHash && target.authorTokenHash === tokenHash
+      );
+      if (!okByPw && !okByToken) {
         return NextResponse.json(
           { success: false, error: "비밀번호가 일치하지 않습니다." },
           { status: 403 }
@@ -359,6 +368,7 @@ export async function POST(request: Request) {
 
     // 5. CREATE NEW COMMENT
     const pwHash = hashPassword(body.password);
+    const authorTokenHash = hashPassword(body.authorToken);
     const created: VsDebateComment = {
       id: `vsc-${Date.now()}-${crypto.randomBytes(3).toString("hex")}`,
       pairKey,
@@ -371,6 +381,7 @@ export async function POST(request: Request) {
       hidden: false,
       hasPassword: Boolean(pwHash),
       passwordHash: pwHash,
+      authorTokenHash,
       replies: [],
       createdAt: new Date().toISOString(),
     };

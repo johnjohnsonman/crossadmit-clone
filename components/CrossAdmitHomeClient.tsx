@@ -685,87 +685,96 @@ export default function CrossAdmitHomeClient({
         </div>
       </section>
 
-      {/* 5. UNIVERSITY YOUTUBE VIDEO HUB — Dedicated Single Section (3 Cards + "전체 보기") */}
-      {regionVideos.length > 0 && (
-        <section className="border-t border-stone-200/80 pt-10 sm:pt-12 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div className="space-y-1">
-              <span className="text-[11px] font-black text-stone-500 uppercase tracking-wider">
-                CAMPUS & ADMISSIONS VIDEO ARCHIVE · {totalVideoCount.toLocaleString()} VIDEOS ({videoSchoolCount.toLocaleString()} SCHOOLS)
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
-                {pickLang(lang, SITE_COPY.home.youtubeTitle)}
-              </h2>
-              <p className="text-xs sm:text-sm font-medium text-stone-500">
-                {pickLang(lang, SITE_COPY.home.youtubeDesc)}
-              </p>
-            </div>
+      {/* 5. HOT "어디갈까요?" DECISION POLLS SPOTLIGHT (Replaces YouTube archive — videos now live inside each /univ/[slug] lounge) */}
+      <section className="border-t border-stone-200/80 pt-10 sm:pt-12 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1 rounded bg-[#18181B] text-[#FDE047] px-2 py-0.5 text-[11px] font-black uppercase tracking-wider">
+              🔥 LIVE DECISION POLLS · NO LOGIN
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
+              {lang === "ko" ? "어디갈까요? 실시간 고민 투표" : "Where Should I Go? Live Polls"}
+            </h2>
+            <p className="text-xs sm:text-sm font-medium text-stone-500">
+              {lang === "ko"
+                ? "복수합격생들의 실제 최종 등록 고민에 로그인 없이 1초 만에 투표하고, 내 고민도 올려보세요."
+                : "Vote in 1 click on real cross-admitted students' final enrollment dilemmas — zero login."}
+            </p>
+          </div>
+          <Link
+            href="/poll"
+            className="nb-btn bg-[#18181B] text-[#FDE047] px-5 py-2.5 text-xs font-black inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
+          >
+            <span>{lang === "ko" ? "전체 투표 & 내 고민 올리기" : "Open Poll Arena"}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            {
+              id: "poll-snu-med-vs-harvard",
+              titleKo: "서울대 의대 vs 하버드 학부, 꿈은 의사예요",
+              titleEn: "SNU Medical School vs Harvard Undergrad (Pre-Med)",
+              aKo: "서울대 의대",
+              aEn: "SNU Med",
+              bKo: "하버드",
+              bEn: "Harvard",
+              pct: 68,
+              votes: "6,360",
+            },
+            {
+              id: "poll-hypsm-3way",
+              titleKo: "하버드·스탠포드·MIT 3관왕, 최종 등록 어디로...?",
+              titleEn: "Harvard vs Stanford vs MIT — lucky enough to get all 3",
+              aKo: "스탠포드",
+              aEn: "Stanford",
+              bKo: "하버드",
+              bEn: "Harvard",
+              pct: 51,
+              votes: "21,000",
+            },
+            {
+              id: "poll-ucb-cmu-cs",
+              titleKo: "UC 버클리 EECS vs CMU CS, 학비 2.8억 차이",
+              titleEn: "UC Berkeley EECS vs CMU SCS — $280k tuition gap",
+              aKo: "UC 버클리",
+              aEn: "UC Berkeley",
+              bKo: "CMU",
+              bEn: "CMU",
+              pct: 64,
+              votes: "13,000",
+            },
+          ].map((card) => (
             <Link
-              href="/youtube"
-              className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
+              key={card.id}
+              href={`/poll?id=${card.id}`}
+              className="rounded-2xl border-2 border-[#18181B] bg-[#151D2B] text-white hover:shadow-[0_6px_0_#18181B] hover:-translate-y-0.5 p-5 flex flex-col justify-between gap-4 transition group"
             >
-              <span>
-                {pickLang(lang, SITE_COPY.home.viewAllYoutube)} ({totalVideoCount.toLocaleString()})
-              </span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="text-sm sm:text-base font-black leading-snug group-hover:text-[#FDE047] transition">
+                  {lang === "ko" ? card.titleKo : card.titleEn}
+                </h3>
+                <span className="rounded-lg bg-[#FDE047] text-[#111111] px-2.5 py-1 text-xs font-black tabular shrink-0">
+                  {card.pct}%
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <span className="rounded-xl bg-[#1A2F4B] border border-[#284A73] text-sky-200 px-3 py-2 text-xs font-black text-center truncate">
+                  {lang === "ko" ? card.aKo : card.aEn}
+                </span>
+                <span className="rounded-xl bg-[#3A2B1C] border border-[#5B4227] text-amber-200 px-3 py-2 text-xs font-black text-center truncate">
+                  {lang === "ko" ? card.bKo : card.bEn}
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 pt-1 border-t border-slate-800">
+                <span>{lang === "ko" ? `투표 ${card.votes}명` : `${card.votes} votes`}</span>
+                <span className="text-[#FDE047] font-black">{lang === "ko" ? "1초 투표 →" : "Vote →"}</span>
+              </div>
             </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {regionVideos.map((v) => (
-              <Link
-                key={`${v.univSlug}-${v.id}`}
-                href={`/youtube?univ=${encodeURIComponent(v.univSlug)}`}
-                className="rounded-2xl border-2 border-stone-200 hover:border-[#18181B] hover:shadow-[0_6px_0_#18181B] hover:-translate-y-0.5 bg-white overflow-hidden flex flex-col transition group"
-              >
-                <div className="relative aspect-video bg-stone-900 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
-                    alt={v.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition flex items-center justify-center">
-                    <span className="w-12 h-12 rounded-full bg-[#18181B]/90 text-[#FDE047] flex items-center justify-center shadow-lg group-hover:scale-110 transition">
-                      <Play className="w-5 h-5 fill-current ml-0.5" />
-                    </span>
-                  </div>
-                  {v.duration && (
-                    <span className="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-black px-1.5 py-0.5 rounded tabular">
-                      {v.duration}
-                    </span>
-                  )}
-                </div>
-                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <UniversityEmblem
-                        shortName={v.univShort}
-                        color={v.univColor}
-                        logoUrl={v.univLogoUrl}
-                        countryCode={v.univCountryCode}
-                        size="xs"
-                      />
-                      <span className="text-xs font-black text-stone-700 truncate">
-                        {formatUniversityName(v.univName, lang, v.univCountryCode)}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-black text-[#111111] leading-snug line-clamp-2 group-hover:underline">
-                      {v.title}
-                    </h3>
-                  </div>
-                  <div className="flex items-center justify-between text-[11px] font-semibold text-stone-500 pt-2 border-t border-stone-100">
-                    <span className="truncate">{v.channel}</span>
-                    {v.views && <span className="shrink-0 tabular">{v.views}</span>}
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+          ))}
+        </div>
+      </section>
 
       {/* 6. APPLICANT SPEC MATCHER — Dedicated Single Spotlight Section */}
       <section className="border-t border-stone-200/80 pt-10 sm:pt-12">
