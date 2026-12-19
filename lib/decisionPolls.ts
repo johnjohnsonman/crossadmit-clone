@@ -48,6 +48,7 @@ export interface DecisionPoll {
   commentCount: number;
   daysLeft: number;
   closed?: boolean;
+  relatedVsSlug?: string;
   isUserCreated?: boolean;
   hasPassword?: boolean;
   passwordHash?: string;
@@ -86,6 +87,7 @@ export const SEED_DECISION_POLLS: DecisionPoll[] = [
   {
     id: "poll-hypsm-3way",
     category: "hypsm",
+    relatedVsSlug: "harvard-vs-stanford",
     titleKo: "하버드·스탠포드·MIT 3관왕, 최종 등록 어디로...?",
     titleEn: "Harvard vs Stanford vs MIT — lucky enough to get all 3, where do I commit?",
     bodyKo: "전공은 CS + 경제 복수전공 생각 중이고 추후 창업이나 AI 리서치 쪽 관심 많아요. 장학금 조건은 세 곳 다 거의 동일합니다. 진심으로 어디가 제일 후회 없을까요?",
@@ -183,6 +185,7 @@ export const SEED_DECISION_POLLS: DecisionPoll[] = [
   {
     id: "poll-snu-med-vs-harvard",
     category: "kr_vs_global",
+    relatedVsSlug: "snu-vs-harvard",
     titleKo: "서울대 의대 vs 하버드 학부, 꿈은 의사예요",
     titleEn: "Seoul National Univ. Medical School vs Harvard Undergrad (Pre-Med)",
     bodyKo: "이중국적 아니고 한국 국적입니다. 미국 의대(MD) 유학생 입학 바늘구멍인 건 아는데 하버드 간판도 포기하기 너무 아쉽네요. 의사 목표라면 어디가 현실적일까요?",
@@ -264,6 +267,7 @@ export const SEED_DECISION_POLLS: DecisionPoll[] = [
   {
     id: "poll-wharton-vs-columbia",
     category: "biz",
+    relatedVsSlug: "upenn-vs-columbia",
     titleKo: "유펜 와튼 vs 컬럼비아 경제, 목표는 투자은행이에요",
     titleEn: "UPenn Wharton vs Columbia Econ for Investment Banking",
     bodyKo: "뉴욕 맨해튼 한복판 캠퍼스 로망이 있어서 컬럼비아도 너무 끌리는데, IB 리크루팅만 보면 와튼이 압도적이라는 얘기가 많아서 마지막까지 고민 중입니다.",
@@ -297,6 +301,7 @@ export const SEED_DECISION_POLLS: DecisionPoll[] = [
   {
     id: "poll-oxford-ppe-vs-yale",
     category: "uk_eu",
+    relatedVsSlug: "oxford-vs-yale",
     titleKo: "옥스퍼드 PPE vs 예일, 둘 다 꿈의 학교예요",
     titleEn: "Oxford PPE vs Yale — both are dream offers",
     bodyKo: "옥스퍼드는 3년 졸업에 학비도 훨씬 저렴하고 PPE 브랜드가 막강한데, 예일은 4년 리버럴아츠 자유도와 미국 취업·인맥이 너무 탐납니다.",
@@ -329,6 +334,7 @@ export const SEED_DECISION_POLLS: DecisionPoll[] = [
   {
     id: "poll-yonsei-vs-korea-biz",
     category: "kr_sky",
+    relatedVsSlug: "yonsei-vs-korea",
     titleKo: "연세대 경영 vs 고려대 경영, 통학은 안암이 20분 더 가까워요",
     titleEn: "Yonsei Business vs Korea Univ. Business (KU is 20m closer)",
     bodyKo: "둘 다 최초합 받았습니다! CPA + 컨설팅 관심 있고 신촌 분위기도 좋은데 안암이 집에서 20분 더 가까워서 미치겠네요. 어디 가야 후회 없을까요?",
@@ -361,6 +367,7 @@ export const SEED_DECISION_POLLS: DecisionPoll[] = [
   {
     id: "poll-ucla-vs-ucb-econ",
     category: "uc",
+    relatedVsSlug: "ucla-vs-uc-berkeley",
     titleKo: "UCLA Biz-Econ vs UC 버클리 Econ, 학점·생활 만족도 기준",
     titleEn: "UCLA Biz-Econ vs UC Berkeley Econ — GPA & lifestyle?",
     bodyKo: "둘 다 인스테이트 합격했습니다. 버클리 Haas 편입/진입 경쟁이 빡세다는 얘기가 많아서 UCLA에서 즐겁게 다니며 학점 챙길지 고민 중이에요.",
@@ -393,6 +400,7 @@ export const SEED_DECISION_POLLS: DecisionPoll[] = [
   {
     id: "poll-utokyo-vs-kyoto",
     category: "ca_asia",
+    relatedVsSlug: "utokyo-vs-kyoto",
     titleKo: "도쿄대 이과1류 vs 교토대 공학부, 자유로운 학풍 vs 도쿄 커리어",
     titleEn: "UTokyo Science I vs Kyoto Univ. Engineering",
     bodyKo: "연구 자체는 교토대의 자유로운 분위기가 너무 끌리는데, 취업·외국계 컨설팅·스타트업 접근성은 역시 도쿄가 압도적이라 고민됩니다.",

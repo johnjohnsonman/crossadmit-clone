@@ -43,14 +43,14 @@ export default function UniversityEmblem({
   if (logoUrl && !imgFailed) {
     const frameClass =
       size === "xs"
-        ? "rounded-md border border-stone-300 p-1 bg-white"
+        ? "ca-keep-white rounded-md border border-slate-300/80 p-1 bg-white"
         : size === "sm"
-          ? "rounded-xl border border-stone-300 p-1.5 bg-white shadow-sm"
+          ? "ca-keep-white rounded-xl border border-slate-300/80 p-1.5 bg-white shadow-sm"
           : size === "md"
-            ? "rounded-2xl border border-stone-300 p-2.5 bg-white shadow-sm"
+            ? "ca-keep-white rounded-2xl border border-slate-300/80 p-2.5 bg-white shadow-sm"
             : size === "xl"
-              ? "rounded-2xl border-2 border-stone-200 p-3.5 bg-white shadow-sm"
-              : "rounded-2xl border border-stone-300 p-3 bg-white shadow-sm";
+              ? "ca-keep-white rounded-2xl border-2 border-slate-200 p-3.5 bg-white shadow-md"
+              : "ca-keep-white rounded-2xl border border-slate-300/80 p-3 bg-white shadow-sm";
 
     return (
       <div

@@ -3,49 +3,52 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8f8f6;
-  --foreground: #111111;
+  --background: #0d131d;
+  --foreground: #f1f5f9;
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  color-scheme: dark;
 }
 
 html,
 body {
-  color: #111111;
-  background-color: #f8f8f6;
+  color: #f1f5f9;
+  background-color: #0d131d;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   max-width: 100vw;
 }
 
-/* Crisp, Clean Modern Editorial System (High-Contrast Function-First) */
+/* Unified Polymarket Dark Slate Terminal Design System */
 .nb-box {
-  border: 2px solid #18181b;
-  border-radius: 14px;
-  box-shadow: 0 4px 0 #18181b;
+  background-color: #17202e;
+  border: 1.5px solid #2a364b;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 .nb-box-sm {
-  border: 1.5px solid #d4d4d8;
+  background-color: #141c2b;
+  border: 1px solid #263347;
   border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .nb-btn {
-  border: 2px solid #18181b;
-  border-radius: 10px;
-  box-shadow: 0 2px 0 #18181b;
-  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+  border: 1.5px solid #334155;
+  border-radius: 12px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease, border-color 0.12s ease;
 }
 
 .nb-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 3px 0 #18181b;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.55);
 }
 
 .nb-btn:active {
   transform: translateY(1px);
-  box-shadow: 0 1px 0 #18181b;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
 }
 
 .tabular {
@@ -348,4 +351,184 @@ body {
 
 .wc-confetti {
   animation: wcConfettiFall 1.8s ease-out infinite;
+}
+
+/* ── SITE-WIDE POLYMARKET DARK SLATE THEME REMAP ── */
+body.ca-dark {
+  background-color: #0d131d;
+  color: #f1f5f9;
+}
+
+/* Dark surfaces (protecting crisp white university crest frames .ca-keep-white) */
+body.ca-dark .bg-white:not(.ca-keep-white) {
+  background-color: #17202e !important;
+}
+body.ca-dark .bg-\[\#FAFAF9\],
+body.ca-dark .bg-stone-50,
+body.ca-dark .bg-zinc-50 {
+  background-color: #121a27 !important;
+}
+body.ca-dark .bg-stone-100,
+body.ca-dark .bg-zinc-100 {
+  background-color: #1d283a !important;
+}
+body.ca-dark .bg-stone-200,
+body.ca-dark .bg-zinc-200 {
+  background-color: #243146 !important;
+}
+body.ca-dark .bg-\[\#FFFBEB\],
+body.ca-dark .bg-\[\#FFFDF5\] {
+  background-color: #1a2434 !important;
+}
+body.ca-dark .bg-\[\#FEF9C3\] {
+  background-color: rgba(253, 224, 71, 0.14) !important;
+}
+body.ca-dark .hover\:bg-white:hover:not(.ca-keep-white),
+body.ca-dark .hover\:bg-\[\#FAFAF9\]:hover,
+body.ca-dark .hover\:bg-\[\#FFFBEB\]:hover,
+body.ca-dark .hover\:bg-\[\#FFFDF5\]:hover,
+body.ca-dark .hover\:bg-\[\#FEF9C3\]:hover,
+body.ca-dark .hover\:bg-stone-50:hover,
+body.ca-dark .hover\:bg-stone-100:hover {
+  background-color: #202d42 !important;
+}
+
+/* Crisp dark-mode borders & table dividers */
+body.ca-dark .border-\[\#18181B\],
+body.ca-dark .border-\[\#111111\] {
+  border-color: #334155 !important;
+}
+body.ca-dark .border-stone-100,
+body.ca-dark .border-stone-200,
+body.ca-dark .border-stone-200\/80,
+body.ca-dark .border-stone-300 {
+  border-color: #253348 !important;
+}
+body.ca-dark .hover\:border-\[\#18181B\]:hover {
+  border-color: #64748b !important;
+}
+body.ca-dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]),
+body.ca-dark .divide-stone-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #222f43 !important;
+}
+
+/* High-contrast light typography on dark surfaces */
+body.ca-dark .text-\[\#111111\],
+body.ca-dark .text-\[\#18181B\],
+body.ca-dark .text-stone-900,
+body.ca-dark .text-zinc-900 {
+  color: #f8fafc !important;
+}
+body.ca-dark .text-stone-800,
+body.ca-dark .text-stone-700,
+body.ca-dark .text-zinc-800,
+body.ca-dark .text-zinc-700 {
+  color: #e2e8f0 !important;
+}
+body.ca-dark .text-stone-600,
+body.ca-dark .text-zinc-600 {
+  color: #cbd5e1 !important;
+}
+body.ca-dark .text-stone-500,
+body.ca-dark .text-stone-400,
+body.ca-dark .text-zinc-500 {
+  color: #94a3b8 !important;
+}
+body.ca-dark .text-amber-800,
+body.ca-dark .text-amber-700 {
+  color: #fbbf24 !important;
+}
+body.ca-dark .text-blue-700 {
+  color: #60a5fa !important;
+}
+body.ca-dark .text-emerald-700 {
+  color: #34d399 !important;
+}
+
+/* Re-enforce crisp #111111 dark ink inside bright yellow/lime/pastel buttons & badges! */
+body.ca-dark .bg-\[\#FDE047\],
+body.ca-dark .bg-\[\#A3E635\],
+body.ca-dark .bg-\[\#FEF08A\],
+body.ca-dark .bg-\[\#bef264\],
+body.ca-dark .bg-yellow-300,
+body.ca-dark .bg-yellow-400,
+body.ca-dark .bg-lime-300,
+body.ca-dark .bg-lime-400,
+body.ca-dark .bg-lime-100,
+body.ca-dark .bg-amber-100,
+body.ca-dark .bg-emerald-100,
+body.ca-dark .bg-sky-50,
+body.ca-dark .bg-sky-100,
+body.ca-dark .bg-blue-50,
+body.ca-dark .bg-amber-50,
+body.ca-dark .bg-emerald-50,
+body.ca-dark .bg-rose-50,
+body.ca-dark .bg-indigo-50,
+body.ca-dark .bg-purple-50,
+body.ca-dark .bg-teal-50,
+body.ca-dark .bg-violet-50,
+body.ca-dark .bg-orange-50,
+body.ca-dark .bg-pink-50,
+body.ca-dark .bg-cyan-50,
+body.ca-dark .bg-slate-200,
+body.ca-dark .ca-light-badge,
+body.ca-dark .bg-\[\#FDE047\] *,
+body.ca-dark .bg-\[\#A3E635\] *,
+body.ca-dark .bg-\[\#FEF08A\] *,
+body.ca-dark .bg-lime-100 *,
+body.ca-dark .bg-amber-100 *,
+body.ca-dark .bg-emerald-100 *,
+body.ca-dark .bg-sky-50 *,
+body.ca-dark .bg-sky-100 *,
+body.ca-dark .bg-blue-50 *,
+body.ca-dark .bg-amber-50 *,
+body.ca-dark .bg-emerald-50 *,
+body.ca-dark .bg-rose-50 *,
+body.ca-dark .bg-indigo-50 *,
+body.ca-dark .bg-purple-50 *,
+body.ca-dark .bg-teal-50 *,
+body.ca-dark .bg-violet-50 *,
+body.ca-dark .bg-orange-50 *,
+body.ca-dark .bg-pink-50 *,
+body.ca-dark .bg-cyan-50 *,
+body.ca-dark .bg-slate-200 *,
+body.ca-dark .ca-light-badge * {
+  color: #111111 !important;
+}
+
+/* Re-enforce crisp hover text when a dark button turns bright yellow on hover */
+body.ca-dark .group:hover .group-hover\:bg-\[\#FDE047\],
+body.ca-dark .group:hover .group-hover\:bg-\[\#FDE047\] *,
+body.ca-dark .hover\:bg-\[\#FDE047\]:hover,
+body.ca-dark .hover\:bg-\[\#FDE047\]:hover * {
+  color: #111111 !important;
+}
+
+/* Give dark #18181B / #111111 pills crisp recessed depth against #17202E cards */
+body.ca-dark .bg-\[\#18181B\],
+body.ca-dark .bg-\[\#111111\] {
+  background-color: #0b111c !important;
+}
+
+/* Keep university crest frames crisp white */
+body.ca-dark .ca-keep-white {
+  background-color: #ffffff !important;
+  border-color: rgba(226, 232, 240, 0.35) !important;
+}
+
+/* Dark form inputs, selects & textareas */
+body.ca-dark input:not([type="checkbox"]):not([type="radio"]),
+body.ca-dark select,
+body.ca-dark textarea {
+  background-color: #0f1521 !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+body.ca-dark input::placeholder,
+body.ca-dark textarea::placeholder {
+  color: #64748b !important;
+}
+body.ca-dark option {
+  background-color: #0f1521;
+  color: #f8fafc;
 }

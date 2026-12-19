@@ -27,7 +27,7 @@ export default function Navbar() {
   const { lang, verifiedUniversity, t } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Streamlined 6 core top-level navigation items (YouTube moved inside each /univ/[slug] lounge; Map/Match/Guides in Home + Footer + Mobile Drawer)
+  // Streamlined 6 core top-level navigation items
   const navItems = [
     {
       href: "/poll",
@@ -79,23 +79,21 @@ export default function Navbar() {
 
   return (
     <div className="sticky top-0 z-50">
-      {/* Streamlined Production Header */}
-      <header className="bg-white/95 backdrop-blur border-b-2 border-[#18181B]">
+      {/* Polymarket Dark Slate Unified Production Header */}
+      <header className="bg-[#111826]/95 backdrop-blur-md border-b border-slate-800">
         <div className="max-w-[1540px] mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
           {/* Brand Logo + Compact Live Visitor Counter */}
           <div className="flex items-center gap-2 shrink-0">
             <Link href="/" className="flex items-center gap-2 shrink-0 group">
-              <span className="bg-[#18181B] text-[#FDE047] rounded-lg px-2.5 py-1.5 text-sm sm:text-base font-black tracking-tight">
+              <span className="bg-[#FDE047] text-[#111111] rounded-lg px-2.5 py-1.5 text-sm sm:text-base font-black tracking-tight shadow-sm">
                 CROSSADMIT
               </span>
             </Link>
-            <div className="hidden sm:block">
-              <VisitorCounterPill />
-            </div>
+            <VisitorCounterPill />
           </div>
 
-          {/* Desktop Navigation (compact labels on xl 1280-1535px, full labels + icons on 2xl 1536px+ — NEVER overlaps Submit!) */}
-          <nav className="hidden xl:flex flex-1 items-center justify-center gap-0.5 2xl:gap-1 min-w-0 overflow-hidden px-1">
+          {/* Desktop Navigation (6 Core Tabs) */}
+          <nav className="hidden xl:flex flex-1 items-center justify-center gap-1 min-w-0 overflow-hidden px-2">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = item.match(pathname || "/");
@@ -103,13 +101,13 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-lg px-2 2xl:px-2.5 py-1.5 text-xs 2xl:text-[13px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 transition ${
+                  className={`rounded-xl px-3 py-1.5 text-xs 2xl:text-[13.5px] font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition border ${
                     active
-                      ? "bg-[#18181B] text-[#FDE047] font-black"
-                      : "text-stone-700 hover:bg-stone-100 hover:text-[#111111]"
+                      ? "bg-[#1E293B] text-[#FDE047] border-slate-600 font-black shadow-sm"
+                      : "text-slate-300 border-transparent hover:bg-slate-800/80 hover:text-white"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5 shrink-0 hidden 2xl:block" />
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
                   <span className="2xl:hidden">{item.compactLabel}</span>
                   <span className="hidden 2xl:inline">{item.label}</span>
                 </Link>
@@ -117,12 +115,12 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Controls: Primary CTA + Scalable Language Dropdown + Mobile/Tablet Menu */}
+          {/* Right Controls: Pass CTA + Submit + Language + Mobile Menu */}
           <div className="flex items-center gap-2 shrink-0">
             {verifiedUniversity && (
               <Link
                 href="/verify"
-                className="hidden md:inline-flex border-2 border-[#111111] bg-[#A3E635] px-2 py-1 text-[11px] font-black items-center gap-1"
+                className="hidden md:inline-flex rounded-lg border border-[#A3E635] bg-[#A3E635] text-[#111111] px-2 py-1 text-[11px] font-black items-center gap-1"
                 title={`${verifiedUniversity.name} (@${verifiedUniversity.domain})`}
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -132,27 +130,18 @@ export default function Navbar() {
 
             <Link
               href="/premium"
-              className="hidden sm:inline-flex rounded-lg border-2 border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-2.5 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap"
+              className="hidden sm:inline-flex rounded-xl border border-[#FDE047] bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-3 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap shadow-sm transition"
               title={lang === "ko" ? "CrossAdmit 3년 무제한 패스 ($9.90)" : "CrossAdmit 3-Year Pass ($9.90)"}
             >
               <span>⚡ {lang === "ko" ? "3년 패스" : "Pass $9.90"}</span>
             </Link>
 
             <Link
-              href="/go"
-              className="inline-flex nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-black items-center gap-1 whitespace-nowrap shrink-0"
+              href="/crossadmit/register"
+              className="hidden sm:inline-flex rounded-xl border border-[#A3E635] bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-3 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap shadow-sm transition"
             >
-              <FilePlus2 className="w-3.5 h-3.5 shrink-0" />
-              <span className="sm:hidden">
-                {lang === "ko"
-                  ? "내 결과 입력"
-                  : lang === "zh"
-                    ? "记录录取"
-                    : lang === "ja"
-                      ? "結果登録"
-                      : "Add Result"}
-              </span>
-              <span className="hidden sm:inline">{t.nav.registerShort}</span>
+              <FilePlus2 className="w-3.5 h-3.5" />
+              <span>{t.nav.registerShort}</span>
             </Link>
 
             <LanguageDropdown />
@@ -160,7 +149,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileOpen((o) => !o)}
-              className="xl:hidden nb-btn bg-white p-1.5 cursor-pointer"
+              className="xl:hidden rounded-xl border border-slate-700 bg-[#17202E] text-slate-200 hover:border-slate-500 p-1.5 cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -168,10 +157,10 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Always-Visible Mobile/Tablet 1-Tap Quick Nav Bar (< 1280px, Zero Horizontal Scroll) */}
+        {/* Always-Visible Mobile/Tablet 1-Tap Quick Nav Bar (< 1280px) */}
         <nav
           aria-label="Mobile quick navigation"
-          className="xl:hidden border-t border-stone-200 bg-[#FAFAF9] px-2 py-1.5"
+          className="xl:hidden border-t border-slate-800 bg-[#0D131D] px-2 py-1.5"
         >
           <div className="grid grid-cols-5 gap-1">
             {[
@@ -213,8 +202,8 @@ export default function Navbar() {
                   href={item.href}
                   className={`rounded-lg py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-black transition ${
                     item.active
-                      ? "bg-[#18181B] text-[#FDE047]"
-                      : "bg-white border border-stone-200 text-stone-700"
+                      ? "bg-[#1E293B] text-[#FDE047] border border-slate-600"
+                      : "bg-[#151D2B] border border-slate-800 text-slate-300"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -227,7 +216,7 @@ export default function Navbar() {
 
         {/* Mobile/Tablet Dropdown */}
         {mobileOpen && (
-          <div className="xl:hidden border-t-[3px] border-[#111111] bg-[#FFFBEB] px-4 py-3 space-y-2.5">
+          <div className="xl:hidden border-t border-slate-800 bg-[#111826] px-4 py-3 space-y-2.5">
             <div className="grid grid-cols-2 gap-2">
               {navItems.map((item) => {
                 const Icon = item.icon;
@@ -237,8 +226,10 @@ export default function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`nb-btn px-3 py-2 text-xs font-black flex items-center gap-1.5 ${
-                      active ? "bg-[#111111] text-[#FDE047]" : "bg-white text-[#111111]"
+                    className={`rounded-xl border px-3 py-2 text-xs font-black flex items-center gap-1.5 ${
+                      active
+                        ? "bg-[#1E293B] text-[#FDE047] border-slate-600"
+                        : "bg-[#17202E] text-slate-200 border-slate-700"
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -249,7 +240,7 @@ export default function Navbar() {
               <Link
                 href="/match"
                 onClick={() => setMobileOpen(false)}
-                className="nb-btn bg-white text-[#111111] px-3 py-2 text-xs font-black flex items-center gap-1.5"
+                className="rounded-xl border border-slate-700 bg-[#17202E] text-slate-200 px-3 py-2 text-xs font-black flex items-center gap-1.5"
               >
                 <Target className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{lang === "ko" ? "스펙 매칭" : "Spec Match"}</span>
@@ -257,7 +248,7 @@ export default function Navbar() {
               <Link
                 href="/map"
                 onClick={() => setMobileOpen(false)}
-                className="nb-btn bg-white text-[#111111] px-3 py-2 text-xs font-black flex items-center gap-1.5"
+                className="rounded-xl border border-slate-700 bg-[#17202E] text-slate-200 px-3 py-2 text-xs font-black flex items-center gap-1.5"
               >
                 <Map className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{lang === "ko" ? "대학 지도" : "World Map"}</span>
@@ -265,7 +256,7 @@ export default function Navbar() {
               <Link
                 href="/guides"
                 onClick={() => setMobileOpen(false)}
-                className="nb-btn bg-white text-[#111111] px-3 py-2 text-xs font-black flex items-center gap-1.5"
+                className="rounded-xl border border-slate-700 bg-[#17202E] text-slate-200 px-3 py-2 text-xs font-black flex items-center gap-1.5"
               >
                 <BookOpen className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{lang === "ko" ? "가이드·유학" : "Guides"}</span>
@@ -273,11 +264,7 @@ export default function Navbar() {
               <Link
                 href="/premium"
                 onClick={() => setMobileOpen(false)}
-                className={`nb-btn px-3 py-2 text-xs font-black flex items-center gap-1.5 ${
-                  pathname?.startsWith("/premium")
-                    ? "bg-[#111111] text-[#FDE047]"
-                    : "bg-[#FDE047] text-[#111111]"
-                }`}
+                className="rounded-xl border border-[#FDE047] bg-[#FDE047] text-[#111111] px-3 py-2 text-xs font-black flex items-center gap-1.5"
               >
                 <span className="truncate">
                   {lang === "ko" ? "⚡ 3년 패스 ($9.90)" : "⚡ 3-Year Pass ($9.90)"}
@@ -288,14 +275,14 @@ export default function Navbar() {
               <Link
                 href="/crossadmit/register"
                 onClick={() => setMobileOpen(false)}
-                className="nb-btn bg-[#A3E635] flex-1 py-2 text-xs font-black text-center"
+                className="rounded-xl bg-[#A3E635] text-[#111111] flex-1 py-2 text-xs font-black text-center"
               >
                 {t.nav.registerMobile}
               </Link>
               <Link
                 href="/verify"
                 onClick={() => setMobileOpen(false)}
-                className="nb-btn bg-white px-3 py-2 text-xs font-black"
+                className="rounded-xl border border-slate-700 bg-[#17202E] text-slate-200 px-3 py-2 text-xs font-black"
               >
                 {t.nav.verify}
               </Link>

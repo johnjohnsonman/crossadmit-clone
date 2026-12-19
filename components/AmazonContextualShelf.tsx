@@ -440,7 +440,7 @@ export default function AmazonContextualShelf({
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
                 <span
-                  className="absolute top-2.5 left-2.5 rounded-md border border-[#18181B] px-2 py-0.5 text-[10px] font-black text-[#111111]"
+                  className="ca-light-badge absolute top-2.5 left-2.5 rounded-md border border-[#18181B] px-2 py-0.5 text-[10px] font-black text-[#111111]"
                   style={{ backgroundColor: item.accentBg }}
                 >
                   {item.badge}

@@ -74,10 +74,10 @@ export default function LanguageDropdown() {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t.nav.selectLanguage}
-        className={`flex items-center gap-1.5 rounded-lg border-2 border-[#18181B] px-2.5 py-1.5 text-xs font-black cursor-pointer transition whitespace-nowrap ${
+        className={`flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-black cursor-pointer transition whitespace-nowrap ${
           open
-            ? "bg-[#18181B] text-[#FDE047]"
-            : "bg-white text-[#111111] hover:bg-[#FEF9C3]"
+            ? "bg-[#1E293B] text-[#FDE047] border-slate-500"
+            : "bg-[#17202E] text-slate-200 border-slate-700 hover:border-slate-500"
         }`}
       >
         <Globe className="w-3.5 h-3.5 shrink-0" />

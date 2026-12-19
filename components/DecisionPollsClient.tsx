@@ -156,8 +156,17 @@ export default function DecisionPollsClient() {
       setMyPollIds(JSON.parse(window.localStorage.getItem("ca_my_polls_v1") || "{}"));
       setMyCommentIds(JSON.parse(window.localStorage.getItem("ca_my_poll_cmts_v1") || "{}"));
       const sp = new URLSearchParams(window.location.search);
+      const openCat = sp.get("cat");
+      if (openCat && POLL_CATEGORIES.some((c) => c.key === openCat)) {
+        setCategory(openCat as PollCategoryKey);
+      }
+      if (sp.get("create") === "1") {
+        setCreateOpen(true);
+      }
       const openId = sp.get("id");
-      if (openId) setActivePollId(openId);
+      if (openId) {
+        window.location.replace(`/poll/${encodeURIComponent(openId)}`);
+      }
     } catch {
       // ignore
     }
@@ -659,10 +668,9 @@ export default function DecisionPollsClient() {
                 >
                   {/* Top Row: Split VS Emblem + Title + Optional Circular Gauge */}
                   <div className="flex items-start justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setActivePollId(poll.id)}
-                      className="flex items-start gap-3 text-left group min-w-0 flex-1 cursor-pointer"
+                    <Link
+                      href={`/poll/${poll.id}`}
+                      className="flex items-start gap-3 text-left group min-w-0 flex-1"
                     >
                       {/* Split Dual-Color VS Badge */}
                       <div
@@ -683,7 +691,7 @@ export default function DecisionPollsClient() {
                           </span>
                         )}
                       </div>
-                    </button>
+                    </Link>
 
                     {isTwoWay && (
                       <CircularGauge
@@ -769,14 +777,13 @@ export default function DecisionPollsClient() {
                       <span>
                         {isKo ? `투표 ${formatVoteCount(totalVotes, true)}` : `${formatVoteCount(totalVotes, false)} votes`}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => setActivePollId(poll.id)}
-                        className="inline-flex items-center gap-1 hover:text-white cursor-pointer"
+                      <Link
+                        href={`/poll/${poll.id}`}
+                        className="inline-flex items-center gap-1 hover:text-white"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>{poll.commentCount}</span>
-                      </button>
+                      </Link>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" />
                         <span>{poll.closed ? (isKo ? "마감" : "Closed") : `D-${poll.daysLeft}`}</span>

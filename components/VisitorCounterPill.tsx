@@ -73,7 +73,7 @@ export default function VisitorCounterPill() {
     return (
       <div
         aria-hidden="true"
-        className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 text-[11px] font-bold text-stone-400 tabular shrink-0"
+        className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#17202E] px-2.5 py-1 text-[11px] font-bold text-slate-400 tabular shrink-0"
       >
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
         <span>TODAY · TOTAL</span>
@@ -101,20 +101,20 @@ export default function VisitorCounterPill() {
   return (
     <div
       title={`${todayLabel} ${stats.today.toLocaleString()} / ${totalLabel} ${stats.total.toLocaleString()}`}
-      className="inline-flex items-center gap-1.5 sm:gap-2 rounded-lg border border-stone-300 bg-[#FAFAF9] px-2 sm:px-2.5 py-1 text-[11px] font-black text-[#18181B] tabular shrink-0 select-none"
+      className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-slate-700 bg-[#17202E] px-2.5 py-1 text-[11px] font-black text-slate-100 tabular shrink-0 select-none"
     >
       <span className="relative flex h-2 w-2 shrink-0">
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
       </span>
       <span className="inline-flex items-baseline gap-1">
-        <span className="text-[10px] font-bold text-stone-500 uppercase">{todayLabel}</span>
-        <span className="text-[#111111]">{stats.today.toLocaleString()}</span>
+        <span className="text-[10px] font-bold text-slate-400 uppercase">{todayLabel}</span>
+        <span className="text-white">{stats.today.toLocaleString()}</span>
       </span>
-      <span className="text-stone-300">|</span>
+      <span className="text-slate-600">|</span>
       <span className="inline-flex items-baseline gap-1">
-        <span className="text-[10px] font-bold text-stone-500 uppercase">{totalLabel}</span>
-        <span className="text-[#111111]">{stats.total.toLocaleString()}</span>
+        <span className="text-[10px] font-bold text-slate-400 uppercase">{totalLabel}</span>
+        <span className="text-[#FDE047]">{stats.total.toLocaleString()}</span>
       </span>
     </div>
   );

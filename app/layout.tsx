@@ -92,7 +92,7 @@ export default function RootLayout({
         />
         <StructuredData data={websiteSchema} />
       </head>
-      <body className="antialiased min-h-screen flex flex-col">
+      <body className="ca-dark antialiased min-h-screen flex flex-col bg-[#0D131D] text-slate-100">
         <GoogleAnalytics />
         <AppProvider>
           <Navbar />

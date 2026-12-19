@@ -748,7 +748,7 @@ export default function CrossAdmitHomeClient({
           ].map((card) => (
             <Link
               key={card.id}
-              href={`/poll?id=${card.id}`}
+              href={`/poll/${card.id}`}
               className="rounded-2xl border-2 border-[#18181B] bg-[#151D2B] text-white hover:shadow-[0_6px_0_#18181B] hover:-translate-y-0.5 p-5 flex flex-col justify-between gap-4 transition group"
             >
               <div className="flex items-start justify-between gap-3">
@@ -911,7 +911,7 @@ export default function CrossAdmitHomeClient({
         {/* Amazon Admit & Campus Store Highlight Strip */}
         <Link
           href="/store"
-          className="rounded-2xl border-2 border-[#18181B] bg-gradient-to-r from-[#FFFBEB] via-white to-[#ECFCCB] hover:shadow-[0_5px_0_#18181B] hover:-translate-y-0.5 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition group"
+          className="rounded-2xl border-2 border-slate-700 hover:border-[#FDE047] bg-gradient-to-r from-[#17202E] via-[#1C2638] to-[#13241D] hover:shadow-[0_6px_20px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition group"
         >
           <div className="flex items-start sm:items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-[#18181B] text-[#FDE047] flex items-center justify-center shrink-0">

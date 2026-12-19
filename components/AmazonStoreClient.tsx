@@ -592,7 +592,7 @@ export default function AmazonStoreClient({
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                   <span
-                    className="absolute top-3.5 left-3.5 rounded-lg border border-[#18181B] px-2.5 py-1 text-[11px] font-black text-[#111111] shadow-sm"
+                    className="ca-light-badge absolute top-3.5 left-3.5 rounded-lg border border-[#18181B] px-2.5 py-1 text-[11px] font-black text-[#111111] shadow-sm"
                     style={{ backgroundColor: item.accentBg }}
                   >
                     {item.badge}

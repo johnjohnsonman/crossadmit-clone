@@ -7,6 +7,7 @@ import {
   getAdmissionRecords,
 } from "@/lib/dataStore";
 import { GUIDE_ARTICLES } from "@/lib/guidesData";
+import { SEED_DECISION_POLLS } from "@/lib/decisionPolls";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.crossadmit.com";
@@ -286,5 +287,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.88,
   }));
 
-  return [...staticRoutes, ...guideRoutes, ...matchRoutes, ...uniRoutes, ...vsRoutes, ...admissionRoutes];
+  const pollRoutes: MetadataRoute.Sitemap = SEED_DECISION_POLLS.map((p) => ({
+    url: `${baseUrl}/poll/${p.id}`,
+    lastModified: now,
+    changeFrequency: "daily",
+    priority: 0.9,
+  }));
+
+  return [...staticRoutes, ...pollRoutes, ...guideRoutes, ...matchRoutes, ...uniRoutes, ...vsRoutes, ...admissionRoutes];
 }
