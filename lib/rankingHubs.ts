@@ -1,0 +1,482 @@
+export interface RankingHubConfig {
+  slug: string;
+  localePrimary: "en" | "ko" | "ja" | "zh";
+  badge: string;
+  titleEn: string;
+  titleKo: string;
+  seoTitle: string;
+  seoDescription: string;
+  introEn: string;
+  introKo: string;
+  schoolSlugs: string[];
+  keywords: string[];
+}
+
+export const RANKING_HUBS: RankingHubConfig[] = [
+  {
+    slug: "ivy-league",
+    localePrimary: "en",
+    badge: "US · IVY LEAGUE",
+    titleEn: "Ivy League Cross-Admit Rankings (2026–2027)",
+    titleKo: "아이비리그 8개교 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "Ivy League Cross-Admit Rankings (2026–2027): Most Preferred Ivies",
+    seoDescription:
+      "Which Ivy League schools win head-to-head cross-admit battles? Compare Harvard, Yale, Princeton, Columbia, UPenn, Brown, Dartmouth, and Cornell by real enrollment preference (2026–2027).",
+    introEn:
+      "Ranked by observed head-to-head Cross-Admit enrollment preference among students admitted to multiple Ivy League universities.",
+    introKo:
+      "아이비리그 8개 대학에 동시 합격한 학생들이 실제로 어느 학교를 최종 선택했는지 실측 선호도 순위로 비교합니다.",
+    schoolSlugs: ["harvard", "princeton", "yale", "upenn", "columbia", "brown", "dartmouth", "cornell"],
+    keywords: [
+      "ivy league cross admit",
+      "most preferred ivy league schools 2026",
+      "ivy league yield rate ranking",
+      "harvard vs yale vs princeton cross admit",
+      "아이비리그 동시합격 순위",
+    ],
+  },
+  {
+    slug: "hypsm",
+    localePrimary: "en",
+    badge: "US · HYPSM",
+    titleEn: "HYPSM Cross-Admit Rankings (2026–2027)",
+    titleKo: "HYPSM 5대 대학 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "HYPSM Cross-Admit Rankings (2026–2027): Harvard vs Stanford vs MIT",
+    seoDescription:
+      "Real revealed-preference comparison across Harvard, Stanford, MIT, Yale, and Princeton (HYPSM). See who wins dual-admit matchups in 2026–2027.",
+    introEn:
+      "When students get into two or more of Harvard, Stanford, MIT, Yale, and Princeton, where do they actually commit?",
+    introKo:
+      "하버드·스탠포드·MIT·예일·프린스턴(HYPSM) 동시합격자들의 실제 최종 등록 선택 데이터를 한눈에 비교합니다.",
+    schoolSlugs: ["harvard", "stanford", "mit", "princeton", "yale"],
+    keywords: [
+      "hypsm cross admit",
+      "harvard vs stanford vs mit cross admit",
+      "hypsm rankings 2026",
+      "HYPSM 동시합격",
+    ],
+  },
+  {
+    slug: "uc-schools",
+    localePrimary: "en",
+    badge: "US · UC SYSTEM",
+    titleEn: "UC Schools Ranked by Cross-Admit Win Rate (2026–2027)",
+    titleKo: "미국 UC 계열 대학 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "UC Schools Ranked by Cross-Admit Win Rate (2026–2027): UCLA vs Berkeley",
+    seoDescription:
+      "Compare UC Berkeley, UCLA, UCSD, UCSB, UCI, UC Davis, UCSC, and UCR by real Cross-Admit preference and head-to-head enrollment stats (2026–2027).",
+    introEn:
+      "How University of California campuses stack up when admitted students hold multiple UC offers — led by UCLA vs UC Berkeley.",
+    introKo:
+      "UCLA·UC 버클리·UCSD·UCSB·UCI·UC 데이비스 등 캘리포니아 주립대(UC) 동시합격 실제 선택률 순위입니다.",
+    schoolSlugs: ["uc-berkeley", "ucla", "ucsd", "ucsb", "uci", "uc-davis", "ucsc", "ucr"],
+    keywords: [
+      "uc schools cross admit",
+      "ucla vs uc berkeley cross admit",
+      "uc rankings by preference 2026",
+      "UC 계열 대학 순위",
+    ],
+  },
+  {
+    slug: "us-top-30",
+    localePrimary: "en",
+    badge: "US · TOP UNIVERSITIES",
+    titleEn: "US Top 30 Universities by Cross-Admit Preference (2026–2027)",
+    titleKo: "미국 TOP 30 대학 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "US Top 30 Universities Cross-Admit Rankings (2026–2027 Data)",
+    seoDescription:
+      "Revealed-preference leaderboard of the top 30 US national universities based on real dual-admit enrollment choices rather than magazine formulas.",
+    introEn:
+      "Unlike subjective magazine polls, this Top 30 US ranking reflects where cross-admitted students actually pay their enrollment deposit.",
+    introKo:
+      "단순 평가 순위가 아닌, 미국 최상위 30개 대학 동시합격자들이 실제로 예치금을 납부하고 진학한 실측 선호도 랭킹입니다.",
+    schoolSlugs: [
+      "harvard", "stanford", "mit", "princeton", "yale", "caltech", "uchicago", "upenn",
+      "columbia", "duke", "brown", "dartmouth", "jhu", "northwestern", "cornell", "rice",
+      "vanderbilt", "washu", "uc-berkeley", "ucla", "cmu", "notre-dame", "georgetown",
+      "emory", "umich", "usc", "nyu", "uva", "unc", "gatech",
+    ],
+    keywords: [
+      "us university cross admit rankings 2026",
+      "revealed preference college rankings",
+      "top 30 us universities yield rate",
+      "미국 대학 동시합격 순위",
+    ],
+  },
+  {
+    slug: "us-computer-science",
+    localePrimary: "en",
+    badge: "US · COMPUTER SCIENCE",
+    titleEn: "Best US Computer Science Schools by Cross-Admit Win Rate (2026–2027)",
+    titleKo: "미국 컴퓨터공학(CS) 최상위 대학 동시합격 랭킹 (2026–2027)",
+    seoTitle: "Best US CS Schools Cross-Admit Rankings (2026–2027): MIT vs Stanford vs CMU",
+    seoDescription:
+      "Where dual-admitted Computer Science & AI students actually enroll: MIT, Stanford, CMU, UC Berkeley EECS, Caltech, UIUC, Georgia Tech, Cornell, and UW.",
+    introEn:
+      "Comparing top US Computer Science and EECS powerhouses by real student preference, Silicon Valley recruiting, and tuition ROI.",
+    introKo:
+      "MIT·스탠포드·CMU·버클리 EECS·칼텍·UIUC·조지아텍 등 미국 최상위 CS/AI 대학의 동시합격 선호도를 비교합니다.",
+    schoolSlugs: [
+      "mit", "stanford", "cmu", "uc-berkeley", "caltech", "harvard", "princeton",
+      "cornell", "gatech", "uiuc", "umich", "ut-austin", "uw", "ucla", "purdue",
+    ],
+    keywords: [
+      "best cs schools cross admit",
+      "mit vs stanford vs cmu cs",
+      "berkeley eecs vs cmu cs",
+      "미국 컴공 대학 순위",
+    ],
+  },
+  {
+    slug: "us-liberal-arts",
+    localePrimary: "en",
+    badge: "US · LIBERAL ARTS (LAC)",
+    titleEn: "Top Liberal Arts Colleges by Cross-Admit Preference (2026–2027)",
+    titleKo: "미국 리버럴아츠 칼리지(LAC) 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "Top Liberal Arts Colleges Cross-Admit Rankings (2026–2027): Williams vs Amherst",
+    seoDescription:
+      "Head-to-head Cross-Admit comparison of top US Liberal Arts Colleges: Williams, Amherst, Swarthmore, Pomona, Bowdoin, Wellesley, Middlebury, and Carleton.",
+    introEn:
+      "Real dual-admit preference across America's premier undergraduate-focused Liberal Arts Colleges.",
+    introKo:
+      "윌리엄스·앰허스트·스워스모어·포모나 등 미국 최상위 리버럴아츠 칼리지(LAC) 동시합격 선택 통계입니다.",
+    schoolSlugs: ["williams", "amherst", "swarthmore", "pomona", "bowdoin", "wellesley", "middlebury", "carleton"],
+    keywords: [
+      "liberal arts colleges cross admit",
+      "williams vs amherst vs swarthmore",
+      "top lac rankings 2026",
+      "미국 리버럴아츠 순위",
+    ],
+  },
+  {
+    slug: "us-public",
+    localePrimary: "en",
+    badge: "US · PUBLIC IVIES",
+    titleEn: "Best US Public Universities by Cross-Admit Win Rate (2026–2027)",
+    titleKo: "미국 퍼블릭 아이비·주립대 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "Best US Public Universities Cross-Admit Rankings (2026–2027): Public Ivies",
+    seoDescription:
+      "Compare UC Berkeley, UCLA, UMich, UVA, UNC, Georgia Tech, UT Austin, UIUC, UCSD, UW, and Purdue by real Cross-Admit preference.",
+    introEn:
+      "How America's top flagship public universities perform in head-to-head cross-admit matchups.",
+    introKo:
+      "UC 버클리·UCLA·미시간·UVA·UNC·조지아텍·UT 오스틴 등 미국 최상위 주립대(Public Ivies) 동시합격 랭킹입니다.",
+    schoolSlugs: ["uc-berkeley", "ucla", "umich", "uva", "unc", "gatech", "ut-austin", "uiuc", "ucsd", "uw", "purdue"],
+    keywords: [
+      "public ivy cross admit",
+      "best us public universities 2026",
+      "umich vs uva vs berkeley",
+      "미국 주립대 순위",
+    ],
+  },
+  {
+    slug: "us-mba",
+    localePrimary: "en",
+    badge: "GLOBAL · MBA & BUSINESS",
+    titleEn: "Top Business & MBA Universities Cross-Admit Rankings (2026–2027)",
+    titleKo: "글로벌 최상위 MBA · 경영대학 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "Top MBA & Business Schools Cross-Admit Rankings (2026–2027): HBS, GSB, Wharton",
+    seoDescription:
+      "Cross-Admit preference leaderboard for elite business & MBA feeder universities: Harvard, Stanford, UPenn Wharton, MIT Sloan, Columbia, UChicago Booth, Northwestern, NYU Stern, HEC Paris, and INSEAD.",
+    introEn:
+      "Revealed enrollment preference among top MBA & undergraduate business school cross-admits targeting IB, MBB consulting, and tech PM.",
+    introKo:
+      "하버드·스탠포드·와튼·MIT·컬럼비아·시카고·NYU 스턴·INSEAD·HEC 파리 등 글로벌 경영·MBA 최상위 대학 비교입니다.",
+    schoolSlugs: [
+      "harvard", "stanford", "upenn", "mit", "uchicago", "columbia", "northwestern",
+      "uc-berkeley", "nyu", "umich", "hec-paris", "insead", "bocconi",
+    ],
+    keywords: [
+      "mba cross admit rankings 2026",
+      "hbs vs gsb vs wharton cross admit",
+      "top business schools revealed preference",
+      "글로벌 MBA 동시합격 순위",
+    ],
+  },
+  {
+    slug: "us-law",
+    localePrimary: "en",
+    badge: "US · LAW (T14)",
+    titleEn: "Top US Law Schools (T14) Cross-Admit Rankings (2026–2027)",
+    titleKo: "미국 T14 로스쿨 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "T14 Law Schools Cross-Admit Rankings (2026–2027): Yale, Stanford, Harvard, UChicago",
+    seoDescription:
+      "Compare T14 law school cross-admit preference across Yale, Stanford, Harvard, UChicago, Columbia, NYU, UPenn, UVA, UMich, UC Berkeley, Duke, Cornell, Northwestern, and Georgetown.",
+    introEn:
+      "Head-to-head enrollment choices among T14 law school cross-admits weighing BigLaw placement, clerkships, and merit scholarships.",
+    introKo:
+      "예일·스탠포드·하버드·시카고·컬럼비아·NYU·유펜 등 미국 T14 로스쿨 동시합격 선택 선호도 랭킹입니다.",
+    schoolSlugs: [
+      "yale", "stanford", "harvard", "uchicago", "columbia", "nyu", "upenn",
+      "uva", "umich", "uc-berkeley", "duke", "northwestern", "cornell", "georgetown",
+    ],
+    keywords: [
+      "t14 law school cross admit",
+      "yale vs harvard vs stanford law",
+      "law school revealed preference 2026",
+      "미국 로스쿨 T14 순위",
+    ],
+  },
+  {
+    slug: "us-premed",
+    localePrimary: "en",
+    badge: "US · PRE-MED & MED",
+    titleEn: "Best US Pre-Med & Medical Universities by Cross-Admit (2026–2027)",
+    titleKo: "미국 의대 · Pre-Med 최상위 대학 동시합격 랭킹 (2026–2027)",
+    seoTitle: "Best US Pre-Med & Medical Universities Cross-Admit Rankings (2026–2027)",
+    seoDescription:
+      "Where pre-med & MD cross-admits enroll: Harvard, Stanford, Johns Hopkins, UPenn, Columbia, Duke, WashU, Yale, Rice, Northwestern, and UCLA.",
+    introEn:
+      "Comparing America's strongest pre-med and medical-center universities by real student cross-admit preference.",
+    introKo:
+      "하버드·스탠포드·존스홉킨스·유펜·듀크·워슈·라이스·UCLA 등 미국 의대·Pre-Med 강호 대학 선호도 비교입니다.",
+    schoolSlugs: [
+      "harvard", "stanford", "jhu", "upenn", "columbia", "yale", "duke",
+      "washu", "northwestern", "rice", "vanderbilt", "ucla", "emory",
+    ],
+    keywords: [
+      "best pre med schools cross admit",
+      "johns hopkins vs duke vs washu premed",
+      "us medical school preference 2026",
+      "미국 의대 프리메드 순위",
+    ],
+  },
+  {
+    slug: "korea-sky",
+    localePrimary: "ko",
+    badge: "KR · SKY · 서성한 · 중경외시",
+    titleEn: "Top Korean Universities Cross-Admit Rankings (SKY & Seoul Top 15, 2026–2027)",
+    titleKo: "한국 SKY · 서성한 · 중경외시 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "2026–2027 한국 주요 대학 동시합격 선호도 랭킹 (SKY·서성한·중경외시)",
+    seoDescription:
+      "서울대·연세대·고려대(SKY), KAIST·포스텍, 서강대·성균관대·한양대, 중앙대·경희대·외대·시립대·이화여대 동시합격 실제 등록 선택률 순위(2026–2027).",
+    introEn:
+      "Real enrollment choices among dual-admitted Korean students across SKY, KAIST, POSTECH, and Seoul's top 15 universities.",
+    introKo:
+      "서울대·연세대·고려대(SKY), 카이스트·포스텍, 서성한, 중경외시, 건동홍 동시합격자들의 실제 최종 등록 선택 통계입니다.",
+    schoolSlugs: [
+      "snu", "kaist", "postech", "yonsei", "korea", "skku", "sogang", "hanyang",
+      "cau", "khu", "hufs", "uos", "ewha", "konkuk", "dongguk", "hongik",
+    ],
+    keywords: [
+      "한국 대학 동시합격 순위",
+      "연세대 고려대 동시합격",
+      "서성한 선호도 순위",
+      "중경외시 동시합격",
+      "sky university rankings korea 2026",
+    ],
+  },
+  {
+    slug: "korea-medical",
+    localePrimary: "ko",
+    badge: "KR · 의대 · 치대 · 약대",
+    titleEn: "Korean Medical School Cross-Admit Rankings (Big 5 & National Med, 2026–2027)",
+    titleKo: "한국 의대(빅5·인서울·지거국) 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "2026–2027 한국 의대 동시합격 선호도 랭킹 (설의·연의·카의·성의·울의)",
+    seoDescription:
+      "서울대·연세대·가톨릭대·성균관대·울산대(빅5 의대) 및 고려대·한양대·중앙대·경희대·아주대·인하대·부산대·경북대 의예과 동시합격 선호도 비교.",
+    introEn:
+      "Cross-Admit enrollment preference across Korea's top medical universities (Big 5 hospitals and national flagship medical schools).",
+    introKo:
+      "서울대·연세대·가톨릭대·성균관대·울산대(빅5 의대)와 주요 의과대학의 실제 복수합격 등록 선호도 랭킹입니다.",
+    schoolSlugs: [
+      "snu", "yonsei", "catholic-med", "skku", "ulsan-med", "korea", "hanyang",
+      "cau", "khu", "ajou", "inha", "gachon", "pnu", "knu",
+    ],
+    keywords: [
+      "한국 의대 서열 동시합격",
+      "빅5 의대 선호도",
+      "서울대 의대 연세대 의대 비교",
+      "의대 동시합격 선택률 2026",
+    ],
+  },
+  {
+    slug: "korea-stem",
+    localePrimary: "ko",
+    badge: "KR · 이공계 · 과기원",
+    titleEn: "Top Korean STEM & Engineering Universities Cross-Admit Rankings (2026–2027)",
+    titleKo: "한국 이공계 · 과기원(KAIST·포스텍·서울대 공대) 동시합격 랭킹 (2026–2027)",
+    seoTitle: "2026–2027 한국 공대 · 과기원 동시합격 랭킹 (서울대·KAIST·포스텍·유니스트)",
+    seoDescription:
+      "서울대 공대, KAIST, POSTECH, 연세대·고려대 공대, 성균관대·한양대 공대, UNIST, GIST, DGIST, KENTECH 이공계 동시합격 선택률 비교.",
+    introEn:
+      "Comparing Korea's leading science & engineering institutes (SNU, KAIST, POSTECH, UNIST, GIST, DGIST, SKKU, Hanyang) by real cross-admit preference.",
+    introKo:
+      "서울대·KAIST·포스텍·연고대 공대·성대·한양대·UNIST·GIST·DGIST·켄텍 이공계 동시합격자들의 실제 선택 통계입니다.",
+    schoolSlugs: ["snu", "kaist", "postech", "yonsei", "korea", "skku", "hanyang", "unist", "gist", "dgist", "kentech", "inha", "ajou"],
+    keywords: [
+      "카이스트 포스텍 동시합격",
+      "서울대 공대 카이스트 비교",
+      "한국 공대 순위 2026",
+      "유니스트 지스트 디지스트 비교",
+    ],
+  },
+  {
+    slug: "uk-russell-group",
+    localePrimary: "en",
+    badge: "UK · RUSSELL GROUP",
+    titleEn: "UK Russell Group Cross-Admit Rankings (2026–2027)",
+    titleKo: "영국 러셀그룹(옥스브리지·LSE·임페리얼) 동시합격 랭킹 (2026–2027)",
+    seoTitle: "UK Russell Group Cross-Admit Rankings (2026–2027): Oxford, Cambridge, LSE, Imperial",
+    seoDescription:
+      "Compare UCAS firm-choice preference across Oxford, Cambridge, Imperial, LSE, UCL, King's College London, Edinburgh, Warwick, Manchester, Bristol, and Durham.",
+    introEn:
+      "Where UCAS offer-holders actually place their Firm Choice among the UK's top Russell Group universities.",
+    introKo:
+      "옥스퍼드·케임브리지·임페리얼·LSE·UCL·에든버러·워릭 등 영국 러셀그룹 대학의 실제 진학 선택 순위입니다.",
+    schoolSlugs: [
+      "oxford", "cambridge", "imperial", "lse", "ucl", "kcl", "edinburgh",
+      "warwick", "manchester", "bristol", "durham", "st-andrews", "bath",
+    ],
+    keywords: [
+      "uk russell group cross admit",
+      "oxford vs cambridge vs lse vs imperial",
+      "ucas firm choice rankings 2026",
+      "영국 대학 러셀그룹 순위",
+    ],
+  },
+  {
+    slug: "japan",
+    localePrimary: "ja",
+    badge: "JP · 旧帝大 · 早慶",
+    titleEn: "Top Japanese Universities Cross-Admit Rankings (UTokyo, Kyoto, Waseda, Keio, 2026–2027)",
+    titleKo: "일본 주요 대학(도쿄대·교토대·와세다·게이오) W합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "Japan Cross-Admit Rankings (2026–2027) | 日本 大学 W合格人気ランキング",
+    seoDescription:
+      "Compare dual-admit (W合格) preference across UTokyo, Kyoto, Institute of Science Tokyo, Osaka, Tohoku, Hitotsubashi, Waseda, and Keio (2026–2027).",
+    introEn:
+      "Observed W-admit (W合格) enrollment choices across Japan's former Imperial Universities and top private institutions (Waseda & Keio).",
+    introKo:
+      "도쿄대·교토대·도쿄과학대·오사카대·히토쓰바시대·와세다·게이오 등 일본 주요 대학 W합격 실제 등록 순위입니다.",
+    schoolSlugs: [
+      "utokyo", "kyoto", "science-tokyo", "osaka", "hitotsubashi", "tohoku",
+      "nagoya", "kyushu", "hokkaido", "keio", "waseda",
+    ],
+    keywords: [
+      "japan university cross admit",
+      "waseda vs keio cross admit",
+      "utokyo vs kyoto",
+      "早稲田 慶應 W合格 どっち",
+      "일본 대학 순위 2026",
+    ],
+  },
+  {
+    slug: "china-c9",
+    localePrimary: "zh",
+    badge: "CN · C9 联盟",
+    titleEn: "China C9 League Cross-Admit Rankings (Tsinghua, Peking, Fudan, SJTU, 2026–2027)",
+    titleKo: "중국 C9 연맹(칭화대·베이징대·푸단대·상하이교통대) 동시합격 랭킹 (2026–2027)",
+    seoTitle: "China C9 League Cross-Admit Rankings (2026–2027) | 中国C9高校双录取排名",
+    seoDescription:
+      "Revealed enrollment preference across China's C9 League: Tsinghua, Peking, Fudan, Shanghai Jiao Tong, Zhejiang, USTC, Nanjing, HIT, and Xi'an Jiaotong.",
+    introEn:
+      "Where dual-admitted students choose to enroll across China's elite C9 League universities.",
+    introKo:
+      "칭화대·베이징대·푸단대·상하이교통대·저장대·중국과학기술대 등 중국 C9 최상위 대학 동시합격 선호도 랭킹입니다.",
+    schoolSlugs: ["tsinghua", "peking", "fudan", "sjtu", "zju", "ustc", "nanjing", "hit", "xjtu"],
+    keywords: [
+      "china c9 league cross admit",
+      "tsinghua vs peking cross admit",
+      "中国C9大学双录取排名",
+      "중국 대학 C9 순위",
+    ],
+  },
+  {
+    slug: "canada",
+    localePrimary: "en",
+    badge: "CA · TOP CANADIAN",
+    titleEn: "Top Canadian Universities by Cross-Admit Win Rate (2026–2027)",
+    titleKo: "캐나다 주요 대학(토론토·워털루·UBC·맥길) 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "Top Canadian Universities Cross-Admit Rankings (2026–2027): UofT, Waterloo, UBC, McGill",
+    seoDescription:
+      "Compare University of Toronto, Waterloo, UBC, McGill, McMaster, Queen's, and UAlberta by real cross-admit enrollment preference.",
+    introEn:
+      "Head-to-head enrollment choices among Canada's leading research and co-op universities.",
+    introKo:
+      "토론토대·워털루·UBC·맥길·맥마스터·퀸즈대 등 캐나다 최상위 대학 동시합격 선택 통계입니다.",
+    schoolSlugs: ["utoronto", "waterloo", "ubc", "mcgill", "mcmaster", "queens-ca", "ualberta"],
+    keywords: [
+      "canada university cross admit",
+      "uoft vs waterloo vs ubc vs mcgill",
+      "top canadian universities 2026",
+      "캐나다 대학 순위",
+    ],
+  },
+  {
+    slug: "europe",
+    localePrimary: "en",
+    badge: "EU · CONTINENTAL EUROPE",
+    titleEn: "Top European Universities Cross-Admit Rankings (2026–2027)",
+    titleKo: "유럽 최상위 대학(ETH 취리히·TUM·HEC·보코니) 동시합격 랭킹 (2026–2027)",
+    seoTitle: "Top European Universities Cross-Admit Rankings (2026–2027): ETH Zurich, TUM, HEC",
+    seoDescription:
+      "Revealed enrollment preference across continental Europe's premier universities: ETH Zurich, EPFL, TUM, LMU Munich, RWTH Aachen, HEC Paris, INSEAD, Bocconi, Sciences Po, TU Delft, and UvA.",
+    introEn:
+      "Comparing Europe's top engineering, economics, and business schools by real cross-admit student preference.",
+    introKo:
+      "ETH 취리히·EPFL·뮌헨공대(TUM)·HEC 파리·보코니·델프트공대 등 유럽 명문대 동시합격 선호도 순위입니다.",
+    schoolSlugs: [
+      "eth-zurich", "epfl", "tum", "lmu-munich", "rwth-aachen", "hec-paris",
+      "insead", "bocconi", "sciences-po", "tu-delft", "uva-nl",
+    ],
+    keywords: [
+      "europe university cross admit",
+      "eth zurich vs epfl vs tum",
+      "hec paris vs bocconi vs insead",
+      "유럽 대학 순위 2026",
+    ],
+  },
+  {
+    slug: "india-iit",
+    localePrimary: "en",
+    badge: "IN · IIT · IISc · BITS",
+    titleEn: "Top Indian IITs, IISc & BITS Cross-Admit Rankings (2026–2027)",
+    titleKo: "인도 IIT · IISc · BITS 공대 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "Top Indian IITs & BITS Cross-Admit Rankings (2026–2027): IIT Bombay vs Delhi vs Madras",
+    seoDescription:
+      "Compare IIT Bombay, IIT Delhi, IIT Madras, IIT Kanpur, IIT Kharagpur, IIT Roorkee, IISc Bangalore, BITS Pilani, and IIIT Hyderabad by real student preference.",
+    introEn:
+      "Revealed preference across India's top engineering & science institutes based on real admit enrollment decisions.",
+    introKo:
+      "IIT 봄베이·델리·마드라스·칸푸르·IISc·BITS 필라니 등 인도 최상위 이공계 대학 선호도 순위입니다.",
+    schoolSlugs: [
+      "iit-bombay", "iit-delhi", "iit-madras", "iit-kanpur", "iit-kharagpur",
+      "iit-roorkee", "iisc", "bits-pilani", "iiit-hyderabad",
+    ],
+    keywords: [
+      "iit bombay vs iit delhi cross admit",
+      "top iits preference ranking 2026",
+      "bits pilani vs iiit hyderabad",
+    ],
+  },
+  {
+    slug: "asia-pacific",
+    localePrimary: "en",
+    badge: "APAC · SG · HK · AU",
+    titleEn: "Top Asia-Pacific Universities Cross-Admit Rankings (NUS, HKU, Melbourne, 2026–2027)",
+    titleKo: "아시아·태평양 명문대(NUS·HKU·멜버른·시드니) 동시합격 랭킹 (2026–2027)",
+    seoTitle: "Top Asia-Pacific Universities Cross-Admit Rankings (2026–2027): NUS, NTU, HKU, Melbourne",
+    seoDescription:
+      "Compare NUS, NTU Singapore, HKU, CUHK, HKUST, University of Melbourne, Sydney, UNSW, and ANU by real Cross-Admit preference.",
+    introEn:
+      "Head-to-head enrollment choices across Singapore, Hong Kong, and Australia's flagship universities.",
+    introKo:
+      "싱가포르국립대(NUS)·난양공대(NTU)·홍콩대(HKU)·멜버른대·시드니대 등 아태권 명문대 동시합격 비교입니다.",
+    schoolSlugs: ["nus", "ntu-sg", "hku", "hkust", "cuhk", "unimelb", "usyd", "unsw", "anu"],
+    keywords: [
+      "nus vs ntu cross admit",
+      "hku vs cuhk vs hkust",
+      "melbourne vs sydney university cross admit",
+      "싱가포르 홍콩 호주 대학 순위",
+    ],
+  },
+];
+
+export function getRankingHubBySlug(slug: string): RankingHubConfig | undefined {
+  return RANKING_HUBS.find((h) => h.slug === slug);
+}
+
+export function getHubsForUniversity(uniSlug: string, limit = 4): RankingHubConfig[] {
+  const s = (uniSlug || "").toLowerCase();
+  return RANKING_HUBS.filter((h) => h.schoolSlugs.includes(s)).slice(0, limit);
+}

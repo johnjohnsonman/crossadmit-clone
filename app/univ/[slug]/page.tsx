@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import UniversityLoungeClient from "@/components/UniversityLoungeClient";
 import AmazonContextualShelf from "@/components/AmazonContextualShelf";
@@ -8,6 +9,7 @@ import {
   buildAllComparisons,
   getAdmissionRecords,
 } from "@/lib/dataStore";
+import { getHubsForUniversity } from "@/lib/rankingHubs";
 
 const BASE_URL = "https://www.crossadmit.com";
 
@@ -83,13 +85,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const canonicalUrl = `${BASE_URL}/univ/${encodeURIComponent(uni.slug)}`;
   const isKr = uni.region === "KR";
+  const shortEn = uni.shortName && uni.shortName.length <= 22 ? uni.shortName : uni.name.en;
   const title = isKr
-    ? `${uni.name.ko} 라운지 · 자유게시판 · 공지사항 · 합격/불합격 스펙 DB`
-    : `${uni.name.en} (${uni.name.ko}) Lounge · Admissions Results, Notices & Cross-Admit`;
+    ? `${uni.name.ko} 동시합격 승률(${uni.yieldRate}%) · 합격 스펙 · 라이벌 비교 (2026–2027)`
+    : `${shortEn} Cross-Admit Win Rate (${uni.yieldRate}%), Peer Schools & Stats (2026–2027)`;
 
   const description = isKr
-    ? `${uni.name.ko}(${uni.name.en}) 자유게시판, 학교 공식 공지사항, 실제 합격·대기·불합격 스펙 데이터와 복수합격 선택률(${uni.yieldRate}%)을 한곳에서 확인하세요.`
-    : `Explore ${uni.name.en} (${uni.city}, ${uni.country}) student lounge, official notices, real admitted/waitlisted/rejected profiles, and cross-admit yield (${uni.yieldRate}%).`;
+    ? `[2026–2027] ${uni.name.ko}(${uni.name.en}) 동시합격 선호도(${uni.yieldRate}%), 주요 라이벌 대학 VS 비교, 실제 합격·대기·불합격 스펙 DB 및 캠퍼스 게시판을 확인하세요.`
+    : `[2026–2027 Data] ${uni.name.en} (${uni.city}, ${uni.country}) cross-admit win rate (${uni.yieldRate}%), head-to-head peer school rivals, real admitted/waitlisted/rejected profiles, and notices.`;
 
   const ogImages = uni.coverPhotoUrl
     ? [{ url: uni.coverPhotoUrl, width: 1200, height: 630, alt: `${uni.name.en} Campus` }]
@@ -210,6 +213,13 @@ export default async function UniversityLoungePage({ params }: PageProps) {
     ],
   };
 
+  const topRivals = comparisons
+    .filter((c) => c.slug1 && c.slug2 && c.totalAdmitted >= 3)
+    .sort((a, b) => b.totalAdmitted - a.totalAdmitted)
+    .slice(0, 8);
+  const parentHubs = getHubsForUniversity(baseUni.slug, 4);
+  const isKrPage = baseUni.region === "KR";
+
   return (
     <>
       <StructuredData data={jsonLd} />
@@ -220,6 +230,61 @@ export default async function UniversityLoungePage({ params }: PageProps) {
         initialAdmissions={admissions}
         initialRawCount={initialRawCount}
       />
+      {(topRivals.length > 0 || parentHubs.length > 0) && (
+        <section className="max-w-6xl mx-auto px-4 pb-6">
+          <div className="nb-box bg-white p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg font-black text-[#111111]">
+                {isKrPage
+                  ? `${baseUni.name.ko} 주요 라이벌 동시합격 비교 (2026–2027)`
+                  : `${baseUni.name.en} Top Cross-Admit Peer Schools (2026–2027)`}
+              </h2>
+              <span className="rounded-md bg-stone-100 border border-stone-200 px-2.5 py-0.5 text-xs font-bold text-stone-600">
+                Updated 2026–2027 Cycle
+              </span>
+            </div>
+
+            {topRivals.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                {topRivals.map((c) => (
+                  <Link
+                    key={c.id}
+                    href={`/vs/${encodeURIComponent(c.slug1!)}-vs-${encodeURIComponent(c.slug2!)}`}
+                    className="rounded-xl border border-stone-200 bg-[#FAFAF9] hover:border-[#FDE047] p-3 space-y-1.5 transition block group"
+                  >
+                    <div className="text-xs font-black text-[#111111] group-hover:underline truncate">
+                      {c.university1} vs {c.university2}
+                    </div>
+                    <div className="flex items-center justify-between text-xs font-bold text-stone-500 tabular">
+                      <span>{c.percentage1}% : {c.percentage2}%</span>
+                      <span>n={c.totalAdmitted}</span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {parentHubs.length > 0 && (
+              <div className="pt-2 border-t border-stone-100 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-black text-stone-500">
+                  {isKrPage ? "소속 랭킹 허브:" : "Featured Rankings:"}
+                </span>
+                {parentHubs.map((h) => (
+                  <Link
+                    key={h.slug}
+                    href={`/rankings/${h.slug}`}
+                    className="rounded-lg border border-stone-200 bg-[#FAFAF9] hover:border-[#FDE047] px-2.5 py-1 text-xs font-bold text-stone-700 transition"
+                  >
+                    {isKrPage
+                      ? h.titleKo.replace(/\s*\(2026–2027\)/, "")
+                      : h.titleEn.replace(/\s*\(2026–2027\)/, "")}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
       <div className="max-w-6xl mx-auto px-4 pb-6">
         <AmazonContextualShelf
           mode="univ"
