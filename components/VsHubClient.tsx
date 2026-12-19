@@ -224,8 +224,8 @@ export default function VsHubClient({
           </h1>
           <p className="text-xs sm:text-sm font-medium text-stone-500">
             {isKo
-              ? "두 대학에 동시 합격한 지원자들의 실제 최종 선택 비율을 자유롭게 비교해 보세요."
-              : "Compare where dual-admitted students actually enroll across global universities."}
+              ? "두 대학 선택 → 실제 최종 등록 비율 바로 비교."
+              : "Pick two schools → see real cross-admit splits."}
           </p>
         </div>
 

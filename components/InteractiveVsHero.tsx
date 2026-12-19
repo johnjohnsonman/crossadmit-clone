@@ -17,6 +17,7 @@ import { useApp } from "./AppContext";
 import { formatUniversityName, formatShortLabel } from "@/lib/i18n";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
+import { VsAnimatedBar, useAnimatedPct } from "./VsAnimatedBar";
 import type { Lang, LocalizedText, WorldRegion } from "@/lib/types";
 import type { HomeRegion } from "@/app/api/geo/route";
 
@@ -358,7 +359,7 @@ export default function InteractiveVsHero({
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
-  // Restore exact pair from URL (?left=...&right=...) or sessionStorage on mount / browser Back!
+  // Restore exact pair from URL (?left=...&right=... OR ?u1=...&u2=...) or sessionStorage on mount / browser Back!
   useEffect(() => {
     if (typeof window === "undefined") {
       setPairInitialized(true);
@@ -368,10 +369,19 @@ export default function InteractiveVsHero({
     let restoredRight: string | null = null;
     try {
       const sp = new URLSearchParams(window.location.search);
-      const qLeft = sp.get("left")?.trim();
-      const qRight = sp.get("right")?.trim();
+      const qLeft = (sp.get("left") || sp.get("u1"))?.trim();
+      const qRight = (sp.get("right") || sp.get("u2"))?.trim();
+      const [dLeft, dRight] = getRegionDefaultPair(selectedRegion, lang);
       if (qLeft && qRight && qLeft !== qRight && validSlugs.has(qLeft) && validSlugs.has(qRight)) {
         restoredLeft = qLeft;
+        restoredRight = qRight;
+      } else if (qLeft && validSlugs.has(qLeft)) {
+        restoredLeft = qLeft;
+        const fallbackRight = dRight !== qLeft ? dRight : dLeft !== qLeft ? dLeft : qLeft === "harvard" ? "stanford" : "harvard";
+        restoredRight = validSlugs.has(fallbackRight) ? fallbackRight : universities.find((u) => u.slug !== qLeft)?.slug || "stanford";
+      } else if (qRight && validSlugs.has(qRight)) {
+        const fallbackLeft = dLeft !== qRight ? dLeft : dRight !== qRight ? dRight : qRight === "stanford" ? "harvard" : "stanford";
+        restoredLeft = validSlugs.has(fallbackLeft) ? fallbackLeft : universities.find((u) => u.slug !== qRight)?.slug || "harvard";
         restoredRight = qRight;
       } else {
         const key = `crossadmit_vs_pair:${window.location.pathname}`;
@@ -567,6 +577,11 @@ export default function InteractiveVsHero({
     setRightSlug(leftSlug);
   };
 
+  const animActive = Boolean(leftUni && rightUni && !loading && stats.totalAdmitted > 0 && stats.dataSource !== "none" && stats.dataSource !== "estimated");
+  const animKey = `${leftSlug}-vs-${rightSlug}-${stats.totalAdmitted}`;
+  const animLeftPct = useAnimatedPct(stats.leftPct, animKey, animActive);
+  const animRightPct = useAnimatedPct(stats.rightPct, animKey, animActive);
+
   if (!leftUni || !rightUni) {
     return (
       <section className="nb-box bg-white p-12 text-center text-sm font-bold text-stone-500">
@@ -658,7 +673,7 @@ export default function InteractiveVsHero({
             }`}
             style={{ color: hasRealData ? (leftWins ? leftUni.color : "#71717A") : "#A1A1AA" }}
           >
-            {hasRealData ? `${stats.leftPct.toFixed(1)}%` : noDataLabel}
+            {hasRealData ? `${animLeftPct.toFixed(1)}%` : noDataLabel}
           </div>
 
           <div className="w-full pt-2 space-y-1.5 text-left">
@@ -724,7 +739,7 @@ export default function InteractiveVsHero({
             }`}
             style={{ color: hasRealData ? (!leftWins ? rightUni.color : "#71717A") : "#A1A1AA" }}
           >
-            {hasRealData ? `${stats.rightPct.toFixed(1)}%` : noDataLabel}
+            {hasRealData ? `${animRightPct.toFixed(1)}%` : noDataLabel}
           </div>
 
           <div className="w-full pt-2 space-y-1.5 text-left">
@@ -750,36 +765,31 @@ export default function InteractiveVsHero({
         </div>
       </div>
 
-      {/* Sleek Full-Width Percentage Bar */}
+      {/* Sleek Animated Split Bar */}
       <div className="space-y-4">
-        <div className="h-11 rounded-xl border-2 border-[#18181B] bg-stone-100 flex text-sm font-black tabular overflow-hidden">
-          {hasRealData ? (
-            <>
-              <div
-                className="flex items-center justify-start pl-4 text-white transition-all duration-300 truncate"
-                style={{ width: `${stats.leftPct}%`, backgroundColor: leftUni.color }}
-              >
-                {leftDisplayName} {stats.leftPct.toFixed(1)}%
-              </div>
-              <div
-                className="flex items-center justify-end pr-4 text-white transition-all duration-300 truncate"
-                style={{ width: `${stats.rightPct}%`, backgroundColor: rightUni.color }}
-              >
-                {stats.rightPct.toFixed(1)}% {rightDisplayName}
-              </div>
-            </>
-          ) : (
+        {hasRealData ? (
+          <VsAnimatedBar
+            leftPct={stats.leftPct}
+            rightPct={stats.rightPct}
+            leftColor={leftUni.color}
+            rightColor={rightUni.color}
+            leftLabel={`${leftDisplayName} ${animLeftPct.toFixed(1)}%`}
+            rightLabel={`${animRightPct.toFixed(1)}% ${rightDisplayName}`}
+            animKey={animKey}
+          />
+        ) : (
+          <div className="h-11 rounded-xl border-2 border-[#18181B] bg-stone-100 flex text-sm font-black tabular overflow-hidden">
             <div className="w-full flex items-center justify-center text-xs sm:text-sm font-bold text-stone-500 px-3 text-center">
               {lang === "ko"
-                ? "데이터 없음 · 아직 실측 동시합격 기록이 없습니다 (첫 번째 기록을 남겨주세요)"
+                ? "데이터 없음 · 첫 실측 기록을 남겨주세요"
                 : lang === "zh"
                   ? "暂无数据 · 尚无实测同时录取记录"
                   : lang === "ja"
                     ? "データなし · まだ実測データがありません"
-                    : "No data yet · Be the first to submit a real cross-admit record"}
+                    : "No data yet · Add the first record"}
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Clean Action Row */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">

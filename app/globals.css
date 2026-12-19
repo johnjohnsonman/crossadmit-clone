@@ -101,9 +101,43 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-ticker,
   .animate-ticker-slow,
-  .animate-ticker-reverse {
+  .animate-ticker-reverse,
+  .vs-winner-sheen::after {
     animation: none;
   }
+}
+
+@keyframes vs-sheen-once {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.vs-winner-sheen {
+  overflow: hidden;
+}
+
+.vs-winner-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  animation: vs-sheen-once 0.9s ease-out 0.65s 1 both;
+  pointer-events: none;
 }
 
 @keyframes shimmer {

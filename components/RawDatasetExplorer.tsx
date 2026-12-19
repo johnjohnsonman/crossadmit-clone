@@ -948,6 +948,65 @@ export default function RawDatasetExplorer() {
 
         {/* Filter Bar */}
         <div className="p-3 sm:p-4 bg-[#FAFAF9] border-b border-stone-200 space-y-2.5">
+          {/* Primary Admission Track Switcher: Global / US / KR */}
+          <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-stone-200/80">
+            <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 mr-0.5">
+              {lang === "ko" ? "입시 구분" : "Track"}
+            </span>
+            {[
+              {
+                key: "ALL",
+                label: lang === "ko" ? "전체 · 글로벌" : "Global All",
+                sub: "",
+              },
+              {
+                key: "US",
+                label: lang === "ko" ? "🇺🇸 미국입시" : "🇺🇸 US Admissions",
+                sub: "GPA · SAT · AP",
+              },
+              {
+                key: "KR",
+                label: lang === "ko" ? "🇰🇷 한국입시" : "🇰🇷 Korea Admissions",
+                sub: lang === "ko" ? "수능 · 내신 · 학종" : "CSAT · GPA",
+              },
+            ].map((item) => {
+              const active = regionFilter === item.key;
+              const cnt = regionCounts[item.key] ?? 0;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => {
+                    setRegionFilter(item.key);
+                    setTrackFilter("ALL");
+                    setExpandedRowId(null);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-xl border-2 px-3 py-1.5 text-xs font-black cursor-pointer transition ${
+                    active
+                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B] shadow-[2px_2px_0px_#FDE047]"
+                      : "bg-white text-stone-800 border-stone-300 hover:border-[#18181B] hover:bg-[#FEFCE8]"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {item.sub && (
+                    <span
+                      className={`hidden sm:inline text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                        active ? "bg-white/15 text-white" : "bg-stone-100 text-stone-500"
+                      }`}
+                    >
+                      {item.sub}
+                    </span>
+                  )}
+                  {cnt > 0 && (
+                    <span className={`text-[10px] font-mono tabular ${active ? "text-[#FDE047]/90" : "text-stone-400"}`}>
+                      {cnt.toLocaleString()}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
           {/* Row 1: Flexible University Include Search (1 school = all records containing it, 2+ = co-admitted!) */}
           <div className="flex flex-wrap items-center gap-2">
             <div ref={schoolPickerRef} className="relative flex-1 min-w-[260px] max-w-[540px]">
@@ -1926,7 +1985,15 @@ export default function RawDatasetExplorer() {
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="py-2.5 px-2.5 w-[108px]">{t.raw.colRound}</th>
+                  <th className="py-2.5 px-2.5 w-[108px]">
+                    {regionFilter === "US"
+                      ? "ED / EA / RD"
+                      : regionFilter === "KR"
+                        ? lang === "ko"
+                          ? "수시 · 정시"
+                          : "Round"
+                        : t.raw.colRound}
+                  </th>
                   <th className="py-2.5 px-2.5 w-[76px]">
                     <button
                       type="button"
@@ -1937,7 +2004,7 @@ export default function RawDatasetExplorer() {
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="py-2.5 px-3 min-w-[220px]">
+                  <th className="py-2.5 px-3 min-w-[220px] text-[#111111]">
                     <button
                       type="button"
                       onClick={() => setSortBy("univ_asc")}
@@ -1948,7 +2015,15 @@ export default function RawDatasetExplorer() {
                     </button>
                   </th>
                   <th className="py-2.5 px-3 min-w-[200px]">{t.raw.colAlso}</th>
-                  <th className="py-2.5 px-3 min-w-[190px]">{t.raw.colSpecs}</th>
+                  <th className="py-2.5 px-3 min-w-[190px]">
+                    {regionFilter === "US"
+                      ? "GPA · SAT · AP"
+                      : regionFilter === "KR"
+                        ? lang === "ko"
+                          ? "내신 · 수능"
+                          : "CSAT · GPA"
+                        : t.raw.colSpecs}
+                  </th>
                   <th className="py-2.5 px-3 min-w-[290px]">{t.raw.colReview}</th>
                   <th className="py-2.5 px-2.5 w-[44px] text-center">+</th>
                 </tr>
@@ -1983,15 +2058,15 @@ export default function RawDatasetExplorer() {
                             idx + 1
                           )}
                         </td>
-                        <td className="py-2.5 px-2.5 font-black tabular text-stone-800 align-top whitespace-nowrap">
+                        <td className="py-3 px-2.5 text-[11px] font-semibold tabular text-stone-400 align-top whitespace-nowrap">
                           {row.year}
                         </td>
-                        <td className="py-2.5 px-2.5 align-top">
-                          <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700 whitespace-nowrap">
+                        <td className="py-3 px-2.5 align-top">
+                          <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[10px] font-semibold text-stone-600 whitespace-nowrap">
                             {row.admissionType && row.admissionType !== "-" ? row.admissionType : "일반"}
                           </span>
                         </td>
-                        <td className="py-2.5 px-2.5 align-top whitespace-nowrap">
+                        <td className="py-3 px-2.5 align-top whitespace-nowrap">
                           <span
                             className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-black tabular border ${
                               row.status === "불합격"
@@ -2026,8 +2101,8 @@ export default function RawDatasetExplorer() {
                               : "✓ Adm"}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 align-top">
-                          <div className="flex items-start gap-2">
+                        <td className="py-3 px-3 align-top border-l-2 border-l-stone-200">
+                          <div className="flex items-start gap-2.5">
                             <UniversityEmblem
                               shortName={row.registeredShort}
                               color={row.registeredColor}
@@ -2042,7 +2117,7 @@ export default function RawDatasetExplorer() {
                                   e.stopPropagation();
                                   if (row.registeredSlug) setSingleSchoolFilter(row.registeredSlug);
                                 }}
-                                className="font-black text-[#111111] hover:underline flex items-center gap-1 flex-wrap leading-snug text-left cursor-pointer"
+                                className="text-[13px] font-black text-[#111111] hover:underline flex items-center gap-1 flex-wrap leading-snug text-left cursor-pointer"
                                 title={`${row.registeredUniversity} 포함 전체 데이터 보기`}
                               >
                                 <span>
@@ -2054,9 +2129,11 @@ export default function RawDatasetExplorer() {
                                   <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                                 )}
                               </button>
-                              <div className="text-[11px] font-semibold text-stone-500 leading-snug">
-                                {row.major}
-                              </div>
+                              {row.major && row.major !== "-" && (
+                                <span className="inline-block mt-1 rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-bold text-stone-600 leading-tight">
+                                  {row.major}
+                                </span>
+                              )}
                             </div>
                           </div>
                         </td>

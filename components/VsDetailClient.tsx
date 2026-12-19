@@ -27,6 +27,7 @@ import { pickText, formatUniversityName } from "@/lib/i18n";
 import { trackGaEvent } from "@/lib/analytics";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
+import { VsAnimatedBar, useAnimatedPct } from "./VsAnimatedBar";
 import VsReasonsSection, { type VsReasonsMeta } from "./VsReasonsSection";
 import VsDebateComments from "./VsDebateComments";
 import AffiliateToolkitStrip from "./AffiliateToolkitStrip";
@@ -104,6 +105,7 @@ export default function VsDetailClient({
 
   // Raw Selection Dataset Table filters (placed directly beneath VS Hero)
   const [choiceFilter, setChoiceFilter] = useState<"ALL" | "LEFT" | "RIGHT">("ALL");
+  const [majorFilter, setMajorFilter] = useState<string>("ALL");
   const [yearFilter, setYearFilter] = useState<string>("ALL");
   const [typeFilter, setTypeFilter] = useState<string>("ALL");
   const [specsOnly, setSpecsOnly] = useState<boolean>(false);
@@ -136,6 +138,7 @@ export default function VsDetailClient({
     let active = true;
     setLoading(true);
     setChoiceFilter("ALL");
+    setMajorFilter("ALL");
     setYearFilter("ALL");
     setTypeFilter("ALL");
     setSpecsOnly(false);
@@ -184,6 +187,19 @@ export default function VsDetailClient({
     return Array.from(s);
   }, [rawSubmissions]);
 
+  const availableMajors = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const r of rawSubmissions) {
+      const m = (r.registeredMajor || "").trim();
+      if (!m || m === "-" || m === "미기재" || m === "미정") continue;
+      counts.set(m, (counts.get(m) || 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
+      .map(([name, count]) => ({ name, count }));
+  }, [rawSubmissions]);
+
   const choiceCounts = useMemo(() => {
     let l = 0;
     let r = 0;
@@ -211,6 +227,7 @@ export default function VsDetailClient({
           (s.registeredSlug === rightMeta.slug || s.registeredUniversity === rightMeta.name.ko));
       if (choiceFilter === "LEFT" && !isLeft) return false;
       if (choiceFilter === "RIGHT" && !isRight) return false;
+      if (majorFilter !== "ALL" && (s.registeredMajor || "").trim() !== majorFilter) return false;
       if (yearFilter !== "ALL" && String(s.year || "") !== yearFilter) return false;
       if (typeFilter !== "ALL" && (s.admissionType || "-") !== typeFilter) return false;
       if (specsOnly && !s.specs?.gpa && !s.specs?.testScore && !s.specs?.scholarship) return false;
@@ -232,7 +249,7 @@ export default function VsDetailClient({
       }
       return true;
     });
-  }, [rawSubmissions, choiceFilter, yearFilter, typeFilter, specsOnly, rawQuery, leftMeta, rightMeta]);
+  }, [rawSubmissions, choiceFilter, majorFilter, yearFilter, typeFilter, specsOnly, rawQuery, leftMeta, rightMeta]);
 
   const navigatePair = (nextLeft: string, nextRight: string) => {
     router.push(`/vs/${encodeURIComponent(nextLeft)}-vs-${encodeURIComponent(nextRight)}`);
@@ -277,6 +294,16 @@ export default function VsDetailClient({
       // ignore clipboard errors
     }
   };
+
+  const detailAnimActive = Boolean(
+    data &&
+      data.stats.totalAdmitted > 0 &&
+      data.stats.dataSource !== "none" &&
+      data.stats.dataSource !== "estimated"
+  );
+  const detailAnimKey = data ? `${data.pairSlug}-${data.stats.totalAdmitted}` : "none";
+  const animLeftPct = useAnimatedPct(data?.stats.leftPct ?? 0, detailAnimKey, detailAnimActive);
+  const animRightPct = useAnimatedPct(data?.stats.rightPct ?? 0, detailAnimKey, detailAnimActive);
 
   if (loading && !data) {
     return (
@@ -534,7 +561,7 @@ export default function VsDetailClient({
                 className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tabular leading-none`}
                 style={{ color: hasRealData ? (leftWins ? left.color : "#71717A") : "#A1A1AA" }}
               >
-                {hasRealData ? `${stats.leftPct.toFixed(1)}%` : noDataLabel}
+                {hasRealData ? `${animLeftPct.toFixed(1)}%` : noDataLabel}
               </div>
               <div className="text-xs font-bold text-stone-500 mt-1.5">
                 {hasRealData ? (stats.choseLeft > 0 ? `${stats.choseLeft}명 선택` : "선택 비율") : lang === "ko" ? "실측 기록 없음" : "0 records"}
@@ -588,7 +615,7 @@ export default function VsDetailClient({
                 className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tabular leading-none`}
                 style={{ color: hasRealData ? (!leftWins ? right.color : "#71717A") : "#A1A1AA" }}
               >
-                {hasRealData ? `${stats.rightPct.toFixed(1)}%` : noDataLabel}
+                {hasRealData ? `${animRightPct.toFixed(1)}%` : noDataLabel}
               </div>
               <div className="text-xs font-bold text-stone-500 mt-1.5">
                 {hasRealData ? (stats.choseRight > 0 ? `${stats.choseRight}명 선택` : "선택 비율") : lang === "ko" ? "실측 기록 없음" : "0 records"}
@@ -608,35 +635,30 @@ export default function VsDetailClient({
           </div>
         </div>
 
-        {/* Full-Width Sleek Split Bar */}
-        <div className="h-11 rounded-xl border-2 border-[#18181B] bg-stone-100 flex text-sm font-black tabular overflow-hidden">
-          {hasRealData ? (
-            <>
-              <div
-                className="flex items-center pl-4 text-white truncate"
-                style={{ width: `${stats.leftPct}%`, backgroundColor: left.color }}
-              >
-                {leftDisplay} {stats.leftPct.toFixed(1)}%
-              </div>
-              <div
-                className="flex items-center justify-end pr-4 text-white truncate"
-                style={{ width: `${stats.rightPct}%`, backgroundColor: right.color }}
-              >
-                {stats.rightPct.toFixed(1)}% {rightDisplay}
-              </div>
-            </>
-          ) : (
+        {/* Full-Width Animated Split Bar */}
+        {hasRealData ? (
+          <VsAnimatedBar
+            leftPct={stats.leftPct}
+            rightPct={stats.rightPct}
+            leftColor={left.color}
+            rightColor={right.color}
+            leftLabel={`${leftDisplay} ${animLeftPct.toFixed(1)}%`}
+            rightLabel={`${animRightPct.toFixed(1)}% ${rightDisplay}`}
+            animKey={detailAnimKey}
+          />
+        ) : (
+          <div className="h-11 rounded-xl border-2 border-[#18181B] bg-stone-100 flex text-sm font-black tabular overflow-hidden">
             <div className="w-full flex items-center justify-center text-xs sm:text-sm font-bold text-stone-500 px-3 text-center">
               {lang === "ko"
-                ? "데이터 없음 · 아직 실측 동시합격 기록이 없습니다"
+                ? "데이터 없음 · 첫 실측 기록을 남겨주세요"
                 : lang === "zh"
                   ? "暂无数据 · 尚无实测同时录取记录"
                   : lang === "ja"
                     ? "データなし · まだ実測データがありません"
-                    : "No data yet · No observed cross-admit records"}
+                    : "No data yet · Add the first record"}
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="bg-[#18181B] text-white rounded-xl px-5 py-3.5 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-3">
           <span>
@@ -787,6 +809,24 @@ export default function VsDetailClient({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {availableMajors.length >= 2 && (
+                <select
+                  value={majorFilter}
+                  onChange={(e) => {
+                    setMajorFilter(e.target.value);
+                    setRawVisible(15);
+                  }}
+                  className="rounded-lg border-2 border-[#18181B] bg-[#FEFCE8] px-2.5 py-1.5 text-xs font-black text-[#111111]"
+                >
+                  <option value="ALL">전체 전공</option>
+                  {availableMajors.map((m) => (
+                    <option key={m.name} value={m.name}>
+                      {m.name} ({m.count})
+                    </option>
+                  ))}
+                </select>
+              )}
+
               <select
                 value={yearFilter}
                 onChange={(e) => {
@@ -1503,10 +1543,15 @@ export default function VsDetailClient({
                   {sub.leftPct}% : {sub.rightPct}%
                 </span>
               </div>
-              <div className="h-4 border-2 border-[#111111] flex overflow-hidden">
-                <div style={{ width: `${sub.leftPct}%`, backgroundColor: left.color }} />
-                <div style={{ width: `${sub.rightPct}%`, backgroundColor: right.color }} />
-              </div>
+              <VsAnimatedBar
+                leftPct={sub.leftPct}
+                rightPct={sub.rightPct}
+                leftColor={left.color}
+                rightColor={right.color}
+                animKey={`${detailAnimKey}-sub-${i}`}
+                heightClass="h-4"
+                compact
+              />
             </div>
           ))}
         </section>
