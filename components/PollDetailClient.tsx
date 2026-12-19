@@ -22,7 +22,6 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import {
-  POLL_CATEGORIES,
   SEED_DECISION_POLLS,
   type DecisionPoll,
   type PollComment,
@@ -124,12 +123,6 @@ export default function PollDetailClient({
       alive = false;
     };
   }, [pollId]);
-
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: allPolls.length };
-    for (const p of allPolls) counts[p.category] = (counts[p.category] || 0) + 1;
-    return counts;
-  }, [allPolls]);
 
   const relatedPolls = useMemo(() => {
     const others = allPolls.filter((p) => p.id !== pollId);
@@ -325,42 +318,9 @@ export default function PollDetailClient({
 
   return (
     <div className="min-h-screen bg-[#0D131D] text-slate-100 pb-16">
-      <div className="max-w-[1440px] mx-auto px-4 pt-6 grid grid-cols-1 lg:grid-cols-[210px_1fr_310px] gap-6 items-start">
-        {/* 1. LEFT STICKY CATEGORY SIDEBAR (Persistent Polymarket Navigation!) */}
-        <aside className="lg:sticky lg:top-20 space-y-1 order-2 lg:order-1">
-          <div className="text-[11px] font-black uppercase tracking-wider text-slate-500 px-3 pb-1 hidden lg:block">
-            {isKo ? "카테고리" : "Categories"}
-          </div>
-          <div className="flex lg:flex-col gap-1.5 overflow-x-auto pb-2 lg:pb-0">
-            {POLL_CATEGORIES.map((cat) => {
-              const active = poll?.category === cat.key;
-              const cnt = categoryCounts[cat.key] || 0;
-              return (
-                <Link
-                  key={cat.key}
-                  href={cat.key === "all" ? "/poll" : `/poll?cat=${cat.key}`}
-                  className={`flex items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition ${
-                    active
-                      ? "bg-[#1F2A3C] text-white font-black border border-slate-600"
-                      : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent"
-                  }`}
-                >
-                  <span>{isKo ? cat.labelKo : cat.labelEn}</span>
-                  <span
-                    className={`text-xs tabular-nums ${
-                      active ? "text-[#FDE047] font-black" : "text-slate-500"
-                    }`}
-                  >
-                    {cnt}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </aside>
-
-        {/* 2. CENTER MAIN POLL STAGE + FULL STANCE DEBATE COMMENTS */}
-        <main className="space-y-5 min-w-0 order-1 lg:order-2">
+      <div className="max-w-6xl mx-auto px-4 pt-6 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6 items-start">
+        {/* 1. MAIN POLL STAGE + FULL STANCE DEBATE COMMENTS */}
+        <main className="space-y-5 min-w-0">
           {/* Top Breadcrumb + Action Strip */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Link
@@ -764,8 +724,8 @@ export default function PollDetailClient({
           )}
         </main>
 
-        {/* 3. RIGHT STICKY DISCOVERY SIDEBAR (Keep Users Browsing Other Polls + Real VS Data!) */}
-        <aside className="lg:sticky lg:top-20 space-y-4 order-3">
+        {/* 2. RIGHT STICKY DISCOVERY SIDEBAR (Keep Users Browsing Other Polls + Real VS Data!) */}
+        <aside className="lg:sticky lg:top-20 space-y-4">
           {/* Direct Link to Matching Real Cross-Admit Statistical VS Page */}
           {poll?.relatedVsSlug && (
             <Link

@@ -29,6 +29,28 @@ import {
 } from "@/lib/decisionPolls";
 
 type SortKey = "trending" | "closing" | "newest";
+type QuickFilterKey = "all" | "close" | "kr" | "us" | "global" | "multi";
+
+const US_CATS = new Set<string>(["ivy", "hypsm", "stem", "uc", "med", "biz", "scholarship", "lac"]);
+const GLOBAL_CATS = new Set<string>(["uk_eu", "ca_asia", "kr_vs_global"]);
+const KR_CATS = new Set<string>(["kr_sky", "kr_vs_global"]);
+
+const QUICK_FILTERS: Array<{ key: QuickFilterKey; ko: string; en: string }> = [
+  { key: "all", ko: "전체", en: "All" },
+  { key: "close", ko: "🔥 박빙", en: "🔥 Close" },
+  { key: "kr", ko: "🇰🇷 한국", en: "🇰🇷 Korea" },
+  { key: "us", ko: "🇺🇸 미국", en: "🇺🇸 US" },
+  { key: "global", ko: "🌍 글로벌", en: "🌍 Global" },
+  { key: "multi", ko: "🎓 3관왕+", en: "🎓 3+ Offers" },
+];
+
+function isClosePoll(p: DecisionPoll): boolean {
+  const total = p.options.reduce((s, o) => s + o.votes, 0);
+  if (total <= 0 || p.options.length < 2) return false;
+  const sorted = [...p.options].sort((a, b) => b.votes - a.votes);
+  const gapPct = ((sorted[0].votes - sorted[1].votes) / total) * 100;
+  return gapPct <= 18;
+}
 
 function formatVoteCount(n: number, isKo: boolean): string {
   if (isKo) {
@@ -93,7 +115,7 @@ export default function DecisionPollsClient() {
   const isKo = lang === "ko";
 
   const [polls, setPolls] = useState<DecisionPoll[]>(() => SEED_DECISION_POLLS);
-  const [category, setCategory] = useState<PollCategoryKey>("all");
+  const [quickFilter, setQuickFilter] = useState<QuickFilterKey>("all");
   const [sortBy, setSortBy] = useState<SortKey>("trending");
   const [query, setQuery] = useState("");
   const [bookmarksOnly, setBookmarksOnly] = useState(false);
@@ -156,9 +178,9 @@ export default function DecisionPollsClient() {
       setMyPollIds(JSON.parse(window.localStorage.getItem("ca_my_polls_v1") || "{}"));
       setMyCommentIds(JSON.parse(window.localStorage.getItem("ca_my_poll_cmts_v1") || "{}"));
       const sp = new URLSearchParams(window.location.search);
-      const openCat = sp.get("cat");
-      if (openCat && POLL_CATEGORIES.some((c) => c.key === openCat)) {
-        setCategory(openCat as PollCategoryKey);
+      const openFilter = sp.get("filter");
+      if (openFilter && QUICK_FILTERS.some((f) => f.key === openFilter)) {
+        setQuickFilter(openFilter as QuickFilterKey);
       }
       if (sp.get("create") === "1") {
         setCreateOpen(true);
@@ -202,16 +224,14 @@ export default function DecisionPollsClient() {
     };
   }, [activePollId]);
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: polls.length };
-    for (const p of polls) counts[p.category] = (counts[p.category] || 0) + 1;
-    return counts;
-  }, [polls]);
-
   const visiblePolls = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = polls.filter((p) => {
-      if (category !== "all" && p.category !== category) return false;
+      if (quickFilter === "close" && !isClosePoll(p)) return false;
+      if (quickFilter === "kr" && !KR_CATS.has(p.category)) return false;
+      if (quickFilter === "us" && !US_CATS.has(p.category)) return false;
+      if (quickFilter === "global" && !GLOBAL_CATS.has(p.category)) return false;
+      if (quickFilter === "multi" && p.options.length < 3) return false;
       if (bookmarksOnly && !bookmarks[p.id]) return false;
       if (q) {
         const hay = [
@@ -236,7 +256,7 @@ export default function DecisionPollsClient() {
       return [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     }
     return [...list].sort((a, b) => totalVotes(b) - totalVotes(a));
-  }, [polls, category, bookmarksOnly, bookmarks, query, sortBy]);
+  }, [polls, quickFilter, bookmarksOnly, bookmarks, query, sortBy]);
 
   const handleVote = async (poll: DecisionPoll, optionId: string) => {
     if (poll.closed) return;
@@ -343,7 +363,7 @@ export default function DecisionPollsClient() {
       setCOpt2("");
       setCPassword("");
       setSortBy("newest");
-      setCategory("all");
+      setQuickFilter("all");
       if (j.g2gUnlocked24h) setG2gBanner(true);
     } catch {
       setCreateErr(isKo ? "네트워크 오류가 발생했습니다." : "Network error.");
@@ -480,77 +500,9 @@ export default function DecisionPollsClient() {
 
   return (
     <div className="min-h-screen bg-[#0D131D] text-slate-100 pb-16">
-      {/* Top Sub-Navigation & Controls */}
-      <div className="border-b border-slate-800/90 bg-[#111826]">
-        <div className="max-w-[1440px] mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 overflow-x-auto">
-            {(
-              [
-                { k: "trending" as const, icon: Flame, ko: "트렌딩", en: "Trending" },
-                { k: "closing" as const, icon: Clock, ko: "마감 임박", en: "Ending Soon" },
-                { k: "newest" as const, icon: Sparkles, ko: "새 고민", en: "Newest" },
-              ] as const
-            ).map((tab) => {
-              const Icon = tab.icon;
-              const active = sortBy === tab.k;
-              return (
-                <button
-                  key={tab.k}
-                  type="button"
-                  onClick={() => setSortBy(tab.k)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-black whitespace-nowrap cursor-pointer transition ${
-                    active
-                      ? "bg-slate-800 text-[#FDE047] border border-slate-600"
-                      : "text-slate-400 hover:text-white hover:bg-slate-800/60"
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{isKo ? tab.ko : tab.en}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 flex-1 sm:flex-initial justify-end">
-            <div className="relative flex-1 sm:w-64">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={isKo ? "대학 이름, 고민 검색..." : "Search schools or dilemmas..."}
-                className="w-full rounded-xl bg-[#192231] border border-slate-700 focus:border-[#FDE047] pl-9 pr-3 py-2 text-xs sm:text-sm font-bold text-white placeholder:text-slate-500 outline-none"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setBookmarksOnly((v) => !v)}
-              title={isKo ? "북마크만 보기" : "Saved only"}
-              className={`rounded-xl border px-3 py-2 cursor-pointer transition ${
-                bookmarksOnly
-                  ? "bg-[#FDE047] text-[#111111] border-[#FDE047]"
-                  : "bg-[#192231] text-slate-300 border-slate-700 hover:border-slate-500"
-              }`}
-            >
-              <Bookmark className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCreateOpen(true)}
-              className="rounded-xl bg-[#FDE047] hover:bg-[#fef08a] text-[#111111] px-4 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shadow-lg transition shrink-0"
-            >
-              <Plus className="w-4 h-4 stroke-[3]" />
-              <span>{isKo ? "내 고민 올리기" : "Post Dilemma"}</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
       {/* Give-to-Get 24h Celebration Toast */}
       {g2gBanner && (
-        <div className="max-w-[1440px] mx-auto px-4 pt-4">
+        <div className="max-w-7xl mx-auto px-4 pt-4">
           <div className="rounded-2xl border-2 border-[#A3E635] bg-[#17281E] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-sm font-black text-[#A3E635]">
               <CheckCircle2 className="w-5 h-5 shrink-0" />
@@ -579,78 +531,111 @@ export default function DecisionPollsClient() {
         </div>
       )}
 
-      {/* Main Workspace: Left Sidebar + Right Polymarket Grid */}
-      <div className="max-w-[1440px] mx-auto px-4 pt-6 grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-6 items-start">
-        {/* Left Category Sidebar */}
-        <aside className="lg:sticky lg:top-20 space-y-1">
-          <div className="flex lg:flex-col gap-1.5 overflow-x-auto pb-2 lg:pb-0">
-            {POLL_CATEGORIES.map((cat) => {
-              const active = category === cat.key;
-              const cnt = categoryCounts[cat.key] || 0;
+      {/* Clean Full-Width Polymarket Workspace */}
+      <div className="max-w-7xl mx-auto px-4 pt-6 space-y-5">
+        {/* Header Row: Clean Title + Search + Post CTA */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-1">
+            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              {isKo ? "어디갈까요?" : "Where Should I Go?"}
+            </h1>
+            <p className="text-sm font-medium text-slate-400">
+              {isKo
+                ? "복수 합격 후 최종 등록을 고민 중인 학생들에게 로그인 없이 1초 만에 한 표 보내 주세요."
+                : "Vote in 1 click (no login) on real cross-admitted students' final enrollment dilemmas."}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 w-full md:w-auto">
+            <div className="relative flex-1 md:w-60">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={isKo ? "대학·고민 검색..." : "Search schools..."}
+                className="w-full rounded-xl bg-[#17202E] border border-slate-700/80 focus:border-[#FDE047] pl-9 pr-3 py-2 text-xs sm:text-sm font-bold text-white placeholder:text-slate-500 outline-none"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setBookmarksOnly((v) => !v)}
+              title={isKo ? "저장한 고민만 보기" : "Saved only"}
+              className={`rounded-xl border p-2.5 cursor-pointer transition shrink-0 ${
+                bookmarksOnly
+                  ? "bg-[#FDE047] text-[#111111] border-[#FDE047]"
+                  : "bg-[#17202E] text-slate-300 border-slate-700/80 hover:border-slate-500"
+              }`}
+            >
+              <Bookmark className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCreateOpen(true)}
+              className="rounded-xl bg-[#FDE047] hover:bg-[#fef08a] text-[#111111] px-4 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shadow-lg transition shrink-0"
+            >
+              <Plus className="w-4 h-4 stroke-[3]" />
+              <span>{isKo ? "고민 올리기" : "Post Poll"}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Single Minimal Polymarket Filter & Sort Strip (Zero cluttered counts) */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/90">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            {QUICK_FILTERS.map((f) => {
+              const active = quickFilter === f.key;
               return (
                 <button
-                  key={cat.key}
+                  key={f.key}
                   type="button"
-                  onClick={() => setCategory(cat.key)}
-                  className={`flex items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition ${
+                  onClick={() => setQuickFilter(f.key)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-black whitespace-nowrap cursor-pointer transition border ${
                     active
-                      ? "bg-[#1F2A3C] text-white font-black border border-slate-600"
-                      : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border border-transparent"
+                      ? "bg-[#FDE047] text-[#111111] border-[#FDE047]"
+                      : "bg-[#17202E] text-slate-300 border-slate-700/80 hover:border-slate-500 hover:text-white"
                   }`}
                 >
-                  <span>{isKo ? cat.labelKo : cat.labelEn}</span>
-                  <span
-                    className={`text-xs tabular-nums ${
-                      active ? "text-[#FDE047] font-black" : "text-slate-500"
-                    }`}
-                  >
-                    {cnt}
-                  </span>
+                  {isKo ? f.ko : f.en}
                 </button>
               );
             })}
           </div>
 
-          <div className="hidden lg:block mt-5 rounded-2xl border border-slate-800 bg-[#141C2B] p-4 space-y-2.5 text-xs">
-            <div className="inline-flex items-center gap-1 text-[#FDE047] font-black">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{isKo ? "Give-to-Get 혜택" : "Give-to-Get Perk"}</span>
-            </div>
-            <p className="text-slate-400 leading-relaxed font-medium">
-              {isKo
-                ? "로그인 없이 내 합격 고민을 올리면 83,577건 로우 DB + 3~6개 대학 동시 비교가 24시간 무료로 열립니다."
-                : "Post your real decision dilemma (no login) to unlock 24h free Pro access to 83k+ raw records & 3–6 school matrices."}
-            </p>
-            <button
-              type="button"
-              onClick={() => setCreateOpen(true)}
-              className="w-full rounded-lg bg-[#FDE047]/15 hover:bg-[#FDE047]/25 border border-[#FDE047]/40 text-[#FDE047] py-2 font-black cursor-pointer transition"
-            >
-              {isKo ? "+ 10초 고민 올리기" : "+ Post in 10s"}
-            </button>
+          <div className="flex items-center gap-1 bg-[#141C2B] border border-slate-800 rounded-xl p-1 shrink-0">
+            {(
+              [
+                { k: "trending" as const, icon: Flame, ko: "인기순", en: "Trending" },
+                { k: "closing" as const, icon: Clock, ko: "마감임박", en: "Ending" },
+                { k: "newest" as const, icon: Sparkles, ko: "최신순", en: "New" },
+              ] as const
+            ).map((tab) => {
+              const Icon = tab.icon;
+              const active = sortBy === tab.k;
+              return (
+                <button
+                  key={tab.k}
+                  type="button"
+                  onClick={() => setSortBy(tab.k)}
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black whitespace-nowrap cursor-pointer transition ${
+                    active
+                      ? "bg-[#222F44] text-[#FDE047]"
+                      : "text-slate-400 hover:text-slate-200"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{isKo ? tab.ko : tab.en}</span>
+                </button>
+              );
+            })}
           </div>
-        </aside>
+        </div>
 
-        {/* Right Poll Feed */}
+        {/* Full-Width 3-Column Polymarket Card Grid */}
         <section className="space-y-5 min-w-0">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div className="space-y-1">
-              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                {isKo ? "어디갈까요?" : "Where Should I Go?"}
-              </h1>
-              <p className="text-xs sm:text-sm font-medium text-slate-400">
-                {isKo
-                  ? "복수 합격 후 최종 등록을 고민 중인 학생들에게 로그인 없이 1초 만에 한 표 보내 주세요."
-                  : "Vote in 1 click (no login) on real cross-admitted students' final enrollment dilemmas."}
-              </p>
-            </div>
-            <span className="text-xs font-bold text-slate-500">
-              {isKo ? `${visiblePolls.length}개의 고민 진행 중` : `${visiblePolls.length} active polls`}
-            </span>
-          </div>
-
-          {/* 3-Column Polymarket Card Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {visiblePolls.map((poll) => {
               const totalVotes = poll.options.reduce((s, o) => s + o.votes, 0);
               const myChoice = votedMap[poll.id];
@@ -807,6 +792,24 @@ export default function DecisionPollsClient() {
                 </article>
               );
             })}
+          </div>
+          {/* Slim Bottom Give-to-Get Strip */}
+          <div className="rounded-2xl border border-slate-800 bg-[#141C2B] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-300">
+              <Sparkles className="w-4 h-4 text-[#FDE047] shrink-0" />
+              <span>
+                {isKo
+                  ? "로그인 없이 내 합격 고민을 올리면 83,577건 합격 DB + 3~6개 대학 다자 비교가 24시간 무료로 열립니다."
+                  : "Post your decision dilemma (no login) to unlock 24h free Pro access to 83k+ raw records & multi-school VS."}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setCreateOpen(true)}
+              className="rounded-lg bg-[#FDE047]/15 hover:bg-[#FDE047]/25 border border-[#FDE047]/40 text-[#FDE047] px-3.5 py-1.5 text-xs font-black cursor-pointer transition shrink-0"
+            >
+              {isKo ? "+ 10초 고민 올리기" : "+ Post in 10s"}
+            </button>
           </div>
         </section>
       </div>
