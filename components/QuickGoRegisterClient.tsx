@@ -201,10 +201,11 @@ export default function QuickGoRegisterClient() {
   const [admissionYear, setAdmissionYear] = useState<number | null>(null);
   const [reasonText, setReasonText] = useState("");
 
-  // Optional collapsible detailed specs (multi-select rounds!)
+  // Optional collapsible detailed specs (multi-select rounds + custom input!)
   const [showSpecs, setShowSpecs] = useState(false);
   const [specTrack, setSpecTrack] = useState<"US" | "KR">("KR");
   const [selectedRounds, setSelectedRounds] = useState<string[]>([]);
+  const [customRound, setCustomRound] = useState("");
   const [gpaText, setGpaText] = useState("");
   const [testScoreText, setTestScoreText] = useState("");
   const [apIbText, setApIbText] = useState("");
@@ -394,7 +395,7 @@ export default function QuickGoRegisterClient() {
             }
           : undefined;
 
-      const joinedRounds = selectedRounds.join(" / ");
+      const joinedRounds = [...selectedRounds, customRound.trim()].filter(Boolean).join(" / ");
 
       const res = await fetch("/api/crossadmit", {
         method: "POST",
@@ -505,6 +506,7 @@ export default function QuickGoRegisterClient() {
     setAdmissionYear(null);
     setReasonText("");
     setSelectedRounds([]);
+    setCustomRound("");
     setGpaText("");
     setTestScoreText("");
     setApIbText("");
@@ -883,6 +885,7 @@ export default function QuickGoRegisterClient() {
                       onClick={() => {
                         setSpecTrack(trk);
                         setSelectedRounds([]);
+                        setCustomRound("");
                       }}
                       className={`px-4 py-2 text-sm font-black border-2 border-[#111111] cursor-pointer transition ${
                         specTrack === trk
@@ -901,15 +904,17 @@ export default function QuickGoRegisterClient() {
                   ))}
                 </div>
 
-                {/* Multi-select Admission Rounds */}
-                <div className="space-y-2">
+                {/* Multi-select Simplified Admission Rounds + Custom Input */}
+                <div className="space-y-2.5">
                   <div className="text-sm font-black text-stone-700">
                     {isKo ? "전형 (여러 개 선택 가능)" : "Admission rounds (multi-select)"}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {(specTrack === "US"
-                      ? ["ED", "EA", "REA", "RD", "Transfer"]
-                      : ["학종", "교과", "논술", "정시", "특기자", "편입"]
+                      ? ["ED", "EA", "RD", "Transfer", "International"]
+                      : isKo
+                        ? ["수시", "정시", "유학생(외국인)", "재외국민/특례", "편입"]
+                        : ["Early (Susi)", "Regular (Jeongsi)", "International", "Overseas Korean", "Transfer"]
                     ).map((round) => {
                       const active = selectedRounds.includes(round);
                       return (
@@ -929,6 +934,21 @@ export default function QuickGoRegisterClient() {
                       );
                     })}
                   </div>
+                  <input
+                    type="text"
+                    value={customRound}
+                    onChange={(e) => setCustomRound(e.target.value.slice(0, 40))}
+                    placeholder={
+                      specTrack === "US"
+                        ? isKo
+                          ? "직접 입력 (예: REA, GKS, QuestBridge)"
+                          : "Other / custom (e.g. REA, QuestBridge)"
+                        : isKo
+                          ? "직접 입력 (예: 학종, 논술, GKS 장학생, 농어촌)"
+                          : "Other / custom (e.g. GKS, Language Program)"
+                    }
+                    className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3.5 py-2.5 text-sm font-bold placeholder:text-stone-400 focus:outline-none"
+                  />
                 </div>
 
                 {/* Quantified Spec Inputs */}
