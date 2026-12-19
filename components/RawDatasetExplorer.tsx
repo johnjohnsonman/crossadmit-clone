@@ -2115,7 +2115,7 @@ export default function RawDatasetExplorer() {
                                   e.stopPropagation();
                                   if (row.registeredSlug) setSingleSchoolFilter(row.registeredSlug);
                                 }}
-                                className="text-[13px] font-black text-[#111111] hover:underline flex items-center gap-1 flex-wrap leading-snug text-left cursor-pointer"
+                                className="text-[15px] font-black text-[#111111] hover:underline flex items-center gap-1 flex-wrap leading-snug text-left cursor-pointer"
                                 title={`${row.registeredUniversity} 포함 전체 데이터 보기`}
                               >
                                 <span>
@@ -2249,8 +2249,8 @@ export default function RawDatasetExplorer() {
                             )}
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 align-top text-stone-700 font-medium leading-relaxed">
-                          <div className={expandAllReviews ? "whitespace-pre-line" : "line-clamp-2"}>
+                        <td className="py-3 px-3 align-top text-stone-700 text-[14px] font-medium leading-relaxed">
+                          <div className={expandAllReviews ? "whitespace-pre-line" : "line-clamp-3"}>
                             {row.review || <span className="text-stone-400">—</span>}
                           </div>
                         </td>

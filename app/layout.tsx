@@ -96,7 +96,7 @@ export default function RootLayout({
         <GoogleAnalytics />
         <AppProvider>
           <Navbar />
-          <div className="flex-1">{children}</div>
+          <div className="flex-1 ca-content">{children}</div>
           <Footer />
         </AppProvider>
       </body>

@@ -695,3 +695,37 @@ body.ca-light .border-slate-700\/70,
 body.ca-light .border-slate-700\/80 {
   border-color: #e7e5e4 !important;
 }
+
+/* ── 45-54 PARENT-FRIENDLY HIGH-READABILITY TYPOGRAPHY FLOOR ──
+   Lifts cramped 10-12px micro-text across page content & footer while
+   leaving the single-row top Navbar untouched so tabs never wrap. */
+.ca-content .text-\[9px\]:not(.w-5):not(.w-6):not(.w-7),
+.ca-content .text-\[10px\]:not(.w-5):not(.w-6):not(.w-7) {
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.35;
+}
+.ca-content .text-\[10\.5px\]:not(.w-5):not(.w-6):not(.w-7),
+.ca-content .text-\[11px\]:not(.w-5):not(.w-6):not(.w-7) {
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.4;
+}
+.ca-content .text-xs:not(.w-5):not(.w-6):not(.w-7) {
+  font-size: 0.84375rem; /* 13.5px */
+  line-height: 1.48;
+}
+.ca-content .text-\[13px\] {
+  font-size: 0.90625rem; /* 14.5px */
+  line-height: 1.5;
+}
+.ca-content .text-sm {
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.55;
+}
+footer .text-xs {
+  font-size: 0.84375rem; /* 13.5px */
+  line-height: 1.55;
+}
+footer .text-\[11px\] {
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.45;
+}
