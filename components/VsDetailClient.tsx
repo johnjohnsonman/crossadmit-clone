@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { pickText, formatUniversityName } from "@/lib/i18n";
+import { trackGaEvent } from "@/lib/analytics";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
 import VsReasonsSection, { type VsReasonsMeta } from "./VsReasonsSection";
@@ -261,6 +262,15 @@ export default function VsDetailClient({
             : `[CrossAdmit No Data Yet] ${lName} vs ${rName} — Submit the first record: ${shareUrl}`;
       }
       await navigator.clipboard.writeText(payloadText);
+      trackGaEvent("vs_share_click", {
+        pair: `${leftSlug}-vs-${rightSlug}`,
+        has_data: Boolean(
+          data &&
+            data.stats.totalAdmitted > 0 &&
+            data.stats.dataSource !== "none" &&
+            data.stats.dataSource !== "estimated"
+        ),
+      });
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2000);
     } catch {
@@ -654,6 +664,12 @@ export default function VsDetailClient({
             href={`/go?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(
               right.slug
             )}&ref=vs_cta`}
+            onClick={() =>
+              trackGaEvent("vs_submit_cta_click", {
+                pair: `${left.slug}-vs-${right.slug}`,
+                placement: "hero_cta",
+              })
+            }
             className="bg-[#A3E635] text-[#111111] rounded-lg px-4 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shrink-0"
           >
             <FilePlus2 className="w-4 h-4" />
@@ -725,6 +741,7 @@ export default function VsDetailClient({
                 type="button"
                 onClick={() => {
                   setChoiceFilter("ALL");
+                  trackGaEvent("vs_raw_filter", { pair: `${left.slug}-vs-${right.slug}`, choice: "ALL" });
                   setRawVisible(15);
                 }}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-black cursor-pointer transition ${
@@ -739,6 +756,7 @@ export default function VsDetailClient({
                 type="button"
                 onClick={() => {
                   setChoiceFilter("LEFT");
+                  trackGaEvent("vs_raw_filter", { pair: `${left.slug}-vs-${right.slug}`, choice: "LEFT" });
                   setRawVisible(15);
                 }}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-black cursor-pointer transition ${
@@ -754,6 +772,7 @@ export default function VsDetailClient({
                 type="button"
                 onClick={() => {
                   setChoiceFilter("RIGHT");
+                  trackGaEvent("vs_raw_filter", { pair: `${left.slug}-vs-${right.slug}`, choice: "RIGHT" });
                   setRawVisible(15);
                 }}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-black cursor-pointer transition ${
@@ -844,6 +863,12 @@ export default function VsDetailClient({
                 href={`/crossadmit/register?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(
                   right.slug
                 )}`}
+                onClick={() =>
+                  trackGaEvent("vs_submit_cta_click", {
+                    pair: `${left.slug}-vs-${right.slug}`,
+                    placement: "empty_raw",
+                  })
+                }
                 className="nb-btn inline-flex items-center gap-1.5 bg-[#A3E635] px-4 py-2 text-xs font-black mt-2"
               >
                 <FilePlus2 className="w-3.5 h-3.5" />

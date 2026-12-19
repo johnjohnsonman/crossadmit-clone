@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
+import { trackGaEvent } from "@/lib/analytics";
 import AmazonContextualShelf from "@/components/AmazonContextualShelf";
 import { pickText } from "@/lib/i18n";
 import type { WorldRegion } from "@/lib/types";
@@ -237,6 +238,12 @@ export default function QuickGoRegisterClient() {
 
       const otherUni = selectedList.find((u) => u.slug !== enrolledUni.slug) || null;
       const pairSlug = otherUni ? `${enrolledUni.slug}-vs-${otherUni.slug}` : null;
+
+      trackGaEvent("admission_submit_complete", {
+        pair: pairSlug || enrolledUni.slug,
+        admitted_count: selectedList.length,
+        enrolled_slug: enrolledUni.slug,
+      });
 
       setSubmittedId(json.id);
       setSubmittedSummary({
