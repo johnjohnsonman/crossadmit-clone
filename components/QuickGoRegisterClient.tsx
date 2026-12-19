@@ -56,6 +56,122 @@ const makeEntry = (slug = "", major = ""): AdmitEntry => ({
   major,
 });
 
+const ADMISSION_YEARS = Array.from({ length: 2028 - 1950 + 1 }, (_, i) => 2028 - i);
+
+function YearWheelPicker({
+  value,
+  onChange,
+  isKo,
+}: {
+  value: number | null;
+  onChange: (year: number) => void;
+  isKo: boolean;
+}) {
+  const listRef = React.useRef<HTMLDivElement | null>(null);
+  const ITEM_H = 52;
+  const scrollTimerRef = React.useRef<number | null>(null);
+  const mountedRef = React.useRef(false);
+
+  // Start wheel visually near 2027 on mount without locking choice until picked
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el || mountedRef.current) return;
+    mountedRef.current = true;
+    const targetYr = value ?? 2027;
+    const idx = ADMISSION_YEARS.indexOf(targetYr);
+    if (idx >= 0) el.scrollTop = idx * ITEM_H;
+  }, [value]);
+
+  const scrollToYear = (yr: number) => {
+    const el = listRef.current;
+    const idx = ADMISSION_YEARS.indexOf(yr);
+    if (el && idx >= 0) {
+      el.scrollTo({ top: idx * ITEM_H, behavior: "smooth" });
+    }
+    onChange(yr);
+  };
+
+  const handleScroll = () => {
+    const el = listRef.current;
+    if (!el) return;
+    if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
+    scrollTimerRef.current = window.setTimeout(() => {
+      const idx = Math.round(el.scrollTop / ITEM_H);
+      const clamped = Math.max(0, Math.min(ADMISSION_YEARS.length - 1, idx));
+      const yr = ADMISSION_YEARS[clamped];
+      if (yr) onChange(yr);
+    }, 90);
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="relative overflow-hidden rounded-xl border-2 border-[#111111] bg-white shadow-[3px_3px_0px_#111111]">
+        {/* Center selection highlight band */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-2 top-1/2 -translate-y-1/2 h-[52px] rounded-lg border-2 border-[#111111] bg-[#FDE047]"
+        />
+        {/* Soft top/bottom fade masks */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-14 z-10 bg-gradient-to-b from-white via-white/80 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-10 bg-gradient-to-t from-white via-white/80 to-transparent"
+        />
+
+        <div
+          ref={listRef}
+          onScroll={handleScroll}
+          className="relative z-0 h-[156px] overflow-y-auto snap-y snap-mandatory py-[52px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {ADMISSION_YEARS.map((yr) => {
+            const active = value === yr;
+            return (
+              <button
+                key={yr}
+                type="button"
+                onClick={() => scrollToYear(yr)}
+                className={`relative z-20 flex h-[52px] w-full snap-center items-center justify-center tabular cursor-pointer transition-all ${
+                  active
+                    ? "text-3xl font-black text-[#111111]"
+                    : "text-xl font-bold text-stone-400 hover:text-stone-700"
+                }`}
+              >
+                {yr}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Subtle quick hint + direct decade jumps */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1.5">
+          {[2027, 2020, 2010, 2000, 1990, 1970, 1950].map((yr) => (
+            <button
+              key={yr}
+              type="button"
+              onClick={() => scrollToYear(yr)}
+              className={`px-2.5 py-1 text-xs font-black tabular border border-stone-300 hover:border-[#111111] cursor-pointer transition ${
+                value === yr
+                  ? "bg-[#111111] text-[#FDE047] border-[#111111]"
+                  : "bg-stone-50 text-stone-600 hover:bg-[#FFFBEB]"
+              }`}
+            >
+              {yr}
+            </button>
+          ))}
+        </div>
+        <span className="text-xs font-bold text-stone-400">
+          {isKo ? "위아래로 스크롤 (1950~2028)" : "Scroll 1950–2028"}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function QuickGoRegisterClient() {
   const searchParams = useSearchParams();
   const { lang } = useApp();
@@ -695,38 +811,29 @@ export default function QuickGoRegisterClient() {
             )}
           </div>
 
-          {/* 2. REQUIRED Admission Year */}
+          {/* 2. REQUIRED Admission Year (Sleek Scroll Wheel 1950–2028) */}
           <div className="space-y-3 border-t-2 border-stone-200 pt-6">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-lg sm:text-xl font-black text-[#111111]">
                 {isKo ? "2. 입학 연도" : "2. Admission year"}
+                {admissionYear && (
+                  <span className="ml-2 inline-block rounded bg-[#FDE047] border border-[#111111] px-2 py-0.5 text-sm font-black tabular">
+                    {admissionYear}
+                  </span>
+                )}
               </h2>
               <span className="bg-[#111111] text-[#FDE047] px-2.5 py-0.5 text-xs font-black shrink-0">
                 {isKo ? "필수" : "REQUIRED"}
               </span>
             </div>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-              {[2027, 2026, 2025, 2024, 2023, 2022].map((yr) => {
-                const active = admissionYear === yr;
-                return (
-                  <button
-                    key={yr}
-                    type="button"
-                    onClick={() => {
-                      setAdmissionYear(yr);
-                      setErrorMsg("");
-                    }}
-                    className={`py-3 text-sm sm:text-base font-black tabular border-2 border-[#111111] cursor-pointer transition-all ${
-                      active
-                        ? "bg-[#111111] text-[#FDE047] shadow-[2px_2px_0px_#A3E635]"
-                        : "bg-white text-[#111111] hover:bg-[#FFFBEB]"
-                    }`}
-                  >
-                    {yr === 2022 ? (isKo ? "~2022" : "2022-") : yr}
-                  </button>
-                );
-              })}
-            </div>
+            <YearWheelPicker
+              value={admissionYear}
+              isKo={isKo}
+              onChange={(yr) => {
+                setAdmissionYear(yr);
+                setErrorMsg("");
+              }}
+            />
           </div>
 
           {/* 3. Simple One-line Reason (Optional) */}

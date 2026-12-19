@@ -151,9 +151,9 @@ export async function POST(request: Request) {
       registeredUniversity;
 
     const parsedYear = Number(year);
-    if (!Number.isInteger(parsedYear) || parsedYear < 2015 || parsedYear > 2030) {
+    if (!Number.isInteger(parsedYear) || parsedYear < 1950 || parsedYear > 2030) {
       return NextResponse.json(
-        { success: false, error: "입학 연도를 선택해 주세요 (2015~2030)." },
+        { success: false, error: "입학 연도를 선택해 주세요 (1950~2030)." },
         { status: 400 }
       );
     }
