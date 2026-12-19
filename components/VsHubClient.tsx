@@ -15,12 +15,14 @@ import {
   Shuffle,
   CheckCircle2,
   XCircle,
+  Crown,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { formatShortLabel, formatUniversityName, pickText } from "@/lib/i18n";
 import { localizeMatchupTag, pickLang } from "@/lib/siteTranslations";
 import { SPECIAL_TRACKS } from "@/lib/specialTracks";
 import InteractiveVsHero from "./InteractiveVsHero";
+import MultiSchoolVsMatrix from "./MultiSchoolVsMatrix";
 import UniversityEmblem from "./UniversityEmblem";
 import type { ComputedComparison } from "@/lib/dataStore";
 import type { PickerUniversity, VsHubSsrSnapshot } from "@/lib/homeSnapshot";
@@ -51,14 +53,21 @@ export default function VsHubClient({
   } | null>(null);
   const comparatorRef = useRef<HTMLDivElement | null>(null);
 
-  // Blind Guess Quiz Mode (fun, clean, zero-clutter mini-game)
-  const [quizOpen, setQuizOpen] = useState(false);
+  // Mode switcher: 2-school free comparator | 3-6 school Pro Multi-VS | Blind Guess Quiz
+  const [stageMode, setStageMode] = useState<"single" | "multi" | "quiz">("single");
+  const quizOpen = stageMode === "quiz";
   const [quizIdx, setQuizIdx] = useState(0);
   const [quizPicked, setQuizPicked] = useState<"LEFT" | "RIGHT" | null>(null);
   const [quizStreak, setQuizStreak] = useState(0);
   const [quizBest, setQuizBest] = useState(0);
   const [quizPlayed, setQuizPlayed] = useState(0);
   const [quizCorrect, setQuizCorrect] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("mode") === "multi") setStageMode("multi");
+  }, []);
 
   // Directory filters
   const [sortMode, setSortMode] = useState<SortMode>("popular");
@@ -109,14 +118,14 @@ export default function VsHubClient({
     if (pool.length === 0) return;
     const pick = pool[Math.floor(Math.random() * pool.length)];
     if (!pick.slug1 || !pick.slug2) return;
-    setQuizOpen(false);
+    setStageMode("single");
     setExternalPair({ left: pick.slug1, right: pick.slug2, nonce: Date.now() });
     comparatorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleLoadIntoComparator = (slug1?: string, slug2?: string) => {
     if (!slug1 || !slug2) return;
-    setQuizOpen(false);
+    setStageMode("single");
     setExternalPair({ left: slug1, right: slug2, nonce: Date.now() });
     comparatorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -232,7 +241,30 @@ export default function VsHubClient({
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={handleRandomVs}
+            onClick={() => setStageMode(stageMode === "multi" ? "single" : "multi")}
+            className={`nb-btn px-3.5 py-2 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer ${
+              stageMode === "multi"
+                ? "bg-[#18181B] text-[#FDE047]"
+                : "bg-[#A3E635] text-[#111111] hover:bg-[#bef264]"
+            }`}
+          >
+            <Crown className="w-3.5 h-3.5" />
+            <span>
+              {stageMode === "multi"
+                ? isKo
+                  ? "1:1 무료 비교로 돌아가기"
+                  : "Back to Free 1v1"
+                : isKo
+                ? "3~6개 대학 동시 비교 (Pro)"
+                : "Compare 3–6 Schools (Pro)"}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setStageMode("single");
+              handleRandomVs();
+            }}
             className="nb-btn bg-white hover:bg-[#FEF9C3] text-[#111111] px-3.5 py-2 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Shuffle className="w-3.5 h-3.5" />
@@ -241,7 +273,7 @@ export default function VsHubClient({
           <button
             type="button"
             onClick={() => {
-              setQuizOpen((prev) => !prev);
+              setStageMode((prev) => (prev === "quiz" ? "single" : "quiz"));
               setQuizPicked(null);
             }}
             className={`nb-btn px-3.5 py-2 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer ${
@@ -472,8 +504,33 @@ export default function VsHubClient({
               )}
             </div>
           </section>
+        ) : stageMode === "multi" ? (
+          <MultiSchoolVsMatrix universities={universities} />
         ) : (
-          <InteractiveVsHero universities={universities} externalPair={externalPair} />
+          <div className="space-y-3">
+            <InteractiveVsHero universities={universities} externalPair={externalPair} />
+            <div className="rounded-2xl border-2 border-[#18181B] bg-gradient-to-r from-[#18181B] via-stone-900 to-[#18181B] text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="rounded bg-[#FDE047] text-[#111111] px-2 py-0.5 text-[10px] font-black shrink-0">
+                  PRO · 3~6 VS
+                </span>
+                <span className="text-xs sm:text-sm font-black">
+                  {isKo
+                    ? "2개 비교는 무료 · 수시 6장·복수합격 3~6개 대학을 한 번에 N×N 승률 매트릭스로 비교해 보세요"
+                    : "2-school VS is free · Compare 3 to 6 admitted schools at once in an N×N Cross-Admit Matrix"}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStageMode("multi")}
+                className="nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-4 py-2 text-xs font-black inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+              >
+                <Crown className="w-3.5 h-3.5" />
+                <span>{isKo ? "+ 3~6개 대학 비교 열기" : "+ Compare 3–6 Schools"}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
         )}
       </div>
 

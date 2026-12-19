@@ -280,6 +280,10 @@ export default function PremiumPassClient() {
                 <span>{isKo ? "전체 83,577+건 합격·복수합격·불합격 로우 DB 무제한 열람" : "Unlimited access to all 83,577+ raw admissions records"}</span>
               </li>
               <li className="flex items-start gap-2">
+                <Crown className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <span>{isKo ? "3~6개 대학 동시 다자 VS 비교 & N×N 승률 매트릭스 무제한 (2개 비교 무료)" : "3–6 University Multi-VS All-vs-All Matrix (2-school VS stays free)"}</span>
+              </li>
+              <li className="flex items-start gap-2">
                 <Download className="w-4 h-4 text-[#18181B] shrink-0 mt-0.5" />
                 <span>{isKo ? "필터링 결과 CSV · JSON 파일 즉시 다운로드 (회당 1,000건)" : "Instant CSV & JSON exports (up to 1,000 rows/export)"}</span>
               </li>
