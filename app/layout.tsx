@@ -8,6 +8,14 @@ import { AppProvider } from "@/components/AppContext";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.crossadmit.com"),
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   title: {
     default: "CrossAdmit | 전 세계 120개국 1,142개 대학 동시합격 선호도(Cross-Admit) · 랭킹 · 합격 DB",
     template: "%s | CrossAdmit",
