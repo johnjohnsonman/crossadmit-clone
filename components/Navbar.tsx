@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import LanguageDropdown from "./LanguageDropdown";
+import ThemeToggleButton from "./ThemeToggleButton";
 import VisitorCounterPill from "./VisitorCounterPill";
 
 export default function Navbar() {
@@ -144,6 +145,7 @@ export default function Navbar() {
               <span>{t.nav.registerShort}</span>
             </Link>
 
+            <ThemeToggleButton />
             <LanguageDropdown />
 
             <button
