@@ -129,6 +129,17 @@ export function buildPrimeStudentUrl(country: AmazonCountryCode): string {
   return url.toString();
 }
 
+export const AMAZON_HERO_IMAGES = {
+  merch: "/images/store/hero-merch.webp",
+  prime: "/images/store/hero-prime.webp",
+  dormTech: "/images/store/hero-dorm-tech.webp",
+  korea: "/images/store/hero-korea.webp",
+} as const;
+
+export function getAmazonItemImage(itemId: string): string {
+  return `/images/store/${itemId}.webp`;
+}
+
 export function buildUniversityMerchQuery(
   universityNameEn: string,
   itemType: "hoodie" | "apparel" | "hat" | "pennant" = "hoodie"
@@ -137,15 +148,16 @@ export function buildUniversityMerchQuery(
     .replace(/\([^)]*\)/g, "")
     .replace(/\s+/g, " ")
     .trim();
+  const hasUniWord = /\b(university|college|institute)\b/i.test(clean);
   switch (itemType) {
     case "hat":
-      return `${clean} official baseball cap hat`;
+      return `${clean} official baseball cap`;
     case "pennant":
-      return `${clean} campus wall pennant flag`;
+      return `${clean} wall pennant flag`;
     case "apparel":
-      return `${clean} college sweatshirt apparel`;
+      return `${clean} official crewneck sweatshirt`;
     default:
-      return `${clean} university hoodie sweatshirt`;
+      return hasUniWord ? `${clean} official hoodie sweatshirt` : `${clean} university hoodie sweatshirt`;
   }
 }
 
