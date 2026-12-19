@@ -12,7 +12,7 @@ import {
   upsertCrossAdmitToSupabase,
   upsertAdmissionToSupabase,
 } from "@/lib/supabase";
-import type { CrossAdmitSubmission, AdmissionRecord } from "@/lib/types";
+import type { CrossAdmitSubmission, CrossAdmitSpecs, AdmissionRecord } from "@/lib/types";
 import { sanitizeUserText, sanitizeStringArray, sanitizeRecordMap } from "@/lib/security";
 
 export async function GET(request: Request) {
@@ -118,6 +118,8 @@ export async function POST(request: Request) {
       quote,
       verified,
       year,
+      admissionType,
+      specs,
     } = body;
 
     if (!Array.isArray(admittedUniversities) || admittedUniversities.length < 1 || admittedUniversities.length > 10) {
@@ -148,6 +150,14 @@ export async function POST(request: Request) {
       byEn.get(registeredUniversity)?.slug ||
       registeredUniversity;
 
+    const parsedYear = Number(year);
+    if (!Number.isInteger(parsedYear) || parsedYear < 2015 || parsedYear > 2030) {
+      return NextResponse.json(
+        { success: false, error: "입학 연도를 선택해 주세요 (2015~2030)." },
+        { status: 400 }
+      );
+    }
+
     const cleanQuote = sanitizeUserText(quote, 240);
     const cleanTags = sanitizeStringArray(reasonTags, 5, 30);
     const cleanMajors = sanitizeRecordMap(admittedMajors, 10, 80);
@@ -155,6 +165,29 @@ export async function POST(request: Request) {
       registeredMajor || cleanMajors[registeredUniversity] || "",
       80
     );
+    const cleanAdmissionType = sanitizeUserText(admissionType, 40) || undefined;
+
+    let cleanSpecs: CrossAdmitSpecs | undefined;
+    if (specs && typeof specs === "object") {
+      const gpa = sanitizeUserText(specs.gpa, 40);
+      const testScore = sanitizeUserText(specs.testScore, 60);
+      const apIb = sanitizeUserText(specs.apIb, 60);
+      const scholarship = sanitizeUserText(specs.scholarship, 60);
+      const demographics = sanitizeUserText(specs.demographics, 60);
+      const extracurriculars = Array.isArray(specs.extracurriculars)
+        ? sanitizeStringArray(specs.extracurriculars, 6, 80)
+        : [];
+      if (gpa || testScore || apIb || scholarship || demographics || extracurriculars.length > 0) {
+        cleanSpecs = {
+          ...(gpa ? { gpa } : {}),
+          ...(testScore ? { testScore } : {}),
+          ...(apIb ? { apIb } : {}),
+          ...(scholarship ? { scholarship } : {}),
+          ...(demographics ? { demographics } : {}),
+          ...(extracurriculars.length > 0 ? { extracurriculars } : {}),
+        };
+      }
+    }
 
     const newSubmission: CrossAdmitSubmission = {
       id: `user-ca-${Date.now().toString(36)}`,
@@ -167,8 +200,10 @@ export async function POST(request: Request) {
       reasonTags: cleanTags,
       quote: cleanQuote,
       review: cleanQuote || undefined,
+      ...(cleanAdmissionType ? { admissionType: cleanAdmissionType } : {}),
+      ...(cleanSpecs ? { specs: cleanSpecs } : {}),
       verified: Boolean(verified),
-      year: typeof year === "number" && year >= 2015 && year <= 2030 ? year : 2027,
+      year: parsedYear,
       source: "direct",
       createdAt: new Date().toISOString(),
     };
@@ -184,14 +219,32 @@ export async function POST(request: Request) {
       universityEn: regUni?.name.en || registeredUniversity,
       universitySlug: regUni?.slug,
       major: newSubmission.registeredMajor || "전공 미지정",
-      year: newSubmission.year || 2027,
-      admissionType: regUni?.region === "KR" ? "수시/정시" : "Global Admission",
+      year: parsedYear,
+      admissionType: cleanAdmissionType || (regUni?.region === "KR" ? "수시/정시" : "Global Admission"),
       status: "등록",
       createdAt: newSubmission.createdAt,
       source: newSubmission.verified ? "verified" : "user",
       username: "member_2027",
       alsoAdmitted: admittedUniversities.filter((u: string) => u !== registeredUniversity),
       review: cleanQuote || undefined,
+      ...(cleanSpecs?.gpa || cleanSpecs?.apIb
+        ? {
+            gpa: {
+              ...(cleanSpecs?.gpa ? { unweighted: cleanSpecs.gpa } : {}),
+              ...(cleanSpecs?.apIb ? { ap: [cleanSpecs.apIb] } : {}),
+            },
+          }
+        : {}),
+      ...(cleanSpecs?.testScore
+        ? {
+            testScores: {
+              type: regUni?.region === "KR" ? "수능/등급" : "SAT/ACT",
+              score: cleanSpecs.testScore,
+            },
+          }
+        : {}),
+      ...(cleanSpecs?.scholarship ? { scholarships: [cleanSpecs.scholarship] } : {}),
+      ...(cleanSpecs?.extracurriculars ? { specialSkills: cleanSpecs.extracurriculars } : {}),
       likes: 1,
       comments: [],
     };
