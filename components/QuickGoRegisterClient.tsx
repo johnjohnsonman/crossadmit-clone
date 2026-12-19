@@ -8,11 +8,13 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Plus,
   Search,
   Share2,
   Sparkles,
   ArrowRight,
   Database,
+  Trash2,
   X,
 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
@@ -30,6 +32,12 @@ interface QuickUni {
   color: string;
 }
 
+interface AdmitEntry {
+  id: string;
+  slug: string;
+  major: string;
+}
+
 interface LiveSplitPreview {
   pairSlug: string;
   leftName: string;
@@ -41,41 +49,12 @@ interface LiveSplitPreview {
   rightColor: string;
 }
 
-const KR_QUICK_SLUGS = [
-  "snu",
-  "yonsei",
-  "korea",
-  "kaist",
-  "postech",
-  "skku",
-  "hanyang",
-  "sogang",
-  "cau",
-  "khu",
-  "hufs",
-  "uos",
-  "ewha",
-  "konkuk",
-  "dongguk",
-  "hongik",
-  "pnu",
-  "knu",
-];
-
-const GLOBAL_QUICK_SLUGS = [
-  "harvard",
-  "stanford",
-  "mit",
-  "uc-berkeley",
-  "ucla",
-  "columbia",
-  "upenn",
-  "oxford",
-  "cambridge",
-  "utokyo",
-  "nus",
-  "utoronto",
-];
+let entrySeq = 1;
+const makeEntry = (slug = "", major = ""): AdmitEntry => ({
+  id: `e-${entrySeq++}-${Date.now().toString(36)}`,
+  slug,
+  major,
+});
 
 export default function QuickGoRegisterClient() {
   const searchParams = useSearchParams();
@@ -95,20 +74,27 @@ export default function QuickGoRegisterClient() {
 
   const [universities, setUniversities] = useState<QuickUni[]>([]);
   const [loadingList, setLoadingList] = useState(true);
-  const [search, setSearch] = useState("");
-  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
-  const [enrolledSlug, setEnrolledSlug] = useState<string>("");
+
+  // Repeatable school + major rows (supports duplicate school admits with different majors!)
+  const [entries, setEntries] = useState<AdmitEntry[]>([makeEntry(), makeEntry()]);
+  const [activeSearchRowId, setActiveSearchRowId] = useState<string | null>(null);
+  const [rowSearchText, setRowSearchText] = useState<Record<string, string>>({});
+  const [enrolledEntryId, setEnrolledEntryId] = useState<string>("");
+
+  // Required year + simple optional reason
   const [admissionYear, setAdmissionYear] = useState<number | null>(null);
+  const [reasonText, setReasonText] = useState("");
+
+  // Optional collapsible detailed specs (multi-select rounds!)
   const [showSpecs, setShowSpecs] = useState(false);
   const [specTrack, setSpecTrack] = useState<"US" | "KR">("KR");
-  const [admissionType, setAdmissionType] = useState("");
-  const [majorText, setMajorText] = useState("");
+  const [selectedRounds, setSelectedRounds] = useState<string[]>([]);
   const [gpaText, setGpaText] = useState("");
   const [testScoreText, setTestScoreText] = useState("");
   const [apIbText, setApIbText] = useState("");
   const [scholarshipText, setScholarshipText] = useState("");
   const [ecText, setEcText] = useState("");
-  const [reasonText, setReasonText] = useState("");
+
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -117,7 +103,8 @@ export default function QuickGoRegisterClient() {
   const [submittedSummary, setSubmittedSummary] = useState<{
     enrolledName: string;
     enrolledNameEn: string;
-    admittedNames: string[];
+    enrolledMajor: string;
+    admittedLabels: string[];
     pairSlug: string | null;
   } | null>(null);
   const [liveSplit, setLiveSplit] = useState<LiveSplitPreview | null>(null);
@@ -139,8 +126,11 @@ export default function QuickGoRegisterClient() {
             const l = list.find((u) => u.slug === left);
             const r = list.find((u) => u.slug === right);
             if (l && r) {
-              setSelectedSlugs([l.slug, r.slug]);
-              setEnrolledSlug(l.slug);
+              const e1 = makeEntry(l.slug, "");
+              const e2 = makeEntry(r.slug, "");
+              setEntries([e1, e2]);
+              setEnrolledEntryId(e1.id);
+              setSpecTrack(l.region === "KR" ? "KR" : "US");
             }
           }
         }
@@ -156,18 +146,24 @@ export default function QuickGoRegisterClient() {
 
   const uniMap = useMemo(() => new Map(universities.map((u) => [u.slug, u])), [universities]);
 
-  const selectedList = useMemo(
-    () => selectedSlugs.map((s) => uniMap.get(s)).filter(Boolean) as QuickUni[],
-    [selectedSlugs, uniMap]
+  const validEntries = useMemo(
+    () => entries.filter((e) => e.slug && uniMap.has(e.slug)),
+    [entries, uniMap]
   );
 
-  const quickChips = useMemo(() => {
-    const slugs = isKo ? KR_QUICK_SLUGS : GLOBAL_QUICK_SLUGS;
-    return slugs.map((s) => uniMap.get(s)).filter(Boolean) as QuickUni[];
-  }, [isKo, uniMap]);
+  const enrolledEntry = useMemo(
+    () => validEntries.find((e) => e.id === enrolledEntryId) || validEntries[0] || null,
+    [validEntries, enrolledEntryId]
+  );
 
-  const searchResults = useMemo(() => {
-    const q = search.trim().toLowerCase();
+  useEffect(() => {
+    if (!enrolledEntry) return;
+    const u = uniMap.get(enrolledEntry.slug);
+    if (u) setSpecTrack(u.region === "KR" ? "KR" : "US");
+  }, [enrolledEntry?.slug, uniMap]);
+
+  const getMatchesForQuery = (query: string) => {
+    const q = query.trim().toLowerCase();
     if (!q) return [];
     return universities
       .filter(
@@ -178,69 +174,84 @@ export default function QuickGoRegisterClient() {
           u.slug.toLowerCase().includes(q) ||
           u.country.toLowerCase().includes(q)
       )
-      .slice(0, 12);
-  }, [search, universities]);
-
-  const toggleUni = (u: QuickUni) => {
-    setErrorMsg("");
-    if (selectedSlugs.includes(u.slug)) {
-      const next = selectedSlugs.filter((s) => s !== u.slug);
-      setSelectedSlugs(next);
-      if (enrolledSlug === u.slug) {
-        setEnrolledSlug(next[0] || "");
-      }
-      return;
-    }
-    if (selectedSlugs.length >= 6) {
-      setErrorMsg(isKo ? "최대 6개 대학까지 선택할 수 있습니다." : "You can select up to 6 universities.");
-      return;
-    }
-    const next = [...selectedSlugs, u.slug];
-    setSelectedSlugs(next);
-    if (!enrolledSlug) setEnrolledSlug(u.slug);
+      .slice(0, 10);
   };
 
-  const enrolledUniObj = enrolledSlug ? uniMap.get(enrolledSlug) : selectedList[0];
+  const selectUniForRow = (rowId: string, u: QuickUni) => {
+    setEntries((prev) => prev.map((e) => (e.id === rowId ? { ...e, slug: u.slug } : e)));
+    setRowSearchText((prev) => ({ ...prev, [rowId]: "" }));
+    setActiveSearchRowId(null);
+    setErrorMsg("");
+    if (!enrolledEntryId || !validEntries.some((e) => e.id === enrolledEntryId)) {
+      setEnrolledEntryId(rowId);
+    }
+  };
 
-  useEffect(() => {
-    if (!enrolledUniObj) return;
-    setSpecTrack(enrolledUniObj.region === "KR" ? "KR" : "US");
-  }, [enrolledUniObj?.slug]);
+  const addEntryRow = () => {
+    if (entries.length >= 10) return;
+    setEntries((prev) => [...prev, makeEntry()]);
+  };
+
+  const removeEntryRow = (rowId: string) => {
+    setEntries((prev) => {
+      if (prev.length <= 1) return [makeEntry()];
+      const next = prev.filter((e) => e.id !== rowId);
+      if (enrolledEntryId === rowId) {
+        const nextValid = next.find((e) => e.slug);
+        setEnrolledEntryId(nextValid?.id || "");
+      }
+      return next;
+    });
+  };
+
+  const toggleRound = (round: string) => {
+    setSelectedRounds((prev) =>
+      prev.includes(round) ? prev.filter((r) => r !== round) : [...prev, round]
+    );
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
 
-    if (selectedList.length < 1) {
+    if (validEntries.length < 1 || !enrolledEntry) {
       setErrorMsg(
-        isKo
-          ? "합격한 대학을 1개 이상 선택해 주세요."
-          : "Please select at least 1 admitted university."
+        isKo ? "합격한 대학을 1개 이상 선택해 주세요." : "Please select at least 1 university."
       );
       return;
     }
 
     if (!admissionYear) {
       setErrorMsg(
-        isKo
-          ? "입학 연도를 선택해 주세요 (필수)."
-          : "Please select your admission year (required)."
+        isKo ? "입학 연도를 선택해 주세요 (필수)." : "Please select your admission year (required)."
       );
       return;
     }
 
-    const enrolledUni = uniMap.get(enrolledSlug) || selectedList[0];
+    const enrolledUni = uniMap.get(enrolledEntry.slug)!;
     setSubmitting(true);
 
     try {
-      const admittedUniversities = selectedList.map((u) => u.name.ko);
-      const admittedSlugs = selectedList.map((u) => u.slug);
-      const cleanMajor = majorText.trim();
+      const admittedUniversities = validEntries.map((ev) => uniMap.get(ev.slug)!.name.ko);
+      const admittedSlugs = validEntries.map((ev) => ev.slug);
+
+      // Join multiple majors cleanly if the user got into the same school twice
+      const majorsBySchool = new Map<string, string[]>();
+      for (const ev of validEntries) {
+        const m = ev.major.trim();
+        if (!m) continue;
+        const koName = uniMap.get(ev.slug)!.name.ko;
+        const arr = majorsBySchool.get(koName) || [];
+        if (!arr.includes(m)) arr.push(m);
+        majorsBySchool.set(koName, arr);
+      }
       const admittedMajors: Record<string, string> = {};
-      if (cleanMajor) {
-        admittedMajors[enrolledUni.name.ko] = cleanMajor;
+      for (const [k, list] of majorsBySchool.entries()) {
+        admittedMajors[k] = list.join(" / ");
       }
 
+      const cleanRegMajor =
+        enrolledEntry.major.trim() || admittedMajors[enrolledUni.name.ko] || "";
       const cleanGpa = gpaText.trim();
       const cleanTest = testScoreText.trim();
       const cleanApIb = apIbText.trim();
@@ -255,9 +266,19 @@ export default function QuickGoRegisterClient() {
               ...(cleanScholarship && cleanScholarship !== "없음" && cleanScholarship !== "None"
                 ? { scholarship: cleanScholarship }
                 : {}),
-              ...(cleanEc ? { extracurriculars: cleanEc.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 5) } : {}),
+              ...(cleanEc
+                ? {
+                    extracurriculars: cleanEc
+                      .split(",")
+                      .map((x) => x.trim())
+                      .filter(Boolean)
+                      .slice(0, 5),
+                  }
+                : {}),
             }
           : undefined;
+
+      const joinedRounds = selectedRounds.join(" / ");
 
       const res = await fetch("/api/crossadmit", {
         method: "POST",
@@ -268,27 +289,31 @@ export default function QuickGoRegisterClient() {
           admittedSlugs,
           registeredSlug: enrolledUni.slug,
           admittedMajors,
-          registeredMajor: cleanMajor,
+          registeredMajor: cleanRegMajor,
           reasonTags: [],
           quote: reasonText.trim(),
           verified: false,
           year: admissionYear,
-          ...(admissionType.trim() ? { admissionType: admissionType.trim() } : {}),
+          ...(joinedRounds ? { admissionType: joinedRounds } : {}),
           ...(specsPayload ? { specs: specsPayload } : {}),
         }),
       });
       const json = await res.json();
       if (!res.ok || !json.success || !json.id) {
-        setErrorMsg(json.error || (isKo ? "저장에 실패했습니다. 다시 시도해 주세요." : "Could not save. Please try again."));
+        setErrorMsg(
+          json.error ||
+            (isKo ? "저장에 실패했습니다. 다시 시도해 주세요." : "Could not save. Please try again.")
+        );
         return;
       }
 
-      const otherUni = selectedList.find((u) => u.slug !== enrolledUni.slug) || null;
+      const otherEntry = validEntries.find((ev) => ev.slug !== enrolledUni.slug) || null;
+      const otherUni = otherEntry ? uniMap.get(otherEntry.slug) || null : null;
       const pairSlug = otherUni ? `${enrolledUni.slug}-vs-${otherUni.slug}` : null;
 
       trackGaEvent("admission_submit_complete", {
         pair: pairSlug || enrolledUni.slug,
-        admitted_count: selectedList.length,
+        admitted_count: validEntries.length,
         enrolled_slug: enrolledUni.slug,
       });
 
@@ -296,13 +321,20 @@ export default function QuickGoRegisterClient() {
       setSubmittedSummary({
         enrolledName: pickText(enrolledUni.name, uiLang),
         enrolledNameEn: enrolledUni.name.en,
-        admittedNames: selectedList.map((u) => pickText(u.name, uiLang)),
+        enrolledMajor: cleanRegMajor,
+        admittedLabels: validEntries.map((ev) => {
+          const u = uniMap.get(ev.slug)!;
+          return ev.major.trim()
+            ? `${pickText(u.name, uiLang)} (${ev.major.trim()})`
+            : pickText(u.name, uiLang);
+        }),
         pairSlug,
       });
 
-      // Immediately fetch live VS split when 2+ schools were entered
       if (otherUni) {
-        fetch(`/api/vs?left=${encodeURIComponent(enrolledUni.slug)}&right=${encodeURIComponent(otherUni.slug)}`)
+        fetch(
+          `/api/vs?left=${encodeURIComponent(enrolledUni.slug)}&right=${encodeURIComponent(otherUni.slug)}`
+        )
           .then((r) => r.json())
           .then((vs) => {
             if (vs?.success && vs?.stats) {
@@ -321,7 +353,9 @@ export default function QuickGoRegisterClient() {
           .catch(() => {});
       }
     } catch {
-      setErrorMsg(isKo ? "네트워크 오류가 발생했습니다. 다시 시도해 주세요." : "Network error. Please try again.");
+      setErrorMsg(
+        isKo ? "네트워크 오류가 발생했습니다. 다시 시도해 주세요." : "Network error. Please try again."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -331,11 +365,11 @@ export default function QuickGoRegisterClient() {
     const shareUrl = `${typeof window !== "undefined" ? window.location.origin : "https://www.crossadmit.com"}/go`;
     const msg = liveSplit
       ? isKo
-        ? `[2027 입시 실시간 선택률] ${liveSplit.leftName} ${liveSplit.leftPct.toFixed(1)}% vs ${liveSplit.rightName} ${liveSplit.rightPct.toFixed(1)}% — 나도 로그인 없이 10초 등록하기: ${shareUrl}`
-        : `[CrossAdmit Live Split] ${liveSplit.leftName} ${liveSplit.leftPct.toFixed(1)}% vs ${liveSplit.rightName} ${liveSplit.rightPct.toFixed(1)}% — Add your 10s choice (no login): ${shareUrl}`
+        ? `[2027 입시 실시간 선택률] ${liveSplit.leftName} ${liveSplit.leftPct.toFixed(1)}% vs ${liveSplit.rightName} ${liveSplit.rightPct.toFixed(1)}% — 등록하기: ${shareUrl}`
+        : `[CrossAdmit Live Split] ${liveSplit.leftName} ${liveSplit.leftPct.toFixed(1)}% vs ${liveSplit.rightName} ${liveSplit.rightPct.toFixed(1)}% — Add yours: ${shareUrl}`
       : isKo
-        ? `2027 입시 최종 등록 대학, 로그인 없이 10초 만에 익명 기록하고 실시간 통계 보기 → ${shareUrl}`
-        : `Add your admitted & enrolled university in 10 seconds (no login) and see live CrossAdmit stats → ${shareUrl}`;
+        ? `합격·최종 등록 대학 10초 익명 기록하기 → ${shareUrl}`
+        : `Add your admitted & enrolled school in 10s → ${shareUrl}`;
     try {
       await navigator.clipboard.writeText(msg);
       setCopied(true);
@@ -349,69 +383,76 @@ export default function QuickGoRegisterClient() {
     setSubmittedId(null);
     setSubmittedSummary(null);
     setLiveSplit(null);
-    setSelectedSlugs([]);
-    setEnrolledSlug("");
-    setMajorText("");
+    setEntries([makeEntry(), makeEntry()]);
+    setEnrolledEntryId("");
+    setRowSearchText({});
+    setAdmissionYear(null);
     setReasonText("");
-    setSearch("");
+    setSelectedRounds([]);
+    setGpaText("");
+    setTestScoreText("");
+    setApIbText("");
+    setScholarshipText("");
+    setEcText("");
+    setShowSpecs(false);
     setErrorMsg("");
   };
 
   return (
-    <main className="max-w-xl mx-auto px-4 py-5 sm:py-8 space-y-5">
-      {/* Compact Top Bar */}
+    <main className="max-w-2xl mx-auto px-4 py-6 sm:py-10 space-y-6">
+      {/* Minimal Top Bar */}
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 bg-[#111111] text-[#A3E635] px-2.5 py-1 text-[11px] font-black tracking-wide">
+        <span className="inline-flex items-center gap-1.5 bg-[#111111] text-[#A3E635] px-3 py-1.5 text-xs font-black tracking-wide">
           <Sparkles className="w-3.5 h-3.5" />
-          {isKo ? "2027 입시 시즌 · 로그인 없음 · 100% 익명" : "2027 ADMISSIONS · NO LOGIN · ANONYMOUS"}
+          {isKo ? "로그인 없음 · 100% 익명" : "NO LOGIN · ANONYMOUS"}
         </span>
         <button
           type="button"
           onClick={() => setUiLang(isKo ? "en" : "ko")}
-          className="border-2 border-[#111111] bg-white px-2.5 py-1 text-[11px] font-black cursor-pointer hover:bg-[#FDE047]"
+          className="border-2 border-[#111111] bg-white px-3 py-1.5 text-xs font-black cursor-pointer hover:bg-[#FDE047]"
         >
           {isKo ? "EN" : "한국어"}
         </button>
       </div>
 
-      {/* Hero Header */}
-      <header className="nb-box bg-[#FDE047] p-5 sm:p-6 space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight text-[#111111]">
-          {isKo
-            ? "합격 축하합니다! 최종 등록 학교를 10초 만에 남겨주세요"
-            : "Congrats! Share your admitted & enrolled school in 10s"}
+      {/* Big Simple Hero Header */}
+      <header className="nb-box bg-[#FDE047] p-6 sm:p-7 space-y-2">
+        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-[#111111]">
+          {isKo ? "합격 · 최종 등록 학교 남기기" : "Log your admitted & enrolled school"}
         </h1>
-        <p className="text-xs sm:text-sm font-bold text-[#111111]/80 leading-relaxed">
+        <p className="text-sm sm:text-base font-bold text-[#111111]/80">
           {isKo
-            ? "회원가입·로그인 없이 합격한 학교와 최종 등록 학교만 탭하면 실시간 대학 선택 통계에 바로 반영됩니다."
-            : "No sign-up needed. Tap your admitted universities and final enrolled choice to update live CrossAdmit data instantly."}
+            ? "학교·학과를 추가하고 최종 등록만 누르면 끝."
+            : "Add school & major, pick your enrolled choice, done."}
         </p>
       </header>
 
       {submittedId && submittedSummary ? (
-        /* ── SUCCESS & INSTANT LIVE SPLIT PAYOFF ── */
-        <section className="nb-box bg-white p-6 space-y-5">
+        /* ── SUCCESS & LIVE SPLIT ── */
+        <section className="nb-box bg-white p-6 sm:p-8 space-y-6">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="w-7 h-7 text-emerald-600 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-8 h-8 text-emerald-600 shrink-0 mt-0.5" />
             <div>
-              <h2 className="text-xl font-black text-[#111111]">
-                {isKo ? "등록 완료! 실시간 통계에 반영됐어요" : "Recorded! Live stats updated"}
+              <h2 className="text-2xl font-black text-[#111111]">
+                {isKo ? "등록 완료!" : "Recorded!"}
               </h2>
-              <p className="text-xs sm:text-sm font-semibold text-stone-600 mt-1">
-                {isKo
-                  ? `최종 등록: ${submittedSummary.enrolledName} (합격: ${submittedSummary.admittedNames.join(", ")})`
-                  : `Enrolled: ${submittedSummary.enrolledName} (Admitted: ${submittedSummary.admittedNames.join(", ")})`}
+              <p className="text-sm sm:text-base font-bold text-stone-700 mt-1">
+                {isKo ? "최종 등록:" : "Enrolled:"} {submittedSummary.enrolledName}
+                {submittedSummary.enrolledMajor ? ` (${submittedSummary.enrolledMajor})` : ""}
+              </p>
+              <p className="text-xs sm:text-sm font-semibold text-stone-500 mt-1">
+                {isKo ? "합격:" : "Admitted:"} {submittedSummary.admittedLabels.join(" · ")}
               </p>
             </div>
           </div>
 
           {liveSplit && (
             <div className="bg-[#FAFAF9] border-2 border-[#111111] rounded-xl p-4 space-y-3">
-              <div className="flex items-center justify-between text-xs font-black">
-                <span>{isKo ? "방금 참여한 조합 실시간 선택률" : "Live Head-to-Head Split"}</span>
-                <span className="text-stone-500">n={liveSplit.totalAdmitted.toLocaleString()}</span>
+              <div className="flex items-center justify-between text-sm font-black">
+                <span>{isKo ? "실시간 선택률" : "Live Split"}</span>
+                <span className="text-stone-500 tabular">n={liveSplit.totalAdmitted.toLocaleString()}</span>
               </div>
-              <div className="h-10 rounded-lg border-2 border-[#111111] bg-stone-100 flex text-xs font-black overflow-hidden">
+              <div className="h-12 rounded-lg border-2 border-[#111111] bg-stone-100 flex text-sm font-black overflow-hidden">
                 <div
                   className="flex items-center pl-3 text-white truncate"
                   style={{ width: `${liveSplit.leftPct}%`, backgroundColor: liveSplit.leftColor }}
@@ -428,38 +469,30 @@ export default function QuickGoRegisterClient() {
             </div>
           )}
 
-          <div className="space-y-2.5">
+          <div className="flex flex-col sm:flex-row gap-2.5">
             {submittedSummary.pairSlug && (
               <Link
-                href={`/vs/${encodeURIComponent(submittedSummary.pairSlug)}`}
-                className="nb-btn bg-[#A3E635] text-[#111111] w-full py-3.5 px-4 text-sm font-black flex items-center justify-center gap-2"
+                href={`/vs/${submittedSummary.pairSlug}`}
+                className="nb-btn flex-1 bg-[#111111] text-[#FDE047] py-3.5 px-4 text-sm font-black flex items-center justify-center gap-1.5"
               >
-                <span>{isKo ? "이 조합 상세 VS 비교 & 후기 보기" : "View full VS comparison & reviews"}</span>
+                <span>{isKo ? "VS 결과 보기" : "View VS page"}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             )}
             <Link
-              href={`/raw?sort=latest&submitted=${encodeURIComponent(submittedId)}`}
-              className="nb-btn bg-[#111111] text-white w-full py-3.5 px-4 text-sm font-black flex items-center justify-center gap-2"
+              href="/raw"
+              className="nb-btn flex-1 bg-white text-[#111111] py-3.5 px-4 text-sm font-black flex items-center justify-center gap-1.5 hover:bg-stone-50"
             >
-              <Database className="w-4 h-4 text-[#FDE047]" />
-              <span>{isKo ? "내 기록이 올라간 실시간 데이터 보기" : "See your record live in Raw Dataset"}</span>
+              <Database className="w-4 h-4" />
+              <span>{isKo ? "로우데이터 보기" : "Browse Raw Data"}</span>
             </Link>
             <button
               type="button"
               onClick={handleShare}
-              className="nb-btn bg-[#FDE047] text-[#111111] w-full py-3 px-4 text-sm font-black flex items-center justify-center gap-2 cursor-pointer"
+              className="nb-btn bg-[#A3E635] text-[#111111] py-3.5 px-4 text-sm font-black flex items-center justify-center gap-1.5 cursor-pointer"
             >
               {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
-              <span>
-                {copied
-                  ? isKo
-                    ? "공유 문구+링크 복사 완료!"
-                    : "Copied share message & link!"
-                  : isKo
-                    ? "입시 친구에게 링크 공유하기"
-                    : "Share with admitted friends"}
-              </span>
+              <span>{copied ? (isKo ? "복사됨!" : "Copied!") : isKo ? "공유" : "Share"}</span>
             </button>
           </div>
 
@@ -474,191 +507,205 @@ export default function QuickGoRegisterClient() {
             <button
               type="button"
               onClick={resetForm}
-              className="text-xs font-bold text-stone-500 underline underline-offset-4 hover:text-[#111111] cursor-pointer"
+              className="text-sm font-bold text-stone-500 underline underline-offset-4 hover:text-[#111111] cursor-pointer"
             >
-              {isKo ? "다른 결과 하나 더 등록하기" : "Submit another result"}
+              {isKo ? "하나 더 등록하기" : "Submit another"}
             </button>
           </div>
         </section>
       ) : (
-        /* ── SINGLE-SCREEN 10-SECOND FORM ── */
-        <form onSubmit={handleSubmit} className="nb-box bg-white p-5 sm:p-6 space-y-6">
+        /* ── ULTRA-SIMPLE, BIG, REPEATABLE SCHOOL + MAJOR FORM ── */
+        <form onSubmit={handleSubmit} className="nb-box bg-white p-5 sm:p-8 space-y-8">
           {errorMsg && (
-            <div className="bg-[#FF4D8D] text-white px-4 py-2.5 text-xs font-black border-2 border-[#111111]">
+            <div className="bg-[#FF4D8D] text-white px-4 py-3 text-sm font-black border-2 border-[#111111]">
               {errorMsg}
             </div>
           )}
 
-          {/* 1. Admitted Universities */}
-          <div className="space-y-3">
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 className="text-base sm:text-lg font-black text-[#111111]">
-                {isKo ? "1. 합격한 대학을 모두 골라주세요" : "1. Select universities you got into"}
+          {/* 1. Repeatable School + Major Rows (same school allowed!) */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-lg sm:text-xl font-black text-[#111111]">
+                {isKo ? "1. 합격한 학교 · 학과" : "1. Admitted schools & majors"}
               </h2>
-              <span className="bg-[#A3E635] border-2 border-[#111111] px-2 py-0.5 text-[11px] font-black shrink-0">
-                {selectedList.length} / 6
+              <span className="bg-[#A3E635] border-2 border-[#111111] px-2.5 py-0.5 text-xs font-black tabular shrink-0">
+                {validEntries.length} / 10
               </span>
             </div>
 
-            {/* Search Input */}
-            <div className="relative">
-              <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={
-                  isKo
-                    ? "대학 이름 검색 (전 세계 1,142개 대학 지원 — 예: 연세대, KAIST, Stanford)"
-                    : "Search 1,142+ universities (e.g. SNU, Stanford, MIT, Oxford)"
-                }
-                className="w-full border-2 border-[#111111] pl-10 pr-9 py-2.5 text-sm font-bold focus:outline-none focus:bg-[#FFFBEB]"
-              />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch("")}
-                  aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-500 hover:text-[#111111]"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
+            {loadingList ? (
+              <p className="text-sm font-bold text-stone-400">
+                {isKo ? "대학 목록 불러오는 중..." : "Loading..."}
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {entries.map((entry, idx) => {
+                  const selectedUni = entry.slug ? uniMap.get(entry.slug) : null;
+                  const isEnrolled = enrolledEntry?.id === entry.id && Boolean(selectedUni);
+                  const query = rowSearchText[entry.id] || "";
+                  const matches = activeSearchRowId === entry.id ? getMatchesForQuery(query) : [];
 
-            {/* Search Dropdown Results */}
-            {search.trim().length > 0 && (
-              <div className="border-2 border-[#111111] bg-[#FAFAF9] p-2 max-h-48 overflow-y-auto space-y-1">
-                {searchResults.length === 0 ? (
-                  <p className="text-xs font-semibold text-stone-500 px-2 py-2">
-                    {isKo ? "검색 결과가 없습니다. 영문명이나 줄임말로 검색해 보세요." : "No matches found."}
-                  </p>
-                ) : (
-                  searchResults.map((u) => {
-                    const active = selectedSlugs.includes(u.slug);
-                    return (
-                      <button
-                        key={u.slug}
-                        type="button"
-                        onClick={() => {
-                          toggleUni(u);
-                          setSearch("");
-                        }}
-                        className={`w-full text-left px-3 py-2 text-xs font-black flex items-center justify-between cursor-pointer ${
-                          active ? "bg-[#111111] text-[#FDE047]" : "bg-white hover:bg-[#FFFBEB]"
-                        }`}
-                      >
-                        <span className="truncate">
-                          {pickText(u.name, uiLang)}{" "}
-                          <span className="font-semibold opacity-70">({u.country})</span>
+                  return (
+                    <div
+                      key={entry.id}
+                      className={`rounded-xl border-2 p-3.5 sm:p-4 space-y-3 transition-colors ${
+                        isEnrolled
+                          ? "border-[#111111] bg-[#F7FEE7] shadow-[3px_3px_0px_#111111]"
+                          : "border-stone-300 bg-[#FAFAF9]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-black text-stone-500">
+                          {isKo ? `합격 ${idx + 1}` : `Admit ${idx + 1}`}
                         </span>
-                        <span>{active ? "✓" : "+"}</span>
-                      </button>
-                    );
-                  })
+                        <div className="flex items-center gap-2">
+                          {selectedUni && (
+                            <button
+                              type="button"
+                              onClick={() => setEnrolledEntryId(entry.id)}
+                              className={`px-3 py-1 text-xs font-black border-2 border-[#111111] cursor-pointer transition ${
+                                isEnrolled
+                                  ? "bg-[#111111] text-[#A3E635]"
+                                  : "bg-white text-[#111111] hover:bg-[#FDE047]"
+                              }`}
+                            >
+                              {isEnrolled
+                                ? isKo
+                                  ? "✓ 최종 등록"
+                                  : "✓ Enrolled"
+                                : isKo
+                                  ? "최종 등록으로 선택"
+                                  : "Set Enrolled"}
+                            </button>
+                          )}
+                          {entries.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() => removeEntryRow(entry.id)}
+                              aria-label={isKo ? "삭제" : "Remove"}
+                              className="p-1.5 text-stone-400 hover:text-rose-600 cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {/* University Search / Selected Display */}
+                        <div className="relative">
+                          {selectedUni ? (
+                            <div className="flex items-center justify-between gap-2 bg-white border-2 border-[#111111] px-3.5 py-3">
+                              <span className="text-base font-black text-[#111111] truncate">
+                                {pickText(selectedUni.name, uiLang)}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEntries((prev) =>
+                                    prev.map((e) => (e.id === entry.id ? { ...e, slug: "" } : e))
+                                  );
+                                  setActiveSearchRowId(entry.id);
+                                }}
+                                aria-label="Change school"
+                                className="text-stone-400 hover:text-[#111111] cursor-pointer shrink-0"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            </div>
+                          ) : (
+                            <>
+                              <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                              <input
+                                type="text"
+                                value={query}
+                                onFocus={() => setActiveSearchRowId(entry.id)}
+                                onChange={(e) => {
+                                  setRowSearchText((prev) => ({
+                                    ...prev,
+                                    [entry.id]: e.target.value,
+                                  }));
+                                  setActiveSearchRowId(entry.id);
+                                }}
+                                placeholder={
+                                  isKo ? "학교 이름 검색..." : "Search school..."
+                                }
+                                className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] pl-10 pr-3 py-3 text-base font-bold placeholder:text-stone-400 focus:outline-none"
+                              />
+                              {activeSearchRowId === entry.id && query.trim().length > 0 && (
+                                <div className="absolute left-0 right-0 top-full mt-1 z-30 border-2 border-[#111111] bg-white shadow-xl max-h-60 overflow-y-auto divide-y divide-stone-100">
+                                  {matches.length === 0 ? (
+                                    <div className="px-3.5 py-3 text-sm font-semibold text-stone-500">
+                                      {isKo ? "검색 결과 없음" : "No matches"}
+                                    </div>
+                                  ) : (
+                                    matches.map((u) => (
+                                      <button
+                                        key={u.slug}
+                                        type="button"
+                                        onClick={() => selectUniForRow(entry.id, u)}
+                                        className="w-full text-left px-3.5 py-3 text-sm font-black hover:bg-[#FEF9C3] flex items-center justify-between gap-2 cursor-pointer"
+                                      >
+                                        <span className="truncate">
+                                          {pickText(u.name, uiLang)}
+                                        </span>
+                                        <span className="text-xs font-semibold text-stone-400 shrink-0">
+                                          {u.country}
+                                        </span>
+                                      </button>
+                                    ))
+                                  )}
+                                </div>
+                              )}
+                            </>
+                          )}
+                        </div>
+
+                        {/* Major Input */}
+                        <input
+                          type="text"
+                          value={entry.major}
+                          onChange={(e) => {
+                            const val = e.target.value.slice(0, 60);
+                            setEntries((prev) =>
+                              prev.map((ev) => (ev.id === entry.id ? { ...ev, major: val } : ev))
+                            );
+                          }}
+                          placeholder={
+                            isKo ? "학과/전공 (선택)" : "Major (optional)"
+                          }
+                          className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3.5 py-3 text-base font-bold placeholder:text-stone-400 focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {entries.length < 10 && (
+                  <button
+                    type="button"
+                    onClick={addEntryRow}
+                    className="w-full border-2 border-dashed border-stone-400 hover:border-[#111111] bg-white hover:bg-[#FEFCE8] py-3.5 px-4 text-sm sm:text-base font-black text-[#111111] inline-flex items-center justify-center gap-2 cursor-pointer transition"
+                  >
+                    <Plus className="w-5 h-5" />
+                    <span>{isKo ? "학교 · 학과 추가하기" : "Add another school / major"}</span>
+                  </button>
                 )}
               </div>
             )}
-
-            {/* Quick Tap Popular Chips */}
-            {loadingList ? (
-              <p className="text-xs font-semibold text-stone-400">
-                {isKo ? "대학 목록 불러오는 중..." : "Loading universities..."}
-              </p>
-            ) : (
-              <div className="flex flex-wrap gap-1.5">
-                {quickChips.map((u) => {
-                  const active = selectedSlugs.includes(u.slug);
-                  return (
-                    <button
-                      key={u.slug}
-                      type="button"
-                      onClick={() => toggleUni(u)}
-                      className={`px-3 py-1.5 text-xs font-black border-2 border-[#111111] cursor-pointer transition-colors ${
-                        active
-                          ? "bg-[#111111] text-[#FDE047]"
-                          : "bg-white text-[#111111] hover:bg-[#FFFBEB]"
-                      }`}
-                    >
-                      {active ? "✓ " : ""}
-                      {pickText(u.name, uiLang)}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* Selected Pills */}
-            {selectedList.length > 0 && (
-              <div className="bg-[#FFFBEB] border-2 border-dashed border-[#111111] p-3 flex flex-wrap gap-1.5">
-                {selectedList.map((u) => (
-                  <span
-                    key={u.slug}
-                    className="inline-flex items-center gap-1.5 bg-white border-2 border-[#111111] px-2.5 py-1 text-xs font-black"
-                  >
-                    {pickText(u.name, uiLang)}
-                    <button
-                      type="button"
-                      onClick={() => toggleUni(u)}
-                      className="text-stone-500 hover:text-[#111111] cursor-pointer"
-                      aria-label="Remove"
-                    >
-                      ✕
-                    </button>
-                  </span>
-                ))}
-              </div>
-            )}
           </div>
 
-          {/* 2. Final Enrolled School */}
-          <div className="space-y-2.5 border-t-2 border-stone-200 pt-5">
-            <h2 className="text-base sm:text-lg font-black text-[#111111]">
-              {isKo ? "2. 최종 등록(선택)한 학교를 탭하세요" : "2. Tap the school you enrolled in"}
-            </h2>
-            {selectedList.length === 0 ? (
-              <p className="text-xs font-semibold text-stone-500">
-                {isKo
-                  ? "위에서 합격한 대학을 먼저 선택하면 여기에 버튼이 나타납니다."
-                  : "Pick your admitted school(s) above first."}
-              </p>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {selectedList.map((u) => {
-                  const chosen = enrolledSlug === u.slug;
-                  return (
-                    <button
-                      key={u.slug}
-                      type="button"
-                      onClick={() => setEnrolledSlug(u.slug)}
-                      className={`p-3.5 text-left border-2 border-[#111111] flex items-center justify-between gap-2 cursor-pointer transition-all ${
-                        chosen
-                          ? "bg-[#A3E635] text-[#111111] shadow-[3px_3px_0px_#111111]"
-                          : "bg-white text-[#111111] hover:bg-stone-50"
-                      }`}
-                    >
-                      <span className="text-sm font-black truncate">{pickText(u.name, uiLang)}</span>
-                      <span className="text-xs font-black shrink-0">
-                        {chosen ? (isKo ? "✓ 최종 등록" : "✓ Enrolled") : isKo ? "선택" : "Pick"}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* 3. REQUIRED Admission Year */}
-          <div className="space-y-2.5 border-t-2 border-stone-200 pt-5">
+          {/* 2. REQUIRED Admission Year */}
+          <div className="space-y-3 border-t-2 border-stone-200 pt-6">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base sm:text-lg font-black text-[#111111]">
-                {isKo ? "3. 입학 연도를 선택하세요" : "3. Admission year"}
+              <h2 className="text-lg sm:text-xl font-black text-[#111111]">
+                {isKo ? "2. 입학 연도" : "2. Admission year"}
               </h2>
-              <span className="bg-[#111111] text-[#FDE047] px-2 py-0.5 text-[10px] font-black shrink-0">
+              <span className="bg-[#111111] text-[#FDE047] px-2.5 py-0.5 text-xs font-black shrink-0">
                 {isKo ? "필수" : "REQUIRED"}
               </span>
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
               {[2027, 2026, 2025, 2024, 2023, 2022].map((yr) => {
                 const active = admissionYear === yr;
                 return (
@@ -669,56 +716,68 @@ export default function QuickGoRegisterClient() {
                       setAdmissionYear(yr);
                       setErrorMsg("");
                     }}
-                    className={`px-3.5 py-2 text-xs font-black tabular border-2 border-[#111111] cursor-pointer transition-all ${
+                    className={`py-3 text-sm sm:text-base font-black tabular border-2 border-[#111111] cursor-pointer transition-all ${
                       active
                         ? "bg-[#111111] text-[#FDE047] shadow-[2px_2px_0px_#A3E635]"
                         : "bg-white text-[#111111] hover:bg-[#FFFBEB]"
                     }`}
                   >
-                    {yr === 2022 ? (isKo ? "2022 이전" : "2022-") : `${yr}`}
+                    {yr === 2022 ? (isKo ? "~2022" : "2022-") : yr}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* 4. Optional Collapsible Specs & Details */}
-          <div className="border-t-2 border-stone-200 pt-4 space-y-3">
+          {/* 3. Simple One-line Reason (Optional) */}
+          <div className="space-y-2.5 border-t-2 border-stone-200 pt-6">
+            <h2 className="text-lg sm:text-xl font-black text-[#111111]">
+              {isKo ? "3. 최종 선택 이유" : "3. Why you chose it"}{" "}
+              <span className="text-sm font-bold text-stone-400">
+                {isKo ? "(선택)" : "(optional)"}
+              </span>
+            </h2>
+            <input
+              type="text"
+              value={reasonText}
+              onChange={(e) => setReasonText(e.target.value.slice(0, 140))}
+              placeholder={
+                isKo ? "예: 장학금, 통학 거리, 취업, 전공 커리큘럼" : "e.g. aid, location, program"
+              }
+              className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-4 py-3.5 text-base font-bold placeholder:text-stone-400 focus:outline-none"
+            />
+          </div>
+
+          {/* 4. Optional Collapsible Specs (Multi-Select Rounds!) */}
+          <div className="border-t-2 border-stone-200 pt-5 space-y-3">
             <button
               type="button"
               onClick={() => setShowSpecs((v) => !v)}
-              className="w-full flex items-center justify-between gap-2 rounded-xl border-2 border-dashed border-stone-400 hover:border-[#111111] bg-[#FAFAF9] hover:bg-[#FEFCE8] px-4 py-3 text-left cursor-pointer transition"
+              className="w-full flex items-center justify-between gap-2 rounded-xl border-2 border-stone-300 hover:border-[#111111] bg-[#FAFAF9] hover:bg-[#FEFCE8] px-4 py-4 text-left cursor-pointer transition"
             >
-              <div>
-                <div className="text-sm font-black text-[#111111]">
-                  {isKo ? "+ 상세 스펙 · 전공 · 이유 입력 (선택)" : "+ Add major, specs & reason (optional)"}
-                </div>
-                <div className="text-[11px] font-semibold text-stone-500">
-                  {isKo
-                    ? "비워두고 바로 등록해도 됩니다. 입력하면 로우데이터에 정량 스펙이 함께 반영됩니다."
-                    : "Skip to finish in 10s, or add quantified stats for the raw dataset."}
-                </div>
-              </div>
+              <span className="text-base font-black text-[#111111]">
+                {isKo ? "+ 상세 스펙 입력 (선택)" : "+ Add specs (optional)"}
+              </span>
               {showSpecs ? (
-                <ChevronUp className="w-4 h-4 text-[#111111] shrink-0" />
+                <ChevronUp className="w-5 h-5 text-[#111111] shrink-0" />
               ) : (
-                <ChevronDown className="w-4 h-4 text-[#111111] shrink-0" />
+                <ChevronDown className="w-5 h-5 text-[#111111] shrink-0" />
               )}
             </button>
 
             {showSpecs && (
-              <div className="rounded-xl border-2 border-[#111111] bg-[#FAFAF9] p-4 space-y-4">
+              <div className="rounded-xl border-2 border-[#111111] bg-[#FAFAF9] p-5 space-y-5">
                 {/* US vs KR track toggle */}
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {(["KR", "US"] as const).map((trk) => (
                     <button
                       key={trk}
                       type="button"
                       onClick={() => {
                         setSpecTrack(trk);
-                        setAdmissionType("");
+                        setSelectedRounds([]);
                       }}
-                      className={`px-3 py-1.5 text-xs font-black border-2 border-[#111111] cursor-pointer transition ${
+                      className={`px-4 py-2 text-sm font-black border-2 border-[#111111] cursor-pointer transition ${
                         specTrack === trk
                           ? "bg-[#111111] text-[#FDE047]"
                           : "bg-white text-stone-700 hover:bg-stone-100"
@@ -726,35 +785,38 @@ export default function QuickGoRegisterClient() {
                     >
                       {trk === "KR"
                         ? isKo
-                          ? "🇰🇷 한국 입시 (내신·수능)"
-                          : "🇰🇷 Korea (GPA·CSAT)"
+                          ? "🇰🇷 한국 입시"
+                          : "🇰🇷 Korea"
                         : isKo
-                          ? "🇺🇸 미국·해외 (GPA·SAT·AP)"
-                          : "🇺🇸 US / Global (GPA·SAT)"}
+                          ? "🇺🇸 미국 · 해외"
+                          : "🇺🇸 US / Global"}
                     </button>
                   ))}
                 </div>
 
-                {/* Admission Round Chips */}
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-black text-stone-600">
-                    {isKo ? "전형 구분" : "Admission Round"}
+                {/* Multi-select Admission Rounds */}
+                <div className="space-y-2">
+                  <div className="text-sm font-black text-stone-700">
+                    {isKo ? "전형 (여러 개 선택 가능)" : "Admission rounds (multi-select)"}
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-2">
                     {(specTrack === "US"
                       ? ["ED", "EA", "REA", "RD", "Transfer"]
                       : ["학종", "교과", "논술", "정시", "특기자", "편입"]
                     ).map((round) => {
-                      const active = admissionType === round;
+                      const active = selectedRounds.includes(round);
                       return (
                         <button
                           key={round}
                           type="button"
-                          onClick={() => setAdmissionType(active ? "" : round)}
-                          className={`px-2.5 py-1 text-xs font-bold border border-[#111111] cursor-pointer ${
-                            active ? "bg-[#A3E635] text-[#111111] font-black" : "bg-white text-stone-700 hover:bg-[#FFFBEB]"
+                          onClick={() => toggleRound(round)}
+                          className={`px-3.5 py-2 text-sm font-black border-2 border-[#111111] cursor-pointer transition ${
+                            active
+                              ? "bg-[#A3E635] text-[#111111]"
+                              : "bg-white text-stone-700 hover:bg-[#FFFBEB]"
                           }`}
                         >
+                          {active ? "✓ " : ""}
                           {round}
                         </button>
                       );
@@ -762,82 +824,75 @@ export default function QuickGoRegisterClient() {
                   </div>
                 </div>
 
-                {/* Major */}
-                <div className="space-y-1">
-                  <label className="text-[11px] font-black text-stone-600">
-                    {isKo ? "최종 등록 전공 / 학과" : "Major / Department"}
-                  </label>
-                  <input
-                    type="text"
-                    value={majorText}
-                    onChange={(e) => setMajorText(e.target.value.slice(0, 60))}
-                    placeholder={
-                      specTrack === "US"
-                        ? "e.g. Computer Science, Economics, Bio"
-                        : isKo
-                          ? "예: 컴퓨터공학부, 경영학과, 의예과"
-                          : "e.g. Computer Science, Medicine"
-                    }
-                    className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3 py-2 text-sm font-semibold focus:outline-none"
-                  />
-                </div>
-
                 {/* Quantified Spec Inputs */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[11px] font-black text-stone-600">
-                      {specTrack === "US" ? "GPA (4.0 만점)" : isKo ? "내신 등급 (1.0~9.0)" : "GPA (1.0–9.0)"}
+                    <label className="text-sm font-black text-stone-700">
+                      {specTrack === "US"
+                        ? "GPA (4.0)"
+                        : isKo
+                          ? "내신 등급"
+                          : "GPA (1.0–9.0)"}
                     </label>
                     <input
                       type="text"
                       inputMode="decimal"
                       value={gpaText}
                       onChange={(e) => setGpaText(e.target.value.slice(0, 20))}
-                      placeholder={specTrack === "US" ? "예: 3.95" : "예: 1.25"}
-                      className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3 py-2 text-sm font-semibold tabular focus:outline-none"
+                      placeholder={specTrack === "US" ? "3.95" : "1.25"}
+                      className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3.5 py-3 text-base font-bold tabular focus:outline-none"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[11px] font-black text-stone-600">
-                      {specTrack === "US" ? "SAT / ACT 점수" : isKo ? "수능 등급 / 백분위" : "CSAT / Test Score"}
+                    <label className="text-sm font-black text-stone-700">
+                      {specTrack === "US"
+                        ? "SAT / ACT"
+                        : isKo
+                          ? "수능 등급"
+                          : "CSAT / Test"}
                     </label>
                     <input
                       type="text"
                       value={testScoreText}
                       onChange={(e) => setTestScoreText(e.target.value.slice(0, 40))}
-                      placeholder={specTrack === "US" ? "예: SAT 1550 / ACT 35" : "예: 국1 수1 영1 과1"}
-                      className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3 py-2 text-sm font-semibold tabular focus:outline-none"
+                      placeholder={specTrack === "US" ? "SAT 1550" : "국1 수1 영1 과1"}
+                      className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3.5 py-3 text-base font-bold tabular focus:outline-none"
                     />
                   </div>
                   {specTrack === "US" && (
                     <div className="space-y-1 sm:col-span-2">
-                      <label className="text-[11px] font-black text-stone-600">AP / IB</label>
+                      <label className="text-sm font-black text-stone-700">AP / IB</label>
                       <input
                         type="text"
                         value={apIbText}
                         onChange={(e) => setApIbText(e.target.value.slice(0, 40))}
-                        placeholder="예: AP 10과목 (5점 8개) / IB 42"
-                        className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3 py-2 text-sm font-semibold focus:outline-none"
+                        placeholder="AP 10 / IB 42"
+                        className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3.5 py-3 text-base font-bold focus:outline-none"
                       />
                     </div>
                   )}
                 </div>
 
                 {/* Scholarship Chips */}
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-black text-stone-600">
-                    {isKo ? "장학금 여부" : "Scholarship"}
+                <div className="space-y-2">
+                  <div className="text-sm font-black text-stone-700">
+                    {isKo ? "장학금" : "Scholarship"}
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {(isKo ? ["없음", "전액", "반액", "일부"] : ["None", "Full", "Half", "Partial"]).map((sc) => {
+                  <div className="flex flex-wrap gap-2">
+                    {(isKo
+                      ? ["없음", "전액", "반액", "일부"]
+                      : ["None", "Full", "Half", "Partial"]
+                    ).map((sc) => {
                       const active = scholarshipText === sc;
                       return (
                         <button
                           key={sc}
                           type="button"
                           onClick={() => setScholarshipText(active ? "" : sc)}
-                          className={`px-2.5 py-1 text-xs font-bold border border-[#111111] cursor-pointer ${
-                            active ? "bg-[#FDE047] text-[#111111] font-black" : "bg-white text-stone-700 hover:bg-stone-100"
+                          className={`px-3.5 py-2 text-sm font-black border-2 border-[#111111] cursor-pointer ${
+                            active
+                              ? "bg-[#FDE047] text-[#111111]"
+                              : "bg-white text-stone-700 hover:bg-stone-100"
                           }`}
                         >
                           {sc}
@@ -847,25 +902,17 @@ export default function QuickGoRegisterClient() {
                   </div>
                 </div>
 
-                {/* EC & Reason */}
-                <div className="space-y-2">
+                {/* EC */}
+                <div className="space-y-1">
+                  <label className="text-sm font-black text-stone-700">
+                    {isKo ? "비교과 / 수상 (쉼표 구분)" : "ECs / Awards"}
+                  </label>
                   <input
                     type="text"
                     value={ecText}
                     onChange={(e) => setEcText(e.target.value.slice(0, 120))}
-                    placeholder={
-                      isKo ? "주요 비교과/수상 (쉼표로 구분, 선택)" : "Key ECs / awards (comma-separated, optional)"
-                    }
-                    className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3 py-2 text-sm font-semibold focus:outline-none"
-                  />
-                  <input
-                    type="text"
-                    value={reasonText}
-                    onChange={(e) => setReasonText(e.target.value.slice(0, 140))}
-                    placeholder={
-                      isKo ? "한 줄 선택 이유 (예: 장학금, 통학 거리, 진로)" : "One-line reason (e.g. aid, location, program)"
-                    }
-                    className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3 py-2 text-sm font-semibold focus:outline-none"
+                    placeholder={isKo ? "올림피아드 은상, 동아리장" : "USAMO, Lab intern"}
+                    className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3.5 py-3 text-base font-bold focus:outline-none"
                   />
                 </div>
               </div>
@@ -875,25 +922,19 @@ export default function QuickGoRegisterClient() {
           {/* Big Primary Submit */}
           <button
             type="submit"
-            disabled={submitting || selectedList.length === 0 || !admissionYear}
-            className="nb-btn bg-[#111111] text-[#FDE047] hover:bg-[#27272A] disabled:opacity-40 w-full py-4 px-5 text-base font-black flex items-center justify-center gap-2 cursor-pointer"
+            disabled={submitting || validEntries.length === 0 || !admissionYear}
+            className="nb-btn bg-[#111111] text-[#FDE047] hover:bg-[#27272A] disabled:opacity-40 w-full py-4 sm:py-5 px-6 text-lg font-black flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>
               {submitting
                 ? isKo
-                  ? "실시간 통계 반영 중..."
-                  : "Saving to live stats..."
+                  ? "저장 중..."
+                  : "Saving..."
                 : isKo
-                  ? "로그인 없이 10초 등록 완료 →"
-                  : "Submit anonymously (no login) →"}
+                  ? "등록 완료 →"
+                  : "Submit →"}
             </span>
           </button>
-
-          <p className="text-[11px] font-semibold text-stone-500 text-center">
-            {isKo
-              ? "개인정보·이메일·전화번호를 묻지 않습니다. 복수합격은 VS 통계에, 단수합격은 최신 합격 DB에 자동 반영됩니다."
-              : "Zero personal info collected. Multi-admits update live VS splits instantly."}
-          </p>
         </form>
       )}
     </main>
