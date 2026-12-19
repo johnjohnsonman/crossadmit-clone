@@ -25,8 +25,16 @@ interface VisitorPayload {
 // Fast warm-instance fallback/cache + per-KST-day non-PII IP dedup set
 let memState: VisitorPayload | null = null;
 let lastReadTs = 0;
+let lastWriteTs = 0;
 let dedupDateKst = "";
 const countedIpHashesToday = new Set<string>();
+
+function withTimeout<T>(promise: PromiseLike<T>, ms: number, fallback: T): Promise<T> {
+  return Promise.race([
+    Promise.resolve(promise),
+    new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms)),
+  ]);
+}
 
 function getKstDateString(): string {
   const now = new Date();
@@ -107,11 +115,17 @@ async function readStateFromDb(): Promise<VisitorPayload> {
   const sb = getSupabaseAdmin();
   if (sb) {
     try {
-      const { data, error } = await sb
-        .from("university_posts")
-        .select("payload")
-        .eq("id", COUNTER_ROW_ID)
-        .maybeSingle();
+      const res = await withTimeout(
+        sb
+          .from("university_posts")
+          .select("payload")
+          .eq("id", COUNTER_ROW_ID)
+          .maybeSingle(),
+        2500,
+        null
+      );
+      const data = res?.data;
+      const error = res?.error;
 
       if (!error && data?.payload && typeof data.payload === "object") {
         const p = data.payload as Partial<VisitorPayload>;
@@ -167,26 +181,33 @@ async function readStateFromDb(): Promise<VisitorPayload> {
   return init;
 }
 
-async function writeStateToDb(state: VisitorPayload): Promise<void> {
+async function writeStateToDb(state: VisitorPayload, force = false): Promise<void> {
   memState = state;
   lastReadTs = Date.now();
   const sb = getSupabaseAdmin();
   if (!sb) return;
+  // Prevent single-row Postgres lock contention when many visitors arrive simultaneously
+  if (!force && Date.now() - lastWriteTs < 3000) return;
+  lastWriteTs = Date.now();
   try {
-    await sb.from("university_posts").upsert(
-      {
-        id: COUNTER_ROW_ID,
-        university_slug: COUNTER_SLUG,
-        board: "free",
-        author: "system",
-        title: "CrossAdmit Visitor Metrics",
-        content: null,
-        tag: "system",
-        likes: state.total,
-        created_at: state.updatedAt,
-        payload: state,
-      },
-      { onConflict: "id" }
+    await withTimeout(
+      sb.from("university_posts").upsert(
+        {
+          id: COUNTER_ROW_ID,
+          university_slug: COUNTER_SLUG,
+          board: "free",
+          author: "system",
+          title: "CrossAdmit Visitor Metrics",
+          content: null,
+          tag: "system",
+          likes: state.total,
+          created_at: state.updatedAt,
+          payload: state,
+        },
+        { onConflict: "id" }
+      ),
+      2000,
+      null
     );
   } catch {
     // Non-fatal
@@ -241,7 +262,10 @@ export async function POST(request: Request) {
     body = {};
   }
 
-  const current = await readStateFromDb();
+  const current =
+    memState && memState.dateKst === todayStr && Date.now() - lastReadTs < 15_000
+      ? memState
+      : await readStateFromDb();
   const isSameDay = current.dateKst === todayStr;
   const byCountry = { ...(current.byCountry || {}) };
   const todayByCountry = isSameDay ? { ...(current.todayByCountry || {}) } : {};
@@ -278,7 +302,7 @@ export async function POST(request: Request) {
       todayByCountry,
       filteredBotsToday: nextBots,
     };
-    await writeStateToDb(next);
+    await writeStateToDb(next, true);
     return NextResponse.json(buildPublicResponse(next, { recalibrated: true }), {
       headers: { "Cache-Control": "no-store" },
     });

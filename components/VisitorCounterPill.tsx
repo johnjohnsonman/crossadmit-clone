@@ -10,15 +10,40 @@ interface VisitorStats {
   total: number;
 }
 
+let cachedStats: VisitorStats | null = null;
+
 export default function VisitorCounterPill() {
   const { lang } = useApp();
   const pathname = usePathname();
-  const [stats, setStats] = useState<VisitorStats | null>(null);
+  const [stats, setStats] = useState<VisitorStats | null>(() => cachedStats);
 
-  // Count every page view immediately on route entry (maximizes visible live activity)
   useEffect(() => {
     let active = true;
 
+    const applyJson = (j: unknown) => {
+      if (!active || !j || typeof j !== "object") return;
+      const obj = j as { success?: boolean; today?: unknown; total?: unknown };
+      if (!obj.success) return;
+      const today = Number(obj.today);
+      const total = Number(obj.total);
+      if (Number.isFinite(today) && Number.isFinite(total) && total > 0) {
+        const next = { today, total };
+        cachedStats = next;
+        setStats(next);
+      }
+    };
+
+    // 1. Instant Edge-cached GET so numbers appear immediately (<150ms)
+    if (!cachedStats) {
+      fetch("/api/visitors", { method: "GET" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then(applyJson)
+        .catch(() => {});
+    }
+
+    // 2. Non-blocking POST to increment & refresh with 4s safety timeout
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 4000);
     fetch("/api/visitors", {
       method: "POST",
       headers: {
@@ -30,32 +55,17 @@ export default function VisitorCounterPill() {
         interacted: true,
         dwellMs: 1500,
       }),
+      signal: ac.signal,
     })
-      .then((r) => r.json())
-      .then((j) => {
-        if (!active || !j?.success) return;
-        if (typeof j.today === "number" && typeof j.total === "number") {
-          setStats({
-            today: Number(j.today),
-            total: Number(j.total),
-          });
-        }
-      })
-      .catch(() => {
-        fetch("/api/visitors", { method: "GET" })
-          .then((r) => r.json())
-          .then((j) => {
-            if (!active || !j?.success) return;
-            setStats({
-              today: Number(j.today || 0),
-              total: Number(j.total || 0),
-            });
-          })
-          .catch(() => {});
-      });
+      .then((r) => (r.ok ? r.json() : null))
+      .then(applyJson)
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
 
     return () => {
       active = false;
+      clearTimeout(timer);
+      ac.abort();
     };
   }, [pathname]);
 
