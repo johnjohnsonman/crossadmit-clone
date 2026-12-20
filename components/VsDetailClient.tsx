@@ -618,7 +618,17 @@ export default function VsDetailClient({
                 {hasRealData ? `${animLeftPct.toFixed(1)}%` : noDataLabel}
               </div>
               <div className="text-xs font-bold text-stone-500 mt-1.5">
-                {hasRealData ? (stats.choseLeft > 0 ? `${stats.choseLeft}명 선택` : "선택 비율") : lang === "ko" ? "실측 기록 없음" : "0 records"}
+                {hasRealData
+                  ? stats.choseLeft > 0
+                    ? isKo
+                      ? `${stats.choseLeft}명 선택`
+                      : `${stats.choseLeft} chose`
+                    : isKo
+                    ? "선택 비율"
+                    : "Preference Share"
+                  : isKo
+                  ? "실측 기록 없음"
+                  : "0 records"}
               </div>
             </div>
             {allUnis.length > 0 && (
@@ -673,7 +683,17 @@ export default function VsDetailClient({
                 {hasRealData ? `${animRightPct.toFixed(1)}%` : noDataLabel}
               </div>
               <div className="text-xs font-bold text-stone-500 mt-1.5">
-                {hasRealData ? (stats.choseRight > 0 ? `${stats.choseRight}명 선택` : "선택 비율") : lang === "ko" ? "실측 기록 없음" : "0 records"}
+                {hasRealData
+                  ? stats.choseRight > 0
+                    ? isKo
+                      ? `${stats.choseRight}명 선택`
+                      : `${stats.choseRight} chose`
+                    : isKo
+                    ? "선택 비율"
+                    : "Preference Share"
+                  : isKo
+                  ? "실측 기록 없음"
+                  : "0 records"}
               </div>
             </div>
             {allUnis.length > 0 && (

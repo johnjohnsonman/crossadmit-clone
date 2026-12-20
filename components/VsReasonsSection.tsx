@@ -37,6 +37,26 @@ interface PaginatedReasonsResponse {
   drivers: ReasonDriverStat[];
 }
 
+const DRIVER_TAG_EN: Record<string, string> = {
+  "전공·커리큘럼": "Major & Curriculum",
+  "캠퍼스·위치": "Campus & Location",
+  "진로·취업": "Career & Placement",
+  "입시팁·준비": "Admissions & Fit",
+  "연구·대학원": "Research & Grad",
+  "장학금·비용": "Aid & Net Cost",
+  "네트워크·브랜드": "Alumni & Brand",
+  "학풍·생활": "Student Life & Culture",
+  "복수전공·전과": "Academic Flexibility",
+  "기숙사·통학": "Housing & Commute",
+  "의대·병원": "Pre-Med & Clinical",
+  "장학금": "Scholarships",
+};
+
+function formatDriverTag(tag: string, lang: Lang): string {
+  if (lang === "ko") return tag;
+  return DRIVER_TAG_EN[tag] || tag;
+}
+
 function getPageNumbers(current: number, total: number): Array<number | "..."> {
   if (total <= 7) {
     return Array.from({ length: total }, (_, i) => i + 1);
@@ -404,7 +424,7 @@ export default function VsReasonsSection({
               >
                 <div className="flex items-center justify-between gap-1 text-[11px]">
                   <span className="font-black text-stone-800 group-hover:text-[#111111] truncate">
-                    #{d.tag}
+                    #{formatDriverTag(d.tag, lang)}
                   </span>
                   <span className="font-black tabular text-stone-500 shrink-0">
                     {d.pct}% ({d.count})
@@ -439,7 +459,9 @@ export default function VsReasonsSection({
               onClick={() => openExplorer(side)}
               className="font-black text-[#111111] hover:underline cursor-pointer"
             >
-              +{total - previewItems.length}건 더 탐색 →
+              {lang !== "ko"
+                ? `+${total - previewItems.length} more reviews →`
+                : `+${total - previewItems.length}건 더 탐색 →`}
             </button>
           )}
         </div>

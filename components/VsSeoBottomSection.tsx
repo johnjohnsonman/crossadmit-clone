@@ -7,8 +7,10 @@ interface RelatedMatchupItem {
   id: string;
   slug1: string;
   slug2: string;
-  university1: string;
-  university2: string;
+  university1Ko: string;
+  university1En: string;
+  university2Ko: string;
+  university2En: string;
   percentage1: number;
   percentage2: number;
   totalAdmitted: number;
@@ -119,7 +121,9 @@ export default function VsSeoBottomSection({
                     className="rounded-xl border border-stone-200 bg-[#FAFAF9] hover:border-[#FDE047] p-3 space-y-1.5 transition block group"
                   >
                     <div className="text-xs font-black text-[#111111] group-hover:underline truncate">
-                      {c.university1} vs {c.university2}
+                      {isKo
+                        ? `${c.university1Ko} vs ${c.university2Ko}`
+                        : `${c.university1En} vs ${c.university2En}`}
                     </div>
                     <div className="flex items-center justify-between text-xs font-bold text-stone-500 tabular">
                       <span>

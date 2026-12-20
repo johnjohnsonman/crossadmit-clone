@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import VsDetailClient from "@/components/VsDetailClient";
 import VsSeoBottomSection from "@/components/VsSeoBottomSection";
 import { buildVsPairData } from "@/lib/vsData";
-import { buildAllComparisons, getCuratedMatchups } from "@/lib/dataStore";
+import { buildAllComparisons, getCuratedMatchups, getUniversitiesLite } from "@/lib/dataStore";
 import { getHubsForUniversity } from "@/lib/rankingHubs";
 
 export const revalidate = 300;
@@ -291,6 +291,7 @@ export default async function VsPairPage({
     : null;
 
   // Build SSR Related Matchups (8 high-sample rivals) & Parent Ranking Hubs for tight internal linking
+  const uniNameBySlug = new Map(getUniversitiesLite().map((u) => [u.slug, u.name]));
   const relatedMatchups = initialData
     ? buildAllComparisons(false)
         .filter((c) => {
@@ -353,16 +354,22 @@ export default async function VsPairPage({
           rightPct={initialData.stats.rightPct}
           totalAdmitted={initialData.stats.totalAdmitted}
           hasRealPageData={hasRealPageData}
-          relatedMatchups={relatedMatchups.map((c) => ({
-            id: c.id,
-            slug1: c.slug1!,
-            slug2: c.slug2!,
-            university1: c.university1,
-            university2: c.university2,
-            percentage1: c.percentage1,
-            percentage2: c.percentage2,
-            totalAdmitted: c.totalAdmitted,
-          }))}
+          relatedMatchups={relatedMatchups.map((c) => {
+            const u1 = uniNameBySlug.get(c.slug1!);
+            const u2 = uniNameBySlug.get(c.slug2!);
+            return {
+              id: c.id,
+              slug1: c.slug1!,
+              slug2: c.slug2!,
+              university1Ko: u1?.ko || c.university1,
+              university1En: u1?.en || c.university1,
+              university2Ko: u2?.ko || c.university2,
+              university2En: u2?.en || c.university2,
+              percentage1: c.percentage1,
+              percentage2: c.percentage2,
+              totalAdmitted: c.totalAdmitted,
+            };
+          })}
           relatedHubs={relatedHubs.map((h) => ({
             slug: h.slug,
             titleKo: h.titleKo,

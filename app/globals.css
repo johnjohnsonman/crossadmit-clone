@@ -526,8 +526,10 @@ body.ca-dark .text-indigo-800 {
 body.ca-dark .text-emerald-900,
 body.ca-dark .text-emerald-800,
 body.ca-dark .text-emerald-700,
-body.ca-dark .text-lime-900 {
-  color: #6ee7b7 !important;
+body.ca-dark .text-lime-950,
+body.ca-dark .text-lime-900,
+body.ca-dark .text-lime-800 {
+  color: #bef264 !important;
 }
 body.ca-dark .text-rose-900,
 body.ca-dark .text-rose-800,
