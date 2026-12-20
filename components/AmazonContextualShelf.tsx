@@ -121,7 +121,8 @@ export default function AmazonContextualShelf({
               <img
                 src={AMAZON_HERO_IMAGES.prime}
                 alt="Amazon Prime Student"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
             </div>
@@ -200,7 +201,8 @@ export default function AmazonContextualShelf({
               <img
                 src="/images/store/merch-ivy-hoodie.webp"
                 alt={leftUniLabel || leftUniNameEn}
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
             </div>
@@ -229,7 +231,8 @@ export default function AmazonContextualShelf({
               <img
                 src="/images/store/merch-uc-gear.webp"
                 alt={rightUniLabel || rightUniNameEn}
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
             </div>
@@ -258,7 +261,8 @@ export default function AmazonContextualShelf({
               <img
                 src={AMAZON_HERO_IMAGES.prime}
                 alt="Amazon Prime Student"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
               <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-md bg-[#A3E635] text-[#111111] px-2 py-0.5 text-[10px] font-black">
@@ -369,7 +373,8 @@ export default function AmazonContextualShelf({
               <img
                 src={AMAZON_HERO_IMAGES.prime}
                 alt="Amazon Prime Student"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
             </div>

@@ -345,7 +345,7 @@ export default async function VsPairPage({
         initialData={initialData}
       />
       {initialData && (
-        <section className="max-w-5xl mx-auto px-3 sm:px-4 pb-8 space-y-4">
+        <section className="max-w-6xl mx-auto px-4 pb-8 space-y-6">
           {/* Visible Data-Backed FAQ + Freshness Signal (readable by parents, Googlebot & AI search) */}
           <div className="nb-box bg-white p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">

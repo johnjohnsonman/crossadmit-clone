@@ -328,7 +328,7 @@ export default function VsDetailClient({
     );
   }
 
-  const { left, right, stats, subBreakdown, reasonsLeft, reasonsRight, pairSubmissions, relatedPairs } =
+  const { left, right, stats, subBreakdown, reasonsLeft, reasonsRight, pairSubmissions } =
     data;
   const leftDisplay = formatUniversityName(left.name, lang, left.countryCode);
   const rightDisplay = formatUniversityName(right.name, lang, right.countryCode);
@@ -558,8 +558,9 @@ export default function VsDetailClient({
             </div>
             <div>
               <div
-                className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tabular leading-none`}
-                style={{ color: hasRealData ? (leftWins ? left.color : "#71717A") : "#A1A1AA" }}
+                className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tabular leading-none ${
+                  hasRealData ? (leftWins ? "ca-vs-win-pct" : "ca-vs-lose-pct") : "text-stone-400"
+                }`}
               >
                 {hasRealData ? `${animLeftPct.toFixed(1)}%` : noDataLabel}
               </div>
@@ -612,8 +613,9 @@ export default function VsDetailClient({
             </div>
             <div>
               <div
-                className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tabular leading-none`}
-                style={{ color: hasRealData ? (!leftWins ? right.color : "#71717A") : "#A1A1AA" }}
+                className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tabular leading-none ${
+                  hasRealData ? (!leftWins ? "ca-vs-win-pct" : "ca-vs-lose-pct") : "text-stone-400"
+                }`}
               >
                 {hasRealData ? `${animRightPct.toFixed(1)}%` : noDataLabel}
               </div>
@@ -1033,7 +1035,7 @@ export default function VsDetailClient({
                         />
                       )}
                       <div className="min-w-0 flex-1">
-                        <div className="text-[15px] font-black leading-snug break-words" style={{ color: choiceColor }}>
+                        <div className="text-[15px] font-black leading-snug break-words text-[#111111]">
                           ✓ {enrolledDisplay}
                         </div>
                         <div className="text-xs font-bold text-stone-600 break-words">
@@ -1222,16 +1224,16 @@ export default function VsDetailClient({
                                 <img
                                   src={choiceLogo}
                                   alt={s.registeredUniversity}
-                                  className="w-6 h-6 object-contain bg-white border border-stone-300 rounded p-0.5 shrink-0"
+                                  className="w-6 h-6 object-contain bg-white ca-keep-white border border-stone-300 rounded p-0.5 shrink-0"
                                 />
                               ) : (
                                 <span
                                   className="w-2.5 h-2.5 rounded-full shrink-0"
-                                  style={{ backgroundColor: choiceColor }}
+                                  style={{ backgroundColor: choiceColor === "#18181B" ? "#94A3B8" : choiceColor }}
                                 />
                               )}
                               <div>
-                                <div className="font-black" style={{ color: choiceColor }}>
+                                <div className="font-black text-[#111111]">
                                   {enrolledDisplay}
                                 </div>
                                 <div className="text-[11px] font-semibold text-stone-500">
@@ -1279,7 +1281,7 @@ export default function VsDetailClient({
                                   <div className="text-[10px] font-mono font-bold text-stone-500">
                                     ADMISSION RESULT ({s.year || "—"} · {s.admissionType || "일반"})
                                   </div>
-                                  <div className="font-black text-sm" style={{ color: choiceColor }}>
+                                  <div className="font-black text-sm text-[#111111]">
                                     ✓ 최종 선택: {s.registeredUniversity} ({s.registeredMajor})
                                   </div>
                                   <div className="text-stone-600 font-semibold">
@@ -1373,7 +1375,7 @@ export default function VsDetailClient({
         <div className="px-5 py-4 bg-[#111111] text-[#FDE047] flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base sm:text-lg font-black">두 대학 일반 정보 한눈에 비교</h2>
           <span className="text-xs font-bold text-stone-300">
-            전 세계 48개국 410개 대학 DB 기반 자동 비교표
+            전 세계 120개국 1,142개 대학 DB 기반 자동 비교표
           </span>
         </div>
 
@@ -1474,7 +1476,7 @@ export default function VsDetailClient({
         <div className="hidden sm:block overflow-x-auto">
           <table className="w-full text-xs sm:text-sm border-collapse">
             <thead>
-              <tr className="bg-[#FEF9C3] border-b-[2.5px] border-[#111111]">
+              <tr className="bg-[#FAFAF9] border-b-[2.5px] border-[#111111]">
                 <th className="text-left p-3.5 font-black w-1/4 border-r-2 border-[#111111]">비교 항목</th>
                 <th className="text-left p-3.5 font-black w-[37.5%] border-r-2 border-[#111111]">
                   {leftDisplay}
@@ -1625,24 +1627,6 @@ export default function VsDetailClient({
         leftUniLabel={formatUniversityName(left.name, lang, left.countryCode)}
         rightUniLabel={formatUniversityName(right.name, lang, right.countryCode)}
       />
-
-      {/* 7. Related Comparisons */}
-      {relatedPairs.length > 0 && (
-        <section className="nb-box bg-[#FEF9C3] p-5 space-y-3">
-          <h2 className="text-sm font-black">비슷한 대학 비교 더 보기</h2>
-          <div className="flex flex-wrap gap-2">
-            {relatedPairs.map((rp) => (
-              <Link
-                key={rp.pairSlug}
-                href={`/vs/${rp.pairSlug}`}
-                className="nb-btn bg-white px-3 py-2 text-xs font-black"
-              >
-                {pickText(rp.leftName, lang)} vs {pickText(rp.rightName, lang)} →
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
     </main>
   );
 }

@@ -729,3 +729,17 @@ footer .text-\[11px\] {
   font-size: 0.8125rem; /* 13px */
   line-height: 1.45;
 }
+
+/* High-contrast VS Hero Scoreboard numbers in Dark & Light modes */
+body.ca-dark .ca-vs-win-pct {
+  color: #fde047 !important;
+}
+body.ca-dark .ca-vs-lose-pct {
+  color: #94a3b8 !important;
+}
+body.ca-light .ca-vs-win-pct {
+  color: #111111 !important;
+}
+body.ca-light .ca-vs-lose-pct {
+  color: #71717a !important;
+}
