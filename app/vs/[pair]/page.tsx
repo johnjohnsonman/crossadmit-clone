@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import VsDetailClient from "@/components/VsDetailClient";
+import VsSeoBottomSection from "@/components/VsSeoBottomSection";
 import { buildVsPairData } from "@/lib/vsData";
 import { buildAllComparisons, getCuratedMatchups } from "@/lib/dataStore";
 import { getHubsForUniversity } from "@/lib/rankingHubs";
@@ -321,9 +321,6 @@ export default async function VsPairPage({
       ).slice(0, 5)
     : [];
 
-  const bothKrPage = Boolean(
-    initialData && initialData.left.region === "KR" && initialData.right.region === "KR"
-  );
   const hasRealPageData = Boolean(
     initialData &&
       initialData.stats.totalAdmitted > 0 &&
@@ -345,105 +342,33 @@ export default async function VsPairPage({
         initialData={initialData}
       />
       {initialData && (
-        <section className="max-w-6xl mx-auto px-4 pb-8 space-y-6">
-          {/* Visible Data-Backed FAQ + Freshness Signal (readable by parents, Googlebot & AI search) */}
-          <div className="nb-box bg-white p-5 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base sm:text-lg font-black text-[#111111]">
-                {bothKrPage
-                  ? `${initialData.left.name.ko} vs ${initialData.right.name.ko} 핵심 요약 Q&A`
-                  : `${initialData.left.name.en} vs ${initialData.right.name.en} — Key Data FAQ`}
-              </h2>
-              <span className="rounded-md bg-stone-100 border border-stone-200 px-2.5 py-0.5 text-xs font-bold text-stone-600">
-                Updated 2026–2027 Cycle
-              </span>
-            </div>
-            <div className="divide-y divide-stone-100">
-              <div className="py-2.5 first:pt-0 space-y-1">
-                <h3 className="text-sm font-black text-[#111111]">
-                  {bothKrPage
-                    ? `Q. ${initialData.left.name.ko}와 ${initialData.right.name.ko}에 동시 합격하면 어디를 더 많이 선택하나요?`
-                    : `Q. Between ${initialData.left.name.en} and ${initialData.right.name.en}, which school do dual-admitted students choose?`}
-                </h3>
-                <p className="text-sm font-medium text-stone-600 leading-relaxed">
-                  {bothKrPage
-                    ? hasRealPageData
-                      ? `2026–2027 CrossAdmit 실측 동시합격 데이터(표본 n=${initialData.stats.totalAdmitted}) 기준, ${initialData.left.name.ko} 선택률은 ${initialData.stats.leftPct}%, ${initialData.right.name.ko} 선택률은 ${initialData.stats.rightPct}%입니다.`
-                      : `현재 두 대학 간 실측 동시합격 표본을 수집 중입니다. 동시 합격자라면 익명으로 실제 선택을 남겨 실시간 통계에 참여할 수 있습니다.`
-                    : hasRealPageData
-                    ? `Based on 2026–2027 CrossAdmit revealed preference data (n=${initialData.stats.totalAdmitted}), ${initialData.stats.leftPct}% of dual-admitted students choose ${initialData.left.name.en} while ${initialData.stats.rightPct}% choose ${initialData.right.name.en}.`
-                    : `No verified dual-admit sample has been logged yet for ${initialData.left.name.en} vs ${initialData.right.name.en}. Admitted students can submit anonymously to start live tracking.`}
-                </p>
-              </div>
-              <div className="py-2.5 last:pb-0 space-y-1">
-                <h3 className="text-sm font-black text-[#111111]">
-                  {bothKrPage
-                    ? `Q. 합격자들이 최종 등록을 결정할 때 가장 크게 보는 기준은 무엇인가요?`
-                    : `Q. What factors drive the final choice between ${initialData.left.shortName} and ${initialData.right.shortName}?`}
-                </h3>
-                <p className="text-sm font-medium text-stone-600 leading-relaxed">
-                  {bothKrPage
-                    ? `실제 합격자 후기에서는 전공 커리큘럼·취업 및 진학 아웃풋, 장학금·등록금 차이, 통학 거리·캠퍼스 분위기 순으로 결정적 영향을 미치는 것으로 나타납니다.`
-                    : `Across verified applicant notes, the biggest deciding factors are net cost & financial aid packages, major-specific career placement, research access, and campus location.`}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* SSR Related Matchups & Parent Ranking Hubs (Crawl Depth + PV Boost) */}
-          {(relatedMatchups.length > 0 || relatedHubs.length > 0) && (
-            <div className="nb-box bg-white p-5 space-y-4">
-              {relatedMatchups.length > 0 && (
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-base font-black text-[#111111]">
-                      {bothKrPage ? "연관 라이벌 동시합격 비교" : "Related Cross-Admit Matchups"}
-                    </h2>
-                    <Link href="/vs" className="text-xs font-black text-stone-500 hover:underline">
-                      {bothKrPage ? "전체 비교 →" : "All Matchups →"}
-                    </Link>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                    {relatedMatchups.map((c) => (
-                      <Link
-                        key={c.id}
-                        href={`/vs/${encodeURIComponent(c.slug1!)}-vs-${encodeURIComponent(c.slug2!)}`}
-                        className="rounded-xl border border-stone-200 bg-[#FAFAF9] hover:border-[#FDE047] p-3 space-y-1.5 transition block group"
-                      >
-                        <div className="text-xs font-black text-[#111111] group-hover:underline truncate">
-                          {c.university1} vs {c.university2}
-                        </div>
-                        <div className="flex items-center justify-between text-xs font-bold text-stone-500 tabular">
-                          <span>{c.percentage1}% : {c.percentage2}%</span>
-                          <span>n={c.totalAdmitted}</span>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {relatedHubs.length > 0 && (
-                <div className="pt-2 border-t border-stone-100 flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-black text-stone-500">
-                    {bothKrPage ? "관련 랭킹 허브:" : "Ranking Hubs:"}
-                  </span>
-                  {relatedHubs.map((h) => (
-                    <Link
-                      key={h.slug}
-                      href={`/rankings/${h.slug}`}
-                      className="rounded-lg border border-stone-200 bg-[#FAFAF9] hover:border-[#FDE047] px-2.5 py-1 text-xs font-bold text-stone-700 transition"
-                    >
-                      {bothKrPage
-                        ? h.titleKo.replace(/\s*\(2026–2027\)/, "")
-                        : h.titleEn.replace(/\s*\(2026–2027\)/, "")}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </section>
+        <VsSeoBottomSection
+          leftNameKo={initialData.left.name.ko}
+          leftNameEn={initialData.left.name.en}
+          leftShort={initialData.left.shortName}
+          rightNameKo={initialData.right.name.ko}
+          rightNameEn={initialData.right.name.en}
+          rightShort={initialData.right.shortName}
+          leftPct={initialData.stats.leftPct}
+          rightPct={initialData.stats.rightPct}
+          totalAdmitted={initialData.stats.totalAdmitted}
+          hasRealPageData={hasRealPageData}
+          relatedMatchups={relatedMatchups.map((c) => ({
+            id: c.id,
+            slug1: c.slug1!,
+            slug2: c.slug2!,
+            university1: c.university1,
+            university2: c.university2,
+            percentage1: c.percentage1,
+            percentage2: c.percentage2,
+            totalAdmitted: c.totalAdmitted,
+          }))}
+          relatedHubs={relatedHubs.map((h) => ({
+            slug: h.slug,
+            titleKo: h.titleKo,
+            titleEn: h.titleEn,
+          }))}
+        />
       )}
     </>
   );

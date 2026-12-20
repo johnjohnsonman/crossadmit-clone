@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Comment } from "@/lib/types";
+import { useApp } from "@/components/AppContext";
 
 interface Props {
   admissionId: string;
@@ -9,6 +10,8 @@ interface Props {
 }
 
 export default function AdmissionComments({ admissionId, comments: initialComments }: Props) {
+  const { lang } = useApp();
+  const isKo = lang === "ko";
   const [comments, setComments] = useState<Comment[]>(initialComments);
   const [newComment, setNewComment] = useState("");
   const [author, setAuthor] = useState("");
@@ -30,7 +33,7 @@ export default function AdmissionComments({ admissionId, comments: initialCommen
         body: JSON.stringify({
           action: "comment",
           comment: {
-            author: isAnonymous ? "익명" : author || "익명",
+            author: isAnonymous ? (isKo ? "익명" : "Anonymous") : author || (isKo ? "익명" : "Anonymous"),
             content: newComment,
             isAnonymous,
           },
@@ -54,98 +57,104 @@ export default function AdmissionComments({ admissionId, comments: initialCommen
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-      <h2 className="text-xl font-bold text-gray-900 mb-4">
-        댓글 ({comments.length})
+    <div className="nb-box bg-white p-6">
+      <h2 className="text-lg font-black text-[#111111] mb-4">
+        {isKo ? `댓글 (${comments.length})` : `Comments (${comments.length})`}
       </h2>
 
-      {/* 댓글 목록 */}
-      <div className="space-y-4 mb-6">
+      {/* Comment list */}
+      <div className="space-y-3 mb-6">
         {comments.length === 0 ? (
-          <p className="text-gray-500 text-sm">아직 댓글이 없습니다.</p>
+          <p className="text-stone-500 text-sm font-medium">
+            {isKo ? "아직 댓글이 없습니다." : "No comments yet. Be the first to ask or share."}
+          </p>
         ) : (
           comments.map((comment) => (
             <div
               key={comment.id}
-              className="p-4 bg-gray-50 rounded-lg border border-gray-200"
+              className="p-4 bg-[#FAFAF9] rounded-xl border border-stone-200"
             >
-              <div className="flex items-start justify-between mb-2">
-                <span className="text-sm font-medium text-gray-800">
+              <div className="flex items-start justify-between mb-1.5">
+                <span className="text-sm font-black text-[#111111]">
                   {comment.author}
                 </span>
-                <span className="text-xs text-gray-500">
-                  {new Date(comment.createdAt).toLocaleDateString("ko-KR")}
+                <span className="text-xs font-bold text-stone-500">
+                  {new Date(comment.createdAt).toLocaleDateString(isKo ? "ko-KR" : "en-US")}
                 </span>
               </div>
-              <p className="text-gray-700 text-sm">{comment.content}</p>
+              <p className="text-stone-700 text-sm leading-relaxed">{comment.content}</p>
             </div>
           ))
         )}
       </div>
 
-      {/* 댓글 작성 폼 */}
-      <form onSubmit={handleSubmit} className="space-y-4">
+      {/* Comment form */}
+      <form onSubmit={handleSubmit} className="space-y-3.5">
         <div>
           <textarea
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder:text-gray-400"
-            rows={4}
-            placeholder="댓글을 작성해주세요"
+            className="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl focus:outline-none focus:border-[#FDE047] text-sm text-[#111111] placeholder:text-stone-400"
+            rows={3}
+            placeholder={
+              isKo
+                ? "합격자에게 궁금한 점이나 댓글을 작성해주세요"
+                : "Ask a question or leave a comment..."
+            }
           />
         </div>
 
-        <div className="flex items-center gap-4">
-          <label className="flex items-center">
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="flex items-center gap-2 cursor-pointer">
             <input
               type="checkbox"
               checked={isAnonymous}
               onChange={(e) => setIsAnonymous(e.target.checked)}
-              className="mr-2"
+              className="rounded"
             />
-            <span className="text-sm text-gray-600">익명</span>
+            <span className="text-xs font-bold text-stone-600">
+              {isKo ? "익명" : "Anonymous"}
+            </span>
           </label>
           {!isAnonymous && (
-            <div className="flex-1">
+            <div className="flex-1 min-w-[160px]">
               <input
                 type="text"
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
-                className="w-full px-3 py-1 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder:text-gray-400"
-                placeholder="닉네임"
+                className="w-full px-3 py-1.5 border border-stone-300 rounded-lg text-xs focus:outline-none focus:border-[#FDE047] text-[#111111] placeholder:text-stone-400"
+                placeholder={isKo ? "닉네임" : "Nickname"}
               />
             </div>
           )}
+          <div className="w-40">
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="new-password"
+              className="w-full px-3 py-1.5 border border-stone-300 rounded-lg text-xs focus:outline-none focus:border-[#FDE047] text-[#111111] placeholder:text-stone-400"
+              placeholder={isKo ? "비밀번호 (선택)" : "PIN (optional)"}
+            />
+          </div>
         </div>
 
-        <div>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-3 py-1 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder:text-gray-400"
-            placeholder="비밀번호"
-          />
-        </div>
-
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between pt-1">
           <button
             type="submit"
             disabled={isSubmitting}
-            className="px-6 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+            className="px-5 py-2 bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-xs font-black cursor-pointer"
           >
-            {isSubmitting ? "등록 중..." : "댓글 쓰기"}
-          </button>
-          <button
-            type="button"
-            className="px-4 py-2 text-sage-600 hover:text-sage-800 text-sm"
-          >
-            인증하기
+            {isSubmitting
+              ? isKo
+                ? "등록 중..."
+                : "Posting..."
+              : isKo
+              ? "댓글 쓰기"
+              : "Post Comment"}
           </button>
         </div>
       </form>
     </div>
   );
 }
-
-
