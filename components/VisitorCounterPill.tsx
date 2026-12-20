@@ -8,42 +8,71 @@ import { pickLang } from "@/lib/siteTranslations";
 interface VisitorStats {
   today: number;
   total: number;
+  dateKst?: string;
 }
 
+const STORAGE_KEY = "ca_visitor_stats_v2";
 let cachedStats: VisitorStats | null = null;
+
+function readStoredStats(): VisitorStats | null {
+  if (cachedStats) return cachedStats;
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as VisitorStats;
+    if (Number.isFinite(parsed.today) && Number.isFinite(parsed.total) && parsed.total > 0) {
+      cachedStats = parsed;
+      return parsed;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+function saveStoredStats(next: VisitorStats) {
+  cachedStats = next;
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // ignore
+  }
+}
 
 export default function VisitorCounterPill() {
   const { lang } = useApp();
   const pathname = usePathname();
-  const [stats, setStats] = useState<VisitorStats | null>(() => cachedStats);
+  const [stats, setStats] = useState<VisitorStats | null>(() => readStoredStats());
 
   useEffect(() => {
     let active = true;
 
     const applyJson = (j: unknown) => {
       if (!active || !j || typeof j !== "object") return;
-      const obj = j as { success?: boolean; today?: unknown; total?: unknown };
+      const obj = j as { success?: boolean; today?: unknown; total?: unknown; dateKst?: unknown };
       if (!obj.success) return;
-      const today = Number(obj.today);
-      const total = Number(obj.total);
-      if (Number.isFinite(today) && Number.isFinite(total) && total > 0) {
-        const next = { today, total };
-        cachedStats = next;
-        setStats(next);
-      }
+      const rawToday = Number(obj.today);
+      const rawTotal = Number(obj.total);
+      const dateKst = typeof obj.dateKst === "string" ? obj.dateKst : undefined;
+      if (!Number.isFinite(rawToday) || !Number.isFinite(rawTotal) || rawTotal <= 0) return;
+
+      const prev = readStoredStats();
+      const sameDay = Boolean(prev && (!dateKst || !prev.dateKst || prev.dateKst === dateKst));
+      // Strict client-side monotonicity: TODAY and TOTAL can NEVER jump backwards within the same KST day
+      const next: VisitorStats = {
+        today: sameDay && prev ? Math.max(rawToday, prev.today) : rawToday,
+        total: prev ? Math.max(rawTotal, prev.total) : rawTotal,
+        dateKst: dateKst || prev?.dateKst,
+      };
+      saveStoredStats(next);
+      setStats(next);
     };
 
-    // 1. Instant Edge-cached GET so numbers appear immediately (<150ms)
-    if (!cachedStats) {
-      fetch("/api/visitors", { method: "GET" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then(applyJson)
-        .catch(() => {});
-    }
-
-    // 2. Non-blocking POST to increment & refresh with 4s safety timeout
+    // Single authoritative POST (no competing stale GET!) to increment & receive fresh monotonic DB counts
     const ac = new AbortController();
-    const timer = setTimeout(() => ac.abort(), 4000);
+    const timer = setTimeout(() => ac.abort(), 5000);
     fetch("/api/visitors", {
       method: "POST",
       headers: {
@@ -59,7 +88,15 @@ export default function VisitorCounterPill() {
     })
       .then((r) => (r.ok ? r.json() : null))
       .then(applyJson)
-      .catch(() => {})
+      .catch(() => {
+        // Fallback GET only if POST failed/aborted
+        if (!readStoredStats() && active) {
+          fetch("/api/visitors", { method: "GET" })
+            .then((r) => (r.ok ? r.json() : null))
+            .then(applyJson)
+            .catch(() => {});
+        }
+      })
       .finally(() => clearTimeout(timer));
 
     return () => {

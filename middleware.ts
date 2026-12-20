@@ -116,44 +116,40 @@ function rateLimitedHtml(retryAfter: number) {
   });
 }
 
-// Lightweight Edge batch buffer (Middle Ground A):
-// Counts unique bot IPs ONCE per KST day (never 1:1 on 100k-page crawls!) while still
-// blocking scrapers with 403 immediately so Vercel SSR bandwidth & DB remain 100% protected.
+// Lightweight Edge bot-inclusive counter:
+// Still blocks scrapers with 403/429 immediately so Vercel SSR bandwidth & DB remain 100% protected,
+// while counting ALL bot traffic (blocked scrapers, rate-limited bots, SEO & AI crawlers) into TODAY/TOTAL!
+// Per-IP 15s cooldown prevents a single runaway tight loop from blowing up while capturing every real bot visit.
 let pendingBotHits = 0;
 let pendingBotByCountry: Record<string, number> = {};
 let lastBotFlushTs = 0;
-let botDedupDateKst = "";
-const seenBotIpsToday = new Set<string>();
-
-function getKstDateKey(): string {
-  const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
-  return kst.toISOString().slice(0, 10);
-}
+const recentBotIpTs = new Map<string, number>();
 
 function recordEdgeHit(
   req: NextRequest,
   event: NextFetchEvent,
   ip: string,
   country: string,
-  kind: "blocked_bot" | "seo_bot"
+  kind: "blocked_bot" | "seo_bot" | "rate_limited_bot"
 ) {
-  const todayKst = getKstDateKey();
-  if (botDedupDateKst !== todayKst) {
-    botDedupDateKst = todayKst;
-    seenBotIpsToday.clear();
+  const now = Date.now();
+  if (recentBotIpTs.size > 15_000) {
+    for (const [k, ts] of recentBotIpTs.entries()) {
+      if (now - ts > 60_000) recentBotIpTs.delete(k);
+    }
   }
-  const ipKey = ip && ip !== "unknown" ? ip : `${country}:${kind}`;
-  if (seenBotIpsToday.has(ipKey)) return;
-  if (seenBotIpsToday.size > 25_000) return;
-  seenBotIpsToday.add(ipKey);
+  const ipKey = ip && ip !== "unknown" ? `${ip}:${kind}` : `${country}:${kind}`;
+  const prevTs = recentBotIpTs.get(ipKey) || 0;
+  // 15s per-IP cooldown: counts multi-wave bot/crawler visits generously without single-second DoS spikes
+  if (now - prevTs < 15_000) return;
+  recentBotIpTs.set(ipKey, now);
 
   const cc = country || "UNKNOWN";
   pendingBotHits += 1;
   pendingBotByCountry[cc] = (pendingBotByCountry[cc] || 0) + 1;
 
-  const now = Date.now();
-  // Flush in crisp batches (every 5 unique bot IPs or every 10 seconds) with 0ms user latency via waitUntil
-  if (pendingBotHits < 5 && now - lastBotFlushTs < 10_000) return;
+  // Flush fast (every 2 hits or every 2 seconds) so Edge isolate recycles NEVER lose bot counts
+  if (pendingBotHits < 2 && now - lastBotFlushTs < 2_000) return;
 
   const batchCount = pendingBotHits;
   const byCountry = pendingBotByCountry;
@@ -259,9 +255,10 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
       );
     }
 
-    // 2. Block cross-site third-party frontend API theft
+    // 2. Block cross-site third-party frontend API theft (still count hit!)
     const secFetchSite = req.headers.get("sec-fetch-site");
     if (isProtectedDataApi && secFetchSite === "cross-site") {
+      recordEdgeHit(req, event, ip, country, "blocked_bot");
       return NextResponse.json(
         { success: false, error: "Cross-origin API access is not allowed." },
         { status: 403, headers: { "Cache-Control": "no-store" } }
@@ -304,6 +301,7 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
       const readLimit = isHighScrapeCountry ? 20 : 60;
       const readCheck = checkRateLimit(`r:${ip}`, readLimit, 60 * 1000);
       if (!readCheck.ok) {
+        recordEdgeHit(req, event, ip, country, "rate_limited_bot");
         return NextResponse.json(
           { success: false, error: "Rate limit exceeded. Slow down requests." },
           {
@@ -352,11 +350,17 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
     if (isProtectedHtml) {
       const dbLimit = isHighScrapeCountry ? 12 : 90;
       const dbCheck = checkRateLimit(`h:${ip}`, dbLimit, 60 * 1000);
-      if (!dbCheck.ok) return rateLimitedHtml(dbCheck.retryAfter);
+      if (!dbCheck.ok) {
+        recordEdgeHit(req, event, ip, country, "rate_limited_bot");
+        return rateLimitedHtml(dbCheck.retryAfter);
+      }
     } else {
       const pageLimit = isHighScrapeCountry ? 25 : 180;
       const pageCheck = checkRateLimit(`p:${ip}`, pageLimit, 60 * 1000);
-      if (!pageCheck.ok) return rateLimitedHtml(pageCheck.retryAfter);
+      if (!pageCheck.ok) {
+        recordEdgeHit(req, event, ip, country, "rate_limited_bot");
+        return rateLimitedHtml(pageCheck.retryAfter);
+      }
     }
   }
 
