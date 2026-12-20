@@ -195,9 +195,13 @@ function RegisterFlowInner() {
           <span className="bg-[#111111] text-[#A3E635] px-2 py-0.5 text-xs font-black">
             {t.contribBadge}
           </span>
-          <h1 className="text-2xl font-black mt-1">복수합격 선택 기록하기</h1>
+          <h1 className="text-2xl font-black mt-1">
+            {lang === "ko" ? "복수합격 선택 기록하기" : "Submit Your Cross-Admit Decision"}
+          </h1>
           <p className="text-xs font-bold text-[#111111]/80 mt-0.5">
-            등록 완료 즉시 로우 데이터셋 최신순 최상단과 대학 VS 통계에 실시간 반영됩니다.
+            {lang === "ko"
+              ? "등록 완료 즉시 로우 데이터셋 최신순 최상단과 대학 VS 통계에 실시간 반영됩니다."
+              : "Your anonymous submission updates the live dataset and head-to-head VS statistics immediately."}
           </p>
         </div>
 
@@ -208,7 +212,7 @@ function RegisterFlowInner() {
               type="button"
               onClick={() => {
                 if (n > 1 && selectedSlugs.length < 2) {
-                  setErrorMsg("최소 2개 대학을 선택해 주세요.");
+                  setErrorMsg(lang === "ko" ? "최소 2개 대학을 선택해 주세요." : "Select at least 2 admitted universities.");
                   return;
                 }
                 setStep(n);
@@ -234,26 +238,38 @@ function RegisterFlowInner() {
         <section className="nb-box bg-white p-5 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-black">STEP 1. 합격한 대학과 학과를 선택해 주세요 (2~6개)</h2>
+              <h2 className="text-lg font-black">
+                {lang === "ko"
+                  ? "STEP 1. 합격한 대학과 학과를 선택해 주세요 (2~6개)"
+                  : "STEP 1. Select Your Admitted Universities & Majors (2–6)"}
+              </h2>
               <p className="text-xs font-semibold text-stone-500">
-                전 세계 120개국 {universities.length.toLocaleString() || "1,037"}개 수록 대학 중에서 검색해 담을 수 있습니다.
+                {lang === "ko"
+                  ? `전 세계 120개국 ${universities.length.toLocaleString() || "1,142"}개 수록 대학 중에서 검색해 담을 수 있습니다.`
+                  : `Search across ${universities.length.toLocaleString() || "1,142"} universities in 120 countries.`}
               </p>
             </div>
             <span className="bg-[#A3E635] border-2 border-[#111111] px-3 py-1 text-xs font-black tabular">
-              선택됨 {selectedList.length} / 6
+              {lang === "ko" ? `선택됨 ${selectedList.length} / 6` : `Selected ${selectedList.length} / 6`}
             </span>
           </div>
 
           {/* Selected Slots with Multilingual Searchable Major Autocomplete */}
           <div className="bg-[#FFFBEB] border-[2.5px] border-dashed border-[#111111] p-4 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs font-black">내 합격 대학 목록 ({selectedList.length})</div>
+              <div className="text-xs font-black">
+                {lang === "ko" ? `내 합격 대학 목록 (${selectedList.length})` : `My Admitted List (${selectedList.length})`}
+              </div>
               <span className="text-[11px] font-semibold text-stone-500">
-                학과명을 한국어·영어·일본어·중국어·줄임말(예: 컴공, 전전, CS)로 검색하거나 직접 입력할 수 있습니다.
+                {lang === "ko"
+                  ? "학과명을 한국어·영어·일본어·중국어·줄임말(예: 컴공, 전전, CS)로 검색하거나 직접 입력할 수 있습니다."
+                  : "Search or type any major in English, Korean, Japanese, or Chinese (e.g., CS, Econ, Pre-Med)."}
               </span>
             </div>
             {selectedList.length === 0 ? (
-              <p className="text-xs text-stone-500 font-semibold">아래에서 2개 이상 대학을 선택해 주세요.</p>
+              <p className="text-xs text-stone-500 font-semibold">
+                {lang === "ko" ? "아래에서 2개 이상 대학을 선택해 주세요." : "Pick 2 or more universities below."}
+              </p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {selectedList.map((u) => (

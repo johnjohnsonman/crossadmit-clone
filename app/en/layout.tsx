@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { AppProvider } from "@/components/AppContext";
 
 export const metadata: Metadata = {
   title: "CrossAdmit Global | University Cross-Admit Statistics & Study in Korea",
   description:
-    "Compare real cross-admit enrollment rates across 108+ global and Korean universities, explore the World University Map, and track Study in Korea deadlines.",
+    "Compare real cross-admit enrollment rates across 1,142 global universities, explore the World University Map, and track Study in Korea deadlines.",
 };
 
+/**
+ * Root layout (app/layout.tsx) already provides the single global AppProvider.
+ * Nesting a second AppProvider here previously disconnected Navbar's LanguageDropdown
+ * from /en/* pages, making language switching appear broken.
+ */
 export default function EnglishSectionLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <AppProvider initialLang="en">{children}</AppProvider>;
+  return <>{children}</>;
 }

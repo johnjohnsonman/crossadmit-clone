@@ -387,10 +387,23 @@ export async function GET(request: Request) {
       const isPureMedQuery = /^(?:의예|의예과|의대|의학과)$/.test(q);
       const majorFilterLower = majorFilter !== "ALL" ? majorFilter.toLowerCase() : "";
 
+      const isAdmittedCompactRole = (
+        role: "ENROLLED" | "ADMITTED" | "WAITLISTED" | "REJECTED" | null
+      ) => role === "ENROLLED" || role === "ADMITTED";
+
       const baseFiltered = candidatePool.filter((r) => {
-        for (const slug of selectedSchools) {
-          if (slug === preFilteredSchool) continue;
-          if (getCompactSchoolRole(r, slug) === null) return false;
+        if (selectedSchools.length >= 2) {
+          // Cross-Admit comparison mode (2+ schools selected):
+          // STRICTLY require the applicant to have been ADMITTED (ENROLLED or ADMITTED)
+          // to EVERY selected school — NEVER count Waitlisted or Rejected as cross-admit!
+          for (const slug of selectedSchools) {
+            if (!isAdmittedCompactRole(getCompactSchoolRole(r, slug))) return false;
+          }
+        } else {
+          for (const slug of selectedSchools) {
+            if (slug === preFilteredSchool) continue;
+            if (getCompactSchoolRole(r, slug) === null) return false;
+          }
         }
 
         // O(1) bitmask track filter!
@@ -539,15 +552,17 @@ export async function GET(request: Request) {
         let choseB = 0;
         let choseOther = 0;
         for (const r of baseFiltered) {
-          const rs = r.rs?.toLowerCase();
-          if (rs === primarySchoolSlug) choseA++;
-          else if (rs === secondSchoolSlug) choseB++;
+          const roleA = getCompactSchoolRole(r, primarySchoolSlug);
+          const roleB = getCompactSchoolRole(r, secondSchoolSlug);
+          if (!isAdmittedCompactRole(roleA) || !isAdmittedCompactRole(roleB)) continue;
+          if (roleA === "ENROLLED") choseA++;
+          else if (roleB === "ENROLLED") choseB++;
           else choseOther++;
         }
         const direct = choseA + choseB;
         const pctA = direct > 0 ? Math.round((choseA / direct) * 100) : 50;
         pairChoiceSummary = {
-          total: baseFiltered.length,
+          total: direct,
           choseA,
           choseB,
           choseOther,
@@ -557,7 +572,7 @@ export async function GET(request: Request) {
       }
 
       const finalFiltered =
-        (isSingleMode && singleRoleFilter !== "ALL") || (isPairMode && pairChoiceSide !== "ALL")
+        (isSingleMode && singleRoleFilter !== "ALL") || isPairMode
           ? baseFiltered.filter((r) => {
               if (isSingleMode && primarySchoolSlug && singleRoleFilter !== "ALL") {
                 const role = getCompactSchoolRole(r, primarySchoolSlug);
@@ -567,9 +582,13 @@ export async function GET(request: Request) {
                 if (singleRoleFilter === "REJECTED" && role !== "REJECTED") return false;
               }
               if (isPairMode && primarySchoolSlug && secondSchoolSlug) {
-                const rs = r.rs?.toLowerCase();
-                if (pairChoiceSide === "A" && !(rs === primarySchoolSlug && r.st === "등록")) return false;
-                if (pairChoiceSide === "B" && !(rs === secondSchoolSlug && r.st === "등록")) return false;
+                const roleA = getCompactSchoolRole(r, primarySchoolSlug);
+                const roleB = getCompactSchoolRole(r, secondSchoolSlug);
+                // Strictly require admitted to both schools AND enrolled in A or B
+                if (!isAdmittedCompactRole(roleA) || !isAdmittedCompactRole(roleB)) return false;
+                if (pairChoiceSide === "A") return roleA === "ENROLLED";
+                if (pairChoiceSide === "B") return roleB === "ENROLLED";
+                return roleA === "ENROLLED" || roleB === "ENROLLED";
               }
               return true;
             })

@@ -116,12 +116,12 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Controls: Pass CTA + Submit + Language + Mobile Menu */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Right Controls: Pass CTA + Submit + Theme + Language + Mobile Menu */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {verifiedUniversity && (
               <Link
                 href="/verify"
-                className="hidden md:inline-flex rounded-lg border border-[#A3E635] bg-[#A3E635] text-[#111111] px-2 py-1 text-[11px] font-black items-center gap-1"
+                className="hidden 2xl:inline-flex rounded-lg border border-[#A3E635] bg-[#A3E635] text-[#111111] px-2 py-1 text-[11px] font-black items-center gap-1"
                 title={`${verifiedUniversity.name} (@${verifiedUniversity.domain})`}
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -131,7 +131,7 @@ export default function Navbar() {
 
             <Link
               href="/premium"
-              className="hidden sm:inline-flex rounded-xl border border-[#FDE047] bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-3 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap shadow-sm transition"
+              className="hidden md:inline-flex rounded-xl border border-[#FDE047] bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-2.5 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap shadow-sm transition"
               title={lang === "ko" ? "CrossAdmit 3년 무제한 패스 ($9.90)" : "CrossAdmit 3-Year Pass ($9.90)"}
             >
               <span>⚡ {lang === "ko" ? "3년 패스" : "Pass $9.90"}</span>
@@ -139,7 +139,7 @@ export default function Navbar() {
 
             <Link
               href="/crossadmit/register"
-              className="hidden sm:inline-flex rounded-xl border border-[#A3E635] bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-3 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap shadow-sm transition"
+              className="hidden md:inline-flex rounded-xl border border-[#A3E635] bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-2.5 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap shadow-sm transition"
             >
               <FilePlus2 className="w-3.5 h-3.5" />
               <span>{t.nav.registerShort}</span>

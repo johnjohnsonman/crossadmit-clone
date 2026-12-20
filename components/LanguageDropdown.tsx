@@ -95,33 +95,33 @@ export default function LanguageDropdown() {
         <div
           role="listbox"
           aria-label={t.nav.selectLanguage}
-          className="absolute right-0 mt-2 w-64 sm:w-72 rounded-xl border-2 border-[#18181B] bg-white shadow-[4px_4px_0_#18181B] z-[80] overflow-hidden"
+          className="fixed top-[58px] right-3 sm:right-4 w-64 sm:w-72 rounded-xl border-2 border-slate-600 bg-[#17202E] shadow-2xl z-[9999] overflow-hidden"
         >
           {/* Sticky Search Input — scales cleanly to 50+ languages */}
-          <div className="p-2.5 bg-[#FAFAF9] border-b border-stone-200">
+          <div className="p-2.5 bg-[#121A27] border-b border-slate-700">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t.nav.searchLanguage}
-                className="w-full rounded-lg border border-stone-300 focus:border-[#18181B] bg-white pl-8 pr-2.5 py-1.5 text-xs font-bold text-[#111111] focus:outline-none"
+                className="w-full rounded-lg border border-slate-600 focus:border-[#FDE047] bg-[#0F1521] pl-8 pr-2.5 py-1.5 text-xs font-bold text-white placeholder:text-slate-400 focus:outline-none"
               />
             </div>
           </div>
 
           {/* Scrollable Language List */}
-          <div className="max-h-80 overflow-y-auto py-1.5">
+          <div className="max-h-80 overflow-y-auto py-1.5 bg-[#17202E]">
             {grouped.length === 0 ? (
-              <div className="px-3 py-5 text-center text-xs font-bold text-stone-500">
+              <div className="px-3 py-5 text-center text-xs font-bold text-slate-400">
                 {t.nav.noLanguageFound}
               </div>
             ) : (
               grouped.map((group) => (
                 <div key={group.title} className="pb-1 last:pb-0">
-                  <div className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-stone-400">
+                  <div className="px-3 py-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
                     {group.title}
                   </div>
                   {group.items.map((item) => {
@@ -138,21 +138,23 @@ export default function LanguageDropdown() {
                         }}
                         className={`w-full px-3 py-2 text-left flex items-center justify-between gap-2 text-xs cursor-pointer transition ${
                           active
-                            ? "bg-[#FEF08A] text-[#111111] font-black"
-                            : "bg-white text-stone-800 hover:bg-stone-100 font-bold"
+                            ? "bg-[#FDE047] text-[#111111] font-black"
+                            : "bg-transparent text-slate-100 hover:bg-[#223047] font-bold"
                         }`}
                       >
                         <span className="flex items-center gap-2 min-w-0">
                           <span className="text-base leading-none shrink-0">{item.flag}</span>
                           <span className="truncate">
-                            <span className="font-black text-[#111111]">{item.nativeName}</span>
-                            <span className="ml-1.5 text-[11px] font-semibold text-stone-500">
+                            <span className={`font-black ${active ? "text-[#111111]" : "text-white"}`}>
+                              {item.nativeName}
+                            </span>
+                            <span className={`ml-1.5 text-[11px] font-semibold ${active ? "text-[#111111]/75" : "text-slate-400"}`}>
                               {item.englishName}
                             </span>
                           </span>
                         </span>
                         <span className="flex items-center gap-1 shrink-0">
-                          <span className="text-[10px] font-mono font-bold text-stone-400 uppercase">
+                          <span className={`text-[10px] font-mono font-bold uppercase ${active ? "text-[#111111]" : "text-slate-400"}`}>
                             {item.shortCode}
                           </span>
                           {active && <Check className="w-3.5 h-3.5 text-[#111111]" />}
@@ -166,7 +168,7 @@ export default function LanguageDropdown() {
           </div>
 
           {/* Footer indicator */}
-          <div className="px-3 py-1.5 bg-[#FAFAF9] border-t border-stone-200 flex items-center justify-between text-[10px] font-bold text-stone-500">
+          <div className="px-3 py-1.5 bg-[#121A27] border-t border-slate-700 flex items-center justify-between text-[10px] font-bold text-slate-400">
             <span>{SUPPORTED_LANGUAGES.length} languages live</span>
             <span className="font-mono uppercase">{current.shortCode}</span>
           </div>

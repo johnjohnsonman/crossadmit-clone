@@ -44,6 +44,8 @@ export function AppProvider({
   useEffect(() => {
     try {
       const urlLang = new URLSearchParams(window.location.search).get("lang");
+      const isEnRoute =
+        window.location.pathname === "/en" || window.location.pathname.startsWith("/en/");
       if (isSupportedLang(urlLang)) {
         setLangState(urlLang);
         window.localStorage.setItem("crossadmit_lang", urlLang);
@@ -51,9 +53,12 @@ export function AppProvider({
         document.documentElement.lang = urlLang;
       } else {
         const saved = window.localStorage.getItem("crossadmit_lang");
-        if (isSupportedLang(saved) && initialLang === "ko") {
+        if (isSupportedLang(saved)) {
           setLangState(saved);
           document.documentElement.lang = saved;
+        } else if (isEnRoute) {
+          setLangState("en");
+          document.documentElement.lang = "en";
         }
       }
       const savedVerify = window.localStorage.getItem("crossadmit_verified_uni");

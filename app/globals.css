@@ -594,7 +594,9 @@ body.ca-dark .bg-\[\#111111\] .text-\[\#FDE047\] {
 body.ca-dark .bg-\[\#18181B\].text-white,
 body.ca-dark .bg-\[\#18181B\] .text-white,
 body.ca-dark .bg-\[\#111111\].text-white,
-body.ca-dark .bg-\[\#111111\] .text-white {
+body.ca-dark .bg-\[\#111111\] .text-white,
+body.ca-dark .bg-\[\#FDE047\] .bg-white:not(.ca-keep-white),
+body.ca-dark .bg-\[\#FDE047\] .bg-white:not(.ca-keep-white) * {
   color: #ffffff !important;
 }
 

@@ -242,11 +242,16 @@ export async function buildVsPairData(options: {
     dataSource = "none";
   }
 
-  // Dedupe & rank submissions cleanly
+  // Dedupe & rank submissions cleanly — STRICTLY show students admitted to BOTH left & right
+  // who actually chose LEFT or RIGHT (matches scoreboard n = choseLeft + choseRight 1:1!)
   const seenSeedKeys = new Set<string>();
   const matchedPairSubs = subs
     .filter((s) => {
       if (!submissionMatchesEntity(s, leftUni) || !submissionMatchesEntity(s, rightUni)) {
+        return false;
+      }
+      const side = resolveSubmissionChoiceSide(s, leftUni, rightUni);
+      if (side !== "LEFT" && side !== "RIGHT") {
         return false;
       }
       if (/^(?:ca|adm)-2027-/.test(s.id)) {

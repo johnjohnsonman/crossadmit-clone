@@ -570,6 +570,14 @@ export function submissionMatchesEntity(
     }
     return track.regex.test(rawHay);
   }
+  const slugLow = entity.slug.toLowerCase();
+  // Strictly exclude waitlisted or rejected schools from ever counting as cross-admit!
+  if (
+    s.waitlistedSlugs?.some((w) => w.toLowerCase() === slugLow) ||
+    s.rejectedSlugs?.some((r) => r.toLowerCase() === slugLow)
+  ) {
+    return false;
+  }
   return Boolean(
     (s.admittedSlugs && s.admittedSlugs.includes(entity.slug)) ||
       s.admittedUniversities.includes(entity.name.ko)
