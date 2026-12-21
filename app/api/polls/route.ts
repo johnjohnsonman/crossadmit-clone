@@ -70,12 +70,21 @@ function stripCommentSecrets(c: PollComment): Omit<PollComment, "passwordHash" |
   return pub;
 }
 
-async function loadAllPollsFromStore(): Promise<DecisionPoll[]> {
+let pollsCacheTs = 0;
+let pollsCircuitUntil = 0;
+const POLLS_CACHE_TTL_MS = 3 * 60_000;
+const POLLS_CIRCUIT_MS = 5 * 60_000;
+
+async function loadAllPollsFromStore(forceFresh = false): Promise<DecisionPoll[]> {
   const sb = getSupabaseAdmin();
   const userPolls = new Map<string, DecisionPoll>(memUserPolls);
   const voteDeltas = new Map<string, Record<string, number>>(memVoteDeltas);
 
-  if (sb) {
+  const shouldQueryDb =
+    Boolean(sb) &&
+    (forceFresh || (Date.now() - pollsCacheTs > POLLS_CACHE_TTL_MS && Date.now() >= pollsCircuitUntil));
+
+  if (sb && shouldQueryDb) {
     try {
       const [pollsRes, votesRes] = await Promise.all([
         withTimeout(
@@ -84,8 +93,8 @@ async function loadAllPollsFromStore(): Promise<DecisionPoll[]> {
             .select("id, payload, created_at")
             .eq("university_slug", POLLS_SLUG)
             .order("created_at", { ascending: false })
-            .limit(150),
-          2000,
+            .limit(80),
+          1500,
           null
         ),
         withTimeout(
@@ -93,11 +102,17 @@ async function loadAllPollsFromStore(): Promise<DecisionPoll[]> {
             .from("university_posts")
             .select("id, payload")
             .eq("university_slug", POLL_VOTES_SLUG)
-            .limit(300),
-          2000,
+            .limit(120),
+          1500,
           null
         ),
       ]);
+
+      if ((!pollsRes || pollsRes.error) && (!votesRes || votesRes.error)) {
+        pollsCircuitUntil = Date.now() + POLLS_CIRCUIT_MS;
+      } else {
+        pollsCacheTs = Date.now();
+      }
 
       if (pollsRes?.data && Array.isArray(pollsRes.data)) {
         for (const row of pollsRes.data) {

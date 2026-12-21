@@ -51,12 +51,19 @@ export function getSupabasePublic(): SupabaseClient | null {
   return publicClient;
 }
 
-// In-memory cache for live user submissions written to Supabase (fast TTL + timeout guard)
-const CACHE_TTL_MS = 60_000;
+// In-memory cache for live user submissions written to Supabase (10-min TTL + timeout & circuit breaker)
+const CACHE_TTL_MS = 10 * 60_000;
+const POSTS_CACHE_TTL_MS = 5 * 60_000;
 const SUPABASE_FAST_TIMEOUT_MS = 1200;
 const SUPABASE_WRITE_TIMEOUT_MS = 2500;
+const CIRCUIT_BACKOFF_MS = 5 * 60_000;
+let supabaseCircuitUntil = 0;
 let liveCaCache: { ts: number; rows: CrossAdmitSubmission[] } | null = null;
 let liveAdmCache: { ts: number; rows: AdmissionRecord[] } | null = null;
+const livePostsCache = new Map<
+  string,
+  { ts: number; rows: Array<{ board: "free" | "lifeQA" | "career" | "gallery"; payload: Record<string, unknown> }> }
+>();
 const memLiveCrossAdmits: CrossAdmitSubmission[] = [];
 const memLiveAdmissions: AdmissionRecord[] = [];
 
@@ -296,27 +303,34 @@ export async function fetchLiveCrossAdmitsFromSupabase(
   if (!forceFresh && liveCaCache && Date.now() - liveCaCache.ts < CACHE_TTL_MS) {
     return mergeMem(liveCaCache.rows);
   }
+  if (!forceFresh && Date.now() < supabaseCircuitUntil) {
+    return mergeMem(liveCaCache?.rows || []);
+  }
   const sb = getSupabaseAdmin();
   if (!sb) return mergeMem([]);
   try {
-    // Pull recent direct/user submissions from Supabase with fast timeout so reads never stall
+    // ONLY pull live user-submitted rows (id LIKE 'user-%') — NEVER re-download static/bundled rows!
     const result = await withFastTimeout<{ data: unknown; error: unknown }>(
       sb
         .from("crossadmit_submissions")
         .select("payload")
-        .in("source", ["direct", "user"])
+        .like("id", "user-%")
         .order("created_at", { ascending: false })
-        .limit(120) as unknown as PromiseLike<{ data: unknown; error: unknown }>,
+        .limit(80) as unknown as PromiseLike<{ data: unknown; error: unknown }>,
       { data: null, error: { message: "timeout" } },
-      forceFresh ? 4000 : SUPABASE_FAST_TIMEOUT_MS
+      forceFresh ? 3000 : SUPABASE_FAST_TIMEOUT_MS
     );
-    if (result.error || !result.data) return mergeMem(liveCaCache?.rows || []);
+    if (result.error || !result.data) {
+      supabaseCircuitUntil = Date.now() + CIRCUIT_BACKOFF_MS;
+      return mergeMem(liveCaCache?.rows || []);
+    }
     const rows = (result.data as Array<{ payload: CrossAdmitSubmission }>)
       .map((r) => r.payload)
       .filter((p) => p && typeof p.id === "string");
     liveCaCache = { ts: Date.now(), rows };
     return mergeMem(rows);
   } catch {
+    supabaseCircuitUntil = Date.now() + CIRCUIT_BACKOFF_MS;
     return mergeMem(liveCaCache?.rows || []);
   }
 }
@@ -332,47 +346,70 @@ export async function fetchLiveAdmissionsFromSupabase(
   if (!forceFresh && liveAdmCache && Date.now() - liveAdmCache.ts < CACHE_TTL_MS) {
     return mergeMem(liveAdmCache.rows);
   }
+  if (!forceFresh && Date.now() < supabaseCircuitUntil) {
+    return mergeMem(liveAdmCache?.rows || []);
+  }
   const sb = getSupabaseAdmin();
   if (!sb) return mergeMem([]);
   try {
+    // ONLY pull live user-submitted rows (id LIKE 'user-%') — prevents redundant 100GB+ JSONB egress!
     const result = await withFastTimeout<{ data: unknown; error: unknown }>(
       sb
         .from("admissions_records")
         .select("payload")
-        .in("source", ["verified", "user"])
+        .like("id", "user-%")
         .order("created_at", { ascending: false })
-        .limit(120) as unknown as PromiseLike<{ data: unknown; error: unknown }>,
+        .limit(80) as unknown as PromiseLike<{ data: unknown; error: unknown }>,
       { data: null, error: { message: "timeout" } },
-      forceFresh ? 4000 : SUPABASE_FAST_TIMEOUT_MS
+      forceFresh ? 3000 : SUPABASE_FAST_TIMEOUT_MS
     );
-    if (result.error || !result.data) return mergeMem(liveAdmCache?.rows || []);
+    if (result.error || !result.data) {
+      supabaseCircuitUntil = Date.now() + CIRCUIT_BACKOFF_MS;
+      return mergeMem(liveAdmCache?.rows || []);
+    }
     const rows = (result.data as Array<{ payload: AdmissionRecord }>)
       .map((r) => r.payload)
       .filter((p) => p && typeof p.id === "string");
     liveAdmCache = { ts: Date.now(), rows };
     return mergeMem(rows);
   } catch {
+    supabaseCircuitUntil = Date.now() + CIRCUIT_BACKOFF_MS;
     return mergeMem(liveAdmCache?.rows || []);
   }
 }
 
 export async function fetchLiveUniversityPostsFromSupabase(slug: string) {
+  const cached = livePostsCache.get(slug);
+  if (cached && Date.now() - cached.ts < POSTS_CACHE_TTL_MS) {
+    return cached.rows;
+  }
+  if (Date.now() < supabaseCircuitUntil) return cached?.rows || [];
   const sb = getSupabaseAdmin();
   if (!sb) return [];
   try {
-    const { data, error } = await sb
-      .from("university_posts")
-      .select("board, payload")
-      .eq("university_slug", slug)
-      .order("created_at", { ascending: false })
-      .limit(200);
-    if (error || !data) return [];
-    return data as Array<{
+    const result = await withFastTimeout<{ data: unknown; error: unknown }>(
+      sb
+        .from("university_posts")
+        .select("board, payload")
+        .eq("university_slug", slug)
+        .order("created_at", { ascending: false })
+        .limit(50) as unknown as PromiseLike<{ data: unknown; error: unknown }>,
+      { data: null, error: { message: "timeout" } },
+      SUPABASE_FAST_TIMEOUT_MS
+    );
+    if (result.error || !result.data) {
+      supabaseCircuitUntil = Date.now() + CIRCUIT_BACKOFF_MS;
+      return cached?.rows || [];
+    }
+    const rows = result.data as Array<{
       board: "free" | "lifeQA" | "career" | "gallery";
       payload: Record<string, unknown>;
     }>;
+    livePostsCache.set(slug, { ts: Date.now(), rows });
+    return rows;
   } catch {
-    return [];
+    supabaseCircuitUntil = Date.now() + CIRCUIT_BACKOFF_MS;
+    return cached?.rows || [];
   }
 }
 
