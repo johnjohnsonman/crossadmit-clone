@@ -8,6 +8,7 @@ import {
   isSpecialTrackKey,
   type SpecialTrackKey,
 } from "@/lib/specialTracks";
+import { getReviewQualityBoost } from "@/lib/reviewQuality";
 import {
   loadPrebuiltMeta,
   loadPrebuiltBaseDataset,
@@ -626,8 +627,16 @@ export async function GET(request: Request) {
           const dA = rsA === primarySchoolSlug || rsA === secondSchoolSlug ? 1 : 0;
           const dB = rsB === primarySchoolSlug || rsB === secondSchoolSlug ? 1 : 0;
           if (dB !== dA) return dB - dA;
-          const rA = (a.gp || a.ts ? 2 : 0) + (a.rv ? 2 : 0) + (a.at !== "-" ? 1 : 0);
-          const rB = (b.gp || b.ts ? 2 : 0) + (b.rv ? 2 : 0) + (b.at !== "-" ? 1 : 0);
+          const rA =
+            getReviewQualityBoost(a.id, a.rv, a.sl) +
+            (a.gp || a.ts ? 2 : 0) +
+            (a.rv ? 2 : 0) +
+            (a.at !== "-" ? 1 : 0);
+          const rB =
+            getReviewQualityBoost(b.id, b.rv, b.sl) +
+            (b.gp || b.ts ? 2 : 0) +
+            (b.rv ? 2 : 0) +
+            (b.at !== "-" ? 1 : 0);
           if (rB !== rA) return rB - rA;
           return b.yr - a.yr;
         });

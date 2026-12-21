@@ -8,6 +8,7 @@ import {
   type TrackGroupMeta,
 } from "./dataStore";
 import type { UniversityProfile } from "./types";
+import { getReviewQualityBoost, isQuestionNoiseReview } from "./reviewQuality";
 
 export interface VsReasonItem {
   id: string;
@@ -226,6 +227,7 @@ export function buildAllReasonsForSide(params: {
   const pushIfNew = (item: VsReasonItem) => {
     const cleanText = (item.text || "").trim();
     if (cleanText.length < 12) return;
+    if (isQuestionNoiseReview(cleanText)) return;
     const tKey = normalizeTextKey(cleanText);
     if (seenIds.has(item.id) || (tKey.length >= 16 && seenTextKeys.has(tKey))) return;
     seenIds.add(item.id);
@@ -288,6 +290,10 @@ export function buildAllReasonsForSide(params: {
       return resolveSubmissionChoiceSide(s, leftUni, rightUni) === sideKey;
     })
     .sort((a, b) => {
+      const qDiff =
+        getReviewQualityBoost(b.id, b.review || b.quote, b.subreddit) -
+        getReviewQualityBoost(a.id, a.review || a.quote, a.subreddit);
+      if (qDiff !== 0) return qDiff;
       const lenDiff = (b.review?.length || 0) - (a.review?.length || 0);
       if (lenDiff !== 0) return lenDiff;
       return (b.year || 0) - (a.year || 0);
@@ -316,7 +322,13 @@ export function buildAllReasonsForSide(params: {
       if (text.length < 25) return false;
       return matchesTargetRegistration(s);
     })
-    .sort((a, b) => (b.review?.length || 0) - (a.review?.length || 0));
+    .sort((a, b) => {
+      const qDiff =
+        getReviewQualityBoost(b.id, b.review || b.quote, b.subreddit) -
+        getReviewQualityBoost(a.id, a.review || a.quote, a.subreddit);
+      if (qDiff !== 0) return qDiff;
+      return (b.review?.length || 0) - (a.review?.length || 0);
+    });
 
   for (const s of schoolSubs) {
     pushIfNew(subToReason(s, "school"));
@@ -336,6 +348,9 @@ export function buildAllReasonsForSide(params: {
       return Boolean(u && u.slug === targetUni.slug);
     })
     .sort((a, b) => {
+      const qDiff =
+        getReviewQualityBoost(b.id, b.review) - getReviewQualityBoost(a.id, a.review);
+      if (qDiff !== 0) return qDiff;
       const coDiff = (b.alsoAdmitted?.length || 0) - (a.alsoAdmitted?.length || 0);
       if (coDiff !== 0) return coDiff;
       return (b.review?.length || 0) - (a.review?.length || 0);
@@ -455,11 +470,13 @@ export function queryPaginatedReasons(
       const sr = scopeRank(b.scope) - scopeRank(a.scope);
       if (sr !== 0) return sr;
       const scoreA =
+        getReviewQualityBoost(a.id.replace(/^(?:direct|school|adm)-/, ""), a.text) +
         (a.verified ? 2 : 0) +
         (a.specSummary ? 2 : 0) +
         (a.coAdmitted && a.coAdmitted.length > 0 ? 1 : 0) +
         Math.min(3, Math.floor(a.text.length / 120));
       const scoreB =
+        getReviewQualityBoost(b.id.replace(/^(?:direct|school|adm)-/, ""), b.text) +
         (b.verified ? 2 : 0) +
         (b.specSummary ? 2 : 0) +
         (b.coAdmitted && b.coAdmitted.length > 0 ? 1 : 0) +

@@ -12,6 +12,7 @@ import {
   matchesSpecialTrack,
   type SpecialTrackKey,
 } from "../lib/specialTracks";
+import { getReviewQualityBoost } from "../lib/reviewQuality";
 import type { WorldRegion } from "../lib/types";
 import type {
   LiveWireRecord,
@@ -385,7 +386,7 @@ function main() {
     );
     const apIb = a.gpa?.ap && a.gpa.ap.length > 0 ? a.gpa.ap.join(", ") : undefined;
     const ex = (a.specialSkills || []).filter((sk) => sk !== scholarshipSkill).slice(0, 4);
-    const review = a.review && a.review.trim().length >= 12 ? a.review.trim() : undefined;
+    const review = a.review && a.review.trim().length >= 4 ? a.review.trim() : undefined;
     const isUser = a.id.startsWith("user-adm-") || a.source === "user";
 
     rows.push({
@@ -438,6 +439,7 @@ function main() {
     sortMeta.set(r.id, {
       seed: !r.us && /^(?:ca|adm)-2027-/.test(r.id) ? 1 : 0,
       score:
+        getReviewQualityBoost(r.id, r.rv, r.sl) +
         (r.oc >= 3 ? 6 : r.oc === 2 ? 4 : 0) +
         (r.gp || r.ts ? 3 : 0) +
         (r.rv ? 3 : 0) +

@@ -16,6 +16,7 @@ import {
   type VsReasonItem,
 } from "./vsReasons";
 import { fetchLiveCrossAdmitsFromSupabase } from "./supabase";
+import { getReviewQualityBoost } from "./reviewQuality";
 import type {
   CrossAdmitSubmission,
   LocalizedText,
@@ -275,11 +276,13 @@ export async function buildVsPairData(options: {
       const directB = sideB === "LEFT" || sideB === "RIGHT" ? 20 : 0;
       const scoreA =
         directA +
-        (a.review && a.review.length >= 25 ? 4 : 0) +
+        getReviewQualityBoost(a.id, a.review || a.quote, a.subreddit) +
+        (a.review && a.review.length >= 25 ? 4 : a.review && a.review.length >= 8 ? 2 : 0) +
         (a.specs?.gpa || a.specs?.testScore ? 3 : 0);
       const scoreB =
         directB +
-        (b.review && b.review.length >= 25 ? 4 : 0) +
+        getReviewQualityBoost(b.id, b.review || b.quote, b.subreddit) +
+        (b.review && b.review.length >= 25 ? 4 : b.review && b.review.length >= 8 ? 2 : 0) +
         (b.specs?.gpa || b.specs?.testScore ? 3 : 0);
       if (scoreB !== scoreA) return scoreB - scoreA;
       return (b.year || 0) - (a.year || 0);
