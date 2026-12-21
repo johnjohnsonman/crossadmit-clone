@@ -235,6 +235,46 @@ export async function generateMetadata({
         : `${left.name.en} vs ${right.name.en} için henüz kayıt yok. Kararını anonim olarak ekle. `
     }Her iki üniversiteyi kazanan öğrencilerin gerçek tercih oranlarını, bölüm farklarını ve yorumları CrossAdmit'te karşılaştır.`;
     extraKeywords = [`${leftShortEn} mü ${rightShortEn} mü`, "YKS tercih", "üniversite karşılaştırma"];
+  } else if (["FR", "BE"].includes(lCc) && ["FR", "BE"].includes(rCc)) {
+    title = hasRealData
+      ? `${leftShortEn} vs ${rightShortEn} : ${winPct}% choisissent ${winNameEn} (Données réelles n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn} : Quelle université choisir ? (2026–2027)`;
+    description = `${
+      hasRealData
+        ? `[Données réelles 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Aucun dossier de double admission encore enregistré pour ${left.name.en} vs ${right.name.en}. Partagez votre choix anonymement. `
+    }Découvrez quelle université choisissent les étudiants admis aux deux, débouchés, bourses et avis réels sur CrossAdmit.`;
+    extraKeywords = [`${leftShortEn} ou ${rightShortEn}`, "Parcoursup", "classement universités"];
+  } else if (["DE", "AT"].includes(lCc) && ["DE", "AT"].includes(rCc)) {
+    title = hasRealData
+      ? `${leftShortEn} vs ${rightShortEn}: ${winPct}% wählen ${winNameEn} (Echte Daten n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn}: Welche Uni wählen? Vergleich 2026–2027`;
+    description = `${
+      hasRealData
+        ? `[Echte Daten 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Noch keine Doppelzulassungs-Daten für ${left.name.en} vs ${right.name.en}. Trage deine Wahl anonym ein. `
+    }Vergleiche echte Entscheidungen von Doppelzugelassenen, Fachrichtungen, Stipendien & Erfahrungsberichte auf CrossAdmit.`;
+    extraKeywords = [`${leftShortEn} oder ${rightShortEn}`, "Uni Vergleich", "Studienwahl"];
+  } else if (sameCountry === "TH") {
+    title = hasRealData
+      ? `${leftShortEn} vs ${rightShortEn}: ${winPct}% เลือก ${winNameEn} (ข้อมูลจริง n=${totalAdmitted})`
+      : `เปรียบเทียบ ${leftShortEn} vs ${rightShortEn} (2026–2027) เลือกที่ไหนดี?`;
+    description = `${
+      hasRealData
+        ? `[ข้อมูลจริง 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `ยังไม่มีข้อมูลผู้สอบติดทั้งสองสถาบันสำหรับ ${left.name.en} vs ${right.name.en} แชร์การเลือกแบบไม่ระบุตัวตนได้ใน 10 วินาที `
+    }ดูสถิติจริงว่าผู้สอบติดทั้งสองมหาวิทยาลัยเลือกเรียนที่ไหน พร้อมรีวิวคณะ ทุน และเหตุผลจริงบน CrossAdmit`;
+    extraKeywords = [`${leftShortEn} กับ ${rightShortEn}`, "TCAS", "เปรียบเทียบมหาวิทยาลัย"];
+  } else if (sameCountry === "IN") {
+    title = hasRealData
+      ? `${leftShortEn} vs ${rightShortEn}: ${winPct}% Pick ${winNameEn} (Real Dual-Admits n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn}: Which College Do Dual-Admits Choose? (2026–2027)`;
+    description = `${
+      hasRealData
+        ? `[2026–2027 Real Cross-Admit Data · n=${totalAdmitted}] ${leftShortEn} ${leftPct}% vs ${rightShortEn} ${rightPct}%. `
+        : `No verified dual-admit records yet for ${left.name.en} vs ${right.name.en}. Submit anonymously in 10 seconds. `
+    }Compare real enrollment choices between ${left.name.en} and ${right.name.en} — branch placements, JEE/NEET cutoffs, fees & honest student reviews.`;
+    extraKeywords = [`${leftShortEn} vs ${rightShortEn} placement`, "JoSAA", "IIT comparison", "college comparison India"];
   } else {
     title = hasRealData
       ? `${leftShortEn} vs ${rightShortEn}: ${winPct}% Pick ${winNameEn} (${totalAdmitted} Dual-Admits)`
@@ -427,6 +467,68 @@ export default async function VsPairPage({
                           initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
                             ? `Según los datos reales de admisión doble de CrossAdmit (n=${initialData.stats.totalAdmitted}), el ${initialData.stats.leftPct}% elige ${initialData.left.name.en} y el ${initialData.stats.rightPct}% elige ${initialData.right.name.en}.`
                             : `Aún no hay registros de admisión doble entre ${initialData.left.name.en} y ${initialData.right.name.en}.`,
+                      },
+                    },
+                  ]
+                : []),
+              ...(["FR", "BE"].includes(String(initialData.left.countryCode || "")) &&
+              ["FR", "BE"].includes(String(initialData.right.countryCode || ""))
+                ? [
+                    {
+                      "@type": "Question",
+                      name: `Entre ${initialData.left.name.en} et ${initialData.right.name.en}, quelle université choisissent les étudiants admis aux deux ?`,
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text:
+                          initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
+                            ? `Selon les données réelles CrossAdmit (n=${initialData.stats.totalAdmitted}), ${initialData.stats.leftPct}% choisissent ${initialData.left.name.en} et ${initialData.stats.rightPct}% choisissent ${initialData.right.name.en}.`
+                            : `Aucun dossier de double admission n'est encore enregistré entre ${initialData.left.name.en} et ${initialData.right.name.en}.`,
+                      },
+                    },
+                  ]
+                : []),
+              ...(["DE", "AT"].includes(String(initialData.left.countryCode || "")) &&
+              ["DE", "AT"].includes(String(initialData.right.countryCode || ""))
+                ? [
+                    {
+                      "@type": "Question",
+                      name: `Welche Universität wählen Doppelzugelassene zwischen ${initialData.left.name.en} und ${initialData.right.name.en} häufiger?`,
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text:
+                          initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
+                            ? `Laut realen CrossAdmit-Daten (n=${initialData.stats.totalAdmitted}) wählen ${initialData.stats.leftPct}% ${initialData.left.name.en} und ${initialData.stats.rightPct}% ${initialData.right.name.en}.`
+                            : `Für ${initialData.left.name.en} vs ${initialData.right.name.en} liegen noch keine Doppelzulassungs-Daten vor.`,
+                      },
+                    },
+                  ]
+                : []),
+              ...(initialData.left.countryCode === "TH" && initialData.right.countryCode === "TH"
+                ? [
+                    {
+                      "@type": "Question",
+                      name: `ระหว่าง ${initialData.left.name.en} กับ ${initialData.right.name.en} นักเรียนที่ติดทั้งสองที่เลือกเรียนที่ไหนมากกว่า?`,
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text:
+                          initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
+                            ? `จากข้อมูลจริง CrossAdmit (n=${initialData.stats.totalAdmitted}) ผู้สอบติดทั้งสองที่เลือก ${initialData.left.name.en} ${initialData.stats.leftPct}% และเลือก ${initialData.right.name.en} ${initialData.stats.rightPct}%`
+                            : `ยังไม่มีข้อมูลผู้สอบติดทั้งสองสถาบันสำหรับ ${initialData.left.name.en} vs ${initialData.right.name.en}`,
+                      },
+                    },
+                  ]
+                : []),
+              ...(initialData.left.countryCode === "ID" && initialData.right.countryCode === "ID"
+                ? [
+                    {
+                      "@type": "Question",
+                      name: `Antara ${initialData.left.name.en} dan ${initialData.right.name.en}, kampus mana yang lebih banyak dipilih mahasiswa yang diterima keduanya?`,
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text:
+                          initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
+                            ? `Berdasarkan data nyata CrossAdmit (n=${initialData.stats.totalAdmitted}), ${initialData.stats.leftPct}% memilih ${initialData.left.name.en} dan ${initialData.stats.rightPct}% memilih ${initialData.right.name.en}.`
+                            : `Belum ada data penerimaan ganda untuk ${initialData.left.name.en} vs ${initialData.right.name.en}.`,
                       },
                     },
                   ]

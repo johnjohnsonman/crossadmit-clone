@@ -14,7 +14,7 @@ import {
   Scale,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import { pickLang } from "@/lib/siteTranslations";
+import { getVsCopy, tpl, type VsCopy } from "@/lib/vsI18n";
 
 interface VsDebateReply {
   id: string;
@@ -53,14 +53,14 @@ interface Props {
   rightLogoUrl?: string;
 }
 
-function formatRelativeTime(iso: string, isKo: boolean): string {
+function formatRelativeTime(iso: string, vc: VsCopy): string {
   const ts = new Date(iso).getTime();
   if (!Number.isFinite(ts)) return "";
   const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
-  if (diffMin < 1) return isKo ? "방금 전" : "just now";
-  if (diffMin < 60) return isKo ? `${diffMin}분 전` : `${diffMin}m ago`;
+  if (diffMin < 1) return vc.justNow;
+  if (diffMin < 60) return tpl(vc.minsAgo, { n: diffMin });
   const diffHr = Math.floor(diffMin / 60);
-  if (diffHr < 24) return isKo ? `${diffHr}시간 전` : `${diffHr}h ago`;
+  if (diffHr < 24) return tpl(vc.hoursAgo, { n: diffHr });
   const d = new Date(ts);
   const mm = String(d.getMonth() + 1).padStart(2, "0");
   const dd = String(d.getDate()).padStart(2, "0");
@@ -80,7 +80,7 @@ export default function VsDebateComments({
   rightLogoUrl,
 }: Props) {
   const { lang, verifiedUniversity } = useApp();
-  const isKo = lang === "ko";
+  const vc = getVsCopy(lang);
 
   const [comments, setComments] = useState<VsDebateComment[]>([]);
   const [stanceCounts, setStanceCounts] = useState<Record<string, number>>({});
@@ -132,14 +132,7 @@ export default function VsDebateComments({
     }
   }, []);
 
-  const neutralLabel = pickLang(lang, {
-    ko: "중립",
-    en: "Neutral",
-    zh: "中立",
-    ja: "中立",
-    es: "Neutral",
-    pt: "Neutro",
-  });
+  const neutralLabel = vc.neutral;
 
   const loadComments = async () => {
     try {
@@ -226,14 +219,12 @@ export default function VsDebateComments({
     setErrorMsg("");
     if (!stanceSlug) {
       setErrorMsg(
-        isKo
-          ? `필수: ${leftName}, ${rightName}, 또는 ${neutralLabel} 중 한 곳에 먼저 한 표를 선택해 주세요.`
-          : `Please choose ${leftName}, ${rightName}, or ${neutralLabel} before posting.`
+        tpl(vc.errChooseStance, { left: leftName, right: rightName, neutral: neutralLabel })
       );
       return;
     }
     if (text.trim().length < 2) {
-      setErrorMsg(isKo ? "의견을 2자 이상 입력해 주세요." : "Please write at least 2 characters.");
+      setErrorMsg(vc.errMinChars);
       return;
     }
     setSubmitting(true);
@@ -246,7 +237,7 @@ export default function VsDebateComments({
           left: leftSlug,
           right: rightSlug,
           stanceSlug,
-          author: author.trim() || (isKo ? "익명" : "Anonymous"),
+          author: author.trim() || vc.anonymous,
           verifiedUni: verifiedUniversity?.shortName,
           text: text.trim(),
           password: password.trim() || undefined,
@@ -255,7 +246,7 @@ export default function VsDebateComments({
       });
       const j = await res.json();
       if (!res.ok || !j.success) {
-        setErrorMsg(j.error || (isKo ? "등록에 실패했습니다." : "Failed to submit comment."));
+        setErrorMsg(j.error || vc.errSubmitFail);
         return;
       }
       if (j.comment?.id && typeof window !== "undefined") {
@@ -272,7 +263,7 @@ export default function VsDebateComments({
       setText("");
       await loadComments();
     } catch {
-      setErrorMsg(isKo ? "네트워크 오류가 발생했습니다." : "Network error.");
+      setErrorMsg(vc.errNetwork);
     } finally {
       setSubmitting(false);
     }
@@ -316,7 +307,7 @@ export default function VsDebateComments({
           right: rightSlug,
           commentId,
           stanceSlug: replyStance,
-          author: replyAuthor.trim() || (isKo ? "익명" : "Anonymous"),
+          author: replyAuthor.trim() || vc.anonymous,
           verifiedUni: verifiedUniversity?.shortName,
           text: replyText.trim(),
         }),
@@ -371,7 +362,7 @@ export default function VsDebateComments({
       setDeletePw("");
       await loadComments();
     } else {
-      alert(j.error || "비밀번호가 일치하지 않습니다.");
+      alert(j.error || vc.errWrongPin);
     }
   };
 
@@ -387,23 +378,14 @@ export default function VsDebateComments({
           <div className="flex items-center gap-2">
             <MessageSquare className="w-4 h-4 text-[#FDE047]" />
             <h2 className="text-base sm:text-lg font-black">
-              {pickLang(lang, {
-                ko: `${leftShort} vs ${rightShort} 익명 토론 댓글판`,
-                en: `${leftShort} vs ${rightShort} Anonymous Debate`,
-                zh: `${leftShort} vs ${rightShort} 匿名讨论区`,
-                ja: `${leftShort} vs ${rightShort} 匿名ディスカッション`,
-                es: `Debate Anónimo: ${leftShort} vs ${rightShort}`,
-                pt: `Debate Anônimo: ${leftShort} vs ${rightShort}`,
-              })}
+              {tpl(vc.debateTitle, { left: leftShort, right: rightShort })}
             </h2>
             <span className="rounded-md bg-[#FDE047] text-[#111111] px-2 py-0.5 text-xs font-black tabular">
               {totalVotes.toLocaleString()}
             </span>
           </div>
           <p className="text-xs text-stone-300 font-medium">
-            {isKo
-              ? "로그인 없이 익명으로 한 표를 던지고 이유를 남겨보세요. 입결·취업·학풍·통학 솔직한 의견 환영!"
-              : "Pick a side (or Neutral) and share your anonymous take — admissions, campus vibe, careers, ROI."}
+            {vc.debateSubtitle}
           </p>
         </div>
 
@@ -449,7 +431,7 @@ export default function VsDebateComments({
           <div className="flex items-center gap-1.5 text-xs font-black text-[#111111]">
             <Scale className="w-3.5 h-3.5 text-amber-600" />
             <span>
-              {isKo ? "한 표 선택 (필수)" : "Cast Your Vote (Required)"}
+              {vc.castVoteRequired}
             </span>
             <span className="text-[11px] font-bold text-rose-600">*</span>
           </div>
@@ -526,7 +508,7 @@ export default function VsDebateComments({
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
             maxLength={20}
-            placeholder={isKo ? "닉네임 (비우면 익명)" : "Nickname (optional)"}
+            placeholder={vc.nicknamePlaceholder}
             className="rounded-lg border border-stone-300 focus:border-[#18181B] bg-white px-3 py-1.5 text-xs font-bold w-40 sm:w-44 focus:outline-none"
           />
           <input
@@ -534,13 +516,13 @@ export default function VsDebateComments({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             maxLength={16}
-            placeholder={isKo ? "삭제 비밀번호 (선택)" : "Delete PIN (optional)"}
+            placeholder={vc.deletePinPlaceholder}
             className="rounded-lg border border-stone-300 focus:border-[#18181B] bg-white px-3 py-1.5 text-xs font-bold w-40 sm:w-44 focus:outline-none"
           />
           {verifiedUniversity && (
             <span className="inline-flex items-center gap-1 rounded-md bg-[#A3E635] border border-[#18181B] px-2 py-1 text-[11px] font-black text-[#111111]">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{verifiedUniversity.shortName} 재학생 인증 자동 표시</span>
+              <span>{tpl(vc.verifiedStudentAuto, { name: verifiedUniversity.shortName })}</span>
             </span>
           )}
         </div>
@@ -552,11 +534,7 @@ export default function VsDebateComments({
             onChange={(e) => setText(e.target.value)}
             maxLength={500}
             rows={2}
-            placeholder={
-              isKo
-                ? `${leftShort} vs ${rightShort}, 둘 다 붙는다면 어디를 선택할지와 솔직한 이유를 남겨주세요...`
-                : `Share your honest take on ${leftShort} vs ${rightShort}...`
-            }
+            placeholder={tpl(vc.debateInputPlaceholder, { left: leftShort, right: rightShort })}
             className="flex-1 rounded-xl border-2 border-stone-300 focus:border-[#18181B] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#111111] focus:outline-none resize-none"
           />
           <button
@@ -565,7 +543,7 @@ export default function VsDebateComments({
             className="nb-btn bg-[#FDE047] hover:bg-[#FACC15] text-[#111111] px-5 py-2.5 text-xs sm:text-sm font-black inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-50"
           >
             <Send className="w-4 h-4" />
-            <span>{submitting ? "..." : isKo ? "익명 등록" : "Post"}</span>
+            <span>{submitting ? "..." : vc.postBtn}</span>
           </button>
         </div>
 
@@ -580,7 +558,7 @@ export default function VsDebateComments({
       <div className="px-4 sm:px-5 py-3 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 bg-white">
         <div className="flex flex-wrap items-center gap-1.5">
           {[
-            { key: "ALL", label: `${isKo ? "전체" : "All"} (${totalVotes})` },
+            { key: "ALL", label: `${vc.tabAll} (${totalVotes})` },
             { key: lKey, label: `${leftShort} (${leftVotes})` },
             { key: rKey, label: `${rightShort} (${rightVotes})` },
             { key: "neutral", label: `${neutralLabel} (${neutralVotes})` },
@@ -611,7 +589,7 @@ export default function VsDebateComments({
             }`}
           >
             <Flame className="w-3.5 h-3.5" />
-            <span>{isKo ? "인기순" : "Best"}</span>
+            <span>{vc.sortBest}</span>
           </button>
           <button
             type="button"
@@ -623,7 +601,7 @@ export default function VsDebateComments({
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
-            <span>{isKo ? "최신순" : "Latest"}</span>
+            <span>{vc.sortLatest}</span>
           </button>
         </div>
       </div>
@@ -632,19 +610,15 @@ export default function VsDebateComments({
       <div className="divide-y divide-stone-200">
         {loading ? (
           <div className="p-8 text-center text-xs font-bold text-stone-400">
-            {isKo ? "토론 댓글 불러오는 중..." : "Loading debate comments..."}
+            {vc.loadingComments}
           </div>
         ) : visibleComments.length === 0 ? (
           <div className="p-8 text-center space-y-1.5">
             <div className="text-sm font-black text-stone-700">
-              {isKo
-                ? `아직 댓글이 없습니다. ${leftShort} vs ${rightShort} 첫 번째 한 표를 던져보세요!`
-                : `No comments yet. Cast the first vote on ${leftShort} vs ${rightShort}!`}
+              {tpl(vc.emptyCommentsTitle, { left: leftShort, right: rightShort })}
             </div>
             <p className="text-xs font-medium text-stone-400">
-              {isKo
-                ? "위에서 대학 이름 또는 중립을 선택하고 익명으로 바로 작성할 수 있습니다."
-                : "Select a university or Neutral above to post anonymously."}
+              {vc.emptyCommentsSub}
             </p>
           </div>
         ) : (
@@ -661,7 +635,7 @@ export default function VsDebateComments({
                     </span>
                   )}
                   <span className="text-[11px] font-semibold text-stone-400">
-                    {formatRelativeTime(c.createdAt, isKo)}
+                    {formatRelativeTime(c.createdAt, vc)}
                   </span>
                 </div>
 
@@ -687,14 +661,14 @@ export default function VsDebateComments({
                     className="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-white hover:border-[#18181B] px-2 py-0.5 text-[11px] font-bold text-stone-600 cursor-pointer"
                   >
                     <CornerDownRight className="w-3 h-3" />
-                    <span>{isKo ? `답글${c.replies.length ? ` (${c.replies.length})` : ""}` : `Reply${c.replies.length ? ` (${c.replies.length})` : ""}`}</span>
+                    <span>{`${vc.replyBtn}${c.replies.length ? ` (${c.replies.length})` : ""}`}</span>
                   </button>
                   {(c.hasPassword || myCommentIds[c.id]) && (
                     <button
                       type="button"
                       onClick={() => {
                         if (myCommentIds[c.id]) {
-                          if (window.confirm(isKo ? "내 댓글을 삭제할까요?" : "Delete your comment?")) {
+                          if (window.confirm(vc.confirmDeleteMine)) {
                             void handleDelete(c.id, true);
                           }
                           return;
@@ -703,7 +677,7 @@ export default function VsDebateComments({
                         setDeletePw("");
                       }}
                       className="text-stone-400 hover:text-rose-600 p-0.5 cursor-pointer"
-                      title={myCommentIds[c.id] ? (isKo ? "내 댓글 바로 삭제" : "Delete my comment") : (isKo ? "비밀번호로 삭제" : "Delete")}
+                      title={myCommentIds[c.id] ? vc.deleteMyComment : vc.deleteWithPin}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -714,7 +688,7 @@ export default function VsDebateComments({
                     className={`p-0.5 cursor-pointer ${
                       reportedIds[c.id] ? "text-rose-500" : "text-stone-300 hover:text-rose-500"
                     }`}
-                    title={isKo ? "신고 (누적 시 자동 숨김)" : "Report"}
+                    title={vc.reportTitle}
                   >
                     <Flag className="w-3.5 h-3.5" />
                   </button>
@@ -732,7 +706,7 @@ export default function VsDebateComments({
                     type="password"
                     value={deletePw}
                     onChange={(e) => setDeletePw(e.target.value)}
-                    placeholder={isKo ? "작성 시 입력한 비밀번호" : "Delete PIN"}
+                    placeholder={vc.enterPinPlaceholder}
                     className="rounded border border-stone-300 px-2.5 py-1 text-xs font-bold w-44"
                   />
                   <button
@@ -740,7 +714,7 @@ export default function VsDebateComments({
                     onClick={() => handleDelete(c.id)}
                     className="rounded bg-rose-600 text-white px-2.5 py-1 text-xs font-black cursor-pointer"
                   >
-                    {isKo ? "삭제 확인" : "Confirm"}
+                    {vc.confirmDeleteBtn}
                   </button>
                 </div>
               )}
@@ -755,7 +729,7 @@ export default function VsDebateComments({
                           {renderStanceBadge(r.stanceSlug)}
                           <span className="text-[11px] font-black text-[#111111]">{r.author}</span>
                           <span className="text-[10px] font-semibold text-stone-400">
-                            {formatRelativeTime(r.createdAt, isKo)}
+                            {formatRelativeTime(r.createdAt, vc)}
                           </span>
                         </div>
                         <button
@@ -802,7 +776,7 @@ export default function VsDebateComments({
                       value={replyAuthor}
                       onChange={(e) => setReplyAuthor(e.target.value)}
                       maxLength={20}
-                      placeholder={isKo ? "닉네임(익명)" : "Nickname"}
+                      placeholder={vc.replyNickname}
                       className="rounded border border-stone-300 px-2 py-0.5 text-[11px] font-bold w-28"
                     />
                   </div>
@@ -812,7 +786,7 @@ export default function VsDebateComments({
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       maxLength={350}
-                      placeholder={isKo ? "답글을 남겨보세요..." : "Write a reply..."}
+                      placeholder={vc.replyPlaceholder}
                       className="flex-1 rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-[#18181B]"
                     />
                     <button
@@ -821,7 +795,7 @@ export default function VsDebateComments({
                       onClick={() => handleReplySubmit(c.id)}
                       className="rounded-lg bg-[#18181B] text-[#FDE047] px-3.5 py-1.5 text-xs font-black cursor-pointer shrink-0"
                     >
-                      {isKo ? "등록" : "Reply"}
+                      {vc.replySubmit}
                     </button>
                   </div>
                 </div>

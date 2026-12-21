@@ -2,6 +2,7 @@
 
 import { ExternalLink, Sparkles } from "lucide-react";
 import { useApp } from "./AppContext";
+import { pickLang } from "@/lib/siteTranslations";
 import {
   getPartnersForContext,
   type AffiliateContext,
@@ -41,25 +42,35 @@ export default function AffiliateToolkitStrip({
   const partners = getPartnersForContext(context, limit);
   if (partners.length === 0) return null;
 
-  const heading =
-    lang === "ko"
-      ? context === "study-in-korea"
-        ? "입학 · 출국 전 유학생 필수 툴킷"
-        : "합격 후 등록 · 유학 준비 필수 툴킷"
-      : lang === "zh"
-      ? "录取与赴韩/海外留学必备工具"
-      : lang === "ja"
-      ? "合格後・留学準備に必須の定番ツール"
-      : "Essential Student Arrival & Prep Toolkit";
+  const heading = pickLang(lang, {
+    ko: context === "study-in-korea" ? "입학 · 출국 전 유학생 필수 툴킷" : "합격 후 등록 · 유학 준비 필수 툴킷",
+    en: "Essential Student Arrival & Prep Toolkit",
+    zh: "录取与赴韩/海外留学必备工具",
+    ja: "合格後・留学準備に必須の定番ツール",
+    es: "Kit Esencial de Preparación y Llegada",
+    pt: "Kit Essencial para Estudantes Aprovados",
+    fr: "Kit Essentiel Préparation & Arrivée",
+    de: "Wichtiges Starter-Kit für Studierende",
+    vi: "Bộ Công Cụ Thiết Yếu Cho Tân Sinh Viên",
+    id: "Perlengkapan Penting Mahasiswa Baru",
+    th: "เครื่องมือจำเป็นสำหรับนักศึกษาใหม่",
+    hi: "छात्रों के लिए आवश्यक तैयारी टूलकिट",
+  });
 
-  const disclosure =
-    lang === "ko"
-      ? "파트너 제휴 링크 포함 · 이용자에게 추가 비용 없음"
-      : lang === "zh"
-      ? "含合作伙伴推荐链接 · 不增加任何额外费用"
-      : lang === "ja"
-      ? "提携パートナーリンクを含みます（追加費用なし）"
-      : "Partner links · No extra cost to students";
+  const disclosure = pickLang(lang, {
+    ko: "파트너 제휴 링크 포함 · 이용자에게 추가 비용 없음",
+    en: "Partner links · No extra cost to students",
+    zh: "含合作伙伴推荐链接 · 不增加任何额外费用",
+    ja: "提携パートナーリンクを含みます（追加費用なし）",
+    es: "Enlaces de socios · Sin costo extra",
+    pt: "Links de parceiros · Sem custo extra",
+    fr: "Liens partenaires · Sans frais supplémentaires",
+    de: "Partnerlinks · Keine Mehrkosten",
+    vi: "Liên kết đối tác · Không mất thêm phí",
+    id: "Tautan mitra · Tanpa biaya tambahan",
+    th: "ลิงก์พาร์ทเนอร์ · ไม่มีค่าใช้จ่ายเพิ่ม",
+    hi: "पार्टनर लिंक · छात्रों के लिए कोई अतिरिक्त शुल्क नहीं",
+  });
 
   const pick = (p: AffiliatePartner) => {
     if (lang === "ko") {

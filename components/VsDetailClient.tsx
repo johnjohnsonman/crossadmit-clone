@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { pickText, formatUniversityName } from "@/lib/i18n";
+import { getVsCopy, tpl } from "@/lib/vsI18n";
 import { trackGaEvent } from "@/lib/analytics";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
@@ -271,12 +272,19 @@ export default function VsDetailClient({
           data.stats.dataSource !== "none" &&
           data.stats.dataSource !== "estimated";
         payloadText = hasData
-          ? lang === "ko"
-            ? `[CrossAdmit 동시합격 n=${data.stats.totalAdmitted.toLocaleString()}] ${lName} ${lPct}% vs ${rName} ${rPct}% — ${shareUrl}`
-            : `[CrossAdmit n=${data.stats.totalAdmitted.toLocaleString()}] ${lName} ${lPct}% vs ${rName} ${rPct}% — ${shareUrl}`
-          : lang === "ko"
-            ? `[CrossAdmit 데이터 없음] ${lName} vs ${rName} — 첫 동시합격 기록 남기기: ${shareUrl}`
-            : `[CrossAdmit No Data Yet] ${lName} vs ${rName} — Submit the first record: ${shareUrl}`;
+          ? tpl(vc.shareHasData, {
+              n: data.stats.totalAdmitted.toLocaleString(),
+              left: lName,
+              lp: lPct,
+              right: rName,
+              rp: rPct,
+              url: shareUrl,
+            })
+          : tpl(vc.shareNoData, {
+              left: lName,
+              right: rName,
+              url: shareUrl,
+            });
       }
       await navigator.clipboard.writeText(payloadText);
       trackGaEvent("vs_share_click", {
@@ -306,14 +314,13 @@ export default function VsDetailClient({
   const animRightPct = useAnimatedPct(data?.stats.rightPct ?? 0, detailAnimKey, detailAnimActive);
 
   const isKo = lang === "ko";
+  const vc = getVsCopy(lang);
 
   if (loading && !data) {
     return (
       <main className="max-w-6xl mx-auto px-4 py-12">
         <div className="nb-box bg-white p-10 text-center text-sm font-black">
-          {isKo
-            ? "두 대학의 비교 통계와 일반 정보를 불러오는 중입니다..."
-            : "Loading head-to-head stats and university comparison..."}
+          {vc.loading}
         </div>
       </main>
     );
@@ -324,10 +331,10 @@ export default function VsDetailClient({
       <main className="max-w-6xl mx-auto px-4 py-12">
         <div className="nb-box bg-white p-10 text-center space-y-4">
           <h1 className="text-xl font-black">
-            {isKo ? "해당 대학 조합을 찾을 수 없습니다." : "University matchup not found."}
+            {vc.notFound}
           </h1>
           <Link href="/" className="nb-btn inline-block bg-[#FDE047] px-4 py-2 text-xs font-black">
-            {isKo ? "← 메인 비교기로 돌아가기" : "← Back to Home"}
+            {vc.backHome}
           </Link>
         </div>
       </main>
@@ -341,51 +348,48 @@ export default function VsDetailClient({
   const totalPairCount = data.totalPairSubmissionsCount ?? pairSubmissions.length;
   const hasRealData =
     stats.totalAdmitted > 0 && stats.dataSource !== "none" && stats.dataSource !== "estimated";
-  const noDataLabel =
-    lang === "ko" ? "데이터 없음" : lang === "zh" ? "暂无数据" : lang === "ja" ? "データなし" : "No data";
+  const noDataLabel = vc.noDataLabel;
   const leftWins = hasRealData && stats.leftPct >= stats.rightPct;
 
   const formatOfficialRate = (u: UniversityProfile) => {
     const s = u.officialStats;
     if (s?.competitionRate != null) {
-      if (isKo) {
-        const fill = s.fillRate != null ? ` · 충원율 ${s.fillRate}%` : "";
-        const yr = s.year ? ` (대학알리미 ${s.year})` : "";
-        return `경쟁률 ${s.competitionRate}:1${fill}${yr}`;
-      }
-      const fill = s.fillRate != null ? ` · Fill ${s.fillRate}%` : "";
-      const yr = s.year ? ` (${s.year})` : "";
-      return `Competition ${s.competitionRate}:1${fill}${yr}`;
+      const fill = s.fillRate != null ? tpl(vc.fillRateSuffix, { fill: s.fillRate }) : "";
+      const yr = s.year ? (isKo ? ` (대학알리미 ${s.year})` : ` (${s.year})`) : "";
+      return `${tpl(vc.competitionRate, { rate: s.competitionRate })}${fill}${yr}`;
     }
     if (s?.acceptanceRate != null) {
-      const yld = s.officialYieldRate != null ? ` · Yield ${s.officialYieldRate}%` : "";
+      const yld = s.officialYieldRate != null ? tpl(vc.yieldSuffix, { yld: s.officialYieldRate }) : "";
       const yr = s.year ? ` (IPEDS ${s.year})` : "";
-      return isKo ? `합격률 ${s.acceptanceRate}%${yld}${yr}` : `Acceptance ${s.acceptanceRate}%${yld}${yr}`;
+      return `${tpl(vc.acceptanceRate, { rate: s.acceptanceRate })}${yld}${yr}`;
     }
-    return isKo ? "대학 입학처 공시 기준" : "Official Admissions Report";
+    return vc.officialReport;
   };
 
   const formatApplicantCounts = (u: UniversityProfile) => {
     const s = u.officialStats;
     if (s?.applied && s?.enrolled) {
       if (s.admitted) {
-        return isKo
-          ? `${s.applied.toLocaleString()}명 지원 · ${s.admitted.toLocaleString()}명 합격 · ${s.enrolled.toLocaleString()}명 등록`
-          : `${s.applied.toLocaleString()} applied · ${s.admitted.toLocaleString()} admitted · ${s.enrolled.toLocaleString()} enrolled`;
+        return tpl(vc.appliedAdmittedEnrolled, {
+          a: s.applied.toLocaleString(),
+          ad: s.admitted.toLocaleString(),
+          e: s.enrolled.toLocaleString(),
+        });
       }
-      return isKo
-        ? `${s.applied.toLocaleString()}명 지원 · ${s.enrolled.toLocaleString()}명 입학`
-        : `${s.applied.toLocaleString()} applied · ${s.enrolled.toLocaleString()} enrolled`;
+      return tpl(vc.appliedEnrolled, {
+        a: s.applied.toLocaleString(),
+        e: s.enrolled.toLocaleString(),
+      });
     }
-    return isKo ? "대학 입학처 공시 기준" : "Official Admissions Report";
+    return vc.officialReport;
   };
 
   const formatAdmissionMix = (u: UniversityProfile) => {
     const s = u.officialStats;
     if (s?.susiRatio != null || s?.jeongsiRatio != null) {
       const main = [
-        s.susiRatio != null ? (isKo ? `수시 ${s.susiRatio}%` : `Early (Susi) ${s.susiRatio}%`) : null,
-        s.jeongsiRatio != null ? (isKo ? `정시 ${s.jeongsiRatio}%` : `Regular (Jeongsi) ${s.jeongsiRatio}%`) : null,
+        s.susiRatio != null ? tpl(vc.earlySusi, { pct: s.susiRatio }) : null,
+        s.jeongsiRatio != null ? tpl(vc.regularJeongsi, { pct: s.jeongsiRatio }) : null,
       ]
         .filter(Boolean)
         .join(" · ");
@@ -398,36 +402,29 @@ export default function VsDetailClient({
         : [];
       return subParts.length > 0 ? `${main} (${subParts.join(" · ")})` : main;
     }
-    return u.region === "KR"
-      ? isKo
-        ? "대학 입학처 모집요강 기준"
-        : "Per University Admissions Policy"
-      : isKo
-      ? "해외 입학사정관제 (Holistic / Early·Regular)"
-      : "Holistic Review (Early / Regular)";
+    return u.region === "KR" ? vc.perUniPolicy : vc.holisticReview;
   };
 
   const formatUniType = (raw: string) => {
-    if (isKo) return raw;
-    if (raw === "국립") return "National / Public";
-    if (raw === "사립") return "Private";
-    if (raw === "해외") return "International";
+    if (raw === "국립") return vc.typeNational;
+    if (raw === "사립") return vc.typePrivate;
+    if (raw === "해외") return vc.typeInternational;
     return raw;
   };
 
   const specRows: Array<{ label: string; leftVal: string; rightVal: string }> = [
     {
-      label: isKo ? "국가 / 도시" : "Country / City",
+      label: vc.rowCountryCity,
       leftVal: `${left.city}, ${left.country}`,
       rightVal: `${right.city}, ${right.country}`,
     },
     {
-      label: isKo ? "설립 구분" : "Institution Type",
+      label: vc.rowInstType,
       leftVal: formatUniType(left.type),
       rightVal: formatUniType(right.type),
     },
     {
-      label: isKo ? "동시합격 평균 선택률 (Yield)" : "Cross-Admit Preference / Yield",
+      label: vc.rowYield,
       leftVal: left.officialStats?.officialYieldRate
         ? `${left.officialStats.officialYieldRate}% (IPEDS ${left.officialStats.year})`
         : `${left.yieldRate}%`,
@@ -436,19 +433,19 @@ export default function VsDetailClient({
         : `${right.yieldRate}%`,
     },
     {
-      label: isKo ? "공식 경쟁률 / 합격률" : "Acceptance / Competition Rate",
+      label: vc.rowRate,
       leftVal: formatOfficialRate(left),
       rightVal: formatOfficialRate(right),
     },
     {
-      label: isKo ? "공식 지원 · 입학(등록) 인원" : "Applicants & Enrollment",
+      label: vc.rowApplicants,
       leftVal: formatApplicantCounts(left),
       rightVal: formatApplicantCounts(right),
     },
     ...(left.officialStats?.susiRatio != null || right.officialStats?.susiRatio != null
       ? [
           {
-            label: isKo ? "수시 · 정시 / 전형별 선발 비율" : "Admissions Cycle Mix",
+            label: vc.rowCycleMix,
             leftVal: formatAdmissionMix(left),
             rightVal: formatAdmissionMix(right),
           },
@@ -457,72 +454,52 @@ export default function VsDetailClient({
     ...(left.officialStats?.totalStudents || right.officialStats?.totalStudents
       ? [
           {
-            label: isKo ? "재학생 규모 (공시)" : "Total Enrollment",
+            label: vc.rowTotalEnrollment,
             leftVal: left.officialStats?.totalStudents
-              ? isKo
-                ? `${left.officialStats.totalStudents.toLocaleString()}명`
-                : left.officialStats.totalStudents.toLocaleString()
+              ? tpl(vc.peopleUnit, { n: left.officialStats.totalStudents.toLocaleString() })
               : "-",
             rightVal: right.officialStats?.totalStudents
-              ? isKo
-                ? `${right.officialStats.totalStudents.toLocaleString()}명`
-                : right.officialStats.totalStudents.toLocaleString()
+              ? tpl(vc.peopleUnit, { n: right.officialStats.totalStudents.toLocaleString() })
               : "-",
           },
         ]
       : []),
     {
-      label: isKo ? "의과대학 (Medical)" : "Medical School",
-      leftVal: left.hasMedical ? (isKo ? "보유 (Medical School)" : "Yes (Medical School)") : isKo ? "미보유" : "No",
-      rightVal: right.hasMedical ? (isKo ? "보유 (Medical School)" : "Yes (Medical School)") : isKo ? "미보유" : "No",
+      label: vc.rowMedical,
+      leftVal: left.hasMedical ? vc.medicalYes : vc.medicalNo,
+      rightVal: right.hasMedical ? vc.medicalYes : vc.medicalNo,
     },
     {
-      label: isKo ? "영어트랙 / Study in Korea" : "English Track / International",
+      label: vc.rowEnglishTrack,
       leftVal: left.studyInKorea
-        ? isKo
-          ? `${left.studyInKorea.englishTrack ? "영어트랙 운영" : "한국어 위주"} · ${
-              left.studyInKorea.gksAvailable ? "GKS 가능" : "일반"
-            }`
-          : `${left.studyInKorea.englishTrack ? "English Track Available" : "Korean Track"} · ${
-              left.studyInKorea.gksAvailable ? "GKS Eligible" : "Standard"
-            }`
-        : isKo
-        ? "해외 정규 영어/현지 커리큘럼"
-        : "Standard Degree Curriculum",
+        ? `${left.studyInKorea.englishTrack ? vc.englishTrackYes : vc.koreanTrack} · ${
+            left.studyInKorea.gksAvailable ? vc.gksEligible : vc.standardTrack
+          }`
+        : vc.standardCurriculum,
       rightVal: right.studyInKorea
-        ? isKo
-          ? `${right.studyInKorea.englishTrack ? "영어트랙 운영" : "한국어 위주"} · ${
-              right.studyInKorea.gksAvailable ? "GKS 가능" : "일반"
-            }`
-          : `${right.studyInKorea.englishTrack ? "English Track Available" : "Korean Track"} · ${
-              right.studyInKorea.gksAvailable ? "GKS Eligible" : "Standard"
-            }`
-        : isKo
-        ? "해외 정규 영어/현지 커리큘럼"
-        : "Standard Degree Curriculum",
+        ? `${right.studyInKorea.englishTrack ? vc.englishTrackYes : vc.koreanTrack} · ${
+            right.studyInKorea.gksAvailable ? vc.gksEligible : vc.standardTrack
+          }`
+        : vc.standardCurriculum,
     },
     {
-      label: isKo ? "어학 요건 / 참고 등록금" : "Language Req. / Tuition",
+      label: vc.rowLangTuition,
       leftVal: left.studyInKorea
         ? `${left.studyInKorea.topikRequirement} / ${left.studyInKorea.tuitionSummary}`
-        : isKo
-        ? "공식 입학처 요강 기준"
-        : "See Official Admissions Office",
+        : vc.seeAdmissionsOffice,
       rightVal: right.studyInKorea
         ? `${right.studyInKorea.topikRequirement} / ${right.studyInKorea.tuitionSummary}`
-        : isKo
-        ? "공식 입학처 요강 기준"
-        : "See Official Admissions Office",
+        : vc.seeAdmissionsOffice,
     },
     {
-      label: isKo ? "최근 공식 공지 마감" : "Latest Admissions Notice",
-      leftVal: left.notices[0]?.dday || (isKo ? "상시" : "Rolling"),
-      rightVal: right.notices[0]?.dday || (isKo ? "상시" : "Rolling"),
+      label: vc.rowLatestNotice,
+      leftVal: left.notices[0]?.dday || vc.rolling,
+      rightVal: right.notices[0]?.dday || vc.rolling,
     },
     {
-      label: isKo ? "라운지 커뮤니티 멤버" : "Lounge Community Members",
-      leftVal: isKo ? `${left.members.toLocaleString()}명` : left.members.toLocaleString(),
-      rightVal: isKo ? `${right.members.toLocaleString()}명` : right.members.toLocaleString(),
+      label: vc.rowLoungeMembers,
+      leftVal: tpl(vc.peopleUnit, { n: left.members.toLocaleString() }),
+      rightVal: tpl(vc.peopleUnit, { n: right.members.toLocaleString() }),
     },
   ];
 
@@ -545,13 +522,7 @@ export default function VsDetailClient({
           >
             {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
             <span>
-              {copiedLink
-                ? isKo
-                  ? "통계+링크 복사됨"
-                  : "Stat & link copied"
-                : isKo
-                  ? "통계·링크 복사"
-                  : "Copy stat & link"}
+              {copiedLink ? vc.copiedStatLink : vc.copyStatLink}
             </span>
           </button>
           <Link
@@ -559,14 +530,14 @@ export default function VsDetailClient({
             className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
           >
             <Building2 className="w-3.5 h-3.5" />
-            <span>{isKo ? `${left.shortName} 라운지` : `${left.shortName} Lounge`}</span>
+            <span>{tpl(vc.loungeSuffix, { name: left.shortName })}</span>
           </Link>
           <Link
             href={`/univ/${right.slug}`}
             className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
           >
             <Building2 className="w-3.5 h-3.5" />
-            <span>{isKo ? `${right.shortName} 라운지` : `${right.shortName} Lounge`}</span>
+            <span>{tpl(vc.loungeSuffix, { name: right.shortName })}</span>
           </Link>
         </div>
       </div>
@@ -575,16 +546,12 @@ export default function VsDetailClient({
       <section className="nb-box bg-white p-6 sm:p-10 space-y-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="bg-[#FDE047] border border-[#18181B] rounded-md px-2.5 py-0.5 text-xs font-black">
-            HEAD-TO-HEAD COMPARISON
+            {vc.heroBadge}
           </span>
           <span className="bg-stone-100 border border-stone-200 rounded-lg px-3 py-1 text-xs sm:text-sm font-bold text-stone-600 tabular">
             {!hasRealData
-              ? isKo
-                ? "데이터 없음 (n=0) · 첫 실측 기록 참여 가능"
-                : "No data yet (n=0)"
-              : isKo
-              ? `실측 표본 n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`
-              : `Verified Sample n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`}
+              ? vc.noDataSample
+              : tpl(vc.verifiedSample, { n: stats.totalAdmitted.toLocaleString(), ci: stats.ciMargin })}
           </span>
         </div>
 
@@ -620,15 +587,9 @@ export default function VsDetailClient({
               <div className="text-xs font-bold text-stone-500 mt-1.5">
                 {hasRealData
                   ? stats.choseLeft > 0
-                    ? isKo
-                      ? `${stats.choseLeft}명 선택`
-                      : `${stats.choseLeft} chose`
-                    : isKo
-                    ? "선택 비율"
-                    : "Preference Share"
-                  : isKo
-                  ? "실측 기록 없음"
-                  : "0 records"}
+                    ? tpl(vc.choseCount, { n: stats.choseLeft })
+                    : vc.preferenceShare
+                  : vc.zeroRecords}
               </div>
             </div>
             {allUnis.length > 0 && (
@@ -638,7 +599,7 @@ export default function VsDetailClient({
                   selectedSlug={left.slug}
                   excludeSlug={right.slug}
                   onSelect={(u) => navigatePair(u.slug, right.slug)}
-                  placeholder={isKo ? "대학 A 변경..." : "Switch University A..."}
+                  placeholder={vc.switchUniA}
                 />
               </div>
             )}
@@ -653,7 +614,7 @@ export default function VsDetailClient({
               type="button"
               onClick={() => navigatePair(right.slug, left.slug)}
               className="border border-stone-300 hover:border-[#18181B] bg-white rounded-lg px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
-              title={isKo ? "좌우 바꾸기" : "Swap sides"}
+              title={vc.swapSides}
             >
               <ArrowLeftRight className="w-3.5 h-3.5" />
             </button>
@@ -685,15 +646,9 @@ export default function VsDetailClient({
               <div className="text-xs font-bold text-stone-500 mt-1.5">
                 {hasRealData
                   ? stats.choseRight > 0
-                    ? isKo
-                      ? `${stats.choseRight}명 선택`
-                      : `${stats.choseRight} chose`
-                    : isKo
-                    ? "선택 비율"
-                    : "Preference Share"
-                  : isKo
-                  ? "실측 기록 없음"
-                  : "0 records"}
+                    ? tpl(vc.choseCount, { n: stats.choseRight })
+                    : vc.preferenceShare
+                  : vc.zeroRecords}
               </div>
             </div>
             {allUnis.length > 0 && (
@@ -703,7 +658,7 @@ export default function VsDetailClient({
                   selectedSlug={right.slug}
                   excludeSlug={left.slug}
                   onSelect={(u) => navigatePair(left.slug, u.slug)}
-                  placeholder={isKo ? "대학 B 변경..." : "Switch University B..."}
+                  placeholder={vc.switchUniB}
                 />
               </div>
             )}
@@ -724,38 +679,18 @@ export default function VsDetailClient({
         ) : (
           <div className="h-11 rounded-xl border-2 border-[#18181B] bg-stone-100 flex text-sm font-black tabular overflow-hidden">
             <div className="w-full flex items-center justify-center text-xs sm:text-sm font-bold text-stone-500 px-3 text-center">
-              {lang === "ko"
-                ? "데이터 없음 · 첫 실측 기록을 남겨주세요"
-                : lang === "zh"
-                  ? "暂无数据 · 尚无实测同时录取记录"
-                  : lang === "ja"
-                    ? "データなし · まだ実測データがありません"
-                    : "No data yet · Add the first record"}
+              {vc.noDataBar}
             </div>
           </div>
         )}
 
         <div className="bg-[#18181B] text-white rounded-xl px-5 py-3.5 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-3">
           <span>
-            {!hasRealData || stats.totalAdmitted < 15
-              ? lang === "ko"
-                ? !hasRealData
-                  ? `데이터 없음 — 두 대학 모두 합격했다면 로그인 없이 10초 익명 기록으로 첫 실측 데이터를 열어주세요.`
-                  : `현재 실측 표본 n=${stats.totalAdmitted.toLocaleString()}건 — 두 대학 모두 합격했다면 10초 익명 기록으로 정확도를 높여주세요.`
-                : lang === "zh"
-                  ? `当前实测样本 ${!hasRealData ? "暂无数据" : `n=${stats.totalAdmitted}`} — 同时录取这两所？免登录10秒匿名提交让统计更精准。`
-                  : lang === "ja"
-                    ? `現在の実測データ ${!hasRealData ? "データなし" : `n=${stats.totalAdmitted}件`} — 両方に合格したらログイン不要10秒で匿名記録できます。`
-                    : !hasRealData
-                      ? `No data yet — got into both ${leftDisplay} & ${rightDisplay}? Add your 10-second anonymous choice (no login).`
-                      : `Only n=${stats.totalAdmitted.toLocaleString()} cross-admits recorded — got into both? Add your 10-second anonymous choice to sharpen this split.`
-              : lang === "ko"
-                ? "두 대학에 동시 합격하셨나요? 로그인 없이 10초 익명 기록으로 최종 선택을 남기면 통계가 실시간으로 정교해집니다."
-                : lang === "zh"
-                  ? "同时拿到两所大学的录取了吗？免登录10秒匿名记录你的最终选择，实时更新偏好统计。"
-                  : lang === "ja"
-                    ? "両方の大学に合格しましたか？ログイン不要10秒の匿名記録で最終進学先を共有すると統計がリアルタイム更新されます。"
-                    : `Admitted to both ${leftDisplay} and ${rightDisplay}? Add your 10-second anonymous choice (no login) to update this live split.`}
+            {!hasRealData
+              ? tpl(vc.heroCtaEmpty, { left: leftDisplay, right: rightDisplay })
+              : stats.totalAdmitted < 15
+                ? tpl(vc.heroCtaSmall, { n: stats.totalAdmitted.toLocaleString() })
+                : tpl(vc.heroCtaNormal, { left: leftDisplay, right: rightDisplay })}
           </span>
           <Link
             href={`/go?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(
@@ -770,15 +705,7 @@ export default function VsDetailClient({
             className="bg-[#A3E635] text-[#111111] rounded-lg px-4 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shrink-0"
           >
             <FilePlus2 className="w-4 h-4" />
-            <span>
-              {lang === "ko"
-                ? "로그인 없이 10초 등록 →"
-                : lang === "zh"
-                  ? "免登录10秒提交 →"
-                  : lang === "ja"
-                    ? "ログイン不要10秒登録 →"
-                    : "Add in 10s (no login) →"}
-            </span>
+            <span>{vc.addIn10s}</span>
           </Link>
         </div>
       </section>
@@ -804,14 +731,10 @@ export default function VsDetailClient({
             <Database className="w-4 h-4 text-[#FDE047]" />
             <div>
               <h2 className="text-base sm:text-lg font-black">
-                {isKo
-                  ? `실제 선택 로우 데이터 자세히 보기 (${totalPairCount.toLocaleString()}건)`
-                  : `Actual Cross-Admit Raw Records (${totalPairCount.toLocaleString()})`}
+                {tpl(vc.rawTitle, { n: totalPairCount.toLocaleString() })}
               </h2>
               <p className="text-xs text-stone-300 font-medium">
-                {isKo
-                  ? `${leftDisplay} · ${rightDisplay} 동시합격자의 연도·전형·최종선택·스펙·후기 원본 데이터 (행 클릭 시 원문 펼침)`
-                  : `Verified ${leftDisplay} & ${rightDisplay} dual-admitted decisions, stats, and reviews (click any row to expand)`}
+                {tpl(vc.rawSubtitle, { left: leftDisplay, right: rightDisplay })}
               </p>
             </div>
           </div>
@@ -823,13 +746,13 @@ export default function VsDetailClient({
               }
               className="bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] rounded-lg px-3.5 py-1.5 text-xs font-black"
             >
-              {isKo ? "전용 페이지에서 쫙 보기 →" : "Open Full Breakdown →"}
+              {vc.openFullBreakdown}
             </Link>
             <Link
               href="/raw"
               className="bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-lg px-3 py-1.5 text-xs font-bold"
             >
-              {isKo ? "전체 100,000+ 데이터" : "All 100,000+ Records"}
+              {vc.allRecordsBtn}
             </Link>
           </div>
         </div>
@@ -851,7 +774,7 @@ export default function VsDetailClient({
                     : "bg-white text-stone-700 border-stone-300"
                 }`}
               >
-                {isKo ? `전체 (${pairSubmissions.length})` : `All (${pairSubmissions.length})`}
+                {tpl(vc.filterAll, { n: pairSubmissions.length })}
               </button>
               <button
                 type="button"
@@ -867,7 +790,7 @@ export default function VsDetailClient({
                 }`}
                 style={choiceFilter === "LEFT" ? { backgroundColor: left.color } : undefined}
               >
-                {isKo ? `${left.shortName} 선택 (${choiceCounts.left})` : `Chose ${left.shortName} (${choiceCounts.left})`}
+                {tpl(vc.filterChose, { name: left.shortName, n: choiceCounts.left })}
               </button>
               <button
                 type="button"
@@ -883,7 +806,7 @@ export default function VsDetailClient({
                 }`}
                 style={choiceFilter === "RIGHT" ? { backgroundColor: right.color } : undefined}
               >
-                {isKo ? `${right.shortName} 선택 (${choiceCounts.right})` : `Chose ${right.shortName} (${choiceCounts.right})`}
+                {tpl(vc.filterChose, { name: right.shortName, n: choiceCounts.right })}
               </button>
             </div>
 
@@ -897,7 +820,7 @@ export default function VsDetailClient({
                   }}
                   className="rounded-lg border-2 border-[#18181B] bg-[#FEFCE8] px-2.5 py-1.5 text-xs font-black text-[#111111]"
                 >
-                  <option value="ALL">{isKo ? "전체 전공" : "All Majors"}</option>
+                  <option value="ALL">{vc.allMajors}</option>
                   {availableMajors.map((m) => (
                     <option key={m.name} value={m.name}>
                       {m.name} ({m.count})
@@ -914,10 +837,10 @@ export default function VsDetailClient({
                 }}
                 className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold"
               >
-                <option value="ALL">{isKo ? "전체 연도" : "All Years"}</option>
+                <option value="ALL">{vc.allYears}</option>
                 {availableYears.map((y) => (
                   <option key={y} value={String(y)}>
-                    {isKo ? `${y}년` : y}
+                    {tpl(vc.yearUnit, { y })}
                   </option>
                 ))}
               </select>
@@ -930,7 +853,7 @@ export default function VsDetailClient({
                 }}
                 className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold"
               >
-                <option value="ALL">{isKo ? "전체 전형" : "All Cycles"}</option>
+                <option value="ALL">{vc.allCycles}</option>
                 {availableTypes.map((tp) => (
                   <option key={tp} value={tp}>
                     {tp}
@@ -950,7 +873,7 @@ export default function VsDetailClient({
                     : "bg-white text-stone-700 border-stone-300"
                 }`}
               >
-                {isKo ? "스펙 포함만" : "With Specs Only"}
+                {vc.withSpecsOnly}
               </button>
 
               <div className="relative">
@@ -962,7 +885,7 @@ export default function VsDetailClient({
                     setRawQuery(e.target.value);
                     setRawVisible(15);
                   }}
-                  placeholder={isKo ? "학과·내신·수능·후기 검색..." : "Search major, GPA, SAT, review..."}
+                  placeholder={vc.searchRawPlaceholder}
                   className="rounded-lg border border-stone-300 bg-white pl-8 pr-3 py-1.5 text-xs font-bold w-48 focus:outline-none focus:border-[#18181B]"
                 />
               </div>
@@ -973,13 +896,7 @@ export default function VsDetailClient({
         {filteredRawRows.length === 0 ? (
           <div className="p-8 text-center space-y-2">
             <div className="text-sm font-black text-stone-700">
-              {pairSubmissions.length === 0
-                ? isKo
-                  ? "아직 이 조합의 개별 실측 기록이 없습니다. 첫 번째 동시합격 선택을 기록해 보세요!"
-                  : "No verified dual-admitted records logged for this pair yet. Be the first to submit!"
-                : isKo
-                ? "선택한 필터 조건에 맞는 기록이 없습니다."
-                : "No records match your current filters."}
+              {pairSubmissions.length === 0 ? vc.emptyRawPair : vc.emptyRawFiltered}
             </div>
             {pairSubmissions.length === 0 && (
               <Link
@@ -995,7 +912,7 @@ export default function VsDetailClient({
                 className="nb-btn inline-flex items-center gap-1.5 bg-[#A3E635] px-4 py-2 text-xs font-black mt-2"
               >
                 <FilePlus2 className="w-3.5 h-3.5" />
-                <span>{isKo ? "첫 기록 남기기 →" : "Submit First Record →"}</span>
+                <span>{vc.submitFirstRecord}</span>
               </Link>
             )}
           </div>
@@ -1089,7 +1006,7 @@ export default function VsDetailClient({
                           {s.year || "—"}
                         </span>
                         <span className="bg-stone-100 border border-stone-300 rounded px-1.5 py-0.5 text-[11px] font-bold text-stone-700">
-                          {s.admissionType || (isKo ? "수시/정시" : "Regular")}
+                          {s.admissionType || vc.defaultCycle}
                         </span>
                       </div>
                       <Link
@@ -1097,7 +1014,7 @@ export default function VsDetailClient({
                         onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-[11px] font-black text-[#111111] shrink-0"
                       >
-                        <span>{isKo ? "상세 →" : "Details →"}</span>
+                        <span>{vc.detailsArrow}</span>
                       </Link>
                     </div>
 
@@ -1120,7 +1037,7 @@ export default function VsDetailClient({
                           ✓ {enrolledDisplay}
                         </div>
                         <div className="text-xs font-bold text-stone-600 break-words">
-                          {s.registeredMajor || (lang === "ko" ? "전공 미상" : "Undeclared")}
+                          {s.registeredMajor || vc.undeclared}
                         </div>
                       </div>
                     </div>
@@ -1128,7 +1045,7 @@ export default function VsDetailClient({
                     {others.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="text-[11px] font-black text-stone-400">
-                          {isKo ? "동시 합격" : "Co-Admitted"}
+                          {vc.coAdmitted}
                         </span>
                         {others.map((o, idx) => (
                           <span
@@ -1176,7 +1093,7 @@ export default function VsDetailClient({
                           onClick={(e) => e.stopPropagation()}
                           className="nb-btn bg-[#18181B] text-[#FDE047] px-3.5 py-1.5 text-xs font-black"
                         >
-                          {isKo ? "개별 상세 페이지 보기 →" : "View Full Profile →"}
+                          {vc.viewFullProfile}
                         </Link>
                       </div>
                     )}
@@ -1191,12 +1108,12 @@ export default function VsDetailClient({
                 <thead>
                   <tr className="bg-stone-100 border-b-2 border-[#18181B] text-xs font-black text-stone-700 whitespace-nowrap">
                     <th className="w-8 px-2.5 py-3 text-center">#</th>
-                    <th className="px-3 py-3 text-left">{isKo ? "연도" : "Year"}</th>
-                    <th className="px-3 py-3 text-left">{isKo ? "전형" : "Cycle"}</th>
-                    <th className="px-3 py-3 text-left">{isKo ? "최종 선택 (대학 · 전공)" : "Enrolled (School · Major)"}</th>
-                    <th className="px-3 py-3 text-left">{isKo ? "함께 합격한 대학" : "Also Admitted"}</th>
-                    <th className="px-3 py-3 text-left">{isKo ? "스펙 (내신 · 수능 · GPA · 장학)" : "Stats (GPA · Test · Aid)"}</th>
-                    <th className="px-3 py-3 text-left">{isKo ? "선택 사유 / 후기" : "Review / Decision Note"}</th>
+                    <th className="px-3 py-3 text-left">{vc.colYear}</th>
+                    <th className="px-3 py-3 text-left">{vc.colCycle}</th>
+                    <th className="px-3 py-3 text-left">{vc.colEnrolled}</th>
+                    <th className="px-3 py-3 text-left">{vc.colAlsoAdmitted}</th>
+                    <th className="px-3 py-3 text-left">{vc.colStats}</th>
+                    <th className="px-3 py-3 text-left">{vc.colReview}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-200">
@@ -1297,7 +1214,7 @@ export default function VsDetailClient({
                           </td>
                           <td className="px-3 py-3 whitespace-nowrap">
                             <span className="bg-stone-100 border border-stone-300 rounded px-2 py-0.5 text-[11px] font-bold text-stone-700">
-                              {s.admissionType || "수시/정시"}
+                              {s.admissionType || vc.defaultCycle}
                             </span>
                           </td>
                           <td className="px-3 py-3 whitespace-nowrap">
@@ -1320,7 +1237,7 @@ export default function VsDetailClient({
                                   {enrolledDisplay}
                                 </div>
                                 <div className="text-[11px] font-semibold text-stone-500">
-                                  {s.registeredMajor || (lang === "ko" ? "전공 미상" : "Undeclared")}
+                                  {s.registeredMajor || vc.undeclared}
                                 </div>
                               </div>
                             </div>
@@ -1362,23 +1279,23 @@ export default function VsDetailClient({
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                                 <div className="bg-white border border-stone-300 rounded-xl p-3 space-y-1.5">
                                   <div className="text-[10px] font-mono font-bold text-stone-500">
-                                    ADMISSION RESULT ({s.year || "—"} · {s.admissionType || (isKo ? "일반" : "Regular")})
+                                    {vc.admissionResultLabel} ({s.year || "—"} · {s.admissionType || vc.defaultCycle})
                                   </div>
                                   <div className="font-black text-sm text-[#111111]">
-                                    ✓ {isKo ? "최종 선택" : "Enrolled"}: {enrolledDisplay} ({s.registeredMajor})
+                                    ✓ {vc.enrolledLabel}: {enrolledDisplay} ({s.registeredMajor})
                                   </div>
                                   <div className="text-stone-600 font-semibold">
-                                    {isKo ? `동시 합격 (${others.length}곳)` : `Also Admitted (${others.length})`}:{" "}
+                                    {tpl(vc.alsoAdmittedCount, { n: others.length })}:{" "}
                                     {others.map((o) => (o.major ? `${o.label} (${o.major})` : o.label)).join(", ")}
                                   </div>
                                 </div>
 
                                 <div className="bg-white border border-stone-300 rounded-xl p-3 space-y-1.5">
                                   <div className="text-[10px] font-mono font-bold text-stone-500">
-                                    SPECS & BACKGROUND
+                                    {vc.specsBackgroundLabel}
                                   </div>
                                   <div className="font-mono font-bold text-stone-800">
-                                    {specParts.length > 0 ? specParts.join(" · ") : isKo ? "스펙 미기재" : "Stats not listed"}
+                                    {specParts.length > 0 ? specParts.join(" · ") : vc.statsNotListed}
                                   </div>
                                   {s.specs?.extracurriculars && s.specs.extracurriculars.length > 0 && (
                                     <div className="flex flex-wrap gap-1 pt-1">
@@ -1397,10 +1314,10 @@ export default function VsDetailClient({
 
                                 <div className="bg-white border border-stone-300 rounded-xl p-3 space-y-1.5">
                                   <div className="text-[10px] font-mono font-bold text-stone-500">
-                                    FULL REVIEW / SELECTION REASON
+                                    {vc.fullReviewLabel}
                                   </div>
                                   <p className="text-xs sm:text-sm font-medium text-stone-800 leading-relaxed">
-                                    {reviewText ? `“${reviewText}”` : isKo ? "등록된 후기가 없습니다." : "No written note provided."}
+                                    {reviewText ? `“${reviewText}”` : vc.noWrittenNote}
                                   </p>
                                 </div>
                               </div>
@@ -1411,7 +1328,7 @@ export default function VsDetailClient({
                                     href={s.detailHref || `/admissions/${encodeURIComponent(s.id)}`}
                                     className="nb-btn bg-[#18181B] text-[#FDE047] px-3 py-1.5 text-xs"
                                   >
-                                    {isKo ? "개별 상세 페이지 →" : "Full Profile →"}
+                                    {vc.fullProfileArrow}
                                   </Link>
                                 </div>
                                 <span className="font-mono text-[10px] text-stone-500">
@@ -1435,9 +1352,10 @@ export default function VsDetailClient({
                   onClick={() => setRawVisible(filteredRawRows.length)}
                   className="nb-btn bg-[#18181B] text-[#FDE047] px-5 py-2 text-xs font-black cursor-pointer"
                 >
-                  {isKo
-                    ? `전체 ${filteredRawRows.length.toLocaleString()}건 한 번에 다 펼치기 (현재 ${Math.min(rawVisible, filteredRawRows.length)}건)`
-                    : `Expand all ${filteredRawRows.length.toLocaleString()} records (showing ${Math.min(rawVisible, filteredRawRows.length)})`}
+                  {tpl(vc.expandAllBtn, {
+                    total: filteredRawRows.length.toLocaleString(),
+                    shown: Math.min(rawVisible, filteredRawRows.length),
+                  })}
                 </button>
                 <Link
                   href={
@@ -1446,7 +1364,7 @@ export default function VsDetailClient({
                   }
                   className="nb-btn bg-[#FDE047] text-[#111111] px-4 py-2 text-xs font-black"
                 >
-                  {isKo ? "로우 데이터 전용 페이지에서 크게 보기 →" : "Open Full Raw Dataset View →"}
+                  {vc.openFullRawView}
                 </Link>
               </div>
             )}
@@ -1458,12 +1376,10 @@ export default function VsDetailClient({
       <section className="nb-box bg-white overflow-hidden">
         <div className="px-5 py-4 bg-[#111111] text-[#FDE047] flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base sm:text-lg font-black">
-            {isKo ? "두 대학 일반 정보 한눈에 비교" : "University Facts Side-by-Side"}
+            {vc.factsTitle}
           </h2>
           <span className="text-xs font-bold text-stone-300">
-            {isKo
-              ? "전 세계 120개국 1,142개 대학 DB 기반 자동 비교표"
-              : "Auto-generated from CrossAdmit 1,142-University Global DB"}
+            {vc.factsBadge}
           </span>
         </div>
 
@@ -1526,7 +1442,7 @@ export default function VsDetailClient({
                   className="nb-btn bg-[#FDE047] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
                 >
                   <Building2 className="w-3.5 h-3.5" />
-                  <span>{isKo ? `${u.shortName} 라운지 바로가기 →` : `Visit ${u.shortName} Lounge →`}</span>
+                  <span>{tpl(vc.visitLounge, { name: u.shortName })}</span>
                 </Link>
                 <a
                   href={u.website}
@@ -1534,7 +1450,7 @@ export default function VsDetailClient({
                   rel="noopener noreferrer"
                   className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
                 >
-                  <span>{isKo ? "공식 사이트" : "Official Website"}</span>
+                  <span>{vc.officialWebsite}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
@@ -1566,7 +1482,7 @@ export default function VsDetailClient({
             <thead>
               <tr className="bg-[#FAFAF9] border-b-[2.5px] border-[#111111]">
                 <th className="text-left p-3.5 font-black w-1/4 border-r-2 border-[#111111]">
-                  {isKo ? "비교 항목" : "Metric"}
+                  {vc.colMetric}
                 </th>
                 <th className="text-left p-3.5 font-black w-[37.5%] border-r-2 border-[#111111]">
                   {leftDisplay}
@@ -1599,9 +1515,10 @@ export default function VsDetailClient({
               <h3 className="text-sm font-black inline-flex items-center gap-1.5">
                 <BookOpen className="w-4 h-4" />
                 <span>
-                  {isKo
-                    ? `${formatUniversityName(u.name, lang, u.countryCode)} 대표 학과 (${u.majors.length})`
-                    : `${formatUniversityName(u.name, lang, u.countryCode)} Key Majors (${u.majors.length})`}
+                  {tpl(vc.keyMajorsTitle, {
+                    name: formatUniversityName(u.name, lang, u.countryCode),
+                    n: u.majors.length,
+                  })}
                 </span>
               </h3>
               <span
@@ -1627,7 +1544,7 @@ export default function VsDetailClient({
       {subBreakdown.length > 0 && (
         <section className="nb-box bg-white p-5 space-y-3">
           <h2 className="text-base font-black">
-            {isKo ? "세부 학과 · 전형별 선택 비율" : "Breakdown by Major & Admissions Cycle"}
+            {vc.subBreakdownTitle}
           </h2>
           {subBreakdown.map((sub, i) => (
             <div key={i} className="space-y-1">
@@ -1673,13 +1590,13 @@ export default function VsDetailClient({
               <h3 className="text-sm font-black inline-flex items-center gap-1.5">
                 <Bell className="w-4 h-4" />
                 <span>
-                  {isKo
-                    ? `${formatUniversityName(u.name, lang, u.countryCode)} 최근 공지 · 뉴스`
-                    : `${formatUniversityName(u.name, lang, u.countryCode)} Recent Notices & News`}
+                  {tpl(vc.recentNoticesTitle, {
+                    name: formatUniversityName(u.name, lang, u.countryCode),
+                  })}
                 </span>
               </h3>
               <Link href={`/univ/${u.slug}`} className="text-xs font-black underline">
-                {isKo ? "전체 보기 →" : "View All →"}
+                {vc.viewAllArrow}
               </Link>
             </div>
             <div className="space-y-2.5">

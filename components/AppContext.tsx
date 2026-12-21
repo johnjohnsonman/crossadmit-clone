@@ -59,6 +59,26 @@ export function AppProvider({
         } else if (isEnRoute) {
           setLangState("en");
           document.documentElement.lang = "en";
+        } else if (typeof navigator !== "undefined") {
+          const browserLangs = [
+            ...(Array.isArray(navigator.languages) ? navigator.languages : []),
+            navigator.language,
+          ].filter(Boolean);
+          let detected: Lang | null = null;
+          for (const raw of browserLangs) {
+            const base = String(raw).toLowerCase().split("-")[0];
+            if (isSupportedLang(base)) {
+              detected = base;
+              break;
+            }
+            if (base === "ms") {
+              detected = "id";
+              break;
+            }
+          }
+          const resolved: Lang = detected || "en";
+          setLangState(resolved);
+          document.documentElement.lang = resolved;
         }
       }
       const savedVerify = window.localStorage.getItem("crossadmit_verified_uni");

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { Lang, UniversityProfile } from "@/lib/types";
 import type { VsReasonItem, ReasonDriverStat } from "@/lib/vsReasons";
+import { getVsCopy, formatDriverTagLocalized, tpl } from "@/lib/vsI18n";
 
 export interface VsReasonsMeta {
   leftTotal: number;
@@ -37,24 +38,8 @@ interface PaginatedReasonsResponse {
   drivers: ReasonDriverStat[];
 }
 
-const DRIVER_TAG_EN: Record<string, string> = {
-  "전공·커리큘럼": "Major & Curriculum",
-  "캠퍼스·위치": "Campus & Location",
-  "진로·취업": "Career & Placement",
-  "입시팁·준비": "Admissions & Fit",
-  "연구·대학원": "Research & Grad",
-  "장학금·비용": "Aid & Net Cost",
-  "네트워크·브랜드": "Alumni & Brand",
-  "학풍·생활": "Student Life & Culture",
-  "복수전공·전과": "Academic Flexibility",
-  "기숙사·통학": "Housing & Commute",
-  "의대·병원": "Pre-Med & Clinical",
-  "장학금": "Scholarships",
-};
-
 function formatDriverTag(tag: string, lang: Lang): string {
-  if (lang === "ko") return tag;
-  return DRIVER_TAG_EN[tag] || tag;
+  return formatDriverTagLocalized(tag, lang);
 }
 
 function getPageNumbers(current: number, total: number): Array<number | "..."> {
@@ -83,6 +68,7 @@ function ReasonCard({
   compact?: boolean;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const vc = getVsCopy(lang);
   const threshold = compact ? 155 : 260;
   const isLong = item.text.length > threshold;
   const coList =
@@ -102,15 +88,15 @@ function ReasonCard({
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
           {item.scope === "direct" ? (
             <span className="rounded bg-[#A3E635] border border-[#18181B] px-1.5 py-0.5 text-[10px] font-black text-[#111111]">
-              {lang !== "ko" ? "Direct Cross-Admit" : "직접 동시합격"}
+              {vc.badgeDirect}
             </span>
           ) : item.scope === "curated" ? (
             <span className="rounded bg-amber-100 border border-amber-300 px-1.5 py-0.5 text-[10px] font-black text-amber-900">
-              {lang !== "ko" ? "Key Takeaway" : "핵심 요약"}
+              {vc.badgeCurated}
             </span>
           ) : (
             <span className="rounded bg-stone-100 border border-stone-300 px-1.5 py-0.5 text-[10px] font-black text-stone-700">
-              {lang !== "ko" ? "Enrolled Review" : "합격자 후기"}
+              {vc.badgeEnrolled}
             </span>
           )}
 
@@ -143,7 +129,7 @@ function ReasonCard({
             href={item.detailHref}
             className="text-[11px] font-black text-stone-500 hover:text-[#111111] hover:underline shrink-0"
           >
-            {lang !== "ko" ? "Details →" : "상세 →"}
+            {vc.detailsArrow}
           </Link>
         )}
       </div>
@@ -159,7 +145,7 @@ function ReasonCard({
           {coList.length > 0 && (
             <span className="inline-flex flex-wrap items-center gap-1 text-stone-500 font-bold">
               <span className="text-[10px] text-stone-400">
-                {lang !== "ko" ? "Also:" : "동시합격:"}
+                {vc.alsoPrefix}
               </span>
               {coList.slice(0, 3).map((school, idx) => (
                 <span
@@ -195,13 +181,7 @@ function ReasonCard({
             className="text-[11px] font-black text-stone-600 hover:text-[#111111] inline-flex items-center gap-0.5 cursor-pointer"
           >
             <span>
-              {expanded
-                ? lang !== "ko"
-                  ? "Show less"
-                  : "접기"
-                : lang !== "ko"
-                ? "Read more"
-                : "전문 보기"}
+              {expanded ? vc.showLess : vc.readMore}
             </span>
             <ChevronDown
               className={`w-3.5 h-3.5 transition-transform ${expanded ? "rotate-180" : ""}`}
@@ -220,7 +200,7 @@ function ReasonCard({
               onClick={() => onTagClick?.(tg)}
               className="rounded-full bg-stone-100 hover:bg-[#FEF08A] px-2 py-0.5 text-[10px] font-bold text-stone-600 hover:text-[#111111] cursor-pointer transition"
             >
-              #{tg}
+              #{formatDriverTag(tg, lang)}
             </button>
           ))}
         </div>
@@ -250,6 +230,7 @@ export default function VsReasonsSection({
   verifiedOnly: boolean;
   lang: Lang;
 }) {
+  const vc = getVsCopy(lang);
   const leftTotal = reasonsMeta?.leftTotal ?? reasonsLeft.length;
   const rightTotal = reasonsMeta?.rightTotal ?? reasonsRight.length;
   const leftDirect =
@@ -383,7 +364,7 @@ export default function VsReasonsSection({
         style={{ backgroundColor: uni.color }}
       >
         <h3 className="font-black text-sm sm:text-base truncate">
-          {lang !== "ko" ? `Why ${displayName}` : `${displayName} 선택 사유 요약`}
+          {tpl(vc.whySchool, { name: displayName })}
         </h3>
         <div className="flex items-center gap-1.5 shrink-0">
           {directCount > 0 && (
@@ -392,11 +373,11 @@ export default function VsReasonsSection({
               onClick={() => openExplorer(side, { scope: "direct" })}
               className="rounded-md bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-2 py-0.5 text-[11px] font-black tabular cursor-pointer transition"
             >
-              {lang !== "ko" ? `Direct ${directCount}` : `직접 동시합격 ${directCount}건`}
+              {tpl(vc.directBadgeCount, { n: directCount })}
             </button>
           )}
           <span className="rounded-md bg-black/25 text-white px-2 py-0.5 text-[11px] font-black tabular">
-            {lang !== "ko" ? `${total} reviews` : `총 ${total}건`}
+            {tpl(vc.reviewsCount, { n: total })}
           </span>
         </div>
       </div>
@@ -408,9 +389,7 @@ export default function VsReasonsSection({
             <span className="font-black text-stone-700 inline-flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>
-                {lang !== "ko"
-                  ? "Top Mentioned Decision Drivers"
-                  : `전체 ${total.toLocaleString()}건 핵심 선택 요인 (클릭 시 필터)`}
+                {tpl(vc.topDriversLabel, { n: total.toLocaleString() })}
               </span>
             </span>
           </div>
@@ -449,9 +428,7 @@ export default function VsReasonsSection({
       <div className="p-4 space-y-3">
         <div className="flex items-center justify-between text-[11px] font-bold text-stone-500">
           <span>
-            {lang !== "ko"
-              ? `Top ${previewItems.length} Representative Reviews`
-              : `대표 후기 TOP ${previewItems.length}`}
+            {tpl(vc.topRepReviews, { n: previewItems.length })}
           </span>
           {total > previewItems.length && (
             <button
@@ -459,18 +436,14 @@ export default function VsReasonsSection({
               onClick={() => openExplorer(side)}
               className="font-black text-[#111111] hover:underline cursor-pointer"
             >
-              {lang !== "ko"
-                ? `+${total - previewItems.length} more reviews →`
-                : `+${total - previewItems.length}건 더 탐색 →`}
+              {tpl(vc.moreReviewsBtn, { n: total - previewItems.length })}
             </button>
           )}
         </div>
 
         {previewItems.length === 0 ? (
           <div className="rounded-xl border border-dashed border-stone-300 bg-[#FAFAF9] p-5 text-center text-xs font-bold text-stone-500">
-            {lang !== "ko"
-              ? "No student reviews yet. Be the first to share!"
-              : "아직 등록된 선택 사유가 없습니다. 첫 후기를 남겨보세요!"}
+            {vc.noReviewsYet}
           </div>
         ) : (
           previewItems.slice(0, 3).map((item) => (
@@ -494,9 +467,7 @@ export default function VsReasonsSection({
         >
           <Search className="w-3.5 h-3.5" />
           <span>
-            {lang !== "ko"
-              ? `Explore all ${total.toLocaleString()} reviews (Search & Pages)`
-              : `전체 ${total.toLocaleString()}건 검색 · 페이지 탐색 →`}
+            {tpl(vc.exploreAllReviews, { n: total.toLocaleString() })}
           </span>
         </button>
 
@@ -507,7 +478,7 @@ export default function VsReasonsSection({
           className="text-xs font-black text-stone-600 hover:text-[#111111] hover:underline inline-flex items-center gap-1"
         >
           <FilePlus2 className="w-3.5 h-3.5" />
-          <span>{lang !== "ko" ? "Add mine" : "사유 남기기"}</span>
+          <span>{vc.addMine}</span>
         </Link>
       </div>
     </div>
@@ -519,14 +490,10 @@ export default function VsReasonsSection({
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-[#111111]">
-              {lang !== "ko"
-                ? "Key Decision Drivers & Student Reviews"
-                : "핵심 선택 요인 요약 · 합격자 후기"}
+              {vc.reasonsSectionTitle}
             </h2>
             <p className="text-xs sm:text-sm font-semibold text-stone-500">
-              {lang !== "ko"
-                ? "Aggregated drivers at a glance + searchable, paginated explorer that scales to thousands of reviews."
-                : "전체 후기의 핵심 키워드 비율을 먼저 요약하고, 대표 3건 아래에서 검색·정렬·페이지 탐색기로 전체를 깔끔하게 볼 수 있습니다."}
+              {vc.reasonsSectionDesc}
             </p>
           </div>
           <button
@@ -536,9 +503,7 @@ export default function VsReasonsSection({
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>
-              {lang !== "ko"
-                ? `Search All ${(leftTotal + rightTotal).toLocaleString()} Reviews`
-                : `전체 ${(leftTotal + rightTotal).toLocaleString()}건 통합 검색·필터`}
+              {tpl(vc.searchAllReviewsBtn, { n: (leftTotal + rightTotal).toLocaleString() })}
             </span>
           </button>
         </div>
@@ -639,11 +604,7 @@ export default function VsReasonsSection({
                     type="text"
                     value={modalSearchInput}
                     onChange={(e) => setModalSearchInput(e.target.value)}
-                    placeholder={
-                      lang !== "ko"
-                        ? `Search ${activeModalDisplay} reviews by major, GPA, scholarship, keyword...`
-                        : `${activeModalDisplay} 후기 내 학과·장학금·스펙·키워드 검색...`
-                    }
+                    placeholder={tpl(vc.modalSearchPlaceholder, { name: activeModalDisplay })}
                     className="w-full rounded-lg border border-stone-300 bg-white pl-9 pr-8 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:border-[#18181B]"
                   />
                   {modalSearchInput && (
@@ -669,13 +630,13 @@ export default function VsReasonsSection({
                     className="rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs font-black cursor-pointer"
                   >
                     <option value="recommended">
-                      {lang !== "ko" ? "Sort: Top / Direct" : "정렬: 대표·직접 우선"}
+                      {vc.sortRecommended}
                     </option>
                     <option value="newest">
-                      {lang !== "ko" ? "Sort: Newest" : "정렬: 최신 연도순"}
+                      {vc.sortNewest}
                     </option>
                     <option value="detailed">
-                      {lang !== "ko" ? "Sort: Most Detailed" : "정렬: 상세 후기순"}
+                      {vc.sortDetailed}
                     </option>
                   </select>
 
@@ -692,9 +653,7 @@ export default function VsReasonsSection({
                           : "bg-white text-stone-700 border-stone-300 hover:border-stone-500"
                       }`}
                     >
-                      {lang !== "ko"
-                        ? `Direct Only (${modalData?.directCount})`
-                        : `직접 동시합격만 (${modalData?.directCount})`}
+                      {tpl(vc.directOnlyBtn, { n: modalData?.directCount ?? 0 })}
                     </button>
                   )}
                 </div>
@@ -715,7 +674,7 @@ export default function VsReasonsSection({
                         : "bg-white text-stone-600 border-stone-200 hover:border-stone-400"
                     }`}
                   >
-                    #전체
+                    {vc.tagAll}
                   </button>
                   {modalData.drivers.map((d) => (
                     <button
@@ -731,7 +690,7 @@ export default function VsReasonsSection({
                           : "bg-white text-stone-600 border-stone-200 hover:border-stone-400"
                       }`}
                     >
-                      #{d.tag} <span className="opacity-70">{d.pct}%</span>
+                      #{formatDriverTag(d.tag, lang)} <span className="opacity-70">{d.pct}%</span>
                     </button>
                   ))}
                 </div>
@@ -742,16 +701,12 @@ export default function VsReasonsSection({
             <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-white">
               {modalLoading ? (
                 <div className="py-12 text-center text-xs sm:text-sm font-black text-stone-500">
-                  {lang !== "ko"
-                    ? "Loading reviews..."
-                    : "선택 사유를 불러오는 중입니다..."}
+                  {vc.loadingReviews}
                 </div>
               ) : !modalData || modalData.items.length === 0 ? (
                 <div className="py-12 text-center space-y-2.5">
                   <p className="text-sm font-black text-stone-600">
-                    {lang !== "ko"
-                      ? "No matching reviews found."
-                      : "조건에 맞는 후기가 없습니다."}
+                    {vc.noMatchingReviews}
                   </p>
                   <button
                     type="button"
@@ -764,7 +719,7 @@ export default function VsReasonsSection({
                     }}
                     className="nb-btn bg-[#FDE047] text-[#111111] px-3.5 py-1.5 text-xs font-black cursor-pointer"
                   >
-                    필터 초기화
+                    {vc.resetFilters}
                   </button>
                 </div>
               ) : (
@@ -787,20 +742,16 @@ export default function VsReasonsSection({
               <div className="text-xs font-bold text-stone-600 tabular">
                 {modalData && modalData.total > 0 ? (
                   <>
-                    {lang !== "ko"
-                      ? `Showing ${(modalData.page - 1) * modalData.limit + 1}–${Math.min(
-                          modalData.page * modalData.limit,
-                          modalData.total
-                        )} of ${modalData.total.toLocaleString()}`
-                      : `총 ${modalData.total.toLocaleString()}건 중 ${
-                          (modalData.page - 1) * modalData.limit + 1
-                        }–${Math.min(
-                          modalData.page * modalData.limit,
-                          modalData.total
-                        )}건 (${modalData.page}/${modalData.totalPages}p)`}
+                    {tpl(vc.showingRange, {
+                      start: (modalData.page - 1) * modalData.limit + 1,
+                      end: Math.min(modalData.page * modalData.limit, modalData.total),
+                      total: modalData.total.toLocaleString(),
+                      page: modalData.page,
+                      totalPages: modalData.totalPages,
+                    })}
                   </>
                 ) : (
-                  "0건"
+                  vc.zeroItems
                 )}
               </div>
 
@@ -813,7 +764,7 @@ export default function VsReasonsSection({
                     className="rounded-lg border border-stone-300 bg-white disabled:opacity-40 px-2 py-1 text-xs font-black inline-flex items-center gap-0.5 cursor-pointer disabled:cursor-not-allowed hover:border-[#18181B]"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">이전</span>
+                    <span className="hidden sm:inline">{vc.prevPage}</span>
                   </button>
 
                   {pageList.map((p, idx) =>
@@ -853,7 +804,7 @@ export default function VsReasonsSection({
                     }
                     className="rounded-lg border border-stone-300 bg-white disabled:opacity-40 px-2 py-1 text-xs font-black inline-flex items-center gap-0.5 cursor-pointer disabled:cursor-not-allowed hover:border-[#18181B]"
                   >
-                    <span className="hidden sm:inline">다음</span>
+                    <span className="hidden sm:inline">{vc.nextPage}</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
