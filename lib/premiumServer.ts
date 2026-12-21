@@ -41,14 +41,19 @@ export function verifyPassToken(token: string | undefined | null): PassEntitleme
   }
 }
 
-export function attachG2gCookie(res: NextResponse, source = "contribution"): PassEntitlement {
+export function attachG2gCookie(
+  res: NextResponse,
+  source = "contribution",
+  days = 30
+): PassEntitlement {
   const now = Date.now();
+  const ttlMs = days * 24 * 60 * 60 * 1000;
   const ent: PassEntitlement = {
     unlocked: true,
     tier: "g2g",
     orderId: `g2g-${source}-${now.toString(36)}`,
     unlockedAt: new Date(now).toISOString(),
-    expiresAt: new Date(now + 24 * 60 * 60 * 1000).toISOString(),
+    expiresAt: new Date(now + ttlMs).toISOString(),
   };
   const token = signPassToken(ent);
   res.cookies.set(G2G_COOKIE_NAME, token, {
@@ -56,7 +61,7 @@ export function attachG2gCookie(res: NextResponse, source = "contribution"): Pas
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 60 * 60 * 24, // 24 hours
+    maxAge: days * 24 * 60 * 60, // 30 days default Give-to-Get unlock
   });
   return ent;
 }

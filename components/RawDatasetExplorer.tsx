@@ -727,8 +727,8 @@ export default function RawDatasetExplorer() {
     if (!passUnlocked) {
       setPaywallToast(
         lang === "ko"
-          ? "CSV · JSON 일괄 내보내기는 CrossAdmit 패스($9.90 1회 결제)에서 바로 이용할 수 있습니다."
-          : "Bulk CSV & JSON export is included with the $9.90 one-time CrossAdmit Season Pass."
+          ? "CSV · JSON 일괄 내보내기는 합격 1건 익명 등록(30일 무료) 또는 $9.90 3년 패스로 바로 이용할 수 있습니다."
+          : "Bulk CSV & JSON export unlocks instantly when you share 1 admission result (30d free) or grab the $9.90 Pass."
       );
       sentinelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
@@ -788,8 +788,8 @@ export default function RawDatasetExplorer() {
     if (!passUnlocked) {
       setPaywallToast(
         lang === "ko"
-          ? "CSV · JSON 일괄 내보내기는 CrossAdmit 패스($9.90 1회 결제)에서 바로 이용할 수 있습니다."
-          : "Bulk CSV & JSON export is included with the $9.90 one-time CrossAdmit Season Pass."
+          ? "CSV · JSON 일괄 내보내기는 합격 1건 익명 등록(30일 무료) 또는 $9.90 3년 패스로 바로 이용할 수 있습니다."
+          : "Bulk CSV & JSON export unlocks instantly when you share 1 admission result (30d free) or grab the $9.90 Pass."
       );
       sentinelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
@@ -1685,8 +1685,8 @@ export default function RawDatasetExplorer() {
                 <Lock className="w-3 h-3" />
                 <span>
                   {lang === "ko"
-                    ? `나머지 ${remainingCount.toLocaleString()}건 잠금 해제 ($9.90)`
-                    : `Unlock ${remainingCount.toLocaleString()} more ($9.90)`}
+                    ? `나머지 ${remainingCount.toLocaleString()}건 열기 (무료 입력 / $9.90)`
+                    : `Unlock ${remainingCount.toLocaleString()} more (Free w/ 1 Entry or $9.90)`}
                 </span>
               </button>
             )}
@@ -2453,7 +2453,7 @@ export default function RawDatasetExplorer() {
             {/* Auto-Infinite-Scroll Sentinel OR Value-First CrossAdmit Pass Soft Paywall */}
             <div ref={sentinelRef} className="px-4 py-6 bg-[#FAFAF9] border-t border-stone-200">
               {isPaywallGated ? (
-                <div className="max-w-2xl mx-auto rounded-2xl border-2 border-[#18181B] bg-[#FFFBEB] p-5 sm:p-6 shadow-[4px_4px_0_#18181B] text-left space-y-4">
+                <div className="max-w-3xl mx-auto rounded-2xl border-2 border-[#18181B] bg-[#FFFBEB] p-5 sm:p-6 shadow-[4px_4px_0_#18181B] text-left space-y-4">
                   {paywallToast && (
                     <div className="rounded-lg bg-[#18181B] text-[#FDE047] px-3 py-2 text-xs font-black">
                       {paywallToast}
@@ -2464,8 +2464,8 @@ export default function RawDatasetExplorer() {
                       <Lock className="w-3.5 h-3.5" />
                       <span>
                         {lang === "ko"
-                          ? `${remainingCount.toLocaleString()}건의 실측 스펙·후기 잠금 해제`
-                          : `UNLOCK ${remainingCount.toLocaleString()} MORE REAL RECORDS`}
+                          ? `나머지 ${remainingCount.toLocaleString()}건 더 보기 · 2가지 해제 방법`
+                          : `UNLOCK ${remainingCount.toLocaleString()} MORE RECORDS · 2 WAYS`}
                       </span>
                     </span>
                     <Link
@@ -2477,40 +2477,81 @@ export default function RawDatasetExplorer() {
                   </div>
 
                   <div className="space-y-1">
-                    <h3 className="text-base sm:text-lg font-black text-[#111111]">
+                    <h3 className="text-base sm:text-xl font-black text-[#111111]">
                       {lang === "ko"
                         ? `현재 조건에 맞는 ${remainingCount.toLocaleString()}건의 합격 스펙·후기가 더 있습니다`
                         : `${remainingCount.toLocaleString()} more real cross-admit profiles match your filter`}
                     </h3>
                     <p className="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed">
                       {lang === "ko"
-                        ? "구독 없는 1회 결제($9.90 / 약 ₩13,900)로 3년 동안(수시·정시·편입·대학원까지) 전 세계 83,577+건 전체 로우 DB 열람과 CSV·JSON 내보내기를 즉시 해제하세요."
-                        : "One-time payment ($9.90 — no recurring subscription) unlocks 3 full years of all 83,577+ records, future updates, and instant CSV/JSON exports."}
+                        ? "바로 결제하지 않으셔도 됩니다. 내 합격 데이터 1건만 익명으로 남기면 즉시 무료로 열리고, 입력 없이 바로 보고 싶으시면 $9.90 3년 패스로 열 수 있습니다."
+                        : "No need to pay right away — share 1 anonymous admission result to unlock everything free for 30 days, or skip input with the $9.90 3-Year Pass."}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <Link
-                      href={`/premium?from=raw&locked=${remainingCount}`}
-                      className="nb-btn bg-[#18181B] hover:bg-stone-800 text-[#FDE047] px-5 py-2.5 text-xs sm:text-sm font-black inline-flex items-center gap-1.5"
-                    >
-                      <Crown className="w-4 h-4" />
-                      <span>
-                        {lang === "ko"
-                          ? `3년 패스 ($9.90) · 전체 ${totalFiltered.toLocaleString()}건 열기 →`
-                          : `3-Year Pass ($9.90) · Unlock All ${totalFiltered.toLocaleString()} →`}
-                      </span>
-                    </Link>
-                    <Link
-                      href="/crossadmit/register"
-                      className="nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-4 py-2.5 text-xs font-black inline-flex items-center gap-1"
-                    >
-                      <span>
-                        {lang === "ko"
-                          ? "🎁 또는 내 합격 10초 등록하고 24시간 무료 열기"
-                          : "🎁 Or submit result (10s) for 24h free access"}
-                      </span>
-                    </Link>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    {/* Option 1: Give-to-Get Free Instant Unlock (Primary for data growth) */}
+                    <div className="rounded-xl border-2 border-[#18181B] bg-white p-4 flex flex-col justify-between gap-3">
+                      <div className="space-y-1.5">
+                        <span className="inline-block rounded bg-[#A3E635] border border-[#18181B] px-2 py-0.5 text-[10px] font-black text-[#111111]">
+                          {lang === "ko" ? "추천 · 0원 무료 즉시 해제 (30일)" : "RECOMMENDED · FREE 30-DAY UNLOCK"}
+                        </span>
+                        <h4 className="text-sm sm:text-base font-black text-[#111111]">
+                          {lang === "ko"
+                            ? "내 합격 데이터 1건 입력하고 무료로 열기"
+                            : "Share 1 Admission Result — Unlock Free"}
+                        </h4>
+                        <p className="text-xs font-medium text-stone-600 leading-relaxed">
+                          {lang === "ko"
+                            ? "로그인 없음 · 100% 익명 · 30초 입력. 등록 버튼을 누르는 즉시 전체 101,501건 로우 DB + 3~6개 대학 동시 비교 + CSV/JSON이 열립니다."
+                            : "No login · 100% anonymous · 30 seconds. Unlocks all 101,501+ raw records, 3–6 school Multi-VS & CSV/JSON the second you submit."}
+                        </p>
+                      </div>
+                      <Link
+                        href={`/crossadmit/register?unlock=1&returnTo=${encodeURIComponent(
+                          typeof window !== "undefined"
+                            ? `${window.location.pathname}${window.location.search}`
+                            : "/raw"
+                        )}`}
+                        className="nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] w-full py-2.5 px-4 text-xs sm:text-sm font-black inline-flex items-center justify-center gap-1.5"
+                      >
+                        <span>
+                          {lang === "ko"
+                            ? "🎁 데이터 1건 입력하고 무료로 바로 열기 →"
+                            : "🎁 Share 1 Result & Unlock Free Now →"}
+                        </span>
+                      </Link>
+                    </div>
+
+                    {/* Option 2: Direct One-Time Pass ($9.90) */}
+                    <div className="rounded-xl border-2 border-[#18181B] bg-[#18181B] text-white p-4 flex flex-col justify-between gap-3">
+                      <div className="space-y-1.5">
+                        <span className="inline-block rounded bg-[#FDE047] px-2 py-0.5 text-[10px] font-black text-[#111111]">
+                          {lang === "ko" ? "입력 없이 바로 · 3년 무제한" : "SKIP INPUT · 3-YEAR ACCESS"}
+                        </span>
+                        <h4 className="text-sm sm:text-base font-black text-white">
+                          {lang === "ko"
+                            ? "데이터 입력 없이 $9.90 패스로 바로 열기"
+                            : "Skip Input · 3-Year Pass ($9.90)"}
+                        </h4>
+                        <p className="text-xs font-medium text-stone-300 leading-relaxed">
+                          {lang === "ko"
+                            ? "구독 없는 1회 결제($9.90 / 약 ₩13,900)로 학부모·컨설턴트·수험생 누구나 3년 내내 101,501건 전체 열람 + CSV/JSON 무제한."
+                            : "One-time $9.90 payment (no subscription) unlocks 3 full years of all 101,501+ records, future updates & CSV/JSON exports."}
+                        </p>
+                      </div>
+                      <Link
+                        href={`/premium?from=raw&locked=${remainingCount}`}
+                        className="nb-btn bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] w-full py-2.5 px-4 text-xs sm:text-sm font-black inline-flex items-center justify-center gap-1.5"
+                      >
+                        <Crown className="w-4 h-4" />
+                        <span>
+                          {lang === "ko"
+                            ? `3년 패스 ($9.90) · 전체 ${totalFiltered.toLocaleString()}건 열기 →`
+                            : `3-Year Pass ($9.90) · Unlock All ${totalFiltered.toLocaleString()} →`}
+                        </span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               ) : remainingCount > 0 ? (

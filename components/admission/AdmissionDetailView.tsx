@@ -712,7 +712,7 @@ export default function AdmissionDetailView({
             <p className="text-xs text-stone-300 leading-relaxed">
               {isKo
                 ? "합격한 대학들과 최종 등록 대학을 익명으로 남기면 모든 대학 로고가 모인 나만의 합격 기록 페이지와 통계 카드가 자동 생성됩니다."
-                : "Submit your admitted schools and final choice anonymously to generate your shareable offer trophy card and unlock 24h Pro access."}
+                : "Submit your admitted schools and final choice anonymously to generate your shareable offer trophy card and unlock 30-day free Pro access."}
             </p>
             <Link
               href="/crossadmit/register"

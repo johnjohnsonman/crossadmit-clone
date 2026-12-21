@@ -54,8 +54,11 @@ export function getSupabasePublic(): SupabaseClient | null {
 // In-memory cache for live user submissions written to Supabase (fast TTL + timeout guard)
 const CACHE_TTL_MS = 60_000;
 const SUPABASE_FAST_TIMEOUT_MS = 1200;
+const SUPABASE_WRITE_TIMEOUT_MS = 2500;
 let liveCaCache: { ts: number; rows: CrossAdmitSubmission[] } | null = null;
 let liveAdmCache: { ts: number; rows: AdmissionRecord[] } | null = null;
+const memLiveCrossAdmits: CrossAdmitSubmission[] = [];
+const memLiveAdmissions: AdmissionRecord[] = [];
 
 async function withFastTimeout<T>(
   promise: PromiseLike<T>,
@@ -181,15 +184,26 @@ export function toAdmissionRow(a: AdmissionRecord) {
 export async function upsertCrossAdmitToSupabase(
   sub: CrossAdmitSubmission
 ): Promise<{ ok: boolean; error?: string }> {
+  // Always retain in-memory on this instance immediately so submissions never vanish during transient DB pauses
+  if (!memLiveCrossAdmits.some((r) => r.id === sub.id)) {
+    memLiveCrossAdmits.unshift(sub);
+    if (memLiveCrossAdmits.length > 200) memLiveCrossAdmits.length = 200;
+  }
   const sb = getSupabaseAdmin();
   if (!sb) return { ok: false, error: "Supabase not configured" };
   try {
-    const { error } = await sb
-      .from("crossadmit_submissions")
-      .upsert(toCrossAdmitRow(sub), { onConflict: "id" });
-    if (error) {
-      console.error("[Supabase] upsert crossadmit error:", error.message);
-      return { ok: false, error: error.message };
+    const result = await withFastTimeout<{ error: { message: string } | null }>(
+      sb
+        .from("crossadmit_submissions")
+        .upsert(toCrossAdmitRow(sub), { onConflict: "id" }) as unknown as PromiseLike<{
+        error: { message: string } | null;
+      }>,
+      { error: { message: "timeout" } },
+      SUPABASE_WRITE_TIMEOUT_MS
+    );
+    if (result.error) {
+      console.error("[Supabase] upsert crossadmit error:", result.error.message);
+      return { ok: false, error: result.error.message };
     }
     invalidateSupabaseCaches();
     return { ok: true };
@@ -203,15 +217,25 @@ export async function upsertCrossAdmitToSupabase(
 export async function upsertAdmissionToSupabase(
   rec: AdmissionRecord
 ): Promise<{ ok: boolean; error?: string }> {
+  if (!memLiveAdmissions.some((r) => r.id === rec.id)) {
+    memLiveAdmissions.unshift(rec);
+    if (memLiveAdmissions.length > 200) memLiveAdmissions.length = 200;
+  }
   const sb = getSupabaseAdmin();
   if (!sb) return { ok: false, error: "Supabase not configured" };
   try {
-    const { error } = await sb
-      .from("admissions_records")
-      .upsert(toAdmissionRow(rec), { onConflict: "id" });
-    if (error) {
-      console.error("[Supabase] upsert admission error:", error.message);
-      return { ok: false, error: error.message };
+    const result = await withFastTimeout<{ error: { message: string } | null }>(
+      sb
+        .from("admissions_records")
+        .upsert(toAdmissionRow(rec), { onConflict: "id" }) as unknown as PromiseLike<{
+        error: { message: string } | null;
+      }>,
+      { error: { message: "timeout" } },
+      SUPABASE_WRITE_TIMEOUT_MS
+    );
+    if (result.error) {
+      console.error("[Supabase] upsert admission error:", result.error.message);
+      return { ok: false, error: result.error.message };
     }
     invalidateSupabaseCaches();
     return { ok: true };
@@ -264,11 +288,16 @@ export async function insertUniversityPostToSupabase(params: {
 export async function fetchLiveCrossAdmitsFromSupabase(
   forceFresh = false
 ): Promise<CrossAdmitSubmission[]> {
+  const mergeMem = (rows: CrossAdmitSubmission[]) => {
+    if (memLiveCrossAdmits.length === 0) return rows;
+    const seen = new Set(memLiveCrossAdmits.map((r) => r.id));
+    return [...memLiveCrossAdmits, ...rows.filter((r) => !seen.has(r.id))];
+  };
   if (!forceFresh && liveCaCache && Date.now() - liveCaCache.ts < CACHE_TTL_MS) {
-    return liveCaCache.rows;
+    return mergeMem(liveCaCache.rows);
   }
   const sb = getSupabaseAdmin();
-  if (!sb) return [];
+  if (!sb) return mergeMem([]);
   try {
     // Pull recent direct/user submissions from Supabase with fast timeout so reads never stall
     const result = await withFastTimeout<{ data: unknown; error: unknown }>(
@@ -281,25 +310,30 @@ export async function fetchLiveCrossAdmitsFromSupabase(
       { data: null, error: { message: "timeout" } },
       forceFresh ? 4000 : SUPABASE_FAST_TIMEOUT_MS
     );
-    if (result.error || !result.data) return liveCaCache?.rows || [];
+    if (result.error || !result.data) return mergeMem(liveCaCache?.rows || []);
     const rows = (result.data as Array<{ payload: CrossAdmitSubmission }>)
       .map((r) => r.payload)
       .filter((p) => p && typeof p.id === "string");
     liveCaCache = { ts: Date.now(), rows };
-    return rows;
+    return mergeMem(rows);
   } catch {
-    return liveCaCache?.rows || [];
+    return mergeMem(liveCaCache?.rows || []);
   }
 }
 
 export async function fetchLiveAdmissionsFromSupabase(
   forceFresh = false
 ): Promise<AdmissionRecord[]> {
+  const mergeMem = (rows: AdmissionRecord[]) => {
+    if (memLiveAdmissions.length === 0) return rows;
+    const seen = new Set(memLiveAdmissions.map((r) => r.id));
+    return [...memLiveAdmissions, ...rows.filter((r) => !seen.has(r.id))];
+  };
   if (!forceFresh && liveAdmCache && Date.now() - liveAdmCache.ts < CACHE_TTL_MS) {
-    return liveAdmCache.rows;
+    return mergeMem(liveAdmCache.rows);
   }
   const sb = getSupabaseAdmin();
-  if (!sb) return [];
+  if (!sb) return mergeMem([]);
   try {
     const result = await withFastTimeout<{ data: unknown; error: unknown }>(
       sb
@@ -311,14 +345,14 @@ export async function fetchLiveAdmissionsFromSupabase(
       { data: null, error: { message: "timeout" } },
       forceFresh ? 4000 : SUPABASE_FAST_TIMEOUT_MS
     );
-    if (result.error || !result.data) return liveAdmCache?.rows || [];
+    if (result.error || !result.data) return mergeMem(liveAdmCache?.rows || []);
     const rows = (result.data as Array<{ payload: AdmissionRecord }>)
       .map((r) => r.payload)
       .filter((p) => p && typeof p.id === "string");
     liveAdmCache = { ts: Date.now(), rows };
-    return rows;
+    return mergeMem(rows);
   } catch {
-    return liveAdmCache?.rows || [];
+    return mergeMem(liveAdmCache?.rows || []);
   }
 }
 

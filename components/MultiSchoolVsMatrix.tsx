@@ -451,9 +451,9 @@ export default function MultiSchoolVsMatrix({
                       <Lock className="w-6 h-6" />
                     </div>
                     <div className="space-y-1.5">
-                      <span className="inline-flex items-center gap-1 rounded bg-[#FDE047] border border-[#18181B] px-2.5 py-0.5 text-[10px] font-black text-[#111111]">
+                      <span className="inline-flex items-center gap-1 rounded bg-[#A3E635] border border-[#18181B] px-2.5 py-0.5 text-[10px] font-black text-[#111111]">
                         <Sparkles className="w-3 h-3" />
-                        <span>PRO MULTI-VS UNLOCK</span>
+                        <span>{isKo ? "무료 데이터 입력 또는 $9.90 패스" : "FREE W/ 1 ENTRY OR $9.90 PASS"}</span>
                       </span>
                       <h3 className="text-lg sm:text-xl font-black text-[#111111]">
                         {isKo
@@ -462,16 +462,31 @@ export default function MultiSchoolVsMatrix({
                       </h3>
                       <p className="text-xs font-medium text-stone-600 leading-relaxed">
                         {isKo
-                          ? "2개 대학 1:1 비교는 평생 무료입니다. 수시 6장·복수합격 3~6개 대학 동시 매트릭스 + 83,577건 로우 데이터 무제한을 단 1회 $9.90(3년 패스)로 열어보세요."
-                          : "2-school comparisons are always free. Unlock 3–6 school all-vs-all matrices + all 83,577+ raw records with one-time $9.90 3-Year Pass."}
+                          ? "2개 대학 1:1 비교는 평생 무료입니다. 내 합격 데이터 1건만 익명으로 남기면 30일간 무료로 즉시 열리고, 입력 없이 바로 보고 싶으면 $9.90 3년 패스로 열 수 있습니다."
+                          : "2-school comparisons are always free. Share 1 anonymous admission result to unlock 3–6 school matrices + 101,501+ raw records free for 30 days, or skip input with the $9.90 3-Year Pass."}
                       </p>
                     </div>
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col gap-2.5">
+                      <Link
+                        href={`/crossadmit/register?unlock=1&returnTo=${encodeURIComponent(
+                          typeof window !== "undefined"
+                            ? `${window.location.pathname}${window.location.search}`
+                            : "/vs"
+                        )}`}
+                        className="nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] w-full py-3.5 text-sm font-black inline-flex items-center justify-center gap-1.5"
+                      >
+                        <span>
+                          {isKo
+                            ? "🎁 내 합격 1건 입력하고 무료로 바로 열기 (30일)"
+                            : "🎁 Share 1 Result & Unlock Free Now (30 Days)"}
+                        </span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
                       <button
                         type="button"
                         disabled={checkingOut}
                         onClick={() => void handleInstantUnlock()}
-                        className="nb-btn bg-[#18181B] text-[#FDE047] hover:bg-stone-800 w-full py-3.5 text-sm font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="nb-btn bg-[#18181B] text-[#FDE047] hover:bg-stone-800 w-full py-3 text-xs sm:text-sm font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <span>
                           {checkingOut
@@ -479,21 +494,11 @@ export default function MultiSchoolVsMatrix({
                               ? "결제창 여는 중..."
                               : "Opening Checkout..."
                             : isKo
-                            ? "⚡ $9.90 3년 패스로 즉시 잠금 해제"
-                            : "⚡ Unlock with $9.90 3-Year Pass"}
+                            ? "⚡ 또는 입력 없이 $9.90 3년 패스로 바로 열기"
+                            : "⚡ Or skip input — $9.90 3-Year Pass"}
                         </span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
-                      <Link
-                        href="/poll"
-                        className="nb-btn bg-[#A3E635] text-[#111111] w-full py-2.5 text-xs font-black inline-flex items-center justify-center gap-1"
-                      >
-                        <span>
-                          {isKo
-                            ? "🎁 또는 내 고민/합격 10초 올리고 24시간 무료로 열기 →"
-                            : "🎁 Or post your dilemma/result in 10s for 24h free access →"}
-                        </span>
-                      </Link>
                       <Link
                         href="/premium"
                         className="text-xs font-bold text-stone-500 hover:text-[#111111] underline inline-flex items-center justify-center gap-1"

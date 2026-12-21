@@ -265,8 +265,10 @@ export async function POST(request: Request) {
       submission: newSubmission,
       persistedToSupabase: sbCa.ok && sbAdm.ok,
       g2gUnlocked24h: true,
+      g2gUnlockedDays: 30,
     });
-    attachG2gCookie(res, "admission_submit");
+    const entitlement = attachG2gCookie(res, "admission_submit", 30);
+    res.headers.set("x-ca-g2g-expires", entitlement.expiresAt || "");
     return res;
   } catch (error) {
     console.error("[API /crossadmit POST] Error:", error);

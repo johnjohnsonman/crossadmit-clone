@@ -18,6 +18,8 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
+import { usePassEntitlement } from "@/components/usePassEntitlement";
+import { PASS_STORAGE_KEY } from "@/lib/premium";
 import { trackGaEvent } from "@/lib/analytics";
 import AmazonContextualShelf from "@/components/AmazonContextualShelf";
 import { pickText } from "@/lib/i18n";
@@ -175,7 +177,13 @@ function YearWheelPicker({
 export default function QuickGoRegisterClient() {
   const searchParams = useSearchParams();
   const { lang } = useApp();
+  const { refresh: refreshEntitlement } = usePassEntitlement();
   const [uiLang, setUiLang] = useState<"ko" | "en">(lang === "ko" ? "ko" : "en");
+
+  const rawReturnTo = searchParams.get("returnTo") || "";
+  const safeReturnTo =
+    rawReturnTo.startsWith("/") && !rawReturnTo.startsWith("//") ? rawReturnTo : "";
+  const isUnlockIntent = searchParams.get("unlock") === "1" || Boolean(safeReturnTo);
 
   useEffect(() => {
     const qLang = searchParams.get("lang");
@@ -434,6 +442,25 @@ export default function QuickGoRegisterClient() {
         enrolled_slug: enrolledUni.slug,
       });
 
+      // Immediately unlock 30-day Give-to-Get access in client state & refresh server cookie state
+      try {
+        const days = Number(json.g2gUnlockedDays) || 30;
+        const now = Date.now();
+        window.localStorage.setItem(
+          PASS_STORAGE_KEY,
+          JSON.stringify({
+            unlocked: true,
+            tier: "g2g",
+            orderId: `g2g-admission_submit-${now.toString(36)}`,
+            unlockedAt: new Date(now).toISOString(),
+            expiresAt: new Date(now + days * 24 * 60 * 60 * 1000).toISOString(),
+          })
+        );
+      } catch {
+        // ignore storage errors
+      }
+      void refreshEntitlement();
+
       setSubmittedId(json.id);
       setSubmittedSummary({
         enrolledName: pickText(enrolledUni.name, uiLang),
@@ -534,20 +561,63 @@ export default function QuickGoRegisterClient() {
       </div>
 
       {/* Big Simple Hero Header */}
-      <header className="nb-box bg-[#FDE047] p-6 sm:p-7 space-y-2">
+      <header className="nb-box bg-[#FDE047] p-6 sm:p-7 space-y-2.5">
+        <div className="inline-flex items-center gap-1.5 rounded-md bg-[#111111] text-[#A3E635] px-2.5 py-1 text-[11px] font-black">
+          <span>
+            {isKo
+              ? "🔓 1건 입력 시 전체 101,501건 로우 DB · 3~6개 대학 동시 비교 30일 무료 즉시 열림"
+              : "🔓 Log 1 result to unlock all 101,501+ raw records & Multi-VS free for 30 days"}
+          </span>
+        </div>
         <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-[#111111]">
-          {isKo ? "합격 · 최종 등록 학교 남기기" : "Log your admitted & enrolled school"}
+          {isKo
+            ? isUnlockIntent
+              ? "내 합격 기록 남기고 전체 데이터 바로 열기"
+              : "합격 · 최종 등록 학교 남기기"
+            : isUnlockIntent
+            ? "Share 1 Result & Unlock Full Dataset Free"
+            : "Log your admitted & enrolled school"}
         </h1>
         <p className="text-sm sm:text-base font-bold text-[#111111]/80">
           {isKo
-            ? "학교·학과를 추가하고 최종 등록만 누르면 끝."
-            : "Add school & major, pick your enrolled choice, done."}
+            ? "로그인 없이 30초 익명 입력. 등록을 누르는 즉시 모든 잠금이 풀리고 방금 보던 데이터로 바로 돌아갈 수 있습니다."
+            : "30 seconds, zero login, 100% anonymous. Every lock opens the instant you submit."}
         </p>
       </header>
 
       {submittedId && submittedSummary ? (
         /* ── SUCCESS & LIVE SPLIT ── */
         <section className="nb-box bg-white p-6 sm:p-8 space-y-6">
+          <div className="rounded-xl border-2 border-[#111111] bg-[#A3E635] px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <div className="text-sm sm:text-base font-black text-[#111111]">
+                {isKo
+                  ? "🔓 잠금 해제 완료! 30일간 무료로 모든 데이터가 열렸습니다"
+                  : "🔓 Unlocked! Full 30-day free access is now active"}
+              </div>
+              <p className="text-xs font-bold text-[#111111]/80">
+                {isKo
+                  ? "전체 101,501건 로우 DB · 3~6개 대학 동시 비교 · CSV/JSON 추출을 바로 이용하세요."
+                  : "Browse all 101,501+ raw records, 3–6 school Multi-VS & CSV/JSON exports right now."}
+              </p>
+            </div>
+            <Link
+              href={safeReturnTo || "/raw"}
+              className="nb-btn bg-[#111111] text-[#FDE047] px-4 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>
+                {isKo
+                  ? safeReturnTo
+                    ? "방금 보던 데이터 이어보기"
+                    : "전체 로우 DB 바로 열기"
+                  : safeReturnTo
+                  ? "Return to Unlocked Data"
+                  : "Open Full Raw DB"}
+              </span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-8 h-8 text-emerald-600 shrink-0 mt-0.5" />
             <div>

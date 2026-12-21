@@ -756,7 +756,7 @@ export default function PollDetailClient({
           >
             <div className="inline-flex items-center gap-1 text-[11px] font-black text-[#A3E635]">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{isKo ? "올리면 24시간 Pro 무료" : "UNLOCK 24H PRO FREE"}</span>
+              <span>{isKo ? "올리면 30일 Pro 무료" : "UNLOCK 30D PRO FREE"}</span>
             </div>
             <div className="text-sm font-black text-white flex items-center justify-between">
               <span>{isKo ? "나도 내 고민 올리기" : "Post Your Own Dilemma"}</span>

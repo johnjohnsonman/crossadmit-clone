@@ -508,8 +508,8 @@ export default function DecisionPollsClient() {
               <CheckCircle2 className="w-5 h-5 shrink-0" />
               <span>
                 {isKo
-                  ? "🎉 고민이 등록되었습니다! 감사의 의미로 24시간 Pro 전체 열람권(로우 DB 83,577건 + 3~6개 대학 다자 비교)이 자동 활성화되었습니다."
-                  : "🎉 Dilemma posted! You've unlocked 24-hour free Pro access to all 83,577+ records & 3–6 school Multi-VS!"}
+                  ? "🎉 고민이 등록되었습니다! 감사의 의미로 30일 무료 전체 열람권(로우 DB 101,501건 + 3~6개 대학 다자 비교)이 자동 활성화되었습니다."
+                  : "🎉 Dilemma posted! You've unlocked 30-day free Pro access to all 101,501+ records & 3–6 school Multi-VS!"}
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -799,8 +799,8 @@ export default function DecisionPollsClient() {
               <Sparkles className="w-4 h-4 text-[#FDE047] shrink-0" />
               <span>
                 {isKo
-                  ? "로그인 없이 내 합격 고민을 올리면 83,577건 합격 DB + 3~6개 대학 다자 비교가 24시간 무료로 열립니다."
-                  : "Post your decision dilemma (no login) to unlock 24h free Pro access to 83k+ raw records & multi-school VS."}
+                  ? "로그인 없이 내 합격 고민을 올리면 101,501건 합격 DB + 3~6개 대학 다자 비교가 30일간 무료로 열립니다."
+                  : "Post your decision dilemma (no login) to unlock 30-day free Pro access to 101k+ raw records & multi-school VS."}
               </span>
             </div>
             <button
@@ -828,7 +828,7 @@ export default function DecisionPollsClient() {
               <div>
                 <span className="inline-flex items-center gap-1 rounded bg-[#A3E635] text-[#111111] px-2 py-0.5 text-[10px] font-black">
                   <Sparkles className="w-3 h-3" />
-                  <span>{isKo ? "로그인 없음 · 올리면 24시간 Pro 무료" : "NO LOGIN · UNLOCKS 24H PRO"}</span>
+                  <span>{isKo ? "로그인 없음 · 올리면 30일 Pro 무료" : "NO LOGIN · UNLOCKS 30D PRO"}</span>
                 </span>
                 <h2 className="text-xl font-black mt-1">
                   {isKo ? "내 대학 고민 올리기" : "Post Your College Dilemma"}
@@ -985,7 +985,7 @@ export default function DecisionPollsClient() {
                     ? "등록 중..."
                     : "Posting..."
                   : isKo
-                  ? "고민 올리고 24시간 Pro 열기 →"
+                  ? "고민 올리고 30일 Pro 무료 열기 →"
                   : "Post Dilemma & Unlock 24h Pro →"}
               </button>
             </form>

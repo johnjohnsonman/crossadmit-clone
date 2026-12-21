@@ -80,23 +80,35 @@ export default function PremiumPassClient() {
 
         <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight max-w-3xl">
           {isKo
-            ? "추측이 아닌 83,577건 실측 합격 스펙으로\n가장 확실한 대학 선택을 하세요."
-            : "Make the highest-stakes decision of your life with 83,577+ real cross-admit records."}
+            ? "추측이 아닌 101,501건 실측 합격 스펙으로\n가장 확실한 대학 선택을 하세요."
+            : "Make the highest-stakes decision of your life with 101,501+ real cross-admit records."}
         </h1>
         <p className="text-sm sm:text-base text-stone-300 font-medium max-w-2xl leading-relaxed">
           {isKo
-            ? "자동갱신 월 구독이 아닙니다. 단 한 번의 결제($9.90)로 3년 내내(수시·정시·편입·대학원·유학까지) 의대·SKY·아이비리그·도쿄대·MBA·로스쿨 전 세계 동시합격 스펙·후기 원본과 CSV/JSON 데이터 추출을 무제한 이용하세요."
-            : "No recurring subscription traps. One simple $9.90 payment unlocks 3 full years of all 83,577+ raw admissions profiles, full CSV/JSON exports, and deep Medical/Law/MBA/Ivy cross-admit filters."}
+            ? "내 합격 기록 1건만 익명으로 남기면 30일간 무료로 바로 열리고, 입력 없이 바로 보고 싶다면 자동갱신 없는 1회 결제($9.90)로 3년 내내 의대·SKY·아이비리그·도쿄대·MBA·로스쿨 전체 로우 DB와 CSV/JSON을 무제한 이용하세요."
+            : "Share 1 anonymous admission result to unlock everything free for 30 days — or skip input with one simple $9.90 payment (no subscription) for 3 full years of all 101,501+ records & CSV/JSON exports."}
         </p>
 
-        {unlocked && (
+        {unlocked ? (
           <div className="rounded-xl bg-[#A3E635] text-[#111111] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-sm font-black">
               <ShieldCheck className="w-5 h-5" />
               <span>
                 {isKo
-                  ? `현재 ${activeTier === "pro" ? "Pro 평생 패스" : "3년 무제한 패스"} 활성화됨${activeEmail ? ` (${activeEmail})` : ""}`
-                  : `${activeTier === "pro" ? "Lifetime Pro Pass" : "3-Year All-Access Pass"} Active${activeEmail ? ` (${activeEmail})` : ""}`}
+                  ? `현재 ${
+                      activeTier === "pro"
+                        ? "Pro 평생 패스"
+                        : activeTier === "g2g"
+                        ? "데이터 기여 30일 무료 패스"
+                        : "3년 무제한 패스"
+                    } 활성화됨${activeEmail ? ` (${activeEmail})` : ""}`
+                  : `${
+                      activeTier === "pro"
+                        ? "Lifetime Pro Pass"
+                        : activeTier === "g2g"
+                        ? "30-Day Contributor Free Pass"
+                        : "3-Year All-Access Pass"
+                    } Active${activeEmail ? ` (${activeEmail})` : ""}`}
               </span>
             </div>
             <Link
@@ -104,6 +116,28 @@ export default function PremiumPassClient() {
               className="rounded-lg bg-[#18181B] text-[#FDE047] px-3.5 py-1.5 text-xs font-black inline-flex items-center gap-1"
             >
               <span>{isKo ? "전체 로우 DB 바로가기" : "Open Full Raw DB"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        ) : (
+          <div className="rounded-xl border-2 border-[#A3E635] bg-[#A3E635]/15 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <div className="text-xs sm:text-sm font-black text-[#A3E635]">
+                {isKo
+                  ? "🎁 결제 없이 0원으로 바로 여는 방법 (Give-to-Get)"
+                  : "🎁 Unlock Everything Free — Share 1 Admission Result"}
+              </div>
+              <p className="text-xs font-medium text-stone-200">
+                {isKo
+                  ? "로그인 없이 내 합격 기록 1건만 30초 익명 입력하면 전체 101,501건 로우 DB + 3~6개 대학 동시 비교가 30일간 즉시 열립니다."
+                  : "No login needed. Log 1 anonymous admission result in 30s to unlock all 101,501+ records & Multi-VS free for 30 days."}
+              </p>
+            </div>
+            <Link
+              href="/crossadmit/register?unlock=1&returnTo=/raw"
+              className="rounded-lg bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-4 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>{isKo ? "내 데이터 입력하고 무료로 열기" : "Share 1 Result & Unlock Free"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
