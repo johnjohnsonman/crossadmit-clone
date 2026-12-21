@@ -179,6 +179,22 @@ function recordEdgeHit(
 
 export function middleware(req: NextRequest, event: NextFetchEvent) {
   const { pathname } = req.nextUrl;
+  const host = (req.headers.get("host") || "").toLowerCase();
+
+  // Canonical 301 redirect: non-www apex (crossadmit.com) -> https://www.crossadmit.com
+  // Consolidates Google Search Console indexing & link equity onto www (skips webhooks/cron/API POSTs)
+  if (
+    host === "crossadmit.com" &&
+    !pathname.startsWith("/api/webhooks/") &&
+    !pathname.startsWith("/api/cron/") &&
+    (req.method === "GET" || req.method === "HEAD")
+  ) {
+    const dest = req.nextUrl.clone();
+    dest.protocol = "https:";
+    dest.hostname = "www.crossadmit.com";
+    dest.port = "";
+    return NextResponse.redirect(dest, 301);
+  }
 
   // Always allow static / metadata / favicon / sitemap / llms endpoints untouched
   if (

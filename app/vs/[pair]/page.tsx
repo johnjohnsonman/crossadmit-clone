@@ -138,27 +138,112 @@ export async function generateMetadata({
   const rightShortEn = right.shortName && right.shortName.length <= 22 ? right.shortName : right.name.en;
   const winNameEn = winnerIsLeft ? leftShortEn : rightShortEn;
 
+  const lCc = String(left.countryCode || "").toUpperCase();
+  const rCc = String(right.countryCode || "").toUpperCase();
+  const sameCountry = lCc && lCc === rCc ? lCc : "";
+  const ES_COUNTRIES = new Set(["MX", "CL", "AR", "CO", "ES", "PE", "UY", "EC"]);
+  const bothEs = ES_COUNTRIES.has(lCc) && ES_COUNTRIES.has(rCc);
+  const ZH_COUNTRIES = new Set(["CN", "TW", "HK", "MO"]);
+  const bothZh = ZH_COUNTRIES.has(lCc) && ZH_COUNTRIES.has(rCc);
+
   let title: string;
   let description: string;
+  let extraKeywords: string[] = [];
 
   if (bothKr) {
     title = hasRealData
-      ? `${leftShortKo} vs ${rightShortKo}: ${winPct}% ${winNameKo} 선택 (2026–2027 동시합격)`
+      ? `${leftShortKo} vs ${rightShortKo}: ${winPct}% ${winNameKo} 선택 (2026–2027 동시합격 n=${totalAdmitted})`
       : `${leftShortKo} vs ${rightShortKo} 동시합격 비교 (2026–2027)`;
     description = `${
       hasRealData
         ? `[2026–2027 실측 n=${totalAdmitted}] ${left.name.ko} ${leftPct}% vs ${right.name.ko} ${rightPct}%. `
         : `아직 실측 동시합격 데이터가 없습니다. 첫 번째 실제 선택 기록을 남겨보세요. `
     }${left.name.ko}와 ${right.name.ko} 동시 합격자의 실제 등록 선택률, 장학금·전공별 스펙 및 솔직 후기를 비교하세요.`;
-  } else {
+  } else if (sameCountry === "BR") {
     title = hasRealData
-      ? `${leftShortEn} vs ${rightShortEn}: ${winPct}% Choose ${winNameEn} (2026–2027)`
-      : `${leftShortEn} vs ${rightShortEn} Cross-Admit Comparison (2026–2027)`;
+      ? `${leftShortEn} vs ${rightShortEn}: ${winPct}% Escolhem ${winNameEn} (Dados Reais n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn}: Qual Escolher? Comparação 2026–2027`;
     description = `${
       hasRealData
-        ? `[2026–2027 Data, n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
-        : `No verified dual-admit records yet for ${left.name.en} vs ${right.name.en}. Submit your real decision anonymously. `
-    }Compare where dual-admitted students actually enroll between ${left.name.en} and ${right.name.en}, decision reasons, scholarships, and real reviews.`;
+        ? `[Dados Reais 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Ainda sem registros de aprovação dupla entre ${left.name.en} e ${right.name.en}. Registre sua escolha anonimamente. `
+    }Veja qual universidade os aprovados em ambas escolhem na prática, motivos por curso, bolsas e avaliações reais no CrossAdmit.`;
+    extraKeywords = [`${leftShortEn} ou ${rightShortEn}`, `comparação ${leftShortEn} ${rightShortEn}`, "vestibular", "SISU", "FUVEST", "ENEM"];
+  } else if (sameCountry === "VN") {
+    title = hasRealData
+      ? `${leftShortEn} vs ${rightShortEn}: ${winPct}% Chọn ${winNameEn} (Dữ Liệu Thực Tế n=${totalAdmitted})`
+      : `So Sánh ${leftShortEn} vs ${rightShortEn} (2026–2027) — Nên Chọn Trường Nào?`;
+    description = `${
+      hasRealData
+        ? `[Dữ Liệu 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Chưa có dữ liệu trúng tuyển song song giữa ${left.name.en} và ${right.name.en}. Chia sẻ lựa chọn ẩn danh của bạn. `
+    }Xem sinh viên trúng tuyển cả hai trường thực tế chọn trường nào, lý do theo ngành học, học bổng và đánh giá thật trên CrossAdmit.`;
+    extraKeywords = [`so sánh ${leftShortEn} và ${rightShortEn}`, `nên chọn ${leftShortEn} hay ${rightShortEn}`, "tuyển sinh đại học", "chọn trường đại học"];
+  } else if (sameCountry === "JP") {
+    const lJa = left.name.ja || leftShortEn;
+    const rJa = right.name.ja || rightShortEn;
+    const winJa = winnerIsLeft ? lJa : rJa;
+    title = hasRealData
+      ? `${lJa} vs ${rJa} (${leftShortEn} vs ${rightShortEn}): ${winPct}%が${winJa}を選択`
+      : `${lJa} vs ${rJa} (${leftShortEn} vs ${rightShortEn}) W合格比較 2026–2027`;
+    description = `${
+      hasRealData
+        ? `[2026–2027 実測データ n=${totalAdmitted}] ${lJa} ${leftPct}% vs ${rJa} ${rightPct}%。`
+        : `${lJa}と${rJa}のW合格データはまだありません。匿名10秒で最初の進学先を登録できます。`
+    }両方合格した受験生が実際にどちらへ進学したか、学部別・就職・リアルな選択理由をCrossAdmitで比較。`;
+    extraKeywords = [`${lJa} ${rJa} どっち`, `${lJa} vs ${rJa} W合格`, "大学比較", "併願"];
+  } else if (bothEs) {
+    title = hasRealData
+      ? `${leftShortEn} vs ${rightShortEn}: ${winPct}% Elige ${winNameEn} (Datos Reales n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn}: ¿Cuál Elegir? Comparativa 2026–2027`;
+    description = `${
+      hasRealData
+        ? `[Datos Reales 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Aún no hay registros de admisión doble entre ${left.name.en} y ${right.name.en}. Registra tu decisión anónimamente. `
+    }Descubre qué universidad eligen realmente los admitidos en ambas, razones por carrera, becas y reseñas reales en CrossAdmit.`;
+    extraKeywords = [`${leftShortEn} o ${rightShortEn}`, `comparar ${leftShortEn} y ${rightShortEn}`, "admisión universitaria"];
+  } else if (bothZh) {
+    const lZh = left.name.zh || leftShortEn;
+    const rZh = right.name.zh || rightShortEn;
+    const winZh = winnerIsLeft ? lZh : rZh;
+    title = hasRealData
+      ? `${lZh} vs ${rZh}：${winPct}%選擇${winZh}（2026–2027 真實雙錄取 n=${totalAdmitted}）`
+      : `${lZh} vs ${rZh} 雙錄取真實選擇比較（2026–2027）`;
+    description = `${
+      hasRealData
+        ? `[2026–2027 真實數據 n=${totalAdmitted}] ${lZh} ${leftPct}% vs ${rZh} ${rightPct}%。`
+        : `目前尚無 ${lZh} 與 ${rZh} 的雙錄取數據，歡迎10秒匿名提交你的真實選擇。`
+    }查看同時錄取兩所名校學生的最終去向、專業偏好、獎學金與真實評價。`;
+    extraKeywords = [`${lZh}和${rZh}怎麼選`, `${lZh} vs ${rZh} 錄取`, "大學比較"];
+  } else if (sameCountry === "ID") {
+    title = hasRealData
+      ? `${leftShortEn} vs ${rightShortEn}: ${winPct}% Memilih ${winNameEn} (Data Nyata n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn}: Mana Lebih Baik? Perbandingan 2026–2027`;
+    description = `${
+      hasRealData
+        ? `[Data Nyata 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Belum ada data penerimaan ganda untuk ${left.name.en} vs ${right.name.en}. Bagikan pilihanmu secara anonim. `
+    }Lihat universitas mana yang benar-benar dipilih mahasiswa yang diterima di keduanya, alasan jurusan & ulasan jujur di CrossAdmit.`;
+    extraKeywords = [`perbandingan ${leftShortEn} dan ${rightShortEn}`, "SNBP", "SNBT", "pilih kampus"];
+  } else if (sameCountry === "TR") {
+    title = hasRealData
+      ? `${leftShortEn} vs ${rightShortEn}: %${winPct} ${winNameEn} Seçiyor (Gerçek Veri n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn} Karşılaştırma (2026–2027 YKS)`;
+    description = `${
+      hasRealData
+        ? `[2026–2027 Gerçek Veri · n=${totalAdmitted}] ${left.name.en} %${leftPct} vs ${right.name.en} %${rightPct}. `
+        : `${left.name.en} vs ${right.name.en} için henüz kayıt yok. Kararını anonim olarak ekle. `
+    }Her iki üniversiteyi kazanan öğrencilerin gerçek tercih oranlarını, bölüm farklarını ve yorumları CrossAdmit'te karşılaştır.`;
+    extraKeywords = [`${leftShortEn} mü ${rightShortEn} mü`, "YKS tercih", "üniversite karşılaştırma"];
+  } else {
+    title = hasRealData
+      ? `${leftShortEn} vs ${rightShortEn}: ${winPct}% Pick ${winNameEn} (${totalAdmitted} Dual-Admits)`
+      : `${leftShortEn} vs ${rightShortEn}: Which Do Admitted Students Choose? (2026–2027)`;
+    description = `${
+      hasRealData
+        ? `[2026–2027 Real Cross-Admit Data · n=${totalAdmitted}] ${leftShortEn} ${leftPct}% vs ${rightShortEn} ${rightPct}%. `
+        : `No verified dual-admit records yet for ${left.name.en} vs ${right.name.en}. Submit your real decision anonymously in 10 seconds. `
+    }See where students admitted to both ${left.name.en} and ${right.name.en} actually enroll — major splits, scholarships & honest reviews.`;
   }
 
   return {
@@ -181,6 +266,7 @@ export async function generateMetadata({
       "university comparison",
       "복수합격",
       "대학 선호도",
+      ...extraKeywords,
     ],
     openGraph: {
       title,
@@ -284,6 +370,67 @@ export default async function VsPairPage({
                       : `현재 ${initialData.left.name.ko}와 ${initialData.right.name.ko} 간 실측 동시합격 데이터가 아직 없습니다. 두 대학에 동시 합격한 학생이 익명으로 기록을 남기면 실시간으로 통계가 공개됩니다.`,
                 },
               },
+              ...(initialData.left.countryCode === "BR" && initialData.right.countryCode === "BR"
+                ? [
+                    {
+                      "@type": "Question",
+                      name: `Entre ${initialData.left.name.en} e ${initialData.right.name.en}, qual universidade os aprovados em ambas escolhem?`,
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text:
+                          initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
+                            ? `Segundo dados reais de aprovação dupla do CrossAdmit (n=${initialData.stats.totalAdmitted}), ${initialData.stats.leftPct}% escolhem ${initialData.left.name.en} e ${initialData.stats.rightPct}% escolhem ${initialData.right.name.en}.`
+                            : `Ainda não há registros de aprovação dupla entre ${initialData.left.name.en} e ${initialData.right.name.en} no CrossAdmit.`,
+                      },
+                    },
+                  ]
+                : []),
+              ...(initialData.left.countryCode === "VN" && initialData.right.countryCode === "VN"
+                ? [
+                    {
+                      "@type": "Question",
+                      name: `Trúng tuyển cả ${initialData.left.name.en} và ${initialData.right.name.en} thì sinh viên chọn trường nào nhiều hơn?`,
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text:
+                          initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
+                            ? `Theo dữ liệu thực tế CrossAdmit (n=${initialData.stats.totalAdmitted}), ${initialData.stats.leftPct}% chọn ${initialData.left.name.en} và ${initialData.stats.rightPct}% chọn ${initialData.right.name.en}.`
+                            : `Hiện chưa có dữ liệu trúng tuyển song song giữa ${initialData.left.name.en} và ${initialData.right.name.en}.`,
+                      },
+                    },
+                  ]
+                : []),
+              ...(initialData.left.countryCode === "JP" && initialData.right.countryCode === "JP"
+                ? [
+                    {
+                      "@type": "Question",
+                      name: `${initialData.left.name.ja || initialData.left.name.en}と${initialData.right.name.ja || initialData.right.name.en}に両方合格したらどちらを選ぶ人が多いですか？`,
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text:
+                          initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
+                            ? `CrossAdmitの実測データ(n=${initialData.stats.totalAdmitted})では、${initialData.left.name.ja || initialData.left.name.en}が${initialData.stats.leftPct}%、${initialData.right.name.ja || initialData.right.name.en}が${initialData.stats.rightPct}%となっています。`
+                            : `現在、${initialData.left.name.ja || initialData.left.name.en}と${initialData.right.name.ja || initialData.right.name.en}のW合格データはまだ登録されていません。`,
+                      },
+                    },
+                  ]
+                : []),
+              ...(["MX", "CL", "AR", "CO", "ES", "PE"].includes(String(initialData.left.countryCode || "")) &&
+              ["MX", "CL", "AR", "CO", "ES", "PE"].includes(String(initialData.right.countryCode || ""))
+                ? [
+                    {
+                      "@type": "Question",
+                      name: `Entre ${initialData.left.name.en} y ${initialData.right.name.en}, ¿qué universidad eligen los admitidos en ambas?`,
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text:
+                          initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
+                            ? `Según los datos reales de admisión doble de CrossAdmit (n=${initialData.stats.totalAdmitted}), el ${initialData.stats.leftPct}% elige ${initialData.left.name.en} y el ${initialData.stats.rightPct}% elige ${initialData.right.name.en}.`
+                            : `Aún no hay registros de admisión doble entre ${initialData.left.name.en} y ${initialData.right.name.en}.`,
+                      },
+                    },
+                  ]
+                : []),
             ],
           },
         ],
