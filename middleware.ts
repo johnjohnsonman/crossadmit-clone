@@ -17,7 +17,7 @@ import { NextResponse, type NextRequest, type NextFetchEvent } from "next/server
  */
 
 const ALLOWED_SEO_AI_BOT_UA =
-  /(?:googlebot|google-inspectiontool|googleother|google-extended|bingbot|duckduckbot|duckassistbot|yeti|naverbot|daum|gptbot|oai-searchbot|chatgpt-user|perplexitybot|perplexity-user|claudebot|claude-searchbot|claude-user|anthropic-ai|applebot|youbot|facebookexternalhit|twitterbot|slackbot|kakaotalk-scrap|linkedinbot|whatsapp|telegrambot|discordbot)/i;
+  /(?:googlebot|googlebot-image|google favicon|google-inspectiontool|googleother|google-extended|bingbot|duckduckbot|duckassistbot|yeti|naverbot|daum|gptbot|oai-searchbot|chatgpt-user|perplexitybot|perplexity-user|claudebot|claude-searchbot|claude-user|anthropic-ai|applebot|youbot|facebookexternalhit|twitterbot|slackbot|kakaotalk-scrap|linkedinbot|whatsapp|telegrambot|discordbot)/i;
 
 const BLOCKED_SCRAPER_UA =
   /(?:bytespider|petalbot|baiduspider|sogou|yisouspider|360spider|haosouspider|shenma|semrushbot|ahrefsbot|mj12bot|dotbot|blexbot|barkrowler|dataforseobot|amazonbot|meta-externalagent|ccbot|diffbot|censysinspect|zgrab|python-requests|python-urllib|aiohttp|httpx|scrapy|curl\/|wget\/|go-http-client|java\/|libwww-perl|httrack|headlesschrome|puppeteer|playwright|selenium|phantomjs|casperjs|axios\/|node-fetch|postmanruntime|insomnia|apache-httpclient|okhttp|mechanize|colly|sqlmap|nikto|nmap)/i;
@@ -180,14 +180,21 @@ function recordEdgeHit(
 export function middleware(req: NextRequest, event: NextFetchEvent) {
   const { pathname } = req.nextUrl;
 
-  // Always allow static / metadata / sitemap / llms endpoints untouched
+  // Always allow static / metadata / favicon / sitemap / llms endpoints untouched
   if (
     pathname.startsWith("/_next/") ||
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
     pathname === "/llms.txt" ||
     pathname === "/llms-full.txt" ||
-    pathname === "/favicon.ico"
+    pathname === "/favicon.ico" ||
+    pathname === "/manifest.webmanifest" ||
+    pathname === "/icon.png" ||
+    pathname === "/icon.svg" ||
+    pathname === "/apple-icon.png" ||
+    pathname === "/apple-touch-icon.png" ||
+    pathname.startsWith("/favicon-") ||
+    pathname.startsWith("/icon-")
   ) {
     return NextResponse.next();
   }
@@ -376,6 +383,6 @@ export const config = {
     /*
      * Protect ALL HTML pages and /api/* routes while excluding static assets & metadata files.
      */
-    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|llms.txt|llms-full.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2?|ttf|css|js|map|pdf|mp4|webm)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|robots.txt|sitemap.xml|llms.txt|llms-full.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2?|ttf|css|js|map|pdf|mp4|webm|webmanifest)$).*)",
   ],
 };

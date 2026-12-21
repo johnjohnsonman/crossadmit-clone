@@ -8,13 +8,18 @@ import { AppProvider } from "@/components/AppContext";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.crossadmit.com"),
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512x512.png", sizes: "512x512", type: "image/png" },
       { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icon.png", type: "image/png", sizes: "512x512" },
     ],
-    shortcut: "/favicon.ico",
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: [{ url: "/favicon.ico", type: "image/x-icon" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   title: {
     default: "CrossAdmit | 전 세계 120개국 1,142개 대학 동시합격 선호도(Cross-Admit) · 랭킹 · 합격 DB",
@@ -69,16 +74,38 @@ export default function RootLayout({
 }>) {
   const websiteSchema = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "CrossAdmit",
-    alternateName: "CrossAdmit Global DB",
-    url: "https://www.crossadmit.com",
-    inLanguage: ["ko", "en", "zh-CN", "ja", "es", "fr", "de", "pt", "vi", "id", "th", "hi"],
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://www.crossadmit.com/raw?q={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.crossadmit.com/#website",
+        name: "CrossAdmit",
+        alternateName: ["CrossAdmit Global DB", "크로스어드밋"],
+        url: "https://www.crossadmit.com",
+        inLanguage: ["ko", "en", "zh-CN", "ja", "es", "fr", "de", "pt", "vi", "id", "th", "hi"],
+        potentialAction: {
+          "@type": "SearchAction",
+          target: "https://www.crossadmit.com/raw?q={search_term_string}",
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.crossadmit.com/#organization",
+        name: "CrossAdmit",
+        alternateName: "크로스어드밋",
+        url: "https://www.crossadmit.com",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://www.crossadmit.com/icon-512x512.png",
+          width: 512,
+          height: 512,
+        },
+        sameAs: [
+          "https://www.youtube.com/@crossadmit",
+          "https://www.instagram.com/crossadmit",
+        ],
+      },
+    ],
   };
 
   return (

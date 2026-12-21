@@ -17,8 +17,10 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/api/", "/admin/", "/_next/", "/private/"],
       },
-      // Traditional Search Engines (Allowed)
+      // Traditional Search Engines & Favicon Crawlers (Allowed)
       { userAgent: "Googlebot", ...allowAllPublic },
+      { userAgent: "Googlebot-Image", ...allowAllPublic },
+      { userAgent: "Google Favicon", ...allowAllPublic },
       { userAgent: "Yeti", ...allowAllPublic },
       { userAgent: "Bingbot", ...allowAllPublic },
       { userAgent: "Applebot", ...allowAllPublic },
