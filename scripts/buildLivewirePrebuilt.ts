@@ -125,16 +125,26 @@ function classifyTrack(
   subreddit?: string
 ): ProgramTrack {
   const combined = `${admissionType} ${major} ${subreddit || ""}`.toLowerCase();
-  if (combined.includes("mba") || combined.includes("round 1") || combined.includes("round 2")) return "mba";
-  if (combined.includes("law") || combined.includes("jd") || combined.includes("lsat")) return "law";
+  const isUndergradCycle =
+    /수시|정시|학생부|논술|내신|수능|학부|\bsat\b|\bact\b|jee|ucas|abitur|共通テスト/i.test(
+      admissionType
+    );
+  if (!isUndergradCycle && (/\bmba\b|경영전문대학원|round\s*[12]/i.test(combined))) return "mba";
+  if (
+    !isUndergradCycle &&
+    /(?:로스쿨|법학전문|법전원|law\s*school|\bjd\b|\bj\.d\.|\bllm\b|\blsat\b|\bleet\b|lawschooladmissions)/i.test(
+      combined
+    )
+  ) {
+    return "law";
+  }
   if (combined.includes("transfer") || combined.includes("편입")) return "transfer";
   if (
-    combined.includes("phd") ||
-    combined.includes("grad") ||
-    combined.includes("master") ||
-    combined.includes("ms/") ||
-    combined.includes("대학원")
-  ) return "grad";
+    !isUndergradCycle &&
+    /(?:\bphd\b|\bph\.d\.|석사|박사|대학원|\bmaster\b|\bms\/|gradadmissions)/i.test(combined)
+  ) {
+    return "grad";
+  }
   if (region === "KR" || combined.includes("수시") || combined.includes("정시") || combined.includes("내신")) return "kr";
   return "undergrad";
 }

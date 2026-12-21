@@ -270,47 +270,55 @@ export interface TrackMatchableRecord {
   alsoAdmitted?: Array<{ major?: string; name?: string }>;
 }
 
+const UNDERGRAD_CYCLE_RE =
+  /수시|정시|학생부|논술|내신|수능|학부|\bsat\b|\bact\b|\bap\b|\bib\b|jee\s*(?:main|advanced)|a-level|abitur|共通テスト|ucas/i;
+
 /**
  * Deterministic special-track matcher used identically across /raw filtering & live counters.
+ * Strictly matches structured academic fields (major, admissionType, testScore, programTrack)
+ * and NEVER leaks undergrad records simply because a review casually mentions "로스쿨" or "의대".
  */
 export function matchesSpecialTrack(r: TrackMatchableRecord, track: SpecialTrackKey): boolean {
+  const majorStr = `${r.major || ""}`;
   const alsoMajors = (r.alsoAdmitted || []).map((a) => a.major || "").join(" ");
-  const core = `${r.major || ""} ${alsoMajors} ${r.admissionType || ""} ${r.testScore || ""}`;
-  const full = `${core} ${(r.review || "").slice(0, 180)}`;
+  const cycleStr = `${r.admissionType || ""} ${r.testScore || ""}`;
+  const core = `${majorStr} ${alsoMajors} ${cycleStr}`;
+  const isUndergrad = UNDERGRAD_CYCLE_RE.test(cycleStr);
 
   switch (track) {
     case "law":
+      if (isUndergrad) return false;
       return (
         r.programTrack === "law" ||
-        r.majorCategory === "법학·로스쿨" ||
-        /로스쿨|법학전문|법전원|law\s*school|\bjd\b|\bllm\b|\blsat\b|leet/i.test(full)
+        /로스쿨|법학전문|법전원|law\s*school|\bjd\b|\bj\.d\.|\bllm\b|\blsat\b|\bleet\b/i.test(core)
       );
     case "mba":
+      if (isUndergrad) return false;
       return (
         r.programTrack === "mba" ||
-        /\bmba\b|경영전문|gmat|wharton|harvard\s*business|stanford\s*gsb|insead|booth|kellogg|sloan/i.test(
-          full
-        )
+        /\bmba\b|경영전문대학원|\bgmat\b/i.test(core)
       );
     case "med": {
-      if (r.majorCategory === "의예·의학") return true;
-      const cleaned = full.replace(
+      const cleaned = core.replace(
         /한의예과?|한의학과?|한의대|치의예과?|치의학과?|치과대|치의학전문|치전원|수의예과?|수의학과?|수의대/g,
         " "
       );
-      return /(?<![한치수])(?:의예|의학과|의과대|의학전문|의전원)|medical\s*school|pre-?med|\bmd\b|\bmcat\b|meet/i.test(
-        cleaned
+      return (
+        r.majorCategory === "의예·의학" ||
+        /(?<![한치수])(?:의예|의학과|의과대|의학전문|의전원)|medical\s*school|\bmd\b|\bmcat\b|\bmeet\b/i.test(
+          cleaned
+        )
       );
     }
     case "dent":
       return (
         r.majorCategory === "치의예·치의학" ||
-        /치의예|치의학|치과대|치의학전문|치전원|dental\s*school|\bdds\b|\bdmd\b|deet/i.test(full)
+        /치의예|치의학|치과대|치의학전문|치전원|dental\s*school|\bdds\b|\bdmd\b|\bdeet\b/i.test(core)
       );
     case "pharm":
       return (
         r.majorCategory === "약학·약대" ||
-        /약학|약대|제약학|pharmacy|pharmd|peet/i.test(core)
+        /약학|약대|제약학|pharmacy|pharmd|\bpeet\b/i.test(core)
       );
     case "oriental":
       return (
@@ -323,9 +331,11 @@ export function matchesSpecialTrack(r: TrackMatchableRecord, track: SpecialTrack
         /수의예|수의학|수의대|veterinary|\bdvm\b/i.test(core)
       );
     case "grad":
+      if (isUndergrad) return false;
+      if (r.programTrack === "law" || r.programTrack === "mba") return false;
       return (
         r.programTrack === "grad" ||
-        /\bphd\b|\bph\.d\b|석사|박사|석박|대학원|master'?s|m\.s\.|m\.a\.|meng|\bms\b|\bgre\b/i.test(
+        /\bphd\b|\bph\.d\.|석사|박사|석박|대학원|master'?s|\bm\.s\.|\bm\.a\.|meng|mfe|mpp|mpa|\bms\b|\bgre\b/i.test(
           core
         )
       );
