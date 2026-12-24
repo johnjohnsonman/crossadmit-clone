@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { Comment } from "@/lib/types";
 import { useApp } from "@/components/AppContext";
+import { getUi12, fmt12, localizeAdmissionType } from "@/lib/locales12";
 import AdmissionComments from "@/components/admission/AdmissionComments";
 import LikeButton from "@/components/admission/LikeButton";
 import UniversityEmblem from "@/components/UniversityEmblem";
@@ -97,6 +98,7 @@ export default function AdmissionDetailView({
 }: AdmissionDetailViewProps) {
   const { lang } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
 
   const isRejectedStatus = status === "불합격";
   const isWaitlistStatus = status === "대기";
@@ -113,15 +115,8 @@ export default function AdmissionDetailView({
     return s.nameKo && s.nameKo !== s.nameEn && s.region === "KR" ? s.nameKo : undefined;
   };
 
-  const displayAdmissionType = (raw: string) => {
-    if (!raw) return isKo ? "일반전형" : "Regular";
-    if (isKo) return raw;
-    if (raw === "일반전형" || raw === "일반") return "Regular";
-    if (raw === "수시/정시") return "KR Admissions";
-    return raw;
-  };
-
-  const displayUsername = username === "익명" && !isKo ? "Anonymous" : username;
+  const displayAdmissionType = (raw: string) => localizeAdmissionType(raw, lang);
+  const displayUsername = username === "익명" && !isKo ? ui.common.anonymous : username;
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
@@ -133,7 +128,7 @@ export default function AdmissionDetailView({
             className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-3 py-1.5 text-xs font-black text-[#111111]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{isKo ? "전체 로우 데이터" : "All Raw Dataset"}</span>
+            <span>{ui.raw.allRawBtn}</span>
           </Link>
           {primaryUniSlug && (
             <Link
@@ -153,7 +148,7 @@ export default function AdmissionDetailView({
             className="nb-btn bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
           >
             <FilePlus2 className="w-3.5 h-3.5" />
-            <span>{isKo ? "내 합격 기록하기" : "Submit My Decision"}</span>
+            <span>{ui.raw.submitMyDecision}</span>
           </Link>
         </div>
       </div>
@@ -168,29 +163,27 @@ export default function AdmissionDetailView({
               <div className="flex flex-wrap items-center gap-2">
                 {isRejectedStatus ? (
                   <span className="inline-flex items-center gap-1 rounded-md bg-rose-500 text-white px-2.5 py-0.5 text-xs font-black">
-                    <span>{isKo ? "✕ 불합격 기록" : "✕ Rejected"}</span>
+                    <span>✕ {ui.common.rejected}</span>
                   </span>
                 ) : isWaitlistStatus ? (
                   <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 text-[#111111] px-2.5 py-0.5 text-xs font-black">
-                    <span>{isKo ? "⏳ 대기 (WL) 기록" : "⏳ Waitlisted"}</span>
+                    <span>⏳ {ui.common.waitlisted}</span>
                   </span>
                 ) : totalOfferCount >= 2 ? (
                   <span className="inline-flex items-center gap-1 rounded-md bg-[#FDE047] text-[#111111] px-2.5 py-0.5 text-xs font-black">
                     <Trophy className="w-3.5 h-3.5" />
                     <span>
-                      {isKo
-                        ? `${totalOfferCount}관왕 복수합격`
-                        : `${totalOfferCount} Offers · Cross-Admit`}
+                      {totalOfferCount}{ui.common.offers}
                     </span>
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 rounded-md bg-[#A3E635] text-[#111111] px-2.5 py-0.5 text-xs font-black">
                     <GraduationCap className="w-3.5 h-3.5" />
-                    <span>{isKo ? "합격 기록" : "Admitted"}</span>
+                    <span>{ui.common.admitted}</span>
                   </span>
                 )}
                 <span className="rounded bg-white/15 px-2 py-0.5 text-xs font-bold tabular">
-                  {isKo ? `${year}학년도` : `Class of ${year}`}
+                  {fmt12(ui.raw.classOf, { year })}
                 </span>
                 <span className="rounded bg-white/15 px-2 py-0.5 text-xs font-bold">
                   {displayAdmissionType(admissionType)}
@@ -227,20 +220,12 @@ export default function AdmissionDetailView({
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>
                         {status === "등록"
-                          ? isKo
-                            ? "최종 등록 대학"
-                            : "Enrolled University"
+                          ? ui.raw.enrolledSchool
                           : isRejectedStatus
-                          ? isKo
-                            ? "지원 불합격 대학"
-                            : "Rejected"
+                          ? ui.raw.rejectedSchool
                           : isWaitlistStatus
-                          ? isKo
-                            ? "지원 대기 (WL) 대학"
-                            : "Waitlisted"
-                          : isKo
-                          ? "합격 대학"
-                          : "Admitted University"}
+                          ? ui.raw.waitlistedSchool
+                          : ui.raw.admittedSchool}
                       </span>
                     </span>
                     {scholarshipEntry && (
@@ -267,10 +252,10 @@ export default function AdmissionDetailView({
 
                   <div className="flex flex-wrap items-center gap-2 pt-1 text-xs sm:text-sm">
                     <span className="rounded-lg bg-stone-100 border border-stone-200 px-2.5 py-1 font-black text-[#111111]">
-                      {isKo ? `전공: ${major}` : `Major: ${major}`}
+                      {ui.raw.majorLabel}: {major}
                     </span>
                     <span className="text-xs font-bold text-stone-400">
-                      {isKo ? `작성자: ${displayUsername}` : `By: ${displayUsername}`}
+                      {ui.raw.authorLabel}: {displayUsername}
                     </span>
                     {primary.slug && (
                       <Link
@@ -278,7 +263,7 @@ export default function AdmissionDetailView({
                         className="inline-flex items-center gap-1 text-xs font-black text-stone-600 hover:text-[#111111] hover:underline ml-auto"
                       >
                         <Building2 className="w-3.5 h-3.5" />
-                        <span>{isKo ? "대학 라운지 →" : "Univ. Lounge →"}</span>
+                        <span>{ui.raw.loungeBtn}</span>
                       </Link>
                     )}
                   </div>
@@ -293,27 +278,17 @@ export default function AdmissionDetailView({
                   <Sparkles className="w-4 h-4 text-amber-500" />
                   <h2 className="text-base sm:text-lg font-black text-[#111111]">
                     {isRejectedStatus
-                      ? isKo
-                        ? "지원 결과 (불합격)"
-                        : "Application Result (Rejected)"
+                      ? ui.raw.rejectedSchool
                       : isWaitlistStatus
-                      ? isKo
-                        ? "지원 결과 (대기 / Deferred)"
-                        : "Application Result (Waitlisted / Deferred)"
+                      ? ui.raw.waitlistedSchool
                       : totalOfferCount >= 2
-                      ? isKo
-                        ? `동시 합격한 전체 대학 (${totalOfferCount}개교)`
-                        : `All Admitted Universities (${totalOfferCount})`
-                      : isKo
-                      ? "합격 대학"
-                      : "Admitted University"}
+                      ? fmt12(ui.raw.allAdmittedTitle, { n: totalOfferCount })
+                      : ui.raw.admittedSchool}
                   </h2>
                 </div>
                 {totalOfferCount >= 2 && (
                   <span className="text-xs font-bold text-stone-500">
-                    {isKo
-                      ? "다른 합격 대학 카드를 누르면 최종 선택 대학과의 VS 통계로 바로 이동합니다"
-                      : "Click any co-admitted school to open head-to-head VS stats"}
+                    {ui.raw.coAdmitHint}
                   </span>
                 )}
               </div>
@@ -343,13 +318,7 @@ export default function AdmissionDetailView({
                               : "bg-emerald-50 text-emerald-800 border border-emerald-200"
                           }`}
                         >
-                          {school.isEnrolled
-                            ? isKo
-                              ? "✓ 최종 선택"
-                              : "✓ Enrolled"
-                            : isKo
-                            ? "동시 합격"
-                            : "Admitted"}
+                          {school.isEnrolled ? `✓ ${ui.common.enrolled}` : ui.common.admitted}
                         </span>
                         {school.countryCode && (
                           <span className="text-[10px] font-mono font-bold text-stone-400">
@@ -416,9 +385,7 @@ export default function AdmissionDetailView({
                   {waitlistedResolved.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="text-xs font-black text-amber-800 mr-1">
-                        {isKo
-                          ? `⏳ 대기 / Deferred (${waitlistedResolved.length}):`
-                          : `⏳ Waitlisted / Deferred (${waitlistedResolved.length}):`}
+                        ⏳ {ui.common.waitlisted} ({waitlistedResolved.length}):
                       </span>
                       {waitlistedResolved.map((w) => {
                         const label = isKo ? w.nameKo : w.nameEn || w.nameKo;
@@ -444,9 +411,7 @@ export default function AdmissionDetailView({
                   {rejectedResolved.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="text-xs font-black text-rose-700 mr-1">
-                        {isKo
-                          ? `✕ 불합격 (${rejectedResolved.length}):`
-                          : `✕ Rejected (${rejectedResolved.length}):`}
+                        ✕ {ui.common.rejected} ({rejectedResolved.length}):
                       </span>
                       {rejectedResolved.map((j) => {
                         const label = isKo ? j.nameKo : j.nameEn || j.nameKo;
@@ -568,7 +533,7 @@ export default function AdmissionDetailView({
               {review && (
                 <div className="space-y-2">
                   <h3 className="text-xs font-mono font-black text-stone-500">
-                    {isKo ? "SELECTION REASON & REVIEW / 후기 및 학교 선택 이유" : "SELECTION REASON & REVIEW"}
+                    {ui.raw.decisionNoteTitle}
                   </h3>
                   <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-5 text-sm sm:text-base font-medium text-stone-800 leading-relaxed whitespace-pre-line">
                     {review}
@@ -648,18 +613,14 @@ export default function AdmissionDetailView({
               <div className="px-4 py-3 bg-[#FAFAF9] border-b border-stone-200 flex items-center justify-between">
                 <h2 className="text-xs font-black text-[#111111] flex items-center gap-1.5">
                   <Database className="w-3.5 h-3.5" />
-                  <span>
-                    {isKo
-                      ? `${primary.shortName} 다른 실제 합격 기록`
-                      : `More ${primary.shortName} Admissions`}
-                  </span>
+                  <span>{ui.raw.relatedRecordsTitle}</span>
                 </h2>
                 {primary.slug && (
                   <Link
                     href={`/raw?left=${encodeURIComponent(primary.slug)}`}
                     className="text-[11px] font-black text-stone-500 hover:text-[#111111]"
                   >
-                    {isKo ? "전체 →" : "All →"}
+                    {ui.common.all} →
                   </Link>
                 )}
               </div>
@@ -688,7 +649,7 @@ export default function AdmissionDetailView({
                       <div className="flex flex-wrap items-center gap-1 mt-1">
                         {item.offers >= 2 && (
                           <span className="rounded bg-[#FDE047] border border-[#18181B] px-1.5 py-0.2 text-[10px] font-black text-[#111111]">
-                            {isKo ? `${item.offers}관왕` : `${item.offers} Offers`}
+                            {item.offers}{ui.common.offers}
                           </span>
                         )}
                         <span className="rounded bg-stone-100 px-1.5 py-0.2 text-[10px] font-bold text-stone-600">
@@ -705,20 +666,16 @@ export default function AdmissionDetailView({
           {/* 3. Contribute CTA */}
           <section className="nb-box bg-[#18181B] text-white p-5 space-y-3">
             <div className="text-sm font-black text-[#FDE047]">
-              {isKo
-                ? "나도 복수합격 로고 트로피 보드 만들기"
-                : "Build Your Cross-Admit Trophy Board"}
+              {ui.register.title}
             </div>
             <p className="text-xs text-stone-300 leading-relaxed">
-              {isKo
-                ? "합격한 대학들과 최종 등록 대학을 익명으로 남기면 모든 대학 로고가 모인 나만의 합격 기록 페이지와 통계 카드가 자동 생성됩니다."
-                : "Submit your admitted schools and final choice anonymously to generate your shareable offer trophy card and unlock 30-day free Pro access."}
+              {ui.register.subtitle}
             </p>
             <Link
               href="/crossadmit/register"
               className="block text-center rounded-xl bg-[#A3E635] text-[#111111] py-2.5 text-xs font-black"
             >
-              {isKo ? "내 합격 기록 남기기 →" : "Submit My Decision →"}
+              {ui.raw.submitMyDecision} →
             </Link>
           </section>
         </aside>

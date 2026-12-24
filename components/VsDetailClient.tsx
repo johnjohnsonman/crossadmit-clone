@@ -26,6 +26,7 @@ import { useApp } from "./AppContext";
 import { usePageEffectiveLang } from "./usePageEffectiveLang";
 import { pickText, formatUniversityName } from "@/lib/i18n";
 import { getVsCopy, tpl } from "@/lib/vsI18n";
+import { localizeAdmissionType } from "@/lib/locales12";
 import { trackGaEvent } from "@/lib/analytics";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
@@ -1010,7 +1011,7 @@ export default function VsDetailClient({
                           {s.year || "—"}
                         </span>
                         <span className="bg-stone-100 border border-stone-300 rounded px-1.5 py-0.5 text-[11px] font-bold text-stone-700">
-                          {s.admissionType || vc.defaultCycle}
+                          {s.admissionType ? localizeAdmissionType(s.admissionType, lang) : vc.defaultCycle}
                         </span>
                       </div>
                       <Link
@@ -1218,7 +1219,7 @@ export default function VsDetailClient({
                           </td>
                           <td className="px-3 py-3 whitespace-nowrap">
                             <span className="bg-stone-100 border border-stone-300 rounded px-2 py-0.5 text-[11px] font-bold text-stone-700">
-                              {s.admissionType || vc.defaultCycle}
+                              {s.admissionType ? localizeAdmissionType(s.admissionType, lang) : vc.defaultCycle}
                             </span>
                           </td>
                           <td className="px-3 py-3 whitespace-nowrap">
@@ -1283,7 +1284,7 @@ export default function VsDetailClient({
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                                 <div className="bg-white border border-stone-300 rounded-xl p-3 space-y-1.5">
                                   <div className="text-[10px] font-mono font-bold text-stone-500">
-                                    {vc.admissionResultLabel} ({s.year || "—"} · {s.admissionType || vc.defaultCycle})
+                                    {vc.admissionResultLabel} ({s.year || "—"} · {s.admissionType ? localizeAdmissionType(s.admissionType, lang) : vc.defaultCycle})
                                   </div>
                                   <div className="font-black text-sm text-[#111111]">
                                     ✓ {vc.enrolledLabel}: {enrolledDisplay} ({s.registeredMajor})

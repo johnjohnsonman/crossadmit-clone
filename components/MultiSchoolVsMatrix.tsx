@@ -17,6 +17,7 @@ import {
 import { useApp } from "./AppContext";
 import { usePassEntitlement } from "./usePassEntitlement";
 import { formatShortLabel, formatUniversityName } from "@/lib/i18n";
+import { getUi12, fmt12 } from "@/lib/locales12";
 import UniversityEmblem from "./UniversityEmblem";
 import type { PickerUniversity } from "@/lib/homeSnapshot";
 import type {
@@ -81,6 +82,7 @@ export default function MultiSchoolVsMatrix({
 }) {
   const { lang } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
   const { unlocked, startCheckout } = usePassEntitlement();
 
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(() =>
@@ -174,22 +176,20 @@ export default function MultiSchoolVsMatrix({
             {unlocked ? (
               <span className="inline-flex items-center gap-1 rounded bg-[#A3E635] text-[#111111] px-2 py-0.5 text-[10px] font-black">
                 <CheckCircle2 className="w-3 h-3" />
-                <span>{isKo ? "패스 활성화됨" : "PASS UNLOCKED"}</span>
+                <span>{ui.vs.multiUnlocked}</span>
               </span>
             ) : (
               <span className="rounded bg-white/10 text-stone-300 px-2 py-0.5 text-[10px] font-bold">
-                {isKo ? "2개 비교 무료 · 3~6개 다자 비교 Pro" : "2 Schools Free · 3–6 Schools Pro"}
+                {ui.vs.multiFreeNote}
               </span>
             )}
           </div>
           <h2 className="text-lg sm:text-2xl font-black tracking-tight">
-            {isKo
-              ? "3~6개 대학 동시 다자 비교 (수시 6장 · 가나다군 · 복수합격 매트릭스)"
-              : "Compare 3–6 Universities Side-by-Side (All-vs-All Matrix)"}
+            {ui.vs.multiHeaderSub}
           </h2>
         </div>
         <div className="text-xs font-black text-[#FDE047] tabular">
-          {selectedSlugs.length} / 6 {isKo ? "대학 선택됨" : "Selected"}
+          {selectedSlugs.length} / 6 {ui.vs.multiSelected}
         </div>
       </div>
 
@@ -198,7 +198,7 @@ export default function MultiSchoolVsMatrix({
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] font-black text-stone-500 mr-1">
-              {isKo ? "인기 조합:" : "Presets:"}
+              {ui.vs.multiPresets}
             </span>
             {PRESET_PACKS.map((p) => (
               <button
@@ -250,11 +250,7 @@ export default function MultiSchoolVsMatrix({
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder={
-                      isKo
-                        ? `+ 대학 추가 (${selectedSlugs.length}/6 · 예: 성균관대, 한양대, MIT...)`
-                        : `+ Add university (${selectedSlugs.length}/6 · e.g. MIT, UCLA...)`
-                    }
+                    placeholder={ui.vs.multiAddPh}
                     className="w-full rounded-xl border border-stone-300 focus:border-[#18181B] bg-white pl-9 pr-3 py-1.5 text-xs font-bold outline-none"
                   />
                   {searchMatches.length > 0 && (
@@ -284,7 +280,7 @@ export default function MultiSchoolVsMatrix({
         {/* 2. Free Always-Visible #1 Winner Teaser */}
         {loading && !data ? (
           <div className="rounded-2xl border border-stone-200 bg-[#FAFAF9] p-10 text-center text-sm font-black text-stone-500">
-            {isKo ? "다자 비교 매트릭스 계산 중..." : "Computing N×N Cross-Admit Matrix..."}
+            {ui.vs.multiComputing}
           </div>
         ) : data && topWinner ? (
           <div className="space-y-6">
@@ -295,9 +291,7 @@ export default function MultiSchoolVsMatrix({
                 </div>
                 <div>
                   <div className="text-[11px] font-black uppercase tracking-wider text-amber-800">
-                    {isKo
-                      ? `선택한 ${data.count}개 대학 중 종합 선호도 1위`
-                      : `#1 Overall Winner Across ${data.count} Schools`}
+                    {fmt12(ui.vs.multiWinnerLabel, { n: data.count })}
                   </div>
                   <div className="text-lg sm:text-2xl font-black text-[#111111]">
                     #1 {formatUniversityName(topWinner.name, lang, topWinner.countryCode)}
@@ -307,7 +301,7 @@ export default function MultiSchoolVsMatrix({
               <div className="flex items-center gap-4 tabular">
                 <div className="text-right">
                   <div className="text-[10px] font-black text-stone-600 uppercase">
-                    {isKo ? "평균 맞대결 승률" : "Avg Win Rate"}
+                    {ui.vs.multiAvgWin}
                   </div>
                   <div className="text-2xl font-black text-[#111111]">
                     {data.ranking[0].avgWinPct.toFixed(1)}%
@@ -315,7 +309,7 @@ export default function MultiSchoolVsMatrix({
                 </div>
                 <div className="text-right border-l border-amber-400 pl-4">
                   <div className="text-[10px] font-black text-stone-600 uppercase">
-                    {isKo ? "그룹 누적 표본" : "Group Sample"}
+                    {ui.vs.multiGroupSample}
                   </div>
                   <div className="text-lg font-black text-[#111111]">
                     n={data.totalPairSamples.toLocaleString()}
@@ -330,7 +324,7 @@ export default function MultiSchoolVsMatrix({
                 {/* #1 ~ #N Leaderboard */}
                 <div className="space-y-2.5">
                   <h3 className="text-sm font-black text-[#111111]">
-                    {isKo ? `전체 ${data.count}개 대학 종합 순위` : `Full ${data.count}-School Preference Ranking`}
+                    {fmt12(ui.vs.multiFullRankTitle, { n: data.count })}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                     {data.ranking.map((row) => {
@@ -378,16 +372,14 @@ export default function MultiSchoolVsMatrix({
                 {/* N x N Pairwise Win-Rate Matrix */}
                 <div className="space-y-2.5">
                   <h3 className="text-sm font-black text-[#111111]">
-                    {isKo
-                      ? `${data.count}×${data.count} 전체 맞대결 승률 매트릭스 (행 기준 승률)`
-                      : `${data.count}×${data.count} Head-to-Head Matrix (Row Win %)`}
+                    {fmt12(ui.vs.multiMatrixTitle, { n: data.count })}
                   </h3>
                   <div className="overflow-x-auto rounded-xl border-2 border-[#18181B]">
                     <table className="w-full text-xs border-collapse min-w-[520px]">
                       <thead>
                         <tr className="bg-[#18181B] text-white">
                           <th className="p-2.5 text-left font-black">
-                            {isKo ? "행(선택) vs 열" : "Row vs Col"}
+                            {ui.vs.multiRowVsCol}
                           </th>
                           {data.schools.map((col) => (
                             <th key={col.slug} className="p-2.5 text-center font-black">
@@ -429,7 +421,7 @@ export default function MultiSchoolVsMatrix({
                                   >
                                     <div className="font-black text-sm">{cell.winPct.toFixed(1)}%</div>
                                     <div className="text-[10px] font-bold opacity-75">
-                                      {cell.isRealData ? `n=${cell.totalAdmitted}` : isKo ? "추정" : "est"}
+                                      {cell.isRealData ? `n=${cell.totalAdmitted}` : ui.vs.multiEst}
                                     </div>
                                   </Link>
                                 </td>
@@ -453,17 +445,13 @@ export default function MultiSchoolVsMatrix({
                     <div className="space-y-1.5">
                       <span className="inline-flex items-center gap-1 rounded bg-[#A3E635] border border-[#18181B] px-2.5 py-0.5 text-[10px] font-black text-[#111111]">
                         <Sparkles className="w-3 h-3" />
-                        <span>{isKo ? "무료 데이터 입력 또는 $9.90 패스" : "FREE W/ 1 ENTRY OR $9.90 PASS"}</span>
+                        <span>{ui.vs.multiPaywallBadge}</span>
                       </span>
                       <h3 className="text-lg sm:text-xl font-black text-[#111111]">
-                        {isKo
-                          ? `${data.count}개 대학 전체 순위 & ${data.count}×${data.count} 매트릭스 열기`
-                          : `Unlock Full ${data.count}-School Ranking & ${data.count}×${data.count} Matrix`}
+                        {fmt12(ui.vs.multiPaywallTitle, { n: data.count })}
                       </h3>
                       <p className="text-xs font-medium text-stone-600 leading-relaxed">
-                        {isKo
-                          ? "2개 대학 1:1 비교는 평생 무료입니다. 내 합격 데이터 1건만 익명으로 남기면 30일간 무료로 즉시 열리고, 입력 없이 바로 보고 싶으면 $9.90 3년 패스로 열 수 있습니다."
-                          : "2-school comparisons are always free. Share 1 anonymous admission result to unlock 3–6 school matrices + 101,501+ raw records free for 30 days, or skip input with the $9.90 3-Year Pass."}
+                        {ui.vs.multiPaywallDesc}
                       </p>
                     </div>
                     <div className="flex flex-col gap-2.5">
@@ -475,11 +463,7 @@ export default function MultiSchoolVsMatrix({
                         )}`}
                         className="nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] w-full py-3.5 text-sm font-black inline-flex items-center justify-center gap-1.5"
                       >
-                        <span>
-                          {isKo
-                            ? "🎁 내 합격 1건 입력하고 무료로 바로 열기 (30일)"
-                            : "🎁 Share 1 Result & Unlock Free Now (30 Days)"}
-                        </span>
+                        <span>{ui.vs.multiShareUnlockCta}</span>
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                       <button
@@ -489,13 +473,7 @@ export default function MultiSchoolVsMatrix({
                         className="nb-btn bg-[#18181B] text-[#FDE047] hover:bg-stone-800 w-full py-3 text-xs sm:text-sm font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <span>
-                          {checkingOut
-                            ? isKo
-                              ? "결제창 여는 중..."
-                              : "Opening Checkout..."
-                            : isKo
-                            ? "⚡ 또는 입력 없이 $9.90 3년 패스로 바로 열기"
-                            : "⚡ Or skip input — $9.90 3-Year Pass"}
+                          {checkingOut ? ui.vs.multiOpeningCheckout : ui.vs.multiPassUnlockCta}
                         </span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
@@ -503,7 +481,7 @@ export default function MultiSchoolVsMatrix({
                         href="/premium"
                         className="text-xs font-bold text-stone-500 hover:text-[#111111] underline inline-flex items-center justify-center gap-1"
                       >
-                        <span>{isKo ? "패스 혜택 자세히 보기 / 이미 결제한 패스 복원" : "View Pass Details / Restore Pass"}</span>
+                        <span>{ui.vs.multiPassDetailsLink}</span>
                         <ExternalLink className="w-3 h-3" />
                       </Link>
                     </div>

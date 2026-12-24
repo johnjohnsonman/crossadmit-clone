@@ -15,7 +15,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
-import { pickLang } from "@/lib/siteTranslations";
+import { getUi12 } from "@/lib/locales12";
 
 interface MatchedUniPreview {
   slug: string | null;
@@ -36,6 +36,7 @@ const SAMPLE_EMAILS = [
 export default function VerifyUniversityPage() {
   const { lang, verifiedUniversity, setVerifiedUniversity, clearVerifiedUniversity } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
 
   const [step, setStep] = useState<1 | 2>(1);
   const [email, setEmail] = useState("");
@@ -115,33 +116,14 @@ export default function VerifyUniversityPage() {
             <span>ACADEMIC EMAIL VERIFICATION</span>
           </span>
           <span className="bg-white border-2 border-[#111111] px-2.5 py-0.5 text-xs font-black">
-            {pickLang(lang, {
-              ko: "ZERO PII · 이메일 미저장 원칙",
-              en: "ZERO PII · EMAIL NEVER STORED",
-              ja: "ZERO PII・メール非保存",
-              zh: "零隐私存储 · 不保存邮箱",
-            })}
+            {ui.register.verifyZeroPii}
           </span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-          {pickLang(lang, {
-            ko: "학교 이메일(.ac.kr / .edu) 재학·합격 인증",
-            en: "Verify Your University Email (.edu / .ac.uk / .ac.jp / .ac.kr)",
-            ja: "大学メール (.ac.jp / .edu) 在学・合格認証",
-            zh: "大学邮箱 (.edu / .edu.cn / .ac.kr) 在校与录取认证",
-            es: "Verifica tu correo universitario (.edu / .ac)",
-            fr: "Vérifiez votre e-mail universitaire (.edu / .ac)",
-            de: "Universitäts-E-Mail verifizieren (.edu / .ac)",
-            pt: "Verifique seu e-mail universitário (.edu / .ac)",
-          })}
+          {ui.register.verifyTitle}
         </h1>
         <p className="text-xs sm:text-sm font-semibold text-stone-800 leading-relaxed">
-          {pickLang(lang, {
-            ko: "전 세계 주요 대학 및 공인 학술 도메인(.ac.kr, .edu, .ac.uk, .ac.jp, .edu.cn, .edu.sg, .ca 등)으로 소속을 인증하면, 복수합격 기록과 라운지 게시글에 인증 표본 배지(Verified)가 부여됩니다.",
-            en: "Verify with any official university domain (.edu, .ac.uk, .ac.jp, .edu.cn, .ac.kr, .edu.sg, .ca, etc.) to earn a Verified Badge on your cross-admit submissions and university board posts.",
-            ja: "世界中の主要大学ドメイン（.ac.jp, .edu, .ac.uk等）で認証すると、合格データや掲示板投稿に「認証済み(Verified)」バッジが付与されます。",
-            zh: "使用全球高校官方邮箱（.edu、.edu.cn、.ac.uk、.ac.jp、.ac.kr等）完成认证后，您的双录取记录和讨论区帖子将获得 Verified 认证徽章。",
-          })}
+          {ui.register.verifySub}
         </p>
       </section>
 
@@ -211,7 +193,7 @@ export default function VerifyUniversityPage() {
                 step === 1 ? "bg-[#111111] text-[#FDE047]" : "bg-[#A3E635] text-[#111111]"
               }`}
             >
-              {isKo ? "STEP 1 · 학교 이메일 입력" : "STEP 1 · Enter University Email"}
+              {ui.register.verifyStep1}
             </span>
             <span className="text-stone-400">→</span>
             <span
@@ -219,7 +201,7 @@ export default function VerifyUniversityPage() {
                 step === 2 ? "bg-[#111111] text-[#FDE047]" : "bg-stone-100 text-stone-500"
               }`}
             >
-              {isKo ? "STEP 2 · 6자리 코드 확인" : "STEP 2 · Verify 6-Digit Code"}
+              {ui.register.verifyStep2}
             </span>
           </div>
 
@@ -234,7 +216,7 @@ export default function VerifyUniversityPage() {
             <form onSubmit={handleRequestCode} className="space-y-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-black block">
-                  {isKo ? "학교 공식 이메일 주소" : "Official University Email Address"}
+                  {ui.register.verifyEmailLabel}
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2" />

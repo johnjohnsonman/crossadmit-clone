@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { pickText } from "@/lib/i18n";
+import { getUi12 } from "@/lib/locales12";
 import UniversityEmblem from "./UniversityEmblem";
 import type { CoreLang, LocalizedText, StudyInKoreaInfo } from "@/lib/types";
 
@@ -193,7 +194,12 @@ export default function StudyInKoreaClient({
   featuredComparisons: StudyInKoreaComparison[];
 }) {
   const { lang } = useApp();
-  const copy = (COPY as Record<string, typeof COPY.en>)[lang] || COPY.en;
+  const ui = getUi12(lang);
+  const baseCopy = (COPY as Record<string, typeof COPY.en>)[lang] || COPY.en;
+  const copy =
+    lang === "ko" || lang === "en" || lang === "ja" || lang === "zh"
+      ? baseCopy
+      : { ...baseCopy, title: ui.tools.sikTitle, subtitle: ui.tools.sikSub, openLounge: ui.common.detail };
   const isKo = lang === "ko";
 
   const [trackTab, setTrackTab] = useState<TrackTab>("top");

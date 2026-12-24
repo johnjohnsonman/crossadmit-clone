@@ -20,6 +20,7 @@ import {
 import { useApp } from "./AppContext";
 import UniversityEmblem from "./UniversityEmblem";
 import { pickText, getDefaultRegionForLang } from "@/lib/i18n";
+import { getUi12 } from "@/lib/locales12";
 import type { StudyInKoreaInfo, UniversityNotice, WorldRegion } from "@/lib/types";
 
 interface MapUniversity {
@@ -240,6 +241,7 @@ export default function WorldUniversityMap({
 } = {}) {
   const { lang, langChangeNonce, t } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const clusterMarkersRef = useRef<maplibregl.Marker[]>([]);
@@ -726,9 +728,9 @@ export default function WorldUniversityMap({
               className="rounded-lg border border-[#18181B] bg-white px-2 py-1 text-[11px] font-black cursor-pointer outline-none"
               aria-label="Sort universities"
             >
-              <option value="yield">{isKo ? "선호도순 (Cross-Admit)" : "Cross-Admit %"}</option>
-              <option value="members">{isKo ? "인기 멤버순" : "Most Popular"}</option>
-              <option value="name">{isKo ? "이름순" : "Name A–Z"}</option>
+              <option value="yield">{ui.lounge.yieldRate}</option>
+              <option value="members">{ui.vs.sortPopular}</option>
+              <option value="name">A–Z</option>
             </select>
           </div>
 
@@ -743,7 +745,7 @@ export default function WorldUniversityMap({
                   onClick={resetAllFilters}
                   className="rounded-lg border-2 border-[#18181B] bg-[#FDE047] px-3 py-1.5 text-xs font-black cursor-pointer"
                 >
-                  {isKo ? "필터 초기화" : "Reset Filters"}
+                  {ui.common.reset}
                 </button>
               </div>
             ) : (
@@ -860,7 +862,7 @@ export default function WorldUniversityMap({
               title="Reset world view"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{isKo ? "세계 전체" : "World"}</span>
+              <span className="hidden sm:inline">{ui.lounge.worldMap}</span>
             </button>
           </div>
 

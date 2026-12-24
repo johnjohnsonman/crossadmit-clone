@@ -18,12 +18,14 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { getUi12 } from "@/lib/locales12";
 import { usePassEntitlement } from "./usePassEntitlement";
 import { PASS_PLANS, type PassTier } from "@/lib/premium";
 
 export default function PremiumPassClient() {
   const { lang } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
   const { unlocked, tier: activeTier, email: activeEmail, startCheckout, restoreByEmail } =
     usePassEntitlement();
 
@@ -54,11 +56,7 @@ export default function PremiumPassClient() {
     const res = await restoreByEmail(restoreEmail.trim());
     setRestoring(false);
     if (res.ok) {
-      setRestoreStatus(
-        isKo
-          ? "패스 복원이 완료되었습니다! 이제 전체 83,577+건 로우 데이터와 CSV 내보내기를 자유롭게 이용할 수 있습니다."
-          : "Pass restored! You now have full access to all 83,577+ records and exports."
-      );
+      setRestoreStatus(ui.premium.restoreSuccess);
     } else {
       setRestoreStatus(res.error);
     }
@@ -71,22 +69,18 @@ export default function PremiumPassClient() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-md bg-[#FDE047] text-[#111111] px-2.5 py-1 text-xs font-black">
             <Crown className="w-3.5 h-3.5" />
-            <span>{isKo ? "CROSSADMIT PASS · 1회 결제 (구독 없음)" : "CROSSADMIT PASS · ONE-TIME PAYMENT"}</span>
+            <span>{ui.premium.badge}</span>
           </span>
           <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1 text-xs font-bold text-stone-200">
-            {isKo ? "실측 합격 DB 83,577+건 · 120개국 1,142개 대학" : "83,577+ Real Decisions · 1,142 Universities"}
+            101,500+{ui.common.records} · 1,142
           </span>
         </div>
 
-        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight max-w-3xl">
-          {isKo
-            ? "추측이 아닌 101,501건 실측 합격 스펙으로\n가장 확실한 대학 선택을 하세요."
-            : "Make the highest-stakes decision of your life with 101,501+ real cross-admit records."}
+        <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight max-w-3xl whitespace-pre-line">
+          {ui.premium.heroTitle}
         </h1>
         <p className="text-sm sm:text-base text-stone-300 font-medium max-w-2xl leading-relaxed">
-          {isKo
-            ? "내 합격 기록 1건만 익명으로 남기면 30일간 무료로 바로 열리고, 입력 없이 바로 보고 싶다면 자동갱신 없는 1회 결제($9.90)로 3년 내내 의대·SKY·아이비리그·도쿄대·MBA·로스쿨 전체 로우 DB와 CSV/JSON을 무제한 이용하세요."
-            : "Share 1 anonymous admission result to unlock everything free for 30 days — or skip input with one simple $9.90 payment (no subscription) for 3 full years of all 101,501+ records & CSV/JSON exports."}
+          {ui.premium.heroSub}
         </p>
 
         {unlocked ? (
@@ -94,28 +88,15 @@ export default function PremiumPassClient() {
             <div className="flex items-center gap-2 text-sm font-black">
               <ShieldCheck className="w-5 h-5" />
               <span>
-                {isKo
-                  ? `현재 ${
-                      activeTier === "pro"
-                        ? "Pro 평생 패스"
-                        : activeTier === "g2g"
-                        ? "데이터 기여 30일 무료 패스"
-                        : "3년 무제한 패스"
-                    } 활성화됨${activeEmail ? ` (${activeEmail})` : ""}`
-                  : `${
-                      activeTier === "pro"
-                        ? "Lifetime Pro Pass"
-                        : activeTier === "g2g"
-                        ? "30-Day Contributor Free Pass"
-                        : "3-Year All-Access Pass"
-                    } Active${activeEmail ? ` (${activeEmail})` : ""}`}
+                {ui.premium.activePassMsg}
+                {activeEmail ? ` (${activeEmail})` : ""}
               </span>
             </div>
             <Link
               href="/raw"
               className="rounded-lg bg-[#18181B] text-[#FDE047] px-3.5 py-1.5 text-xs font-black inline-flex items-center gap-1"
             >
-              <span>{isKo ? "전체 로우 DB 바로가기" : "Open Full Raw DB"}</span>
+              <span>{ui.premium.openRawBtn}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -123,21 +104,17 @@ export default function PremiumPassClient() {
           <div className="rounded-xl border-2 border-[#A3E635] bg-[#A3E635]/15 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-0.5">
               <div className="text-xs sm:text-sm font-black text-[#A3E635]">
-                {isKo
-                  ? "🎁 결제 없이 0원으로 바로 여는 방법 (Give-to-Get)"
-                  : "🎁 Unlock Everything Free — Share 1 Admission Result"}
+                {ui.premium.g2gTitle}
               </div>
               <p className="text-xs font-medium text-stone-200">
-                {isKo
-                  ? "로그인 없이 내 합격 기록 1건만 30초 익명 입력하면 전체 101,501건 로우 DB + 3~6개 대학 동시 비교가 30일간 즉시 열립니다."
-                  : "No login needed. Log 1 anonymous admission result in 30s to unlock all 101,501+ records & Multi-VS free for 30 days."}
+                {ui.premium.g2gDesc}
               </p>
             </div>
             <Link
               href="/crossadmit/register?unlock=1&returnTo=/raw"
               className="rounded-lg bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-4 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shrink-0"
             >
-              <span>{isKo ? "내 데이터 입력하고 무료로 열기" : "Share 1 Result & Unlock Free"}</span>
+              <span>{ui.premium.g2gCta}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -155,16 +132,14 @@ export default function PremiumPassClient() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="inline-block rounded-md bg-[#A3E635] border border-[#18181B] px-2.5 py-0.5 text-[11px] font-black text-[#111111]">
-              {isKo ? "단 1회 결제 · 자동결제 절대 없음" : "ONE-TIME PAYMENT · ZERO AUTO-RENEWAL"}
+              {ui.premium.oneTimeBadge}
             </span>
             <h2 className="mt-2 text-xl sm:text-2xl font-black text-[#111111]">
-              {isKo
-                ? "결제하면 정확히 이만큼의 실측 자료가 바로 열립니다"
-                : "Exactly what unlocks the second you activate your Pass"}
+              {ui.premium.unlockListTitle}
             </h2>
           </div>
           <span className="text-xs font-black text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5">
-            {isKo ? "✓ 7일 이내 100% 환불 보장" : "✓ 7-Day Full Refund Guarantee"}
+            {ui.premium.refundBadge}
           </span>
         </div>
 

@@ -28,6 +28,7 @@ import { useApp } from "@/components/AppContext";
 import { usePageEffectiveLang } from "@/components/usePageEffectiveLang";
 import { pickText, formatUniversityName } from "@/lib/i18n";
 import { pickLang } from "@/lib/siteTranslations";
+import { getUi12, fmt12 } from "@/lib/locales12";
 import UniversityEmblem from "@/components/UniversityEmblem";
 import SchoolRawDbPanel from "@/components/SchoolRawDbPanel";
 import type { Lang, UniversityProfile, AdmissionRecord, UniversityVideo, UniversityPhoto } from "@/lib/types";
@@ -57,6 +58,7 @@ function UniversityLoungeDetailInner({
   const slug = propSlug || String(params.slug || "snu");
   const { t } = useApp();
   const lang = usePageEffectiveLang(ssrLang);
+  const ui = getUi12(lang);
 
   const initialTabParam = searchParams.get("tab");
   const resolveInitialTab = (): TabKey => {
@@ -259,7 +261,7 @@ function UniversityLoungeDetailInner({
     return (
       <main className="max-w-6xl mx-auto px-4 py-12">
         <div className="nb-box bg-white p-10 text-center text-sm font-black text-stone-600">
-          {isEnUI ? "Loading university board..." : "대학 게시판을 불러오는 중입니다..."}
+          {ui.lounge.loadingBoard}
         </div>
       </main>
     );
@@ -270,10 +272,10 @@ function UniversityLoungeDetailInner({
       <main className="max-w-6xl mx-auto px-4 py-12">
         <div className="nb-box bg-white p-10 text-center space-y-4">
           <h1 className="text-xl font-black">
-            {isEnUI ? "University board not found." : "해당 대학 게시판을 찾을 수 없습니다."}
+            {ui.lounge.notFound}
           </h1>
           <Link href="/lounge" className="nb-btn inline-block bg-[#FDE047] px-5 py-2.5 text-xs font-black">
-            {isEnUI ? "← All University Boards" : "← 전체 대학 게시판"}
+            ← {ui.lounge.allBoards}
           </Link>
         </div>
       </main>
@@ -289,99 +291,12 @@ function UniversityLoungeDetailInner({
   const realPhotos = galleryPhotos.filter((g) => Boolean(g.imageUrl));
 
   const tabs: Array<{ key: TabKey; label: string; icon: typeof Database; count: number }> = [
-    {
-      key: "free",
-      label: pickLang(lang, {
-        ko: "공지 · 게시판",
-        en: "Notice & Board",
-        ja: "お知らせ・掲示板",
-        zh: "公告 · 讨论区",
-        es: "Avisos y Foro",
-        fr: "Annonces & Forum",
-        de: "Hinweise & Forum",
-        pt: "Avisos e Fórum",
-        vi: "Thông báo & Diễn đàn",
-      }),
-      icon: MessageSquare,
-      count: university.freePosts.length + university.notices.length,
-    },
-    {
-      key: "gallery",
-      label: pickLang(lang, {
-        ko: "캠퍼스 갤러리",
-        en: "Campus Gallery",
-        ja: "キャンパス写真",
-        zh: "校园相册",
-        es: "Galería",
-        fr: "Galerie",
-        de: "Galerie",
-        pt: "Galeria",
-        vi: "Ảnh khuôn viên",
-      }),
-      icon: Camera,
-      count: galleryPhotos.length,
-    },
-    {
-      key: "db",
-      label: pickLang(lang, {
-        ko: "합격 DB · VS",
-        en: "Admissions & VS",
-        ja: "合格DB・VS",
-        zh: "录取库 · VS",
-        es: "Admisiones y VS",
-        fr: "Admissions & VS",
-        de: "Daten & VS",
-        pt: "Admissões e VS",
-        vi: "Hồ sơ & VS",
-      }),
-      icon: Database,
-      count: rawTotalCount,
-    },
-    {
-      key: "youtube",
-      label: pickLang(lang, {
-        ko: "캠퍼스 유튜브",
-        en: "YouTube",
-        ja: "YouTube",
-        zh: "校园视频",
-        es: "YouTube",
-        fr: "YouTube",
-        de: "YouTube",
-        pt: "YouTube",
-      }),
-      icon: PlaySquare,
-      count: youtubeVideos.length,
-    },
-    {
-      key: "life",
-      label: pickLang(lang, {
-        ko: "생활·장학 Q&A",
-        en: "Campus Q&A",
-        ja: "生活・奨学金Q&A",
-        zh: "生活与奖学金问答",
-        es: "Q&A Campus",
-        fr: "Q&A Campus",
-        de: "Campus-Q&A",
-        pt: "Q&A Campus",
-      }),
-      icon: Home,
-      count: university.lifeQA.length,
-    },
-    {
-      key: "career",
-      label: pickLang(lang, {
-        ko: "커리어·동문",
-        en: "Careers",
-        ja: "就職・卒業生",
-        zh: "就业与校友",
-        es: "Carreras",
-        fr: "Carrières",
-        de: "Karriere",
-        pt: "Carreiras",
-      }),
-      icon: Briefcase,
-      count: university.careerPosts.length,
-    },
+    { key: "free", label: ui.lounge.tabBoard, icon: MessageSquare, count: university.freePosts.length + university.notices.length },
+    { key: "gallery", label: ui.lounge.tabGallery, icon: Camera, count: galleryPhotos.length },
+    { key: "db", label: ui.lounge.tabDb, icon: Database, count: rawTotalCount },
+    { key: "youtube", label: ui.lounge.tabYoutube, icon: PlaySquare, count: youtubeVideos.length },
+    { key: "life", label: ui.lounge.tabLife, icon: Home, count: university.lifeQA.length },
+    { key: "career", label: ui.lounge.tabCareer, icon: Briefcase, count: university.careerPosts.length },
   ];
 
   return (
@@ -394,13 +309,13 @@ function UniversityLoungeDetailInner({
             className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-3 py-1.5 font-black text-[#111111]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{isEnUI ? "All University Boards" : "전체 대학 게시판"}</span>
+            <span>{ui.lounge.allBoards}</span>
           </Link>
           <Link
             href="/map"
             className="rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-3 py-1.5 font-bold text-stone-700"
           >
-            {isEnUI ? "World Map" : "지도 보기"}
+            {ui.lounge.worldMap}
           </Link>
         </div>
 
@@ -410,7 +325,7 @@ function UniversityLoungeDetailInner({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-3 py-1.5 font-bold text-stone-700"
         >
-          <span>{isEnUI ? "Official Website" : "공식 홈페이지"}</span>
+          <span>{ui.lounge.officialSite}</span>
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </div>
@@ -441,9 +356,7 @@ function UniversityLoungeDetailInner({
               <span className="inline-flex items-center gap-1.5 rounded-md bg-black/70 group-hover:bg-[#FDE047] group-hover:text-[#111111] backdrop-blur-sm border border-white/25 px-2.5 py-1 text-[11px] font-black transition">
                 <Camera className="w-3.5 h-3.5" />
                 <span>
-                  {isEnUI
-                    ? `Campus Gallery (${galleryPhotos.length})`
-                    : `캠퍼스 갤러리 ${galleryPhotos.length}장 보기`}
+                  {ui.lounge.campusGallery} ({galleryPhotos.length})
                 </span>
               </span>
             </div>
@@ -470,7 +383,7 @@ function UniversityLoungeDetailInner({
                 {isIntlSchool && (
                   <span className="rounded-md bg-emerald-50 border border-emerald-300 px-2 py-0.5 text-[11px] font-black text-emerald-900 inline-flex items-center gap-1">
                     <Globe2 className="w-3 h-3" />
-                    <span>{isEnUI ? "Open Global Board" : "해외 대학 자유게시판"}</span>
+                    <span>{ui.lounge.globalBoardBadge}</span>
                   </span>
                 )}
                 {university.studyInKorea?.englishTrack && (
@@ -497,7 +410,7 @@ function UniversityLoungeDetailInner({
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3 py-1.5 text-center min-w-[84px]">
               <div className="text-[10px] font-bold text-stone-500">
-                {isEnUI ? "Admissions DB" : "합격 DB"}
+                {ui.lounge.admissionsDb}
               </div>
               <div className="text-base font-black tabular text-[#111111]">
                 {rawTotalCount.toLocaleString()}
@@ -505,7 +418,7 @@ function UniversityLoungeDetailInner({
             </div>
             <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3 py-1.5 text-center min-w-[84px]">
               <div className="text-[10px] font-bold text-stone-500">
-                {isEnUI ? "Yield" : "동시합격률"}
+                {ui.lounge.yieldRate}
               </div>
               <div className="text-base font-black tabular text-[#111111]">{university.yieldRate}%</div>
             </div>
@@ -514,7 +427,7 @@ function UniversityLoungeDetailInner({
               className="nb-btn bg-[#A3E635] text-[#111111] px-3.5 py-2.5 text-xs font-black inline-flex items-center gap-1.5"
             >
               <FilePlus2 className="w-4 h-4" />
-              <span>{isEnUI ? "Submit Result" : "합격 기록 남기기"}</span>
+              <span>{ui.lounge.submitResult}</span>
             </Link>
           </div>
         </div>
@@ -832,25 +745,21 @@ function UniversityLoungeDetailInner({
                     {[
                       {
                         k: "ALL",
-                        label: isEnUI
-                          ? `All (${university.notices.length + university.freePosts.length})`
-                          : `전체글 (${university.notices.length + university.freePosts.length})`,
+                        label: `${ui.lounge.filterAllPosts} (${university.notices.length + university.freePosts.length})`,
                       },
                       ...(university.notices.length > 0
                         ? [
                             {
                               k: "NOTICE",
-                              label: isEnUI
-                                ? `📢 Notice (${university.notices.length})`
-                                : `📢 공지 (${university.notices.length})`,
+                              label: `${ui.lounge.filterNotice} (${university.notices.length})`,
                             },
                           ]
                         : []),
-                      { k: "HOT", label: isEnUI ? "★ Popular" : "★ 개념글" },
-                      { k: "일반", label: isEnUI ? "General" : "일반" },
-                      { k: "입시/합격", label: isEnUI ? "Admissions" : "입시/합격" },
-                      { k: "생활/기숙사", label: isEnUI ? "Campus & Dorm" : "생활/기숙사" },
-                      { k: "질문", label: isEnUI ? "Q&A" : "질문" },
+                      { k: "HOT", label: ui.lounge.filterHot },
+                      { k: "일반", label: ui.lounge.filterGeneral },
+                      { k: "입시/합격", label: ui.lounge.filterAdmissions },
+                      { k: "생활/기숙사", label: ui.lounge.filterDorm },
+                      { k: "질문", label: ui.lounge.filterQa },
                     ].map((f) => (
                       <button
                         key={f.k}
@@ -871,15 +780,7 @@ function UniversityLoungeDetailInner({
                     onClick={() => setShowWriteForm((v) => !v)}
                     className="nb-btn bg-[#A3E635] text-[#111111] px-3.5 py-1.5 text-xs font-black cursor-pointer"
                   >
-                    {showWriteForm
-                      ? isEnUI
-                        ? "Close Composer"
-                        : "글쓰기 닫기"
-                      : isEnUI
-                      ? "✏️ Post Without Login"
-                      : isIntlSchool
-                      ? "✏️ 해외대 자유 글쓰기 (로그인 X)"
-                      : "✏️ 로그인 없이 글쓰기"}
+                    {showWriteForm ? ui.lounge.closeComposer : ui.lounge.writeNoLogin}
                   </button>
                 </div>
 
@@ -891,14 +792,10 @@ function UniversityLoungeDetailInner({
                     className="w-full text-left rounded-xl border-2 border-dashed border-stone-300 hover:border-[#18181B] bg-white hover:bg-[#FFFBEB] px-4 py-2.5 flex items-center justify-between gap-2 transition cursor-pointer"
                   >
                     <span className="text-xs font-bold text-stone-500 truncate">
-                      {isEnUI
-                        ? `⚡ Write freely on ${university.name.en} board — admissions, dorms, scholarships, campus tips (no login needed)...`
-                        : isIntlSchool
-                        ? `🌍 ${displayName} 해외 대학 자유게시판 — 유학·입시·장학금·기숙사·현지생활 누구나 로그인 없이 자유롭게 작성해 보세요...`
-                        : `⚡ ${displayName} 자유게시판에 로그인 없이 바로 글 남기기 (입시, 기숙사, 수강신청, 질문)...`}
+                      {ui.lounge.quickWritePh}
                     </span>
                     <span className="rounded-md bg-[#18181B] text-[#FDE047] px-2.5 py-1 text-[11px] font-black shrink-0">
-                      {isEnUI ? "Write →" : "글쓰기 →"}
+                      {ui.lounge.writeBtn}
                     </span>
                   </button>
                 )}
@@ -937,13 +834,9 @@ function UniversityLoungeDetailInner({
                     className="nb-box bg-white p-4 space-y-2.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-stone-500">
-                      <span>
-                        {isEnUI
-                          ? "⚡ Free open board — post in any language with just a nickname (no account required)"
-                          : "⚡ 로그인 없이 닉네임만으로 한국어/영어 자유롭게 작성할 수 있습니다"}
-                      </span>
+                      <span>{ui.lounge.quickWritePh}</span>
                       <span className="text-emerald-700 font-black">
-                        {isEnUI ? "Live Saved" : "실시간 저장"}
+                        {ui.lounge.liveSaved}
                       </span>
                     </div>
 
@@ -953,18 +846,16 @@ function UniversityLoungeDetailInner({
                         onChange={(e) => setNewPostTag(e.target.value)}
                         className="sm:col-span-3 rounded-lg border border-stone-300 bg-[#FAFAF9] px-2.5 py-2 text-xs font-black"
                       >
-                        <option value="일반">{isEnUI ? "Tag: General" : "말머리: 일반"}</option>
-                        <option value="입시/합격">{isEnUI ? "Admissions" : "입시/합격"}</option>
-                        <option value="생활/기숙사">{isEnUI ? "Campus & Dorm" : "생활/기숙사"}</option>
-                        <option value="질문">{isEnUI ? "Q&A" : "질문"}</option>
-                        <option value="수강/학점">{isEnUI ? "Courses / GPA" : "수강/학점"}</option>
-                        <option value="유학/장학">{isEnUI ? "Intl / Aid" : "유학/장학"}</option>
+                        <option value="일반">{ui.lounge.filterGeneral}</option>
+                        <option value="입시/합격">{ui.lounge.filterAdmissions}</option>
+                        <option value="생활/기숙사">{ui.lounge.filterDorm}</option>
+                        <option value="질문">{ui.lounge.filterQa}</option>
                       </select>
                       <input
                         type="text"
                         value={guestNick}
                         onChange={(e) => updateGuestNick(e.target.value)}
-                        placeholder={isEnUI ? `Nickname (default: ${defaultNick})` : `닉네임 (기본: ${defaultNick})`}
+                        placeholder={ui.polls.nickPh}
                         maxLength={20}
                         className="sm:col-span-4 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#18181B]"
                       />
@@ -972,7 +863,7 @@ function UniversityLoungeDetailInner({
                         type="password"
                         value={guestPass}
                         onChange={(e) => setGuestPass(e.target.value)}
-                        placeholder={isEnUI ? "Delete PIN (optional)" : "비번 (선택·삭제용)"}
+                        placeholder={ui.polls.pinPh}
                         maxLength={16}
                         className="col-span-2 sm:col-span-5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#18181B]"
                       />
@@ -982,13 +873,7 @@ function UniversityLoungeDetailInner({
                       type="text"
                       value={newPostTitle}
                       onChange={(e) => setNewPostTitle(e.target.value)}
-                      placeholder={
-                        isEnUI
-                          ? "Enter title (e.g., How is freshman housing?, Financial aid tips, Campus food spots...)"
-                          : isIntlSchool
-                          ? "제목을 입력하세요 (예: 기숙사·학비·장학금 질문, 현지 생활 후기, 합격 팁...)"
-                          : "제목을 입력하세요 (예: 기숙사 경쟁률 어떰?, 장학금 후기, 캠퍼스 맛집 추천...)"
-                      }
+                      placeholder={ui.lounge.titlePh}
                       className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:border-[#18181B]"
                     />
 
@@ -996,11 +881,7 @@ function UniversityLoungeDetailInner({
                       value={newPostContent}
                       onChange={(e) => setNewPostContent(e.target.value)}
                       rows={3}
-                      placeholder={
-                        isEnUI
-                          ? "Body text (optional — a short title alone works too!)"
-                          : "본문 내용 (선택사항 — 제목만 짧게 써도 바로 올라갑니다)"
-                      }
+                      placeholder={ui.lounge.bodyPh}
                       className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#18181B] resize-y"
                     />
 
@@ -1010,13 +891,7 @@ function UniversityLoungeDetailInner({
                         disabled={submitting || !newPostTitle.trim()}
                         className="nb-btn bg-[#18181B] text-[#FDE047] disabled:opacity-50 px-5 py-2 text-xs font-black cursor-pointer"
                       >
-                        {submitting
-                          ? isEnUI
-                            ? "Publishing..."
-                            : "등록 중..."
-                          : isEnUI
-                          ? "Publish Post →"
-                          : "로그인 없이 등록 →"}
+                        {submitting ? ui.lounge.publishing : ui.lounge.publishPost}
                       </button>
                     </div>
                   </form>
@@ -1025,11 +900,11 @@ function UniversityLoungeDetailInner({
                 {/* Classic Bulletin Board Table: Pinned Notices First -> Community Posts Immediately Below */}
                 <div className="nb-box bg-white overflow-hidden">
                   <div className="hidden sm:grid sm:grid-cols-12 bg-[#FAFAF9] border-b border-stone-200 px-4 py-2 text-[11px] font-black text-stone-500">
-                    <span className="col-span-2">{isEnUI ? "Tag" : "말머리"}</span>
-                    <span className="col-span-5">{isEnUI ? "Title" : "제목"}</span>
-                    <span className="col-span-2">{isEnUI ? "Author" : "글쓴이"}</span>
-                    <span className="col-span-2 text-center">{isEnUI ? "Date" : "날짜"}</span>
-                    <span className="col-span-1 text-right">{isEnUI ? "Likes" : "추천"}</span>
+                    <span className="col-span-2">{ui.lounge.colTag}</span>
+                    <span className="col-span-5">{ui.lounge.colTitle}</span>
+                    <span className="col-span-2">{ui.lounge.colAuthor}</span>
+                    <span className="col-span-2 text-center">{ui.lounge.colDate}</span>
+                    <span className="col-span-1 text-right">{ui.lounge.colLikes}</span>
                   </div>
 
                   <div className="divide-y divide-stone-100">

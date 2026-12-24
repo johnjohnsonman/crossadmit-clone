@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ExternalLink, Sparkles, ArrowRight } from "lucide-react";
 import { useRouteLang } from "./usePageEffectiveLang";
+import { getUi12 } from "@/lib/locales12";
 import {
   AMAZON_HERO_IMAGES,
   buildAmazonSearchUrl,
@@ -62,6 +63,7 @@ export default function AmazonContextualShelf({
   track,
 }: AmazonContextualShelfProps) {
   const lang = useRouteLang();
+  const ui = getUi12(lang);
   const [visitorCountry, setVisitorCountry] = useState<string>(cachedVisitorCountry || "");
 
   useEffect(() => {
@@ -88,10 +90,7 @@ export default function AmazonContextualShelf({
   const getQuery = (item: AmazonStudentItem) =>
     amazonCountry === "JP" && item.searchQueryJa ? item.searchQueryJa : item.searchQuery;
 
-  const disclosureText =
-    lang === "ko"
-      ? `As an Amazon Associate, CrossAdmit earns from qualifying purchases · ${mp.flag} ${mp.label}`
-      : `As an Amazon Associate, CrossAdmit earns from qualifying purchases · ${mp.flag} ${mp.label}`;
+  const disclosureText = `${ui.store.disclosure} · ${mp.flag} ${mp.label}`;
 
   // ── MODE: POST-SUBMISSION CONGRATS (/crossadmit/register) ──
   if (mode === "congrats" && uniNameEn) {
@@ -104,7 +103,7 @@ export default function AmazonContextualShelf({
             🎉 {lang === "ko" ? `${displayUni} 합격 축하 혜택` : `Congrats on ${displayUni}!`}
           </div>
           <Link href="/store" className="text-xs font-black text-[#FDE047] hover:underline">
-            {lang === "ko" ? "스토어 →" : "Store →"}
+            {ui.store.openStore} →
           </Link>
         </div>
 
@@ -176,14 +175,14 @@ export default function AmazonContextualShelf({
               AMAZON CAMPUS STORE
             </span>
             <h2 className="text-base sm:text-lg font-black text-[#111111]">
-              {lang === "ko" ? "합격 대학 공식 굿즈 & Prime Student" : "Official Merch & Prime Student"}
+              {ui.store.shelfVsTitle}
             </h2>
           </div>
           <Link
             href="/store"
             className="inline-flex items-center gap-1 rounded-xl border-2 border-[#18181B] bg-[#FDE047] px-3.5 py-1.5 text-xs font-black text-[#111111]"
           >
-            <span>{lang === "ko" ? "스토어 전체" : "Full Store"}</span>
+            <span>{ui.store.openStore}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

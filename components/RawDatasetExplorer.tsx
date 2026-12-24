@@ -36,6 +36,7 @@ import { usePassEntitlement } from "./usePassEntitlement";
 import { FREE_RAW_LIMIT, PASS_PLANS } from "@/lib/premium";
 import { formatUniversityName, getDefaultRegionForLang } from "@/lib/i18n";
 import { pickLang } from "@/lib/siteTranslations";
+import { getUi12, fmt12, localizeAdmissionType, localizeStatus } from "@/lib/locales12";
 import {
   SPECIAL_TRACKS,
   isSpecialTrackKey,
@@ -725,11 +726,7 @@ export default function RawDatasetExplorer() {
 
   const handleExportCsv = async () => {
     if (!passUnlocked) {
-      setPaywallToast(
-        lang === "ko"
-          ? "CSV · JSON 일괄 내보내기는 합격 1건 익명 등록(30일 무료) 또는 $9.90 3년 패스로 바로 이용할 수 있습니다."
-          : "Bulk CSV & JSON export unlocks instantly when you share 1 admission result (30d free) or grab the $9.90 Pass."
-      );
+      setPaywallToast(getUi12(lang).raw.exportToast);
       sentinelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -786,11 +783,7 @@ export default function RawDatasetExplorer() {
 
   const handleExportJson = async () => {
     if (!passUnlocked) {
-      setPaywallToast(
-        lang === "ko"
-          ? "CSV · JSON 일괄 내보내기는 합격 1건 익명 등록(30일 무료) 또는 $9.90 3년 패스로 바로 이용할 수 있습니다."
-          : "Bulk CSV & JSON export unlocks instantly when you share 1 admission result (30d free) or grab the $9.90 Pass."
-      );
+      setPaywallToast(getUi12(lang).raw.exportToast);
       sentinelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -872,82 +865,46 @@ export default function RawDatasetExplorer() {
   const remainingCount = Math.max(0, totalFiltered - visibleRows.length);
   const isPaywallGated = !passUnlocked && totalFiltered > FREE_RAW_LIMIT;
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
   const rui = {
-    inclCount: (n: number) =>
-      pickLang(lang, {
-        ko: `포함 ${n.toLocaleString()}건`,
-        en: `${n.toLocaleString()} records`,
-        ja: `${n.toLocaleString()}件`,
-        zh: `含 ${n.toLocaleString()} 条`,
-      }),
-    allOffers: pickLang(lang, { ko: "전체 합격수", en: "All Offers", ja: "全合格数", zh: "全部录取数", es: "Todas ofertas", fr: "Toutes offres", de: "Alle Zusagen", pt: "Todas ofertas" }),
-    multi2: pickLang(lang, { ko: "복수합격 2관왕+", en: "2+ Offers", ja: "2校以上合格", zh: "2校+双录取", es: "2+ Ofertas", fr: "2+ Offres", de: "2+ Zusagen", pt: "2+ Aprovações" }),
-    multi3: pickLang(lang, { ko: "3관왕+", en: "3+ Offers", ja: "3校以上", zh: "3校+", es: "3+ Ofertas", fr: "3+ Offres", de: "3+ Zusagen", pt: "3+ Aprovações" }),
-    multi4: pickLang(lang, { ko: "4관왕+", en: "4+ Offers", ja: "4校以上", zh: "4校+", es: "4+ Ofertas", fr: "4+ Offres", de: "4+ Zusagen", pt: "4+ Aprovações" }),
-    allYears: pickLang(lang, { ko: "전체 연도", en: "All Years", ja: "全年度", zh: "全部年份", es: "Todos los años", fr: "Toutes années", de: "Alle Jahre", pt: "Todos os anos" }),
-    yearSuffix: pickLang(lang, { ko: "학년도", en: "", ja: "年度", zh: "年" }),
-    year2022Below: pickLang(lang, { ko: "2022 이하", en: "2022 & Earlier", ja: "2022以前", zh: "2022及以前" }),
-    allTypes: pickLang(lang, { ko: "전체 전형", en: "All Rounds", ja: "全入試方式", zh: "全部批次", es: "Todas rondas", fr: "Toutes voies", de: "Alle Runden", pt: "Todas modalidades" }),
-    loungeArrow: pickLang(lang, { ko: "라운지 →", en: "Board →", ja: "掲示板 →", zh: "讨论区 →" }),
-    narrowPair: pickLang(lang, { ko: "동시합격 조합으로 좁히기 (+클릭):", en: "Narrow by co-admitted school (+click):", ja: "同時合格校で絞り込む (+クリック):", zh: "按双录取院校筛选 (+点击):" }),
-    pairSampleSuffix: pickLang(lang, { ko: "동시합격 실측", en: "Cross-Admit", ja: "同時合格実測", zh: "双录取实测" }),
-    countUnit: pickLang(lang, { ko: "건", en: "", ja: "件", zh: "条" }),
-    allLabel: pickLang(lang, { ko: "전체", en: "All", ja: "すべて", zh: "全部" }),
-    choseLabel: pickLang(lang, { ko: "선택", en: "Chose", ja: "選択", zh: "选择" }),
-    vsStatsLink: pickLang(lang, { ko: "VS 통계 페이지로 →", en: "Open VS Stats →", ja: "VS統計ページへ →", zh: "查看 VS 统计 →" }),
-    showingCount: (v: number, tot: number) =>
-      pickLang(lang, {
-        ko: `${v.toLocaleString()} / ${tot.toLocaleString()}건 표시 중`,
-        en: `Showing ${v.toLocaleString()} / ${tot.toLocaleString()} records`,
-        ja: `${v.toLocaleString()} / ${tot.toLocaleString()}件を表示中`,
-        zh: `显示 ${v.toLocaleString()} / ${tot.toLocaleString()} 条`,
-      }),
-    fastLoading: pickLang(lang, { ko: "· 빠르게 불러오는 중...", en: "· Loading...", ja: "· 読み込み中...", zh: "· 正在加载..." }),
-    autoScrollHint: pickLang(lang, { ko: "· 아래로 스크롤하면 끊김 없이 자동으로 계속 불러옵니다", en: "· Scroll down to load more automatically", ja: "· 下へスクロールすると自動で続きを読み込みます", zh: "· 向下滚动自动加载更多" }),
-    allShownHint: pickLang(lang, { ko: "· 필터된 전체 로우 데이터를 모두 표시했습니다", en: "· All matching records displayed", ja: "· 条件に一致する全データを表示しました", zh: "· 已显示全部匹配记录" }),
-    loadingMore: pickLang(lang, { ko: "불러오는 중...", en: "Loading...", ja: "読み込み中...", zh: "加载中..." }),
-    expandAllRem: (n: number) =>
-      pickLang(lang, {
-        ko: `남은 ${n.toLocaleString()}건 전부 펼치기`,
-        en: `Load all ${n.toLocaleString()} remaining`,
-        ja: `残り${n.toLocaleString()}件をすべて表示`,
-        zh: `展开剩余 ${n.toLocaleString()} 条`,
-      }),
-    loadBatch: (n: number) =>
-      pickLang(lang, {
-        ko: `${n}건 더 불러오기`,
-        en: `Load ${n} more`,
-        ja: `さらに${n}件読み込む`,
-        zh: `再加载 ${n} 条`,
-      }),
-    generalRound: pickLang(lang, { ko: "일반", en: "Regular", ja: "一般", zh: "常规" }),
-    offersBadge: (n: number) =>
-      pickLang(lang, { ko: `${n}관왕`, en: `${n} Offers`, ja: `${n}冠`, zh: `${n}校录取` }),
+    inclCount: (n: number) => `${n.toLocaleString()}${ui.common.records}`,
+    allOffers: ui.raw.allOffers,
+    multi2: ui.raw.offers2Plus,
+    multi3: ui.raw.offers3Plus,
+    multi4: ui.raw.offers4Plus,
+    allYears: ui.raw.allYears,
+    yearSuffix: isKo ? "학년도" : lang === "ja" ? "年度" : lang === "zh" ? "年" : "",
+    year2022Below: ui.raw.yearEarlier,
+    allTypes: ui.raw.allRounds,
+    loungeArrow: ui.raw.loungeBtn,
+    narrowPair: ui.raw.narrowBySchool,
+    pairSampleSuffix: "Cross-Admit",
+    countUnit: ui.common.records,
+    allLabel: ui.common.all,
+    choseLabel: ui.common.enrolled,
+    vsStatsLink: ui.raw.vsStatsBtn,
+    showingCount: (v: number, tot: number) => fmt12(ui.raw.showingOf, { v: v.toLocaleString(), tot: tot.toLocaleString() }),
+    fastLoading: `· ${ui.common.loading}`,
+    autoScrollHint: ui.raw.autoScrollNote,
+    allShownHint: ui.raw.allShownNote,
+    loadingMore: ui.common.loading,
+    expandAllRem: (n: number) => fmt12(ui.raw.expandRemainingBtn, { rem: n.toLocaleString() }),
+    loadBatch: (n: number) => fmt12(ui.raw.loadMoreBtn, { n }),
+    generalRound: ui.common.regular,
+    offersBadge: (n: number) => `${n}${ui.common.offers}`,
     gpaLabel: isKo ? "내신/GPA" : "GPA",
-    detailTitle: pickLang(lang, { ko: "개별 상세 페이지 열기", en: "Open record detail", ja: "詳細ページを開く", zh: "查看详情页" }),
-    finalEnrolled: pickLang(lang, { ko: "최종 등록:", en: "Enrolled:", ja: "最終進学:", zh: "最终入读:" }),
-    statsWord: pickLang(lang, { ko: "통계", en: "Stats", ja: "統計", zh: "数据" }),
-    detailBoardBtn: pickLang(lang, { ko: "개별 상세 페이지 보기", en: "View Full Record", ja: "個別詳細ページを見る", zh: "查看完整档案" }),
-    specActLabel: pickLang(lang, { ko: "상세 스펙 · 활동:", en: "Profile & Activities:", ja: "スコア・活動:", zh: "背景成绩与活动:" }),
-    testLabel: pickLang(lang, { ko: "시험:", en: "Test:", ja: "試験:", zh: "考试:" }),
-    scholarLabel: pickLang(lang, { ko: "장학:", en: "Aid:", ja: "奨学金:", zh: "奖学金:" }),
-    scrollNextLoading: pickLang(lang, { ko: "다음 기록을 빠르게 불러오는 중입니다...", en: "Loading next batch...", ja: "次のデータを読み込み中...", zh: "正在加载更多记录..." }),
-    scrollNextIdle: (n: number) =>
-      pickLang(lang, {
-        ko: `스크롤하면 다음 기록이 자동 로드됩니다 (남은 ${n.toLocaleString()}건)`,
-        en: `Scroll to auto-load more (${n.toLocaleString()} remaining)`,
-        ja: `スクロールで自動読み込み (残り${n.toLocaleString()}件)`,
-        zh: `滚动自动加载更多 (剩余 ${n.toLocaleString()} 条)`,
-      }),
-    allDoneMsg: (n: number) =>
-      pickLang(lang, {
-        ko: `총 ${n.toLocaleString()}건의 로우 데이터를 모두 확인했습니다.`,
-        en: `You have viewed all ${n.toLocaleString()} matching records.`,
-        ja: `合計 ${n.toLocaleString()}件のローデータをすべて表示しました。`,
-        zh: `已浏览全部 ${n.toLocaleString()} 条原始记录。`,
-      }),
-    backToTop: pickLang(lang, { ko: "맨 위로", en: "Back to top", ja: "トップへ", zh: "返回顶部" }),
-    vsSnuSuffix: pickLang(lang, { ko: "vs 서울대 통계 →", en: "vs SNU Stats →", ja: "vs ソウル大 統計 →", zh: "vs 首尔大 数据 →" }),
+    detailTitle: ui.raw.viewFullRecord,
+    finalEnrolled: `${ui.common.enrolled}:`,
+    statsWord: "VS",
+    detailBoardBtn: ui.raw.viewFullRecord,
+    specActLabel: ui.raw.specAndAct,
+    testLabel: ui.raw.testLabel,
+    scholarLabel: ui.raw.aidLabel,
+    scrollNextLoading: ui.common.loading,
+    scrollNextIdle: (n: number) => `${ui.raw.autoScrollNote} (${n.toLocaleString()})`,
+    allDoneMsg: (n: number) => fmt12(ui.raw.allDone, { tot: n.toLocaleString() }),
+    backToTop: ui.common.backToTop,
+    vsSnuSuffix: "vs SNU →",
   };
 
   return (
@@ -1005,13 +962,7 @@ export default function RawDatasetExplorer() {
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>
-                {passUnlocked
-                  ? lang === "ko"
-                    ? "PASS 활성"
-                    : "PASS ACTIVE"
-                  : lang === "ko"
-                  ? "전체 열람 ($9.90)"
-                  : "Unlock All ($9.90)"}
+                {passUnlocked ? ui.raw.passActive : ui.raw.unlockAllPass}
               </span>
             </Link>
             <Link
@@ -1029,23 +980,23 @@ export default function RawDatasetExplorer() {
           {/* Primary Admission Track Switcher: Global / US / KR */}
           <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-stone-200/80">
             <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 mr-0.5">
-              {lang === "ko" ? "입시 구분" : "Track"}
+              {ui.raw.trackLabel}
             </span>
             {[
               {
                 key: "ALL",
-                label: lang === "ko" ? "전체 · 글로벌" : "Global All",
+                label: ui.raw.trackAll,
                 sub: "",
               },
               {
                 key: "US",
-                label: lang === "ko" ? "🇺🇸 미국입시" : "🇺🇸 US Admissions",
+                label: ui.raw.trackUs,
                 sub: "GPA · SAT · AP",
               },
               {
                 key: "KR",
-                label: lang === "ko" ? "🇰🇷 한국입시" : "🇰🇷 Korea Admissions",
-                sub: lang === "ko" ? "수능 · 내신 · 학종" : "CSAT · GPA",
+                label: ui.raw.trackKr,
+                sub: isKo ? "수능 · 내신 · 학종" : "CSAT · GPA",
               },
             ].map((item) => {
               const active = regionFilter === item.key;
@@ -1350,28 +1301,16 @@ export default function RawDatasetExplorer() {
                 }
                 className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold"
               >
-                <option value="ALL">
-                  {lang === "ko" ? "전체 결과 (합격·대기·불합격)" : lang === "zh" ? "全部结果 (录取·候补·拒信)" : lang === "ja" ? "全結果 (合格・補欠・不合格)" : "All Outcomes"}
-                </option>
-                <option value="ENROLLED">
-                  {lang === "ko" ? "✓ 최종 등록 (Enrolled)" : lang === "zh" ? "✓ 最终入读" : lang === "ja" ? "✓ 最終進学" : "✓ Enrolled"}
-                </option>
-                <option value="ADMITTED">
-                  {lang === "ko" ? "✓ 합격 (등록·합격)" : lang === "zh" ? "✓ 录取 (含入读)" : lang === "ja" ? "✓ 合格" : "✓ Admitted"}
-                </option>
+                <option value="ALL">{ui.raw.allOutcomes}</option>
+                <option value="ENROLLED">{ui.raw.outcomeEnrolled}</option>
+                <option value="ADMITTED">{ui.raw.outcomeAdmitted}</option>
                 <option value="HAS_WAITLIST">
-                  {lang === "ko"
-                    ? `⏳ 대기(WL) 포함 (${summary?.withWaitlisted?.toLocaleString() || "-"})`
-                    : `⏳ Waitlisted (${summary?.withWaitlisted?.toLocaleString() || "-"})`}
+                  {ui.raw.outcomeWaitlist} ({summary?.withWaitlisted?.toLocaleString() || "-"})
                 </option>
                 <option value="HAS_REJECTED">
-                  {lang === "ko"
-                    ? `✕ 불합격 포함 (${summary?.withRejected?.toLocaleString() || "-"})`
-                    : `✕ With Rejections (${summary?.withRejected?.toLocaleString() || "-"})`}
+                  {ui.raw.outcomeRejected} ({summary?.withRejected?.toLocaleString() || "-"})
                 </option>
-                <option value="REJECTED_ONLY">
-                  {lang === "ko" ? "✕ 불합격 단독 기록" : "✕ Rejected Records Only"}
-                </option>
+                <option value="REJECTED_ONLY">{ui.raw.outcomeRejectedOnly}</option>
               </select>
 
               <select
@@ -1417,9 +1356,7 @@ export default function RawDatasetExplorer() {
                 onChange={(e) => setMajorFilter(e.target.value)}
                 className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold max-w-[195px]"
               >
-                <option value="ALL">
-                  {lang === "ko" ? "전체 학과·전공" : lang === "zh" ? "全部专业" : lang === "ja" ? "全学部・専攻" : "All Majors"}
-                </option>
+                <option value="ALL">{ui.raw.allMajors}</option>
                 {majorFacets.map((m) => (
                   <option key={m.label} value={m.label}>
                     {m.label} ({m.count.toLocaleString()})
@@ -1520,7 +1457,7 @@ export default function RawDatasetExplorer() {
                   />
                   <span className="text-sm font-black text-[#111111]">
                     {formatUniversityName(primarySchoolMeta.nameLocalized, lang, primarySchoolMeta.region)}{" "}
-                    {lang === "ko" ? "지원 전체" : lang === "zh" ? "申请全部" : lang === "ja" ? "出願合計" : "Applied Total"}{" "}
+                    {ui.raw.appliedTotal}{" "}
                     {singleSchoolStats.total.toLocaleString()}
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -1533,7 +1470,7 @@ export default function RawDatasetExplorer() {
                           : "bg-stone-50 text-stone-700 border-stone-300 hover:bg-stone-100"
                       }`}
                     >
-                      {lang === "ko" ? "지원 전체" : "All Applied"} ({singleSchoolStats.total.toLocaleString()})
+                      {ui.raw.appliedTotal} ({singleSchoolStats.total.toLocaleString()})
                     </button>
                     <button
                       type="button"
@@ -1549,7 +1486,7 @@ export default function RawDatasetExplorer() {
                           : undefined
                       }
                     >
-                      ✓ {lang === "ko" ? "최종 등록" : "Enrolled"} ({singleSchoolStats.enrolled.toLocaleString()})
+                      ✓ {ui.common.enrolled} ({singleSchoolStats.enrolled.toLocaleString()})
                     </button>
                     <button
                       type="button"
@@ -1560,7 +1497,7 @@ export default function RawDatasetExplorer() {
                           : "bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100"
                       }`}
                     >
-                      ✓ {lang === "ko" ? "합격 전체" : "Admitted"} ({singleSchoolStats.admittedTotal.toLocaleString()})
+                      ✓ {ui.common.admitted} ({singleSchoolStats.admittedTotal.toLocaleString()})
                     </button>
                     <button
                       type="button"
@@ -1571,7 +1508,7 @@ export default function RawDatasetExplorer() {
                           : "bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100"
                       }`}
                     >
-                      ⏳ {lang === "ko" ? "대기 (WL)" : "Waitlisted"} ({singleSchoolStats.waitlisted.toLocaleString()})
+                      ⏳ {ui.common.waitlisted} ({singleSchoolStats.waitlisted.toLocaleString()})
                     </button>
                     <button
                       type="button"
@@ -1582,7 +1519,7 @@ export default function RawDatasetExplorer() {
                           : "bg-rose-50 text-rose-900 border-rose-200 hover:bg-rose-100"
                       }`}
                     >
-                      ✕ {lang === "ko" ? "불합격" : "Rejected"} ({singleSchoolStats.rejected.toLocaleString()})
+                      ✕ {ui.common.rejected} ({singleSchoolStats.rejected.toLocaleString()})
                     </button>
                   </div>
                 </div>
@@ -1863,7 +1800,7 @@ export default function RawDatasetExplorer() {
                           {row.year}
                         </span>
                         <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700">
-                          {row.admissionType && row.admissionType !== "-" ? row.admissionType : rui.generalRound}
+                          {row.admissionType && row.admissionType !== "-" ? localizeAdmissionType(row.admissionType, lang) : rui.generalRound}
                         </span>
                         <span
                           className={`rounded px-1.5 py-0.5 text-[11px] font-black tabular border ${
@@ -1881,22 +1818,12 @@ export default function RawDatasetExplorer() {
                           }`}
                         >
                           {row.status === "불합격"
-                            ? lang === "ko"
-                              ? "✕ 불합격"
-                              : "✕ Rej"
+                            ? `✕ ${ui.common.rejected}`
                             : row.status === "대기"
-                            ? lang === "ko"
-                              ? "⏳ 대기"
-                              : "⏳ WL"
+                            ? `⏳ ${ui.common.waitlisted}`
                             : row.offerCount >= 2
                             ? rui.offersBadge(row.offerCount)
-                            : row.status === "등록"
-                            ? lang === "ko"
-                              ? "✓ 등록"
-                              : "✓ Enr"
-                            : lang === "ko"
-                            ? "✓ 합격"
-                            : "✓ Adm"}
+                            : `✓ ${localizeStatus(row.status, lang)}`}
                         </span>
                       </div>
                       <Link
@@ -1904,7 +1831,7 @@ export default function RawDatasetExplorer() {
                         onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-[11px] font-black text-[#111111] shrink-0"
                       >
-                        <span>{lang === "ko" ? "상세" : "View"}</span>
+                        <span>{ui.common.detail}</span>
                         <ExternalLink className="w-3 h-3" />
                       </Link>
                     </div>
@@ -2159,22 +2086,12 @@ export default function RawDatasetExplorer() {
                             }`}
                           >
                             {row.status === "불합격"
-                              ? lang === "ko"
-                                ? "✕ 불합격"
-                                : "✕ Rej"
+                              ? `✕ ${ui.common.rejected}`
                               : row.status === "대기"
-                              ? lang === "ko"
-                                ? "⏳ 대기"
-                                : "⏳ WL"
+                              ? `⏳ ${ui.common.waitlisted}`
                               : row.offerCount >= 2
                               ? rui.offersBadge(row.offerCount)
-                              : row.status === "등록"
-                              ? lang === "ko"
-                                ? "✓ 등록"
-                                : "✓ Enr"
-                              : lang === "ko"
-                              ? "✓ 합격"
-                              : "✓ Adm"}
+                              : `✓ ${localizeStatus(row.status, lang)}`}
                           </span>
                         </td>
                         <td className="py-3 px-3 align-top border-l-2 border-l-stone-200">
@@ -2194,7 +2111,7 @@ export default function RawDatasetExplorer() {
                                   if (row.registeredSlug) setSingleSchoolFilter(row.registeredSlug);
                                 }}
                                 className="text-[15px] font-black text-[#111111] hover:underline flex items-center gap-1 flex-wrap leading-snug text-left cursor-pointer"
-                                title={`${row.registeredUniversity} 포함 전체 데이터 보기`}
+                                title={row.registeredUniversity}
                               >
                                 <span>
                                   {row.registeredNameLocalized
@@ -2545,29 +2462,23 @@ export default function RawDatasetExplorer() {
                     <span className="inline-flex items-center gap-1.5 rounded-md bg-[#18181B] text-[#FDE047] px-2.5 py-1 text-[11px] font-black">
                       <Lock className="w-3.5 h-3.5" />
                       <span>
-                        {lang === "ko"
-                          ? `나머지 ${remainingCount.toLocaleString()}건 더 보기 · 2가지 해제 방법`
-                          : `UNLOCK ${remainingCount.toLocaleString()} MORE RECORDS · 2 WAYS`}
+                        {fmt12(ui.raw.paywallBadge, { rem: remainingCount.toLocaleString() })}
                       </span>
                     </span>
                     <Link
                       href="/premium"
                       className="text-[11px] font-black text-stone-600 hover:text-[#111111] underline"
                     >
-                      {lang === "ko" ? "이미 결제하셨나요? 이메일 복원 →" : "Already have a Pass? Restore →"}
+                      {ui.raw.alreadyHavePass}
                     </Link>
                   </div>
 
                   <div className="space-y-1">
                     <h3 className="text-base sm:text-xl font-black text-[#111111]">
-                      {lang === "ko"
-                        ? `현재 조건에 맞는 ${remainingCount.toLocaleString()}건의 합격 스펙·후기가 더 있습니다`
-                        : `${remainingCount.toLocaleString()} more real cross-admit profiles match your filter`}
+                      {fmt12(ui.raw.paywallTitle, { rem: remainingCount.toLocaleString() })}
                     </h3>
                     <p className="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed">
-                      {lang === "ko"
-                        ? "바로 결제하지 않으셔도 됩니다. 내 합격 데이터 1건만 익명으로 남기면 즉시 무료로 열리고, 입력 없이 바로 보고 싶으시면 $9.90 3년 패스로 열 수 있습니다."
-                        : "No need to pay right away — share 1 anonymous admission result to unlock everything free for 30 days, or skip input with the $9.90 3-Year Pass."}
+                      {ui.raw.paywallDesc}
                     </p>
                   </div>
 
@@ -2576,17 +2487,13 @@ export default function RawDatasetExplorer() {
                     <div className="rounded-xl border-2 border-[#18181B] bg-white p-4 flex flex-col justify-between gap-3">
                       <div className="space-y-1.5">
                         <span className="inline-block rounded bg-[#A3E635] border border-[#18181B] px-2 py-0.5 text-[10px] font-black text-[#111111]">
-                          {lang === "ko" ? "추천 · 0원 무료 즉시 해제 (30일)" : "RECOMMENDED · FREE 30-DAY UNLOCK"}
+                          {ui.raw.opt1Badge}
                         </span>
                         <h4 className="text-sm sm:text-base font-black text-[#111111]">
-                          {lang === "ko"
-                            ? "내 합격 데이터 1건 입력하고 무료로 열기"
-                            : "Share 1 Admission Result — Unlock Free"}
+                          {ui.raw.opt1Title}
                         </h4>
                         <p className="text-xs font-medium text-stone-600 leading-relaxed">
-                          {lang === "ko"
-                            ? "로그인 없음 · 100% 익명 · 30초 입력. 등록 버튼을 누르는 즉시 전체 101,501건 로우 DB + 3~6개 대학 동시 비교 + CSV/JSON이 열립니다."
-                            : "No login · 100% anonymous · 30 seconds. Unlocks all 101,501+ raw records, 3–6 school Multi-VS & CSV/JSON the second you submit."}
+                          {ui.raw.opt1Desc}
                         </p>
                       </div>
                       <Link
@@ -2597,11 +2504,7 @@ export default function RawDatasetExplorer() {
                         )}`}
                         className="nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] w-full py-2.5 px-4 text-xs sm:text-sm font-black inline-flex items-center justify-center gap-1.5"
                       >
-                        <span>
-                          {lang === "ko"
-                            ? "🎁 데이터 1건 입력하고 무료로 바로 열기 →"
-                            : "🎁 Share 1 Result & Unlock Free Now →"}
-                        </span>
+                        <span>{ui.raw.opt1Cta}</span>
                       </Link>
                     </div>
 
@@ -2609,17 +2512,13 @@ export default function RawDatasetExplorer() {
                     <div className="rounded-xl border-2 border-[#18181B] bg-[#18181B] text-white p-4 flex flex-col justify-between gap-3">
                       <div className="space-y-1.5">
                         <span className="inline-block rounded bg-[#FDE047] px-2 py-0.5 text-[10px] font-black text-[#111111]">
-                          {lang === "ko" ? "입력 없이 바로 · 3년 무제한" : "SKIP INPUT · 3-YEAR ACCESS"}
+                          {ui.raw.opt2Badge}
                         </span>
                         <h4 className="text-sm sm:text-base font-black text-white">
-                          {lang === "ko"
-                            ? "데이터 입력 없이 $9.90 패스로 바로 열기"
-                            : "Skip Input · 3-Year Pass ($9.90)"}
+                          {ui.raw.opt2Title}
                         </h4>
                         <p className="text-xs font-medium text-stone-300 leading-relaxed">
-                          {lang === "ko"
-                            ? "구독 없는 1회 결제($9.90 / 약 ₩13,900)로 학부모·컨설턴트·수험생 누구나 3년 내내 101,501건 전체 열람 + CSV/JSON 무제한."
-                            : "One-time $9.90 payment (no subscription) unlocks 3 full years of all 101,501+ records, future updates & CSV/JSON exports."}
+                          {ui.raw.opt2Desc}
                         </p>
                       </div>
                       <Link
@@ -2628,9 +2527,7 @@ export default function RawDatasetExplorer() {
                       >
                         <Crown className="w-4 h-4" />
                         <span>
-                          {lang === "ko"
-                            ? `3년 패스 ($9.90) · 전체 ${totalFiltered.toLocaleString()}건 열기 →`
-                            : `3-Year Pass ($9.90) · Unlock All ${totalFiltered.toLocaleString()} →`}
+                          {fmt12(ui.raw.opt2Cta, { tot: totalFiltered.toLocaleString() })}
                         </span>
                       </Link>
                     </div>

@@ -20,6 +20,7 @@ import {
 import { useApp } from "./AppContext";
 import { formatShortLabel, formatUniversityName, pickText } from "@/lib/i18n";
 import { localizeMatchupTag, pickLang } from "@/lib/siteTranslations";
+import { getUi12, fmt12 } from "@/lib/locales12";
 import { SPECIAL_TRACKS } from "@/lib/specialTracks";
 import InteractiveVsHero from "./InteractiveVsHero";
 import MultiSchoolVsMatrix from "./MultiSchoolVsMatrix";
@@ -45,6 +46,7 @@ export default function VsHubClient({
   const router = useRouter();
   const { lang, verifiedOnly, toggleVerifiedOnly, t } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
 
   const [comparisons, setComparisons] = useState<ComputedComparison[]>(
     () => initialSnapshot.comparisons
@@ -260,29 +262,10 @@ export default function VsHubClient({
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
-            {pickLang(lang, {
-              ko: "대학 비교 (VS)",
-              en: "University Head-to-Head (VS)",
-              ja: "大学直接比較 (VS)",
-              zh: "高校正面对比 (VS)",
-              es: "Comparación de Universidades (VS)",
-              fr: "Comparateur d'Universités (VS)",
-              de: "Universitäten im Vergleich (VS)",
-              pt: "Comparação de Universidades (VS)",
-              vi: "So sánh Đại học (VS)",
-            })}
+            {ui.vs.arenaTitle}
           </h1>
           <p className="text-xs sm:text-sm font-medium text-stone-500">
-            {pickLang(lang, {
-              ko: "두 대학 선택 → 실제 최종 등록 비율 바로 비교.",
-              en: "Pick two schools → see real cross-admit splits.",
-              ja: "2校を選択 → 実際のW合格進学率をすぐ比較。",
-              zh: "任选两所大学 → 立即查看真实双录取选择比例。",
-              es: "Elige dos universidades → mira la división real de matriculación.",
-              fr: "Choisissez deux écoles → voyez le vrai taux de choix.",
-              de: "Zwei Unis wählen → echte Cross-Admit-Quoten sehen.",
-              pt: "Escolha duas universidades → veja a divisão real.",
-            })}
+            {ui.vs.arenaSub}
           </p>
         </div>
 
@@ -298,27 +281,7 @@ export default function VsHubClient({
           >
             <Crown className="w-3.5 h-3.5" />
             <span>
-              {stageMode === "multi"
-                ? pickLang(lang, {
-                    ko: "1:1 무료 비교로 돌아가기",
-                    en: "Back to Free 1v1",
-                    ja: "無料1対1比較へ戻る",
-                    zh: "返回免费1对1对比",
-                    es: "Volver a 1v1 gratis",
-                    fr: "Retour 1v1 gratuit",
-                    de: "Zurück zu 1v1",
-                    pt: "Voltar ao 1v1 grátis",
-                  })
-                : pickLang(lang, {
-                    ko: "3~6개 대학 동시 비교 (Pro)",
-                    en: "Compare 3–6 Schools (Pro)",
-                    ja: "3〜6校同時比較 (Pro)",
-                    zh: "3–6校同时对比 (Pro)",
-                    es: "Comparar 3–6 Unis (Pro)",
-                    fr: "Comparer 3–6 Écoles (Pro)",
-                    de: "3–6 Unis vergleichen (Pro)",
-                    pt: "Comparar 3–6 Unis (Pro)",
-                  })}
+              {stageMode === "multi" ? ui.vs.backFree1v1 : ui.vs.compare3to6}
             </span>
           </button>
           <button
@@ -330,18 +293,7 @@ export default function VsHubClient({
             className="nb-btn bg-white hover:bg-[#FEF9C3] text-[#111111] px-3.5 py-2 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Shuffle className="w-3.5 h-3.5" />
-            <span>
-              {pickLang(lang, {
-                ko: "랜덤 VS 뽑기",
-                en: "Random Matchup",
-                ja: "ランダムVS",
-                zh: "随机对决",
-                es: "VS Aleatorio",
-                fr: "VS Aléatoire",
-                de: "Zufalls-VS",
-                pt: "VS Aleatório",
-              })}
-            </span>
+            <span>{ui.vs.randomMatchup}</span>
           </button>
           <button
             type="button"
@@ -357,23 +309,7 @@ export default function VsHubClient({
           >
             <HelpCircle className="w-3.5 h-3.5" />
             <span>
-              {quizOpen
-                ? pickLang(lang, {
-                    ko: "비교 모드로 돌아가기",
-                    en: "Back to Comparator",
-                    ja: "比較モードへ戻る",
-                    zh: "返回对比模式",
-                  })
-                : pickLang(lang, {
-                    ko: "블라인드 비율 맞추기",
-                    en: "Blind Guess Quiz",
-                    ja: "進学率当てクイズ",
-                    zh: "盲猜胜率挑战",
-                    es: "Quiz a Ciegas",
-                    fr: "Quiz Aveugle",
-                    de: "Blind-Quiz",
-                    pt: "Quiz às Cegas",
-                  })}
+              {quizOpen ? ui.vs.backComparator : ui.vs.blindQuiz}
             </span>
           </button>
         </div>
@@ -412,17 +348,15 @@ export default function VsHubClient({
             <div className="px-5 py-3.5 bg-[#FAFAF9] border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-black text-[#111111] border-b-2 border-[#FDE047] pb-0.5">
-                  {isKo ? "블라인드 비율 예측 퀴즈" : "BLIND PREFERENCE QUIZ"}
+                  {ui.vs.quizTitle}
                 </span>
                 <span className="text-xs font-semibold text-stone-500">
-                  {isKo
-                    ? "동시 합격자들은 어느 대학을 더 많이 선택했을까요?"
-                    : "Which university did more dual-admitted students choose?"}
+                  {ui.vs.quizPrompt}
                 </span>
               </div>
               <div className="flex items-center gap-3 text-xs font-black tabular">
                 <span className="px-2.5 py-1 rounded-md bg-stone-100 text-[#111111]">
-                  {isKo ? `연속 정답 ${quizStreak}` : `Streak ${quizStreak}`}
+                  {ui.vs.quizStreak} {quizStreak}
                 </span>
                 {quizPlayed > 0 && (
                   <span className="text-stone-500">
@@ -571,7 +505,7 @@ export default function VsHubClient({
                         href={`/vs/${activeQuiz.slug1}-vs-${activeQuiz.slug2}`}
                         className="nb-btn bg-white px-3 py-1.5 text-xs font-black"
                       >
-                        {isKo ? "실제 데이터 보기" : "View Details"}
+                        {ui.vs.quizViewDetails}
                       </Link>
                     )}
                     <button
@@ -579,7 +513,7 @@ export default function VsHubClient({
                       onClick={handleNextQuiz}
                       className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
                     >
-                      <span>{isKo ? "다음 대결" : "Next Matchup"}</span>
+                      <span>{ui.vs.quizNext}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -598,9 +532,7 @@ export default function VsHubClient({
                   PRO · 3~6 VS
                 </span>
                 <span className="text-xs sm:text-sm font-black">
-                  {isKo
-                    ? "2개 비교는 무료 · 수시 6장·복수합격 3~6개 대학을 한 번에 N×N 승률 매트릭스로 비교해 보세요"
-                    : "2-school VS is free · Compare 3 to 6 admitted schools at once in an N×N Cross-Admit Matrix"}
+                  {ui.vs.proMultiBanner}
                 </span>
               </div>
               <button
@@ -609,7 +541,7 @@ export default function VsHubClient({
                 className="nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-4 py-2 text-xs font-black inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
               >
                 <Crown className="w-3.5 h-3.5" />
-                <span>{isKo ? "+ 3~6개 대학 비교 열기" : "+ Compare 3–6 Schools"}</span>
+                <span>{ui.vs.openMultiBtn}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -640,18 +572,7 @@ export default function VsHubClient({
               title={isKo ? "다시 누르면 인기 VS 순서가 새로 섞입니다" : "Click again to re-shuffle popular matchups"}
             >
               <Shuffle className="w-3.5 h-3.5" />
-              <span>
-                {pickLang(lang, {
-                  ko: "인기 랜덤",
-                  en: "Hot Mix",
-                  ja: "人気ランダム",
-                  zh: "热门随机",
-                  es: "Mix Popular",
-                  fr: "Mix Populaire",
-                  de: "Top-Mix",
-                  pt: "Mix Popular",
-                })}
-              </span>
+              <span>{ui.vs.sortHotMix}</span>
             </button>
             <button
               type="button"
@@ -666,18 +587,7 @@ export default function VsHubClient({
               }`}
             >
               <Flame className="w-3.5 h-3.5" />
-              <span>
-                {pickLang(lang, {
-                  ko: "인기 VS (표본순)",
-                  en: "Popular",
-                  ja: "人気順",
-                  zh: "热门对比",
-                  es: "Populares",
-                  fr: "Populaires",
-                  de: "Beliebt",
-                  pt: "Populares",
-                })}
-              </span>
+              <span>{ui.vs.sortPopular}</span>
             </button>
             <button
               type="button"
@@ -692,18 +602,7 @@ export default function VsHubClient({
               }`}
             >
               <Clock className="w-3.5 h-3.5" />
-              <span>
-                {pickLang(lang, {
-                  ko: "최신 VS (최근 기록)",
-                  en: "Latest",
-                  ja: "新着順",
-                  zh: "最新记录",
-                  es: "Recientes",
-                  fr: "Récents",
-                  de: "Neueste",
-                  pt: "Recentes",
-                })}
-              </span>
+              <span>{ui.vs.sortLatest}</span>
             </button>
             <button
               type="button"
@@ -718,18 +617,7 @@ export default function VsHubClient({
               }`}
             >
               <Scale className="w-3.5 h-3.5" />
-              <span>
-                {pickLang(lang, {
-                  ko: "박빙 VS (접전순)",
-                  en: "Closest Split",
-                  ja: "接戦順",
-                  zh: "最胶着对决",
-                  es: "Más Reñidos",
-                  fr: "Plus Serrés",
-                  de: "Knappste",
-                  pt: "Mais Acirrados",
-                })}
-              </span>
+              <span>{ui.vs.sortClosest}</span>
             </button>
           </div>
 
@@ -785,9 +673,7 @@ export default function VsHubClient({
             ))}
           </div>
           <span className="text-xs font-bold text-stone-400 tabular">
-            {isKo
-              ? `총 ${filteredSorted.length.toLocaleString()}개 매치업`
-              : `${filteredSorted.length.toLocaleString()} matchups`}
+            {filteredSorted.length.toLocaleString()}{ui.vs.matchupsUnit}
           </span>
         </div>
 
@@ -795,12 +681,10 @@ export default function VsHubClient({
         {visibleItems.length === 0 ? (
           <div className="nb-box bg-white p-10 text-center space-y-2">
             <p className="text-sm font-black text-[#111111]">
-              {isKo ? "조건에 맞는 VS 대결이 없습니다." : "No matchups found for this filter."}
+              {ui.vs.noMatchups}
             </p>
             <p className="text-xs font-medium text-stone-500">
-              {isKo
-                ? "위 비교기에서 원하는 두 대학을 직접 선택해 즉시 통계를 확인해 보세요."
-                : "Use the comparator above to compare any two universities directly."}
+              {ui.vs.noMatchupsHint}
             </p>
           </div>
         ) : (
@@ -927,7 +811,7 @@ export default function VsHubClient({
                         onClick={(e) => e.stopPropagation()}
                         className="font-black text-[#111111] hover:bg-[#FEF9C3] border border-transparent hover:border-[#18181B] rounded-lg px-2.5 py-1 inline-flex items-center gap-1 transition"
                       >
-                        <span>{isKo ? "상세 통계" : "Full stats"}</span>
+                        <span>{ui.common.detail}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
@@ -945,9 +829,7 @@ export default function VsHubClient({
               onClick={() => setVisibleCount((prev) => prev + 16)}
               className="nb-btn bg-white hover:bg-[#FEF9C3] px-6 py-2.5 text-xs font-black cursor-pointer"
             >
-              {isKo
-                ? `더 많은 VS 대결 보기 (${visibleCount} / ${filteredSorted.length})`
-                : `Load more matchups (${visibleCount} / ${filteredSorted.length})`}
+              {fmt12(ui.raw.loadMoreBtn, { n: Math.min(16, filteredSorted.length - visibleCount) })} ({visibleCount} / {filteredSorted.length})
             </button>
           </div>
         )}

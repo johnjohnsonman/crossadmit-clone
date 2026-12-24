@@ -23,6 +23,7 @@ import { PASS_STORAGE_KEY } from "@/lib/premium";
 import { trackGaEvent } from "@/lib/analytics";
 import AmazonContextualShelf from "@/components/AmazonContextualShelf";
 import { pickText } from "@/lib/i18n";
+import { getUi12 } from "@/lib/locales12";
 import type { WorldRegion } from "@/lib/types";
 
 interface QuickUni {
@@ -563,25 +564,13 @@ export default function QuickGoRegisterClient() {
       {/* Big Simple Hero Header */}
       <header className="nb-box bg-[#FDE047] p-6 sm:p-7 space-y-2.5">
         <div className="inline-flex items-center gap-1.5 rounded-md bg-[#111111] text-[#A3E635] px-2.5 py-1 text-[11px] font-black">
-          <span>
-            {isKo
-              ? "🔓 1건 입력 시 전체 101,501건 로우 DB · 3~6개 대학 동시 비교 30일 무료 즉시 열림"
-              : "🔓 Log 1 result to unlock all 101,501+ raw records & Multi-VS free for 30 days"}
-          </span>
+          <span>{getUi12(lang).register.unlockBanner}</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-[#111111]">
-          {isKo
-            ? isUnlockIntent
-              ? "내 합격 기록 남기고 전체 데이터 바로 열기"
-              : "합격 · 최종 등록 학교 남기기"
-            : isUnlockIntent
-            ? "Share 1 Result & Unlock Full Dataset Free"
-            : "Log your admitted & enrolled school"}
+          {getUi12(lang).register.title}
         </h1>
         <p className="text-sm sm:text-base font-bold text-[#111111]/80">
-          {isKo
-            ? "로그인 없이 30초 익명 입력. 등록을 누르는 즉시 모든 잠금이 풀리고 방금 보던 데이터로 바로 돌아갈 수 있습니다."
-            : "30 seconds, zero login, 100% anonymous. Every lock opens the instant you submit."}
+          {getUi12(lang).register.subtitle}
         </p>
       </header>
 
@@ -591,29 +580,17 @@ export default function QuickGoRegisterClient() {
           <div className="rounded-xl border-2 border-[#111111] bg-[#A3E635] px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-0.5">
               <div className="text-sm sm:text-base font-black text-[#111111]">
-                {isKo
-                  ? "🔓 잠금 해제 완료! 30일간 무료로 모든 데이터가 열렸습니다"
-                  : "🔓 Unlocked! Full 30-day free access is now active"}
+                {getUi12(lang).register.successTitle}
               </div>
               <p className="text-xs font-bold text-[#111111]/80">
-                {isKo
-                  ? "전체 101,501건 로우 DB · 3~6개 대학 동시 비교 · CSV/JSON 추출을 바로 이용하세요."
-                  : "Browse all 101,501+ raw records, 3–6 school Multi-VS & CSV/JSON exports right now."}
+                {getUi12(lang).premium.successSub}
               </p>
             </div>
             <Link
               href={safeReturnTo || "/raw"}
               className="nb-btn bg-[#111111] text-[#FDE047] px-4 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shrink-0"
             >
-              <span>
-                {isKo
-                  ? safeReturnTo
-                    ? "방금 보던 데이터 이어보기"
-                    : "전체 로우 DB 바로 열기"
-                  : safeReturnTo
-                  ? "Return to Unlocked Data"
-                  : "Open Full Raw DB"}
-              </span>
+              <span>{getUi12(lang).premium.openRawBtn}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

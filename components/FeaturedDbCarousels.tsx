@@ -6,6 +6,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
 import { useApp } from "./AppContext";
 import { formatUniversityName } from "@/lib/i18n";
 import { pickLang, SITE_COPY } from "@/lib/siteTranslations";
+import { getUi12, localizeAdmissionType, localizeStatus } from "@/lib/locales12";
 import UniversityEmblem from "./UniversityEmblem";
 import type { LiveWireRecord } from "@/app/api/livewire/route";
 import type { ComputedComparison } from "@/lib/dataStore";
@@ -151,6 +152,7 @@ export function FeaturedHeroCarousel({
 }) {
   const { lang } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
 
   const [deck, setDeck] = useState<LiveWireRecord[]>(() =>
     buildSpotlightDeck(records, false)
@@ -198,7 +200,7 @@ export function FeaturedHeroCarousel({
           <div className="h-20 w-full bg-stone-100 rounded-xl" />
         </div>
         <div className="text-xs font-semibold text-stone-400">
-          {isKo ? "실제 입시 기록을 불러오는 중입니다." : "Loading featured applicant records..."}
+          {ui.common.loading}
         </div>
       </aside>
     );
@@ -261,22 +263,7 @@ export function FeaturedHeroCarousel({
               : r.registeredUniversity;
             const specLine = formatSpecLine(r);
             const label = getEditorialLabel(r, lang);
-            const statusText =
-              r.status === "불합격"
-                ? isKo
-                  ? "불합격"
-                  : "Rejected"
-                : r.status === "대기"
-                ? isKo
-                  ? "대기"
-                  : "Waitlisted"
-                : r.status === "등록"
-                ? isKo
-                  ? "최종 등록"
-                  : "Enrolled"
-                : isKo
-                ? "합격"
-                : "Admitted";
+            const statusText = localizeStatus(r.status, lang);
 
             return (
               <div
@@ -290,7 +277,7 @@ export function FeaturedHeroCarousel({
                       {label}
                     </span>
                     <span className="tabular">
-                      {r.year} · {r.admissionType}
+                      {r.year} · {localizeAdmissionType(r.admissionType, lang)}
                     </span>
                   </div>
 
@@ -335,7 +322,7 @@ export function FeaturedHeroCarousel({
                       {r.alsoAdmitted.length > 0 && (
                         <div className="flex items-baseline gap-2">
                           <span className="font-bold text-stone-400 shrink-0 w-12">
-                            {isKo ? "동시합격" : "Admitted"}
+                            {ui.common.admitted}
                           </span>
                           <span className="font-bold text-stone-800 truncate">
                             {r.alsoAdmitted
@@ -349,7 +336,7 @@ export function FeaturedHeroCarousel({
                       {(r.rejectedSchools?.length || 0) > 0 && (
                         <div className="flex items-baseline gap-2">
                           <span className="font-bold text-rose-500/80 shrink-0 w-12">
-                            {isKo ? "불합격" : "Rejected"}
+                            {ui.common.rejected}
                           </span>
                           <span className="font-semibold text-stone-600 truncate">
                             {r.rejectedSchools
@@ -379,8 +366,7 @@ export function FeaturedHeroCarousel({
                     href={r.detailHref}
                     className="font-black text-[#111111] hover:underline inline-flex items-center gap-1"
                   >
-                    <span>{isKo ? "전체 기록 보기" : "Read full record"}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <span>{ui.raw.viewFullRecord}</span>
                   </Link>
                   <Link
                     href={
@@ -390,7 +376,7 @@ export function FeaturedHeroCarousel({
                     }
                     className="font-semibold text-stone-500 hover:text-[#111111] transition"
                   >
-                    {isKo ? "유사 스펙 매칭" : "Match stats"}
+                    {ui.lounge.matchCardCta}
                   </Link>
                 </div>
               </div>
@@ -486,6 +472,7 @@ export function HeroSideDigest({
 }) {
   const { lang } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
 
   const uniBySlug = useMemo(
     () => new Map(universities.map((u) => [u.slug, u])),
@@ -540,7 +527,7 @@ export function HeroSideDigest({
           href="/raw"
           className="text-[11px] font-bold text-stone-500 hover:text-[#111111] tabular transition"
         >
-          {totalRawCount.toLocaleString()} {isKo ? "건" : "rows"} →
+          {totalRawCount.toLocaleString()}{getUi12(lang).common.records} →
         </Link>
       </div>
 
@@ -609,12 +596,10 @@ export function HeroSideDigest({
       >
         <div className="min-w-0">
           <div className="text-xs font-black text-[#111111]">
-            {isKo ? "내 스펙 유사 지원자 매칭" : "Match Your Applicant Profile"}
+            {getUi12(lang).lounge.matchCardTitle}
           </div>
           <div className="text-[11px] font-medium text-stone-500 truncate">
-            {isKo
-              ? "GPA · 내신 · SAT/수능으로 비슷한 합격·불합격 사례 비교"
-              : "Compare similar GPA & test profiles across real decisions"}
+            {getUi12(lang).lounge.matchCardDesc}
           </div>
         </div>
         <ArrowRight className="w-4 h-4 text-stone-500 group-hover:text-[#111111] group-hover:translate-x-0.5 transition shrink-0" />
@@ -636,6 +621,7 @@ export function FeaturedDbShelf({
 }) {
   const { lang } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
 
   const [theme, setTheme] = useState<FeaturedTheme>("all");
   const [shuffleSeed, setShuffleSeed] = useState(0);

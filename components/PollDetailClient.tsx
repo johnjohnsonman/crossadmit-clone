@@ -21,7 +21,12 @@ import {
   Trash2,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import { pickLang } from "@/lib/siteTranslations";
+import { getUi12 } from "@/lib/locales12";
+import {
+  getLocalizedPollTitle,
+  getLocalizedPollBody,
+  getLocalizedPollOption,
+} from "@/lib/pollTranslations";
 import {
   SEED_DECISION_POLLS,
   type DecisionPoll,
@@ -57,6 +62,7 @@ export default function PollDetailClient({
   const router = useRouter();
   const { lang } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
 
   const [poll, setPoll] = useState<DecisionPoll | null>(initialPoll || null);
   const [allPolls, setAllPolls] = useState<DecisionPoll[]>(() => SEED_DECISION_POLLS);
@@ -207,15 +213,11 @@ export default function PollDetailClient({
     if (!poll) return;
     setCmtErr("");
     if (!cmtStance) {
-      setCmtErr(
-        isKo
-          ? "어느 쪽 편인지(또는 중립) 먼저 선택해 주세요."
-          : "Pick a side (or Neutral) before posting."
-      );
+      setCmtErr(ui.polls.pickSideErr);
       return;
     }
     if (cmtText.trim().length < 2) {
-      setCmtErr(isKo ? "의견을 2자 이상 입력해 주세요." : "Write at least 2 characters.");
+      setCmtErr(ui.polls.minCharsErr);
       return;
     }
     setCmtBusy(true);
@@ -227,7 +229,7 @@ export default function PollDetailClient({
           action: "comment",
           pollId: poll.id,
           stanceId: cmtStance,
-          author: cmtAuthor.trim() || (isKo ? "익명" : "Anonymous"),
+          author: cmtAuthor.trim() || ui.common.anonymous,
           password: cmtPw.trim() || undefined,
           authorToken: getOrCreateAuthorToken(),
           text: cmtText.trim(),
@@ -259,10 +261,10 @@ export default function PollDetailClient({
     if (!poll) return;
     let pw: string | undefined;
     if (!byToken) {
-      const entered = window.prompt(isKo ? "작성 시 입력한 비밀번호를 입력하세요:" : "Enter delete PIN:");
+      const entered = window.prompt(ui.polls.enterPinPrompt);
       if (!entered) return;
       pw = entered.trim();
-    } else if (!window.confirm(isKo ? "내 댓글을 삭제할까요?" : "Delete your comment?")) {
+    } else if (!window.confirm(ui.polls.confirmDeleteComment)) {
       return;
     }
     const res = await fetch("/api/polls", {
@@ -280,13 +282,13 @@ export default function PollDetailClient({
     if (j?.success) {
       setComments((prev) => prev.filter((c) => c.id !== commentId));
     } else {
-      alert(j?.error || (isKo ? "삭제 권한이 없습니다." : "Not authorized."));
+      alert(j?.error || ui.common.notAuthorized);
     }
   };
 
   const handleAuthorAction = async (action: "edit" | "close" | "delete") => {
     if (!poll) return;
-    if (action === "delete" && !window.confirm(isKo ? "이 고민 글을 삭제할까요?" : "Delete this dilemma?")) {
+    if (action === "delete" && !window.confirm(ui.polls.confirmDeletePoll)) {
       return;
     }
     const res = await fetch("/api/polls", {
@@ -301,7 +303,7 @@ export default function PollDetailClient({
     });
     const j = await res.json();
     if (!j?.success) {
-      alert(j?.error || (isKo ? "권한이 없습니다." : "Not authorized."));
+      alert(j?.error || ui.common.notAuthorized);
       return;
     }
     if (action === "delete") {
@@ -329,18 +331,7 @@ export default function PollDetailClient({
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#17202E] hover:bg-[#1F2B3E] border border-slate-700 px-3.5 py-2 text-xs font-black text-slate-200 transition"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>
-                {pickLang(lang, {
-                  ko: "어디갈까요? 전체 보기",
-                  en: "All Polls",
-                  ja: "すべての投票",
-                  zh: "全部选校投票",
-                  es: "Todas las encuestas",
-                  fr: "Tous les sondages",
-                  de: "Alle Umfragen",
-                  pt: "Todas enquetes",
-                })}
-              </span>
+              <span>{ui.polls.allPolls}</span>
             </Link>
 
             {poll && (
@@ -355,7 +346,7 @@ export default function PollDetailClient({
                   }`}
                 >
                   <Bookmark className="w-3.5 h-3.5" fill={bookmarks[poll.id] ? "currentColor" : "none"} />
-                  <span>{pickLang(lang, { ko: "저장", en: "Save", ja: "保存", zh: "收藏", es: "Guardar", fr: "Enregistrer", de: "Speichern", pt: "Salvar" })}</span>
+                  <span>{ui.common.save}</span>
                 </button>
                 <button
                   type="button"
@@ -363,11 +354,7 @@ export default function PollDetailClient({
                   className="rounded-xl bg-[#17202E] hover:bg-[#1F2B3E] border border-slate-700 px-3.5 py-2 text-xs font-black text-slate-200 inline-flex items-center gap-1.5 cursor-pointer transition"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-[#A3E635]" /> : <Share2 className="w-3.5 h-3.5" />}
-                  <span>
-                    {copied
-                      ? pickLang(lang, { ko: "링크 복사 완료!", en: "Link Copied!", ja: "コピー完了!", zh: "已复制链接!", es: "¡Enlace copiado!", fr: "Lien copié !", de: "Link kopiert!", pt: "Link copiado!" })
-                      : pickLang(lang, { ko: "투표 링크 공유", en: "Share Poll", ja: "投票をシェア", zh: "分享投票", es: "Compartir", fr: "Partager", de: "Teilen", pt: "Compartilhar" })}
-                  </span>
+                  <span>{copied ? ui.common.copied : ui.polls.sharePoll}</span>
                 </button>
               </div>
             )}
@@ -375,18 +362,18 @@ export default function PollDetailClient({
 
           {loading ? (
             <div className="rounded-2xl border border-slate-800 bg-[#17202E] p-12 text-center text-sm font-bold text-slate-400">
-              {isKo ? "고민 투표를 불러오는 중입니다..." : "Loading poll..."}
+              {ui.polls.loadingPoll}
             </div>
           ) : !poll ? (
             <div className="rounded-2xl border border-slate-800 bg-[#17202E] p-12 text-center space-y-4">
               <div className="text-lg font-black text-white">
-                {isKo ? "해당 고민을 찾을 수 없습니다." : "Poll not found."}
+                {ui.polls.pollNotFound}
               </div>
               <Link
                 href="/poll"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#FDE047] text-[#111111] px-5 py-2.5 text-sm font-black"
               >
-                <span>{isKo ? "전체 고민 보러가기" : "Back to Polls"}</span>
+                <span>{ui.polls.backToPolls}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -410,14 +397,14 @@ export default function PollDetailClient({
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" />
-                        <span>{poll.closed ? (isKo ? "투표 마감" : "Closed") : `D-${poll.daysLeft}`}</span>
+                        <span>{poll.closed ? ui.common.closed : `D-${poll.daysLeft}`}</span>
                       </span>
                       <span className="tabular-nums">
-                        · {isKo ? `총 ${formatVoteCount(totalVotes, true)}명 투표` : `${formatVoteCount(totalVotes, false)} votes`}
+                        · {formatVoteCount(totalVotes, isKo)}{ui.common.votes}
                       </span>
                     </div>
                     <h1 className="text-xl sm:text-3xl font-black text-white leading-tight tracking-tight">
-                      {isKo ? poll.titleKo : poll.titleEn}
+                      {getLocalizedPollTitle(poll, lang)}
                     </h1>
                   </div>
                 </div>
@@ -452,7 +439,7 @@ export default function PollDetailClient({
                       </div>
                     ) : (
                       <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed whitespace-pre-line">
-                        {isKo ? poll.bodyKo : poll.bodyEn}
+                        {getLocalizedPollBody(poll, lang)}
                       </p>
                     )}
 
@@ -496,13 +483,7 @@ export default function PollDetailClient({
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs font-black text-slate-400">
                     <span>
-                      {myChoice
-                        ? isKo
-                          ? "✓ 투표가 반영되었습니다"
-                          : "✓ Your vote has been counted"
-                        : isKo
-                        ? "로그인 없이 원하는 대학을 클릭해 바로 투표하세요"
-                        : "Click an option to vote instantly (no login)"}
+                      {myChoice ? ui.polls.votedConfirmed : ui.polls.clickToVote}
                     </span>
                   </div>
 
@@ -533,7 +514,7 @@ export default function PollDetailClient({
                             />
                             <span className="text-base sm:text-lg font-black text-white truncate">
                               {chosen ? "✓ " : ""}
-                              {isKo ? opt.labelKo : opt.labelEn}
+                              {getLocalizedPollOption(opt, poll.id, lang)}
                             </span>
                           </div>
                           <div className="text-right shrink-0 tabular-nums">
@@ -541,7 +522,7 @@ export default function PollDetailClient({
                               {pct > 0 && pct < 1 ? "<1%" : `${pct.toFixed(1)}%`}
                             </div>
                             <div className="text-[11px] font-bold text-slate-400">
-                              {opt.votes.toLocaleString()}{isKo ? "표" : " votes"}
+                              {opt.votes.toLocaleString()}{ui.common.votes}
                             </div>
                           </div>
                         </div>
@@ -557,7 +538,7 @@ export default function PollDetailClient({
                   <div className="flex items-center gap-2">
                     <MessageSquare className="w-5 h-5 text-[#FDE047]" />
                     <h2 className="text-lg font-black text-white">
-                      {isKo ? `익명 토론 댓글 (${comments.length})` : `Anonymous Debate (${comments.length})`}
+                      {ui.polls.debateTitle} ({comments.length})
                     </h2>
                   </div>
 
@@ -572,7 +553,7 @@ export default function PollDetailClient({
                           : "bg-slate-800 text-slate-400 hover:text-white"
                       }`}
                     >
-                      {isKo ? "전체" : "All"}
+                      {ui.common.all}
                     </button>
                     {poll.options.map((opt) => (
                       <button
@@ -585,7 +566,7 @@ export default function PollDetailClient({
                             : "bg-slate-800 text-slate-400 hover:text-white"
                         }`}
                       >
-                        {isKo ? opt.labelKo : opt.labelEn}
+                        {getLocalizedPollOption(opt, poll.id, lang)}
                       </button>
                     ))}
                     <button
@@ -597,7 +578,7 @@ export default function PollDetailClient({
                           : "bg-slate-800 text-slate-400 hover:text-white"
                       }`}
                     >
-                      {isKo ? "중립" : "Neutral"}
+                      {ui.common.neutral}
                     </button>
                   </div>
                 </div>
@@ -608,7 +589,7 @@ export default function PollDetailClient({
                   className="rounded-2xl bg-[#101724] border border-slate-800 p-4 space-y-3"
                 >
                   <div className="text-xs font-black text-slate-300">
-                    {isKo ? "어느 대학 편인가요? (필수 선택)" : "Pick your side (required)"}
+                    {ui.polls.pickSideRequired}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {poll.options.map((opt) => (
@@ -622,7 +603,7 @@ export default function PollDetailClient({
                             : "bg-[#17202E] text-slate-300 border-slate-700 hover:border-slate-500"
                         }`}
                       >
-                        {isKo ? opt.labelKo : opt.labelEn}
+                        {getLocalizedPollOption(opt, poll.id, lang)}
                       </button>
                     ))}
                     <button
@@ -634,7 +615,7 @@ export default function PollDetailClient({
                           : "bg-[#17202E] text-slate-300 border-slate-700 hover:border-slate-500"
                       }`}
                     >
-                      {isKo ? "중립" : "Neutral"}
+                      {ui.common.neutral}
                     </button>
                   </div>
 
@@ -645,14 +626,14 @@ export default function PollDetailClient({
                       type="text"
                       value={cmtAuthor}
                       onChange={(e) => setCmtAuthor(e.target.value)}
-                      placeholder={isKo ? "닉네임 (선택 · 기본 익명)" : "Nickname (optional)"}
+                      placeholder={ui.polls.nickPh}
                       className="rounded-xl bg-[#17202E] border border-slate-700 px-3 py-2 text-xs font-bold text-white outline-none"
                     />
                     <input
                       type="password"
                       value={cmtPw}
                       onChange={(e) => setCmtPw(e.target.value)}
-                      placeholder={isKo ? "삭제용 비번 (선택)" : "Delete PIN (optional)"}
+                      placeholder={ui.polls.pinPh}
                       className="rounded-xl bg-[#17202E] border border-slate-700 px-3 py-2 text-xs font-bold text-white outline-none"
                     />
                   </div>
@@ -662,11 +643,7 @@ export default function PollDetailClient({
                       type="text"
                       value={cmtText}
                       onChange={(e) => setCmtText(e.target.value)}
-                      placeholder={
-                        isKo
-                          ? "재학생·합격생·경험자의 솔직한 조언을 남겨주세요..."
-                          : "Share honest advice (no login needed)..."
-                      }
+                      placeholder={ui.polls.commentPh}
                       className="flex-1 rounded-xl bg-[#17202E] border border-slate-700 focus:border-[#FDE047] px-3.5 py-2.5 text-sm font-medium text-white outline-none"
                     />
                     <button
@@ -675,7 +652,7 @@ export default function PollDetailClient({
                       className="rounded-xl bg-[#FDE047] hover:bg-[#fef08a] text-[#111111] px-5 py-2.5 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                     >
                       <Send className="w-4 h-4" />
-                      <span>{isKo ? "등록" : "Post"}</span>
+                      <span>{ui.common.post}</span>
                     </button>
                   </div>
                 </form>
@@ -684,22 +661,18 @@ export default function PollDetailClient({
                 <div className="space-y-3">
                   {loadingComments ? (
                     <div className="text-xs text-slate-500 py-6 text-center">
-                      {isKo ? "댓글 불러오는 중..." : "Loading comments..."}
+                      {ui.polls.loadingComments}
                     </div>
                   ) : visibleComments.length === 0 ? (
                     <div className="text-xs text-slate-500 py-8 text-center rounded-2xl border border-dashed border-slate-800">
-                      {isKo ? "아직 댓글이 없습니다. 첫 번째 조언을 남겨보세요!" : "No comments yet — be the first!"}
+                      {ui.polls.noComments}
                     </div>
                   ) : (
                     visibleComments.map((c) => {
                       const matchedOpt = poll.options.find((o) => o.id === c.stanceId);
                       const stanceLabel = matchedOpt
-                        ? isKo
-                          ? matchedOpt.labelKo
-                          : matchedOpt.labelEn
-                        : isKo
-                        ? "중립"
-                        : "Neutral";
+                        ? getLocalizedPollOption(matchedOpt, poll.id, lang)
+                        : ui.common.neutral;
                       const canDelete = Boolean(myCommentIds[c.id] || c.hasPassword);
                       return (
                         <div
@@ -750,17 +723,13 @@ export default function PollDetailClient({
             >
               <div className="inline-flex items-center gap-1.5 text-[11px] font-black text-[#FDE047]">
                 <BarChart3 className="w-3.5 h-3.5" />
-                <span>{isKo ? "실제 합격자 통계 데이터" : "REAL CROSS-ADMIT DATA"}</span>
+                <span>{ui.polls.realDataBadge}</span>
               </div>
               <div className="text-sm font-black text-white group-hover:text-[#FDE047] transition">
-                {isKo
-                  ? "이 대학들 실제 동시합격 선택률 보러가기 →"
-                  : "See real cross-admit enrollment split →"}
+                {ui.polls.realDataTitle}
               </div>
               <p className="text-[11px] text-slate-400 font-medium">
-                {isKo
-                  ? "투표 의견과 함께 실제 등록자 스펙·비율까지 비교해 보세요."
-                  : "Compare community votes against actual revealed enrollment stats."}
+                {ui.polls.realDataDesc}
               </p>
             </Link>
           )}
@@ -772,10 +741,10 @@ export default function PollDetailClient({
           >
             <div className="inline-flex items-center gap-1 text-[11px] font-black text-[#A3E635]">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{isKo ? "올리면 30일 Pro 무료" : "UNLOCK 30D PRO FREE"}</span>
+              <span>{ui.polls.unlockProBadge}</span>
             </div>
             <div className="text-sm font-black text-white flex items-center justify-between">
-              <span>{isKo ? "나도 내 고민 올리기" : "Post Your Own Dilemma"}</span>
+              <span>{ui.polls.postOwnDilemma}</span>
               <Plus className="w-4 h-4 text-[#A3E635]" />
             </div>
           </Link>
@@ -785,10 +754,10 @@ export default function PollDetailClient({
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-black text-white">
                 <Flame className="w-4 h-4 text-[#FDE047]" />
-                <span>{isKo ? "지금 뜨거운 다른 고민" : "More Hot Dilemmas"}</span>
+                <span>{ui.polls.moreHot}</span>
               </span>
               <Link href="/poll" className="text-[11px] font-bold text-slate-400 hover:text-[#FDE047]">
-                {isKo ? "전체 →" : "All →"}
+                {ui.common.all} →
               </Link>
             </div>
 
@@ -804,14 +773,14 @@ export default function PollDetailClient({
                     className="block py-3 first:pt-1 last:pb-0 group space-y-1.5"
                   >
                     <div className="text-xs font-black text-slate-200 group-hover:text-[#FDE047] transition line-clamp-2 leading-snug">
-                      {isKo ? rp.titleKo : rp.titleEn}
+                      {getLocalizedPollTitle(rp, lang)}
                     </div>
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 tabular-nums">
                       <span className="text-sky-300 font-black">
-                        {isKo ? lead?.labelKo : lead?.labelEn} {leadPct}%
+                        {lead ? getLocalizedPollOption(lead, rp.id, lang) : ""} {leadPct}%
                       </span>
                       <span>
-                        {isKo ? `투표 ${formatVoteCount(tot, true)}` : `${formatVoteCount(tot, false)} votes`} · D-{rp.daysLeft}
+                        {formatVoteCount(tot, isKo)}{ui.common.votes} · D-{rp.daysLeft}
                       </span>
                     </div>
                   </Link>

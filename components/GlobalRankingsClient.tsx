@@ -15,6 +15,7 @@ import {
 import { useApp } from "./AppContext";
 import UniversityEmblem from "./UniversityEmblem";
 import { formatUniversityName, getDefaultRegionForLang } from "@/lib/i18n";
+import { getUi12 } from "@/lib/locales12";
 import { COUNTRY_LABELS_KO } from "@/lib/usNewsRankings";
 import type { RankedUniversityRow } from "@/app/api/rankings/route";
 
@@ -35,6 +36,7 @@ const REGION_IDS = [
 
 export default function GlobalRankingsClient() {
   const { lang, langChangeNonce, t } = useApp();
+  const ui = getUi12(lang);
 
   const [region, setRegion] = useState<string>(() => getDefaultRegionForLang(lang));
   const [sort, setSort] = useState("preference");
@@ -139,7 +141,7 @@ export default function GlobalRankingsClient() {
               className="nb-btn bg-[#A3E635] text-[#111111] px-4 py-2.5 text-xs font-black inline-flex items-center gap-1.5"
             >
               <Trophy className="w-4 h-4" />
-              <span>{lang === "ko" ? "승률(%) 구간표" : "Rate % Bands"}</span>
+              <span>{ui.tools.tierTabBands}</span>
             </Link>
           </div>
         </div>
@@ -148,21 +150,21 @@ export default function GlobalRankingsClient() {
         <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/15">
           <span className="rounded-lg bg-[#FDE047] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5">
             <Trophy className="w-3.5 h-3.5" />
-            <span>{lang === "ko" ? "글로벌 랭킹표" : "Global Leaderboard"}</span>
+            <span>{ui.lounge.rankingsTitle}</span>
           </span>
           <Link
             href="/tier"
             className="rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5 transition"
           >
             <span>📊</span>
-            <span>{lang === "ko" ? "Cross-Admit 승률(%) 구간표" : "Cross-Admit Rate % Bands"}</span>
+            <span>{ui.tools.tierTabBands}</span>
           </Link>
           <Link
             href="/tier?tab=bracket"
             className="rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5 transition"
           >
             <span>⚔️</span>
-            <span>{lang === "ko" ? "국가·테마별 이상형 월드컵" : "Country & Theme World Cup"}</span>
+            <span>{ui.tools.tierTabWorldCup}</span>
           </Link>
         </div>
       </section>

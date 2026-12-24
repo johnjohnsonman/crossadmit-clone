@@ -20,6 +20,7 @@ import {
   Globe2,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { getUi12 } from "@/lib/locales12";
 
 const PARTNER_CATEGORIES = [
   {
@@ -186,6 +187,7 @@ const TARGET_COUNTRY_OPTIONS = [
 export default function PartnersHubClient() {
   const { lang } = useApp();
   const isEn = lang !== "ko";
+  const ui = getUi12(lang);
 
   const [inquiryType, setInquiryType] = useState("Study in Korea 파트너 입점");
   const [category, setCategory] = useState("입시 컨설팅 · 유학원");
@@ -257,11 +259,7 @@ export default function PartnersHubClient() {
       setWebsite("");
       setMessage("");
     } catch {
-      setErrorMsg(
-        isEn
-          ? "Network error. Please try again in a moment."
-          : "네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
-      );
+      setErrorMsg(ui.common.networkError);
     } finally {
       setSubmitting(false);
     }
@@ -278,18 +276,14 @@ export default function PartnersHubClient() {
                 CROSSADMIT BUSINESS &amp; PARTNERS
               </span>
               <span className="rounded-md bg-[#A3E635] text-[#111111] px-2.5 py-0.5 text-xs font-black">
-                {isEn ? "OFFICIAL PARTNERS OPEN" : "STUDY IN KOREA 공식 파트너 모집"}
+                {ui.partners.badge}
               </span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-              {isEn
-                ? "Reach 3.37M+ High-Intent Global & Study-in-Korea Applicants"
-                : "337만+ 글로벌 수험생 · 한국 유학(Study in Korea) 핵심 수요와 귀사를 직접 연결합니다"}
+              {ui.partners.heroTitle}
             </h1>
             <p className="text-xs sm:text-sm text-stone-300 font-medium leading-relaxed">
-              {isEn
-                ? "Partner with CrossAdmit to connect directly with dual-admitted students choosing their university, housing, Korean language academy, visa agency, moving service, and SIM/banking right before enrollment."
-                : "입시 컨설팅·한국어 어학원·유학생 주거(원룸/쉐어하우스)·이사/공항픽업·비자/행정사·유심/해외송금·대학 입학처까지 — 입학과 유학 정착 직전의 최고 구매의도 타겟에게 브랜드와 상담 창구를 바로 연결하세요."}
+              {ui.partners.heroSub}
             </p>
           </div>
 

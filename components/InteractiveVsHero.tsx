@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { formatUniversityName, formatShortLabel } from "@/lib/i18n";
+import { getUi12, localizeAdmissionType } from "@/lib/locales12";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
 import { VsAnimatedBar, useAnimatedPct } from "./VsAnimatedBar";
@@ -709,7 +710,8 @@ export default function InteractiveVsHero({
 
   const pairUrl = `/vs/${encodeURIComponent(leftUni.slug)}-vs-${encodeURIComponent(rightUni.slug)}`;
   const hasRealData = stats.totalAdmitted > 0 && stats.dataSource !== "none" && stats.dataSource !== "estimated";
-  const noDataLabel = lang === "ko" ? "데이터 없음" : lang === "zh" ? "暂无数据" : lang === "ja" ? "データなし" : "No data";
+  const ui = getUi12(lang);
+  const noDataLabel = ui.common.noData;
   const leftWins = hasRealData && stats.leftPct >= stats.rightPct;
   const leftDisplayName = formatUniversityName(leftUni.name, lang, leftUni.countryCode);
   const rightDisplayName = formatUniversityName(rightUni.name, lang, rightUni.countryCode);
@@ -752,13 +754,7 @@ export default function InteractiveVsHero({
         </div>
         <div className="text-xs sm:text-sm font-bold text-stone-600 bg-stone-100 border border-stone-200 rounded-lg px-3.5 py-2 tabular self-start shrink-0">
           {!hasRealData
-            ? lang === "ko"
-              ? "데이터 없음 (n=0)"
-              : lang === "zh"
-                ? "暂无实测数据 (n=0)"
-                : lang === "ja"
-                  ? "実測データなし (n=0)"
-                  : "No data yet (n=0)"
+            ? `${ui.common.noData} (n=0)`
             : `${t.hero.samplePrefix} n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`}
         </div>
       </div>
@@ -833,10 +829,10 @@ export default function InteractiveVsHero({
             type="button"
             onClick={handleSpinHotVs}
             className="border border-[#18181B] bg-[#FEF9C3] hover:bg-[#FDE047] rounded-lg px-3 py-1.5 text-xs font-black text-[#111111] inline-flex items-center gap-1 cursor-pointer transition"
-            title={lang === "ko" ? "다른 인기 대결 보기" : lang === "ja" ? "別の人気対決を見る" : "Spin another hot VS"}
+            title={ui.vs.nextHotVs}
           >
             <Shuffle className="w-3.5 h-3.5" />
-            <span className="md:hidden">{lang === "ko" ? "다른 대결" : lang === "ja" ? "別対決" : "Next VS"}</span>
+            <span className="md:hidden">{ui.vs.nextHotVs}</span>
           </button>
         </div>
 
@@ -906,13 +902,7 @@ export default function InteractiveVsHero({
         ) : (
           <div className="h-11 rounded-xl border-2 border-[#18181B] bg-stone-100 flex text-sm font-black tabular overflow-hidden">
             <div className="w-full flex items-center justify-center text-xs sm:text-sm font-bold text-stone-500 px-3 text-center">
-              {lang === "ko"
-                ? "데이터 없음 · 첫 실측 기록을 남겨주세요"
-                : lang === "zh"
-                  ? "暂无数据 · 尚无实测同时录取记录"
-                  : lang === "ja"
-                    ? "データなし · まだ実測データがありません"
-                    : "No data yet · Add the first record"}
+              {ui.common.noData}
             </div>
           </div>
         )}
@@ -926,15 +916,7 @@ export default function InteractiveVsHero({
               className="rounded-lg px-3 py-1.5 text-xs font-black cursor-pointer transition border border-[#18181B] bg-[#FDE047] hover:bg-[#FACC15] text-[#111111] inline-flex items-center gap-1"
             >
               <Shuffle className="w-3.5 h-3.5" />
-              <span>
-                {lang === "ko"
-                  ? "다른 인기 VS"
-                  : lang === "ja"
-                    ? "別の人気対決"
-                    : lang === "zh"
-                      ? "换一组热门"
-                      : "Next Hot VS"}
-              </span>
+              <span>{ui.vs.nextHotVs}</span>
             </button>
             {presets.map((p) => {
               const active = leftUni.slug === p.left && rightUni.slug === p.right;
@@ -1119,7 +1101,7 @@ export default function InteractiveVsHero({
                             {row.year ? `${row.year}` : "-"}
                           </span>
                           <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700">
-                            {row.admissionType && row.admissionType !== "-" ? row.admissionType : t.hero.regularRound}
+                            {row.admissionType && row.admissionType !== "-" ? localizeAdmissionType(row.admissionType, lang) : t.hero.regularRound}
                           </span>
                         </div>
                         {row.detailHref && (
@@ -1263,7 +1245,7 @@ export default function InteractiveVsHero({
                           </td>
                           <td className="py-2.5 px-3 align-top">
                             <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700 whitespace-nowrap">
-                              {row.admissionType && row.admissionType !== "-" ? row.admissionType : t.hero.regularRound}
+                              {row.admissionType && row.admissionType !== "-" ? localizeAdmissionType(row.admissionType, lang) : t.hero.regularRound}
                             </span>
                           </td>
                           <td className="py-2.5 px-3 align-top">
@@ -1352,7 +1334,7 @@ export default function InteractiveVsHero({
                                     </span>
                                     <span className="rounded bg-white border border-stone-300 px-2 py-0.5 text-[11px] font-bold">
                                       {row.admissionType && row.admissionType !== "-"
-                                        ? row.admissionType
+                                        ? localizeAdmissionType(row.admissionType, lang)
                                         : t.hero.regularRound}
                                     </span>
                                     <span className="font-black text-[#111111]">

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Comment } from "@/lib/types";
 import { useApp } from "@/components/AppContext";
+import { getUi12 } from "@/lib/locales12";
 
 interface Props {
   admissionId: string;
@@ -12,6 +13,7 @@ interface Props {
 export default function AdmissionComments({ admissionId, comments: initialComments }: Props) {
   const { lang } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
   const [comments, setComments] = useState<Comment[]>(initialComments);
   const [newComment, setNewComment] = useState("");
   const [author, setAuthor] = useState("");
@@ -33,7 +35,7 @@ export default function AdmissionComments({ admissionId, comments: initialCommen
         body: JSON.stringify({
           action: "comment",
           comment: {
-            author: isAnonymous ? (isKo ? "익명" : "Anonymous") : author || (isKo ? "익명" : "Anonymous"),
+            author: isAnonymous ? ui.common.anonymous : author || ui.common.anonymous,
             content: newComment,
             isAnonymous,
           },
@@ -59,14 +61,14 @@ export default function AdmissionComments({ admissionId, comments: initialCommen
   return (
     <div className="nb-box bg-white p-6">
       <h2 className="text-lg font-black text-[#111111] mb-4">
-        {isKo ? `댓글 (${comments.length})` : `Comments (${comments.length})`}
+        {ui.raw.commentsTitle} ({comments.length})
       </h2>
 
       {/* Comment list */}
       <div className="space-y-3 mb-6">
         {comments.length === 0 ? (
           <p className="text-stone-500 text-sm font-medium">
-            {isKo ? "아직 댓글이 없습니다." : "No comments yet. Be the first to ask or share."}
+            {ui.polls.noComments}
           </p>
         ) : (
           comments.map((comment) => (
@@ -96,11 +98,7 @@ export default function AdmissionComments({ admissionId, comments: initialCommen
             onChange={(e) => setNewComment(e.target.value)}
             className="w-full px-3.5 py-2.5 border border-stone-300 rounded-xl focus:outline-none focus:border-[#FDE047] text-sm text-[#111111] placeholder:text-stone-400"
             rows={3}
-            placeholder={
-              isKo
-                ? "합격자에게 궁금한 점이나 댓글을 작성해주세요"
-                : "Ask a question or leave a comment..."
-            }
+            placeholder={ui.raw.commentPh}
           />
         </div>
 
@@ -113,7 +111,7 @@ export default function AdmissionComments({ admissionId, comments: initialCommen
               className="rounded"
             />
             <span className="text-xs font-bold text-stone-600">
-              {isKo ? "익명" : "Anonymous"}
+              {ui.common.anonymous}
             </span>
           </label>
           {!isAnonymous && (
@@ -123,7 +121,7 @@ export default function AdmissionComments({ admissionId, comments: initialCommen
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
                 className="w-full px-3 py-1.5 border border-stone-300 rounded-lg text-xs focus:outline-none focus:border-[#FDE047] text-[#111111] placeholder:text-stone-400"
-                placeholder={isKo ? "닉네임" : "Nickname"}
+                placeholder={ui.polls.nickPh}
               />
             </div>
           )}
@@ -134,7 +132,7 @@ export default function AdmissionComments({ admissionId, comments: initialCommen
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="new-password"
               className="w-full px-3 py-1.5 border border-stone-300 rounded-lg text-xs focus:outline-none focus:border-[#FDE047] text-[#111111] placeholder:text-stone-400"
-              placeholder={isKo ? "비밀번호 (선택)" : "PIN (optional)"}
+              placeholder={ui.polls.pinPh}
             />
           </div>
         </div>
@@ -145,13 +143,7 @@ export default function AdmissionComments({ admissionId, comments: initialCommen
             disabled={isSubmitting}
             className="px-5 py-2 bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-xs font-black cursor-pointer"
           >
-            {isSubmitting
-              ? isKo
-                ? "등록 중..."
-                : "Posting..."
-              : isKo
-              ? "댓글 쓰기"
-              : "Post Comment"}
+            {isSubmitting ? ui.polls.posting : ui.common.post}
           </button>
         </div>
       </form>

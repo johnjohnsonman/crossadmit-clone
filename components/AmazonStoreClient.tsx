@@ -13,6 +13,7 @@ import {
   ArrowDown,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { getUi12 } from "@/lib/locales12";
 import {
   AMAZON_COUNTRY_LIST,
   AMAZON_HERO_IMAGES,
@@ -60,6 +61,7 @@ export default function AmazonStoreClient({
   const isKo = lang === "ko";
   const isZh = lang === "zh";
   const isJa = lang === "ja";
+  const ui = getUi12(lang);
 
   const [amazonCountry, setAmazonCountry] = useState<AmazonCountryCode>(() =>
     resolveAmazonCountry(lang, "")
@@ -225,13 +227,13 @@ export default function AmazonStoreClient({
   const getQuery = (item: AmazonStudentItem) =>
     amazonCountry === "JP" && item.searchQueryJa ? item.searchQueryJa : item.searchQuery;
 
-  const tabs: Array<{ id: AmazonStoreCategory | "all"; ko: string; en: string }> = [
-    { id: "all", ko: "전체", en: "All" },
-    { id: "merch", ko: "대학 굿즈", en: "College Merch" },
-    { id: "dorm", ko: "기숙사", en: "Dorm" },
-    { id: "tech", ko: "캠퍼스 테크", en: "Tech" },
-    { id: "books", ko: "의대·로스쿨·MBA", en: "Med · Law · MBA" },
-    { id: "korea", ko: "한국 유학", en: "Study in Korea" },
+  const tabs: Array<{ id: AmazonStoreCategory | "all"; label: string }> = [
+    { id: "all", label: ui.store.catAll },
+    { id: "merch", label: ui.store.catMerch },
+    { id: "dorm", label: ui.store.catDorm },
+    { id: "tech", label: ui.store.catTech },
+    { id: "books", label: ui.store.catBooks },
+    { id: "korea", label: ui.store.catKorea },
   ];
 
   const merchCards = [
@@ -416,7 +418,7 @@ export default function AmazonStoreClient({
             onClick={() => trackAmazonClick("store_bar_prime", amazonCountry, "/store", lang)}
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#A3E635] hover:bg-[#bef264] border-2 border-[#18181B] px-3.5 py-1.5 text-xs font-black text-[#111111] transition"
           >
-            <span>🎁 {isKo ? "Prime Student 6개월 무료" : "Prime Student 6M Free"}</span>
+            <span>🎁 {ui.store.primeBadge}</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -430,7 +432,7 @@ export default function AmazonStoreClient({
               1,142 UNIVERSITIES
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-[#111111] tracking-tight">
-              {isKo ? "내 대학 공식 굿즈 바로 찾기" : "Official Merch by University"}
+              {ui.store.merchTitle}
             </h2>
           </div>
 
@@ -441,11 +443,7 @@ export default function AmazonStoreClient({
               type="text"
               value={uniQuery}
               onChange={(e) => setUniQuery(e.target.value)}
-              placeholder={
-                isKo
-                  ? "대학명 입력 (Harvard, UCLA, 연세대...)"
-                  : "Type any university (Harvard, UCLA...)"
-              }
+              placeholder={ui.store.merchSearchPh}
               className="w-full rounded-2xl border-2 border-[#18181B] bg-white pl-12 pr-4 py-3.5 text-sm sm:text-base font-black outline-none focus:ring-2 focus:ring-[#FDE047]"
             />
             {uniMatches.length > 0 && (
@@ -543,7 +541,7 @@ export default function AmazonStoreClient({
       <section ref={catalogRef} className="space-y-6 scroll-mt-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <h2 className="text-2xl sm:text-4xl font-black text-[#111111] tracking-tight">
-            {isKo ? "합격생 · 신입생 베스트 컬렉션" : "Student Best-Sellers"}
+            {ui.store.title}
           </h2>
 
           {/* Clean Big Category Pills */}
@@ -561,7 +559,7 @@ export default function AmazonStoreClient({
                       : "bg-white text-stone-700 border-stone-200 hover:border-[#18181B]"
                   }`}
                 >
-                  {isKo ? tab.ko : tab.en}
+                  {tab.label}
                 </button>
               );
             })}
@@ -607,7 +605,7 @@ export default function AmazonStoreClient({
 
                   <div className="rounded-xl bg-[#18181B] group-hover:bg-[#FDE047] text-white group-hover:text-[#111111] px-4 py-3 text-sm font-black flex items-center justify-between transition">
                     <span>
-                      {mp.flag} {isKo ? `${mp.label}에서 보기` : `Shop on ${mp.label}`}
+                      {mp.flag} {ui.store.shopOnAmazon}
                     </span>
                     <ExternalLink className="w-4 h-4 shrink-0" />
                   </div>
@@ -621,20 +619,20 @@ export default function AmazonStoreClient({
       {/* 4. CLEAN MINIMAL DISCLOSURE & FOOTER BAR */}
       <section className="rounded-2xl border-2 border-stone-200 bg-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <p className="text-stone-500 font-semibold">
-          As an Amazon Associate, CrossAdmit earns from qualifying purchases. Live prices &amp; availability on {mp.label}.
+          {ui.store.disclosure} · {mp.label}
         </p>
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/premium"
             className="rounded-xl bg-[#FDE047] border border-[#18181B] px-3.5 py-2 font-black text-[#111111]"
           >
-            {isKo ? "3년 패스 ($9.90)" : "3-Year Pass ($9.90)"}
+            {ui.premium.buySeasonCta}
           </Link>
           <Link
             href="/raw"
             className="rounded-xl bg-[#18181B] px-3.5 py-2 font-black text-white inline-flex items-center gap-1"
           >
-            <span>{isKo ? "합격 DB" : "Raw DB"}</span>
+            <span>{ui.lounge.admissionsDb}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

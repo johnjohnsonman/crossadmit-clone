@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
+import { getUi12 } from "@/lib/locales12";
 import MajorAutocomplete from "@/components/MajorAutocomplete";
 import { formatUniversityName } from "@/lib/i18n";
 
@@ -166,6 +167,7 @@ export default function SpecMatcherClient() {
   const { lang } = useApp();
   const searchParams = useSearchParams();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
 
   const [unis, setUnis] = useState<CompactUni[]>([]);
   const [schoolSlug, setSchoolSlug] = useState<string>(searchParams.get("school") || "");
@@ -490,7 +492,7 @@ export default function SpecMatcherClient() {
       if (schoolSlug) params.set("school", schoolSlug);
       const url = `${window.location.origin}/match${params.toString() ? `?${params.toString()}` : ""}`;
       await navigator.clipboard.writeText(url);
-      setCopiedMsg(isKo ? "공유 링크가 복사되었습니다!" : "Share link copied!");
+      setCopiedMsg(ui.common.copied);
       setTimeout(() => setCopiedMsg(null), 2500);
     } catch {
       // ignore
@@ -507,14 +509,10 @@ export default function SpecMatcherClient() {
             <span>REAL SPEC SIMILARITY ENGINE · 8,205 VERIFIED CASES</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-            {isKo
-              ? "내 스펙 유사 합격·대기·불합격자 매칭기"
-              : "Find Real Admitted, Waitlisted & Rejected Peers Like You"}
+            {ui.tools.matchTitle}
           </h1>
           <p className="text-xs sm:text-sm font-semibold text-stone-300 max-w-2xl">
-            {isKo
-              ? "추측이 아닌 실제 8,205건의 합격·대기·불합격 기록에서 내 GPA·SAT·ACT·내신·전공과 가장 비슷한 지원자들이 어디에 붙고 어디서 떨어졌는지 바로 비교하세요."
-              : "Enter your GPA, test scores, major, and target university to see where real applicants with similar profiles were admitted, waitlisted, and rejected."}
+            {ui.tools.matchSub}
           </p>
         </div>
 
@@ -526,7 +524,7 @@ export default function SpecMatcherClient() {
             className="nb-btn bg-[#A3E635] text-[#111111] px-4 py-2.5 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <Download className="w-4 h-4" />
-            <span>{isKo ? "결과 카드 이미지 저장" : "Save Share Card"}</span>
+            <span>{ui.tools.saveCard}</span>
           </button>
           <button
             type="button"
@@ -534,7 +532,7 @@ export default function SpecMatcherClient() {
             className="nb-btn bg-white text-[#111111] px-4 py-2.5 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Share2 className="w-4 h-4" />
-            <span>{copiedMsg || (isKo ? "링크 복사" : "Copy Link")}</span>
+            <span>{copiedMsg || ui.tools.copyLink}</span>
           </button>
         </div>
       </section>
@@ -543,7 +541,7 @@ export default function SpecMatcherClient() {
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-black text-stone-500 inline-flex items-center gap-1">
           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-          {isKo ? "원클릭 예시:" : "Quick presets:"}
+          {ui.tools.quickPresets}
         </span>
         {PRESETS.map((p) => (
           <button
@@ -563,7 +561,7 @@ export default function SpecMatcherClient() {
           {/* Target School Searchable Dropdown */}
           <div ref={schoolDropdownRef} className="lg:col-span-4 relative">
             <label className="block text-[11px] font-black text-stone-500 mb-1">
-              {isKo ? "목표 대학 (선택 · 1,142개 대학)" : "Target University (Optional)"}
+              {ui.tools.targetSchool}
             </label>
             <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
@@ -614,7 +612,7 @@ export default function SpecMatcherClient() {
                   }}
                   className="w-full text-left px-3 py-2 text-xs font-black text-stone-600 hover:bg-[#FEF9C3] cursor-pointer"
                 >
-                  {isKo ? "🌐 전체 대학 대상 매칭 (목표 대학 미지정)" : "🌐 Match Across All Universities (No Target)"}
+                  {ui.tools.allUnisOption}
                 </button>
                 {filteredUnis.map((u) => (
                   <button

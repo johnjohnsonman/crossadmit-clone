@@ -6,10 +6,12 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2, ArrowRight, AlertCircle } from "lucide-react";
 import { PASS_STORAGE_KEY } from "@/lib/premium";
 import { useApp } from "@/components/AppContext";
+import { getUi12 } from "@/lib/locales12";
 
 function PremiumSuccessInner() {
   const { lang } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
   const searchParams = useSearchParams();
   const checkoutId = searchParams.get("checkout_id") || "";
   const nextPath = searchParams.get("next") || "/raw";
@@ -109,13 +111,11 @@ function PremiumSuccessInner() {
                 UNLOCKED · {tierLabel}
               </span>
               <h1 className="text-2xl font-black text-[#111111] pt-1">
-                {isKo ? "CrossAdmit 패스 활성화 완료!" : "CrossAdmit Pass Activated!"}
+                {ui.premium.successTitle}
               </h1>
             </div>
             <p className="text-sm font-medium text-stone-600">
-              {isKo
-                ? "이제 101,800+건 전체 합격·복수합격 로우 데이터와 3~6개 대학 동시 비교, CSV·JSON 내보내기를 제한 없이 이용하실 수 있습니다."
-                : "You now have full access to 101,800+ verified admissions & cross-admit records, 3–6 school multi-compare, and CSV/JSON exports."}
+              {ui.premium.successSub}
             </p>
             <div className="pt-2 flex flex-wrap justify-center gap-2.5">
               <Link

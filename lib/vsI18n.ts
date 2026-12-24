@@ -2645,7 +2645,22 @@ export function getVsCopy(lang: Lang): VsCopy {
   return VS_I18N[lang] || VS_I18N.en;
 }
 
+const DRIVER_TAG_ALIASES: Record<string, string> = {
+  "학풍·분위기": "학풍·생활",
+  "분위기·학풍": "학풍·생활",
+  "캠퍼스·학풍": "학풍·생활",
+  "캠퍼스·생활": "학풍·생활",
+  "장학·등록금": "장학·비용",
+  "학비·장학": "장학·비용",
+  "취업·아웃풋": "취업·진로",
+  "진로·취업": "취업·진로",
+  "연구·교수진": "전공·연구",
+  "입지·위치": "통학·입지",
+  "통학·위치": "통학·입지",
+};
+
 export function formatDriverTagLocalized(tag: string, lang: Lang): string {
   const copy = getVsCopy(lang);
-  return copy.driverTags[tag] || VS_I18N.en.driverTags[tag] || tag;
+  const canonical = DRIVER_TAG_ALIASES[tag] || tag;
+  return copy.driverTags[canonical] || copy.driverTags[tag] || VS_I18N.en.driverTags[canonical] || VS_I18N.en.driverTags[tag] || tag;
 }

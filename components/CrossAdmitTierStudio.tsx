@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { formatUniversityName, getDefaultRegionForLang } from "@/lib/i18n";
+import { getUi12 } from "@/lib/locales12";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
 import UniversityWorldCup, { type WorldCupUni } from "./UniversityWorldCup";
@@ -289,13 +290,13 @@ export default function CrossAdmitTierStudio() {
     return (
       <main className="max-w-7xl mx-auto px-4 py-12">
         <div className="nb-box bg-white p-10 text-center text-sm font-black text-stone-500">
-          {lang === "ko"
-            ? "전 세계 1,142개 대학 Cross-Admit 선호도 데이터를 불러오는 중입니다..."
-            : "Loading Cross-Admit revealed preference data across 1,142 global universities..."}
+          {getUi12(lang).common.loading}
         </div>
       </main>
     );
   }
+
+  const ui = getUi12(lang);
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-6">
@@ -312,21 +313,17 @@ export default function CrossAdmitTierStudio() {
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-              {lang === "ko"
-                ? "실측 Cross-Admit 승률(%) 구간표 · 16강 월드컵"
-                : "Empirical Cross-Admit Rate (%) Bands & 16-School World Cup"}
+              {ui.tools.tierTitle}
             </h1>
             <p className="text-xs sm:text-sm text-stone-300 font-medium leading-relaxed">
-              {lang === "ko"
-                ? "임의의 S~D 등급이 아니라, 실제 20,000+건 동시합격 맞대결 승률(Cross-Admit Rate %) 구간과 표본 수(n) 기준으로 전 세계 대학을 투명하게 분류했습니다."
-                : "Transparently grouped by real empirical Cross-Admit head-to-head win rate (%) bands and verified dual-admit sample size (n) — no subjective S–D grades."}
+              {ui.tools.tierSub}
             </p>
           </div>
           <Link
             href="/rankings"
             className="nb-btn bg-[#FDE047] text-[#111111] px-4 py-2.5 text-xs font-black shrink-0 inline-flex items-center gap-1.5"
           >
-            <span>{lang === "ko" ? "← 글로벌 랭킹표" : "← Global Leaderboard"}</span>
+            <span>← {ui.lounge.rankingsTitle}</span>
           </Link>
         </div>
 
@@ -335,13 +332,13 @@ export default function CrossAdmitTierStudio() {
           {[
             {
               key: "tier" as StudioTab,
-              label: lang === "ko" ? "📊 Cross-Admit 승률(%) 구간표" : "📊 Cross-Admit Rate % Bands",
-              sub: lang === "ko" ? "실측 동시합격 승률 65%+ ~ 35% 미만 구간" : "Empirical H2H win rate bands (65%+ down to <35%)",
+              label: `📊 ${ui.tools.tierTabBands}`,
+              sub: ui.tools.tierSub,
             },
             {
               key: "bracket" as StudioTab,
-              label: lang === "ko" ? "🏆 국가·테마별 이상형 월드컵" : "🏆 Country & Theme World Cup",
-              sub: lang === "ko" ? "17개 국가별 · 8개 컨셉 · 실시간 진출 대진표" : "17 countries · 8 themes · live ascending bracket",
+              label: `🏆 ${ui.tools.tierTabWorldCup}`,
+              sub: ui.tools.worldCupSub,
             },
           ].map((item) => {
             const active = tab === item.key;
@@ -416,7 +413,7 @@ export default function CrossAdmitTierStudio() {
                 </span>
                 <span className="text-base sm:text-lg font-black">
                   {(t.regions as Record<string, string>)[tierRegion] || tierRegion} ·{" "}
-                  {lang === "ko" ? "실측 Cross-Admit 승률(%) 구간표" : "Cross-Admit Win Rate % Distribution"}
+                  {ui.tools.tierTabBands}
                 </span>
               </div>
               <span className="text-[11px] font-bold text-stone-400">

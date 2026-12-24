@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { X, FileDown, CheckCircle2, Sparkles, ArrowRight } from "lucide-react";
 import { useApp } from "./AppContext";
+import { getUi12 } from "@/lib/locales12";
 
 interface LeadMagnetModalProps {
   sourcePath: string;
@@ -14,6 +15,7 @@ const DISMISS_KEY = "ca_lead_magnet_dismissed_v1";
 export default function LeadMagnetModal({ sourcePath }: LeadMagnetModalProps) {
   const { lang } = useApp();
   const isKo = lang === "ko";
+  const ui = getUi12(lang);
   const [open, setOpen] = useState(false);
   const [pillVisible, setPillVisible] = useState(false);
   const [email, setEmail] = useState("");
@@ -79,7 +81,7 @@ export default function LeadMagnetModal({ sourcePath }: LeadMagnetModalProps) {
         // ignore
       }
     } catch {
-      setErr(isKo ? "네트워크 오류가 발생했습니다." : "Network error. Please retry.");
+      setErr(ui.common.networkError);
     } finally {
       setSubmitting(false);
     }
