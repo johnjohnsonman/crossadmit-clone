@@ -12,6 +12,7 @@ import {
   ChevronUp,
   BadgeCheck,
   ExternalLink,
+  Shuffle,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { formatUniversityName, formatShortLabel } from "@/lib/i18n";
@@ -67,9 +68,9 @@ interface RawPairRow {
 }
 
 function getDefaultPair(lang: Lang): [string, string] {
-  if (lang === "ko") return ["snu", "yonsei"];
+  if (lang === "ko") return ["med", "snu"];
   if (lang === "zh") return ["tsinghua", "peking"];
-  if (lang === "ja") return ["utokyo", "kyoto"];
+  if (lang === "ja") return ["waseda", "keio"];
   if (lang === "hi") return ["iit-bombay", "iit-delhi"];
   if (lang === "de") return ["eth-zurich", "tum"];
   if (lang === "fr") return ["sorbonne", "polytechnique"];
@@ -177,8 +178,8 @@ function getQuickPresets(lang: Lang): Array<{ label: string; left: string; right
 
 function getRegionDefaultPair(region: HomeRegion | undefined, lang: Lang): [string, string] {
   if (region === "US") return ["harvard", "stanford"];
-  if (region === "JP") return ["utokyo", "kyoto"];
-  if (region === "KR") return ["snu", "yonsei"];
+  if (region === "JP") return ["waseda", "keio"];
+  if (region === "KR") return ["med", "snu"];
   if (region === "CA") return ["utoronto", "waterloo"];
   if (region === "EU") return ["oxford", "cambridge"];
   if (region === "UK") return ["oxford", "cambridge"];
@@ -188,6 +189,105 @@ function getRegionDefaultPair(region: HomeRegion | undefined, lang: Lang): [stri
   if (region === "MEA") return ["kaust", "kfupm"];
   if (region === "ASIA") return ["nus", "ntu-sg"];
   return getDefaultPair(lang);
+}
+
+// Curated pool of engaging, high-sample popular VS battles rotated across visits so visitors never see the exact same matchup every time
+function getRotatingHotPool(region: HomeRegion | undefined, lang: Lang): Array<[string, string]> {
+  if (region === "KR" || ((!region || region === "ALL") && lang === "ko")) {
+    return [
+      ["med", "snu"],
+      ["yonsei", "korea"],
+      ["dent", "snu"],
+      ["kaist", "snu"],
+      ["snu", "yonsei"],
+      ["pharm", "snu"],
+      ["skku", "hanyang"],
+      ["sogang", "skku"],
+      ["kaist", "postech"],
+      ["cau", "khu"],
+      ["snu", "korea"],
+      ["harvard", "stanford"],
+      ["ucla", "uc-berkeley"],
+    ];
+  }
+  if (region === "US" || ((!region || region === "ALL") && lang === "en")) {
+    return [
+      ["harvard", "stanford"],
+      ["ucla", "uc-berkeley"],
+      ["mit", "stanford"],
+      ["cmu", "uc-berkeley"],
+      ["yale", "princeton"],
+      ["columbia", "upenn"],
+      ["duke", "northwestern"],
+      ["cornell", "brown"],
+      ["ucla", "usc"],
+      ["oxford", "cambridge"],
+      ["umich", "ut-austin"],
+      ["med", "snu"],
+    ];
+  }
+  if (region === "JP" || ((!region || region === "ALL") && lang === "ja")) {
+    return [
+      ["waseda", "keio"],
+      ["utokyo", "kyoto"],
+      ["utokyo", "science-tokyo"],
+      ["hitotsubashi", "keio"],
+      ["osaka", "tohoku"],
+      ["nagoya", "kyushu"],
+      ["meiji", "aoyama"],
+      ["doshisha", "ritsumeikan"],
+    ];
+  }
+  const regionPresets = getRegionQuickPresets(region, lang);
+  return regionPresets.map((p) => [p.left, p.right] as [string, string]);
+}
+
+function pickNextRotatingPair(
+  region: HomeRegion | undefined,
+  lang: Lang,
+  validSlugs: Set<string>,
+  excludePair?: [string, string]
+): [string, string] {
+  const rawPool = getRotatingHotPool(region, lang);
+  const validPool = rawPool.filter(
+    ([l, r]) => l !== r && validSlugs.has(l) && validSlugs.has(r)
+  );
+  if (validPool.length === 0) return getRegionDefaultPair(region, lang);
+
+  const poolKey = `crossadmit_vs_rot_v1:${region || "ALL"}:${lang}`;
+  try {
+    const stored = window.localStorage.getItem(poolKey);
+    let idx: number;
+    if (stored === null) {
+      idx = Math.floor(Math.random() * validPool.length);
+    } else {
+      const parsed = Number.parseInt(stored, 10);
+      idx = Number.isFinite(parsed) ? (parsed + 1) % validPool.length : 0;
+    }
+
+    // Avoid repeating the currently displayed pair
+    if (
+      excludePair &&
+      validPool.length > 1 &&
+      ((validPool[idx][0] === excludePair[0] && validPool[idx][1] === excludePair[1]) ||
+        (validPool[idx][0] === excludePair[1] && validPool[idx][1] === excludePair[0]))
+    ) {
+      idx = (idx + 1) % validPool.length;
+    }
+
+    window.localStorage.setItem(poolKey, String(idx));
+    return validPool[idx];
+  } catch {
+    const fallbackPool = excludePair
+      ? validPool.filter(
+          ([l, r]) =>
+            !(l === excludePair[0] && r === excludePair[1]) &&
+            !(l === excludePair[1] && r === excludePair[0])
+        )
+      : validPool;
+    const pool = fallbackPool.length > 0 ? fallbackPool : validPool;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
 }
 
 function getRegionQuickPresets(
@@ -359,7 +459,8 @@ export default function InteractiveVsHero({
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
-  // Restore exact pair from URL (?left=...&right=... OR ?u1=...&u2=...) or sessionStorage on mount / browser Back!
+  // Restore exact pair from URL (?left=...&right=... OR ?u1=...&u2=...) or browser Back;
+  // on fresh visits/reloads without explicit query params, rotate through curated hot matchups!
   useEffect(() => {
     if (typeof window === "undefined") {
       setPairInitialized(true);
@@ -384,19 +485,26 @@ export default function InteractiveVsHero({
         restoredLeft = validSlugs.has(fallbackLeft) ? fallbackLeft : universities.find((u) => u.slug !== qRight)?.slug || "harvard";
         restoredRight = qRight;
       } else {
-        const key = `crossadmit_vs_pair:${window.location.pathname}`;
-        const raw = window.sessionStorage.getItem(key);
-        if (raw) {
-          const parsed = JSON.parse(raw) as { left?: string; right?: string };
-          if (
-            parsed.left &&
-            parsed.right &&
-            parsed.left !== parsed.right &&
-            validSlugs.has(parsed.left) &&
-            validSlugs.has(parsed.right)
-          ) {
-            restoredLeft = parsed.left;
-            restoredRight = parsed.right;
+        // Only restore from sessionStorage on browser Back/Forward so returning from Full Breakdown keeps the user's matchup!
+        const navEntry = window.performance?.getEntriesByType?.("navigation")?.[0] as
+          | PerformanceNavigationTiming
+          | undefined;
+        const isBackForward = navEntry?.type === "back_forward";
+        if (isBackForward) {
+          const key = `crossadmit_vs_pair:${window.location.pathname}`;
+          const raw = window.sessionStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw) as { left?: string; right?: string };
+            if (
+              parsed.left &&
+              parsed.right &&
+              parsed.left !== parsed.right &&
+              validSlugs.has(parsed.left) &&
+              validSlugs.has(parsed.right)
+            ) {
+              restoredLeft = parsed.left;
+              restoredRight = parsed.right;
+            }
           }
         }
       }
@@ -408,9 +516,9 @@ export default function InteractiveVsHero({
       setLeftSlug(restoredLeft);
       setRightSlug(restoredRight);
     } else {
-      const [dLeft, dRight] = getRegionDefaultPair(selectedRegion, lang);
-      setLeftSlug(dLeft);
-      setRightSlug(dRight);
+      const [rotLeft, rotRight] = pickNextRotatingPair(selectedRegion, lang, validSlugs);
+      setLeftSlug(rotLeft);
+      setRightSlug(rotRight);
     }
     prevLangNonceRef.current = langChangeNonce;
     prevRegionRef.current = selectedRegion;
@@ -418,17 +526,17 @@ export default function InteractiveVsHero({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Only reset to region/language default when user ACTIVELY switches region or language after mount
+  // Only switch to a region/language hot pair when user ACTIVELY switches region or language after mount
   // (Uses langChangeNonce so initial localStorage hydration on Back navigation NEVER overwrites the restored pair!)
   useEffect(() => {
     if (!pairInitialized) return;
     if (prevLangNonceRef.current === langChangeNonce && prevRegionRef.current === selectedRegion) return;
     prevLangNonceRef.current = langChangeNonce;
     prevRegionRef.current = selectedRegion;
-    const [dLeft, dRight] = getRegionDefaultPair(selectedRegion, lang);
-    setLeftSlug(dLeft);
-    setRightSlug(dRight);
-  }, [lang, langChangeNonce, selectedRegion, pairInitialized]);
+    const [rotLeft, rotRight] = pickNextRotatingPair(selectedRegion, lang, validSlugs);
+    setLeftSlug(rotLeft);
+    setRightSlug(rotRight);
+  }, [lang, langChangeNonce, selectedRegion, pairInitialized, validSlugs]);
 
   // Persist current VS pair into sessionStorage + URL (?left=...&right=... on /vs) so Back from Full Breakdown restores it!
   useEffect(() => {
@@ -577,6 +685,15 @@ export default function InteractiveVsHero({
     setRightSlug(leftSlug);
   };
 
+  const handleSpinHotVs = () => {
+    const [nextLeft, nextRight] = pickNextRotatingPair(selectedRegion, lang, validSlugs, [
+      leftSlug,
+      rightSlug,
+    ]);
+    setLeftSlug(nextLeft);
+    setRightSlug(nextRight);
+  };
+
   const animActive = Boolean(leftUni && rightUni && !loading && stats.totalAdmitted > 0 && stats.dataSource !== "none" && stats.dataSource !== "estimated");
   const animKey = `${leftSlug}-vs-${rightSlug}-${stats.totalAdmitted}`;
   const animLeftPct = useAnimatedPct(stats.leftPct, animKey, animActive);
@@ -698,8 +815,8 @@ export default function InteractiveVsHero({
           </div>
         </div>
 
-        {/* CENTER VS + SWAP */}
-        <div className="md:col-span-1 flex md:flex-col items-center justify-center gap-3">
+        {/* CENTER VS + SWAP + SPIN HOT */}
+        <div className="md:col-span-1 flex md:flex-col items-center justify-center gap-2.5">
           <div className="w-14 h-14 rounded-full bg-[#18181B] text-[#FDE047] flex items-center justify-center font-black text-lg shadow-md">
             VS
           </div>
@@ -711,6 +828,15 @@ export default function InteractiveVsHero({
           >
             <ArrowLeftRight className="w-3.5 h-3.5" />
             <span className="md:hidden">{t.hero.swapLabel}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleSpinHotVs}
+            className="border border-[#18181B] bg-[#FEF9C3] hover:bg-[#FDE047] rounded-lg px-3 py-1.5 text-xs font-black text-[#111111] inline-flex items-center gap-1 cursor-pointer transition"
+            title={lang === "ko" ? "다른 인기 대결 보기" : lang === "ja" ? "別の人気対決を見る" : "Spin another hot VS"}
+          >
+            <Shuffle className="w-3.5 h-3.5" />
+            <span className="md:hidden">{lang === "ko" ? "다른 대결" : lang === "ja" ? "別対決" : "Next VS"}</span>
           </button>
         </div>
 
@@ -794,6 +920,22 @@ export default function InteractiveVsHero({
         {/* Clean Action Row */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleSpinHotVs}
+              className="rounded-lg px-3 py-1.5 text-xs font-black cursor-pointer transition border border-[#18181B] bg-[#FDE047] hover:bg-[#FACC15] text-[#111111] inline-flex items-center gap-1"
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              <span>
+                {lang === "ko"
+                  ? "다른 인기 VS"
+                  : lang === "ja"
+                    ? "別の人気対決"
+                    : lang === "zh"
+                      ? "换一组热门"
+                      : "Next Hot VS"}
+              </span>
+            </button>
             {presets.map((p) => {
               const active = leftUni.slug === p.left && rightUni.slug === p.right;
               return (

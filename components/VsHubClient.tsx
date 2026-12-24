@@ -27,7 +27,15 @@ import UniversityEmblem from "./UniversityEmblem";
 import type { ComputedComparison } from "@/lib/dataStore";
 import type { PickerUniversity, VsHubSsrSnapshot } from "@/lib/homeSnapshot";
 
-type SortMode = "popular" | "latest" | "closest";
+type SortMode = "mixed" | "popular" | "latest" | "closest";
+
+function seededVsScore(seed: number, id: string): number {
+  let h = seed * 2654435761;
+  for (let i = 0; i < id.length; i++) {
+    h = Math.imul(h ^ id.charCodeAt(i), 1597334677);
+  }
+  return h >>> 0;
+}
 
 export default function VsHubClient({
   initialSnapshot,
@@ -65,12 +73,14 @@ export default function VsHubClient({
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    setShuffleSeed(1 + Math.floor(Math.random() * 99_999));
     const sp = new URLSearchParams(window.location.search);
     if (sp.get("mode") === "multi") setStageMode("multi");
   }, []);
 
-  // Directory filters
-  const [sortMode, setSortMode] = useState<SortMode>("popular");
+  // Directory filters (default to "mixed" so popular matchups rotate freshly on every visit!)
+  const [sortMode, setSortMode] = useState<SortMode>("mixed");
+  const [shuffleSeed, setShuffleSeed] = useState<number>(0);
   const [category, setCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [visibleCount, setVisibleCount] = useState<number>(16);
@@ -114,8 +124,19 @@ export default function VsHubClient({
   const activeQuiz = quizPool.length > 0 ? quizPool[quizIdx % quizPool.length] : null;
 
   const handleRandomVs = () => {
-    const pool = quizPool.length > 0 ? quizPool : comparisons.filter((c) => c.slug1 && c.slug2);
-    if (pool.length === 0) return;
+    const rawPool = quizPool.length > 0 ? quizPool : comparisons.filter((c) => c.slug1 && c.slug2);
+    if (rawPool.length === 0) return;
+    // Prefer high-sample exciting matchups (top 50 by sample size) and avoid repeating the current externalPair
+    const hotPool = [...rawPool]
+      .sort((a, b) => b.totalAdmitted - a.totalAdmitted)
+      .slice(0, 50)
+      .filter(
+        (c) =>
+          !externalPair ||
+          !((c.slug1 === externalPair.left && c.slug2 === externalPair.right) ||
+            (c.slug1 === externalPair.right && c.slug2 === externalPair.left))
+      );
+    const pool = hotPool.length > 0 ? hotPool : rawPool;
     const pick = pool[Math.floor(Math.random() * pool.length)];
     if (!pick.slug1 || !pick.slug2) return;
     setStageMode("single");
@@ -181,7 +202,17 @@ export default function VsHubClient({
     });
 
     const sorted = [...filtered];
-    if (sortMode === "popular") {
+    if (sortMode === "mixed") {
+      sorted.sort((a, b) => {
+        if (b.totalAdmitted !== a.totalAdmitted) return b.totalAdmitted - a.totalAdmitted;
+        return (b.isCurated ? 1 : 0) - (a.isCurated ? 1 : 0);
+      });
+      if (shuffleSeed > 0 && sorted.length > 2) {
+        const hotSlice = sorted.slice(0, 40).sort((a, b) => seededVsScore(shuffleSeed, a.id) - seededVsScore(shuffleSeed, b.id));
+        return [...hotSlice, ...sorted.slice(40)];
+      }
+      return sorted;
+    } else if (sortMode === "popular") {
       sorted.sort((a, b) => {
         if (b.totalAdmitted !== a.totalAdmitted) return b.totalAdmitted - a.totalAdmitted;
         return (b.isCurated ? 1 : 0) - (a.isCurated ? 1 : 0);
@@ -204,7 +235,7 @@ export default function VsHubClient({
       });
     }
     return sorted;
-  }, [comparisons, category, searchQuery, sortMode, uniBySlug]);
+  }, [comparisons, category, searchQuery, sortMode, shuffleSeed, uniBySlug]);
 
   const visibleItems = filteredSorted.slice(0, visibleCount);
   const catKeys = ["all", "medical", "global", "koreaStudy", "rival", "contract"] as const;
@@ -537,8 +568,28 @@ export default function VsHubClient({
       {/* 3. Dedicated VS Matchup Explorer: Popular / Latest / Closest Filters */}
       <section className="space-y-5 pt-2">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stone-200 pb-4">
-          {/* Primary Sort Switcher: 인기순 / 최신순 / 박빙순 */}
+          {/* Primary Sort Switcher: 인기 랜덤 / 인기순 / 최신순 / 박빙순 */}
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                if (sortMode === "mixed") {
+                  setShuffleSeed((s) => s + 1 + Math.floor(Math.random() * 9999));
+                } else {
+                  setSortMode("mixed");
+                }
+                setVisibleCount(16);
+              }}
+              className={`rounded-lg px-3.5 py-2 text-xs font-black inline-flex items-center gap-1.5 border-2 transition cursor-pointer ${
+                sortMode === "mixed"
+                  ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                  : "bg-white text-stone-700 border-stone-200 hover:border-[#18181B]"
+              }`}
+              title={isKo ? "다시 누르면 인기 VS 순서가 새로 섞입니다" : "Click again to re-shuffle popular matchups"}
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              <span>{isKo ? "인기 랜덤" : "Hot Mix"}</span>
+            </button>
             <button
               type="button"
               onClick={() => {

@@ -13,6 +13,7 @@ import {
   Play,
   GraduationCap,
   ShoppingBag,
+  Shuffle,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import {
@@ -113,9 +114,13 @@ export default function CrossAdmitHomeClient({
   const explicitRegionLockRef = useRef<boolean>(false);
   const prevLangRef = useRef(lang);
 
+  // Hydration-safe per-visit shuffle seed for the 6 Popular VS cards
+  const [vsShuffleSeed, setVsShuffleSeed] = useState<number>(0);
+
   // Initialize Region on mount: explicit ?region= > ?lang= (parsed directly to avoid stale closure) > saved language/region > Geo IP
   useEffect(() => {
     if (typeof window === "undefined") return;
+    setVsShuffleSeed(1 + Math.floor(Math.random() * 99_999));
     const params = new URLSearchParams(window.location.search);
     const paramReg = (params.get("region") || "").toUpperCase();
     if (VALID_HOME_REGIONS.has(paramReg)) {
@@ -287,14 +292,25 @@ export default function CrossAdmitHomeClient({
   }, [comparisons, selectedRegion, uniBySlug]);
 
   const visibleComparisons = useMemo(() => {
-    return regionComparisons
-      .filter((c) => {
-        if (!c.isCurated && (c.percentage1 === 100 || c.percentage2 === 100)) return false;
-        if (category !== "all" && c.category !== category) return false;
-        return true;
-      })
-      .slice(0, 6);
-  }, [regionComparisons, category]);
+    const filtered = regionComparisons.filter((c) => {
+      if (!c.isCurated && (c.percentage1 === 100 || c.percentage2 === 100)) return false;
+      if (category !== "all" && c.category !== category) return false;
+      return true;
+    });
+    if (vsShuffleSeed <= 0 || filtered.length <= 6) {
+      return filtered.slice(0, 6);
+    }
+    // Mix among the top 24 high-sample popular matchups so every visit surfaces fresh engaging VS cards
+    const topPool = filtered.slice(0, 24);
+    const score = (id: string) => {
+      let h = vsShuffleSeed * 2654435761;
+      for (let i = 0; i < id.length; i++) {
+        h = Math.imul(h ^ id.charCodeAt(i), 1597334677);
+      }
+      return (h >>> 0);
+    };
+    return [...topPool].sort((a, b) => score(a.id) - score(b.id)).slice(0, 6);
+  }, [regionComparisons, category, vsShuffleSeed]);
 
   // Top 6 Ranked Universities for the selected Region
   const topRankedUniversities = useMemo(() => {
@@ -473,6 +489,14 @@ export default function CrossAdmitHomeClient({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setVsShuffleSeed((s) => s + 1 + Math.floor(Math.random() * 9999))}
+              className="rounded-lg border border-[#18181B] bg-[#FEF9C3] hover:bg-[#FDE047] text-[#111111] px-3 py-2 text-xs font-black inline-flex items-center gap-1 cursor-pointer transition"
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              <span>{lang === "ko" ? "다른 대결 섞기" : lang === "ja" ? "シャッフル" : "Shuffle VS"}</span>
+            </button>
             <button
               type="button"
               onClick={toggleVerifiedOnly}

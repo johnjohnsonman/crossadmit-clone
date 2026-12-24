@@ -18,6 +18,7 @@ import {
   Edit3,
   CheckCircle2,
   Lock,
+  Shuffle,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import {
@@ -28,8 +29,16 @@ import {
   type PollComment,
 } from "@/lib/decisionPolls";
 
-type SortKey = "trending" | "closing" | "newest";
+type SortKey = "random" | "trending" | "closing" | "newest";
 type QuickFilterKey = "all" | "close" | "kr" | "us" | "global" | "multi";
+
+function seededPollScore(seed: number, id: string): number {
+  let h = seed * 2654435761;
+  for (let i = 0; i < id.length; i++) {
+    h = Math.imul(h ^ id.charCodeAt(i), 1597334677);
+  }
+  return h >>> 0;
+}
 
 const US_CATS = new Set<string>(["ivy", "hypsm", "stem", "uc", "med", "biz", "scholarship", "lac"]);
 const GLOBAL_CATS = new Set<string>(["uk_eu", "ca_asia", "kr_vs_global"]);
@@ -116,7 +125,8 @@ export default function DecisionPollsClient() {
 
   const [polls, setPolls] = useState<DecisionPoll[]>(() => SEED_DECISION_POLLS);
   const [quickFilter, setQuickFilter] = useState<QuickFilterKey>("all");
-  const [sortBy, setSortBy] = useState<SortKey>("trending");
+  const [sortBy, setSortBy] = useState<SortKey>("random");
+  const [shuffleSeed, setShuffleSeed] = useState<number>(0);
   const [query, setQuery] = useState("");
   const [bookmarksOnly, setBookmarksOnly] = useState(false);
 
@@ -172,6 +182,7 @@ export default function DecisionPollsClient() {
   useEffect(() => {
     void loadPolls();
     if (typeof window === "undefined") return;
+    setShuffleSeed(1 + Math.floor(Math.random() * 99_999));
     try {
       setVotedMap(JSON.parse(window.localStorage.getItem("ca_poll_votes_v1") || "{}"));
       setBookmarks(JSON.parse(window.localStorage.getItem("ca_poll_bm_v1") || "{}"));
@@ -249,6 +260,19 @@ export default function DecisionPollsClient() {
     });
 
     const totalVotes = (p: DecisionPoll) => p.options.reduce((s, o) => s + o.votes, 0);
+    if (sortBy === "random") {
+      if (shuffleSeed <= 0) {
+        return [...list].sort((a, b) => totalVotes(b) - totalVotes(a));
+      }
+      // Keep newly user-posted polls visible at the top, and shuffle the rest freshly each visit!
+      const userPolls = list
+        .filter((p) => p.isUserCreated)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      const restPolls = list
+        .filter((p) => !p.isUserCreated)
+        .sort((a, b) => seededPollScore(shuffleSeed, a.id) - seededPollScore(shuffleSeed, b.id));
+      return [...userPolls, ...restPolls];
+    }
     if (sortBy === "closing") {
       return [...list].sort((a, b) => a.daysLeft - b.daysLeft || totalVotes(b) - totalVotes(a));
     }
@@ -256,7 +280,7 @@ export default function DecisionPollsClient() {
       return [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     }
     return [...list].sort((a, b) => totalVotes(b) - totalVotes(a));
-  }, [polls, quickFilter, bookmarksOnly, bookmarks, query, sortBy]);
+  }, [polls, quickFilter, bookmarksOnly, bookmarks, query, sortBy, shuffleSeed]);
 
   const handleVote = async (poll: DecisionPoll, optionId: string) => {
     if (poll.closed) return;
@@ -607,6 +631,7 @@ export default function DecisionPollsClient() {
           <div className="flex items-center gap-1 bg-[#141C2B] border border-slate-800 rounded-xl p-1 shrink-0">
             {(
               [
+                { k: "random" as const, icon: Shuffle, ko: "랜덤 믹스", en: "Shuffle" },
                 { k: "trending" as const, icon: Flame, ko: "인기순", en: "Trending" },
                 { k: "closing" as const, icon: Clock, ko: "마감임박", en: "Ending" },
                 { k: "newest" as const, icon: Sparkles, ko: "최신순", en: "New" },
@@ -618,7 +643,20 @@ export default function DecisionPollsClient() {
                 <button
                   key={tab.k}
                   type="button"
-                  onClick={() => setSortBy(tab.k)}
+                  onClick={() => {
+                    if (tab.k === "random" && sortBy === "random") {
+                      setShuffleSeed((s) => s + 1 + Math.floor(Math.random() * 9999));
+                    } else {
+                      setSortBy(tab.k);
+                    }
+                  }}
+                  title={
+                    tab.k === "random"
+                      ? isKo
+                        ? "다시 누르면 고민 목록이 새로 섞입니다"
+                        : "Click again to re-shuffle polls"
+                      : undefined
+                  }
                   className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black whitespace-nowrap cursor-pointer transition ${
                     active
                       ? "bg-[#222F44] text-[#FDE047]"
