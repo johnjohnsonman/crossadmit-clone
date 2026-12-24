@@ -1,6 +1,11 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import {
+  saveVsCommentToBlob,
+  deleteVsCommentFromBlob,
+  fetchVsCommentsFromBlob,
+} from "@/lib/blobStore";
 
 /**
  * Anonymous VS Debate & Comment Board API (`/api/vs/comments`)
@@ -86,25 +91,51 @@ function stripPrivateFields(c: VsDebateComment): Omit<VsDebateComment, "password
   return pub;
 }
 
+async function withQuickTimeout<T>(p: PromiseLike<T>, ms: number, fallback: T): Promise<T> {
+  let t: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      Promise.resolve(p),
+      new Promise<T>((resolve) => {
+        t = setTimeout(() => resolve(fallback), ms);
+      }),
+    ]);
+  } finally {
+    if (t) clearTimeout(t);
+  }
+}
+
 async function fetchCommentsForPair(pairKey: string): Promise<VsDebateComment[]> {
   const storageSlug = getStorageSlug(pairKey);
+  const blobComments = await fetchVsCommentsFromBlob<VsDebateComment>(pairKey);
+  const byId = new Map<string, VsDebateComment>();
+  for (const c of memComments.get(pairKey) || []) byId.set(c.id, c);
+  for (const c of blobComments) {
+    if (c && c.id && c.text) byId.set(c.id, c);
+  }
+
   const sb = getSupabaseAdmin();
   if (sb) {
     try {
-      const { data, error } = await sb
-        .from("university_posts")
-        .select("id, likes, payload, created_at")
-        .eq("university_slug", storageSlug)
-        .eq("board", "free")
-        .order("created_at", { ascending: false })
-        .limit(200);
-      if (!error && Array.isArray(data)) {
-        const list = data
-          .map((row) => {
-            const p = row.payload as Partial<VsDebateComment> | null;
-            if (!p || !p.text) return null;
-            return {
-              id: String(row.id),
+      const res = await withQuickTimeout(
+        sb
+          .from("university_posts")
+          .select("id, likes, payload, created_at")
+          .eq("university_slug", storageSlug)
+          .eq("board", "free")
+          .order("created_at", { ascending: false })
+          .limit(200),
+        1200,
+        null
+      );
+      if (res && !res.error && Array.isArray(res.data)) {
+        for (const row of res.data) {
+          const p = row.payload as Partial<VsDebateComment> | null;
+          if (!p || !p.text) continue;
+          const id = String(row.id);
+          if (!byId.has(id)) {
+            byId.set(id, {
+              id,
               pairKey,
               author: String(p.author || "익명"),
               stanceSlug: String(p.stanceSlug || "neutral"),
@@ -118,17 +149,19 @@ async function fetchCommentsForPair(pairKey: string): Promise<VsDebateComment[]>
               authorTokenHash: p.authorTokenHash ? String(p.authorTokenHash) : undefined,
               replies: Array.isArray(p.replies) ? p.replies : [],
               createdAt: String(p.createdAt || row.created_at || new Date().toISOString()),
-            } as VsDebateComment;
-          })
-          .filter((x): x is VsDebateComment => Boolean(x));
-        memComments.set(pairKey, list);
-        return list;
+            } as VsDebateComment);
+          }
+        }
       }
     } catch {
-      // fall through to memory
+      // fall through to Blob + memory
     }
   }
-  return memComments.get(pairKey) || [];
+  const merged = Array.from(byId.values()).sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+  memComments.set(pairKey, merged);
+  return merged;
 }
 
 async function upsertComment(pairKey: string, comment: VsDebateComment): Promise<void> {
@@ -138,22 +171,29 @@ async function upsertComment(pairKey: string, comment: VsDebateComment): Promise
   else existing.unshift(comment);
   memComments.set(pairKey, existing);
 
+  // Permanent zero-cost persistence in Vercel Blob
+  await saveVsCommentToBlob(pairKey, comment);
+
   const sb = getSupabaseAdmin();
   if (!sb) return;
-  await sb.from("university_posts").upsert(
-    {
-      id: comment.id,
-      university_slug: getStorageSlug(pairKey),
-      board: "free",
-      author: comment.author,
-      title: `vs:${comment.stanceSlug}`,
-      content: comment.text,
-      tag: comment.stanceSlug,
-      likes: comment.likes,
-      created_at: comment.createdAt,
-      payload: comment,
-    },
-    { onConflict: "id" }
+  await withQuickTimeout(
+    sb.from("university_posts").upsert(
+      {
+        id: comment.id,
+        university_slug: getStorageSlug(pairKey),
+        board: "free",
+        author: comment.author,
+        title: `vs:${comment.stanceSlug}`,
+        content: comment.text,
+        tag: comment.stanceSlug,
+        likes: comment.likes,
+        created_at: comment.createdAt,
+        payload: comment,
+      },
+      { onConflict: "id" }
+    ),
+    2000,
+    null
   );
 }
 
@@ -163,9 +203,14 @@ async function deleteCommentById(pairKey: string, id: string): Promise<void> {
     pairKey,
     existing.filter((x) => x.id !== id)
   );
+  await deleteVsCommentFromBlob(pairKey, id);
   const sb = getSupabaseAdmin();
   if (!sb) return;
-  await sb.from("university_posts").delete().eq("id", id).eq("university_slug", getStorageSlug(pairKey));
+  await withQuickTimeout(
+    sb.from("university_posts").delete().eq("id", id).eq("university_slug", getStorageSlug(pairKey)),
+    2000,
+    null
+  );
 }
 
 export async function GET(request: Request) {

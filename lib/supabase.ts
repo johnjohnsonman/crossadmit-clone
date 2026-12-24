@@ -4,6 +4,12 @@ import type {
   CrossAdmitSubmission,
   AdmissionRecord,
 } from "./types";
+import {
+  saveCrossAdmitToBlob,
+  fetchCrossAdmitsFromBlob,
+  saveAdmissionToBlob,
+  fetchAdmissionsFromBlob,
+} from "./blobStore";
 
 let adminClient: SupabaseClient | null = null;
 let publicClient: SupabaseClient | null = null;
@@ -191,13 +197,17 @@ export function toAdmissionRow(a: AdmissionRecord) {
 export async function upsertCrossAdmitToSupabase(
   sub: CrossAdmitSubmission
 ): Promise<{ ok: boolean; error?: string }> {
-  // Always retain in-memory on this instance immediately so submissions never vanish during transient DB pauses
+  // Always retain in-memory on this instance immediately
   if (!memLiveCrossAdmits.some((r) => r.id === sub.id)) {
     memLiveCrossAdmits.unshift(sub);
     if (memLiveCrossAdmits.length > 200) memLiveCrossAdmits.length = 200;
   }
+
+  // Persist permanently to Vercel Blob (zero-cost primary fallback when Supabase is quota-limited)
+  const blobRes = await saveCrossAdmitToBlob(sub);
+
   const sb = getSupabaseAdmin();
-  if (!sb) return { ok: false, error: "Supabase not configured" };
+  if (!sb) return blobRes.ok ? { ok: true } : { ok: false, error: "Storage not configured" };
   try {
     const result = await withFastTimeout<{ error: { message: string } | null }>(
       sb
@@ -210,14 +220,14 @@ export async function upsertCrossAdmitToSupabase(
     );
     if (result.error) {
       console.error("[Supabase] upsert crossadmit error:", result.error.message);
-      return { ok: false, error: result.error.message };
+      return blobRes.ok ? { ok: true } : { ok: false, error: result.error.message };
     }
     invalidateSupabaseCaches();
     return { ok: true };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error("[Supabase] upsert crossadmit exception:", msg);
-    return { ok: false, error: msg };
+    return blobRes.ok ? { ok: true } : { ok: false, error: msg };
   }
 }
 
@@ -228,8 +238,11 @@ export async function upsertAdmissionToSupabase(
     memLiveAdmissions.unshift(rec);
     if (memLiveAdmissions.length > 200) memLiveAdmissions.length = 200;
   }
+
+  const blobRes = await saveAdmissionToBlob(rec);
+
   const sb = getSupabaseAdmin();
-  if (!sb) return { ok: false, error: "Supabase not configured" };
+  if (!sb) return blobRes.ok ? { ok: true } : { ok: false, error: "Storage not configured" };
   try {
     const result = await withFastTimeout<{ error: { message: string } | null }>(
       sb
@@ -242,14 +255,14 @@ export async function upsertAdmissionToSupabase(
     );
     if (result.error) {
       console.error("[Supabase] upsert admission error:", result.error.message);
-      return { ok: false, error: result.error.message };
+      return blobRes.ok ? { ok: true } : { ok: false, error: result.error.message };
     }
     invalidateSupabaseCaches();
     return { ok: true };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error("[Supabase] upsert admission exception:", msg);
-    return { ok: false, error: msg };
+    return blobRes.ok ? { ok: true } : { ok: false, error: msg };
   }
 }
 
@@ -295,19 +308,27 @@ export async function insertUniversityPostToSupabase(params: {
 export async function fetchLiveCrossAdmitsFromSupabase(
   forceFresh = false
 ): Promise<CrossAdmitSubmission[]> {
-  const mergeMem = (rows: CrossAdmitSubmission[]) => {
-    if (memLiveCrossAdmits.length === 0) return rows;
-    const seen = new Set(memLiveCrossAdmits.map((r) => r.id));
-    return [...memLiveCrossAdmits, ...rows.filter((r) => !seen.has(r.id))];
+  const blobRows = await fetchCrossAdmitsFromBlob(forceFresh);
+  const mergeAll = (sbRows: CrossAdmitSubmission[]) => {
+    const seen = new Set<string>();
+    const out: CrossAdmitSubmission[] = [];
+    for (const src of [memLiveCrossAdmits, blobRows, sbRows]) {
+      for (const r of src) {
+        if (!r || !r.id || seen.has(r.id)) continue;
+        seen.add(r.id);
+        out.push(r);
+      }
+    }
+    return out;
   };
   if (!forceFresh && liveCaCache && Date.now() - liveCaCache.ts < CACHE_TTL_MS) {
-    return mergeMem(liveCaCache.rows);
+    return mergeAll(liveCaCache.rows);
   }
   if (!forceFresh && Date.now() < supabaseCircuitUntil) {
-    return mergeMem(liveCaCache?.rows || []);
+    return mergeAll(liveCaCache?.rows || []);
   }
   const sb = getSupabaseAdmin();
-  if (!sb) return mergeMem([]);
+  if (!sb) return mergeAll([]);
   try {
     // ONLY pull live user-submitted rows (id LIKE 'user-%') — NEVER re-download static/bundled rows!
     const result = await withFastTimeout<{ data: unknown; error: unknown }>(
@@ -322,35 +343,43 @@ export async function fetchLiveCrossAdmitsFromSupabase(
     );
     if (result.error || !result.data) {
       supabaseCircuitUntil = Date.now() + CIRCUIT_BACKOFF_MS;
-      return mergeMem(liveCaCache?.rows || []);
+      return mergeAll(liveCaCache?.rows || []);
     }
     const rows = (result.data as Array<{ payload: CrossAdmitSubmission }>)
       .map((r) => r.payload)
       .filter((p) => p && typeof p.id === "string");
     liveCaCache = { ts: Date.now(), rows };
-    return mergeMem(rows);
+    return mergeAll(rows);
   } catch {
     supabaseCircuitUntil = Date.now() + CIRCUIT_BACKOFF_MS;
-    return mergeMem(liveCaCache?.rows || []);
+    return mergeAll(liveCaCache?.rows || []);
   }
 }
 
 export async function fetchLiveAdmissionsFromSupabase(
   forceFresh = false
 ): Promise<AdmissionRecord[]> {
-  const mergeMem = (rows: AdmissionRecord[]) => {
-    if (memLiveAdmissions.length === 0) return rows;
-    const seen = new Set(memLiveAdmissions.map((r) => r.id));
-    return [...memLiveAdmissions, ...rows.filter((r) => !seen.has(r.id))];
+  const blobRows = await fetchAdmissionsFromBlob(forceFresh);
+  const mergeAll = (sbRows: AdmissionRecord[]) => {
+    const seen = new Set<string>();
+    const out: AdmissionRecord[] = [];
+    for (const src of [memLiveAdmissions, blobRows, sbRows]) {
+      for (const r of src) {
+        if (!r || !r.id || seen.has(r.id)) continue;
+        seen.add(r.id);
+        out.push(r);
+      }
+    }
+    return out;
   };
   if (!forceFresh && liveAdmCache && Date.now() - liveAdmCache.ts < CACHE_TTL_MS) {
-    return mergeMem(liveAdmCache.rows);
+    return mergeAll(liveAdmCache.rows);
   }
   if (!forceFresh && Date.now() < supabaseCircuitUntil) {
-    return mergeMem(liveAdmCache?.rows || []);
+    return mergeAll(liveAdmCache?.rows || []);
   }
   const sb = getSupabaseAdmin();
-  if (!sb) return mergeMem([]);
+  if (!sb) return mergeAll([]);
   try {
     // ONLY pull live user-submitted rows (id LIKE 'user-%') — prevents redundant 100GB+ JSONB egress!
     const result = await withFastTimeout<{ data: unknown; error: unknown }>(
@@ -365,16 +394,16 @@ export async function fetchLiveAdmissionsFromSupabase(
     );
     if (result.error || !result.data) {
       supabaseCircuitUntil = Date.now() + CIRCUIT_BACKOFF_MS;
-      return mergeMem(liveAdmCache?.rows || []);
+      return mergeAll(liveAdmCache?.rows || []);
     }
     const rows = (result.data as Array<{ payload: AdmissionRecord }>)
       .map((r) => r.payload)
       .filter((p) => p && typeof p.id === "string");
     liveAdmCache = { ts: Date.now(), rows };
-    return mergeMem(rows);
+    return mergeAll(rows);
   } catch {
     supabaseCircuitUntil = Date.now() + CIRCUIT_BACKOFF_MS;
-    return mergeMem(liveAdmCache?.rows || []);
+    return mergeAll(liveAdmCache?.rows || []);
   }
 }
 

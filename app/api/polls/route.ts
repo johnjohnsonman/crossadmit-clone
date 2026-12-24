@@ -1,6 +1,11 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import {
+  saveUserPollToBlob,
+  deleteUserPollFromBlob,
+  fetchUserPollsFromBlob,
+} from "@/lib/blobStore";
 import { attachG2gCookie } from "@/lib/premiumServer";
 import {
   POLL_CATEGORIES,
@@ -79,6 +84,15 @@ async function loadAllPollsFromStore(forceFresh = false): Promise<DecisionPoll[]
   const sb = getSupabaseAdmin();
   const userPolls = new Map<string, DecisionPoll>(memUserPolls);
   const voteDeltas = new Map<string, Record<string, number>>(memVoteDeltas);
+
+  // Always merge permanent Vercel Blob user polls
+  const blobPolls = await fetchUserPollsFromBlob<DecisionPoll>(forceFresh);
+  for (const p of blobPolls) {
+    if (p && p.id && Array.isArray(p.options) && p.options.length >= 2) {
+      userPolls.set(p.id, p);
+      memUserPolls.set(p.id, p);
+    }
+  }
 
   const shouldQueryDb =
     Boolean(sb) &&
@@ -402,6 +416,7 @@ export async function POST(request: Request) {
       };
 
       memUserPolls.set(created.id, created);
+      await saveUserPollToBlob(created);
       if (sb) {
         await withTimeout(
           sb.from("university_posts").upsert(
@@ -454,6 +469,7 @@ export async function POST(request: Request) {
 
       if (action === "delete") {
         memUserPolls.delete(pollId);
+        await deleteUserPollFromBlob(pollId);
         if (sb) {
           await withTimeout(sb.from("university_posts").delete().eq("id", pollId), 2000, null);
         }
@@ -471,6 +487,7 @@ export async function POST(request: Request) {
           : {}),
       };
       memUserPolls.set(pollId, updated);
+      await saveUserPollToBlob(updated);
       if (sb) {
         await withTimeout(
           sb.from("university_posts").upsert(

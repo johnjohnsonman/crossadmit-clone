@@ -4,6 +4,7 @@ import {
   getUniversities,
 } from "@/lib/dataStore";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import { fetchAdmissionsFromBlob, fetchCrossAdmitsFromBlob } from "@/lib/blobStore";
 import type { AdmissionRecord, CrossAdmitSubmission, UniversityProfile } from "@/lib/types";
 
 export interface ResolvedAdmissionResult {
@@ -149,7 +150,30 @@ export async function resolveAdmissionById(rawId: string): Promise<ResolvedAdmis
     };
   }
 
-  // Fallback 3: Live Supabase query (for fresh user-submitted records not yet baked into JSON)
+  // Fallback 3A: Live Vercel Blob store (instant lookup for freshly submitted user records!)
+  try {
+    const blobAdms = await fetchAdmissionsFromBlob();
+    const blobAdmHit =
+      blobAdms.find((r) => r.id === id) || blobAdms.find((r) => candidateSet.has(r.id));
+    if (blobAdmHit) {
+      return { record: blobAdmHit };
+    }
+    const blobCas = await fetchCrossAdmitsFromBlob();
+    const blobCaHit =
+      blobCas.find((s) => s.id === id) || blobCas.find((s) => candidateSet.has(s.id));
+    if (blobCaHit) {
+      const unis = getUniversities();
+      return {
+        record: convertCrossAdmitToAdmission(blobCaHit, unis),
+        linkedCross: blobCaHit,
+        fromCrossAdmitOnly: true,
+      };
+    }
+  } catch (err) {
+    console.error("[resolveAdmissionById] Blob fallback error:", err);
+  }
+
+  // Fallback 3B: Live Supabase query (for fresh user-submitted records not yet baked into JSON)
   const sb = getSupabaseAdmin();
   if (sb) {
     try {
