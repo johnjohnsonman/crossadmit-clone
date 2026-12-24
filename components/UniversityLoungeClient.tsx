@@ -25,10 +25,11 @@ import {
   Maximize2,
 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
+import { usePageEffectiveLang } from "@/components/usePageEffectiveLang";
 import { pickText, formatUniversityName } from "@/lib/i18n";
 import UniversityEmblem from "@/components/UniversityEmblem";
 import SchoolRawDbPanel from "@/components/SchoolRawDbPanel";
-import type { UniversityProfile, AdmissionRecord, UniversityVideo, UniversityPhoto } from "@/lib/types";
+import type { Lang, UniversityProfile, AdmissionRecord, UniversityVideo, UniversityPhoto } from "@/lib/types";
 import type { ComputedComparison } from "@/lib/dataStore";
 
 type TabKey = "free" | "gallery" | "db" | "youtube" | "life" | "career";
@@ -39,6 +40,7 @@ export interface UniversityLoungeClientProps {
   initialComparisons?: ComputedComparison[];
   initialAdmissions?: AdmissionRecord[];
   initialRawCount?: number | null;
+  ssrLang?: Lang;
 }
 
 function UniversityLoungeDetailInner({
@@ -47,11 +49,13 @@ function UniversityLoungeDetailInner({
   initialComparisons = [],
   initialAdmissions = [],
   initialRawCount = null,
+  ssrLang,
 }: UniversityLoungeClientProps) {
   const params = useParams();
   const searchParams = useSearchParams();
   const slug = propSlug || String(params.slug || "snu");
-  const { lang, t } = useApp();
+  const { t } = useApp();
+  const lang = usePageEffectiveLang(ssrLang);
 
   const initialTabParam = searchParams.get("tab");
   const resolveInitialTab = (): TabKey => {

@@ -4,10 +4,12 @@ export interface RankingHubConfig {
   badge: string;
   titleEn: string;
   titleKo: string;
+  titleJa?: string;
   seoTitle: string;
   seoDescription: string;
   introEn: string;
   introKo: string;
+  introJa?: string;
   schoolSlugs: string[];
   keywords: string[];
 }
@@ -338,26 +340,80 @@ export const RANKING_HUBS: RankingHubConfig[] = [
   {
     slug: "japan",
     localePrimary: "ja",
-    badge: "JP · 旧帝大 · 早慶",
+    badge: "JP · 旧帝大 · 東京一工 · 早慶",
     titleEn: "Top Japanese Universities Cross-Admit Rankings (UTokyo, Kyoto, Waseda, Keio, 2026–2027)",
     titleKo: "일본 주요 대학(도쿄대·교토대·와세다·게이오) W합격 선호도 랭킹 (2026–2027)",
-    seoTitle: "Japan Cross-Admit Rankings (2026–2027) | 日本 大学 W合格人気ランキング",
+    titleJa: "日本主要大学 W合格人気ランキング（旧帝大・東京一工・早慶 2026–2027）",
+    seoTitle: "日本 大学 W合格人気ランキング (2026–2027) | 東大・京大・早稲田・慶應 進学先実測",
     seoDescription:
-      "Compare dual-admit (W合格) preference across UTokyo, Kyoto, Institute of Science Tokyo, Osaka, Tohoku, Hitotsubashi, Waseda, and Keio (2026–2027).",
+      "東京大学・京都大学・東京科学大学・一橋大学・大阪大学・東北大学・早稲田大学・慶應義塾大学のW合格（両方合格）実測進学先データ比較（2026–2027）。",
     introEn:
       "Observed W-admit (W合格) enrollment choices across Japan's former Imperial Universities and top private institutions (Waseda & Keio).",
     introKo:
       "도쿄대·교토대·도쿄과학대·오사카대·히토쓰바시대·와세다·게이오 등 일본 주요 대학 W합격 실제 등록 순위입니다.",
+    introJa:
+      "東大・京大・東京科学大・一橋大・旧帝大および早稲田・慶應にW合格（両方合格）した受験生が実際にどちらへ進学したかを実測データで比較します。",
     schoolSlugs: [
       "utokyo", "kyoto", "science-tokyo", "osaka", "hitotsubashi", "tohoku",
       "nagoya", "kyushu", "hokkaido", "keio", "waseda",
     ],
     keywords: [
+      "W合格 どっち",
+      "早稲田 慶應 W合格",
+      "東大 京大 併願",
+      "旧帝大 人気ランキング",
       "japan university cross admit",
-      "waseda vs keio cross admit",
-      "utokyo vs kyoto",
-      "早稲田 慶應 W合格 どっち",
-      "일본 대학 순위 2026",
+    ],
+  },
+  {
+    slug: "japan-sokei-march",
+    localePrimary: "ja",
+    badge: "JP · 早慶上理 · MARCH",
+    titleEn: "Japan Private Top Universities (Waseda, Keio, Sophia, MARCH) W-Admit Rankings (2026–2027)",
+    titleKo: "일본 사립 명문(소케이·조치·MARCH) W합격 선호도 랭킹 (2026–2027)",
+    titleJa: "早慶上理・MARCH W合格人気ランキング（2026–2027 実測）",
+    seoTitle: "早慶上理・MARCH W合格どっちを選ぶ？実測進学先ランキング (2026–2027)",
+    seoDescription:
+      "早稲田・慶應・上智・ICU・東京理科大およびMARCH（明治・青山学院・立教・中央・法政）にW合格した受験生の実際の進学先比率を比較します。",
+    introEn:
+      "Where dual-admitted Japanese private university applicants actually enroll across Waseda, Keio, Sophia, ICU, TUS, and MARCH (Meiji, Aoyama, Rikkyo, Chuo, Hosei).",
+    introKo:
+      "와세다·게이오·소피아·도쿄이과대 및 MARCH(메이지·아오야마·릿쿄·주오·호세이) 동시합격 실제 선택률 순위입니다.",
+    introJa:
+      "早稲田・慶應・上智・ICU・東京理科大およびMARCH（明治・青学・立教・中央・法政）のW合格で実際に選ばれている大学を実測データで一覧比較します。",
+    schoolSlugs: [
+      "keio", "waseda", "sophia", "icu-jp", "tus", "meiji", "rikkyo", "aoyama", "chuo", "hosei",
+    ],
+    keywords: [
+      "早慶 W合格 どっち",
+      "MARCH W合格 ランキング",
+      "明治 青学 立教 どっち",
+      "早稲田 慶應 進学率",
+      "早慶上理 MARCH 比較",
+    ],
+  },
+  {
+    slug: "japan-kankandoritsu",
+    localePrimary: "ja",
+    badge: "JP · 関西国公立 · 関関同立",
+    titleEn: "Kansai Top Universities (Kyoto, Osaka, Kobe, Kankandoritsu) W-Admit Rankings (2026–2027)",
+    titleKo: "일본 간사이 명문(교토·오사카·고베·칸칸도리츠) W합격 랭킹 (2026–2027)",
+    titleJa: "関関同立・関西国公立（京大・阪大・神大）W合格ランキング（2026–2027）",
+    seoTitle: "関関同立・京阪神 W合格どっちを選ぶ？実測進学先ランキング (2026–2027)",
+    seoDescription:
+      "京都大学・大阪大学・神戸大学と関関同立（同志社・立命館・関西学院・関西大学）のW合格実測進学先データを比較します。",
+    introEn:
+      "Observed W-admit enrollment choices across Kansai's leading national and private universities (Kyoto, Osaka, Kobe, Doshisha, Ritsumeikan, Kwansei Gakuin, Kansai).",
+    introKo:
+      "교토대·오사카대·고베대 및 칸칸도리츠(도시샤·리쓰메이칸·간세이가쿠인·간사이대) W합격 실제 등록 순위입니다.",
+    introJa:
+      "京都大学・大阪大学・神戸大学と関関同立（同志社・立命館・関西学院・関西大学）のW合格で実際に選ばれている進学先を実測データで比較します。",
+    schoolSlugs: ["kyoto", "osaka", "kobe", "doshisha", "ritsumeikan", "kwansei", "kansai"],
+    keywords: [
+      "関関同立 W合格 どっち",
+      "同志社 立命館 どっち",
+      "関学 関大 比較",
+      "京阪神 関関同立 併願",
     ],
   },
   {
@@ -468,6 +524,103 @@ export const RANKING_HUBS: RankingHubConfig[] = [
       "hku vs cuhk vs hkust",
       "melbourne vs sydney university cross admit",
       "싱가포르 홍콩 호주 대학 순위",
+    ],
+  },
+  {
+    slug: "korea-seoseonghan-jungkyung",
+    localePrimary: "ko",
+    badge: "KR · 서성한 · 중경외시 · 건동홍",
+    titleEn: "Seoul Top Private & Mid-Tier Universities Cross-Admit Rankings (SKKU, Sogang, Hanyang, CAU, KHU, 2026–2027)",
+    titleKo: "서성한 · 중경외시 · 건동홍 동시합격 선호도 랭킹 (2026–2027 정시·수시)",
+    seoTitle: "2026–2027 서성한·중경외시·건동홍 동시합격 선호도 랭킹 (실측 선택률)",
+    seoDescription:
+      "서강대·성균관대·한양대(서성한), 중앙대·경희대·한국외대·서울시립대·이화여대(중경외시이), 건국대·동국대·홍익대·인하대·아주대 실제 동시합격 선택률 비교.",
+    introEn:
+      "Real dual-admit choices across Seoul's most competitive private & municipal universities: SKKU, Sogang, Hanyang, CAU, KHU, HUFS, UOS, Ewha, Konkuk, Dongguk, and Hongik.",
+    introKo:
+      "수시 추합·정시 가나다군에서 가장 많이 겹치는 서성한·중경외시·이화여대·건동홍·인하·아주대 동시합격자들의 실제 최종 등록 선택 통계입니다.",
+    schoolSlugs: [
+      "skku", "sogang", "hanyang", "cau", "khu", "uos", "hufs", "ewha",
+      "konkuk", "dongguk", "hongik", "inha", "ajou", "kookmin", "soongsil", "sejong",
+    ],
+    keywords: [
+      "서성한 동시합격 순위",
+      "중경외시 동시합격 선호도",
+      "건동홍 비교",
+      "성균관대 한양대 서강대 어디",
+      "중앙대 경희대 시립대 비교",
+    ],
+  },
+  {
+    slug: "korea-law-schools",
+    localePrimary: "ko",
+    badge: "KR · 법학전문대학원 (로스쿨)",
+    titleEn: "Korean Law Schools (LEET) Cross-Admit Preference Rankings (2026–2027)",
+    titleKo: "한국 법학전문대학원(로스쿨) 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "2026–2027 한국 로스쿨(법학전문대학원) 선호도·가나군 동시합격 랭킹",
+    seoDescription:
+      "서울대·연세대·고려대·성균관대·한양대·이화여대·경희대·중앙대·서울시립대·한국외대·부산대·경북대 등 국내 주요 법학전문대학원(로스쿨) 가·나군 동시합격 선호도 비교.",
+    introEn:
+      "Revealed preference among Korean Law School (LEET) dual-admits choosing between Group A and Group B offers across Korea's leading law schools.",
+    introKo:
+      "국내 법학전문대학원(로스쿨) 가·나군 동시합격자들의 실제 최종 등록 선택률과 변호사시험 아웃풋 기반 선호도 순위입니다.",
+    schoolSlugs: [
+      "snu", "yonsei", "korea", "skku", "hanyang", "ewha", "khu", "cau",
+      "uos", "hufs", "konkuk", "pnu", "knu", "cnu", "jnu", "inha", "ajou",
+    ],
+    keywords: [
+      "한국 로스쿨 서열 동시합격",
+      "로스쿨 가나군 선택",
+      "서울대 연세대 고려대 로스쿨",
+      "성균관대 한양대 로스쿨 비교",
+    ],
+  },
+  {
+    slug: "us-engineering",
+    localePrimary: "en",
+    badge: "US · ENGINEERING",
+    titleEn: "Best US Engineering Schools by Cross-Admit Win Rate (2026–2027)",
+    titleKo: "미국 공과대학(Engineering) 최상위 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "Best US Engineering Schools Cross-Admit Rankings (2026–2027): MIT, Stanford, Berkeley, GT",
+    seoDescription:
+      "Where dual-admitted Engineering students actually enroll across MIT, Stanford, Caltech, UC Berkeley, CMU, Georgia Tech, UMich, Cornell, UIUC, UT Austin, and Purdue.",
+    introEn:
+      "Head-to-head enrollment choices among dual-admitted undergraduate and graduate engineering students comparing MIT, Stanford, Caltech, Berkeley, CMU, Georgia Tech, and top public engineering schools.",
+    introKo:
+      "MIT·스탠포드·칼텍·버클리·CMU·조지아텍·미시간·코넬·UIUC·퍼듀 등 미국 최상위 공과대학 동시합격 선택 통계입니다.",
+    schoolSlugs: [
+      "mit", "stanford", "caltech", "uc-berkeley", "cmu", "princeton", "cornell",
+      "gatech", "umich", "uiuc", "ut-austin", "purdue", "columbia", "ucla",
+    ],
+    keywords: [
+      "best us engineering schools cross admit",
+      "mit vs stanford vs caltech engineering",
+      "georgia tech vs umich vs uiuc engineering",
+      "berkeley vs cmu engineering cross admit",
+    ],
+  },
+  {
+    slug: "us-econ-finance",
+    localePrimary: "en",
+    badge: "US · ECON & WALL STREET FINANCE",
+    titleEn: "Best US Economics & Finance Target Schools by Cross-Admit (2026–2027)",
+    titleKo: "미국 경제·금융(월스트리트 타겟) 최상위 대학 동시합격 랭킹 (2026–2027)",
+    seoTitle: "Top US Finance & Economics Target Schools Cross-Admit Rankings (2026–2027): Wharton, Harvard, Stern",
+    seoDescription:
+      "Compare Wall Street IB/PE/Quant target universities by real cross-admit preference: Harvard, UPenn Wharton, Princeton, MIT, Stanford, UChicago, Columbia, Yale, NYU Stern, Duke, and Cornell.",
+    introEn:
+      "Revealed enrollment preference among top undergraduate Economics, Finance, and Quant cross-admits targeting Wall Street IB, hedge funds, and consulting.",
+    introKo:
+      "하버드·유펜 와튼·프린스턴·시카고·컬럼비아·예일·NYU 스턴·듀크·코넬 등 월스트리트 타겟 경제·금융 명문대 동시합격 순위입니다.",
+    schoolSlugs: [
+      "harvard", "upenn", "stanford", "princeton", "mit", "uchicago", "columbia",
+      "yale", "duke", "nyu", "cornell", "northwestern", "uc-berkeley", "umich",
+    ],
+    keywords: [
+      "wharton vs harvard vs princeton finance",
+      "wall street target schools cross admit",
+      "nyu stern vs cornell dyson cross admit",
+      "best economics colleges revealed preference 2026",
     ],
   },
 ];

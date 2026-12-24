@@ -4,6 +4,7 @@ import VsSeoBottomSection from "@/components/VsSeoBottomSection";
 import { buildVsPairData } from "@/lib/vsData";
 import { buildAllComparisons, getCuratedMatchups, getUniversitiesLite } from "@/lib/dataStore";
 import { getHubsForUniversity } from "@/lib/rankingHubs";
+import { resolveVsNativeLang } from "@/lib/pageLang";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -53,6 +54,15 @@ const PREBUILT_TOP_PAIRS = [
   "utokyo-vs-kyoto",
   "waseda-vs-keio",
   "osaka-vs-tohoku",
+  "utokyo-vs-waseda",
+  "utokyo-vs-keio",
+  "kyoto-vs-osaka",
+  "waseda-vs-meiji",
+  "keio-vs-meiji",
+  "meiji-vs-aoyama",
+  "meiji-vs-rikkyo",
+  "doshisha-vs-ritsumeikan",
+  "osaka-vs-kobe",
   "tsinghua-vs-peking",
   "fudan-vs-sjtu",
   "zju-vs-ustc",
@@ -346,6 +356,10 @@ export default async function VsPairPage({
     maxSubmissions: 50,
   });
 
+  const nativeLang = initialData
+    ? resolveVsNativeLang(initialData.left, initialData.right)
+    : "en";
+
   const jsonLd = initialData
     ? {
         "@context": "https://schema.org",
@@ -358,13 +372,19 @@ export default async function VsPairPage({
               {
                 "@type": "ListItem",
                 position: 3,
-                name: `${initialData.left.name.en} vs ${initialData.right.name.en}`,
+                name:
+                  nativeLang === "ko"
+                    ? `${initialData.left.name.ko} vs ${initialData.right.name.ko}`
+                    : nativeLang === "ja"
+                    ? `${initialData.left.name.ja || initialData.left.name.en} vs ${initialData.right.name.ja || initialData.right.name.en}`
+                    : `${initialData.left.name.en} vs ${initialData.right.name.en}`,
                 item: `${BASE_URL}/vs/${initialData.left.slug}-vs-${initialData.right.slug}`,
               },
             ],
           },
           {
             "@type": "Dataset",
+            inLanguage: nativeLang,
             name: `${initialData.left.name.en} vs ${initialData.right.name.en} Cross-Admit Revealed Preference Dataset`,
             description:
               initialData.stats.totalAdmitted > 0 && initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated"
@@ -379,37 +399,43 @@ export default async function VsPairPage({
             keywords: [
               initialData.left.name.en,
               initialData.right.name.en,
-              initialData.left.name.ko,
-              initialData.right.name.ko,
+              ...(nativeLang === "ko" ? [initialData.left.name.ko, initialData.right.name.ko] : []),
+              ...(nativeLang === "ja" ? [initialData.left.name.ja || initialData.left.name.en, initialData.right.name.ja || initialData.right.name.en, "W合格"] : []),
               "Cross-Admit",
               "University Admissions",
             ],
           },
           {
             "@type": "FAQPage",
+            inLanguage: nativeLang,
             mainEntity: [
-              {
-                "@type": "Question",
-                name: `Between ${initialData.left.name.en} and ${initialData.right.name.en}, which university do dual-admitted students choose?`,
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text:
-                    initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
-                      ? `According to CrossAdmit revealed preference data (n=${initialData.stats.totalAdmitted}), ${initialData.stats.leftPct}% of students admitted to both choose ${initialData.left.name.en} while ${initialData.stats.rightPct}% choose ${initialData.right.name.en}. Key decision drivers include major fit, scholarships, career placement, and campus location.`
-                      : `There are currently no dual-admitted student records submitted yet between ${initialData.left.name.en} and ${initialData.right.name.en}. Dual-admitted students can submit their own anonymous decision at crossadmit.com/go to build live sample data.`,
-                },
-              },
-              {
-                "@type": "Question",
-                name: `${initialData.left.name.ko}와 ${initialData.right.name.ko}에 동시 합격하면 어디를 더 많이 선택하나요?`,
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text:
-                    initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
-                      ? `CrossAdmit 실측 동시합격 데이터(표본 n=${initialData.stats.totalAdmitted}) 기준, ${initialData.left.name.ko} 선택률은 ${initialData.stats.leftPct}%, ${initialData.right.name.ko} 선택률은 ${initialData.stats.rightPct}%입니다. 장학금·전공 적합성·진로·통학 여건 등 실제 합격자 선택 사유를 함께 확인할 수 있습니다.`
-                      : `현재 ${initialData.left.name.ko}와 ${initialData.right.name.ko} 간 실측 동시합격 데이터가 아직 없습니다. 두 대학에 동시 합격한 학생이 익명으로 기록을 남기면 실시간으로 통계가 공개됩니다.`,
-                },
-              },
+              ...(nativeLang === "ko"
+                ? [
+                    {
+                      "@type": "Question",
+                      name: `${initialData.left.name.ko}와 ${initialData.right.name.ko}에 동시 합격하면 어디를 더 많이 선택하나요?`,
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text:
+                          initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
+                            ? `CrossAdmit 실측 동시합격 데이터(표본 n=${initialData.stats.totalAdmitted}) 기준, ${initialData.left.name.ko} 선택률은 ${initialData.stats.leftPct}%, ${initialData.right.name.ko} 선택률은 ${initialData.stats.rightPct}%입니다. 장학금·전공 적합성·진로·통학 여건 등 실제 합격자 선택 사유를 함께 확인할 수 있습니다.`
+                            : `현재 ${initialData.left.name.ko}와 ${initialData.right.name.ko} 간 실측 동시합격 데이터가 아직 없습니다. 두 대학에 동시 합격한 학생이 익명으로 기록을 남기면 실시간으로 통계가 공개됩니다.`,
+                      },
+                    },
+                  ]
+                : [
+                    {
+                      "@type": "Question",
+                      name: `Between ${initialData.left.name.en} and ${initialData.right.name.en}, which university do dual-admitted students choose?`,
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text:
+                          initialData.stats.dataSource !== "none" && initialData.stats.dataSource !== "estimated" && initialData.stats.totalAdmitted > 0
+                            ? `According to CrossAdmit revealed preference data (n=${initialData.stats.totalAdmitted}), ${initialData.stats.leftPct}% of students admitted to both choose ${initialData.left.name.en} while ${initialData.stats.rightPct}% choose ${initialData.right.name.en}. Key decision drivers include major fit, scholarships, career placement, and campus location.`
+                            : `There are currently no dual-admitted student records submitted yet between ${initialData.left.name.en} and ${initialData.right.name.en}. Dual-admitted students can submit their own anonymous decision at crossadmit.com/go to build live sample data.`,
+                      },
+                    },
+                  ]),
               ...(initialData.left.countryCode === "BR" && initialData.right.countryCode === "BR"
                 ? [
                     {
@@ -590,19 +616,23 @@ export default async function VsPairPage({
         leftSlug={leftSlug}
         rightSlug={rightSlug}
         initialData={initialData}
+        ssrLang={nativeLang}
       />
       {initialData && (
         <VsSeoBottomSection
           leftNameKo={initialData.left.name.ko}
           leftNameEn={initialData.left.name.en}
+          leftNameJa={initialData.left.name.ja}
           leftShort={initialData.left.shortName}
           rightNameKo={initialData.right.name.ko}
           rightNameEn={initialData.right.name.en}
+          rightNameJa={initialData.right.name.ja}
           rightShort={initialData.right.shortName}
           leftPct={initialData.stats.leftPct}
           rightPct={initialData.stats.rightPct}
           totalAdmitted={initialData.stats.totalAdmitted}
           hasRealPageData={hasRealPageData}
+          ssrLang={nativeLang}
           relatedMatchups={relatedMatchups.map((c) => {
             const u1 = uniNameBySlug.get(c.slug1!);
             const u2 = uniNameBySlug.get(c.slug2!);
@@ -612,8 +642,10 @@ export default async function VsPairPage({
               slug2: c.slug2!,
               university1Ko: u1?.ko || c.university1,
               university1En: u1?.en || c.university1,
+              university1Ja: u1?.ja,
               university2Ko: u2?.ko || c.university2,
               university2En: u2?.en || c.university2,
+              university2Ja: u2?.ja,
               percentage1: c.percentage1,
               percentage2: c.percentage2,
               totalAdmitted: c.totalAdmitted,
@@ -623,6 +655,7 @@ export default async function VsPairPage({
             slug: h.slug,
             titleKo: h.titleKo,
             titleEn: h.titleEn,
+            titleJa: h.titleJa,
           }))}
         />
       )}

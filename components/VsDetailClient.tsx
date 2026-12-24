@@ -23,6 +23,7 @@ import {
   Award,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { usePageEffectiveLang } from "./usePageEffectiveLang";
 import { pickText, formatUniversityName } from "@/lib/i18n";
 import { getVsCopy, tpl } from "@/lib/vsI18n";
 import { trackGaEvent } from "@/lib/analytics";
@@ -33,7 +34,7 @@ import VsReasonsSection, { type VsReasonsMeta } from "./VsReasonsSection";
 import VsDebateComments from "./VsDebateComments";
 import AffiliateToolkitStrip from "./AffiliateToolkitStrip";
 import AmazonContextualShelf from "./AmazonContextualShelf";
-import type { UniversityProfile, CrossAdmitSubmission, LocalizedText, WorldRegion } from "@/lib/types";
+import type { Lang, UniversityProfile, CrossAdmitSubmission, LocalizedText, WorldRegion } from "@/lib/types";
 import type { VsReasonItem } from "@/lib/vsReasons";
 
 interface VsApiResponse {
@@ -89,13 +90,16 @@ export default function VsDetailClient({
   leftSlug,
   rightSlug,
   initialData = null,
+  ssrLang,
 }: {
   leftSlug: string;
   rightSlug: string;
   initialData?: VsApiResponse | null;
+  ssrLang?: Lang;
 }) {
   const router = useRouter();
-  const { lang, verifiedOnly, t } = useApp();
+  const { verifiedOnly, t } = useApp();
+  const lang = usePageEffectiveLang(ssrLang);
 
   const [allUnis, setAllUnis] = useState<AutocompleteUniversity[]>([]);
   const [data, setData] = useState<VsApiResponse | null>(initialData);

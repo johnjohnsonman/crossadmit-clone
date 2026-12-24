@@ -6,10 +6,12 @@ import AmazonContextualShelf from "@/components/AmazonContextualShelf";
 import StructuredData from "@/components/StructuredData";
 import {
   getUniversityBySlugOrName,
+  getUniversitiesLite,
   buildAllComparisons,
   getAdmissionRecords,
 } from "@/lib/dataStore";
 import { getHubsForUniversity } from "@/lib/rankingHubs";
+import { resolveUniNativeLang } from "@/lib/pageLang";
 
 const BASE_URL = "https://www.crossadmit.com";
 
@@ -85,13 +87,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const canonicalUrl = `${BASE_URL}/univ/${encodeURIComponent(uni.slug)}`;
   const isKr = uni.region === "KR";
+  const isJa = String(uni.countryCode || "").toUpperCase() === "JP";
   const shortEn = uni.shortName && uni.shortName.length <= 22 ? uni.shortName : uni.name.en;
+  const nameJa = uni.name.ja || uni.name.en;
   const title = isKr
     ? `${uni.name.ko} 동시합격 승률(${uni.yieldRate}%) · 합격 스펙 · 라이벌 비교 (2026–2027)`
+    : isJa
+    ? `${nameJa} W合格率(${uni.yieldRate}%)・併願比較・合格実績データ (2026–2027)`
     : `${shortEn} Cross-Admit Win Rate (${uni.yieldRate}%), Peer Schools & Stats (2026–2027)`;
 
   const description = isKr
     ? `[2026–2027] ${uni.name.ko}(${uni.name.en}) 동시합격 선호도(${uni.yieldRate}%), 주요 라이벌 대학 VS 비교, 실제 합격·대기·불합격 스펙 DB 및 캠퍼스 게시판을 확인하세요.`
+    : isJa
+    ? `[2026–2027 実測] ${nameJa}（${uni.name.en}）のW合格選択率(${uni.yieldRate}%)、主要ライバル大学との併願VS比較、合格・不合格実測データを確認できます。`
     : `[2026–2027 Data] ${uni.name.en} (${uni.city}, ${uni.country}) cross-admit win rate (${uni.yieldRate}%), head-to-head peer school rivals, real admitted/waitlisted/rejected profiles, and notices.`;
 
   const ogImages = uni.coverPhotoUrl
@@ -218,7 +226,17 @@ export default async function UniversityLoungePage({ params }: PageProps) {
     .sort((a, b) => b.totalAdmitted - a.totalAdmitted)
     .slice(0, 8);
   const parentHubs = getHubsForUniversity(baseUni.slug, 4);
-  const isKrPage = baseUni.region === "KR";
+  const nativeLang = resolveUniNativeLang(baseUni);
+  const isKrPage = nativeLang === "ko";
+  const isJaPage = nativeLang === "ja";
+  const uniNameMap = new Map(getUniversitiesLite().map((u) => [u.slug, u.name]));
+  const pickUniLabel = (slug: string | undefined, fallback: string) => {
+    const names = slug ? uniNameMap.get(slug) : undefined;
+    if (!names) return fallback;
+    if (isKrPage) return names.ko;
+    if (isJaPage) return names.ja || names.en;
+    return names.en;
+  };
 
   return (
     <>
@@ -229,6 +247,7 @@ export default async function UniversityLoungePage({ params }: PageProps) {
         initialComparisons={comparisons}
         initialAdmissions={admissions}
         initialRawCount={initialRawCount}
+        ssrLang={nativeLang}
       />
       {(topRivals.length > 0 || parentHubs.length > 0) && (
         <section className="max-w-6xl mx-auto px-4 pb-6">
@@ -237,10 +256,12 @@ export default async function UniversityLoungePage({ params }: PageProps) {
               <h2 className="text-base sm:text-lg font-black text-[#111111]">
                 {isKrPage
                   ? `${baseUni.name.ko} 주요 라이벌 동시합격 비교 (2026–2027)`
+                  : isJaPage
+                  ? `${baseUni.name.ja || baseUni.name.en} 主要ライバル W合格比較 (2026–2027)`
                   : `${baseUni.name.en} Top Cross-Admit Peer Schools (2026–2027)`}
               </h2>
               <span className="rounded-md bg-stone-100 border border-stone-200 px-2.5 py-0.5 text-xs font-bold text-stone-600">
-                Updated 2026–2027 Cycle
+                {isJaPage ? "2026–2027 最新実測" : "Updated 2026–2027 Cycle"}
               </span>
             </div>
 
@@ -253,7 +274,7 @@ export default async function UniversityLoungePage({ params }: PageProps) {
                     className="rounded-xl border border-stone-200 bg-[#FAFAF9] hover:border-[#FDE047] p-3 space-y-1.5 transition block group"
                   >
                     <div className="text-xs font-black text-[#111111] group-hover:underline truncate">
-                      {c.university1} vs {c.university2}
+                      {pickUniLabel(c.slug1, c.university1)} vs {pickUniLabel(c.slug2, c.university2)}
                     </div>
                     <div className="flex items-center justify-between text-xs font-bold text-stone-500 tabular">
                       <span>{c.percentage1}% : {c.percentage2}%</span>
@@ -267,7 +288,7 @@ export default async function UniversityLoungePage({ params }: PageProps) {
             {parentHubs.length > 0 && (
               <div className="pt-2 border-t border-stone-100 flex flex-wrap items-center gap-2">
                 <span className="text-xs font-black text-stone-500">
-                  {isKrPage ? "소속 랭킹 허브:" : "Featured Rankings:"}
+                  {isKrPage ? "소속 랭킹 허브:" : isJaPage ? "関連ランキング:" : "Featured Rankings:"}
                 </span>
                 {parentHubs.map((h) => (
                   <Link
@@ -277,6 +298,8 @@ export default async function UniversityLoungePage({ params }: PageProps) {
                   >
                     {isKrPage
                       ? h.titleKo.replace(/\s*\(2026–2027\)/, "")
+                      : isJaPage && h.titleJa
+                      ? h.titleJa.replace(/\s*[（(]2026–2027[）)]/, "")
                       : h.titleEn.replace(/\s*\(2026–2027\)/, "")}
                   </Link>
                 ))}

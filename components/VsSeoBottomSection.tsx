@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useApp } from "./AppContext";
+import { usePageEffectiveLang } from "./usePageEffectiveLang";
 import { getVsCopy, tpl } from "@/lib/vsI18n";
+import type { Lang } from "@/lib/types";
 
 interface RelatedMatchupItem {
   id: string;
@@ -10,8 +11,10 @@ interface RelatedMatchupItem {
   slug2: string;
   university1Ko: string;
   university1En: string;
+  university1Ja?: string;
   university2Ko: string;
   university2En: string;
+  university2Ja?: string;
   percentage1: number;
   percentage2: number;
   totalAdmitted: number;
@@ -21,14 +24,17 @@ interface RelatedHubItem {
   slug: string;
   titleKo: string;
   titleEn: string;
+  titleJa?: string;
 }
 
 interface Props {
   leftNameKo: string;
   leftNameEn: string;
+  leftNameJa?: string;
   leftShort: string;
   rightNameKo: string;
   rightNameEn: string;
+  rightNameJa?: string;
   rightShort: string;
   leftPct: number;
   rightPct: number;
@@ -36,14 +42,17 @@ interface Props {
   hasRealPageData: boolean;
   relatedMatchups: RelatedMatchupItem[];
   relatedHubs: RelatedHubItem[];
+  ssrLang?: Lang;
 }
 
 export default function VsSeoBottomSection({
   leftNameKo,
   leftNameEn,
+  leftNameJa,
   leftShort,
   rightNameKo,
   rightNameEn,
+  rightNameJa,
   rightShort,
   leftPct,
   rightPct,
@@ -51,12 +60,14 @@ export default function VsSeoBottomSection({
   hasRealPageData,
   relatedMatchups,
   relatedHubs,
+  ssrLang,
 }: Props) {
-  const { lang } = useApp();
+  const lang = usePageEffectiveLang(ssrLang);
   const isKo = lang === "ko";
+  const isJa = lang === "ja";
   const vc = getVsCopy(lang);
-  const leftLabel = isKo ? leftNameKo : leftNameEn;
-  const rightLabel = isKo ? rightNameKo : rightNameEn;
+  const leftLabel = isKo ? leftNameKo : isJa && leftNameJa ? leftNameJa : leftNameEn;
+  const rightLabel = isKo ? rightNameKo : isJa && rightNameJa ? rightNameJa : rightNameEn;
 
   return (
     <section className="max-w-6xl mx-auto px-4 pb-8 space-y-6">
@@ -121,6 +132,8 @@ export default function VsSeoBottomSection({
                     <div className="text-xs font-black text-[#111111] group-hover:underline truncate">
                       {isKo
                         ? `${c.university1Ko} vs ${c.university2Ko}`
+                        : isJa && (c.university1Ja || c.university2Ja)
+                        ? `${c.university1Ja || c.university1En} vs ${c.university2Ja || c.university2En}`
                         : `${c.university1En} vs ${c.university2En}`}
                     </div>
                     <div className="flex items-center justify-between text-xs font-bold text-stone-500 tabular">
@@ -148,6 +161,8 @@ export default function VsSeoBottomSection({
                 >
                   {isKo
                     ? h.titleKo.replace(/\s*\(2026–2027\)/, "")
+                    : isJa && h.titleJa
+                    ? h.titleJa.replace(/\s*\(2026–2027\)/, "")
                     : h.titleEn.replace(/\s*\(2026–2027\)/, "")}
                 </Link>
               ))}
