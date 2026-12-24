@@ -14,6 +14,7 @@ import {
   Scale,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { useRouteLang } from "./usePageEffectiveLang";
 import { getVsCopy, tpl, type VsCopy } from "@/lib/vsI18n";
 
 interface VsDebateReply {
@@ -79,7 +80,8 @@ export default function VsDebateComments({
   leftLogoUrl,
   rightLogoUrl,
 }: Props) {
-  const { lang, verifiedUniversity } = useApp();
+  const { verifiedUniversity } = useApp();
+  const lang = useRouteLang();
   const vc = getVsCopy(lang);
 
   const [comments, setComments] = useState<VsDebateComment[]>([]);

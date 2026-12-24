@@ -1,7 +1,7 @@
 "use client";
 
 import { ExternalLink, Sparkles } from "lucide-react";
-import { useApp } from "./AppContext";
+import { useRouteLang } from "./usePageEffectiveLang";
 import { pickLang } from "@/lib/siteTranslations";
 import {
   getPartnersForContext,
@@ -38,7 +38,7 @@ export default function AffiliateToolkitStrip({
   sourcePath,
   limit = 4,
 }: AffiliateToolkitStripProps) {
-  const { lang } = useApp();
+  const lang = useRouteLang();
   const partners = getPartnersForContext(context, limit);
   if (partners.length === 0) return null;
 

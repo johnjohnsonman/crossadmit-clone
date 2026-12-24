@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useApp } from "./AppContext";
+import { useRouteLang } from "./usePageEffectiveLang";
+import { I18N } from "@/lib/i18n";
 import { pickLang } from "@/lib/siteTranslations";
 
 export default function Footer() {
-  const { lang, t } = useApp();
+  const lang = useRouteLang();
+  const t = I18N[lang];
 
   const trendingLinks =
     lang === "zh"

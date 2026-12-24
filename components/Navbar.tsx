@@ -19,6 +19,8 @@ import {
   BookOpen,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { useRouteLang } from "./usePageEffectiveLang";
+import { I18N } from "@/lib/i18n";
 import { pickLang } from "@/lib/siteTranslations";
 import LanguageDropdown from "./LanguageDropdown";
 import ThemeToggleButton from "./ThemeToggleButton";
@@ -26,7 +28,9 @@ import VisitorCounterPill from "./VisitorCounterPill";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { lang, verifiedUniversity, t } = useApp();
+  const { verifiedUniversity } = useApp();
+  const lang = useRouteLang();
+  const t = I18N[lang];
   const [mobileOpen, setMobileOpen] = useState(false);
 
   // Streamlined 6 core top-level navigation items (localized across all 12 supported languages)

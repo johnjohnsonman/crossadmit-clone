@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ExternalLink, Sparkles, ArrowRight } from "lucide-react";
-import { useApp } from "./AppContext";
+import { useRouteLang } from "./usePageEffectiveLang";
 import {
   AMAZON_HERO_IMAGES,
   buildAmazonSearchUrl,
@@ -61,7 +61,7 @@ export default function AmazonContextualShelf({
   uniLabelKo,
   track,
 }: AmazonContextualShelfProps) {
-  const { lang } = useApp();
+  const lang = useRouteLang();
   const [visitorCountry, setVisitorCountry] = useState<string>(cachedVisitorCountry || "");
 
   useEffect(() => {

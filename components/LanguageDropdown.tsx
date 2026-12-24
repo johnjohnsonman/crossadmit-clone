@@ -4,10 +4,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Globe, ChevronDown, Check, Search } from "lucide-react";
 import { useApp } from "./AppContext";
-import { SUPPORTED_LANGUAGES, type LanguageOption } from "@/lib/i18n";
+import { useRouteLang } from "./usePageEffectiveLang";
+import { I18N, SUPPORTED_LANGUAGES, type LanguageOption } from "@/lib/i18n";
 
 export default function LanguageDropdown() {
-  const { lang, setLang, t } = useApp();
+  const { setLang } = useApp();
+  const lang = useRouteLang();
+  const t = I18N[lang];
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState("");
