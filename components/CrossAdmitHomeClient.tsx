@@ -16,7 +16,9 @@ import {
   Shuffle,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { usePageEffectiveLang } from "./usePageEffectiveLang";
 import {
+  I18N,
   pickText,
   formatUniversityName,
   formatShortLabel,
@@ -30,7 +32,7 @@ import { FeaturedDbShelf } from "./FeaturedDbCarousels";
 import UniversityEmblem from "./UniversityEmblem";
 import type { ComputedComparison } from "@/lib/dataStore";
 import type { HomeFeaturedVideo, HomeSsrSnapshot, PickerUniversity } from "@/lib/homeSnapshot";
-import type { WorldRegion } from "@/lib/types";
+import type { Lang, WorldRegion } from "@/lib/types";
 import type { LiveWireRecord } from "@/app/api/livewire/route";
 import type { HomeRegion } from "@/app/api/geo/route";
 
@@ -80,10 +82,14 @@ type CompactUniversity = PickerUniversity;
 
 export default function CrossAdmitHomeClient({
   initialSnapshot,
+  ssrLang,
 }: {
   initialSnapshot?: HomeSsrSnapshot;
+  ssrLang?: Lang;
 }) {
-  const { lang, langChangeNonce, verifiedOnly, toggleVerifiedOnly, t } = useApp();
+  const { langChangeNonce, verifiedOnly, toggleVerifiedOnly } = useApp();
+  const lang = usePageEffectiveLang(ssrLang);
+  const t = I18N[lang] || I18N.en;
   const [comparisons, setComparisons] = useState<ComputedComparison[]>(
     () => initialSnapshot?.comparisons || []
   );

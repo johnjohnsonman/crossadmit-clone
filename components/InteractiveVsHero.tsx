@@ -15,7 +15,8 @@ import {
   Shuffle,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import { formatUniversityName, formatShortLabel } from "@/lib/i18n";
+import { useRouteLang } from "./usePageEffectiveLang";
+import { I18N, formatUniversityName, formatShortLabel } from "@/lib/i18n";
 import { getUi12, localizeAdmissionType } from "@/lib/locales12";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
@@ -435,7 +436,9 @@ export default function InteractiveVsHero({
   externalPair?: { left: string; right: string; nonce: number } | null;
   selectedRegion?: HomeRegion;
 }) {
-  const { lang, langChangeNonce, verifiedOnly, t } = useApp();
+  const { langChangeNonce, verifiedOnly } = useApp();
+  const lang = useRouteLang();
+  const t = I18N[lang] || I18N.en;
   const validSlugs = useMemo(() => new Set(universities.map((u) => u.slug)), [universities]);
   const [leftSlug, setLeftSlug] = useState<string>(() => getRegionDefaultPair(selectedRegion, lang)[0]);
   const [rightSlug, setRightSlug] = useState<string>(() => getRegionDefaultPair(selectedRegion, lang)[1]);

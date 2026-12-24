@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
-import { useApp } from "./AppContext";
+import { useRouteLang } from "./usePageEffectiveLang";
 import { formatUniversityName } from "@/lib/i18n";
 import { pickLang, SITE_COPY } from "@/lib/siteTranslations";
 import { getUi12, localizeAdmissionType, localizeStatus } from "@/lib/locales12";
@@ -150,7 +150,7 @@ export function FeaturedHeroCarousel({
   records: LiveWireRecord[];
   loading: boolean;
 }) {
-  const { lang } = useApp();
+  const lang = useRouteLang();
   const isKo = lang === "ko";
   const ui = getUi12(lang);
 
@@ -470,7 +470,7 @@ export function HeroSideDigest({
   universities?: PickerUniversity[];
   totalRawCount: number;
 }) {
-  const { lang } = useApp();
+  const lang = useRouteLang();
   const isKo = lang === "ko";
   const ui = getUi12(lang);
 
@@ -619,7 +619,7 @@ export function FeaturedDbShelf({
   records: LiveWireRecord[];
   totalCount: number;
 }) {
-  const { lang } = useApp();
+  const lang = useRouteLang();
   const isKo = lang === "ko";
   const ui = getUi12(lang);
 

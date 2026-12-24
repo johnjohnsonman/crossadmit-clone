@@ -28,5 +28,5 @@ export const metadata: Metadata = {
 
 export default function EnglishHomePage() {
   const snapshot = buildHomeSsrSnapshot();
-  return <CrossAdmitHomeClient initialSnapshot={snapshot} />;
+  return <CrossAdmitHomeClient initialSnapshot={snapshot} ssrLang="en" />;
 }

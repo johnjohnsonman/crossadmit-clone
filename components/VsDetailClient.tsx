@@ -24,9 +24,9 @@ import {
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { usePageEffectiveLang } from "./usePageEffectiveLang";
-import { pickText, formatUniversityName } from "@/lib/i18n";
+import { pickText, formatUniversityName, I18N } from "@/lib/i18n";
 import { getVsCopy, tpl } from "@/lib/vsI18n";
-import { localizeAdmissionType } from "@/lib/locales12";
+import { getUi12, localizeAdmissionType } from "@/lib/locales12";
 import { trackGaEvent } from "@/lib/analytics";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
@@ -498,8 +498,14 @@ export default function VsDetailClient({
     },
     {
       label: vc.rowLatestNotice,
-      leftVal: left.notices[0]?.dday || vc.rolling,
-      rightVal: right.notices[0]?.dday || vc.rolling,
+      leftVal:
+        left.notices[0]?.dday && (lang === "ko" || !/[가-힣]/.test(left.notices[0].dday))
+          ? left.notices[0].dday
+          : vc.rolling,
+      rightVal:
+        right.notices[0]?.dday && (lang === "ko" || !/[가-힣]/.test(right.notices[0].dday))
+          ? right.notices[0].dday
+          : vc.rolling,
     },
     {
       label: vc.rowLoungeMembers,
@@ -507,6 +513,12 @@ export default function VsDetailClient({
       rightVal: tpl(vc.peopleUnit, { n: right.members.toLocaleString() }),
     },
   ];
+
+  const localizeNoticeBadge = (raw: string | undefined) => {
+    const s = (raw || "").trim();
+    if (!s || lang === "ko" || !/[가-힣]/.test(s)) return s;
+    return getUi12(lang).lounge.officialNotice;
+  };
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-7">
@@ -517,7 +529,7 @@ export default function VsDetailClient({
           className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>{t.nav.home}</span>
+          <span>{(I18N[lang] || I18N.en).nav.home}</span>
         </Link>
         <div className="flex flex-wrap gap-2">
           <button
@@ -861,7 +873,7 @@ export default function VsDetailClient({
                 <option value="ALL">{vc.allCycles}</option>
                 {availableTypes.map((tp) => (
                   <option key={tp} value={tp}>
-                    {tp}
+                    {localizeAdmissionType(tp, lang)}
                   </option>
                 ))}
               </select>
@@ -1609,7 +1621,9 @@ export default function VsDetailClient({
                 <div key={n.id} className="bg-[#FFFBEB] border-2 border-[#111111] p-3 space-y-1">
                   <div className="flex justify-between text-[11px] font-black">
                     <span className="bg-[#FDE047] border border-[#111111] px-1.5 tabular">
-                      {n.dday} · {n.tag}
+                      {lang === "ko"
+                        ? `${n.dday} · ${n.tag}`
+                        : `${/[가-힣]/.test(n.dday || "") ? "OFFICIAL" : n.dday} · ${localizeNoticeBadge(n.tag)}`}
                     </span>
                     <span className="text-stone-500">{n.date}</span>
                   </div>

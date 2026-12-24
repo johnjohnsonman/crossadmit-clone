@@ -2657,10 +2657,23 @@ const DRIVER_TAG_ALIASES: Record<string, string> = {
   "연구·교수진": "전공·연구",
   "입지·위치": "통학·입지",
   "통학·위치": "통학·입지",
+  "일반": "전공·연구",
+  "일반전형": "전공·연구",
+  "시간": "통학·입지",
+  "통학·시간": "통학·입지",
 };
 
 export function formatDriverTagLocalized(tag: string, lang: Lang): string {
   const copy = getVsCopy(lang);
   const canonical = DRIVER_TAG_ALIASES[tag] || tag;
-  return copy.driverTags[canonical] || copy.driverTags[tag] || VS_I18N.en.driverTags[canonical] || VS_I18N.en.driverTags[tag] || tag;
+  const hit =
+    copy.driverTags[canonical] ||
+    copy.driverTags[tag] ||
+    VS_I18N.en.driverTags[canonical] ||
+    VS_I18N.en.driverTags[tag];
+  if (hit) return hit;
+  if (lang !== "ko" && /[가-힣]/.test(tag)) {
+    return copy.driverTags["전공·연구"] || "Academic Fit";
+  }
+  return tag;
 }
