@@ -871,6 +871,84 @@ export default function RawDatasetExplorer() {
   const visibleRows = passUnlocked ? records : records.slice(0, FREE_RAW_LIMIT);
   const remainingCount = Math.max(0, totalFiltered - visibleRows.length);
   const isPaywallGated = !passUnlocked && totalFiltered > FREE_RAW_LIMIT;
+  const isKo = lang === "ko";
+  const rui = {
+    inclCount: (n: number) =>
+      pickLang(lang, {
+        ko: `포함 ${n.toLocaleString()}건`,
+        en: `${n.toLocaleString()} records`,
+        ja: `${n.toLocaleString()}件`,
+        zh: `含 ${n.toLocaleString()} 条`,
+      }),
+    allOffers: pickLang(lang, { ko: "전체 합격수", en: "All Offers", ja: "全合格数", zh: "全部录取数", es: "Todas ofertas", fr: "Toutes offres", de: "Alle Zusagen", pt: "Todas ofertas" }),
+    multi2: pickLang(lang, { ko: "복수합격 2관왕+", en: "2+ Offers", ja: "2校以上合格", zh: "2校+双录取", es: "2+ Ofertas", fr: "2+ Offres", de: "2+ Zusagen", pt: "2+ Aprovações" }),
+    multi3: pickLang(lang, { ko: "3관왕+", en: "3+ Offers", ja: "3校以上", zh: "3校+", es: "3+ Ofertas", fr: "3+ Offres", de: "3+ Zusagen", pt: "3+ Aprovações" }),
+    multi4: pickLang(lang, { ko: "4관왕+", en: "4+ Offers", ja: "4校以上", zh: "4校+", es: "4+ Ofertas", fr: "4+ Offres", de: "4+ Zusagen", pt: "4+ Aprovações" }),
+    allYears: pickLang(lang, { ko: "전체 연도", en: "All Years", ja: "全年度", zh: "全部年份", es: "Todos los años", fr: "Toutes années", de: "Alle Jahre", pt: "Todos os anos" }),
+    yearSuffix: pickLang(lang, { ko: "학년도", en: "", ja: "年度", zh: "年" }),
+    year2022Below: pickLang(lang, { ko: "2022 이하", en: "2022 & Earlier", ja: "2022以前", zh: "2022及以前" }),
+    allTypes: pickLang(lang, { ko: "전체 전형", en: "All Rounds", ja: "全入試方式", zh: "全部批次", es: "Todas rondas", fr: "Toutes voies", de: "Alle Runden", pt: "Todas modalidades" }),
+    loungeArrow: pickLang(lang, { ko: "라운지 →", en: "Board →", ja: "掲示板 →", zh: "讨论区 →" }),
+    narrowPair: pickLang(lang, { ko: "동시합격 조합으로 좁히기 (+클릭):", en: "Narrow by co-admitted school (+click):", ja: "同時合格校で絞り込む (+クリック):", zh: "按双录取院校筛选 (+点击):" }),
+    pairSampleSuffix: pickLang(lang, { ko: "동시합격 실측", en: "Cross-Admit", ja: "同時合格実測", zh: "双录取实测" }),
+    countUnit: pickLang(lang, { ko: "건", en: "", ja: "件", zh: "条" }),
+    allLabel: pickLang(lang, { ko: "전체", en: "All", ja: "すべて", zh: "全部" }),
+    choseLabel: pickLang(lang, { ko: "선택", en: "Chose", ja: "選択", zh: "选择" }),
+    vsStatsLink: pickLang(lang, { ko: "VS 통계 페이지로 →", en: "Open VS Stats →", ja: "VS統計ページへ →", zh: "查看 VS 统计 →" }),
+    showingCount: (v: number, tot: number) =>
+      pickLang(lang, {
+        ko: `${v.toLocaleString()} / ${tot.toLocaleString()}건 표시 중`,
+        en: `Showing ${v.toLocaleString()} / ${tot.toLocaleString()} records`,
+        ja: `${v.toLocaleString()} / ${tot.toLocaleString()}件を表示中`,
+        zh: `显示 ${v.toLocaleString()} / ${tot.toLocaleString()} 条`,
+      }),
+    fastLoading: pickLang(lang, { ko: "· 빠르게 불러오는 중...", en: "· Loading...", ja: "· 読み込み中...", zh: "· 正在加载..." }),
+    autoScrollHint: pickLang(lang, { ko: "· 아래로 스크롤하면 끊김 없이 자동으로 계속 불러옵니다", en: "· Scroll down to load more automatically", ja: "· 下へスクロールすると自動で続きを読み込みます", zh: "· 向下滚动自动加载更多" }),
+    allShownHint: pickLang(lang, { ko: "· 필터된 전체 로우 데이터를 모두 표시했습니다", en: "· All matching records displayed", ja: "· 条件に一致する全データを表示しました", zh: "· 已显示全部匹配记录" }),
+    loadingMore: pickLang(lang, { ko: "불러오는 중...", en: "Loading...", ja: "読み込み中...", zh: "加载中..." }),
+    expandAllRem: (n: number) =>
+      pickLang(lang, {
+        ko: `남은 ${n.toLocaleString()}건 전부 펼치기`,
+        en: `Load all ${n.toLocaleString()} remaining`,
+        ja: `残り${n.toLocaleString()}件をすべて表示`,
+        zh: `展开剩余 ${n.toLocaleString()} 条`,
+      }),
+    loadBatch: (n: number) =>
+      pickLang(lang, {
+        ko: `${n}건 더 불러오기`,
+        en: `Load ${n} more`,
+        ja: `さらに${n}件読み込む`,
+        zh: `再加载 ${n} 条`,
+      }),
+    generalRound: pickLang(lang, { ko: "일반", en: "Regular", ja: "一般", zh: "常规" }),
+    offersBadge: (n: number) =>
+      pickLang(lang, { ko: `${n}관왕`, en: `${n} Offers`, ja: `${n}冠`, zh: `${n}校录取` }),
+    gpaLabel: isKo ? "내신/GPA" : "GPA",
+    detailTitle: pickLang(lang, { ko: "개별 상세 페이지 열기", en: "Open record detail", ja: "詳細ページを開く", zh: "查看详情页" }),
+    finalEnrolled: pickLang(lang, { ko: "최종 등록:", en: "Enrolled:", ja: "最終進学:", zh: "最终入读:" }),
+    statsWord: pickLang(lang, { ko: "통계", en: "Stats", ja: "統計", zh: "数据" }),
+    detailBoardBtn: pickLang(lang, { ko: "개별 상세 페이지 보기", en: "View Full Record", ja: "個別詳細ページを見る", zh: "查看完整档案" }),
+    specActLabel: pickLang(lang, { ko: "상세 스펙 · 활동:", en: "Profile & Activities:", ja: "スコア・活動:", zh: "背景成绩与活动:" }),
+    testLabel: pickLang(lang, { ko: "시험:", en: "Test:", ja: "試験:", zh: "考试:" }),
+    scholarLabel: pickLang(lang, { ko: "장학:", en: "Aid:", ja: "奨学金:", zh: "奖学金:" }),
+    scrollNextLoading: pickLang(lang, { ko: "다음 기록을 빠르게 불러오는 중입니다...", en: "Loading next batch...", ja: "次のデータを読み込み中...", zh: "正在加载更多记录..." }),
+    scrollNextIdle: (n: number) =>
+      pickLang(lang, {
+        ko: `스크롤하면 다음 기록이 자동 로드됩니다 (남은 ${n.toLocaleString()}건)`,
+        en: `Scroll to auto-load more (${n.toLocaleString()} remaining)`,
+        ja: `スクロールで自動読み込み (残り${n.toLocaleString()}件)`,
+        zh: `滚动自动加载更多 (剩余 ${n.toLocaleString()} 条)`,
+      }),
+    allDoneMsg: (n: number) =>
+      pickLang(lang, {
+        ko: `총 ${n.toLocaleString()}건의 로우 데이터를 모두 확인했습니다.`,
+        en: `You have viewed all ${n.toLocaleString()} matching records.`,
+        ja: `合計 ${n.toLocaleString()}件のローデータをすべて表示しました。`,
+        zh: `已浏览全部 ${n.toLocaleString()} 条原始记录。`,
+      }),
+    backToTop: pickLang(lang, { ko: "맨 위로", en: "Back to top", ja: "トップへ", zh: "返回顶部" }),
+    vsSnuSuffix: pickLang(lang, { ko: "vs 서울대 통계 →", en: "vs SNU Stats →", ja: "vs ソウル大 統計 →", zh: "vs 首尔大 数据 →" }),
+  };
 
   return (
     <main className="max-w-[1640px] mx-auto px-3 sm:px-5 py-4 space-y-3">
@@ -1108,7 +1186,7 @@ export default function RawDatasetExplorer() {
                         </div>
                       </div>
                       <span className="rounded-md bg-stone-100 border border-stone-200 px-2 py-0.5 text-[11px] font-black tabular text-stone-700 shrink-0">
-                        포함 {f.count.toLocaleString()}건
+                        {rui.inclCount(f.count)}
                       </span>
                     </button>
                   ))}
@@ -1226,7 +1304,7 @@ export default function RawDatasetExplorer() {
                 className="ml-auto inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] px-2.5 py-1 text-xs font-black text-[#111111]"
               >
                 <BarChart3 className="w-3.5 h-3.5" />
-                <span>{pickLang(lang, activeTrackMeta.shortLabel)} vs 서울대 통계 →</span>
+                <span>{pickLang(lang, activeTrackMeta.shortLabel)} {rui.vsSnuSuffix}</span>
               </Link>
             )}
           </div>
@@ -1301,10 +1379,10 @@ export default function RawDatasetExplorer() {
                 onChange={(e) => setOfferFilter(e.target.value as "ALL" | "2+" | "3+" | "4+")}
                 className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold"
               >
-                <option value="ALL">전체 합격수</option>
-                <option value="2+">복수합격 2관왕+ ({summary?.multi2Plus?.toLocaleString() || "-"})</option>
-                <option value="3+">3관왕+ ({summary?.multi3Plus?.toLocaleString() || "-"})</option>
-                <option value="4+">4관왕+ ({summary?.multi4Plus?.toLocaleString() || "-"})</option>
+                <option value="ALL">{rui.allOffers}</option>
+                <option value="2+">{rui.multi2} ({summary?.multi2Plus?.toLocaleString() || "-"})</option>
+                <option value="3+">{rui.multi3} ({summary?.multi3Plus?.toLocaleString() || "-"})</option>
+                <option value="4+">{rui.multi4} ({summary?.multi4Plus?.toLocaleString() || "-"})</option>
               </select>
 
               <select
@@ -1312,13 +1390,13 @@ export default function RawDatasetExplorer() {
                 onChange={(e) => setYearFilter(e.target.value)}
                 className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold"
               >
-                <option value="ALL">전체 연도</option>
+                <option value="ALL">{rui.allYears}</option>
                 {availableYears.map((y) => (
                   <option key={y} value={String(y)}>
-                    {y}학년도
+                    {y}{rui.yearSuffix}
                   </option>
                 ))}
-                <option value="2022-">2022 이하</option>
+                <option value="2022-">{rui.year2022Below}</option>
               </select>
 
               <select
@@ -1326,7 +1404,7 @@ export default function RawDatasetExplorer() {
                 onChange={(e) => setTypeFilter(e.target.value)}
                 className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold max-w-[165px]"
               >
-                <option value="ALL">전체 전형</option>
+                <option value="ALL">{rui.allTypes}</option>
                 {admissionTypeFacets.map((t) => (
                   <option key={t.label} value={t.label}>
                     {t.label} ({t.count})
@@ -1514,14 +1592,14 @@ export default function RawDatasetExplorer() {
                   className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-stone-50 hover:bg-stone-100 px-3 py-1 text-xs font-black text-stone-800"
                 >
                   <Building2 className="w-3.5 h-3.5" />
-                  <span>{primarySchoolMeta.shortName} 라운지 →</span>
+                  <span>{primarySchoolMeta.shortName} {rui.loungeArrow}</span>
                 </Link>
               </div>
 
               {singleSchoolStats.topCompanions.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-stone-100 text-[11px]">
                   <span className="font-black text-stone-500">
-                    동시합격 조합으로 좁히기 (+클릭):
+                    {rui.narrowPair}
                   </span>
                   {singleSchoolStats.topCompanions.map((comp) => (
                     <button
@@ -1539,7 +1617,7 @@ export default function RawDatasetExplorer() {
                           className="w-3.5 h-3.5 object-contain"
                         />
                       )}
-                      <span>{comp.facet?.name}</span>
+                      <span>{comp.facet ? formatUniversityName(comp.facet.nameLocalized, lang, comp.facet.region) : comp.slug}</span>
                       <span className="text-stone-400 tabular">({comp.count})</span>
                     </button>
                   ))}
@@ -1553,8 +1631,8 @@ export default function RawDatasetExplorer() {
             <div className="rounded-xl border-2 border-[#18181B] bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="font-black text-[#111111]">
-                  {primarySchoolMeta.name} × {secondSchoolMeta.name} 동시합격 실측{" "}
-                  {pairChoiceSummary.total.toLocaleString()}건
+                  {formatUniversityName(primarySchoolMeta.nameLocalized, lang, primarySchoolMeta.region)} × {formatUniversityName(secondSchoolMeta.nameLocalized, lang, secondSchoolMeta.region)} {rui.pairSampleSuffix}{" "}
+                  {pairChoiceSummary.total.toLocaleString()}{rui.countUnit}
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button
@@ -1566,7 +1644,7 @@ export default function RawDatasetExplorer() {
                         : "bg-stone-50 text-stone-700 border-stone-300"
                     }`}
                   >
-                    전체 ({pairChoiceSummary.total})
+                    {rui.allLabel} ({pairChoiceSummary.total})
                   </button>
                   <button
                     type="button"
@@ -1582,7 +1660,7 @@ export default function RawDatasetExplorer() {
                         : undefined
                     }
                   >
-                    {primarySchoolMeta.shortName} 선택 ({pairChoiceSummary.choseA} ·{" "}
+                    {primarySchoolMeta.shortName} {rui.choseLabel} ({pairChoiceSummary.choseA} ·{" "}
                     {pairChoiceSummary.pctA}%)
                   </button>
                   <button
@@ -1599,7 +1677,7 @@ export default function RawDatasetExplorer() {
                         : undefined
                     }
                   >
-                    {secondSchoolMeta.shortName} 선택 ({pairChoiceSummary.choseB} ·{" "}
+                    {secondSchoolMeta.shortName} {rui.choseLabel} ({pairChoiceSummary.choseB} ·{" "}
                     {pairChoiceSummary.pctB}%)
                   </button>
                 </div>
@@ -1611,7 +1689,7 @@ export default function RawDatasetExplorer() {
                 className="inline-flex items-center gap-1 rounded-lg bg-[#18181B] text-[#FDE047] px-3 py-1 text-xs font-black"
               >
                 <BarChart3 className="w-3.5 h-3.5" />
-                <span>VS 통계 페이지로 →</span>
+                <span>{rui.vsStatsLink}</span>
               </Link>
             </div>
           )}
@@ -1658,10 +1736,10 @@ export default function RawDatasetExplorer() {
         <div className="px-4 py-2 bg-white border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-stone-500">
           <div className="flex flex-wrap items-center gap-2">
             <span className="tabular text-[#111111] font-black">
-              {visibleRows.length.toLocaleString()} / {totalFiltered.toLocaleString()}건 표시 중
+              {rui.showingCount(visibleRows.length, totalFiltered)}
             </span>
             {fetching && !loading ? (
-              <span className="text-amber-600 font-black animate-pulse">· 빠르게 불러오는 중...</span>
+              <span className="text-amber-600 font-black animate-pulse">{rui.fastLoading}</span>
             ) : isPaywallGated ? (
               <span className="text-amber-700 font-black">
                 {lang === "ko"
@@ -1669,9 +1747,9 @@ export default function RawDatasetExplorer() {
                   : `· Showing ${FREE_RAW_LIMIT} free rows (${remainingCount.toLocaleString()} more with Pass)`}
               </span>
             ) : remainingCount > 0 ? (
-              <span>· 아래로 스크롤하면 끊김 없이 자동으로 계속 불러옵니다</span>
+              <span>{rui.autoScrollHint}</span>
             ) : (
-              <span>· 필터된 전체 로우 데이터를 모두 표시했습니다</span>
+              <span>{rui.allShownHint}</span>
             )}
           </div>
 
@@ -1700,10 +1778,10 @@ export default function RawDatasetExplorer() {
                 <Sparkles className="w-3 h-3" />
                 <span>
                   {loadingMore
-                    ? "불러오는 중..."
+                    ? rui.loadingMore
                     : remainingCount <= EXPAND_BATCH
-                    ? `남은 ${remainingCount.toLocaleString()}건 전부 펼치기`
-                    : `${EXPAND_BATCH}건 더 불러오기`}
+                    ? rui.expandAllRem(remainingCount)
+                    : rui.loadBatch(EXPAND_BATCH)}
                 </span>
               </button>
             )}
@@ -1757,7 +1835,7 @@ export default function RawDatasetExplorer() {
               {visibleRows.map((row, idx) => {
                 const isExpanded = expandedRowId === row.id;
                 const specTags = [
-                  row.gpa ? `내신/GPA ${row.gpa}` : null,
+                  row.gpa ? `${rui.gpaLabel} ${row.gpa}` : null,
                   row.testScore || null,
                   row.apIb || null,
                 ].filter(Boolean) as string[];
@@ -1785,7 +1863,7 @@ export default function RawDatasetExplorer() {
                           {row.year}
                         </span>
                         <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700">
-                          {row.admissionType && row.admissionType !== "-" ? row.admissionType : "일반"}
+                          {row.admissionType && row.admissionType !== "-" ? row.admissionType : rui.generalRound}
                         </span>
                         <span
                           className={`rounded px-1.5 py-0.5 text-[11px] font-black tabular border ${
@@ -1811,7 +1889,7 @@ export default function RawDatasetExplorer() {
                               ? "⏳ 대기"
                               : "⏳ WL"
                             : row.offerCount >= 2
-                            ? `${row.offerCount}관왕`
+                            ? rui.offersBadge(row.offerCount)
                             : row.status === "등록"
                             ? lang === "ko"
                               ? "✓ 등록"
@@ -2061,7 +2139,7 @@ export default function RawDatasetExplorer() {
                         </td>
                         <td className="py-3 px-2.5 align-top">
                           <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[10px] font-semibold text-stone-600 whitespace-nowrap">
-                            {row.admissionType && row.admissionType !== "-" ? row.admissionType : "일반"}
+                            {row.admissionType && row.admissionType !== "-" ? row.admissionType : rui.generalRound}
                           </span>
                         </td>
                         <td className="py-3 px-2.5 align-top whitespace-nowrap">
@@ -2089,7 +2167,7 @@ export default function RawDatasetExplorer() {
                                 ? "⏳ 대기"
                                 : "⏳ WL"
                               : row.offerCount >= 2
-                              ? `${row.offerCount}관왕`
+                              ? rui.offersBadge(row.offerCount)
                               : row.status === "등록"
                               ? lang === "ko"
                                 ? "✓ 등록"
@@ -2260,7 +2338,7 @@ export default function RawDatasetExplorer() {
                               href={row.detailHref}
                               onClick={(e) => e.stopPropagation()}
                               className="p-1 rounded hover:bg-stone-200 text-stone-500 hover:text-[#111111]"
-                              title="개별 상세 페이지 열기"
+                              title={rui.detailTitle}
                             >
                               <ExternalLink className="w-3.5 h-3.5" />
                             </Link>
@@ -2280,7 +2358,7 @@ export default function RawDatasetExplorer() {
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex flex-wrap items-center gap-1.5">
                                   <span className="rounded bg-[#18181B] text-[#FDE047] px-2 py-0.5 text-[11px] font-black">
-                                    {row.year}학년도
+                                    {row.year}{rui.yearSuffix}
                                   </span>
                                   <span className="rounded bg-white border border-stone-300 px-2 py-0.5 text-[11px] font-bold">
                                     {row.admissionType}
@@ -2289,7 +2367,11 @@ export default function RawDatasetExplorer() {
                                     {row.registeredCountry} ({row.registeredRegion})
                                   </span>
                                   <span className="font-black text-[#111111]">
-                                    최종 등록: {row.registeredUniversity} · {row.major}
+                                    {rui.finalEnrolled}{" "}
+                                    {row.registeredNameLocalized
+                                      ? formatUniversityName(row.registeredNameLocalized, lang, row.registeredRegion)
+                                      : row.registeredUniversity}{" "}
+                                    · {row.major}
                                   </span>
                                 </div>
 
@@ -2303,7 +2385,7 @@ export default function RawDatasetExplorer() {
                                     >
                                       <BarChart3 className="w-3 h-3" />
                                       <span>
-                                        {row.registeredShort} vs {row.alsoAdmitted[0].shortName} 통계
+                                        {row.registeredShort} vs {row.alsoAdmitted[0].shortName} {rui.statsWord}
                                       </span>
                                     </Link>
                                   )}
@@ -2311,7 +2393,7 @@ export default function RawDatasetExplorer() {
                                     href={row.detailHref}
                                     className="inline-flex items-center gap-1 rounded-md border border-[#18181B] bg-white hover:bg-stone-100 px-2.5 py-1 text-[11px] font-black text-[#111111]"
                                   >
-                                    <span>개별 상세 페이지 (로고 트로피 보드)</span>
+                                    <span>{rui.detailBoardBtn}</span>
                                     <ExternalLink className="w-3 h-3" />
                                   </Link>
                                 </div>
@@ -2401,16 +2483,16 @@ export default function RawDatasetExplorer() {
                                 (row.extracurriculars && row.extracurriculars.length > 0)) && (
                                 <div className="flex flex-wrap items-center gap-1.5">
                                   <span className="text-[11px] font-black text-stone-500">
-                                    상세 스펙 · 활동:
+                                    {rui.specActLabel}
                                   </span>
                                   {row.gpa && (
                                     <span className="rounded bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-900">
-                                      내신/GPA: {row.gpa}
+                                      {rui.gpaLabel}: {row.gpa}
                                     </span>
                                   )}
                                   {row.testScore && (
                                     <span className="rounded bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-bold text-sky-900">
-                                      시험: {row.testScore}
+                                      {rui.testLabel} {row.testScore}
                                     </span>
                                   )}
                                   {row.apIb && (
@@ -2420,7 +2502,7 @@ export default function RawDatasetExplorer() {
                                   )}
                                   {row.scholarship && (
                                     <span className="rounded bg-lime-100 border border-lime-300 px-2 py-0.5 text-[11px] font-bold text-lime-900">
-                                      장학: {row.scholarship}
+                                      {rui.scholarLabel} {row.scholarship}
                                     </span>
                                   )}
                                   {(row.extracurriculars || []).map((ex, i) => (
@@ -2558,8 +2640,8 @@ export default function RawDatasetExplorer() {
                 <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-stone-500 text-center">
                   <span>
                     {loadingMore
-                      ? "다음 기록을 빠르게 불러오는 중입니다..."
-                      : `스크롤하면 다음 기록이 자동 로드됩니다 (남은 ${remainingCount.toLocaleString()}건)`}
+                      ? rui.scrollNextLoading
+                      : rui.scrollNextIdle(remainingCount)}
                   </span>
                   <button
                     type="button"
@@ -2568,15 +2650,15 @@ export default function RawDatasetExplorer() {
                     className="rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] disabled:opacity-50 px-3 py-1 text-xs font-black text-[#111111] cursor-pointer"
                   >
                     {loadingMore
-                      ? "불러오는 중..."
+                      ? rui.loadingMore
                       : remainingCount <= EXPAND_BATCH
-                      ? `남은 ${remainingCount.toLocaleString()}건 전부 펼치기`
-                      : `${EXPAND_BATCH}건 더 불러오기`}
+                      ? rui.expandAllRem(remainingCount)
+                      : rui.loadBatch(EXPAND_BATCH)}
                   </button>
                 </div>
               ) : (
                 <div className="text-xs font-black text-stone-500 text-center">
-                  총 {totalFiltered.toLocaleString()}건의 로우 데이터를 모두 확인했습니다.
+                  {rui.allDoneMsg(totalFiltered)}
                 </div>
               )}
             </div>
@@ -2594,13 +2676,13 @@ export default function RawDatasetExplorer() {
       {showBackToTop && (
         <div className="fixed bottom-12 right-5 z-40 flex items-center gap-2">
           <div className="hidden sm:block rounded-full bg-[#18181B]/90 text-white px-3 py-1.5 text-[11px] font-black tabular shadow-lg">
-            {visibleRows.length.toLocaleString()} / {totalFiltered.toLocaleString()}건
+            {visibleRows.length.toLocaleString()} / {totalFiltered.toLocaleString()}{rui.countUnit}
           </div>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="rounded-full border-2 border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] p-2.5 text-[#111111] shadow-lg cursor-pointer"
-            title="맨 위로"
+            title={rui.backToTop}
           >
             <ArrowUp className="w-4 h-4" />
           </button>

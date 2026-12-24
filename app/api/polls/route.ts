@@ -213,7 +213,7 @@ async function loadCommentsForPoll(pollId: string): Promise<PollComment[]> {
     }
   }
 
-  // Append seed comments for curated seed polls
+  // Append seed comments for curated seed polls (include textEn so non-Korean UI never leaks Korean!)
   const seedPoll = SEED_DECISION_POLLS.find((p) => p.id === pollId);
   const seedList: PollComment[] = (seedPoll?.seedComments || []).map((sc, idx) => ({
     id: `seed-pc-${pollId}-${idx}`,
@@ -221,6 +221,7 @@ async function loadCommentsForPoll(pollId: string): Promise<PollComment[]> {
     author: sc.author,
     stanceId: sc.stanceId,
     text: sc.textKo,
+    textEn: sc.textEn,
     likes: sc.likes,
     reports: 0,
     createdAt: seedPoll?.createdAt || new Date().toISOString(),

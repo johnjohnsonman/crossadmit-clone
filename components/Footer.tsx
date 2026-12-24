@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useApp } from "./AppContext";
+import { pickLang } from "@/lib/siteTranslations";
 
 export default function Footer() {
   const { lang, t } = useApp();
@@ -82,38 +83,80 @@ export default function Footer() {
             <ul className="space-y-1.5 text-stone-300 font-semibold">
               <li>
                 <Link href="/poll" className="text-[#FDE047] font-black hover:underline">
-                  {lang === "ko" ? "🔥 어디갈까요? (복수합격 실시간 투표)" : "🔥 Where Should I Go? (Live Decision Polls)"}
+                  {pickLang(lang, {
+                    ko: "🔥 어디갈까요? (복수합격 실시간 투표)",
+                    en: "🔥 Where Should I Go? (Live Decision Polls)",
+                    ja: "🔥 どっち行く？ (W合格リアルタイム投票)",
+                    zh: "🔥 选哪所？(双录取实时投票)",
+                    es: "🔥 ¿Cuál elegir? (Encuestas en vivo)",
+                    fr: "🔥 Quelle université choisir ? (Sondages)",
+                    de: "🔥 Wohin gehen? (Live-Umfragen)",
+                    pt: "🔥 Qual escolher? (Enquetes ao vivo)",
+                    vi: "🔥 Chọn trường nào? (Bình chọn trực tiếp)",
+                    id: "🔥 Pilih Kampus Mana? (Polling Live)",
+                    th: "🔥 เลือกที่ไหนดี? (โพลสด)",
+                    hi: "🔥 कौन-सा कॉलेज चुनें? (लाइव पोल)",
+                  })}
                 </Link>
               </li>
               <li><Link href="/" className="hover:text-[#FDE047]">{t.footer.linkVs}</Link></li>
               <li><Link href="/rankings" className="hover:text-[#FDE047]">{t.footer.linkRankings}</Link></li>
-              <li><Link href="/tier" className="hover:text-[#FDE047]">{lang === "ko" ? "승률(%) 구간표 · 16강 월드컵" : "Rate % Bands & World Cup"}</Link></li>
+              <li>
+                <Link href="/tier" className="hover:text-[#FDE047]">
+                  {pickLang(lang, {
+                    ko: "승률(%) 구간표 · 16강 월드컵",
+                    en: "Win-Rate Tiers & 16-School World Cup",
+                    ja: "勝率ティア表・16校ワールドカップ",
+                    zh: "胜率梯队榜 · 16强世界杯",
+                    es: "Tiers de Victoria y Mundial 16",
+                    fr: "Paliers de Victoire & Coupe du Monde",
+                    de: "Gewinnraten-Tiers & Weltcup",
+                    pt: "Tiers de Vitória e Copa 16",
+                    vi: "Bảng xếp hạng Tỉ lệ & World Cup",
+                    id: "Tier Kemenangan & World Cup",
+                    th: "ตารางเทียร์ & เวิลด์คัพ 16 ทีม",
+                    hi: "विन-रेट टियर और वर्ल्ड कप",
+                  })}
+                </Link>
+              </li>
               <li><Link href="/raw" className="hover:text-[#FDE047]">{t.footer.linkRaw}</Link></li>
               <li><Link href="/map" className="hover:text-[#FDE047]">{t.nav.map}</Link></li>
               <li><Link href="/lounge" className="hover:text-[#FDE047]">{t.nav.lounge}</Link></li>
               <li><Link href="/study-in-korea" className="hover:text-[#FDE047]">Study in Korea</Link></li>
               <li>
                 <Link href="/store" className="text-[#FDE047] font-black hover:underline">
-                  {lang === "ko"
-                    ? "🛍️ 합격자 캠퍼스 스토어 (Amazon 굿즈·기숙사)"
-                    : lang === "zh"
-                    ? "🛍️ 录取生校园商店 (Amazon 周边·宿舍)"
-                    : lang === "ja"
-                    ? "🛍️ 合格者キャンパスストア (Amazon グッズ)"
-                    : "🛍️ Admit & Campus Store (Amazon Merch & Dorm)"}
+                  {pickLang(lang, {
+                    ko: "🛍️ 합격자 캠퍼스 스토어 (Amazon 굿즈·기숙사)",
+                    en: "🛍️ Admit & Campus Store (Amazon Merch & Dorm)",
+                    zh: "🛍️ 录取生校园商店 (Amazon 周边·宿舍)",
+                    ja: "🛍️ 合格者キャンパスストア (Amazon グッズ)",
+                    es: "🛍️ Tienda Universitaria (Amazon Merch y Dorm)",
+                    fr: "🛍️ Boutique Campus (Amazon & Équipement)",
+                    de: "🛍️ Campus-Shop (Amazon Merch & Wohnheim)",
+                    pt: "🛍️ Loja Universitária (Amazon Merch)",
+                    vi: "🛍️ Cửa hàng Sinh viên (Amazon)",
+                    id: "🛍️ Toko Kampus (Amazon)",
+                    th: "🛍️ ร้านค้านักศึกษา (Amazon)",
+                    hi: "🛍️ कैंपस स्टोर (Amazon)",
+                  })}
                 </Link>
               </li>
               <li>
                 <Link href="/guides" className="text-[#A3E635] font-black hover:underline">
-                  {lang === "ko"
-                    ? "📚 가이드 · 유학 비용 계산기 · PDF 자료실"
-                    : lang === "zh"
-                    ? "📚 韩国留学攻略 · 费用计算器 · 免费PDF"
-                    : lang === "ja"
-                    ? "📚 韓国留学ガイド · 費用計算機 · 無料PDF"
-                    : lang === "vi"
-                    ? "📚 Cẩm nang Du học Hàn · Tính chi phí · PDF Miễn phí"
-                    : "📚 Guides · Cost Calculator · Free PDF Library"}
+                  {pickLang(lang, {
+                    ko: "📚 가이드 · 유학 비용 계산기 · PDF 자료실",
+                    en: "📚 Guides · Cost Calculator · Free PDF Library",
+                    zh: "📚 韩国留学攻略 · 费用计算器 · 免费PDF",
+                    ja: "📚 韓国留学ガイド · 費用計算機 · 無料PDF",
+                    vi: "📚 Cẩm nang Du học Hàn · Tính chi phí · PDF Miễn phí",
+                    es: "📚 Guías · Calculadora de Costos · PDFs Gratis",
+                    fr: "📚 Guides · Calculateur de Coût · PDFs Gratuits",
+                    de: "📚 Ratgeber · Kostenrechner · Gratis-PDFs",
+                    pt: "📚 Guias · Calculadora de Custos · PDFs Grátis",
+                    id: "📚 Panduan · Kalkulator Biaya · PDF Gratis",
+                    th: "📚 คู่มือ · คำนวณค่าเรียน · PDF ฟรี",
+                    hi: "📚 गाइड · लागत कैलकुलेटर · मुफ़्त PDF",
+                  })}
                 </Link>
               </li>
             </ul>
@@ -130,12 +173,38 @@ export default function Footer() {
               <li><Link href="/en" className="hover:text-[#A3E635]">{t.footer.linkGlobalEn}</Link></li>
               <li>
                 <Link href="/premium" className="text-[#A3E635] font-black hover:underline">
-                  {lang === "ko" ? "⚡ CrossAdmit 3년 패스 ($9.90 · 전체 83,577건 열람)" : "⚡ CrossAdmit 3-Year Pass ($9.90 · Full Dataset Unlock)"}
+                  {pickLang(lang, {
+                    ko: "⚡ CrossAdmit 3년 패스 ($9.90 · 전체 DB 열람)",
+                    en: "⚡ CrossAdmit 3-Year Pass ($9.90 · Full Dataset Unlock)",
+                    ja: "⚡ CrossAdmit 3年パス ($9.90 · 全データ解放)",
+                    zh: "⚡ CrossAdmit 3年通行证 ($9.90 · 解锁全部数据)",
+                    es: "⚡ Pase 3 años ($9.90 · Acceso completo a la BD)",
+                    fr: "⚡ Pass 3 ans ($9.90 · Accès complet à la base)",
+                    de: "⚡ 3-Jahres-Pass ($9.90 · Voller Datenbank-Zugriff)",
+                    pt: "⚡ Passe 3 Anos ($9.90 · Acesso total ao banco)",
+                    vi: "⚡ Gói 3 năm ($9.90 · Mở khóa toàn bộ DB)",
+                    id: "⚡ Pass 3 Tahun ($9.90 · Buka Semua Data)",
+                    th: "⚡ แพ็ก 3 ปี ($9.90 · ปลดล็อกข้อมูลทั้งหมด)",
+                    hi: "⚡ 3-वर्ष पास ($9.90 · पूरा डेटाबेस अनलॉक)",
+                  })}
                 </Link>
               </li>
               <li>
                 <Link href="/partners" className="text-[#FDE047] font-black hover:underline">
-                  {lang === "ko" ? "💼 광고 · 파트너 입점 문의 (PDF 단가표)" : "💼 Advertising & Partners (Media Kit PDF)"}
+                  {pickLang(lang, {
+                    ko: "💼 광고 · 파트너 입점 문의 (단가표)",
+                    en: "💼 Advertising & Partners (Media Kit)",
+                    ja: "💼 広告・パートナー掲載のご案内",
+                    zh: "💼 广告与合作伙伴入驻 (报价表)",
+                    es: "💼 Publicidad y Socios (Media Kit)",
+                    fr: "💼 Publicité & Partenaires (Media Kit)",
+                    de: "💼 Werbung & Partner (Mediadaten)",
+                    pt: "💼 Publicidade e Parceiros (Mídia Kit)",
+                    vi: "💼 Quảng cáo & Đối tác",
+                    id: "💼 Iklan & Mitra",
+                    th: "💼 โฆษณาและพันธมิตร",
+                    hi: "💼 विज्ञापन और पार्टनर",
+                  })}
                 </Link>
               </li>
             </ul>

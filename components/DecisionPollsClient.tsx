@@ -21,6 +21,7 @@ import {
   Shuffle,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { pickLang } from "@/lib/siteTranslations";
 import {
   POLL_CATEGORIES,
   SEED_DECISION_POLLS,
@@ -44,13 +45,16 @@ const US_CATS = new Set<string>(["ivy", "hypsm", "stem", "uc", "med", "biz", "sc
 const GLOBAL_CATS = new Set<string>(["uk_eu", "ca_asia", "kr_vs_global"]);
 const KR_CATS = new Set<string>(["kr_sky", "kr_vs_global"]);
 
-const QUICK_FILTERS: Array<{ key: QuickFilterKey; ko: string; en: string }> = [
-  { key: "all", ko: "전체", en: "All" },
-  { key: "close", ko: "🔥 박빙", en: "🔥 Close" },
-  { key: "kr", ko: "🇰🇷 한국", en: "🇰🇷 Korea" },
-  { key: "us", ko: "🇺🇸 미국", en: "🇺🇸 US" },
-  { key: "global", ko: "🌍 글로벌", en: "🌍 Global" },
-  { key: "multi", ko: "🎓 3관왕+", en: "🎓 3+ Offers" },
+const QUICK_FILTERS: Array<{
+  key: QuickFilterKey;
+  labels: { ko: string; en: string; ja?: string; zh?: string; es?: string; fr?: string; de?: string; pt?: string };
+}> = [
+  { key: "all", labels: { ko: "전체", en: "All", ja: "すべて", zh: "全部", es: "Todos", fr: "Tous", de: "Alle", pt: "Todos" } },
+  { key: "close", labels: { ko: "🔥 박빙", en: "🔥 Close", ja: "🔥 接戦", zh: "🔥 焦灼", es: "🔥 Reñido", fr: "🔥 Serré", de: "🔥 Knapp", pt: "🔥 Acirrado" } },
+  { key: "kr", labels: { ko: "🇰🇷 한국", en: "🇰🇷 Korea", ja: "🇰🇷 韓国", zh: "🇰🇷 韩国", es: "🇰🇷 Corea", fr: "🇰🇷 Corée", de: "🇰🇷 Korea", pt: "🇰🇷 Coreia" } },
+  { key: "us", labels: { ko: "🇺🇸 미국", en: "🇺🇸 US", ja: "🇺🇸 米国", zh: "🇺🇸 美国", es: "🇺🇸 EE.UU.", fr: "🇺🇸 États-Unis", de: "🇺🇸 USA", pt: "🇺🇸 EUA" } },
+  { key: "global", labels: { ko: "🌍 글로벌", en: "🌍 Global", ja: "🌍 世界", zh: "🌍 全球", es: "🌍 Global", fr: "🌍 Monde", de: "🌍 Global", pt: "🌍 Global" } },
+  { key: "multi", labels: { ko: "🎓 3관왕+", en: "🎓 3+ Offers", ja: "🎓 3校以上", zh: "🎓 3校+", es: "🎓 3+ Ofertas", fr: "🎓 3+ Offres", de: "🎓 3+ Zusagen", pt: "🎓 3+ Ofertas" } },
 ];
 
 function isClosePoll(p: DecisionPoll): boolean {
@@ -561,12 +565,32 @@ export default function DecisionPollsClient() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
             <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              {isKo ? "어디갈까요?" : "Where Should I Go?"}
+              {pickLang(lang, {
+                ko: "어디갈까요?",
+                en: "Where Should I Go?",
+                ja: "どっち行く？",
+                zh: "选哪所大学？",
+                es: "¿Cuál universidad elegir?",
+                fr: "Quelle université choisir ?",
+                de: "Welche Uni wählen?",
+                pt: "Qual universidade escolher?",
+                vi: "Nên chọn trường nào?",
+                id: "Pilih Kampus Mana?",
+                th: "เลือกเรียนที่ไหนดี?",
+                hi: "कौन-सा कॉलेज चुनें?",
+              })}
             </h1>
             <p className="text-sm font-medium text-slate-400">
-              {isKo
-                ? "복수 합격 후 최종 등록을 고민 중인 학생들에게 로그인 없이 1초 만에 한 표 보내 주세요."
-                : "Vote in 1 click (no login) on real cross-admitted students' final enrollment dilemmas."}
+              {pickLang(lang, {
+                ko: "복수 합격 후 최종 등록을 고민 중인 학생들에게 로그인 없이 1초 만에 한 표 보내 주세요.",
+                en: "Vote in 1 click (no login) on real cross-admitted students' final enrollment dilemmas.",
+                ja: "複数合格して最終進学先を迷っている学生へ、ログイン不要・1クリックで投票しましょう。",
+                zh: "无需登录，1秒为双录取学生的真实最终选校纠结投出一票。",
+                es: "Vota en 1 clic sin registro en dilemas reales de estudiantes con múltiples admisiones.",
+                fr: "Votez en 1 clic sans inscription sur de vrais dilemmes d'admission.",
+                de: "Stimme mit 1 Klick ohne Login über echte Zulassungs-Dilemmata ab.",
+                pt: "Vote em 1 clique sem login em dilemas reais de estudantes aprovados.",
+              })}
             </p>
           </div>
 
@@ -577,7 +601,16 @@ export default function DecisionPollsClient() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={isKo ? "대학·고민 검색..." : "Search schools..."}
+                placeholder={pickLang(lang, {
+                  ko: "대학·고민 검색...",
+                  en: "Search schools...",
+                  ja: "大学・悩みを検索...",
+                  zh: "搜索院校或话题...",
+                  es: "Buscar universidades...",
+                  fr: "Chercher une université...",
+                  de: "Unis durchsuchen...",
+                  pt: "Buscar universidades...",
+                })}
                 className="w-full rounded-xl bg-[#17202E] border border-slate-700/80 focus:border-[#FDE047] pl-9 pr-3 py-2 text-xs sm:text-sm font-bold text-white placeholder:text-slate-500 outline-none"
               />
             </div>
@@ -585,7 +618,7 @@ export default function DecisionPollsClient() {
             <button
               type="button"
               onClick={() => setBookmarksOnly((v) => !v)}
-              title={isKo ? "저장한 고민만 보기" : "Saved only"}
+              title={pickLang(lang, { ko: "저장한 고민만 보기", en: "Saved only", ja: "保存済みのみ", zh: "仅看收藏" })}
               className={`rounded-xl border p-2.5 cursor-pointer transition shrink-0 ${
                 bookmarksOnly
                   ? "bg-[#FDE047] text-[#111111] border-[#FDE047]"
@@ -601,7 +634,18 @@ export default function DecisionPollsClient() {
               className="rounded-xl bg-[#FDE047] hover:bg-[#fef08a] text-[#111111] px-4 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shadow-lg transition shrink-0"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
-              <span>{isKo ? "고민 올리기" : "Post Poll"}</span>
+              <span>
+                {pickLang(lang, {
+                  ko: "고민 올리기",
+                  en: "Post Poll",
+                  ja: "悩みを投稿",
+                  zh: "发起投票",
+                  es: "Publicar",
+                  fr: "Créer",
+                  de: "Umfrage erstellen",
+                  pt: "Publicar",
+                })}
+              </span>
             </button>
           </div>
         </div>
@@ -622,7 +666,7 @@ export default function DecisionPollsClient() {
                       : "bg-[#17202E] text-slate-300 border-slate-700/80 hover:border-slate-500 hover:text-white"
                   }`}
                 >
-                  {isKo ? f.ko : f.en}
+                  {pickLang(lang, f.labels)}
                 </button>
               );
             })}
@@ -631,10 +675,10 @@ export default function DecisionPollsClient() {
           <div className="flex items-center gap-1 bg-[#141C2B] border border-slate-800 rounded-xl p-1 shrink-0">
             {(
               [
-                { k: "random" as const, icon: Shuffle, ko: "랜덤 믹스", en: "Shuffle" },
-                { k: "trending" as const, icon: Flame, ko: "인기순", en: "Trending" },
-                { k: "closing" as const, icon: Clock, ko: "마감임박", en: "Ending" },
-                { k: "newest" as const, icon: Sparkles, ko: "최신순", en: "New" },
+                { k: "random" as const, icon: Shuffle, labels: { ko: "랜덤 믹스", en: "Shuffle", ja: "シャッフル", zh: "随机混排", es: "Mezclar", fr: "Aléatoire", de: "Zufall", pt: "Aleatório" } },
+                { k: "trending" as const, icon: Flame, labels: { ko: "인기순", en: "Trending", ja: "人気順", zh: "热门", es: "Tendencia", fr: "Populaire", de: "Beliebt", pt: "Em alta" } },
+                { k: "closing" as const, icon: Clock, labels: { ko: "마감임박", en: "Ending", ja: "締切間近", zh: "即将截止", es: "Cierra pronto", fr: "Fin proche", de: "Endet bald", pt: "Encerrando" } },
+                { k: "newest" as const, icon: Sparkles, labels: { ko: "최신순", en: "New", ja: "新着", zh: "最新", es: "Nuevo", fr: "Récent", de: "Neu", pt: "Novo" } },
               ] as const
             ).map((tab) => {
               const Icon = tab.icon;
@@ -652,9 +696,12 @@ export default function DecisionPollsClient() {
                   }}
                   title={
                     tab.k === "random"
-                      ? isKo
-                        ? "다시 누르면 고민 목록이 새로 섞입니다"
-                        : "Click again to re-shuffle polls"
+                      ? pickLang(lang, {
+                          ko: "다시 누르면 고민 목록이 새로 섞입니다",
+                          en: "Click again to re-shuffle polls",
+                          ja: "もう一度クリックすると並び順をシャッフルします",
+                          zh: "再次点击可重新随机排序",
+                        })
                       : undefined
                   }
                   className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black whitespace-nowrap cursor-pointer transition ${
@@ -664,7 +711,7 @@ export default function DecisionPollsClient() {
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
-                  <span>{isKo ? tab.ko : tab.en}</span>
+                  <span>{pickLang(lang, tab.labels)}</span>
                 </button>
               );
             })}
@@ -1024,7 +1071,7 @@ export default function DecisionPollsClient() {
                     : "Posting..."
                   : isKo
                   ? "고민 올리고 30일 Pro 무료 열기 →"
-                  : "Post Dilemma & Unlock 24h Pro →"}
+                  : "Post Dilemma & Unlock 30d Pro →"}
               </button>
             </form>
           </div>
@@ -1314,7 +1361,7 @@ export default function DecisionPollsClient() {
                           )}
                         </div>
                         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line">
-                          {c.text}
+                          {!isKo && c.textEn ? c.textEn : c.text}
                         </p>
                       </div>
                     );

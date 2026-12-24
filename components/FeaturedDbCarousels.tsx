@@ -815,7 +815,13 @@ export function FeaturedDbShelf({
                 <span>
                   {r.offerCount >= 2
                     ? `${r.offerCount} ${pickLang(lang, SITE_COPY.featuredDb.offersSuffix)}`
-                    : r.status}
+                    : r.status === "등록"
+                    ? pickLang(lang, { ko: "최종 등록", en: "Enrolled", ja: "進学確定", zh: "已入读", es: "Matriculado", fr: "Inscrit", de: "Eingeschrieben", pt: "Matriculado", vi: "Đã nhập học" })
+                    : r.status === "불합격"
+                    ? pickLang(lang, { ko: "불합격", en: "Rejected", ja: "不合格", zh: "被拒", es: "Rechazado", fr: "Refusé", de: "Abgelehnt", pt: "Rejeitado", vi: "Từ chối" })
+                    : r.status === "대기"
+                    ? pickLang(lang, { ko: "대기", en: "Waitlisted", ja: "補欠", zh: "候补", es: "Lista de espera", fr: "Liste d'attente", de: "Warteliste", pt: "Lista de espera", vi: "Danh sách chờ" })
+                    : pickLang(lang, { ko: "합격", en: "Admitted", ja: "合格", zh: "录取", es: "Admitido", fr: "Admis", de: "Zugelassen", pt: "Aprovado", vi: "Trúng tuyển" })}
                 </span>
                 <span className="text-[#111111] font-black inline-flex items-center gap-1">
                   {pickLang(lang, SITE_COPY.featuredDb.readRecord)}

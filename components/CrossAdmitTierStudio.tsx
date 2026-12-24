@@ -480,7 +480,9 @@ export default function CrossAdmitTierStudio() {
 
             <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-stone-400">
               <span>
-                * 모든 비율(%)은 실제 동시합격 맞대결 데이터(n) 기반 승률이며, 각 대학 클릭 시 해당 대학 게시판·합격 DB로 이동합니다.
+                {lang === "ko"
+                  ? "* 모든 비율(%)은 실제 동시합격 맞대결 데이터(n) 기반 승률이며, 각 대학 클릭 시 해당 대학 게시판·합격 DB로 이동합니다."
+                  : "* All percentages reflect observed head-to-head cross-admit win rates (n). Click any school to open its board and admissions DB."}
               </span>
               <span className="text-[#FDE047] font-black">crossadmit.com</span>
             </div>

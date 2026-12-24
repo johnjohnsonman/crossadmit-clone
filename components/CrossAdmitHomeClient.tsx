@@ -413,28 +413,81 @@ export default function CrossAdmitHomeClient({
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-black">
               <span className="rounded bg-[#18181B] text-[#FDE047] px-2 py-0.5">
-                {lang === "ko" ? "⚡ 3년 무제한 패스" : "⚡ 3-YEAR ALL-ACCESS PASS"}
+                {pickLang(lang, {
+                  ko: "⚡ 3년 무제한 패스",
+                  en: "⚡ 3-YEAR ALL-ACCESS PASS",
+                  ja: "⚡ 3年間無制限パス",
+                  zh: "⚡ 3年无限畅享通行证",
+                  es: "⚡ PASE 3 AÑOS ILIMITADO",
+                  fr: "⚡ PASS 3 ANS ILLIMITÉ",
+                  de: "⚡ 3-JAHRES-VOLLZUGANG",
+                  pt: "⚡ PASSE 3 ANOS ILIMITADO",
+                  vi: "⚡ GÓI 3 NĂM KHÔNG GIỚI HẠN",
+                  id: "⚡ PASS 3 TAHUN TANPA BATAS",
+                  th: "⚡ แพ็ก 3 ปีไม่จำกัด",
+                  hi: "⚡ 3-वर्ष ऑल-एक्सेस पास",
+                })}
               </span>
               <span className="text-amber-900">
-                {lang === "ko" ? "$9.90 (약 ₩13,900 · 기관용 $199/월)" : "$9.90 one-time (vs $199/mo Enterprise)"}
+                {pickLang(lang, {
+                  ko: "$9.90 (약 ₩13,900 · 기관용 $199/월)",
+                  en: "$9.90 one-time (vs $199/mo Enterprise)",
+                  ja: "$9.90 買い切り (法人向け $199/月)",
+                  zh: "$9.90 一次性买断 (机构版 $199/月)",
+                  es: "$9.90 pago único (vs $199/mes Empresas)",
+                  fr: "$9.90 paiement unique (vs $199/mois Pro)",
+                  de: "$9.90 einmalig (vs $199/Monat Enterprise)",
+                  pt: "$9.90 pagamento único (vs $199/mês)",
+                })}
               </span>
             </div>
             <h2 className="text-base sm:text-lg font-black text-[#111111]">
-              {lang === "ko"
-                ? "83,577+건 전체 실측 합격 DB · CSV 추출 즉시 열람"
-                : "Unlock all 83,577+ verified raw records & CSV exports"}
+              {pickLang(lang, {
+                ko: "101,500+건 전체 실측 합격 DB · CSV 추출 즉시 열람",
+                en: "Unlock all 101,500+ verified raw records & CSV exports",
+                ja: "101,500件超の実測合格DB・CSV書き出しを今すぐ解放",
+                zh: "立即解锁 101,500+ 条真实录取数据库与 CSV 导出",
+                es: "Desbloquea los 101,500+ registros verificados y CSV",
+                fr: "Débloquez 101,500+ dossiers vérifiés et exports CSV",
+                de: "Alle 101,500+ verifizierten Daten & CSV freischalten",
+                pt: "Desbloqueie 101.500+ registros verificados e CSV",
+                vi: "Mở khóa 101.500+ hồ sơ trúng tuyển & xuất CSV",
+                id: "Buka 101.500+ data penerimaan & ekspor CSV",
+                th: "ปลดล็อกข้อมูลรับเข้ากว่า 101,500+ รายการและ CSV",
+                hi: "101,500+ सत्यापित डेटा और CSV निर्यात अनलॉक करें",
+              })}
             </h2>
             <p className="text-xs font-semibold text-stone-600">
-              {lang === "ko"
-                ? "자동갱신 없는 1회 결제로 수시·정시·의치약·로스쿨·MBA·유학까지 3년 내내 무제한 이용하세요."
-                : "One-time payment (no subscription) — 3 full years of Med, Law, MBA & global cross-admit profiles."}
+              {pickLang(lang, {
+                ko: "자동갱신 없는 1회 결제로 수시·정시·의치약·로스쿨·MBA·유학까지 3년 내내 무제한 이용하세요.",
+                en: "One-time payment (no subscription) — 3 full years of Med, Law, MBA & global cross-admit profiles.",
+                ja: "自動更新なしの1回払い。医学部・ロースクール・MBA・世界大学W合格データを3年間無制限で閲覧。",
+                zh: "一次性付费（无自动续费）— 畅享3年全球本科、医学、法学院与MBA双录取完整档案。",
+                es: "Pago único sin suscripción: 3 años completos de perfiles de Medicina, Derecho, MBA y grado.",
+                fr: "Paiement unique sans abonnement : 3 ans d'accès complet aux profils Médecine, Droit, MBA.",
+                de: "Einmalzahlung ohne Abo — 3 Jahre Zugriff auf Medizin-, Jura-, MBA- & globale Daten.",
+                pt: "Pagamento único sem assinatura — 3 anos de acesso completo a perfis de Medicina, Direito e MBA.",
+              })}
             </p>
           </div>
           <Link
             href="/premium"
             className="nb-btn bg-[#18181B] hover:bg-stone-800 text-[#FDE047] px-4 py-2.5 text-xs font-black whitespace-nowrap text-center shrink-0"
           >
-            {lang === "ko" ? "3년 패스 $9.90 →" : "Unlock $9.90 →"}
+            {pickLang(lang, {
+              ko: "3년 패스 $9.90 →",
+              en: "Unlock $9.90 →",
+              ja: "3年パス $9.90 →",
+              zh: "解锁 $9.90 →",
+              es: "Desbloquear $9.90 →",
+              fr: "Débloquer $9.90 →",
+              de: "Freischalten $9.90 →",
+              pt: "Liberar $9.90 →",
+              vi: "Mở khóa $9.90 →",
+              id: "Buka $9.90 →",
+              th: "ปลดล็อก $9.90 →",
+              hi: "अनलॉक $9.90 →",
+            })}
           </Link>
         </div>
 
@@ -442,28 +495,69 @@ export default function CrossAdmitHomeClient({
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-black">
               <span className="rounded bg-[#A3E635] text-[#111111] px-2 py-0.5">
-                {lang === "ko" ? "💼 학원 · 유학원 · 파트너" : "💼 ACADEMIES · AGENCIES · BRANDS"}
+                {pickLang(lang, {
+                  ko: "💼 학원 · 유학원 · 파트너",
+                  en: "💼 ACADEMIES · AGENCIES · BRANDS",
+                  ja: "💼 予備校・留学エージェント・法人",
+                  zh: "💼 留学机构 · 培训学院 · 合作伙伴",
+                  es: "💼 ACADEMIAS · AGENCIAS · MARCAS",
+                  fr: "💼 ÉCOLES · AGENCES · PARTENAIRES",
+                  de: "💼 AKADEMIEN · AGENTUREN · PARTNER",
+                  pt: "💼 ESCOLAS · AGÊNCIAS · PARCEIROS",
+                })}
               </span>
               <span className="text-[#FDE047]">
-                {lang === "ko" ? "누적 337만+ 방문 · 월 30만원~" : "3.37M+ Visitors · From $220/mo"}
+                {pickLang(lang, {
+                  ko: "누적 337만+ 방문 · 월 30만원~",
+                  en: "3.37M+ Visitors · From $220/mo",
+                  ja: "累計337万+訪問・月額$220〜",
+                  zh: "累计337万+访问 · $220/月起",
+                  es: "3.37M+ Visitas · Desde $220/mes",
+                  fr: "3,37M+ Visites · Dès $220/mois",
+                  de: "3,37 Mio.+ Besucher · Ab $220/Monat",
+                  pt: "3,37M+ Visitas · A partir de $220/mês",
+                })}
               </span>
             </div>
             <h2 className="text-base sm:text-lg font-black text-white">
-              {lang === "ko"
-                ? "입시컨설팅 · 한국 유학 파트너 독점 노출 & 단가표"
-                : "Sponsor top VS pages & Study-in-Korea student funnels"}
+              {pickLang(lang, {
+                ko: "입시컨설팅 · 한국 유학 파트너 독점 노출 & 단가표",
+                en: "Sponsor top VS pages & Study-in-Korea student funnels",
+                ja: "人気大学VSページ・韓国留学ファネルの独占スポンサー掲載",
+                zh: "赞助热门高校对比页与韩国留学精准流量入口",
+                es: "Patrocina páginas VS líderes y embudos de estudio",
+                fr: "Sponsorisez les pages VS clés et les parcours étudiants",
+                de: "Sponsern Sie Top-VS-Seiten & Studien-Funnels",
+                pt: "Patrocine páginas VS líderes e funis estudantis",
+              })}
             </h2>
             <p className="text-xs font-medium text-stone-300">
-              {lang === "ko"
-                ? "특정 대학 VS·라운지 상단 고정, 성과형 CPA 상담 리드, 기관용 Enterprise($199/월) 도입 안내."
-                : "Pin your academy, housing, or visa service right where dual-admitted students decide."}
+              {pickLang(lang, {
+                ko: "특정 대학 VS·라운지 상단 고정, 성과형 CPA 상담 리드, 기관용 Enterprise($199/월) 도입 안내.",
+                en: "Pin your academy, housing, or visa service right where dual-admitted students decide.",
+                ja: "W合格者が最終進学先を決める瞬間に、貴校・予備校・留学サービスを最上部へ掲載できます。",
+                zh: "在双录取学生做最终选校决策的页面顶部精准展示您的机构、住宿或签证服务。",
+                es: "Destaca tu academia, alojamiento o servicio justo donde deciden los admitidos.",
+                fr: "Affichez votre école, logement ou service là où les admis font leur choix final.",
+                de: "Präsentieren Sie Ihre Akademie oder Services genau bei der finalen Studienwahl.",
+                pt: "Destaque sua consultoria ou serviço exatamente onde os aprovados decidem.",
+              })}
             </p>
           </div>
           <Link
             href="/partners"
             className="nb-btn bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-4 py-2.5 text-xs font-black whitespace-nowrap text-center shrink-0"
           >
-            {lang === "ko" ? "광고·파트너 보기 →" : "Partner Plans →"}
+            {pickLang(lang, {
+              ko: "광고·파트너 보기 →",
+              en: "Partner Plans →",
+              ja: "広告・掲載案内 →",
+              zh: "合作方案 →",
+              es: "Planes Socios →",
+              fr: "Offres Partenaires →",
+              de: "Partner-Pläne →",
+              pt: "Planos Parceiros →",
+            })}
           </Link>
         </div>
       </section>
@@ -495,7 +589,22 @@ export default function CrossAdmitHomeClient({
               className="rounded-lg border border-[#18181B] bg-[#FEF9C3] hover:bg-[#FDE047] text-[#111111] px-3 py-2 text-xs font-black inline-flex items-center gap-1 cursor-pointer transition"
             >
               <Shuffle className="w-3.5 h-3.5" />
-              <span>{lang === "ko" ? "다른 대결 섞기" : lang === "ja" ? "シャッフル" : "Shuffle VS"}</span>
+              <span>
+                {pickLang(lang, {
+                  ko: "다른 대결 섞기",
+                  en: "Shuffle VS",
+                  ja: "シャッフル",
+                  zh: "换一批对决",
+                  es: "Mezclar VS",
+                  fr: "Mélanger VS",
+                  de: "VS mischen",
+                  pt: "Misturar VS",
+                  vi: "Xáo trộn VS",
+                  id: "Acak VS",
+                  th: "สุ่มคู่ VS",
+                  hi: "VS बदलें",
+                })}
+              </span>
             </button>
             <button
               type="button"
@@ -717,19 +826,50 @@ export default function CrossAdmitHomeClient({
               🔥 LIVE DECISION POLLS · NO LOGIN
             </span>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
-              {lang === "ko" ? "어디갈까요? 실시간 고민 투표" : "Where Should I Go? Live Polls"}
+              {pickLang(lang, {
+                ko: "어디갈까요? 실시간 고민 투표",
+                en: "Where Should I Go? Live Polls",
+                ja: "どっち行く？リアルタイム進学投票",
+                zh: "选哪所？双录取实时投票",
+                es: "¿Cuál elegir? Encuestas en vivo",
+                fr: "Quelle université choisir ? Sondages en direct",
+                de: "Wohin gehen? Live-Umfragen",
+                pt: "Qual escolher? Enquetes ao vivo",
+                vi: "Chọn trường nào? Bình chọn trực tiếp",
+                id: "Pilih Kampus Mana? Polling Live",
+                th: "เลือกที่ไหนดี? โพลสด",
+                hi: "कहाँ जाएँ? लाइव कॉलेज पोल",
+              })}
             </h2>
             <p className="text-xs sm:text-sm font-medium text-stone-500">
-              {lang === "ko"
-                ? "복수합격생들의 실제 최종 등록 고민에 로그인 없이 1초 만에 투표하고, 내 고민도 올려보세요."
-                : "Vote in 1 click on real cross-admitted students' final enrollment dilemmas — zero login."}
+              {pickLang(lang, {
+                ko: "복수합격생들의 실제 최종 등록 고민에 로그인 없이 1초 만에 투표하고, 내 고민도 올려보세요.",
+                en: "Vote in 1 click on real cross-admitted students' final enrollment dilemmas — zero login.",
+                ja: "複数合格者のリアルな進学悩みにログイン不要・1クリックで投票。自分の悩みも投稿できます。",
+                zh: "无需登录，1秒为双录取学生的真实选校烦恼投票，也可以发起你的选校投票。",
+                es: "Vota en 1 clic sin registro en dilemas reales de estudiantes admitidos en varias universidades.",
+                fr: "Votez en 1 clic sans inscription sur les vrais dilemmes d'étudiants multi-admis.",
+                de: "Stimme mit 1 Klick ohne Login über echte Zulassungs-Dilemmata ab.",
+                pt: "Vote em 1 clique sem login em dilemas reais de estudantes aprovados em várias universidades.",
+              })}
             </p>
           </div>
           <Link
             href="/poll"
             className="nb-btn bg-[#18181B] text-[#FDE047] px-5 py-2.5 text-xs font-black inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
           >
-            <span>{lang === "ko" ? "전체 투표 & 내 고민 올리기" : "Open Poll Arena"}</span>
+            <span>
+              {pickLang(lang, {
+                ko: "전체 투표 & 내 고민 올리기",
+                en: "Open Poll Arena",
+                ja: "全投票・悩みを投稿する",
+                zh: "查看全部投票 & 发起投票",
+                es: "Ver encuestas y publicar",
+                fr: "Voir les sondages",
+                de: "Alle Umfragen öffnen",
+                pt: "Abrir Enquetes",
+              })}
+            </span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -740,6 +880,8 @@ export default function CrossAdmitHomeClient({
               id: "poll-snu-med-vs-harvard",
               titleKo: "서울대 의대 vs 하버드 학부, 꿈은 의사예요",
               titleEn: "SNU Medical School vs Harvard Undergrad (Pre-Med)",
+              titleJa: "ソウル大医学部 vs ハーバード学部、夢は医師です",
+              titleZh: "首尔大医学院 vs 哈佛本科，梦想是当医生",
               aKo: "서울대 의대",
               aEn: "SNU Med",
               bKo: "하버드",
@@ -751,6 +893,8 @@ export default function CrossAdmitHomeClient({
               id: "poll-hypsm-3way",
               titleKo: "하버드·스탠포드·MIT 3관왕, 최종 등록 어디로...?",
               titleEn: "Harvard vs Stanford vs MIT — lucky enough to get all 3",
+              titleJa: "ハーバード・スタンフォード・MIT 3冠、どこへ進学？",
+              titleZh: "同时拿到哈佛、斯坦福、MIT 录取，最终选哪所？",
               aKo: "스탠포드",
               aEn: "Stanford",
               bKo: "하버드",
@@ -762,6 +906,8 @@ export default function CrossAdmitHomeClient({
               id: "poll-ucb-cmu-cs",
               titleKo: "UC 버클리 EECS vs CMU CS, 학비 2.8억 차이",
               titleEn: "UC Berkeley EECS vs CMU SCS — $280k tuition gap",
+              titleJa: "UCバークレーEECS vs CMU CS、学費差28万ドル",
+              titleZh: "UC伯克利 EECS vs CMU CS，学费相差28万美元",
               aKo: "UC 버클리",
               aEn: "UC Berkeley",
               bKo: "CMU",
@@ -777,7 +923,12 @@ export default function CrossAdmitHomeClient({
             >
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-sm sm:text-base font-black leading-snug group-hover:text-[#FDE047] transition">
-                  {lang === "ko" ? card.titleKo : card.titleEn}
+                  {pickLang(lang, {
+                    ko: card.titleKo,
+                    en: card.titleEn,
+                    ja: card.titleJa,
+                    zh: card.titleZh,
+                  })}
                 </h3>
                 <span className="rounded-lg bg-[#FDE047] text-[#111111] px-2.5 py-1 text-xs font-black tabular shrink-0">
                   {card.pct}%
@@ -792,8 +943,30 @@ export default function CrossAdmitHomeClient({
                 </span>
               </div>
               <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 pt-1 border-t border-slate-800">
-                <span>{lang === "ko" ? `투표 ${card.votes}명` : `${card.votes} votes`}</span>
-                <span className="text-[#FDE047] font-black">{lang === "ko" ? "1초 투표 →" : "Vote →"}</span>
+                <span>
+                  {pickLang(lang, {
+                    ko: `투표 ${card.votes}명`,
+                    en: `${card.votes} votes`,
+                    ja: `${card.votes}票`,
+                    zh: `${card.votes} 票`,
+                    es: `${card.votes} votos`,
+                    fr: `${card.votes} votes`,
+                    de: `${card.votes} Stimmen`,
+                    pt: `${card.votes} votos`,
+                  })}
+                </span>
+                <span className="text-[#FDE047] font-black">
+                  {pickLang(lang, {
+                    ko: "1초 투표 →",
+                    en: "Vote →",
+                    ja: "投票する →",
+                    zh: "去投票 →",
+                    es: "Votar →",
+                    fr: "Voter →",
+                    de: "Abstimmen →",
+                    pt: "Votar →",
+                  })}
+                </span>
               </div>
             </Link>
           ))}
@@ -947,27 +1120,57 @@ export default function CrossAdmitHomeClient({
                   AMAZON CAMPUS STORE
                 </span>
                 <span className="rounded bg-[#A3E635] text-[#111111] border border-[#18181B]/20 px-2 py-0.5 text-[10px] font-black">
-                  {lang === "ko" ? "프라임 스튜던트 6개월 무료" : "Prime Student 6M Free"}
+                  {pickLang(lang, {
+                    ko: "프라임 스튜던트 6개월 무료",
+                    en: "Prime Student 6M Free",
+                    ja: "Prime Student 6ヶ月無料",
+                    zh: "Prime Student 免费6个月",
+                    es: "Prime Student 6M Gratis",
+                    fr: "Prime Student 6 Mois Offerts",
+                    de: "Prime Student 6 Monate Gratis",
+                    pt: "Prime Student 6M Grátis",
+                  })}
                 </span>
               </div>
               <h3 className="text-base sm:text-lg font-black text-[#111111] group-hover:underline">
-                {lang === "ko"
-                  ? "합격자 캠퍼스 스토어 — 전 세계 1,142개 대학 공식 후드티 · 기숙사 · 의대/로스쿨/유학 필수템"
-                  : lang === "zh"
-                  ? "录取生校园商店 — 1,142 所大学官方卫衣 · 宿舍好物 · 留韩必备 (Amazon 8国直达)"
-                  : lang === "ja"
-                  ? "合格者キャンパスストア — 世界1,142大学の公式フーディー・寮・留学グッズ (Amazon)"
-                  : "Admit & Campus Store — Official Merch for 1,142 Universities, Dorm Move-In & Exam Prep"}
+                {pickLang(lang, {
+                  ko: "합격자 캠퍼스 스토어 — 전 세계 1,142개 대학 공식 후드티 · 기숙사 · 의대/로스쿨/유학 필수템",
+                  en: "Admit & Campus Store — Official Merch for 1,142 Universities, Dorm Move-In & Exam Prep",
+                  zh: "录取生校园商店 — 1,142 所大学官方卫衣 · 宿舍好物 · 留韩必备 (Amazon 8国直达)",
+                  ja: "合格者キャンパスストア — 世界1,142大学の公式フーディー・寮・留学グッズ (Amazon)",
+                  es: "Tienda Universitaria — Sudaderas oficiales de 1,142 universidades, residencia y preparación",
+                  fr: "Boutique Campus — Merch officiel de 1 142 universités, logement et examens",
+                  de: "Campus-Shop — Offizielles Merch für 1.142 Universitäten, Wohnheim & Prüfungsvorbereitung",
+                  pt: "Loja Universitária — Produtos oficiais de 1.142 universidades, dormitório e estudos",
+                })}
               </h3>
               <p className="text-xs font-medium text-stone-600">
-                {lang === "ko"
-                  ? "미국·영국·일본·캐나다·유럽·싱가포르 8개국 Amazon 자동 연결 · 대학명 입력 즉시 공식 굿즈 검색"
-                  : "Auto-routed to your regional Amazon store (US · UK · JP · CA · DE · FR · ES · SG)"}
+                {pickLang(lang, {
+                  ko: "미국·영국·일본·캐나다·유럽·싱가포르 8개국 Amazon 자동 연결 · 대학명 입력 즉시 공식 굿즈 검색",
+                  en: "Auto-routed to your regional Amazon store (US · UK · JP · CA · DE · FR · ES · SG)",
+                  ja: "日本・米国・英国・カナダ・欧州・シンガポール8カ国のAmazonへ自動接続",
+                  zh: "自动匹配美国·英国·日本·加拿大·欧洲·新加坡8国 Amazon 官方站点",
+                  es: "Conexión automática a tu Amazon regional (US · UK · JP · CA · DE · FR · ES · SG)",
+                  fr: "Redirection automatique vers votre Amazon local (US · UK · JP · CA · DE · FR · ES · SG)",
+                  de: "Automatisch mit Ihrem regionalen Amazon-Store verbunden (US · UK · JP · CA · DE · FR · ES · SG)",
+                  pt: "Conectado automaticamente à sua loja Amazon regional (US · UK · JP · CA · DE · FR · ES · SG)",
+                })}
               </p>
             </div>
           </div>
           <span className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2.5 text-xs font-black inline-flex items-center justify-center gap-1.5 shrink-0">
-            <span>{lang === "ko" ? "스토어 열기" : "Open Store"}</span>
+            <span>
+              {pickLang(lang, {
+                ko: "스토어 열기",
+                en: "Open Store",
+                ja: "ストアを見る",
+                zh: "进入商店",
+                es: "Abrir Tienda",
+                fr: "Ouvrir la Boutique",
+                de: "Shop öffnen",
+                pt: "Abrir Loja",
+              })}
+            </span>
             <ArrowRight className="w-3.5 h-3.5" />
           </span>
         </Link>

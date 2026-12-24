@@ -106,7 +106,8 @@ interface MatchResponse {
 
 const PRESETS = [
   {
-    label: "🇺🇸 미국 CS 최상위 (GPA 3.95 · SAT 1550)",
+    labelKo: "🇺🇸 미국 CS 최상위 (GPA 3.95 · SAT 1550)",
+    labelEn: "🇺🇸 US Top CS (GPA 3.95 · SAT 1550)",
     gpaScale: "4.0" as const,
     gpa: "3.95",
     testType: "SAT",
@@ -116,7 +117,8 @@ const PRESETS = [
     region: "ALL",
   },
   {
-    label: "🏛️ 아이비리그 인문/경제 (GPA 3.92 · ACT 35)",
+    labelKo: "🏛️ 아이비리그 인문/경제 (GPA 3.92 · ACT 35)",
+    labelEn: "🏛️ Ivy League Econ (GPA 3.92 · ACT 35)",
     gpaScale: "4.0" as const,
     gpa: "3.92",
     testType: "ACT",
@@ -126,7 +128,8 @@ const PRESETS = [
     region: "ALL",
   },
   {
-    label: "🎓 UC/미국 공대 (GPA 3.85 · SAT 1480)",
+    labelKo: "🎓 UC/미국 공대 (GPA 3.85 · SAT 1480)",
+    labelEn: "🎓 UC / US Engineering (GPA 3.85 · SAT 1480)",
     gpaScale: "4.0" as const,
     gpa: "3.85",
     testType: "SAT",
@@ -136,7 +139,8 @@ const PRESETS = [
     region: "ALL",
   },
   {
-    label: "🇰🇷 한국 SKY·의대 (내신 1.3 · 수능 1.2)",
+    labelKo: "🇰🇷 한국 SKY·의대 (내신 1.3 · 수능 1.2)",
+    labelEn: "🇰🇷 Korea SKY / Med (KR GPA 1.3 · CSAT 1.2)",
     gpaScale: "kr9" as const,
     gpa: "1.3",
     testType: "수능",
@@ -146,7 +150,8 @@ const PRESETS = [
     region: "KR",
   },
   {
-    label: "⚖️ 미국 로스쿨 T14 (GPA 3.85 · LSAT 172)",
+    labelKo: "⚖️ 미국 로스쿨 T14 (GPA 3.85 · LSAT 172)",
+    labelEn: "⚖️ US T14 Law (GPA 3.85 · LSAT 172)",
     gpaScale: "4.0" as const,
     gpa: "3.85",
     testType: "LSAT",
@@ -542,12 +547,12 @@ export default function SpecMatcherClient() {
         </span>
         {PRESETS.map((p) => (
           <button
-            key={p.label}
+            key={p.labelEn}
             type="button"
             onClick={() => applyPreset(p)}
             className="rounded-full border border-stone-300 bg-white hover:border-[#18181B] hover:bg-[#FEF9C3] px-3 py-1 text-xs font-bold text-[#111111] cursor-pointer transition"
           >
-            {p.label}
+            {isKo ? p.labelKo : p.labelEn}
           </button>
         ))}
       </div>
@@ -609,7 +614,7 @@ export default function SpecMatcherClient() {
                   }}
                   className="w-full text-left px-3 py-2 text-xs font-black text-stone-600 hover:bg-[#FEF9C3] cursor-pointer"
                 >
-                  🌐 전체 대학 대상 매칭 (목표 대학 미지정)
+                  {isKo ? "🌐 전체 대학 대상 매칭 (목표 대학 미지정)" : "🌐 Match Across All Universities (No Target)"}
                 </button>
                 {filteredUnis.map((u) => (
                   <button
@@ -644,7 +649,7 @@ export default function SpecMatcherClient() {
                 className="rounded-lg border-2 border-stone-300 bg-[#FAFAF9] px-2 py-2 text-xs font-black"
               >
                 <option value="4.0">GPA 4.0</option>
-                <option value="kr9">한국 내신</option>
+                <option value="kr9">{isKo ? "한국 내신" : "KR 1–9 Scale"}</option>
               </select>
               <input
                 type="number"
@@ -671,11 +676,11 @@ export default function SpecMatcherClient() {
                 <option value="SAT">SAT</option>
                 <option value="ACT">ACT</option>
                 <option value="IB">IB</option>
-                <option value="수능">수능 등급</option>
+                <option value="수능">{isKo ? "수능 등급" : "KR CSAT"}</option>
                 <option value="LSAT">LSAT</option>
                 <option value="GMAT">GMAT</option>
                 <option value="GRE">GRE</option>
-                <option value="ANY">자동</option>
+                <option value="ANY">{isKo ? "자동" : "Auto"}</option>
               </select>
               <input
                 type="number"
@@ -755,10 +760,15 @@ export default function SpecMatcherClient() {
                 TARGET SCHOOL REALITY CHECK
               </span>
               <h2 className="text-lg sm:text-xl font-black text-[#111111] flex items-center gap-2 flex-wrap">
-                <span>{result.targetSchoolSummary.school.name}</span>
+                <span>
+                  {isKo
+                    ? result.targetSchoolSummary.school.nameKo || result.targetSchoolSummary.school.name
+                    : result.targetSchoolSummary.school.nameEn || result.targetSchoolSummary.school.name}
+                </span>
                 <span className="rounded-md bg-[#FDE047] border border-[#18181B] px-2 py-0.5 text-xs font-black tabular">
-                  유사 스펙 {result.targetSchoolSummary.similar.total}명 (전체 지원 DB{" "}
-                  {result.targetSchoolSummary.allApplicants.total}건)
+                  {isKo
+                    ? `유사 스펙 ${result.targetSchoolSummary.similar.total}명 (전체 지원 DB ${result.targetSchoolSummary.allApplicants.total}건)`
+                    : `${result.targetSchoolSummary.similar.total} similar peers (${result.targetSchoolSummary.allApplicants.total} total records)`}
                 </span>
               </h2>
             </div>
@@ -767,13 +777,13 @@ export default function SpecMatcherClient() {
                 href={`/univ/${encodeURIComponent(result.targetSchoolSummary.school.slug)}`}
                 className="rounded-lg border border-stone-300 bg-[#FAFAF9] hover:bg-[#FEF9C3] px-3 py-1.5 text-xs font-black"
               >
-                학교 라운지 →
+                {isKo ? "학교 라운지 →" : "University Board →"}
               </Link>
               <Link
                 href={`/raw?school=${encodeURIComponent(result.targetSchoolSummary.school.slug)}`}
                 className="rounded-lg border border-stone-300 bg-[#FAFAF9] hover:bg-[#FEF9C3] px-3 py-1.5 text-xs font-black"
               >
-                전체 지원자 DB →
+                {isKo ? "전체 지원자 DB →" : "All Applicants DB →"}
               </Link>
             </div>
           </div>
@@ -782,29 +792,39 @@ export default function SpecMatcherClient() {
             <>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3">
-                  <div className="text-[11px] font-black text-emerald-800">유사 스펙 합격·등록률</div>
+                  <div className="text-[11px] font-black text-emerald-800">
+                    {isKo ? "유사 스펙 합격·등록률" : "Similar-Peer Admit Rate"}
+                  </div>
                   <div className="text-2xl font-black tabular text-emerald-900 mt-0.5">
                     {result.targetSchoolSummary.similar.admitRate}%
                   </div>
                 </div>
                 <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
-                  <div className="text-[11px] font-bold text-stone-500">✓ 합격 · 최종 등록</div>
+                  <div className="text-[11px] font-bold text-stone-500">
+                    {isKo ? "✓ 합격 · 최종 등록" : "✓ Admitted / Enrolled"}
+                  </div>
                   <div className="text-2xl font-black tabular text-emerald-700 mt-0.5">
                     {result.targetSchoolSummary.similar.enrolled +
                       result.targetSchoolSummary.similar.admitted}
-                    명
+                    {isKo ? "명" : ""}
                   </div>
                 </div>
                 <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
-                  <div className="text-[11px] font-bold text-amber-800">⏳ 대기 (Waitlisted)</div>
+                  <div className="text-[11px] font-bold text-amber-800">
+                    {isKo ? "⏳ 대기 (Waitlisted)" : "⏳ Waitlisted"}
+                  </div>
                   <div className="text-2xl font-black tabular text-amber-700 mt-0.5">
-                    {result.targetSchoolSummary.similar.waitlisted}명
+                    {result.targetSchoolSummary.similar.waitlisted}
+                    {isKo ? "명" : ""}
                   </div>
                 </div>
                 <div className="rounded-xl border border-rose-200 bg-rose-50 p-3">
-                  <div className="text-[11px] font-bold text-rose-800">✕ 불합격 (Rejected)</div>
+                  <div className="text-[11px] font-bold text-rose-800">
+                    {isKo ? "✕ 불합격 (Rejected)" : "✕ Rejected"}
+                  </div>
                   <div className="text-2xl font-black tabular text-rose-700 mt-0.5">
-                    {result.targetSchoolSummary.similar.rejected}명
+                    {result.targetSchoolSummary.similar.rejected}
+                    {isKo ? "명" : ""}
                   </div>
                 </div>
               </div>
@@ -828,15 +848,17 @@ export default function SpecMatcherClient() {
                   })()}
                 </div>
                 <div className="flex justify-between text-[11px] font-bold text-stone-500">
-                  <span>초록: 합격·등록</span>
-                  <span>노랑: 대기(WL)</span>
-                  <span>빨강: 불합격</span>
+                  <span>{isKo ? "초록: 합격·등록" : "Green: Admitted"}</span>
+                  <span>{isKo ? "노랑: 대기(WL)" : "Yellow: Waitlisted"}</span>
+                  <span>{isKo ? "빨강: 불합격" : "Red: Rejected"}</span>
                 </div>
               </div>
             </>
           ) : (
             <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-4 text-xs font-bold text-stone-600">
-              이 조건과 정확히 겹치는 {result.targetSchoolSummary.school.name} 지원 사례가 적습니다. 목표 대학을 비우거나 스펙 조건을 조금 넓혀 보세요.
+              {isKo
+                ? `이 조건과 정확히 겹치는 ${result.targetSchoolSummary.school.name} 지원 사례가 적습니다. 목표 대학을 비우거나 스펙 조건을 조금 넓혀 보세요.`
+                : `Few records match this exact profile for ${result.targetSchoolSummary.school.nameEn || result.targetSchoolSummary.school.name}. Clear the target university or broaden your stats.`}
             </div>
           )}
         </section>
@@ -853,7 +875,7 @@ export default function SpecMatcherClient() {
                 <span>{isKo ? "유사 스펙 최다 합격 대학 TOP 8" : "Most Admitted Schools for Similar Peers"}</span>
               </h2>
               <span className="text-[11px] font-bold text-stone-400">
-                표본 {result.matchedPoolSize}명
+                {isKo ? `표본 ${result.matchedPoolSize}명` : `n=${result.matchedPoolSize}`}
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -875,7 +897,7 @@ export default function SpecMatcherClient() {
                     <div className="text-[10px] font-bold text-stone-500">{s.country || "Global"}</div>
                   </div>
                   <span className="rounded-md bg-emerald-600 text-white px-2 py-0.5 text-[11px] font-black tabular shrink-0">
-                    {s.count}건
+                    {s.count}{isKo ? "건" : ""}
                   </span>
                 </button>
               ))}
@@ -889,7 +911,9 @@ export default function SpecMatcherClient() {
                 <XCircle className="w-4 h-4 text-rose-600" />
                 <span>{isKo ? "유사 스펙 최다 불합격(벽) 대학 TOP 8" : "Most Rejected (Reach) Schools for Similar Peers"}</span>
               </h2>
-              <span className="text-[11px] font-bold text-stone-400">현실 리얼리티 체크</span>
+              <span className="text-[11px] font-bold text-stone-400">
+                {isKo ? "현실 리얼리티 체크" : "Reality Check"}
+              </span>
             </div>
             {result.topRejectedSchools.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -911,14 +935,16 @@ export default function SpecMatcherClient() {
                       <div className="text-[10px] font-bold text-stone-500">{s.country || "Global"}</div>
                     </div>
                     <span className="rounded-md bg-rose-600 text-white px-2 py-0.5 text-[11px] font-black tabular shrink-0">
-                      {s.count}건
+                      {s.count}{isKo ? "건" : ""}
                     </span>
                   </button>
                 ))}
               </div>
             ) : (
               <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-4 text-xs font-bold text-stone-500">
-                현재 조건에서 불합격 학교가 함께 기록된 유사 지원자가 없습니다.
+                {isKo
+                  ? "현재 조건에서 불합격 학교가 함께 기록된 유사 지원자가 없습니다."
+                  : "No rejected-school data logged for similar peers under these filters."}
               </div>
             )}
           </section>
@@ -935,14 +961,16 @@ export default function SpecMatcherClient() {
                 : `Matching Real Applicant Profiles (${result?.matches.length || 0})`}
             </h2>
             <p className="text-[11px] font-semibold text-stone-500">
-              행 클릭 시 최대 1,200자 지원 후기와 합격·대기·불합격 학교 목록을 모두 볼 수 있습니다.
+              {isKo
+                ? "행 클릭 시 지원 후기와 합격·대기·불합격 학교 목록을 모두 볼 수 있습니다."
+                : "Click any row to read the full decision note and admitted/waitlisted/rejected list."}
             </p>
           </div>
           <Link
             href="/raw"
             className="text-xs font-black text-stone-600 hover:text-[#111111] underline"
           >
-            전체 8,205건 탐색기(/raw) →
+            {isKo ? "전체 로우 데이터 탐색기(/raw) →" : "Explore Full Raw DB (/raw) →"}
           </Link>
         </div>
 
@@ -950,13 +978,25 @@ export default function SpecMatcherClient() {
           {!result || result.matches.length === 0 ? (
             <div className="p-8 text-center text-xs sm:text-sm font-bold text-stone-500">
               {loading
-                ? "유사 스펙 지원자를 검색 중입니다..."
-                : "조건에 맞는 지원자가 없습니다. 위 원클릭 예시를 눌러보거나 조건을 완화해 보세요."}
+                ? isKo
+                  ? "유사 스펙 지원자를 검색 중입니다..."
+                  : "Searching for similar applicant profiles..."
+                : isKo
+                ? "조건에 맞는 지원자가 없습니다. 위 원클릭 예시를 눌러보거나 조건을 완화해 보세요."
+                : "No matching applicants found. Try a quick preset above or broaden your profile filters."}
             </div>
           ) : (
             result.matches.map((m) => {
               const isOpen = expandedId === m.id;
               const badgeStatus = m.targetOutcome || m.status;
+              const formatStatus = (st: string) => {
+                if (isKo) return st;
+                if (st === "등록") return "Enrolled";
+                if (st === "합격") return "Admitted";
+                if (st === "대기") return "Waitlisted";
+                if (st === "불합격") return "Rejected";
+                return st;
+              };
               const badgeCls =
                 badgeStatus === "불합격"
                   ? "bg-rose-100 text-rose-800 border-rose-300"
@@ -977,7 +1017,9 @@ export default function SpecMatcherClient() {
                     <div className="flex items-start sm:items-center gap-3 min-w-0">
                       {/* Similarity Badge */}
                       <div className="shrink-0 rounded-xl border-2 border-[#18181B] bg-[#FDE047] px-2.5 py-1.5 text-center min-w-[60px]">
-                        <div className="text-[9px] font-black text-stone-700 leading-none">유사도</div>
+                        <div className="text-[9px] font-black text-stone-700 leading-none">
+                          {isKo ? "유사도" : "MATCH"}
+                        </div>
                         <div className="text-sm font-black tabular text-[#111111] mt-0.5">
                           {m.similarity}%
                         </div>
@@ -986,7 +1028,11 @@ export default function SpecMatcherClient() {
                       <div className="min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className={`rounded border px-2 py-0.5 text-[11px] font-black ${badgeCls}`}>
-                            {m.targetOutcome ? `목표대학 ${m.targetOutcome}` : m.status}
+                            {m.targetOutcome
+                              ? isKo
+                                ? `목표대학 ${m.targetOutcome}`
+                                : `Target: ${formatStatus(m.targetOutcome)}`
+                              : formatStatus(m.status)}
                           </span>
                           <span className="text-sm font-black text-[#111111]">{m.university}</span>
                           <span className="text-xs font-bold text-stone-500">
@@ -1020,18 +1066,18 @@ export default function SpecMatcherClient() {
                       <div className="flex items-center gap-1.5">
                         {m.alsoAdmitted.length > 0 && (
                           <span className="rounded bg-emerald-50 border border-emerald-200 text-emerald-800 px-2 py-0.5">
-                            +{m.alsoAdmitted.length} 합격
+                            +{m.alsoAdmitted.length} {isKo ? "합격" : "Adm"}
                           </span>
                         )}
                         {m.waitlistedSchools.length > 0 && (
                           <span className="rounded bg-amber-50 border border-amber-200 text-amber-800 px-2 py-0.5 inline-flex items-center gap-0.5">
                             <Clock className="w-3 h-3" />
-                            {m.waitlistedSchools.length} 대기
+                            {m.waitlistedSchools.length} {isKo ? "대기" : "WL"}
                           </span>
                         )}
                         {m.rejectedSchools.length > 0 && (
                           <span className="rounded bg-rose-50 border border-rose-200 text-rose-800 px-2 py-0.5">
-                            ✕ {m.rejectedSchools.length} 불합격
+                            ✕ {m.rejectedSchools.length} {isKo ? "불합격" : "Rej"}
                           </span>
                         )}
                       </div>
@@ -1047,11 +1093,13 @@ export default function SpecMatcherClient() {
                     <div className="px-4 sm:px-5 pb-4 pt-2 bg-[#FAFAF9] border-t border-stone-200 space-y-3">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
                         <div className="rounded-xl border border-emerald-200 bg-white p-3 space-y-1.5">
-                          <div className="font-black text-emerald-800">✓ 합격 · 등록 대학</div>
+                          <div className="font-black text-emerald-800">
+                            {isKo ? "✓ 합격 · 등록 대학" : "✓ Admitted / Enrolled"}
+                          </div>
                           <div className="flex flex-wrap gap-1">
                             {(m.status === "등록" || m.status === "합격") && (
                               <span className="rounded bg-emerald-100 px-2 py-0.5 font-bold text-emerald-900">
-                                {m.university} ({m.status})
+                                {m.university} ({formatStatus(m.status)})
                               </span>
                             )}
                             {m.alsoAdmitted.map((s) => (
@@ -1065,13 +1113,17 @@ export default function SpecMatcherClient() {
                             {m.status !== "등록" &&
                               m.status !== "합격" &&
                               m.alsoAdmitted.length === 0 && (
-                                <span className="text-stone-400 font-semibold">기록 없음</span>
+                                <span className="text-stone-400 font-semibold">
+                                  {isKo ? "기록 없음" : "None logged"}
+                                </span>
                               )}
                           </div>
                         </div>
 
                         <div className="rounded-xl border border-amber-200 bg-white p-3 space-y-1.5">
-                          <div className="font-black text-amber-800">⏳ 대기 (Waitlisted)</div>
+                          <div className="font-black text-amber-800">
+                            {isKo ? "⏳ 대기 (Waitlisted)" : "⏳ Waitlisted"}
+                          </div>
                           <div className="flex flex-wrap gap-1">
                             {m.status === "대기" && (
                               <span className="rounded bg-amber-100 px-2 py-0.5 font-bold text-amber-900">
@@ -1087,13 +1139,17 @@ export default function SpecMatcherClient() {
                               </span>
                             ))}
                             {m.status !== "대기" && m.waitlistedSchools.length === 0 && (
-                              <span className="text-stone-400 font-semibold">기록 없음</span>
+                              <span className="text-stone-400 font-semibold">
+                                {isKo ? "기록 없음" : "None logged"}
+                              </span>
                             )}
                           </div>
                         </div>
 
                         <div className="rounded-xl border border-rose-200 bg-white p-3 space-y-1.5">
-                          <div className="font-black text-rose-800">✕ 불합격 (Rejected)</div>
+                          <div className="font-black text-rose-800">
+                            {isKo ? "✕ 불합격 (Rejected)" : "✕ Rejected"}
+                          </div>
                           <div className="flex flex-wrap gap-1">
                             {m.status === "불합격" && (
                               <span className="rounded bg-rose-100 px-2 py-0.5 font-bold text-rose-900">
@@ -1109,7 +1165,9 @@ export default function SpecMatcherClient() {
                               </span>
                             ))}
                             {m.status !== "불합격" && m.rejectedSchools.length === 0 && (
-                              <span className="text-stone-400 font-semibold">기록 없음</span>
+                              <span className="text-stone-400 font-semibold">
+                                {isKo ? "기록 없음" : "None logged"}
+                              </span>
                             )}
                           </div>
                         </div>

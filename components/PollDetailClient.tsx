@@ -21,6 +21,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { pickLang } from "@/lib/siteTranslations";
 import {
   SEED_DECISION_POLLS,
   type DecisionPoll,
@@ -328,7 +329,18 @@ export default function PollDetailClient({
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#17202E] hover:bg-[#1F2B3E] border border-slate-700 px-3.5 py-2 text-xs font-black text-slate-200 transition"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{isKo ? "어디갈까요? 전체 보기" : "All Polls"}</span>
+              <span>
+                {pickLang(lang, {
+                  ko: "어디갈까요? 전체 보기",
+                  en: "All Polls",
+                  ja: "すべての投票",
+                  zh: "全部选校投票",
+                  es: "Todas las encuestas",
+                  fr: "Tous les sondages",
+                  de: "Alle Umfragen",
+                  pt: "Todas enquetes",
+                })}
+              </span>
             </Link>
 
             {poll && (
@@ -343,7 +355,7 @@ export default function PollDetailClient({
                   }`}
                 >
                   <Bookmark className="w-3.5 h-3.5" fill={bookmarks[poll.id] ? "currentColor" : "none"} />
-                  <span>{isKo ? "저장" : "Save"}</span>
+                  <span>{pickLang(lang, { ko: "저장", en: "Save", ja: "保存", zh: "收藏", es: "Guardar", fr: "Enregistrer", de: "Speichern", pt: "Salvar" })}</span>
                 </button>
                 <button
                   type="button"
@@ -351,7 +363,11 @@ export default function PollDetailClient({
                   className="rounded-xl bg-[#17202E] hover:bg-[#1F2B3E] border border-slate-700 px-3.5 py-2 text-xs font-black text-slate-200 inline-flex items-center gap-1.5 cursor-pointer transition"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-[#A3E635]" /> : <Share2 className="w-3.5 h-3.5" />}
-                  <span>{copied ? (isKo ? "링크 복사 완료!" : "Link Copied!") : isKo ? "투표 링크 공유" : "Share Poll"}</span>
+                  <span>
+                    {copied
+                      ? pickLang(lang, { ko: "링크 복사 완료!", en: "Link Copied!", ja: "コピー完了!", zh: "已复制链接!", es: "¡Enlace copiado!", fr: "Lien copié !", de: "Link kopiert!", pt: "Link copiado!" })
+                      : pickLang(lang, { ko: "투표 링크 공유", en: "Share Poll", ja: "投票をシェア", zh: "分享投票", es: "Compartir", fr: "Partager", de: "Teilen", pt: "Compartilhar" })}
+                  </span>
                 </button>
               </div>
             )}
@@ -712,7 +728,7 @@ export default function PollDetailClient({
                             )}
                           </div>
                           <p className="text-sm text-slate-200 leading-relaxed whitespace-pre-line">
-                            {c.text}
+                            {!isKo && c.textEn ? c.textEn : c.text}
                           </p>
                         </div>
                       );

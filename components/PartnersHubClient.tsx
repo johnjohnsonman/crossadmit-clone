@@ -25,72 +25,86 @@ const PARTNER_CATEGORIES = [
   {
     id: "admissions",
     icon: GraduationCap,
-    badge: "최고 전환 카테고리",
+    badgeKo: "최고 전환 카테고리",
+    badgeEn: "Highest Conversion",
     titleKo: "입시 컨설팅 · 유학원",
     titleEn: "Admissions Consulting & Study Abroad",
     descKo: "외국인 특별전형(학부/대학원), GKS 장학금, SKY·서성한 자소서·면접 대비, 미국·영국·일본 해외대 입시 컨설팅",
     descEn: "International admissions (undergrad/grad), GKS scholarships, SKY/top Korean & global university prep.",
-    model: "월 30~80만원 또는 CPA 상담당 5~8만원",
+    modelKo: "월 30~80만원 또는 CPA 상담당 5~8만원",
+    modelEn: "$220–$600/mo or $35–$60 per qualified lead",
   },
   {
     id: "language",
     icon: Languages,
-    badge: "중국·베트남·일본 수요 폭증",
+    badgeKo: "중국·베트남·일본 수요 폭증",
+    badgeEn: "Fast-Growing Demand",
     titleKo: "한국어 어학원 · TOPIK 학원",
     titleEn: "Korean Language & TOPIK Academies",
     descKo: "TOPIK 3~6급 단기 완성반, 대학 어학당 연계, 외국인 영어 트랙(IELTS/TOEFL) 및 화상 튜터링",
     descEn: "Intensive TOPIK 3–6 prep, university language programs, IELTS/TOEFL, and online Korean tutoring.",
-    model: "월 30~80만원 또는 수강 성사 10~15%",
+    modelKo: "월 30~80만원 또는 수강 성사 10~15%",
+    modelEn: "$220–$600/mo or 10–15% enrollment CPA",
   },
   {
     id: "housing",
     icon: Home,
-    badge: "입국 직전 필수 결제",
+    badgeKo: "입국 직전 필수 결제",
+    badgeEn: "Pre-Arrival Essential",
     titleKo: "유학생 주거 · 원룸 · 쉐어하우스",
     titleEn: "Student Housing, Co-Living & Dorms",
     descKo: "신촌·안암·혜화·관악·회기 대학가 외국인 무보증/저보증 단기 원룸, 코리빙, 하숙, 기숙사 대안 주거",
     descEn: "Foreigner-friendly low-deposit studios, co-living, and sharehouses near SNU, Yonsei, Korea, SKKU & Hanyang.",
-    model: "월 50~80만원 또는 계약 성사 수수료",
+    modelKo: "월 50~80만원 또는 계약 성사 수수료",
+    modelEn: "$380–$600/mo or per-booking commission",
   },
   {
     id: "moving",
     icon: Truck,
-    badge: "입국·방학 반복 수요",
+    badgeKo: "입국·방학 반복 수요",
+    badgeEn: "Recurring Seasonal Demand",
     titleKo: "이사 · 해외택배 · 공항픽업 · 짐보관",
     titleEn: "Moving, Airport Pickup & Storage",
     descKo: "인천공항 픽업, 기숙사·원룸 소형 용달/포장이사, 방학 중 짐 보관, 중국·미국·일본 국제택배 특송",
     descEn: "Incheon Airport pickup, dorm/studio small moving, vacation luggage storage, and international parcel shipping.",
-    model: "월 30~50만원 또는 예약 건당 CPA",
+    modelKo: "월 30~50만원 또는 예약 건당 CPA",
+    modelEn: "$220–$380/mo or per-booking CPA",
   },
   {
     id: "visa",
     icon: FileCheck2,
-    badge: "높은 신뢰·전문 서비스",
+    badgeKo: "높은 신뢰·전문 서비스",
+    badgeEn: "High-Trust Legal & Visa",
     titleKo: "비자(D-2/D-4) · 행정사 · 통번역·공증",
     titleEn: "Visa (D-2/D-4), Legal & Apostille",
     descKo: "외국인등록증(ARC), 체류 연장, 졸업 후 D-10·E-7 취업비자 전환, 아포스티유·입시서류 공증 번역",
     descEn: "ARC registration, D-2/D-4 visa support, D-10/E-7 work visa transition, apostille & certified translation.",
-    model: "월 30~50만원 또는 상담 리드당 정산",
+    modelKo: "월 30~50만원 또는 상담 리드당 정산",
+    modelEn: "$220–$380/mo or per-consultation lead",
   },
   {
     id: "telecom_fintech",
     icon: Smartphone,
-    badge: "100% 유학생 필수 가입",
+    badgeKo: "100% 유학생 필수 가입",
+    badgeEn: "100% Student Necessity",
     titleKo: "유심(eSIM) · 통신 · 해외송금 · 보험",
     titleEn: "SIM/eSIM, Remittance & Insurance",
     descKo: "입국 전 선개통 유심/eSIM, 알뜰폰, 외국인 등록금·생활비 저수수료 해외송금, 유학생 건강·상해보험",
     descEn: "Pre-arrival Korean SIM/eSIM, low-fee tuition remittance, foreign student banking & health insurance.",
-    model: "CPA 개통/가입당 정산 + 상단 배너",
+    modelKo: "CPA 개통/가입당 정산 + 상단 배너",
+    modelEn: "Per-activation CPA + top banner placement",
   },
   {
     id: "university_office",
     icon: Landmark,
-    badge: "B2B 대학 기관 전용",
+    badgeKo: "B2B 대학 기관 전용",
+    badgeEn: "Official University Offices",
     titleKo: "대학 입학처 · 국제처 공식 홍보관",
     titleEn: "University Admissions & Intl Office",
     descKo: "대학 라운지 공식 인증, 모집요강 12개 언어 상단 고정, 공식 캠퍼스 갤러리·유튜브 큐레이션, 입학설명회 리드 수집",
     descEn: "Verified university badge, 12-language admissions notices pinned, campus media curation & prospective student leads.",
-    model: "연 500만원 ($3,800 / year)",
+    modelKo: "연 500만원 ($3,800 / year)",
+    modelEn: "$3,800 / year (Annual Institutional Pack)",
   },
 ];
 
@@ -98,7 +112,8 @@ const RATE_CARD_ITEMS = [
   {
     plan: "A. 메인 · VS 상단 네이티브 스폰서",
     planEn: "A. Home & VS Top Native Sponsor",
-    placement: "홈 상단 또는 주요 VS 비교 페이지 상단 배너 + 국가별 타겟 노출 (중국/한국/미국 등)",
+    placementKo: "홈 상단 또는 주요 VS 비교 페이지 상단 배너 + 국가별 타겟 노출 (중국/한국/미국 등)",
+    placementEn: "Top native sponsor on Home or key VS pages with geo-targeting (US, KR, CN, JP, Global).",
     priceKrw: "월 150만원",
     priceUsd: "$1,100 / mo",
     highlight: false,
@@ -106,15 +121,17 @@ const RATE_CARD_ITEMS = [
   {
     plan: "B. 대학 라운지 · 라이벌전 독점 스폰서",
     planEn: "B. University Lounge / Rivalry Exclusive",
-    placement: "특정 대학(예: 연세대·고려대·성균관대) 또는 특정 VS 페이지 독점 파트너 카드 상단 고정",
+    placementKo: "특정 대학(예: 연세대·고려대·성균관대) 또는 특정 VS 페이지 독점 파트너 카드 상단 고정",
+    placementEn: "Exclusive pinned partner card on specific University Lounges or head-to-head VS pages.",
     priceKrw: "월 50만원 / 1교",
-    priceUsd: "5교 패키지 월 200만원",
+    priceUsd: "$380/mo (5-school bundle $1,500)",
     highlight: false,
   },
   {
     plan: "C-1. Study in Korea 파트너 입점 (Starter)",
     planEn: "C-1. Study in Korea Partner (Starter)",
-    placement: "Study in Korea 허브 & 파트너스 공식 인증 카드 · 한/영/중/일 4개국어 소개 · 직통 상담 링크",
+    placementKo: "Study in Korea 허브 & 파트너스 공식 인증 카드 · 한/영/중/일 4개국어 소개 · 직통 상담 링크",
+    placementEn: "Verified partner card on Study-in-Korea hub · 4-language listing (EN/KO/ZH/JA) · direct CTA.",
     priceKrw: "월 30만원",
     priceUsd: "$220 / mo",
     highlight: false,
@@ -122,7 +139,8 @@ const RATE_CARD_ITEMS = [
   {
     plan: "C-2. Study in Korea 파트너 (Featured)",
     planEn: "C-2. Study in Korea Partner (Featured)",
-    placement: "카테고리 최상단 고정 + 유학생 실시간 상담 리드 폼 연동 + 관련 대학 라운지 사이드바 노출",
+    placementKo: "카테고리 최상단 고정 + 유학생 실시간 상담 리드 폼 연동 + 관련 대학 라운지 사이드바 노출",
+    placementEn: "Pinned top of category + live student lead form + sidebar exposure on relevant university lounges.",
     priceKrw: "월 80만원",
     priceUsd: "$600 / mo",
     highlight: true,
@@ -130,23 +148,26 @@ const RATE_CARD_ITEMS = [
   {
     plan: "D. 성과형 CPA / 리드 제휴",
     planEn: "D. Performance CPA / Rev-Share",
-    placement: "실제 유학생·수험생 유효 상담 DB 또는 계약 성사 시에만 성과 정산 (어학·주거·유심·이사·컨설팅)",
+    placementKo: "실제 유학생·수험생 유효 상담 DB 또는 계약 성사 시에만 성과 정산 (어학·주거·유심·이사·컨설팅)",
+    placementEn: "Pay only for qualified student consultation leads or verified conversions (housing, visa, SIM, tutoring).",
     priceKrw: "리드당 3~8만원",
-    priceUsd: "또는 성사 10~15%",
+    priceUsd: "$25–$60 / lead or 10–15% rev-share",
     highlight: false,
   },
   {
     plan: "E. 다국어 숏폼 브랜디드 패키지",
     planEn: "E. Multilingual Branded Shorts/Reels",
-    placement: "공식 YouTube Shorts(@crossadmit) & Instagram Reels 현지 성우 더빙 제작·동시 발행",
+    placementKo: "공식 YouTube Shorts(@crossadmit) & Instagram Reels 현지 성우 더빙 제작·동시 발행",
+    placementEn: "Custom multilingual YouTube Shorts (@crossadmit) & Instagram Reels production and distribution.",
     priceKrw: "편당 120만원",
-    priceUsd: "3편 패키지 300만원",
+    priceUsd: "$900 / video (3-pack $2,200)",
     highlight: false,
   },
   {
     plan: "F. 대학 입학처 · 국제처 공식 패키지",
     planEn: "F. University Official Annual Pack",
-    placement: "대학 라운지 공식 인증 · 12개 언어 모집공지 상단 고정 · 입학설명회 리드 수집",
+    placementKo: "대학 라운지 공식 인증 · 12개 언어 모집공지 상단 고정 · 입학설명회 리드 수집",
+    placementEn: "Official university verification · 12-language admissions notices pinned · info-session lead capture.",
     priceKrw: "연 500만원",
     priceUsd: "$3,800 / yr",
     highlight: false,
@@ -154,12 +175,12 @@ const RATE_CARD_ITEMS = [
 ];
 
 const TARGET_COUNTRY_OPTIONS = [
-  "🇨🇳 중국 (China)",
-  "🇰🇷 한국 (Korea)",
-  "🇺🇸 미국·캐나다 (US/CA)",
-  "🇯🇵 일본 (Japan)",
-  "🇻🇳 베트남·동남아 (SEA)",
-  "🌍 전 세계 (Global)",
+  { val: "🇨🇳 중국 (China)", ko: "🇨🇳 중국 (China)", en: "🇨🇳 China" },
+  { val: "🇰🇷 한국 (Korea)", ko: "🇰🇷 한국 (Korea)", en: "🇰🇷 Korea" },
+  { val: "🇺🇸 미국·캐나다 (US/CA)", ko: "🇺🇸 미국·캐나다 (US/CA)", en: "🇺🇸 US & Canada" },
+  { val: "🇯🇵 일본 (Japan)", ko: "🇯🇵 일본 (Japan)", en: "🇯🇵 Japan" },
+  { val: "🇻🇳 베트남·동남아 (SEA)", ko: "🇻🇳 베트남·동남아 (SEA)", en: "🇻🇳 Southeast Asia" },
+  { val: "🌍 전 세계 (Global)", ko: "🌍 전 세계 (Global)", en: "🌍 Global" },
 ];
 
 export default function PartnersHubClient() {
@@ -220,7 +241,12 @@ export default function PartnersHubClient() {
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
-        setErrorMsg(json.error || "문의 접수에 실패했습니다. 입력 내용을 확인해 주세요.");
+        setErrorMsg(
+          json.error ||
+            (isEn
+              ? "Failed to submit inquiry. Please check your entries."
+              : "문의 접수에 실패했습니다. 입력 내용을 확인해 주세요.")
+        );
         return;
       }
       setSubmittedRef(json.referenceId || "BIZ-OK");
@@ -231,7 +257,11 @@ export default function PartnersHubClient() {
       setWebsite("");
       setMessage("");
     } catch {
-      setErrorMsg("네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+      setErrorMsg(
+        isEn
+          ? "Network error. Please try again in a moment."
+          : "네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -248,7 +278,7 @@ export default function PartnersHubClient() {
                 CROSSADMIT BUSINESS &amp; PARTNERS
               </span>
               <span className="rounded-md bg-[#A3E635] text-[#111111] px-2.5 py-0.5 text-xs font-black">
-                STUDY IN KOREA 공식 파트너 모집
+                {isEn ? "OFFICIAL PARTNERS OPEN" : "STUDY IN KOREA 공식 파트너 모집"}
               </span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
@@ -286,10 +316,10 @@ export default function PartnersHubClient() {
         {/* Live Scale KPI Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-white/15">
           {[
-            { num: "3.37M+", label: isEn ? "Cumulative Visitors" : "누적 방문자 수", sub: "10년+ 글로벌 오가닉" },
-            { num: "83,577+", label: isEn ? "Verified Raw Records" : "실측 합격·복수합격 DB", sub: "학부·의치약·로스쿨·MBA" },
-            { num: "1,142", label: isEn ? "Universities (120 Countries)" : "글로벌 대학 (한국 252)", sub: "12개 언어 자동 지원" },
-            { num: "100 / 100", label: isEn ? "SEO & AI Search (GEO)" : "구글 1페이지 · AI 검색", sub: "ChatGPT·Perplexity 인용" },
+            { num: "3.37M+", label: isEn ? "Cumulative Visitors" : "누적 방문자 수", sub: isEn ? "10+ yrs global organic" : "10년+ 글로벌 오가닉" },
+            { num: "101,500+", label: isEn ? "Verified Raw Records" : "실측 합격·복수합격 DB", sub: isEn ? "Undergrad · Med · Law · MBA" : "학부·의치약·로스쿨·MBA" },
+            { num: "1,142", label: isEn ? "Universities (120 Countries)" : "글로벌 대학 (한국 252)", sub: isEn ? "12 languages supported" : "12개 언어 자동 지원" },
+            { num: "100 / 100", label: isEn ? "SEO & AI Search (GEO)" : "구글 1페이지 · AI 검색", sub: isEn ? "Cited by ChatGPT & Perplexity" : "ChatGPT·Perplexity 인용" },
           ].map((k) => (
             <div key={k.label} className="rounded-xl border border-white/15 bg-white/5 p-3.5">
               <div className="text-xl sm:text-2xl font-black text-[#FDE047] tabular">{k.num}</div>
@@ -318,7 +348,7 @@ export default function PartnersHubClient() {
             className="text-xs font-black text-stone-600 hover:text-[#111111] underline inline-flex items-center gap-1"
           >
             <Globe2 className="w-3.5 h-3.5" />
-            <span>Study in Korea 허브 보기 →</span>
+            <span>{isEn ? "Open Study in Korea Hub →" : "Study in Korea 허브 보기 →"}</span>
           </Link>
         </div>
 
@@ -336,7 +366,7 @@ export default function PartnersHubClient() {
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="rounded-md bg-[#FEF9C3] border border-amber-300 px-2 py-0.5 text-[10px] font-black text-[#111111]">
-                      {cat.badge}
+                      {isEn ? cat.badgeEn : cat.badgeKo}
                     </span>
                   </div>
                   <h3 className="text-base font-black text-[#111111]">
@@ -350,7 +380,7 @@ export default function PartnersHubClient() {
                 <div className="pt-3 border-t border-stone-100 space-y-2.5">
                   <div className="text-[11px] font-black text-emerald-700 flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                    <span>{cat.model}</span>
+                    <span>{isEn ? cat.modelEn : cat.modelKo}</span>
                   </div>
                   <button
                     type="button"
@@ -414,10 +444,16 @@ export default function PartnersHubClient() {
                       </span>
                     )}
                   </td>
-                  <td className="p-3 font-medium text-stone-700 leading-relaxed">{item.placement}</td>
+                  <td className="p-3 font-medium text-stone-700 leading-relaxed">
+                    {isEn ? item.placementEn : item.placementKo}
+                  </td>
                   <td className="p-3 text-right whitespace-nowrap">
-                    <div className="font-black text-[#111111] tabular">{item.priceKrw}</div>
-                    <div className="text-[11px] font-bold text-stone-500 tabular">{item.priceUsd}</div>
+                    <div className="font-black text-[#111111] tabular">
+                      {isEn ? item.priceUsd : item.priceKrw}
+                    </div>
+                    {!isEn && (
+                      <div className="text-[11px] font-bold text-stone-500 tabular">{item.priceUsd}</div>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -427,14 +463,22 @@ export default function PartnersHubClient() {
 
         <div className="rounded-xl border-2 border-[#18181B] bg-[#ECFCCB] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div className="font-bold text-[#111111] leading-relaxed">
-            🎁 <strong>런칭 얼리버드 파트너 혜택 (선착순 20개사):</strong> 첫 1개월 50% 할인(또는 2+1개월) · 한/영/중/일 4개국어 파트너 소개 무료 번역 · 공식 인증 배지 우선 부여
+            {isEn ? (
+              <>
+                🎁 <strong>Launch Early-Bird Offer (First 20 Partners):</strong> 50% off Month 1 (or 2+1 months free) · Free 4-language partner translation (EN/KO/ZH/JA) · Priority Verified Badge.
+              </>
+            ) : (
+              <>
+                🎁 <strong>런칭 얼리버드 파트너 혜택 (선착순 20개사):</strong> 첫 1개월 50% 할인(또는 2+1개월) · 한/영/중/일 4개국어 파트너 소개 무료 번역 · 공식 인증 배지 우선 부여
+              </>
+            )}
           </div>
           <a
             href="/media-kit/CrossAdmit-Media-Kit-2026.pdf"
             download="CrossAdmit-Media-Kit-2026.pdf"
             className="shrink-0 rounded-lg bg-[#18181B] text-[#FDE047] px-3.5 py-2 font-black text-center"
           >
-            PDF 저장 →
+            {isEn ? "Save PDF →" : "PDF 저장 →"}
           </a>
         </div>
       </section>
@@ -465,16 +509,19 @@ export default function PartnersHubClient() {
               {isEn ? "Inquiry Received Successfully!" : "비즈니스·파트너 문의가 정상 접수되었습니다!"}
             </h3>
             <p className="text-xs sm:text-sm font-semibold text-emerald-900">
-              접수 번호: <span className="font-mono font-black bg-white px-2 py-0.5 rounded border border-emerald-300">{submittedRef}</span>
+              {isEn ? "Reference ID: " : "접수 번호: "}
+              <span className="font-mono font-black bg-white px-2 py-0.5 rounded border border-emerald-300">{submittedRef}</span>
               <br />
-              담당자가 확인 후 입력해 주신 이메일/연락처로 24시간 이내 회신드리겠습니다.
+              {isEn
+                ? "Our partnerships team will respond to your email within 24 business hours."
+                : "담당자가 확인 후 입력해 주신 이메일/연락처로 24시간 이내 회신드리겠습니다."}
             </p>
             <button
               type="button"
               onClick={() => setSubmittedRef(null)}
               className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2 text-xs font-black cursor-pointer"
             >
-              추가 문의 작성하기
+              {isEn ? "Submit Another Inquiry" : "추가 문의 작성하기"}
             </button>
           </div>
         ) : (
@@ -639,7 +686,9 @@ export default function PartnersHubClient() {
                   <div className="mt-4 pt-4 border-t border-amber-200 space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <label className="space-y-1.5 block">
-                        <span className="text-xs font-black text-[#111111]">업종 · 파트너 분야</span>
+                        <span className="text-xs font-black text-[#111111]">
+                          {isEn ? "Partner Category" : "업종 · 파트너 분야"}
+                        </span>
                         <select
                           value={category}
                           onChange={(e) => setCategory(e.target.value)}
@@ -647,57 +696,75 @@ export default function PartnersHubClient() {
                         >
                           {PARTNER_CATEGORIES.map((c) => (
                             <option key={c.id} value={c.titleKo}>
-                              {c.titleKo}
+                              {isEn ? c.titleEn : c.titleKo}
                             </option>
                           ))}
-                          <option value="기타 서비스 / 브랜드">기타 서비스 / 브랜드</option>
+                          <option value="기타 서비스 / 브랜드">
+                            {isEn ? "Other Service / Brand" : "기타 서비스 / 브랜드"}
+                          </option>
                         </select>
                       </label>
 
                       <label className="space-y-1.5 block">
-                        <span className="text-xs font-black text-[#111111]">희망 월 예산 / 정산 방식</span>
+                        <span className="text-xs font-black text-[#111111]">
+                          {isEn ? "Estimated Monthly Budget" : "희망 월 예산 / 정산 방식"}
+                        </span>
                         <select
                           value={budgetRange}
                           onChange={(e) => setBudgetRange(e.target.value)}
                           className="w-full rounded-xl border-2 border-stone-300 bg-white px-3.5 py-3 text-sm font-bold outline-none"
                         >
-                          <option value="월 30~80만원 (파트너 입점)">월 30~80만원 (파트너 입점)</option>
-                          <option value="월 100~200만원 (배너/대학 스폰서)">월 100~200만원 (배너·대학 스폰서)</option>
-                          <option value="월 250만원 이상 (풀퍼널·숏폼 포함)">월 250만원+ (풀퍼널·숏폼 포함)</option>
-                          <option value="CPA / 성과형 리드 정산 희망">CPA / 성과형 리드 정산 희망</option>
-                          <option value="대학 기관 연간 패키지 (연 500만원)">대학 입학처·국제처 연간 패키지</option>
+                          <option value="월 30~80만원 (파트너 입점)">
+                            {isEn ? "$220–$600/mo (Partner Listing)" : "월 30~80만원 (파트너 입점)"}
+                          </option>
+                          <option value="월 100~200만원 (배너/대학 스폰서)">
+                            {isEn ? "$750–$1,500/mo (Banner / Sponsor)" : "월 100~200만원 (배너·대학 스폰서)"}
+                          </option>
+                          <option value="월 250만원 이상 (풀퍼널·숏폼 포함)">
+                            {isEn ? "$1,800+/mo (Full Funnel & Shorts)" : "월 250만원+ (풀퍼널·숏폼 포함)"}
+                          </option>
+                          <option value="CPA / 성과형 리드 정산 희망">
+                            {isEn ? "Performance CPA / Per-Lead" : "CPA / 성과형 리드 정산 희망"}
+                          </option>
+                          <option value="대학 기관 연간 패키지 (연 500만원)">
+                            {isEn ? "University Annual Pack ($3,800/yr)" : "대학 입학처·국제처 연간 패키지"}
+                          </option>
                         </select>
                       </label>
 
                       <label className="space-y-1.5 block">
-                        <span className="text-xs font-black text-[#111111]">전화 / 카카오 / 홈페이지</span>
+                        <span className="text-xs font-black text-[#111111]">
+                          {isEn ? "Phone / Messenger / Website" : "전화 / 카카오 / 홈페이지"}
+                        </span>
                         <input
                           type="text"
                           value={phoneOrMessenger}
                           onChange={(e) => setPhoneOrMessenger(e.target.value)}
-                          placeholder="010-0000-0000 또는 https://..."
+                          placeholder={isEn ? "+1 / WhatsApp / https://..." : "010-0000-0000 또는 https://..."}
                           className="w-full rounded-xl border-2 border-stone-300 bg-white px-3.5 py-3 text-sm font-semibold outline-none"
                         />
                       </label>
                     </div>
 
                     <div className="space-y-1.5">
-                      <span className="text-xs font-black text-[#111111] block">희망 타겟 국가 / 유학생 권역</span>
+                      <span className="text-xs font-black text-[#111111] block">
+                        {isEn ? "Target Student Regions" : "희망 타겟 국가 / 유학생 권역"}
+                      </span>
                       <div className="flex flex-wrap gap-2">
                         {TARGET_COUNTRY_OPTIONS.map((c) => {
-                          const active = targetCountries.includes(c);
+                          const active = targetCountries.includes(c.val);
                           return (
                             <button
-                              key={c}
+                              key={c.val}
                               type="button"
-                              onClick={() => toggleCountry(c)}
+                              onClick={() => toggleCountry(c.val)}
                               className={`rounded-lg border-2 px-3 py-1.5 text-xs font-black cursor-pointer transition ${
                                 active
                                   ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
                                   : "bg-white text-stone-700 border-stone-300 hover:border-[#18181B]"
                               }`}
                             >
-                              {c}
+                              {isEn ? c.en : c.ko}
                             </button>
                           );
                         })}

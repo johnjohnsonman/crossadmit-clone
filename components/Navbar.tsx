@@ -19,6 +19,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { pickLang } from "@/lib/siteTranslations";
 import LanguageDropdown from "./LanguageDropdown";
 import ThemeToggleButton from "./ThemeToggleButton";
 import VisitorCounterPill from "./VisitorCounterPill";
@@ -28,40 +29,118 @@ export default function Navbar() {
   const { lang, verifiedUniversity, t } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Streamlined 6 core top-level navigation items
+  // Streamlined 6 core top-level navigation items (localized across all 12 supported languages)
   const navItems = [
     {
       href: "/poll",
-      label: lang === "ko" ? "어디갈까요?" : lang === "zh" ? "选校投票" : lang === "ja" ? "どっち行く?" : "Polls",
-      compactLabel: lang === "ko" ? "어디갈까요?" : "Polls",
+      label: pickLang(lang, {
+        ko: "어디갈까요?",
+        en: "Polls",
+        zh: "选校投票",
+        ja: "どっち行く?",
+        es: "Encuestas",
+        fr: "Sondages",
+        de: "Umfragen",
+        pt: "Enquetes",
+        vi: "Bình chọn",
+        id: "Polling",
+        th: "โพลเลือกมหาลัย",
+        hi: "पोल",
+      }),
+      compactLabel: pickLang(lang, {
+        ko: "어디갈까요?",
+        en: "Polls",
+        zh: "投票",
+        ja: "投票",
+        es: "Polls",
+        fr: "Votes",
+        de: "Polls",
+        pt: "Polls",
+        vi: "Vote",
+        id: "Poll",
+        th: "โพล",
+        hi: "पोल",
+      }),
       icon: Flame,
       match: (p: string) => p.startsWith("/poll"),
     },
     {
       href: "/vs",
       label: t.nav.home,
-      compactLabel: lang === "ko" ? "VS 비교" : lang === "zh" ? "高校对比" : lang === "ja" ? "大学比較" : "VS",
+      compactLabel: pickLang(lang, {
+        ko: "VS 비교",
+        en: "VS",
+        zh: "高校对比",
+        ja: "大学比較",
+        es: "VS",
+        fr: "VS",
+        de: "VS",
+        pt: "VS",
+        vi: "So sánh",
+        id: "VS",
+        th: "เทียบ VS",
+        hi: "VS",
+      }),
       icon: BarChart3,
       match: (p: string) => p === "/vs" || p.startsWith("/vs/") || p.startsWith("/crossadmit"),
     },
     {
       href: "/raw",
       label: lang === "ko" ? "합격 DB" : t.nav.raw,
-      compactLabel: lang === "ko" ? "합격 DB" : lang === "zh" ? "原始库" : lang === "ja" ? "生データ" : "Raw DB",
+      compactLabel: pickLang(lang, {
+        ko: "합격 DB",
+        en: "Raw DB",
+        zh: "原始库",
+        ja: "合格DB",
+        es: "Datos",
+        fr: "Base",
+        de: "Daten",
+        pt: "Dados",
+        vi: "Dữ liệu",
+        id: "Data",
+        th: "ฐานข้อมูล",
+        hi: "डेटाबेस",
+      }),
       icon: Database,
       match: (p: string) => p.startsWith("/raw") || p.startsWith("/admissions"),
     },
     {
       href: "/rankings",
       label: t.nav.rankings,
-      compactLabel: lang === "ko" ? "랭킹" : lang === "zh" ? "榜单" : lang === "ja" ? "順位" : "Rankings",
+      compactLabel: pickLang(lang, {
+        ko: "랭킹",
+        en: "Rankings",
+        zh: "榜单",
+        ja: "順位",
+        es: "Ranking",
+        fr: "Classement",
+        de: "Ranking",
+        pt: "Ranking",
+        vi: "Xếp hạng",
+        id: "Peringkat",
+        th: "อันดับ",
+        hi: "रैंकिंग",
+      }),
       icon: Award,
       match: (p: string) => p.startsWith("/rankings") || p.startsWith("/tier"),
     },
     {
       href: "/lounge",
       label: t.nav.lounge,
-      compactLabel: lang === "ko" ? "라운지" : lang === "zh" ? "社区" : lang === "ja" ? "掲示板" : "Lounges",
+      compactLabel: pickLang(lang, {
+        ko: "라운지",
+        en: "Lounges",
+        zh: "社区",
+        ja: "掲示板",
+        es: "Foros",
+        fr: "Forums",
+        de: "Foren",
+        pt: "Fóruns",
+        vi: "Diễn đàn",
+        id: "Forum",
+        th: "บอร์ด",
+        hi: "फ़ोरम",
+      }),
       icon: Building2,
       match: (p: string) =>
         p.startsWith("/lounge") ||
@@ -71,8 +150,34 @@ export default function Navbar() {
     },
     {
       href: "/store",
-      label: lang === "ko" ? "스토어" : lang === "zh" ? "商店" : lang === "ja" ? "ストア" : "Store",
-      compactLabel: lang === "ko" ? "스토어" : "Store",
+      label: pickLang(lang, {
+        ko: "스토어",
+        en: "Store",
+        zh: "商店",
+        ja: "ストア",
+        es: "Tienda",
+        fr: "Boutique",
+        de: "Shop",
+        pt: "Loja",
+        vi: "Cửa hàng",
+        id: "Toko",
+        th: "ร้านค้า",
+        hi: "स्टोर",
+      }),
+      compactLabel: pickLang(lang, {
+        ko: "스토어",
+        en: "Store",
+        zh: "商店",
+        ja: "ストア",
+        es: "Tienda",
+        fr: "Shop",
+        de: "Shop",
+        pt: "Loja",
+        vi: "Shop",
+        id: "Toko",
+        th: "ร้าน",
+        hi: "स्टोर",
+      }),
       icon: ShoppingBag,
       match: (p: string) => p.startsWith("/store"),
     },
@@ -132,9 +237,34 @@ export default function Navbar() {
             <Link
               href="/premium"
               className="hidden md:inline-flex rounded-xl border border-[#FDE047] bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-2.5 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap shadow-sm transition"
-              title={lang === "ko" ? "CrossAdmit 3년 무제한 패스 ($9.90)" : "CrossAdmit 3-Year Pass ($9.90)"}
+              title={pickLang(lang, {
+                ko: "CrossAdmit 3년 무제한 패스 ($9.90)",
+                en: "CrossAdmit 3-Year All-Access Pass ($9.90)",
+                ja: "CrossAdmit 3年間パス ($9.90)",
+                zh: "CrossAdmit 3年无限通行证 ($9.90)",
+                es: "Pase 3 años CrossAdmit ($9.90)",
+                fr: "Pass 3 ans CrossAdmit ($9.90)",
+                de: "CrossAdmit 3-Jahres-Pass ($9.90)",
+                pt: "Passe 3 Anos CrossAdmit ($9.90)",
+              })}
             >
-              <span>⚡ {lang === "ko" ? "3년 패스" : "Pass $9.90"}</span>
+              <span>
+                ⚡{" "}
+                {pickLang(lang, {
+                  ko: "3년 패스",
+                  en: "Pass $9.90",
+                  ja: "3年パス",
+                  zh: "3年通行证",
+                  es: "Pase $9.90",
+                  fr: "Pass $9.90",
+                  de: "Pass $9.90",
+                  pt: "Passe $9.90",
+                  vi: "Gói 3 năm",
+                  id: "Pass $9.90",
+                  th: "แพ็ก 3 ปี",
+                  hi: "पास $9.90",
+                })}
+              </span>
             </Link>
 
             <Link
@@ -168,31 +298,31 @@ export default function Navbar() {
             {[
               {
                 href: "/poll",
-                label: lang === "ko" ? "어디갈까요" : "Polls",
+                label: navItems[0].compactLabel,
                 icon: Flame,
                 active: Boolean(pathname?.startsWith("/poll")),
               },
               {
                 href: "/vs",
-                label: lang === "ko" ? "VS 비교" : "VS",
+                label: navItems[1].compactLabel,
                 icon: BarChart3,
                 active: pathname === "/" || pathname === "/vs" || pathname?.startsWith("/vs/"),
               },
               {
                 href: "/raw",
-                label: lang === "ko" ? "합격 DB" : "Raw DB",
+                label: navItems[2].compactLabel,
                 icon: Database,
                 active: Boolean(pathname?.startsWith("/raw") || pathname?.startsWith("/admissions")),
               },
               {
                 href: "/rankings",
-                label: lang === "ko" ? "랭킹" : "Ranks",
+                label: navItems[3].compactLabel,
                 icon: Award,
                 active: Boolean(pathname?.startsWith("/rankings") || pathname?.startsWith("/tier")),
               },
               {
                 href: "/lounge",
-                label: lang === "ko" ? "라운지" : "Boards",
+                label: navItems[4].compactLabel,
                 icon: Building2,
                 active: Boolean(pathname?.startsWith("/lounge") || pathname?.startsWith("/univ")),
               },
@@ -245,7 +375,22 @@ export default function Navbar() {
                 className="rounded-xl border border-slate-700 bg-[#17202E] text-slate-200 px-3 py-2 text-xs font-black flex items-center gap-1.5"
               >
                 <Target className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">{lang === "ko" ? "스펙 매칭" : "Spec Match"}</span>
+                <span className="truncate">
+                  {pickLang(lang, {
+                    ko: "스펙 매칭",
+                    en: "Spec Match",
+                    ja: "スペック診断",
+                    zh: "背景匹配",
+                    es: "Simulador",
+                    fr: "Simulateur",
+                    de: "Profil-Match",
+                    pt: "Simulador",
+                    vi: "So khớp hồ sơ",
+                    id: "Cek Peluang",
+                    th: "เทียบโปรไฟล์",
+                    hi: "प्रोफ़ाइल मैच",
+                  })}
+                </span>
               </Link>
               <Link
                 href="/map"
@@ -253,7 +398,7 @@ export default function Navbar() {
                 className="rounded-xl border border-slate-700 bg-[#17202E] text-slate-200 px-3 py-2 text-xs font-black flex items-center gap-1.5"
               >
                 <Map className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">{lang === "ko" ? "대학 지도" : "World Map"}</span>
+                <span className="truncate">{t.nav.map}</span>
               </Link>
               <Link
                 href="/guides"
@@ -261,7 +406,22 @@ export default function Navbar() {
                 className="rounded-xl border border-slate-700 bg-[#17202E] text-slate-200 px-3 py-2 text-xs font-black flex items-center gap-1.5"
               >
                 <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">{lang === "ko" ? "가이드·유학" : "Guides"}</span>
+                <span className="truncate">
+                  {pickLang(lang, {
+                    ko: "가이드·유학",
+                    en: "Guides",
+                    ja: "留学ガイド",
+                    zh: "留学指南",
+                    es: "Guías",
+                    fr: "Guides",
+                    de: "Ratgeber",
+                    pt: "Guias",
+                    vi: "Cẩm nang",
+                    id: "Panduan",
+                    th: "คู่มือ",
+                    hi: "गाइड",
+                  })}
+                </span>
               </Link>
               <Link
                 href="/premium"
@@ -269,7 +429,20 @@ export default function Navbar() {
                 className="rounded-xl border border-[#FDE047] bg-[#FDE047] text-[#111111] px-3 py-2 text-xs font-black flex items-center gap-1.5"
               >
                 <span className="truncate">
-                  {lang === "ko" ? "⚡ 3년 패스 ($9.90)" : "⚡ 3-Year Pass ($9.90)"}
+                  {pickLang(lang, {
+                    ko: "⚡ 3년 패스 ($9.90)",
+                    en: "⚡ 3-Year Pass ($9.90)",
+                    ja: "⚡ 3年パス ($9.90)",
+                    zh: "⚡ 3年通行证 ($9.90)",
+                    es: "⚡ Pase 3 años ($9.90)",
+                    fr: "⚡ Pass 3 ans ($9.90)",
+                    de: "⚡ 3-Jahres-Pass ($9.90)",
+                    pt: "⚡ Passe 3 Anos ($9.90)",
+                    vi: "⚡ Gói 3 năm ($9.90)",
+                    id: "⚡ Pass 3 Tahun ($9.90)",
+                    th: "⚡ แพ็ก 3 ปี ($9.90)",
+                    hi: "⚡ 3-वर्ष पास ($9.90)",
+                  })}
                 </span>
               </Link>
             </div>

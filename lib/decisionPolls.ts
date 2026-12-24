@@ -27,6 +27,7 @@ export interface PollComment {
   author: string;
   stanceId: string; // option.id or "neutral"
   text: string;
+  textEn?: string;
   likes: number;
   reports: number;
   hidden?: boolean;

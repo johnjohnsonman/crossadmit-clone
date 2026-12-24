@@ -19,6 +19,7 @@ import type { LiveWireRecord } from "@/app/api/livewire/route";
 import UniversityEmblem from "./UniversityEmblem";
 import { useApp } from "./AppContext";
 import { formatUniversityName } from "@/lib/i18n";
+import { pickLang } from "@/lib/siteTranslations";
 
 interface CompanionSchool {
   slug: string;
@@ -171,6 +172,97 @@ export default function SchoolRawDbPanel({
 
   const visibleRows = records;
   const remaining = Math.max(0, totalFiltered - visibleRows.length);
+  const isKo = lang === "ko";
+  const ui = {
+    badge: pickLang(lang, {
+      ko: "자동 연동 합격 DB",
+      en: "LIVE ADMISSIONS DB",
+      ja: "自動連動 合格DB",
+      zh: "实时录取数据库",
+      es: "BD DE ADMISIONES",
+      fr: "BASE D'ADMISSIONS",
+      de: "ZULASSUNGS-DB",
+      pt: "BD DE ADMISSÕES",
+      vi: "DỮ LIỆU TRÚNG TUYỂN",
+    }),
+    heading: pickLang(lang, {
+      ko: `${schoolName} 포함 실제 합격 · 복수합격 로우 데이터`,
+      en: `${schoolName} Verified Admissions & Cross-Admit Raw Data`,
+      ja: `${schoolName} 実測合格・複数合格ローデータ`,
+      zh: `${schoolName} 真实录取与双录取原始数据`,
+      es: `Datos reales de admisión y doble admisión de ${schoolName}`,
+      fr: `Données réelles d'admission pour ${schoolName}`,
+      de: `Echte Zulassungs- & Cross-Admit-Daten für ${schoolName}`,
+      pt: `Dados reais de admissão de ${schoolName}`,
+    }),
+    loadingShort: pickLang(lang, { ko: "로딩중...", en: "Loading...", ja: "読込中...", zh: "加载中...", es: "Cargando...", fr: "Chargement...", de: "Laden...", pt: "Carregando..." }),
+    countUnit: pickLang(lang, { ko: "건", en: " records", ja: "件", zh: "条", es: " registros", fr: " dossiers", de: " Einträge", pt: " registros" }),
+    openFull: pickLang(lang, { ko: "전용 페이지에서 쫙 보기 →", en: "Open Full Raw DB →", ja: "専用ページで全部見る →", zh: "查看完整原始库 →", es: "Ver BD completa →", fr: "Voir toute la base →", de: "Alle Daten öffnen →", pt: "Ver BD completo →" }),
+    addRecord: pickLang(lang, { ko: "내 합격 기록 추가", en: "Add My Result", ja: "合格記録を追加", zh: "提交我的录取", es: "Añadir resultado", fr: "Ajouter un dossier", de: "Ergebnis melden", pt: "Enviar resultado" }),
+    allInc: pickLang(lang, { ko: "전체 포함", en: "All Mentioned", ja: "すべて含む", zh: "全部包含", es: "Todos", fr: "Tous", de: "Alle", pt: "Todos" }),
+    enrolledBtn: pickLang(lang, { ko: "최종 등록", en: "Enrolled", ja: "最終進学", zh: "最终入读", es: "Matriculado", fr: "Inscrit", de: "Eingeschrieben", pt: "Matriculado" }),
+    coAdmitBtn: pickLang(lang, { ko: "합격 후 타교 선택", en: "Admitted, Chose Other", ja: "合格・他校進学", zh: "录取后选他校", es: "Admitido, eligió otra", fr: "Admis, autre choix", de: "Zugelassen, andere Wahl", pt: "Aprovado, escolheu outra" }),
+    allYears: pickLang(lang, { ko: "전체 연도", en: "All Years", ja: "全年度", zh: "全部年份", es: "Todos los años", fr: "Toutes années", de: "Alle Jahre", pt: "Todos os anos" }),
+    yearSuffix: pickLang(lang, { ko: "학년도", en: "", ja: "年度", zh: "年", es: "", fr: "", de: "", pt: "" }),
+    allTypes: pickLang(lang, { ko: "전체 전형", en: "All Rounds", ja: "全入試方式", zh: "全部批次", es: "Todas rondas", fr: "Toutes voies", de: "Alle Runden", pt: "Todas modalidades" }),
+    specsOnly: pickLang(lang, { ko: "스펙 포함", en: "With Specs", ja: "スコアあり", zh: "含成绩背景", es: "Con perfil", fr: "Avec scores", de: "Mit Profil", pt: "Com notas" }),
+    searchPh: pickLang(lang, { ko: "학과·내신·수능·후기 검색...", en: "Search major, GPA, SAT, review...", ja: "学部・成績・レビュー検索...", zh: "搜索专业、GPA、标化、心得...", es: "Buscar carrera, GPA, reseña...", fr: "Chercher filière, GPA, avis...", de: "Fach, GPA, Bericht suchen...", pt: "Buscar curso, GPA, relato..." }),
+    narrowPair: pickLang(lang, { ko: "동시합격 조합으로 좁히기:", en: "Filter by co-admitted school:", ja: "同時合格の相手校で絞る:", zh: "按同时录取院校筛选:", es: "Filtrar por escuela co-admitida:", fr: "Filtrer par école co-admise :", de: "Nach Zweitzulassung filtern:", pt: "Filtrar por outra aprovada:" }),
+    statsSuffix: pickLang(lang, { ko: "통계 →", en: "Stats →", ja: "統計 →", zh: "数据 →", es: "Estadísticas →", fr: "Stats →", de: "Statistik →", pt: "Estatísticas →" }),
+    loadingMsg: pickLang(lang, { ko: `${schoolName} 합격·복수합격 로우 데이터를 불러오는 중입니다...`, en: `Loading verified admissions & cross-admit records for ${schoolName}...`, ja: `${schoolName}の合格・併願データを読み込んでいます...`, zh: `正在加载 ${schoolName} 真实录取原始数据...` }),
+    emptyFirst: pickLang(lang, { ko: `아직 ${schoolName}의 개별 합격 기록이 없습니다. 첫 번째 기록을 남겨보세요!`, en: `No individual admission records for ${schoolName} yet. Be the first to log yours!`, ja: `${schoolName}の個別合格記録はまだありません。最初の1件を投稿してみませんか？`, zh: `暂无 ${schoolName} 的个人录取记录，来成为第一位分享者吧！` }),
+    emptyFilter: pickLang(lang, { ko: "선택한 필터 조건에 맞는 기록이 없습니다.", en: "No records match the current filters.", ja: "条件に一致する記録がありません。", zh: "没有符合筛选条件的记录。" }),
+    firstCta: pickLang(lang, { ko: `${schoolName} 첫 합격 기록 남기기 →`, en: `Log first record for ${schoolName} →`, ja: `${schoolName}の最初の合格記録を投稿 →`, zh: `提交 ${schoolName} 首条录取记录 →` }),
+    generalRound: pickLang(lang, { ko: "일반", en: "Regular", ja: "一般", zh: "常规", es: "Regular", fr: "Standard", de: "Regulär", pt: "Regular" }),
+    offersSuffix: pickLang(lang, { ko: "관왕", en: " Offers", ja: "冠", zh: "校录取", es: " Ofertas", fr: " Offres", de: " Zusagen", pt: " Aprovações" }),
+    singleOffer: pickLang(lang, { ko: "단독", en: "Single", ja: "単独", zh: "单校", es: "Única", fr: "Seule", de: "Einzel", pt: "Única" }),
+    detailBtn: pickLang(lang, { ko: "상세", en: "Detail", ja: "詳細", zh: "详情", es: "Detalle", fr: "Détail", de: "Details", pt: "Detalhe" }),
+    alsoAdmitted: pickLang(lang, { ko: "함께 합격", en: "Also Admitted", ja: "併願合格", zh: "同时录取", es: "También admitido", fr: "Aussi admis", de: "Auch zugelassen", pt: "Também aprovado" }),
+    colYear: pickLang(lang, { ko: "연도", en: "Year", ja: "年度", zh: "年份", es: "Año", fr: "Année", de: "Jahr", pt: "Ano" }),
+    colRound: pickLang(lang, { ko: "전형", en: "Round", ja: "方式", zh: "批次", es: "Ronda", fr: "Voie", de: "Runde", pt: "Tipo" }),
+    colOffers: pickLang(lang, { ko: "합격수", en: "Offers", ja: "合格数", zh: "录取数", es: "Ofertas", fr: "Offres", de: "Zusagen", pt: "Ofertas" }),
+    colEnrolled: pickLang(lang, { ko: "최종 선택 (대학·전공)", en: "Enrolled (School · Major)", ja: "最終進学 (大学・専攻)", zh: "最终选择 (院校·专业)", es: "Matriculado (Univ · Carrera)", fr: "Choix final (École · Filière)", de: "Gewählt (Uni · Fach)", pt: "Matriculado (Univ · Curso)" }),
+    colAlso: pickLang(lang, { ko: "함께 합격한 대학", en: "Also Admitted To", ja: "同時合格校", zh: "同时录取院校", es: "También admitido en", fr: "Également admis à", de: "Auch zugelassen an", pt: "Também aprovado em" }),
+    colSpecs: pickLang(lang, { ko: "스펙 (내신·수능·GPA)", en: "Profile (GPA · Scores)", ja: "スコア・成績", zh: "背景成绩 (GPA·标化)", es: "Perfil (GPA · Notas)", fr: "Profil (GPA · Scores)", de: "Profil (GPA · Tests)", pt: "Perfil (GPA · Notas)" }),
+    colReview: pickLang(lang, { ko: "선택 사유 / 후기", en: "Decision Note / Review", ja: "選択理由・レビュー", zh: "选择理由 / 心得", es: "Motivo / Reseña", fr: "Raison / Avis", de: "Begründung / Bericht", pt: "Motivo / Relato" }),
+    detailTitle: pickLang(lang, { ko: "개별 상세 페이지 보기", en: "View individual record detail", ja: "個別詳細ページを見る", zh: "查看个人详情页" }),
+    finalChoice: pickLang(lang, { ko: "최종 선택:", en: "Enrolled:", ja: "最終進学:", zh: "最终选择:", es: "Matriculado:", fr: "Choix final :", de: "Gewählt:", pt: "Escolha final:" }),
+    viewDetailFull: pickLang(lang, { ko: "합격 상세 보기", en: "View Full Record", ja: "合格詳細を見る", zh: "查看完整详情", es: "Ver detalle", fr: "Voir le dossier", de: "Details ansehen", pt: "Ver detalhes" }),
+    allOffers: pickLang(lang, { ko: "전체 합격", en: "All Admits", ja: "全合格校", zh: "全部录取", es: "Todas admisiones", fr: "Toutes admissions", de: "Alle Zusagen", pt: "Todas aprovações" }),
+    loadingMore: pickLang(lang, { ko: "불러오는 중...", en: "Loading...", ja: "読み込み中...", zh: "加载中..." }),
+    showAllRem: (n: number) =>
+      pickLang(lang, {
+        ko: `남은 ${n.toLocaleString()}건 전부 펼치기`,
+        en: `Load all ${n.toLocaleString()} remaining`,
+        ja: `残り${n.toLocaleString()}件をすべて表示`,
+        zh: `展开剩余 ${n.toLocaleString()} 条`,
+      }),
+    loadMoreRem: (n: number) =>
+      pickLang(lang, {
+        ko: `80건 더 불러오기 (남은 ${n.toLocaleString()}건)`,
+        en: `Load 80 more (${n.toLocaleString()} left)`,
+        ja: `さらに80件読み込む (残り${n.toLocaleString()}件)`,
+        zh: `再加载 80 条 (剩余 ${n.toLocaleString()} 条)`,
+      }),
+    allShown: pickLang(lang, {
+      ko: `${schoolName} 조건 일치 ${totalFiltered.toLocaleString()}건 모두 표시 중`,
+      en: `Showing all ${totalFiltered.toLocaleString()} matching records for ${schoolName}`,
+      ja: `${schoolName}の一致データ ${totalFiltered.toLocaleString()}件をすべて表示中`,
+      zh: `已显示全部 ${totalFiltered.toLocaleString()} 条 ${schoolName} 匹配记录`,
+    }),
+    openRawPage: pickLang(lang, {
+      ko: "로우 데이터 전용 페이지에서 크게 보기 →",
+      en: "Explore in Full Raw DB Page →",
+      ja: "ローデータ専用ページで詳しく見る →",
+      zh: "在完整原始数据库页面查看 →",
+    }),
+    contributeCta: pickLang(lang, {
+      ko: `나도 ${schoolShortName} 합격·복수합격 기록 남기기 →`,
+      en: `Submit your ${schoolShortName} admission result →`,
+      ja: `${schoolShortName}の合格・併願記録を投稿する →`,
+      zh: `我也来分享 ${schoolShortName} 录取记录 →`,
+    }),
+  };
 
   return (
     <section id="school-raw-db" className="nb-box bg-white overflow-hidden">
@@ -179,13 +271,13 @@ export default function SchoolRawDbPanel({
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="inline-flex items-center gap-1.5 rounded-md bg-[#FDE047] text-[#111111] px-2.5 py-0.5 text-xs font-black">
             <Database className="w-3.5 h-3.5" />
-            <span>자동 연동 합격 DB</span>
+            <span>{ui.badge}</span>
           </span>
           <h2 className="text-base sm:text-lg font-black tracking-tight">
-            {schoolName} 포함 실제 합격 · 복수합격 로우 데이터
+            {ui.heading}
           </h2>
           <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-0.5 text-xs font-black tabular text-[#FDE047]">
-            {loading ? "로딩중..." : `${totalFiltered.toLocaleString()}건`}
+            {loading ? ui.loadingShort : `${totalFiltered.toLocaleString()}${ui.countUnit}`}
           </span>
         </div>
 
@@ -194,14 +286,14 @@ export default function SchoolRawDbPanel({
             href={rawPageHref}
             className="rounded-lg bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-3 py-1.5 text-xs font-black"
           >
-            전용 페이지에서 쫙 보기 →
+            {ui.openFull}
           </Link>
           <Link
             href={registerHref}
             className="rounded-lg bg-[#A3E635] hover:bg-[#bef264] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
           >
             <FilePlus2 className="w-3.5 h-3.5" />
-            <span>내 합격 기록 추가</span>
+            <span>{ui.addRecord}</span>
           </Link>
         </div>
       </div>
@@ -222,7 +314,7 @@ export default function SchoolRawDbPanel({
                   : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
               }`}
             >
-              전체 포함 ({(stats?.total ?? totalFiltered).toLocaleString()})
+              {ui.allInc} ({(stats?.total ?? totalFiltered).toLocaleString()})
             </button>
             <button
               type="button"
@@ -236,7 +328,7 @@ export default function SchoolRawDbPanel({
               }`}
               style={roleFilter === "ENROLLED" ? { backgroundColor: schoolColor } : undefined}
             >
-              ✓ {schoolShortName} 최종 등록 ({(stats?.enrolled ?? 0).toLocaleString()})
+              ✓ {schoolShortName} {ui.enrolledBtn} ({(stats?.enrolled ?? 0).toLocaleString()})
             </button>
             <button
               type="button"
@@ -249,7 +341,7 @@ export default function SchoolRawDbPanel({
                   : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
               }`}
             >
-              합격 후 타교 선택 ({(stats?.coAdmitOther ?? 0).toLocaleString()})
+              {ui.coAdmitBtn} ({(stats?.coAdmitOther ?? 0).toLocaleString()})
             </button>
           </div>
 
@@ -262,10 +354,10 @@ export default function SchoolRawDbPanel({
               }}
               className="rounded-lg border border-stone-300 bg-white px-2 py-1 text-xs font-bold"
             >
-              <option value="ALL">전체 연도</option>
+              <option value="ALL">{ui.allYears}</option>
               {availableYears.map((y) => (
                 <option key={y} value={String(y)}>
-                  {y}학년도
+                  {y}{ui.yearSuffix}
                 </option>
               ))}
             </select>
@@ -277,7 +369,7 @@ export default function SchoolRawDbPanel({
               }}
               className="rounded-lg border border-stone-300 bg-white px-2 py-1 text-xs font-bold max-w-[145px]"
             >
-              <option value="ALL">전체 전형</option>
+              <option value="ALL">{ui.allTypes}</option>
               {typeFacets.map((t) => (
                 <option key={t.label} value={t.label}>
                   {t.label} ({t.count})
@@ -296,7 +388,7 @@ export default function SchoolRawDbPanel({
                   : "bg-white text-stone-700 border-stone-300"
               }`}
             >
-              스펙 포함
+              {ui.specsOnly}
             </button>
 
             <div className="relative">
@@ -307,7 +399,7 @@ export default function SchoolRawDbPanel({
                 onChange={(e) => {
                   setQuery(e.target.value);
                 }}
-                placeholder="학과·내신·수능·후기 검색..."
+                placeholder={ui.searchPh}
                 className="rounded-lg border border-stone-300 bg-white pl-8 pr-2.5 py-1 text-xs font-bold w-48 focus:outline-none focus:border-[#18181B]"
               />
             </div>
@@ -318,7 +410,7 @@ export default function SchoolRawDbPanel({
         {stats && stats.topCompanions.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-200/80 text-[11px]">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-black text-stone-500">동시합격 조합으로 좁히기:</span>
+              <span className="font-black text-stone-500">{ui.narrowPair}</span>
               {stats.topCompanions.map((comp) => {
                 const active = companionSlug === comp.slug;
                 return (
@@ -361,7 +453,7 @@ export default function SchoolRawDbPanel({
               >
                 <BarChart3 className="w-3 h-3" />
                 <span>
-                  {schoolShortName} vs {activeCompanion.shortName} 통계 →
+                  {schoolShortName} vs {activeCompanion.shortName} {ui.statsSuffix}
                 </span>
               </Link>
             )}
@@ -373,7 +465,7 @@ export default function SchoolRawDbPanel({
       {loading ? (
         <div className="p-4 sm:p-6 space-y-2">
           <div className="text-center text-xs font-bold text-stone-500 pb-1">
-            {schoolName} 합격·복수합격 로우 데이터를 불러오는 중입니다...
+            {ui.loadingMsg}
           </div>
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="h-11 rounded-lg bg-stone-100 animate-pulse" />
@@ -382,16 +474,14 @@ export default function SchoolRawDbPanel({
       ) : totalFiltered === 0 ? (
         <div className="p-10 text-center space-y-3">
           <div className="text-sm font-black text-stone-700">
-            {(stats?.total ?? 0) === 0
-              ? `아직 ${schoolName}의 개별 합격 기록이 없습니다. 첫 번째 기록을 남겨보세요!`
-              : "선택한 필터 조건에 맞는 기록이 없습니다."}
+            {(stats?.total ?? 0) === 0 ? ui.emptyFirst : ui.emptyFilter}
           </div>
           <Link
             href={registerHref}
             className="nb-btn inline-flex items-center gap-1.5 bg-[#A3E635] text-[#111111] px-4 py-2 text-xs font-black"
           >
             <FilePlus2 className="w-3.5 h-3.5" />
-            <span>{schoolName} 첫 합격 기록 남기기 →</span>
+            <span>{ui.firstCta}</span>
           </Link>
         </div>
       ) : (
@@ -401,7 +491,7 @@ export default function SchoolRawDbPanel({
             {visibleRows.map((row) => {
               const isExpanded = expandedId === row.id;
               const specTags = [
-                row.gpa ? `내신/GPA ${row.gpa}` : null,
+                row.gpa ? `${isKo ? "내신/GPA" : "GPA"} ${row.gpa}` : null,
                 row.testScore || null,
                 row.apIb || null,
               ].filter(Boolean) as string[];
@@ -421,7 +511,7 @@ export default function SchoolRawDbPanel({
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="font-mono text-xs font-black text-stone-800 tabular">{row.year}</span>
                       <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700">
-                        {row.admissionType && row.admissionType !== "-" ? row.admissionType : "일반"}
+                        {row.admissionType && row.admissionType !== "-" ? row.admissionType : ui.generalRound}
                       </span>
                       <span
                         className={`rounded px-1.5 py-0.5 text-[11px] font-black tabular border ${
@@ -434,7 +524,7 @@ export default function SchoolRawDbPanel({
                             : "bg-stone-50 text-stone-500 border-stone-200"
                         }`}
                       >
-                        {row.offerCount >= 2 ? `${row.offerCount}관왕` : "단독"}
+                        {row.offerCount >= 2 ? `${row.offerCount}${ui.offersSuffix}` : ui.singleOffer}
                       </span>
                     </div>
                     <Link
@@ -442,7 +532,7 @@ export default function SchoolRawDbPanel({
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-[11px] font-black text-[#111111] shrink-0"
                     >
-                      <span>상세</span>
+                      <span>{ui.detailBtn}</span>
                       <ExternalLink className="w-3 h-3" />
                     </Link>
                   </div>
@@ -466,7 +556,7 @@ export default function SchoolRawDbPanel({
 
                   {row.alsoAdmitted.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1">
-                      <span className="text-[11px] font-black text-stone-400">함께 합격</span>
+                      <span className="text-[11px] font-black text-stone-400">{ui.alsoAdmitted}</span>
                       {row.alsoAdmitted.map((other) => {
                         const isCurrentSchool = other.slug?.toLowerCase() === schoolSlug.toLowerCase();
                         return (
@@ -527,13 +617,13 @@ export default function SchoolRawDbPanel({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[#FAFAF9] border-b border-stone-200 text-[11px] font-black text-stone-500">
-                  <th className="py-2.5 px-3 w-[60px]">연도</th>
-                  <th className="py-2.5 px-2.5 w-[98px]">전형</th>
-                  <th className="py-2.5 px-2.5 w-[68px]">합격수</th>
-                  <th className="py-2.5 px-3 min-w-[200px]">최종 선택 (대학·전공)</th>
-                  <th className="py-2.5 px-3 min-w-[180px]">함께 합격한 대학</th>
-                  <th className="py-2.5 px-3 min-w-[155px]">스펙 (내신·수능·GPA)</th>
-                  <th className="py-2.5 px-3 min-w-[220px]">선택 사유 / 후기</th>
+                  <th className="py-2.5 px-3 w-[60px]">{ui.colYear}</th>
+                  <th className="py-2.5 px-2.5 w-[98px]">{ui.colRound}</th>
+                  <th className="py-2.5 px-2.5 w-[68px]">{ui.colOffers}</th>
+                  <th className="py-2.5 px-3 min-w-[200px]">{ui.colEnrolled}</th>
+                  <th className="py-2.5 px-3 min-w-[180px]">{ui.colAlso}</th>
+                  <th className="py-2.5 px-3 min-w-[155px]">{ui.colSpecs}</th>
+                  <th className="py-2.5 px-3 min-w-[220px]">{ui.colReview}</th>
                   <th className="py-2.5 px-2 w-[40px]" />
                 </tr>
               </thead>
@@ -541,10 +631,13 @@ export default function SchoolRawDbPanel({
                 {visibleRows.map((row) => {
                   const isExpanded = expandedId === row.id;
                   const specTags = [
-                    row.gpa ? `내신/GPA ${row.gpa}` : null,
+                    row.gpa ? `${isKo ? "내신/GPA" : "GPA"} ${row.gpa}` : null,
                     row.testScore || null,
                     row.apIb || null,
                   ].filter(Boolean) as string[];
+                  const regDisplay = row.registeredNameLocalized
+                    ? formatUniversityName(row.registeredNameLocalized, lang, row.registeredRegion)
+                    : row.registeredUniversity;
 
                   return (
                     <Fragment key={row.id}>
@@ -559,7 +652,7 @@ export default function SchoolRawDbPanel({
                         </td>
                         <td className="py-2.5 px-2.5 align-top">
                           <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700 whitespace-nowrap">
-                            {row.admissionType && row.admissionType !== "-" ? row.admissionType : "일반"}
+                            {row.admissionType && row.admissionType !== "-" ? row.admissionType : ui.generalRound}
                           </span>
                         </td>
                         <td className="py-2.5 px-2.5 align-top whitespace-nowrap">
@@ -574,7 +667,7 @@ export default function SchoolRawDbPanel({
                                 : "bg-stone-50 text-stone-500 border-stone-200"
                             }`}
                           >
-                            {row.offerCount >= 2 ? `${row.offerCount}관왕` : "단독"}
+                            {row.offerCount >= 2 ? `${row.offerCount}${ui.offersSuffix}` : ui.singleOffer}
                           </span>
                         </td>
                         <td className="py-2.5 px-3 align-top">
@@ -588,11 +681,7 @@ export default function SchoolRawDbPanel({
                             />
                             <div className="min-w-0">
                               <div className="font-black text-[#111111] flex items-center gap-1 flex-wrap leading-snug">
-                                <span>
-                                  {row.registeredNameLocalized
-                                    ? formatUniversityName(row.registeredNameLocalized, lang, row.registeredRegion)
-                                    : row.registeredUniversity}
-                                </span>
+                                <span>{regDisplay}</span>
                                 {row.verified && (
                                   <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                                 )}
@@ -666,7 +755,7 @@ export default function SchoolRawDbPanel({
                               href={row.detailHref}
                               onClick={(e) => e.stopPropagation()}
                               className="p-1 rounded hover:bg-stone-200 text-stone-500 hover:text-[#111111]"
-                              title="개별 상세 페이지 (로고 트로피 보드)"
+                              title={ui.detailTitle}
                             >
                               <ExternalLink className="w-3.5 h-3.5" />
                             </Link>
@@ -686,17 +775,17 @@ export default function SchoolRawDbPanel({
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex flex-wrap items-center gap-1.5">
                                   <span className="rounded bg-[#18181B] text-[#FDE047] px-2 py-0.5 text-[11px] font-black">
-                                    {row.year}학년도 · {row.admissionType}
+                                    {row.year}{ui.yearSuffix} · {row.admissionType}
                                   </span>
                                   <span className="font-black text-[#111111]">
-                                    최종 선택: {row.registeredUniversity} ({row.major})
+                                    {ui.finalChoice} {regDisplay} ({row.major})
                                   </span>
                                 </div>
                                 <Link
                                   href={row.detailHref}
                                   className="inline-flex items-center gap-1 rounded-md border border-[#18181B] bg-white hover:bg-[#FDE047] px-2.5 py-1 text-[11px] font-black"
                                 >
-                                  <span>합격 로고 트로피 상세 보기</span>
+                                  <span>{ui.viewDetailFull}</span>
                                   <ExternalLink className="w-3 h-3" />
                                 </Link>
                               </div>
@@ -704,10 +793,10 @@ export default function SchoolRawDbPanel({
                               {row.alsoAdmitted.length > 0 && (
                                 <div className="flex flex-wrap items-center gap-1.5">
                                   <span className="text-[11px] font-black text-stone-500">
-                                    전체 합격 ({row.offerCount}관왕):
+                                    {ui.allOffers} ({row.offerCount}{ui.offersSuffix}):
                                   </span>
                                   <span className="inline-flex items-center gap-1 rounded bg-[#18181B] text-white px-2 py-0.5 text-[11px] font-black">
-                                    ✓ {row.registeredUniversity}
+                                    ✓ {regDisplay}
                                   </span>
                                   {row.alsoAdmitted.map((other) => (
                                     <span
@@ -757,22 +846,22 @@ export default function SchoolRawDbPanel({
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>
                     {loadingMore
-                      ? "불러오는 중..."
+                      ? ui.loadingMore
                       : remaining <= 80
-                      ? `남은 ${remaining.toLocaleString()}건 전부 펼치기`
-                      : `80건 더 불러오기 (남은 ${remaining.toLocaleString()}건)`}
+                      ? ui.showAllRem(remaining)
+                      : ui.loadMoreRem(remaining)}
                   </span>
                 </button>
               ) : (
                 <span className="font-bold text-stone-500">
-                  {schoolName} 조건 일치 {totalFiltered.toLocaleString()}건 모두 표시 중
+                  {ui.allShown}
                 </span>
               )}
               <Link
                 href={rawPageHref}
                 className="rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-3 py-1.5 text-xs font-black"
               >
-                로우 데이터 전용 페이지에서 크게 보기 →
+                {ui.openRawPage}
               </Link>
             </div>
 
@@ -781,7 +870,7 @@ export default function SchoolRawDbPanel({
               className="inline-flex items-center gap-1 font-black text-[#111111] hover:underline"
             >
               <FilePlus2 className="w-3.5 h-3.5" />
-              <span>나도 {schoolShortName} 합격·복수합격 기록 남기기 →</span>
+              <span>{ui.contributeCta}</span>
             </Link>
           </div>
         </>
