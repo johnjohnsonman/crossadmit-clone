@@ -162,137 +162,137 @@ export async function generateMetadata({
 
   if (bothKr) {
     title = hasRealData
-      ? `${leftShortKo} vs ${rightShortKo}: 크로스어드밋 레이트 ${winPct}% ${winNameKo} (n=${totalAdmitted})`
-      : `${leftShortKo} vs ${rightShortKo} 크로스어드밋 레이트 비교 (2026–2027)`;
+      ? `${leftShortKo} vs ${rightShortKo}: 크로스어드밋 스코어 ${winPct}% ${winNameKo} (n=${totalAdmitted})`
+      : `${leftShortKo} vs ${rightShortKo} 크로스어드밋 스코어 비교 (2026–2027)`;
     description = `${
       hasRealData
-        ? `[2026–2027 크로스어드밋 레이트 n=${totalAdmitted}] ${left.name.ko} ${leftPct}% vs ${right.name.ko} ${rightPct}%. `
-        : `아직 실측 크로스어드밋 레이트 데이터가 없습니다. 첫 번째 실제 선택 기록을 남겨보세요. `
+        ? `[2026–2027 크로스어드밋 스코어 n=${totalAdmitted}] ${left.name.ko} ${leftPct}% vs ${right.name.ko} ${rightPct}%. `
+        : `아직 실측 크로스어드밋 스코어 데이터가 없습니다. 첫 번째 실제 선택 기록을 남겨보세요. `
     }${left.name.ko}와 ${right.name.ko} 크로스어드밋 스코어, 장학금·전공별 합격 스펙 및 솔직 후기를 비교하세요.`;
   } else if (sameCountry === "BR") {
     title = hasRealData
-      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate ${winPct}% ${winNameEn} (n=${totalAdmitted})`
-      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate & Comparação (2026–2027)`;
+      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score ${winPct}% ${winNameEn} (n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score & Comparação (2026–2027)`;
     description = `${
       hasRealData
-        ? `[CrossAdmit Rate 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
-        : `Ainda sem registros de CrossAdmit Rate entre ${left.name.en} e ${right.name.en}. Registre sua escolha anonimamente. `
+        ? `[CrossAdmit Score 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Ainda sem registros de CrossAdmit Score entre ${left.name.en} e ${right.name.en}. Registre sua escolha anonimamente. `
     }Veja o CrossAdmit Score e qual universidade os aprovados em ambas escolhem na prática, bolsas e avaliações reais.`;
-    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Rate`, `${leftShortEn} ou ${rightShortEn}`, `comparação ${leftShortEn} ${rightShortEn}`, "vestibular", "SISU", "FUVEST", "ENEM"];
+    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Score`, `${leftShortEn} ou ${rightShortEn}`, `comparação ${leftShortEn} ${rightShortEn}`, "vestibular", "SISU", "FUVEST", "ENEM"];
   } else if (sameCountry === "VN") {
     title = hasRealData
-      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate ${winPct}% ${winNameEn} (n=${totalAdmitted})`
-      : `So Sánh ${leftShortEn} vs ${rightShortEn} — CrossAdmit Rate (2026–2027)`;
+      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score ${winPct}% ${winNameEn} (n=${totalAdmitted})`
+      : `So Sánh ${leftShortEn} vs ${rightShortEn} — CrossAdmit Score (2026–2027)`;
     description = `${
       hasRealData
-        ? `[CrossAdmit Rate 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
-        : `Chưa có dữ liệu CrossAdmit Rate giữa ${left.name.en} và ${right.name.en}. Chia sẻ lựa chọn ẩn danh của bạn. `
+        ? `[CrossAdmit Score 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Chưa có dữ liệu CrossAdmit Score giữa ${left.name.en} và ${right.name.en}. Chia sẻ lựa chọn ẩn danh của bạn. `
     }Xem CrossAdmit Score và sinh viên trúng tuyển cả hai trường thực tế chọn trường nào, học bổng và đánh giá thật.`;
-    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Rate`, `so sánh ${leftShortEn} và ${rightShortEn}`, `nên chọn ${leftShortEn} hay ${rightShortEn}`, "tuyển sinh đại học"];
+    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Score`, `so sánh ${leftShortEn} và ${rightShortEn}`, `nên chọn ${leftShortEn} hay ${rightShortEn}`, "tuyển sinh đại học"];
   } else if (sameCountry === "JP") {
     const lJa = left.name.ja || leftShortEn;
     const rJa = right.name.ja || rightShortEn;
     const winJa = winnerIsLeft ? lJa : rJa;
     title = hasRealData
-      ? `${lJa} vs ${rJa} (${leftShortEn} vs ${rightShortEn}): CrossAdmitレート ${winPct}%が${winJa}`
-      : `${lJa} vs ${rJa} (${leftShortEn} vs ${rightShortEn}) CrossAdmitレート比較 2026–2027`;
+      ? `${lJa} vs ${rJa} (${leftShortEn} vs ${rightShortEn}): CrossAdmitスコア ${winPct}%が${winJa}`
+      : `${lJa} vs ${rJa} (${leftShortEn} vs ${rightShortEn}) CrossAdmitスコア比較 2026–2027`;
     description = `${
       hasRealData
-        ? `[2026–2027 CrossAdmitレート n=${totalAdmitted}] ${lJa} ${leftPct}% vs ${rJa} ${rightPct}%。`
-        : `${lJa}と${rJa}のCrossAdmitレートはまだありません。匿名10秒で最初の進学先を登録できます。`
+        ? `[2026–2027 CrossAdmitスコア n=${totalAdmitted}] ${lJa} ${leftPct}% vs ${rJa} ${rightPct}%。`
+        : `${lJa}と${rJa}のCrossAdmitスコアはまだありません。匿名10秒で最初の進学先を登録できます。`
     }両方合格した受験生が実際にどちらへ進学したか、CrossAdmitスコア・学部別・リアルな選択理由を比較。`;
-    extraKeywords = [`${lJa} ${rJa} CrossAdmitレート`, `${lJa} ${rJa} どっち`, "大学比較", "併願"];
+    extraKeywords = [`${lJa} ${rJa} CrossAdmitスコア`, `${lJa} ${rJa} どっち`, "大学比較", "併願"];
   } else if (bothEs) {
     title = hasRealData
-      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate ${winPct}% ${winNameEn} (n=${totalAdmitted})`
-      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate y Comparativa (2026–2027)`;
+      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score ${winPct}% ${winNameEn} (n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score y Comparativa (2026–2027)`;
     description = `${
       hasRealData
-        ? `[CrossAdmit Rate 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
-        : `Aún no hay registros de CrossAdmit Rate entre ${left.name.en} y ${right.name.en}. Registra tu decisión anónimamente. `
+        ? `[CrossAdmit Score 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Aún no hay registros de CrossAdmit Score entre ${left.name.en} y ${right.name.en}. Registra tu decisión anónimamente. `
     }Descubre el CrossAdmit Score y qué universidad eligen realmente los admitidos en ambas, becas y reseñas reales.`;
-    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Rate`, `${leftShortEn} o ${rightShortEn}`, `comparar ${leftShortEn} y ${rightShortEn}`, "admisión universitaria"];
+    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Score`, `${leftShortEn} o ${rightShortEn}`, `comparar ${leftShortEn} y ${rightShortEn}`, "admisión universitaria"];
   } else if (bothZh) {
     const lZh = left.name.zh || leftShortEn;
     const rZh = right.name.zh || rightShortEn;
     const winZh = winnerIsLeft ? lZh : rZh;
     title = hasRealData
-      ? `${lZh} vs ${rZh}：CrossAdmit 胜率 ${winPct}% 選擇${winZh}（n=${totalAdmitted}）`
-      : `${lZh} vs ${rZh} CrossAdmit 胜率對比（2026–2027）`;
+      ? `${lZh} vs ${rZh}：CrossAdmit 评分 ${winPct}% 選擇${winZh}（n=${totalAdmitted}）`
+      : `${lZh} vs ${rZh} CrossAdmit 评分對比（2026–2027）`;
     description = `${
       hasRealData
-        ? `[2026–2027 CrossAdmit 胜率 n=${totalAdmitted}] ${lZh} ${leftPct}% vs ${rZh} ${rightPct}%。`
-        : `目前尚無 ${lZh} 與 ${rZh} 的 CrossAdmit 胜率數據，歡迎10秒匿名提交你的真實選擇。`
+        ? `[2026–2027 CrossAdmit 评分 n=${totalAdmitted}] ${lZh} ${leftPct}% vs ${rZh} ${rightPct}%。`
+        : `目前尚無 ${lZh} 與 ${rZh} 的 CrossAdmit 评分數據，歡迎10秒匿名提交你的真實選擇。`
     }查看兩所名校 CrossAdmit 评分、專業偏好、獎學金與真實學生評價。`;
     extraKeywords = [`${lZh} ${rZh} CrossAdmit 评分`, `${lZh}和${rZh}怎麼選`, `${lZh} vs ${rZh} 錄取`, "大學比較"];
   } else if (sameCountry === "ID") {
     title = hasRealData
-      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate ${winPct}% ${winNameEn} (n=${totalAdmitted})`
-      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate & Perbandingan (2026–2027)`;
+      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score ${winPct}% ${winNameEn} (n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score & Perbandingan (2026–2027)`;
     description = `${
       hasRealData
-        ? `[CrossAdmit Rate 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
-        : `Belum ada data CrossAdmit Rate untuk ${left.name.en} vs ${right.name.en}. Bagikan pilihanmu secara anonim. `
+        ? `[CrossAdmit Score 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Belum ada data CrossAdmit Score untuk ${left.name.en} vs ${right.name.en}. Bagikan pilihanmu secara anonim. `
     }Lihat CrossAdmit Score dan universitas mana yang benar-benar dipilih mahasiswa yang diterima di keduanya.`;
-    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Rate`, `perbandingan ${leftShortEn} dan ${rightShortEn}`, "SNBP", "SNBT", "pilih kampus"];
+    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Score`, `perbandingan ${leftShortEn} dan ${rightShortEn}`, "SNBP", "SNBT", "pilih kampus"];
   } else if (sameCountry === "TR") {
     title = hasRealData
-      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate %${winPct} ${winNameEn} (n=${totalAdmitted})`
-      : `${leftShortEn} vs ${rightShortEn} CrossAdmit Rate Karşılaştırma (2026–2027)`;
+      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score %${winPct} ${winNameEn} (n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn} CrossAdmit Score Karşılaştırma (2026–2027)`;
     description = `${
       hasRealData
-        ? `[CrossAdmit Rate 2026–2027 · n=${totalAdmitted}] ${left.name.en} %${leftPct} vs ${right.name.en} %${rightPct}. `
-        : `${left.name.en} vs ${right.name.en} için henüz CrossAdmit Rate kaydı yok. Kararını anonim olarak ekle. `
+        ? `[CrossAdmit Score 2026–2027 · n=${totalAdmitted}] ${left.name.en} %${leftPct} vs ${right.name.en} %${rightPct}. `
+        : `${left.name.en} vs ${right.name.en} için henüz CrossAdmit Score kaydı yok. Kararını anonim olarak ekle. `
     }Her iki üniversiteyi kazanan öğrencilerin CrossAdmit Score ve gerçek tercih oranlarını karşılaştır.`;
-    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Rate`, `${leftShortEn} mü ${rightShortEn} mü`, "YKS tercih", "üniversite karşılaştırma"];
+    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Score`, `${leftShortEn} mü ${rightShortEn} mü`, "YKS tercih", "üniversite karşılaştırma"];
   } else if (["FR", "BE"].includes(lCc) && ["FR", "BE"].includes(rCc)) {
     title = hasRealData
-      ? `${leftShortEn} vs ${rightShortEn} : CrossAdmit Rate ${winPct}% ${winNameEn} (n=${totalAdmitted})`
-      : `${leftShortEn} vs ${rightShortEn} : CrossAdmit Rate & Comparatif (2026–2027)`;
+      ? `${leftShortEn} vs ${rightShortEn} : CrossAdmit Score ${winPct}% ${winNameEn} (n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn} : CrossAdmit Score & Comparatif (2026–2027)`;
     description = `${
       hasRealData
-        ? `[CrossAdmit Rate 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
-        : `Aucun dossier CrossAdmit Rate encore enregistré pour ${left.name.en} vs ${right.name.en}. Partagez votre choix anonymement. `
+        ? `[CrossAdmit Score 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Aucun dossier CrossAdmit Score encore enregistré pour ${left.name.en} vs ${right.name.en}. Partagez votre choix anonymement. `
     }Découvrez le CrossAdmit Score et quelle université choisissent les étudiants admis aux deux.`;
-    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Rate`, `${leftShortEn} ou ${rightShortEn}`, "Parcoursup", "classement universités"];
+    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Score`, `${leftShortEn} ou ${rightShortEn}`, "Parcoursup", "classement universités"];
   } else if (["DE", "AT"].includes(lCc) && ["DE", "AT"].includes(rCc)) {
     title = hasRealData
-      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate ${winPct}% ${winNameEn} (n=${totalAdmitted})`
-      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate & Uni-Vergleich (2026–2027)`;
+      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score ${winPct}% ${winNameEn} (n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score & Uni-Vergleich (2026–2027)`;
     description = `${
       hasRealData
-        ? `[CrossAdmit Rate 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
-        : `Noch keine CrossAdmit Rate Daten für ${left.name.en} vs ${right.name.en}. Trage deine Wahl anonym ein. `
+        ? `[CrossAdmit Score 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `Noch keine CrossAdmit Score Daten für ${left.name.en} vs ${right.name.en}. Trage deine Wahl anonym ein. `
     }Vergleiche CrossAdmit Score, echte Entscheidungen von Doppelzugelassenen, Fachrichtungen & Erfahrungsberichte.`;
-    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Rate`, `${leftShortEn} oder ${rightShortEn}`, "Uni Vergleich", "Studienwahl"];
+    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Score`, `${leftShortEn} oder ${rightShortEn}`, "Uni Vergleich", "Studienwahl"];
   } else if (sameCountry === "TH") {
     title = hasRealData
-      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate ${winPct}% ${winNameEn} (n=${totalAdmitted})`
-      : `เปรียบเทียบ ${leftShortEn} vs ${rightShortEn} — CrossAdmit Rate (2026–2027)`;
+      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score ${winPct}% ${winNameEn} (n=${totalAdmitted})`
+      : `เปรียบเทียบ ${leftShortEn} vs ${rightShortEn} — CrossAdmit Score (2026–2027)`;
     description = `${
       hasRealData
-        ? `[CrossAdmit Rate 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
-        : `ยังไม่มีข้อมูล CrossAdmit Rate สำหรับ ${left.name.en} vs ${right.name.en} แชร์การเลือกแบบไม่ระบุตัวตนได้ใน 10 วินาที `
+        ? `[CrossAdmit Score 2026–2027 · n=${totalAdmitted}] ${left.name.en} ${leftPct}% vs ${right.name.en} ${rightPct}%. `
+        : `ยังไม่มีข้อมูล CrossAdmit Score สำหรับ ${left.name.en} vs ${right.name.en} แชร์การเลือกแบบไม่ระบุตัวตนได้ใน 10 วินาที `
     }ดู CrossAdmit Score และสถิติจริงว่าผู้สอบติดทั้งสองมหาวิทยาลัยเลือกเรียนที่ไหน พร้อมรีวิวคณะและทุน`;
-    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Rate`, `${leftShortEn} กับ ${rightShortEn}`, "TCAS", "เปรียบเทียบมหาวิทยาลัย"];
+    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Score`, `${leftShortEn} กับ ${rightShortEn}`, "TCAS", "เปรียบเทียบมหาวิทยาลัย"];
   } else if (sameCountry === "IN") {
     title = hasRealData
-      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate ${winPct}% ${winNameEn} (n=${totalAdmitted})`
-      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate & Comparison (2026–2027)`;
+      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score ${winPct}% ${winNameEn} (n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score & Comparison (2026–2027)`;
     description = `${
       hasRealData
-        ? `[2026–2027 CrossAdmit Rate · n=${totalAdmitted}] ${leftShortEn} ${leftPct}% vs ${rightShortEn} ${rightPct}%. `
-        : `No verified CrossAdmit Rate records yet for ${left.name.en} vs ${right.name.en}. Submit anonymously in 10 seconds. `
+        ? `[2026–2027 CrossAdmit Score · n=${totalAdmitted}] ${leftShortEn} ${leftPct}% vs ${rightShortEn} ${rightPct}%. `
+        : `No verified CrossAdmit Score records yet for ${left.name.en} vs ${right.name.en}. Submit anonymously in 10 seconds. `
     }Compare CrossAdmit Score, real enrollment choices between ${left.name.en} and ${right.name.en}, JEE/NEET cutoffs, fees & student reviews.`;
-    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Rate`, `${leftShortEn} vs ${rightShortEn} placement`, "JoSAA", "IIT comparison"];
+    extraKeywords = [`${leftShortEn} vs ${rightShortEn} CrossAdmit Score`, `${leftShortEn} vs ${rightShortEn} placement`, "JoSAA", "IIT comparison"];
   } else {
     title = hasRealData
-      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate ${winPct}% ${winNameEn} (n=${totalAdmitted})`
-      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Rate & Score (2026–2027)`;
+      ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score ${winPct}% ${winNameEn} (n=${totalAdmitted})`
+      : `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score & Score (2026–2027)`;
     description = `${
       hasRealData
-        ? `[2026–2027 CrossAdmit Rate · n=${totalAdmitted}] ${leftShortEn} ${leftPct}% vs ${rightShortEn} ${rightPct}%. `
-        : `No verified CrossAdmit Rate records yet for ${left.name.en} vs ${right.name.en}. Submit your real decision anonymously in 10 seconds. `
+        ? `[2026–2027 CrossAdmit Score · n=${totalAdmitted}] ${leftShortEn} ${leftPct}% vs ${rightShortEn} ${rightPct}%. `
+        : `No verified CrossAdmit Score records yet for ${left.name.en} vs ${right.name.en}. Submit your real decision anonymously in 10 seconds. `
     }Compare CrossAdmit Score & see where students admitted to both ${left.name.en} and ${right.name.en} actually enroll — major splits, scholarships & reviews.`;
   }
 

@@ -62,9 +62,9 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     slug: "uc-schools",
     localePrimary: "en",
     badge: "US · UC SYSTEM",
-    titleEn: "UC Schools Ranked by CrossAdmit Rate (2026–2027)",
+    titleEn: "UC Schools Ranked by CrossAdmit Score (2026–2027)",
     titleKo: "미국 UC 계열 대학 동시합격 선호도 랭킹 (2026–2027)",
-    seoTitle: "UC Schools Ranked by CrossAdmit Rate (2026–2027): UCLA vs Berkeley",
+    seoTitle: "UC Schools Ranked by CrossAdmit Score (2026–2027): UCLA vs Berkeley",
     seoDescription:
       "Compare UC Berkeley, UCLA, UCSD, UCSB, UCI, UC Davis, UCSC, and UCR by real Cross-Admit preference and head-to-head enrollment stats (2026–2027).",
     introEn:
@@ -109,7 +109,7 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     slug: "us-computer-science",
     localePrimary: "en",
     badge: "US · COMPUTER SCIENCE",
-    titleEn: "Best US Computer Science Schools by CrossAdmit Rate (2026–2027)",
+    titleEn: "Best US Computer Science Schools by CrossAdmit Score (2026–2027)",
     titleKo: "미국 컴퓨터공학(CS) 최상위 대학 동시합격 랭킹 (2026–2027)",
     seoTitle: "Best US CS Schools Cross-Admit Rankings (2026–2027): MIT vs Stanford vs CMU",
     seoDescription:
@@ -154,7 +154,7 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     slug: "us-public",
     localePrimary: "en",
     badge: "US · PUBLIC IVIES",
-    titleEn: "Best US Public Universities by CrossAdmit Rate (2026–2027)",
+    titleEn: "Best US Public Universities by CrossAdmit Score (2026–2027)",
     titleKo: "미국 퍼블릭 아이비·주립대 동시합격 선호도 랭킹 (2026–2027)",
     seoTitle: "Best US Public Universities Cross-Admit Rankings (2026–2027): Public Ivies",
     seoDescription:
@@ -441,7 +441,7 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     slug: "canada",
     localePrimary: "en",
     badge: "CA · TOP CANADIAN",
-    titleEn: "Top Canadian Universities by CrossAdmit Rate (2026–2027)",
+    titleEn: "Top Canadian Universities by CrossAdmit Score (2026–2027)",
     titleKo: "캐나다 주요 대학(토론토·워털루·UBC·맥길) 동시합격 선호도 랭킹 (2026–2027)",
     seoTitle: "Top Canadian Universities Cross-Admit Rankings (2026–2027): UofT, Waterloo, UBC, McGill",
     seoDescription:
@@ -579,7 +579,7 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     slug: "us-engineering",
     localePrimary: "en",
     badge: "US · ENGINEERING",
-    titleEn: "Best US Engineering Schools by CrossAdmit Rate (2026–2027)",
+    titleEn: "Best US Engineering Schools by CrossAdmit Score (2026–2027)",
     titleKo: "미국 공과대학(Engineering) 최상위 동시합격 선호도 랭킹 (2026–2027)",
     seoTitle: "Best US Engineering Schools Cross-Admit Rankings (2026–2027): MIT, Stanford, Berkeley, GT",
     seoDescription:

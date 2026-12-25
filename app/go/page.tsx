@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "2027 입시 — 로그인 없이 10초, 내 최종 등록 대학 기록하기",
     description:
-      "합격한 대학과 최종 등록 대학을 익명으로 등록하면 실시간 크로스어드밋 레이트와 스코어가 바로 공개됩니다.",
+      "합격한 대학과 최종 등록 대학을 익명으로 등록하면 실시간 크로스어드밋 스코어가 바로 공개됩니다.",
     url: "https://www.crossadmit.com/go",
     type: "website",
   },

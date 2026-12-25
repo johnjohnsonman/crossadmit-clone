@@ -99,10 +99,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (isKr) {
     title = `${uni.name.ko} 크로스어드밋 스코어(${uni.yieldRate}%) · 2027 정시·수시 입결 · 합격 스펙 · 입학처`;
-    description = `[2026–2027 최신] ${uni.name.ko}(${uni.name.en}) 크로스어드밋 스코어(${uni.yieldRate}%) · 합격자 스펙 · 정시/수시 입결 · 입학처 합격자 발표 일정 및 라이벌 대학 크로스어드밋 레이트 비교를 한눈에 확인하세요.`;
+    description = `[2026–2027 최신] ${uni.name.ko}(${uni.name.en}) 크로스어드밋 스코어(${uni.yieldRate}%) · 합격자 스펙 · 정시/수시 입결 · 입학처 합격자 발표 일정 및 라이벌 대학 크로스어드밋 스코어 비교를 한눈에 확인하세요.`;
     extraKeywords = [
       `${uni.name.ko} 크로스어드밋 스코어`,
-      `${uni.name.ko} 크로스어드밋 레이트`,
+      `${uni.name.ko} 크로스어드밋 스코어`,
       `${uni.name.ko} 입학처`,
       `${uni.name.ko} 합격자 발표`,
       `${uni.name.ko} 입결`,
@@ -112,48 +112,48 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ];
   } else if (cc === "JP") {
     title = `${nameJa} CrossAdmitスコア(${uni.yieldRate}%)・併願比較・合格実績・入試データ (2026–2027)`;
-    description = `[2026–2027 実測] ${nameJa}（${uni.name.en}）のCrossAdmitスコア(${uni.yieldRate}%)、主要ライバル大学とのCrossAdmitレートVS比較、合格・不合格実測データとレビューを確認できます。`;
+    description = `[2026–2027 実測] ${nameJa}（${uni.name.en}）のCrossAdmitスコア(${uni.yieldRate}%)、主要ライバル大学とのCrossAdmitスコアVS比較、合格・不合格実測データとレビューを確認できます。`;
     extraKeywords = [`${nameJa} CrossAdmitスコア`, `${nameJa} 併願`, `${nameJa} 偏差値 比較`];
   } else if (cc === "BR") {
     title = `${shortEn} — CrossAdmit Score (${uni.yieldRate}%), Notas & Comparações (2026–2027)`;
-    description = `[Dados Reais 2026–2027] Veja o CrossAdmit Score da ${uni.name.en} (${uni.yieldRate}%), CrossAdmit Rate contra universidades rivais, notas ENEM/SISU/FUVEST e avaliações reais.`;
+    description = `[Dados Reais 2026–2027] Veja o CrossAdmit Score da ${uni.name.en} (${uni.yieldRate}%), CrossAdmit Score contra universidades rivais, notas ENEM/SISU/FUVEST e avaliações reais.`;
     extraKeywords = [`${shortEn} CrossAdmit Score`, `${shortEn} vestibular`, `${shortEn} SISU`, `${shortEn} nota de corte`, `comparar ${shortEn}`];
   } else if (cc === "VN") {
     title = `${shortEn} — CrossAdmit Score (${uni.yieldRate}%), Điểm Chuẩn & So Sánh (2026–2027)`;
-    description = `[Dữ Liệu Thực Tế 2026–2027] Xem CrossAdmit Score của ${uni.name.en} (${uni.yieldRate}%), CrossAdmit Rate so sánh đối đầu, hồ sơ điểm số và đánh giá thật trên CrossAdmit.`;
+    description = `[Dữ Liệu Thực Tế 2026–2027] Xem CrossAdmit Score của ${uni.name.en} (${uni.yieldRate}%), CrossAdmit Score so sánh đối đầu, hồ sơ điểm số và đánh giá thật trên CrossAdmit.`;
     extraKeywords = [`${shortEn} CrossAdmit Score`, `${shortEn} tuyển sinh`, `so sánh ${shortEn}`, `điểm chuẩn ${shortEn}`];
   } else if (["MX", "CL", "AR", "CO", "ES", "PE", "UY", "EC"].includes(cc)) {
     title = `${shortEn} — CrossAdmit Score (${uni.yieldRate}%), Admisiones y Comparativas (2026–2027)`;
-    description = `[Datos Reales 2026–2027] Consulta el CrossAdmit Score de ${uni.name.en} (${uni.yieldRate}%), CrossAdmit Rate frente a universidades rivales, notas y reseñas.`;
+    description = `[Datos Reales 2026–2027] Consulta el CrossAdmit Score de ${uni.name.en} (${uni.yieldRate}%), CrossAdmit Score frente a universidades rivales, notas y reseñas.`;
     extraKeywords = [`${shortEn} CrossAdmit Score`, `admisión ${shortEn}`, `comparar ${shortEn}`, `becas ${shortEn}`];
   } else if (["CN", "TW", "HK", "MO"].includes(cc)) {
     title = `${nameZh} CrossAdmit 评分(${uni.yieldRate}%) · 錄取背景 · 名校對比 (2026–2027)`;
-    description = `[2026–2027 真實數據] 查看 ${nameZh}（${uni.name.en}）CrossAdmit 评分(${uni.yieldRate}%)、主要競爭院校 CrossAdmit 胜率 VS 對比、真實錄取與拒絕背景及學生評價。`;
+    description = `[2026–2027 真實數據] 查看 ${nameZh}（${uni.name.en}）CrossAdmit 评分(${uni.yieldRate}%)、主要競爭院校 CrossAdmit 评分 VS 對比、真實錄取與拒絕背景及學生評價。`;
     extraKeywords = [`${nameZh} CrossAdmit 评分`, `${nameZh} 錄取`, `${nameZh} 排名對比`];
   } else if (cc === "ID") {
     title = `${shortEn} — CrossAdmit Score (${uni.yieldRate}%), Nilai & Perbandingan (2026–2027)`;
-    description = `[Data Nyata 2026–2027] Lihat CrossAdmit Score ${uni.name.en} (${uni.yieldRate}%), CrossAdmit Rate perbandingan kampus rival, jalur SNBP/SNBT & ulasan jujur.`;
+    description = `[Data Nyata 2026–2027] Lihat CrossAdmit Score ${uni.name.en} (${uni.yieldRate}%), CrossAdmit Score perbandingan kampus rival, jalur SNBP/SNBT & ulasan jujur.`;
     extraKeywords = [`${shortEn} CrossAdmit Score`, `${shortEn} SNBP`, `${shortEn} SNBT`, `perbandingan ${shortEn}`];
   } else if (["FR", "BE"].includes(cc)) {
     title = `${shortEn} — CrossAdmit Score (${uni.yieldRate}%), Admissions & Comparatifs (2026–2027)`;
-    description = `[Données Réelles 2026–2027] Découvrez le CrossAdmit Score de ${uni.name.en} (${uni.yieldRate}%), CrossAdmit Rate face aux écoles rivales, profils admis et avis étudiants.`;
+    description = `[Données Réelles 2026–2027] Découvrez le CrossAdmit Score de ${uni.name.en} (${uni.yieldRate}%), CrossAdmit Score face aux écoles rivales, profils admis et avis étudiants.`;
     extraKeywords = [`${shortEn} CrossAdmit Score`, `${shortEn} Parcoursup`, `classement ${shortEn}`];
   } else if (["DE", "AT"].includes(cc)) {
     title = `${shortEn} — CrossAdmit Score (${uni.yieldRate}%), Zulassungen & Uni-Vergleich (2026–2027)`;
-    description = `[Echte Daten 2026–2027] Vergleiche den CrossAdmit Score der ${uni.name.en} (${uni.yieldRate}%), direkte CrossAdmit Rate Uni-Duelle, Notenprofile und echte Erfahrungsberichte.`;
+    description = `[Echte Daten 2026–2027] Vergleiche den CrossAdmit Score der ${uni.name.en} (${uni.yieldRate}%), direkte CrossAdmit Score Uni-Duelle, Notenprofile und echte Erfahrungsberichte.`;
     extraKeywords = [`${shortEn} CrossAdmit Score`, `${shortEn} Vergleich`, `${shortEn} Zulassung`];
   } else if (cc === "TH") {
     title = `${shortEn} — CrossAdmit Score (${uni.yieldRate}%), คะแนนและเปรียบเทียบ (2026–2027)`;
-    description = `[ข้อมูลจริง 2026–2027] ดู CrossAdmit Score ของ ${uni.name.en} (${uni.yieldRate}%) เปรียบเทียบ CrossAdmit Rate กับมหาลัยคู่แข่ง คะแนน TCAS และรีวิวจริง`;
+    description = `[ข้อมูลจริง 2026–2027] ดู CrossAdmit Score ของ ${uni.name.en} (${uni.yieldRate}%) เปรียบเทียบ CrossAdmit Score กับมหาลัยคู่แข่ง คะแนน TCAS และรีวิวจริง`;
     extraKeywords = [`${shortEn} CrossAdmit Score`, `${shortEn} TCAS`, `เปรียบเทียบ ${shortEn}`];
   } else if (cc === "TR") {
     title = `${shortEn} — CrossAdmit Score (%${uni.yieldRate}), YKS Verileri ve Karşılaştırma (2026–2027)`;
-    description = `[2026–2027 Gerçek Veri] ${uni.name.en} CrossAdmit Score (%${uni.yieldRate}), rakip üniversite CrossAdmit Rate karşılaştırmaları ve öğrenci yorumları.`;
+    description = `[2026–2027 Gerçek Veri] ${uni.name.en} CrossAdmit Score (%${uni.yieldRate}), rakip üniversite CrossAdmit Score karşılaştırmaları ve öğrenci yorumları.`;
     extraKeywords = [`${shortEn} CrossAdmit Score`, `${shortEn} YKS`, `${shortEn} karşılaştırma`];
   } else {
     title = `${shortEn} CrossAdmit Score (${uni.yieldRate}%), Admissions Stats & Rivals (2026–2027)`;
-    description = `[2026–2027 Real Data] ${uni.name.en} (${uni.city}, ${uni.country}) CrossAdmit Score (${uni.yieldRate}%), head-to-head CrossAdmit Rate vs peer schools, real admitted/waitlisted/rejected profiles & reviews.`;
-    extraKeywords = [`${shortEn} CrossAdmit Score`, `${shortEn} CrossAdmit Rate`, `${shortEn} vs peer schools`];
+    description = `[2026–2027 Real Data] ${uni.name.en} (${uni.city}, ${uni.country}) CrossAdmit Score (${uni.yieldRate}%), head-to-head CrossAdmit Score vs peer schools, real admitted/waitlisted/rejected profiles & reviews.`;
+    extraKeywords = [`${shortEn} CrossAdmit Score`, `${shortEn} CrossAdmit Score`, `${shortEn} vs peer schools`];
   }
 
   const ogImages = uni.coverPhotoUrl
