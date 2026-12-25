@@ -431,6 +431,8 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
       <StructuredData data={structuredData} />
       <AdmissionDetailView
         recordId={record.id}
+        isUserSubmitted={record.id.startsWith("user-ca-") || record.id.startsWith("user-adm-")}
+        hasPassword={Boolean(record.hasPassword || linkedCross?.hasPassword)}
         primaryUniSlug={primaryUni?.slug}
         primaryUniNameKo={primaryUni?.name.ko}
         primaryUniNameEn={primaryUni?.name.en}

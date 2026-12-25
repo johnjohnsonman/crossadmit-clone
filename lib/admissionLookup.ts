@@ -38,6 +38,8 @@ function buildIdCandidates(id: string): string[] {
   if (id.startsWith("pub-") && !id.startsWith("pub-adm-")) out.add(`pub-adm-${id.slice(4)}`);
   if (id.startsWith("legacy-ca-")) out.add(`legacy-adm-${id.slice(10)}`);
   if (id.startsWith("legacy-adm-")) out.add(`legacy-ca-${id.slice(11)}`);
+  if (id.startsWith("user-ca-")) out.add(`user-adm-${id.slice(8)}`);
+  if (id.startsWith("user-adm-")) out.add(`user-ca-${id.slice(9)}`);
   return Array.from(out);
 }
 
@@ -99,7 +101,8 @@ export function convertCrossAdmitToAdmission(
     year: sub.year || 2026,
     admissionType: sub.admissionType || "복수합격",
     status: "등록",
-    username: sub.verified ? "인증 합격자" : "익명",
+    username: sub.username || (sub.verified ? "인증 합격자" : "익명"),
+    hasPassword: sub.hasPassword,
     gpa: sub.specs?.gpa ? { unweighted: sub.specs.gpa, ap: apList } : apList ? { ap: apList } : undefined,
     testScores: testScoreStr ? { type: testType, score: testScoreStr } : undefined,
     specialSkills: specialSkills.length > 0 ? specialSkills : undefined,

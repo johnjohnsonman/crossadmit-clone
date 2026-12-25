@@ -6,8 +6,10 @@ import type {
 } from "./types";
 import {
   saveCrossAdmitToBlob,
+  deleteCrossAdmitFromBlob,
   fetchCrossAdmitsFromBlob,
   saveAdmissionToBlob,
+  deleteAdmissionFromBlob,
   fetchAdmissionsFromBlob,
 } from "./blobStore";
 
@@ -264,6 +266,48 @@ export async function upsertAdmissionToSupabase(
     console.error("[Supabase] upsert admission exception:", msg);
     return blobRes.ok ? { ok: true } : { ok: false, error: msg };
   }
+}
+
+export async function deleteUserSubmissionFromStore(rawId: string): Promise<{ ok: boolean }> {
+  const suffix = rawId.replace(/^user-(?:ca|adm)-/, "");
+  const caId = rawId.startsWith("user-ca-") ? rawId : `user-ca-${suffix}`;
+  const admId = rawId.startsWith("user-adm-") ? rawId : `user-adm-${suffix}`;
+
+  for (let i = memLiveCrossAdmits.length - 1; i >= 0; i--) {
+    if (memLiveCrossAdmits[i].id === caId || memLiveCrossAdmits[i].id === rawId) {
+      memLiveCrossAdmits.splice(i, 1);
+    }
+  }
+  for (let i = memLiveAdmissions.length - 1; i >= 0; i--) {
+    if (memLiveAdmissions[i].id === admId || memLiveAdmissions[i].id === rawId) {
+      memLiveAdmissions.splice(i, 1);
+    }
+  }
+
+  await Promise.all([
+    deleteCrossAdmitFromBlob(caId),
+    deleteAdmissionFromBlob(admId),
+    rawId !== caId && rawId !== admId ? deleteCrossAdmitFromBlob(rawId) : Promise.resolve(),
+  ]);
+
+  const sb = getSupabaseAdmin();
+  if (sb) {
+    await Promise.all([
+      withFastTimeout(
+        sb.from("crossadmit_submissions").delete().eq("id", caId) as unknown as PromiseLike<unknown>,
+        null,
+        SUPABASE_WRITE_TIMEOUT_MS
+      ).catch(() => null),
+      withFastTimeout(
+        sb.from("admissions_records").delete().eq("id", admId) as unknown as PromiseLike<unknown>,
+        null,
+        SUPABASE_WRITE_TIMEOUT_MS
+      ).catch(() => null),
+    ]);
+  }
+
+  invalidateSupabaseCaches();
+  return { ok: true };
 }
 
 export async function insertUniversityPostToSupabase(params: {

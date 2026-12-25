@@ -208,6 +208,10 @@ export interface CrossAdmitSubmission {
   subreddit?: string;
   verified?: boolean;
   year?: number;
+  username?: string;
+  authorTokenHash?: string;
+  passwordHash?: string;
+  hasPassword?: boolean;
   source?: "direct" | "public-archive" | "seed";
   sourceHash?: string;
   createdAt: string;
@@ -291,6 +295,9 @@ export interface AdmissionRecord {
   specialSkills?: string[];
   scholarships?: string[];
   review?: string;
+  authorTokenHash?: string;
+  passwordHash?: string;
+  hasPassword?: boolean;
   likes?: number;
   comments?: Comment[];
 }

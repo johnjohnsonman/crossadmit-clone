@@ -221,6 +221,10 @@ export default function QuickGoRegisterClient() {
   const [scholarshipText, setScholarshipText] = useState("");
   const [ecText, setEcText] = useState("");
 
+  // Optional anonymous nickname/ID + delete password (blank = still deletable from this browser via authorToken!)
+  const [nicknameText, setNicknameText] = useState("");
+  const [deletePassword, setDeletePassword] = useState("");
+
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -420,6 +424,20 @@ export default function QuickGoRegisterClient() {
           quote: reasonText.trim(),
           verified: false,
           year: admissionYear,
+          ...(nicknameText.trim() ? { username: nicknameText.trim() } : {}),
+          ...(deletePassword.trim().length >= 4 ? { deletePassword: deletePassword.trim() } : {}),
+          authorToken: (() => {
+            try {
+              let tok = window.localStorage.getItem("ca_author_token_v1") || "";
+              if (!tok) {
+                tok = `tok_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+                window.localStorage.setItem("ca_author_token_v1", tok);
+              }
+              return tok;
+            } catch {
+              return "";
+            }
+          })(),
           ...(joinedRounds ? { admissionType: joinedRounds } : {}),
           ...(specsPayload ? { specs: specsPayload } : {}),
         }),
@@ -431,6 +449,16 @@ export default function QuickGoRegisterClient() {
             (isKo ? "저장에 실패했습니다. 다시 시도해 주세요." : "Could not save. Please try again.")
         );
         return;
+      }
+
+      // Save ownership in this browser so the user can 1-click delete their own record anytime
+      try {
+        const prevMine = JSON.parse(window.localStorage.getItem("ca_my_records_v1") || "{}");
+        prevMine[json.id] = true;
+        if (json.admissionId) prevMine[json.admissionId] = true;
+        window.localStorage.setItem("ca_my_records_v1", JSON.stringify(prevMine));
+      } catch {
+        // ignore storage errors
       }
 
       const otherEntry = validEntries.find((ev) => ev.slug !== enrolledUni.slug) || null;
@@ -644,6 +672,13 @@ export default function QuickGoRegisterClient() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
             )}
+            <Link
+              href={`/admissions/${encodeURIComponent(submittedId)}`}
+              className="nb-btn flex-1 bg-[#FEF9C3] text-[#111111] py-3.5 px-4 text-sm font-black flex items-center justify-center gap-1.5 hover:bg-[#FDE047]"
+            >
+              <span>{isKo ? "내 기록 보기 / 삭제 관리" : "View / Manage Record"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
             <Link
               href="/raw"
               className="nb-btn flex-1 bg-white text-[#111111] py-3.5 px-4 text-sm font-black flex items-center justify-center gap-1.5 hover:bg-stone-50"
@@ -1091,6 +1126,37 @@ export default function QuickGoRegisterClient() {
                 </div>
               </div>
             )}
+          </div>
+
+          {/* 5. Optional Anonymous ID & Delete Password (Zero Friction!) */}
+          <div className="border-t-2 border-stone-200 pt-5 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              <span className="text-sm font-black text-[#111111]">
+                {isKo ? "익명 닉네임 · 삭제 비밀번호 (선택)" : "Anonymous ID & Delete PIN (optional)"}
+              </span>
+              <span className="text-[11px] font-semibold text-stone-500">
+                {isKo
+                  ? "비워둬도 현재 브라우저에서 바로 삭제 가능 · 비번 설정 시 타 기기에서도 삭제 가능"
+                  : "Leave blank to delete from this browser anytime; set a 4+ char PIN to delete from any device"}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input
+                type="text"
+                value={nicknameText}
+                onChange={(e) => setNicknameText(e.target.value.slice(0, 24))}
+                placeholder={isKo ? "익명 닉네임 (예: 27학번, 비우면 익명)" : "Anonymous handle (optional)"}
+                className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3.5 py-2.5 text-sm font-bold placeholder:text-stone-400 focus:outline-none"
+              />
+              <input
+                type="password"
+                autoComplete="new-password"
+                value={deletePassword}
+                onChange={(e) => setDeletePassword(e.target.value.slice(0, 32))}
+                placeholder={isKo ? "삭제 비밀번호 4자+ (선택)" : "Delete password 4+ chars (optional)"}
+                className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3.5 py-2.5 text-sm font-bold placeholder:text-stone-400 focus:outline-none"
+              />
+            </div>
           </div>
 
           {/* Big Primary Submit */}

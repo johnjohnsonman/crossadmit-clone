@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { NextResponse } from "next/server";
 import {
   buildAllComparisons,
@@ -9,12 +10,25 @@ import {
 } from "@/lib/dataStore";
 import {
   fetchLiveCrossAdmitsFromSupabase,
+  fetchLiveAdmissionsFromSupabase,
   upsertCrossAdmitToSupabase,
   upsertAdmissionToSupabase,
+  deleteUserSubmissionFromStore,
 } from "@/lib/supabase";
 import type { CrossAdmitSubmission, CrossAdmitSpecs, AdmissionRecord } from "@/lib/types";
 import { sanitizeUserText, sanitizeStringArray, sanitizeRecordMap } from "@/lib/security";
 import { attachG2gCookie } from "@/lib/premiumServer";
+
+function sha256Hex(raw: string): string {
+  return crypto.createHash("sha256").update(`ca_rec_v1:${raw}`).digest("hex");
+}
+
+function stripSecrets<T extends { authorTokenHash?: string; passwordHash?: string }>(obj: T): T {
+  const clone = { ...obj };
+  delete clone.authorTokenHash;
+  delete clone.passwordHash;
+  return clone;
+}
 
 export async function GET(request: Request) {
   try {
@@ -36,7 +50,7 @@ export async function GET(request: Request) {
       if (!found) {
         return NextResponse.json({ success: false, error: "Record not found" }, { status: 404 });
       }
-      return NextResponse.json({ success: true, submission: found });
+      return NextResponse.json({ success: true, submission: stripSecrets(found) });
     }
 
     // 2. Lookup specific comparison by ID
@@ -72,7 +86,7 @@ export async function GET(request: Request) {
         .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
       return NextResponse.json(
-        { success: true, submissions: filtered },
+        { success: true, submissions: filtered.map(stripSecrets) },
         { headers: { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600" } }
       );
     }
@@ -82,7 +96,8 @@ export async function GET(request: Request) {
     const universities = getUniversities();
     const recentSubmissions = [...submissions]
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-      .slice(0, 12);
+      .slice(0, 12)
+      .map(stripSecrets);
 
     return NextResponse.json(
       {
@@ -121,6 +136,10 @@ export async function POST(request: Request) {
       year,
       admissionType,
       specs,
+      username,
+      deletePassword,
+      password,
+      authorToken,
     } = body;
 
     if (!Array.isArray(admittedUniversities) || admittedUniversities.length < 1 || admittedUniversities.length > 10) {
@@ -190,6 +209,13 @@ export async function POST(request: Request) {
       }
     }
 
+    const cleanUsername = sanitizeUserText(username, 24) || "익명";
+    const rawPw = typeof deletePassword === "string" ? deletePassword.trim() : typeof password === "string" ? password.trim() : "";
+    const rawToken = typeof authorToken === "string" ? authorToken.trim() : "";
+    const passwordHash = rawPw.length >= 4 ? sha256Hex(rawPw) : undefined;
+    const authorTokenHash = rawToken.length >= 6 ? sha256Hex(rawToken) : undefined;
+    const hasPassword = Boolean(passwordHash);
+
     const newSubmission: CrossAdmitSubmission = {
       id: `user-ca-${Date.now().toString(36)}`,
       admittedUniversities: sanitizeStringArray(admittedUniversities, 10, 100),
@@ -205,6 +231,9 @@ export async function POST(request: Request) {
       ...(cleanSpecs ? { specs: cleanSpecs } : {}),
       verified: Boolean(verified),
       year: parsedYear,
+      username: cleanUsername,
+      ...(authorTokenHash ? { authorTokenHash } : {}),
+      ...(passwordHash ? { passwordHash, hasPassword } : {}),
       source: "direct",
       createdAt: new Date().toISOString(),
     };
@@ -225,7 +254,9 @@ export async function POST(request: Request) {
       status: "등록",
       createdAt: newSubmission.createdAt,
       source: newSubmission.verified ? "verified" : "user",
-      username: "member_2027",
+      username: cleanUsername,
+      ...(authorTokenHash ? { authorTokenHash } : {}),
+      ...(passwordHash ? { passwordHash, hasPassword } : {}),
       alsoAdmitted: admittedUniversities.filter((u: string) => u !== registeredUniversity),
       review: cleanQuote || undefined,
       ...(cleanSpecs?.gpa || cleanSpecs?.apIb
@@ -253,7 +284,7 @@ export async function POST(request: Request) {
     allAdm.unshift(newAdmRecord);
     saveAdmissionRecords(allAdm);
 
-    // Persist permanently to Supabase Postgres (when configured)
+    // Persist permanently to Vercel Blob + Supabase Postgres (when configured)
     const [sbCa, sbAdm] = await Promise.all([
       upsertCrossAdmitToSupabase(newSubmission),
       upsertAdmissionToSupabase(newAdmRecord),
@@ -262,7 +293,9 @@ export async function POST(request: Request) {
     const res = NextResponse.json({
       success: true,
       id: newSubmission.id,
-      submission: newSubmission,
+      admissionId: newAdmRecord.id,
+      hasPassword,
+      submission: stripSecrets(newSubmission),
       persistedToSupabase: sbCa.ok && sbAdm.ok,
       g2gUnlocked24h: true,
       g2gUnlockedDays: 30,
@@ -273,5 +306,86 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("[API /crossadmit POST] Error:", error);
     return NextResponse.json({ success: false, error: "Failed to save submission" }, { status: 500 });
+  }
+}
+
+export async function DELETE(request: Request) {
+  try {
+    const body = await request.json();
+    const rawId = typeof body?.id === "string" ? body.id.trim() : "";
+    const rawPassword = typeof body?.password === "string" ? body.password.trim() : "";
+    const rawToken = typeof body?.authorToken === "string" ? body.authorToken.trim() : "";
+
+    if (!rawId || (!rawId.startsWith("user-ca-") && !rawId.startsWith("user-adm-"))) {
+      return NextResponse.json(
+        { success: false, error: "직접 등록한 사용자 기록만 삭제할 수 있습니다." },
+        { status: 400 }
+      );
+    }
+
+    const suffix = rawId.replace(/^user-(?:ca|adm)-/, "");
+    const caId = `user-ca-${suffix}`;
+    const admId = `user-adm-${suffix}`;
+
+    const [liveCa, liveAdm] = await Promise.all([
+      fetchLiveCrossAdmitsFromSupabase(true),
+      fetchLiveAdmissionsFromSupabase(true),
+    ]);
+    const localCa = getCrossAdmitSubmissions();
+    const localAdm = getAdmissionRecords();
+
+    const targetCa = liveCa.find((s) => s.id === caId) || localCa.find((s) => s.id === caId);
+    const targetAdm = liveAdm.find((a) => a.id === admId) || localAdm.find((a) => a.id === admId);
+
+    if (!targetCa && !targetAdm) {
+      return NextResponse.json(
+        { success: false, error: "삭제할 기록을 찾을 수 없습니다." },
+        { status: 404 }
+      );
+    }
+
+    const storedTokenHash = targetCa?.authorTokenHash || targetAdm?.authorTokenHash;
+    const storedPwHash = targetCa?.passwordHash || targetAdm?.passwordHash;
+
+    const tokenMatches = Boolean(
+      storedTokenHash && rawToken && sha256Hex(rawToken) === storedTokenHash
+    );
+    const pwMatches = Boolean(
+      storedPwHash && rawPassword && sha256Hex(rawPassword) === storedPwHash
+    );
+
+    if (!tokenMatches && !pwMatches) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: storedPwHash
+            ? "삭제 비밀번호가 일치하지 않거나 작성한 기기가 아닙니다."
+            : "작성한 브라우저에서만 삭제할 수 있는 기록입니다.",
+        },
+        { status: 403 }
+      );
+    }
+
+    await deleteUserSubmissionFromStore(rawId);
+
+    // Also remove from local JSON if present (safe no-op on read-only serverless fs)
+    try {
+      const nextCa = localCa.filter((s) => s.id !== caId && s.id !== rawId);
+      if (nextCa.length !== localCa.length) saveCrossAdmitSubmissions(nextCa);
+      const nextAdm = localAdm.filter((a) => a.id !== admId && a.id !== rawId);
+      if (nextAdm.length !== localAdm.length) saveAdmissionRecords(nextAdm);
+    } catch {
+      // serverless read-only filesystem
+    }
+
+    return NextResponse.json({
+      success: true,
+      deletedId: rawId,
+      caId,
+      admId,
+    });
+  } catch (error) {
+    console.error("[API /crossadmit DELETE] Error:", error);
+    return NextResponse.json({ success: false, error: "삭제 처리 중 오류가 발생했습니다." }, { status: 500 });
   }
 }

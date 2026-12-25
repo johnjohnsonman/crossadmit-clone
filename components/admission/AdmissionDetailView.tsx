@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   Award,
@@ -11,7 +13,9 @@ import {
   FilePlus2,
   GraduationCap,
   Sparkles,
+  Trash2,
   Trophy,
+  X,
 } from "lucide-react";
 import type { Comment } from "@/lib/types";
 import { useApp } from "@/components/AppContext";
@@ -48,6 +52,8 @@ export interface AdmissionDetailRelated {
 
 export interface AdmissionDetailViewProps {
   recordId: string;
+  isUserSubmitted?: boolean;
+  hasPassword?: boolean;
   primaryUniSlug?: string;
   primaryUniNameKo?: string;
   primaryUniNameEn?: string;
@@ -76,6 +82,8 @@ export interface AdmissionDetailViewProps {
 
 export default function AdmissionDetailView({
   recordId,
+  isUserSubmitted = false,
+  hasPassword = false,
   primaryUniSlug,
   primaryUniNameKo,
   primaryUniNameEn,
@@ -96,9 +104,79 @@ export default function AdmissionDetailView({
   comments,
   relatedRecords,
 }: AdmissionDetailViewProps) {
+  const router = useRouter();
   const { lang } = useApp();
   const isKo = lang === "ko";
   const ui = getUi12(lang);
+
+  const [isOwnerBrowser, setIsOwnerBrowser] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePw, setDeletePw] = useState("");
+  const [deleting, setDeleting] = useState(false);
+  const [deleteErr, setDeleteErr] = useState("");
+
+  useEffect(() => {
+    if (!isUserSubmitted || typeof window === "undefined") return;
+    try {
+      const mine = JSON.parse(window.localStorage.getItem("ca_my_records_v1") || "{}") as Record<
+        string,
+        boolean
+      >;
+      const suffix = recordId.replace(/^user-(?:ca|adm)-/, "");
+      if (mine[recordId] || mine[`user-ca-${suffix}`] || mine[`user-adm-${suffix}`]) {
+        setIsOwnerBrowser(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [isUserSubmitted, recordId]);
+
+  const handleDeleteRecord = async () => {
+    if (deleting) return;
+    setDeleteErr("");
+    if (!isOwnerBrowser && deletePw.trim().length < 4) {
+      setDeleteErr(isKo ? "삭제 비밀번호(4자 이상)를 입력해 주세요." : "Enter your 4+ char delete password.");
+      return;
+    }
+    setDeleting(true);
+    try {
+      const authorToken =
+        typeof window !== "undefined" ? window.localStorage.getItem("ca_author_token_v1") || "" : "";
+      const res = await fetch("/api/crossadmit", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: recordId,
+          ...(deletePw.trim() ? { password: deletePw.trim() } : {}),
+          ...(authorToken ? { authorToken } : {}),
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        setDeleteErr(json.error || (isKo ? "삭제에 실패했습니다." : "Could not delete record."));
+        setDeleting(false);
+        return;
+      }
+      try {
+        const mine = JSON.parse(window.localStorage.getItem("ca_my_records_v1") || "{}") as Record<
+          string,
+          boolean
+        >;
+        const suffix = recordId.replace(/^user-(?:ca|adm)-/, "");
+        delete mine[recordId];
+        delete mine[`user-ca-${suffix}`];
+        delete mine[`user-adm-${suffix}`];
+        window.localStorage.setItem("ca_my_records_v1", JSON.stringify(mine));
+      } catch {
+        // ignore
+      }
+      router.push("/raw");
+      router.refresh();
+    } catch {
+      setDeleteErr(isKo ? "네트워크 오류가 발생했습니다." : "Network error.");
+      setDeleting(false);
+    }
+  };
 
   const isRejectedStatus = status === "불합격";
   const isWaitlistStatus = status === "대기";
@@ -143,6 +221,19 @@ export default function AdmissionDetailView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {isUserSubmitted && (isOwnerBrowser || hasPassword) && (
+            <button
+              type="button"
+              onClick={() => {
+                setDeleteOpen((v) => !v);
+                setDeleteErr("");
+              }}
+              className="rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer transition"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>{isKo ? "기록 삭제" : "Delete"}</span>
+            </button>
+          )}
           <Link
             href="/crossadmit/register"
             className="nb-btn bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
@@ -152,6 +243,53 @@ export default function AdmissionDetailView({
           </Link>
         </div>
       </div>
+
+      {/* Inline Owner / Password Delete Confirmation Panel */}
+      {deleteOpen && isUserSubmitted && (
+        <div className="rounded-xl border-2 border-rose-500 bg-rose-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="text-sm font-black text-rose-900">
+              {isKo ? "이 입시 기록을 영구 삭제할까요?" : "Permanently delete this record?"}
+            </div>
+            <p className="text-xs font-semibold text-rose-700">
+              {isOwnerBrowser
+                ? isKo
+                  ? "작성한 브라우저로 확인되어 비밀번호 없이 바로 삭제할 수 있습니다."
+                  : "Verified from your browser — click confirm to delete immediately."
+                : isKo
+                ? "등록 시 설정한 삭제 비밀번호(4자 이상)를 입력해 주세요."
+                : "Enter the delete password you set when submitting."}
+            </p>
+            {deleteErr && <p className="text-xs font-black text-rose-600">{deleteErr}</p>}
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {!isOwnerBrowser && (
+              <input
+                type="password"
+                value={deletePw}
+                onChange={(e) => setDeletePw(e.target.value)}
+                placeholder={isKo ? "삭제 비밀번호" : "Delete PIN"}
+                className="rounded-lg border-2 border-rose-300 bg-white px-3 py-1.5 text-xs font-bold text-[#111111] w-36 focus:outline-none focus:border-rose-600"
+              />
+            )}
+            <button
+              type="button"
+              disabled={deleting}
+              onClick={() => void handleDeleteRecord()}
+              className="rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white px-3.5 py-1.5 text-xs font-black cursor-pointer"
+            >
+              {deleting ? (isKo ? "삭제 중..." : "Deleting...") : isKo ? "삭제 확인" : "Confirm Delete"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setDeleteOpen(false)}
+              className="rounded-lg border border-stone-300 bg-white hover:bg-stone-100 p-1.5 text-stone-600 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* MAIN CONTENT (8 cols) */}

@@ -112,6 +112,10 @@ export async function saveCrossAdmitToBlob(sub: CrossAdmitSubmission) {
   return putJsonBlob(`${PREFIX_CA}${safeKey(sub.id)}.json`, sub);
 }
 
+export async function deleteCrossAdmitFromBlob(id: string) {
+  return delJsonBlob(`${PREFIX_CA}${safeKey(id)}.json`);
+}
+
 export async function fetchCrossAdmitsFromBlob(forceFresh = false): Promise<CrossAdmitSubmission[]> {
   const rows = await listJsonBlobs<CrossAdmitSubmission>(PREFIX_CA, forceFresh);
   return rows.filter((r) => r && typeof r.id === "string");
@@ -119,6 +123,10 @@ export async function fetchCrossAdmitsFromBlob(forceFresh = false): Promise<Cros
 
 export async function saveAdmissionToBlob(rec: AdmissionRecord) {
   return putJsonBlob(`${PREFIX_ADM}${safeKey(rec.id)}.json`, rec);
+}
+
+export async function deleteAdmissionFromBlob(id: string) {
+  return delJsonBlob(`${PREFIX_ADM}${safeKey(id)}.json`);
 }
 
 export async function fetchAdmissionsFromBlob(forceFresh = false): Promise<AdmissionRecord[]> {
