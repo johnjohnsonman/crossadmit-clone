@@ -239,7 +239,7 @@ export const ID_UI: Ui12Dict = {
     campusGallery: "Galeri Kampus",
     globalBoardBadge: "Forum Global Terbuka",
     admissionsDb: "DB Penerimaan",
-    yieldRate: "Preferensi",
+    yieldRate: "CrossAdmit Score",
     submitResult: "Kirim Hasil",
     tabBoard: "Info & Forum",
     tabGallery: "Galeri Kampus",

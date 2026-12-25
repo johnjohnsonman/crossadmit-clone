@@ -746,7 +746,7 @@ export default function CrossAdmitHomeClient({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1">
             <span className="text-[11px] font-black text-stone-500 uppercase tracking-wider">
-              REVEALED PREFERENCE INDEX · {realSchoolCount.toLocaleString()} UNIVERSITIES
+              CROSSADMIT SCORE INDEX · {realSchoolCount.toLocaleString()} UNIVERSITIES
             </span>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#111111]">
               {activeRegionMeta.flag} {pickLang(lang, REGION_LABELS[selectedRegion])} {pickLang(lang, SITE_COPY.home.rankingsTitle)}
@@ -815,7 +815,7 @@ export default function CrossAdmitHomeClient({
                     />
                   </div>
                   <span className="text-xs font-black text-[#111111] tabular shrink-0">
-                    {Math.round(u.yieldRate || 0)}%
+                    {lang === "ko" ? "스코어 " : ""}{Math.round(u.yieldRate || 0)}%
                   </span>
                 </div>
               </div>

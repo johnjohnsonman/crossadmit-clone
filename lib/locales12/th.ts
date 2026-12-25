@@ -239,7 +239,7 @@ export const TH_UI: Ui12Dict = {
     campusGallery: "แกลเลอรีแคมปัส",
     globalBoardBadge: "บอร์ดเปิดระดับโลก",
     admissionsDb: "ฐานข้อมูลสอบติด",
-    yieldRate: "อัตราเลือกเรียน",
+    yieldRate: "CrossAdmit Score",
     submitResult: "ส่งผลสอบ",
     tabBoard: "ประกาศ & บอร์ด",
     tabGallery: "ภาพแคมปัส",

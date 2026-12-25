@@ -985,7 +985,7 @@ export default function WorldUniversityMap({
                       {selectedUni.crossAdmitRate.toFixed(1)}%
                     </div>
                     <div className={`text-[10px] mt-0.5 ${mutedText}`}>
-                      {isKo ? "동시합격 선택률" : "Preference"}
+                      {isKo ? "크로스어드밋 스코어" : "CrossAdmit Score"}
                     </div>
                   </div>
                   <div className={`rounded-xl border p-3 ${subtleCard}`}>

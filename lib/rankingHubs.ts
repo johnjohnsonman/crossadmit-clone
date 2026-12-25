@@ -62,9 +62,9 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     slug: "uc-schools",
     localePrimary: "en",
     badge: "US · UC SYSTEM",
-    titleEn: "UC Schools Ranked by Cross-Admit Win Rate (2026–2027)",
+    titleEn: "UC Schools Ranked by CrossAdmit Rate (2026–2027)",
     titleKo: "미국 UC 계열 대학 동시합격 선호도 랭킹 (2026–2027)",
-    seoTitle: "UC Schools Ranked by Cross-Admit Win Rate (2026–2027): UCLA vs Berkeley",
+    seoTitle: "UC Schools Ranked by CrossAdmit Rate (2026–2027): UCLA vs Berkeley",
     seoDescription:
       "Compare UC Berkeley, UCLA, UCSD, UCSB, UCI, UC Davis, UCSC, and UCR by real Cross-Admit preference and head-to-head enrollment stats (2026–2027).",
     introEn:
@@ -109,7 +109,7 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     slug: "us-computer-science",
     localePrimary: "en",
     badge: "US · COMPUTER SCIENCE",
-    titleEn: "Best US Computer Science Schools by Cross-Admit Win Rate (2026–2027)",
+    titleEn: "Best US Computer Science Schools by CrossAdmit Rate (2026–2027)",
     titleKo: "미국 컴퓨터공학(CS) 최상위 대학 동시합격 랭킹 (2026–2027)",
     seoTitle: "Best US CS Schools Cross-Admit Rankings (2026–2027): MIT vs Stanford vs CMU",
     seoDescription:
@@ -154,7 +154,7 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     slug: "us-public",
     localePrimary: "en",
     badge: "US · PUBLIC IVIES",
-    titleEn: "Best US Public Universities by Cross-Admit Win Rate (2026–2027)",
+    titleEn: "Best US Public Universities by CrossAdmit Rate (2026–2027)",
     titleKo: "미국 퍼블릭 아이비·주립대 동시합격 선호도 랭킹 (2026–2027)",
     seoTitle: "Best US Public Universities Cross-Admit Rankings (2026–2027): Public Ivies",
     seoDescription:
@@ -289,7 +289,7 @@ export const RANKING_HUBS: RankingHubConfig[] = [
       "한국 의대 서열 동시합격",
       "빅5 의대 선호도",
       "서울대 의대 연세대 의대 비교",
-      "의대 동시합격 선택률 2026",
+      "의대 크로스어드밋 스코어 2026",
     ],
   },
   {
@@ -300,7 +300,7 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     titleKo: "한국 이공계 · 과기원(KAIST·포스텍·서울대 공대) 동시합격 랭킹 (2026–2027)",
     seoTitle: "2026–2027 한국 공대 · 과기원 동시합격 랭킹 (서울대·KAIST·포스텍·유니스트)",
     seoDescription:
-      "서울대 공대, KAIST, POSTECH, 연세대·고려대 공대, 성균관대·한양대 공대, UNIST, GIST, DGIST, KENTECH 이공계 동시합격 선택률 비교.",
+      "서울대 공대, KAIST, POSTECH, 연세대·고려대 공대, 성균관대·한양대 공대, UNIST, GIST, DGIST, KENTECH 이공계 크로스어드밋 스코어 비교.",
     introEn:
       "Comparing Korea's leading science & engineering institutes (SNU, KAIST, POSTECH, UNIST, GIST, DGIST, SKKU, Hanyang) by real cross-admit preference.",
     introKo:
@@ -441,7 +441,7 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     slug: "canada",
     localePrimary: "en",
     badge: "CA · TOP CANADIAN",
-    titleEn: "Top Canadian Universities by Cross-Admit Win Rate (2026–2027)",
+    titleEn: "Top Canadian Universities by CrossAdmit Rate (2026–2027)",
     titleKo: "캐나다 주요 대학(토론토·워털루·UBC·맥길) 동시합격 선호도 랭킹 (2026–2027)",
     seoTitle: "Top Canadian Universities Cross-Admit Rankings (2026–2027): UofT, Waterloo, UBC, McGill",
     seoDescription:
@@ -534,7 +534,7 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     titleKo: "서성한 · 중경외시 · 건동홍 동시합격 선호도 랭킹 (2026–2027 정시·수시)",
     seoTitle: "2026–2027 서성한·중경외시·건동홍 동시합격 선호도 랭킹 (실측 선택률)",
     seoDescription:
-      "서강대·성균관대·한양대(서성한), 중앙대·경희대·한국외대·서울시립대·이화여대(중경외시이), 건국대·동국대·홍익대·인하대·아주대 실제 동시합격 선택률 비교.",
+      "서강대·성균관대·한양대(서성한), 중앙대·경희대·한국외대·서울시립대·이화여대(중경외시이), 건국대·동국대·홍익대·인하대·아주대 실제 크로스어드밋 스코어 비교.",
     introEn:
       "Real dual-admit choices across Seoul's most competitive private & municipal universities: SKKU, Sogang, Hanyang, CAU, KHU, HUFS, UOS, Ewha, Konkuk, Dongguk, and Hongik.",
     introKo:
@@ -579,7 +579,7 @@ export const RANKING_HUBS: RankingHubConfig[] = [
     slug: "us-engineering",
     localePrimary: "en",
     badge: "US · ENGINEERING",
-    titleEn: "Best US Engineering Schools by Cross-Admit Win Rate (2026–2027)",
+    titleEn: "Best US Engineering Schools by CrossAdmit Rate (2026–2027)",
     titleKo: "미국 공과대학(Engineering) 최상위 동시합격 선호도 랭킹 (2026–2027)",
     seoTitle: "Best US Engineering Schools Cross-Admit Rankings (2026–2027): MIT, Stanford, Berkeley, GT",
     seoDescription:

@@ -239,7 +239,7 @@ export const ZH_UI: Ui12Dict = {
     campusGallery: "校园相册",
     globalBoardBadge: "全球开放讨论区",
     admissionsDb: "录取库",
-    yieldRate: "入读率",
+    yieldRate: "CrossAdmit 评分",
     submitResult: "提交录取结果",
     tabBoard: "公告 · 讨论区",
     tabGallery: "校园相册",

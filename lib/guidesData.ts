@@ -488,7 +488,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     badgeKo: "실측 2만건 데이터 분석",
     badgeEn: "Cross-Admit Data Report",
     title: {
-      ko: "서울대·연세대·고려대·성균관대·한양대 실제 동시합격 선택률 분석 (20,000건 실측)",
+      ko: "서울대·연세대·고려대·성균관대·한양대 실제 크로스어드밋 레이트 분석 (20,000건 실측)",
       en: "SNU vs Yonsei vs Korea vs SKKU vs Hanyang: Real Cross-Admit Revealed Preference (20,000+ Cases)",
       zh: "首尔大·延世·高丽·成均馆·汉阳大真实双录取选择率深度分析（20,000+样本）",
       ja: "ソウル大・延世・高麗・成均館・漢陽大 W合格時の実際の進学率データ分析",

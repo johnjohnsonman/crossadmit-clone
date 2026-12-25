@@ -35,7 +35,7 @@ export async function GET() {
       const lines = list
         .map(
           (u) =>
-            `- ${u.name.en} (${u.name.ko}) — ${u.city}, ${u.country} | Yield Index: ${u.yieldRate}% | Lounge: https://www.crossadmit.com/univ/${u.slug}`
+            `- ${u.name.en} (${u.name.ko}) — ${u.city}, ${u.country} | CrossAdmit Score: ${u.yieldRate}% | Lounge: https://www.crossadmit.com/univ/${u.slug}`
         )
         .join("\n");
       return `### Region: ${reg} (${byRegion[reg] || 0} universities)\n${lines}`;

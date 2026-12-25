@@ -990,7 +990,7 @@ export default function UniversityWorldCup({
                 </h2>
                 <p className="text-xs sm:text-sm font-bold text-stone-300 mt-1">
                   {COUNTRY_FLAG_MAP[champion.countryCode] || "🌐"} {champion.city}, {champion.country} ·{" "}
-                  Cross-Admit {champion.caWinRate ?? champion.yieldRate}%
+                  CrossAdmit Rate {champion.caWinRate ?? champion.yieldRate}%
                 </p>
               </div>
             </div>

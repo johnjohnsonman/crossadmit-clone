@@ -239,7 +239,7 @@ export const VI_UI: Ui12Dict = {
     campusGallery: "Ảnh khuôn viên",
     globalBoardBadge: "Diễn đàn mở toàn cầu",
     admissionsDb: "Kho hồ sơ tuyển sinh",
-    yieldRate: "Tỷ lệ chọn",
+    yieldRate: "CrossAdmit Score",
     submitResult: "Đăng kết quả",
     tabBoard: "Thông báo & Diễn đàn",
     tabGallery: "Ảnh trường",

@@ -295,7 +295,7 @@ export default function GlobalRankingsClient() {
                           {u.preferenceScore.toFixed(1)}%
                         </div>
                         <div className="text-[10px] font-bold text-stone-400 tabular">
-                          Yield {u.yieldRate}%
+                          {lang === "ko" ? "크로스어드밋 스코어" : "CrossAdmit Score"} {u.yieldRate}%
                         </div>
                       </div>
                     </div>
@@ -417,7 +417,9 @@ export default function GlobalRankingsClient() {
                         <div className="space-y-1">
                           <div className="flex items-center justify-between font-black tabular">
                             <span className="text-[#111111]">{u.preferenceScore.toFixed(1)}%</span>
-                            <span className="text-[10px] text-stone-400">Yield {u.yieldRate}%</span>
+                            <span className="text-[10px] text-stone-400">
+                              {lang === "ko" ? "스코어" : "Score"} {u.yieldRate}%
+                            </span>
                           </div>
                           <div className="h-2 w-full rounded-full bg-stone-200 overflow-hidden">
                             <div

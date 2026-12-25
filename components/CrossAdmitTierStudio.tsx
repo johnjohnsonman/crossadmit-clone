@@ -76,11 +76,11 @@ const VIRAL_PRESETS: Array<{ left: string; right: string; label: string; tag: st
 ];
 
 const RATE_BAND_DEFS = [
-  { key: "65+", label: "65%+", subLabel: "RATE", min: 65, max: 101, bg: "#DC2626", text: "#FFFFFF", desc: "Cross-Admit 승률 65% 이상 (압도적 선호)" },
-  { key: "55-64", label: "55–64%", subLabel: "RATE", min: 55, max: 65, bg: "#EA580C", text: "#FFFFFF", desc: "Cross-Admit 승률 55~64% (상위 선호)" },
-  { key: "45-54", label: "45–54%", subLabel: "RATE", min: 45, max: 55, bg: "#FACC15", text: "#111111", desc: "Cross-Admit 승률 45~54% (핵심 박빙)" },
-  { key: "35-44", label: "35–44%", subLabel: "RATE", min: 35, max: 45, bg: "#84CC16", text: "#111111", desc: "Cross-Admit 승률 35~44% (중상위 선택)" },
-  { key: "<35", label: "< 35%", subLabel: "RATE", min: 0, max: 35, bg: "#38BDF8", text: "#111111", desc: "Cross-Admit 승률 35% 미만" },
+  { key: "65+", label: "65%+", subLabel: "RATE", min: 65, max: 101, bg: "#DC2626", text: "#FFFFFF", desc: "크로스어드밋 레이트 65% 이상 (압도적 선호)" },
+  { key: "55-64", label: "55–64%", subLabel: "RATE", min: 55, max: 65, bg: "#EA580C", text: "#FFFFFF", desc: "크로스어드밋 레이트 55~64% (상위 선호)" },
+  { key: "45-54", label: "45–54%", subLabel: "RATE", min: 45, max: 55, bg: "#FACC15", text: "#111111", desc: "크로스어드밋 레이트 45~54% (핵심 박빙)" },
+  { key: "35-44", label: "35–44%", subLabel: "RATE", min: 35, max: 45, bg: "#84CC16", text: "#111111", desc: "크로스어드밋 레이트 35~44% (중상위 선택)" },
+  { key: "<35", label: "< 35%", subLabel: "RATE", min: 0, max: 35, bg: "#38BDF8", text: "#111111", desc: "크로스어드밋 레이트 35% 미만" },
 ];
 
 export default function CrossAdmitTierStudio() {
@@ -252,11 +252,11 @@ export default function CrossAdmitTierStudio() {
         : `Guess which universities this applicant got into! (${activeStatsSample.gpa ? `GPA ${activeStatsSample.gpa}` : ""} ${activeStatsSample.testScore || ""})\n\nCross-Admit = the gold-standard metric of revealed university preference. Where do dual admits ACTUALLY enroll?\n\nExplore 2,155+ real decisions across 410 universities 👉 crossadmit.com\n\n#crossadmit #collegeadmissions #stats #collegedecisions #universitycomparison`;
     }
     return cardLang === "ko"
-      ? `${leftCardName} vs ${rightCardName} — 둘 다 붙으면 진짜 어디 갈까?\n\n미국·글로벌 입시에서 대학의 진짜 선호도를 측정하는 지표가 바로 'Cross-Admit(동시합격 선택률)'입니다.\n${
+      ? `${leftCardName} vs ${rightCardName} — 둘 다 붙으면 진짜 어디 갈까?\n\n대학의 진짜 선호도를 보여주는 대표 지표, 바로 '크로스어드밋 레이트(CrossAdmit Rate)'입니다.\n${
           hideResultQuiz
-            ? "댓글로 너의 선택을 먼저 남겨봐! 실제 동시합격 결과는 프로필 링크에서 바로 확인 👉 crossadmit.com"
-            : `실제 Cross-Admit 결과: ${leftCardName} ${vsCardStats.leftPct}% vs ${rightCardName} ${vsCardStats.rightPct}%! 너라면 어디 선택할래? 댓글로 ㄱㄱ 👉 crossadmit.com`
-        }\n\n#크로스어드밋 #대학비교 #입시 #${leftCardUni?.shortName.replace(/\s+/g, "") || "대학"} #${
+            ? "댓글로 너의 선택을 먼저 남겨봐! 실제 크로스어드밋 레이트는 프로필 링크에서 바로 확인 👉 crossadmit.com"
+            : `실제 크로스어드밋 레이트: ${leftCardName} ${vsCardStats.leftPct}% vs ${rightCardName} ${vsCardStats.rightPct}%! 너라면 어디 선택할래? 댓글로 ㄱㄱ 👉 crossadmit.com`
+        }\n\n#크로스어드밋 #크로스어드밋스코어 #크로스어드밋레이트 #대학비교 #입시 #${leftCardUni?.shortName.replace(/\s+/g, "") || "대학"} #${
           rightCardUni?.shortName.replace(/\s+/g, "") || "입시"
         } #crossadmit`
       : `${leftCardName} vs ${rightCardName} — If you got into BOTH, which one are you picking?\n\nIn U.S. & global admissions, "Cross-Admit" is the gold-standard metric of true university preference—not gamed rankings, just where dual-admitted students ACTUALLY enroll.\n${
@@ -306,7 +306,7 @@ export default function CrossAdmitTierStudio() {
           <div className="space-y-1.5 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-[#FDE047] text-[#111111] px-2.5 py-0.5 text-xs font-black">
-                CROSS-ADMIT RATE % BANDS
+                {lang === "ko" ? "크로스어드밋 레이트 (%) 구간표" : "CROSSADMIT RATE % BANDS"}
               </span>
               <span className="rounded-md bg-white/10 border border-white/20 px-2.5 py-0.5 text-xs font-bold text-[#A3E635]">
                 {t.hero.countriesLabel} {realUnis.length.toLocaleString()}{t.hero.universitiesLabel}
@@ -447,7 +447,7 @@ export default function CrossAdmitTierStudio() {
                           key={u.slug}
                           href={`/univ/${u.slug}`}
                           className="rounded-lg bg-white text-[#111111] hover:bg-[#FEF9C3] border border-stone-300 px-2.5 py-1.5 inline-flex items-center gap-2 transition shadow-sm"
-                          title={`${formatUniversityName(u.name, lang, u.countryCode)} — Cross-Admit Rate ${u.caWinRate ?? u.yieldRate}% (n=${u.caTotal ?? 0})`}
+                          title={`${formatUniversityName(u.name, lang, u.countryCode)} — CrossAdmit Rate ${u.caWinRate ?? u.yieldRate}% (n=${u.caTotal ?? 0})`}
                         >
                           <UniversityEmblem
                             shortName={u.shortName}
@@ -478,8 +478,8 @@ export default function CrossAdmitTierStudio() {
             <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-stone-400">
               <span>
                 {lang === "ko"
-                  ? "* 모든 비율(%)은 실제 동시합격 맞대결 데이터(n) 기반 승률이며, 각 대학 클릭 시 해당 대학 게시판·합격 DB로 이동합니다."
-                  : "* All percentages reflect observed head-to-head cross-admit win rates (n). Click any school to open its board and admissions DB."}
+                  ? "* 모든 비율(%)은 실측 크로스어드밋 레이트(n) 기반이며, 각 대학 클릭 시 해당 대학 게시판·합격 DB로 이동합니다."
+                  : "* All percentages reflect observed head-to-head CrossAdmit Rate (n). Click any school to open its board and admissions DB."}
               </span>
               <span className="text-[#FDE047] font-black">crossadmit.com</span>
             </div>

@@ -7,23 +7,25 @@ import { RANKING_HUBS } from "@/lib/rankingHubs";
 const BASE_URL = "https://www.crossadmit.com";
 
 export const metadata: Metadata = {
-  title: "2026–2027 Global Cross-Admit University Rankings | Revealed Preference Leaderboard",
+  title: "2026–2027 Global CrossAdmit Score Rankings | CrossAdmit Rate Leaderboard",
   description:
-    "Compare 1,142 global universities across 120 countries by real Cross-Admit Revealed Preference (2026–2027) — Ivy League, UC Schools, US CS/MBA/Law/Med, Korea SKY, UK Russell Group, Japan & China C9.",
+    "Compare 1,142 global universities across 120 countries by real CrossAdmit Score & CrossAdmit Rate (2026–2027) — Ivy League, UC Schools, US CS/MBA/Law/Med, Korea SKY, UK Russell Group, Japan & China C9.",
   alternates: { canonical: `${BASE_URL}/rankings` },
   keywords: [
+    "CrossAdmit Score",
+    "CrossAdmit Rate",
+    "크로스어드밋 스코어",
+    "크로스어드밋 레이트",
     "cross admit rankings 2026",
     "revealed preference university rankings",
     "global university rankings 2026 2027",
-    "college cross admit yield",
-    "동시합격 대학 순위",
-    "대학 선호도 랭킹",
+    "대학 순위 랭킹",
     "크로스어드밋",
   ],
   openGraph: {
-    title: "2026–2027 Global Cross-Admit University Rankings | CrossAdmit",
+    title: "2026–2027 Global CrossAdmit Score Rankings | CrossAdmit",
     description:
-      "Where dual-admitted students actually enroll across 1,142 global universities in 120 countries.",
+      "Compare real CrossAdmit Score & CrossAdmit Rate across 1,142 global universities in 120 countries.",
     url: `${BASE_URL}/rankings`,
     siteName: "CrossAdmit",
     type: "website",
@@ -61,10 +63,10 @@ export default function RankingsPage() {
         <div className="nb-box bg-white p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base sm:text-lg font-black text-[#111111]">
-              그룹·전공·국가별 동시합격 랭킹 허브 (2026–2027)
+              그룹·전공·국가별 크로스어드밋 스코어 랭킹 허브 (2026–2027)
             </h2>
             <span className="text-xs font-bold text-stone-500">
-              Curated Cross-Admit Leaderboards
+              Curated CrossAdmit Score Leaderboards
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">

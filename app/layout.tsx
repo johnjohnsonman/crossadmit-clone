@@ -22,11 +22,11 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   title: {
-    default: "CrossAdmit | 전 세계 120개국 1,142개 대학 동시합격 선호도(Cross-Admit) · 랭킹 · 합격 DB",
+    default: "CrossAdmit | 전 세계 120개국 1,142개 대학 크로스어드밋 스코어 · 크로스어드밋 레이트 · 합격 DB",
     template: "%s | CrossAdmit",
   },
   description:
-    "두 대학에 동시 합격했을 때 학생들이 실제로 어느 대학에 등록하는지(Cross-Admit Revealed Preference)를 확인하세요. 전 세계 120개국 1,142개 대학(한국 252·일본 130·중국 118·미국 171개교 등) 비교, 글로벌 선호도 랭킹, 실제 합격 DB, 대학별 라운지를 제공합니다.",
+    "전 세계 120개국 1,142개 대학의 크로스어드밋 스코어(CrossAdmit Score)와 1:1 크로스어드밋 레이트(CrossAdmit Rate)를 확인하세요. 한국 252·일본 130·중국 118·미국 171개교 실측 랭킹, 합격 스펙 DB, 대학별 라운지를 제공합니다.",
   alternates: {
     canonical: "https://www.crossadmit.com",
     languages: {
@@ -36,15 +36,16 @@ export const metadata: Metadata = {
   },
   keywords: [
     "크로스어드밋",
+    "크로스어드밋 스코어",
+    "크로스어드밋 레이트",
     "CrossAdmit",
-    "Cross-Admit",
+    "CrossAdmit Score",
+    "CrossAdmit Rate",
     "revealed preference university rankings",
     "대학 선택 통계",
-    "동시합격 선호도",
     "세계 대학 지도",
     "서울대 연세대 비교",
-    "연세대 고려대 동시합격",
-    "Harvard vs Stanford cross admit",
+    "Harvard vs Stanford CrossAdmit Rate",
     "UCLA vs UC Berkeley",
     "Study in Korea",
     "交叉录取",
@@ -56,9 +57,9 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US", "zh_CN", "ja_JP"],
     url: "https://www.crossadmit.com",
     siteName: "CrossAdmit Global DB",
-    title: "CrossAdmit | Global Revealed Preference University Rankings & Admissions DB",
+    title: "CrossAdmit | Global CrossAdmit Score & CrossAdmit Rate Rankings",
     description:
-      "Compare real Cross-Admit enrollment preference across 1,142 global universities in 120 countries — where dual-admitted students actually enroll.",
+      "Compare real CrossAdmit Score & CrossAdmit Rate across 1,142 global universities in 120 countries — where dual-admitted students actually enroll.",
     images: [{ url: "/api/og/card", width: 1200, height: 630, alt: "CrossAdmit Global DB" }],
   },
   robots: {

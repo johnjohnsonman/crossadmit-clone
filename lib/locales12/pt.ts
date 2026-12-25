@@ -239,7 +239,7 @@ export const PT_UI: Ui12Dict = {
     campusGallery: "Galeria do campus",
     globalBoardBadge: "Fórum Global Aberto",
     admissionsDb: "Base de Admissões",
-    yieldRate: "Preferência",
+    yieldRate: "CrossAdmit Score",
     submitResult: "Enviar resultado",
     tabBoard: "Avisos e Fórum",
     tabGallery: "Galeria",

@@ -102,7 +102,7 @@ const COPY: Record<
     badge: "STUDY IN KOREA · 2027 HUB",
     title: "한국 유학 핵심 가이드 & 대학 비교",
     subtitle:
-      "복잡하게 흩어진 정보를 한눈에 압축했습니다. 영어트랙·GKS 장학금·TOPIK 요건·실제 동시합격 선택률·유튜브 캠퍼스 투어까지 관심 있는 메뉴만 골라 바로 확인하세요.",
+      "복잡하게 흩어진 정보를 한눈에 압축했습니다. 영어트랙·GKS 장학금·TOPIK 요건·실제 크로스어드밋 스코어·유튜브 캠퍼스 투어까지 관심 있는 메뉴만 골라 바로 확인하세요.",
     searchPlaceholder: "원하는 한국 대학 검색 (예: 연세대, KAIST, 성균관대, 서울예대)...",
     compareHeading: "유학생 인기 대학 VS 선택률 TOP 6",
     compareAllBtn: "전체 대학 자유 VS 비교 →",

@@ -239,7 +239,7 @@ export const JA_UI: Ui12Dict = {
     campusGallery: "キャンパス写真",
     globalBoardBadge: "グローバル自由掲示板",
     admissionsDb: "合格DB",
-    yieldRate: "進学率",
+    yieldRate: "CrossAdmitスコア",
     submitResult: "合格結果を投稿",
     tabBoard: "お知らせ・掲示板",
     tabGallery: "キャンパス写真",

@@ -640,7 +640,9 @@ function UniversityLoungeDetailInner({
                     {university.officialStats.acceptanceRate == null && (
                       <>
                         <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
-                          <div className="text-[11px] font-bold text-stone-500">Cross-Admit Yield</div>
+                          <div className="text-[11px] font-bold text-stone-500">
+                            {isEnUI ? "CrossAdmit Score" : "크로스어드밋 스코어"}
+                          </div>
                           <div className="text-lg font-black tabular text-[#111111] mt-0.5">
                             {university.yieldRate}%
                           </div>

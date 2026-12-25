@@ -239,7 +239,7 @@ export const HI_UI: Ui12Dict = {
     campusGallery: "कैंपस गैलरी",
     globalBoardBadge: "ओपन ग्लोबल बोर्ड",
     admissionsDb: "प्रवेश डेटाबेस",
-    yieldRate: "चयन दर",
+    yieldRate: "CrossAdmit Score",
     submitResult: "परिणाम सबमिट करें",
     tabBoard: "नोटिस और बोर्ड",
     tabGallery: "कैंपस गैलरी",
