@@ -2166,8 +2166,13 @@ export default function RawDatasetExplorer() {
               <tbody className="divide-y divide-stone-100 text-xs">
                 {visibleRows.map((row, idx) => {
                   const isExpanded = expandedRowId === row.id;
+                  const formattedGpa = row.gpa
+                    ? /^(내신|gpa|cgpa|ib|a-level|등급|평점)/i.test(row.gpa.trim())
+                      ? row.gpa.trim()
+                      : `${lang === "ko" ? "내신/GPA" : "GPA"} ${row.gpa.trim()}`
+                    : null;
                   const specTags = [
-                    row.gpa ? `내신/GPA ${row.gpa}` : null,
+                    formattedGpa,
                     row.testScore || null,
                     row.apIb || null,
                   ].filter(Boolean) as string[];

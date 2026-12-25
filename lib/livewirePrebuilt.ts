@@ -430,7 +430,17 @@ export function overlayLiveSupabaseRecords(
   liveAdm: AdmissionRecord[]
 ): CompactIndexedDataset {
   const newCa = liveCa.filter((s) => !base.recordIdSet.has(s.id));
-  const newAdm = liveAdm.filter((a) => !base.recordIdSet.has(a.id));
+  const consumedLiveAdmIds = new Set<string>();
+  for (const s of newCa) {
+    if (s.id.startsWith("bridge-")) consumedLiveAdmIds.add(s.id.slice(7));
+    if (s.id.includes("-ca-")) consumedLiveAdmIds.add(s.id.replace("-ca-", "-adm-"));
+  }
+  const newAdm = liveAdm.filter(
+    (a) =>
+      !base.recordIdSet.has(a.id) &&
+      !base.recordIdSet.has(`bridge-${a.id}`) &&
+      !consumedLiveAdmIds.has(a.id)
+  );
   if (newCa.length === 0 && newAdm.length === 0) {
     return base;
   }

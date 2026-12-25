@@ -7284,71 +7284,31 @@
     },
     "majors": [
       {
-        "name": "컴퓨터공학부",
-        "nameEn": "Computer Science",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
+        "name": "무학과(무전공 선발)",
+        "nameEn": "Freshman Open Major (Undecided)",
+        "nameJa": "無学科（自由専攻選抜）",
+        "nameZh": "无学科（大类自由选专业）",
         "track": "stem"
       },
       {
-        "name": "전기전자공학부",
-        "nameEn": "Electrical Engineering",
-        "nameJa": "電気電子工学部",
-        "nameZh": "电子电气工程学院",
-        "track": "stem"
-      },
-      {
-        "name": "경영학과",
-        "nameEn": "Business Administration",
-        "nameJa": "経営学科",
-        "nameZh": "工商管理系",
-        "track": "business"
-      },
-      {
-        "name": "경제학과",
-        "nameEn": "Economics",
-        "nameJa": "経済学科",
-        "nameZh": "经济学系",
-        "track": "business"
-      },
-      {
-        "name": "기계공학부",
-        "nameEn": "Mechanical Engineering",
-        "nameJa": "機械工学科",
-        "nameZh": "机械工程系",
-        "track": "stem"
-      },
-      {
-        "name": "화학생물공학부",
-        "nameEn": "Chemical Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "심리학과",
-        "nameEn": "Psychology",
-        "nameJa": "心理学科",
-        "nameZh": "心理学系",
-        "track": "humanities"
-      },
-      {
-        "name": "정치외교학과",
-        "nameEn": "Political Science",
-        "nameJa": "政治外交学科",
-        "nameZh": "政治学与国际关系系",
-        "track": "humanities"
+        "name": "반도체시스템공학과(삼성전자)",
+        "nameEn": "Semiconductor Systems Engineering (Samsung)",
+        "nameJa": "半導体システム工学科（サムスン契約）",
+        "nameZh": "半导体系统工程系（三星合同）",
+        "track": "contract"
       },
       {
         "name": "전산학부",
         "nameEn": "School of Computing",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
+        "nameJa": "電算学部",
+        "nameZh": "计算机学院",
         "track": "stem"
       },
       {
         "name": "전기및전자공학부",
-        "nameEn": "Electrical Engineering",
+        "nameEn": "School of Electrical Engineering",
+        "nameJa": "電気及び電子工学部",
+        "nameZh": "电子电气工程学院",
         "track": "stem"
       },
       {
@@ -7368,36 +7328,64 @@
       {
         "name": "신소재공학과",
         "nameEn": "Materials Science & Engineering",
-        "nameJa": "材料工学科",
+        "nameJa": "新素材工学科",
         "nameZh": "材料科学与工程系",
         "track": "stem"
       },
       {
         "name": "생명화학공학과",
         "nameEn": "Chemical & Biomolecular Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
+        "nameJa": "生命化学工学科",
+        "nameZh": "生命化学工程系",
         "track": "stem"
       },
       {
         "name": "산업및시스템공학과",
         "nameEn": "Industrial & Systems Engineering",
-        "nameJa": "経営システム工学科",
-        "nameZh": "工业工程系",
+        "nameJa": "産業及びシステム工学科",
+        "nameZh": "工业与系统工程系",
+        "track": "stem"
+      },
+      {
+        "name": "건설및환경공학과",
+        "nameEn": "Civil & Environmental Engineering",
+        "nameJa": "建設及び環境工学科",
+        "nameZh": "土木与环境工程系",
+        "track": "stem"
+      },
+      {
+        "name": "원자력및양자공학과",
+        "nameEn": "Nuclear & Quantum Engineering",
+        "nameJa": "原子力及び量子工学科",
+        "nameZh": "核能与量子工程系",
+        "track": "stem"
+      },
+      {
+        "name": "바이오및뇌공학과",
+        "nameEn": "Bio & Brain Engineering",
+        "nameJa": "バイオ及び脳工学科",
+        "nameZh": "生物与脑工程系",
+        "track": "stem"
+      },
+      {
+        "name": "뇌인지과학과",
+        "nameEn": "Brain & Cognitive Sciences",
+        "nameJa": "脳認知科学科",
+        "nameZh": "脑与认知科学系",
         "track": "stem"
       },
       {
         "name": "수리과학과",
         "nameEn": "Mathematical Sciences",
-        "nameJa": "数学科",
-        "nameZh": "数学系",
+        "nameJa": "数理科学科",
+        "nameZh": "数学科学系",
         "track": "stem"
       },
       {
         "name": "물리학과",
         "nameEn": "Physics",
         "nameJa": "物理学科",
-        "nameZh": "物理学系",
+        "nameZh": "物理系",
         "track": "stem"
       },
       {
@@ -7408,307 +7396,6 @@
         "track": "stem"
       },
       {
-        "name": "Engineering",
-        "nameEn": "Engineering",
-        "track": "stem"
-      },
-      {
-        "name": "General Studies",
-        "nameEn": "General Studies",
-        "track": "stem"
-      },
-      {
-        "name": "Medicine & Bio",
-        "nameEn": "Medicine & Bio",
-        "track": "stem"
-      },
-      {
-        "name": "Mechanical Engineering",
-        "nameEn": "Mechanical Engineering",
-        "nameJa": "機械工学科",
-        "nameZh": "机械工程系",
-        "track": "stem"
-      },
-      {
-        "name": "무학과",
-        "nameEn": "무학과",
-        "track": "stem"
-      },
-      {
-        "name": "반도체시스템공학과(삼성전자)",
-        "nameEn": "Semiconductor Systems Engineering",
-        "track": "contract"
-      },
-      {
-        "name": "뇌인지과학과",
-        "nameEn": "Brain & Cognitive Sciences",
-        "nameJa": "脳認知科学科",
-        "nameZh": "脑与认知科学系",
-        "track": "stem"
-      },
-      {
-        "name": "바이오및뇌공학과",
-        "nameEn": "Bio & Brain Engineering",
-        "track": "stem"
-      },
-      {
-        "name": "산업디자인학과",
-        "nameEn": "Industrial Design",
-        "nameJa": "インダストリアルデザイン学科",
-        "nameZh": "工业设计系",
-        "track": "arts"
-      },
-      {
-        "name": "융합인재학부",
-        "nameEn": "Transdisciplinary Studies",
-        "track": "stem"
-      },
-      {
-        "name": "기술경영학부",
-        "nameEn": "Business & Technology Management",
-        "nameJa": "経営学科",
-        "nameZh": "工商管理系",
-        "track": "business"
-      },
-      {
-        "name": "컴퓨터공학과",
-        "nameEn": "Computer Science & Engineering",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "소프트웨어학과",
-        "nameEn": "Software Engineering",
-        "nameJa": "ソフトウェア学科",
-        "nameZh": "软件工程系",
-        "track": "stem"
-      },
-      {
-        "name": "인공지능학과",
-        "nameEn": "Artificial Intelligence",
-        "nameJa": "人工知能学科",
-        "nameZh": "人工智能系",
-        "track": "stem"
-      },
-      {
-        "name": "데이터사이언스학과",
-        "nameEn": "Data Science",
-        "nameJa": "データサイエンス学科",
-        "nameZh": "数据科学系",
-        "track": "stem"
-      },
-      {
-        "name": "사이버보안학과",
-        "nameEn": "Cybersecurity",
-        "nameJa": "サイバーセキュリティ学科",
-        "nameZh": "网络安全系",
-        "track": "stem"
-      },
-      {
-        "name": "정보통신공학과",
-        "nameEn": "Information & Communication Engineering",
-        "nameJa": "情報通信工学科",
-        "nameZh": "信息通信工程系",
-        "track": "stem"
-      },
-      {
-        "name": "게임공학과",
-        "nameEn": "Game Engineering",
-        "nameJa": "ゲーム工学科",
-        "nameZh": "游戏工程系",
-        "track": "stem"
-      },
-      {
-        "name": "융합소프트웨어학과",
-        "nameEn": "Convergence Software",
-        "nameJa": "融合ソフトウェア学科",
-        "nameZh": "融合软件系",
-        "track": "stem"
-      },
-      {
-        "name": "지능형로봇학과",
-        "nameEn": "Intelligent Robotics",
-        "nameJa": "知能ロボット学科",
-        "nameZh": "智能机器人系",
-        "track": "stem"
-      },
-      {
-        "name": "클라우드·네트워크공학과",
-        "nameEn": "Cloud & Network Engineering",
-        "nameJa": "クラウドネットワーク工学科",
-        "nameZh": "云计算与网络工程系",
-        "track": "stem"
-      },
-      {
-        "name": "반도체공학과",
-        "nameEn": "Semiconductor Engineering",
-        "nameJa": "半導体工学科",
-        "nameZh": "半导体工程系",
-        "track": "contract"
-      },
-      {
-        "name": "미래자동차공학과",
-        "nameEn": "Future Mobility & Automotive Engineering",
-        "nameJa": "自動車モビリティ工学科",
-        "nameZh": "车辆与智能出行工程系",
-        "track": "stem"
-      },
-      {
-        "name": "화학공학과",
-        "nameEn": "Chemical Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "고분자공학과",
-        "nameEn": "Polymer Science & Engineering",
-        "nameJa": "高分子工学科",
-        "nameZh": "高分子材料与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "에너지공학과",
-        "nameEn": "Energy Engineering",
-        "nameJa": "エネルギー工学科",
-        "nameZh": "能源工程系",
-        "track": "stem"
-      },
-      {
-        "name": "원자력공학과",
-        "nameEn": "Nuclear Engineering",
-        "nameJa": "原子力工学科",
-        "nameZh": "核工程系",
-        "track": "stem"
-      },
-      {
-        "name": "산업공학과",
-        "nameEn": "Industrial & Systems Engineering",
-        "nameJa": "経営システム工学科",
-        "nameZh": "工业工程系",
-        "track": "stem"
-      },
-      {
-        "name": "건축학과",
-        "nameEn": "Architecture (5-Year)",
-        "nameJa": "建築学科",
-        "nameZh": "建筑学系",
-        "track": "stem"
-      },
-      {
-        "name": "건축공학과",
-        "nameEn": "Architectural Engineering",
-        "nameJa": "建築工学科",
-        "nameZh": "建筑工程系",
-        "track": "stem"
-      },
-      {
-        "name": "토목공학과",
-        "nameEn": "Civil & Environmental Engineering",
-        "nameJa": "土木工学科",
-        "nameZh": "土木工程系",
-        "track": "stem"
-      },
-      {
-        "name": "도시공학과",
-        "nameEn": "Urban Planning & Engineering",
-        "nameJa": "都市工学科",
-        "nameZh": "城乡规划与城市工程系",
-        "track": "stem"
-      },
-      {
-        "name": "교통공학과",
-        "nameEn": "Transportation Engineering",
-        "nameJa": "交通工学科",
-        "nameZh": "交通工程系",
-        "track": "stem"
-      },
-      {
-        "name": "환경공학과",
-        "nameEn": "Environmental Engineering",
-        "nameJa": "環境工学科",
-        "nameZh": "环境工程系",
-        "track": "stem"
-      },
-      {
-        "name": "생명공학과",
-        "nameEn": "Biotechnology & Bioengineering",
-        "nameJa": "生命工学科",
-        "nameZh": "生物工程系",
-        "track": "stem"
-      },
-      {
-        "name": "의공학과",
-        "nameEn": "Biomedical Engineering",
-        "nameJa": "医用生体工学科",
-        "nameZh": "生物医学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "조선해양공학과",
-        "nameEn": "Naval Architecture & Ocean Engineering",
-        "nameJa": "船舶海洋工学科",
-        "nameZh": "船舶与海洋工程系",
-        "track": "stem"
-      },
-      {
-        "name": "자원환경공학과",
-        "nameEn": "Energy Resources Engineering",
-        "nameJa": "資源環境工学科",
-        "nameZh": "资源环境工程系",
-        "track": "stem"
-      },
-      {
-        "name": "섬유공학과",
-        "nameEn": "Textile & Organic Materials Engineering",
-        "nameJa": "繊維工学科",
-        "nameZh": "纺织工程系",
-        "track": "stem"
-      },
-      {
-        "name": "디스플레이공학과",
-        "nameEn": "Display Engineering",
-        "nameJa": "ディスプレイ工学科",
-        "nameZh": "显示工程系",
-        "track": "contract"
-      },
-      {
-        "name": "메카트로닉스공학과",
-        "nameEn": "Mechatronics Engineering",
-        "nameJa": "メカトロニクス工学科",
-        "nameZh": "机电一体化工程系",
-        "track": "stem"
-      },
-      {
-        "name": "안전공학과",
-        "nameEn": "Safety Engineering",
-        "nameJa": "安全工学科",
-        "nameZh": "安全工程系",
-        "track": "stem"
-      },
-      {
-        "name": "수학과",
-        "nameEn": "Mathematics",
-        "nameJa": "数学科",
-        "nameZh": "数学系",
-        "track": "stem"
-      },
-      {
-        "name": "통계학과",
-        "nameEn": "Statistics",
-        "nameJa": "統計学科",
-        "nameZh": "统计学系",
-        "track": "stem"
-      },
-      {
-        "name": "천문우주학과",
-        "nameEn": "Astronomy & Space Science",
-        "nameJa": "天文宇宙学科",
-        "nameZh": "天文学系",
-        "track": "stem"
-      },
-      {
         "name": "생명과학과",
         "nameEn": "Biological Sciences",
         "nameJa": "生命科学科",
@@ -7716,80 +7403,24 @@
         "track": "stem"
       },
       {
-        "name": "생화학과",
-        "nameEn": "Biochemistry",
-        "nameJa": "生化学科",
-        "nameZh": "生物化学系",
-        "track": "stem"
-      },
-      {
-        "name": "지구환경과학과",
-        "nameEn": "Earth & Environmental Sciences",
-        "nameJa": "地球環境科学科",
-        "nameZh": "地球与环境科学系",
-        "track": "stem"
-      },
-      {
-        "name": "대기과학과",
-        "nameEn": "Atmospheric Sciences",
-        "nameJa": "大気科学科",
-        "nameZh": "大气科学系",
-        "track": "stem"
-      },
-      {
-        "name": "해양학과",
-        "nameEn": "Oceanography",
-        "nameJa": "海洋学科",
-        "nameZh": "海洋科学系",
-        "track": "stem"
-      },
-      {
-        "name": "기술경영학과",
-        "nameEn": "Management of Technology",
-        "nameJa": "技術経営学科",
-        "nameZh": "技术管理系",
+        "name": "기술경영학부",
+        "nameEn": "Business & Technology Management",
+        "nameJa": "技術経営学部",
+        "nameZh": "技术管理学院",
         "track": "business"
       },
       {
-        "name": "자유전공학부",
-        "nameEn": "Liberal Studies / Open Major",
-        "nameJa": "教養学部・自由専攻",
-        "nameZh": "通识与自由专业学院",
-        "track": "humanities"
+        "name": "산업디자인학과",
+        "nameEn": "Industrial Design",
+        "nameJa": "産業デザイン学科",
+        "nameZh": "工业设计系",
+        "track": "arts"
       },
       {
-        "name": "자연과학통합(Natural Sciences)",
-        "nameEn": "Natural Sciences",
-        "nameJa": "自然科学部",
-        "nameZh": "自然科学综合专业",
-        "track": "stem"
-      },
-      {
-        "name": "응용수학·계산과학",
-        "nameEn": "Applied Mathematics & Computational Science",
-        "nameJa": "応用数学・計算科学",
-        "nameZh": "应用数学与计算科学",
-        "track": "stem"
-      },
-      {
-        "name": "심볼릭시스템·인지과학",
-        "nameEn": "Symbolic Systems & Cognitive Science",
-        "nameJa": "認知科学・シンボリックシステム",
-        "nameZh": "认知科学与符号系统",
-        "track": "stem"
-      },
-      {
-        "name": "전기·컴퓨터공학(EECS)",
-        "nameEn": "Electrical Engineering & Computer Sciences (EECS)",
-        "nameJa": "電気電子・情報工学 (EECS)",
-        "nameZh": "电子工程与计算机科学 (EECS)",
-        "track": "stem"
-      },
-      {
-        "name": "환경과학·지속가능성학",
-        "nameEn": "Environmental Science & Sustainability",
-        "nameJa": "環境科学・サステナビリティ学科",
-        "nameZh": "环境科学与可持续发展系",
+        "name": "융합인재학부",
+        "nameEn": "School of Transdisciplinary Studies",
+        "nameJa": "融合人材学部",
+        "nameZh": "融合人才学院",
         "track": "stem"
       }
     ],
@@ -9053,71 +8684,31 @@
     },
     "majors": [
       {
-        "name": "컴퓨터공학부",
-        "nameEn": "Computer Science",
+        "name": "무은재학부(단일계열 무전공)",
+        "nameEn": "Mueunjae School of Undergraduate Studies (Open Major)",
+        "nameJa": "無垠斎学部（単一系列自由専攻）",
+        "nameZh": "无垠斋学部（单一大类无专业）",
+        "track": "stem"
+      },
+      {
+        "name": "반도체공학과(삼성전자)",
+        "nameEn": "Semiconductor Engineering (Samsung)",
+        "nameJa": "半導体工学科（サムスン契約）",
+        "nameZh": "半导体工程系（三星合同）",
+        "track": "contract"
+      },
+      {
+        "name": "컴퓨터공학과",
+        "nameEn": "Computer Science & Engineering",
         "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
+        "nameZh": "计算机工程系",
         "track": "stem"
       },
       {
-        "name": "전기전자공학부",
+        "name": "전자전기공학과",
         "nameEn": "Electrical Engineering",
-        "nameJa": "電気電子工学部",
-        "nameZh": "电子电气工程学院",
-        "track": "stem"
-      },
-      {
-        "name": "경영학과",
-        "nameEn": "Business Administration",
-        "nameJa": "経営学科",
-        "nameZh": "工商管理系",
-        "track": "business"
-      },
-      {
-        "name": "경제학과",
-        "nameEn": "Economics",
-        "nameJa": "経済学科",
-        "nameZh": "经济学系",
-        "track": "business"
-      },
-      {
-        "name": "기계공학부",
-        "nameEn": "Mechanical Engineering",
-        "nameJa": "機械工学科",
-        "nameZh": "机械工程系",
-        "track": "stem"
-      },
-      {
-        "name": "화학생물공학부",
-        "nameEn": "Chemical Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "심리학과",
-        "nameEn": "Psychology",
-        "nameJa": "心理学科",
-        "nameZh": "心理学系",
-        "track": "humanities"
-      },
-      {
-        "name": "정치외교학과",
-        "nameEn": "Political Science",
-        "nameJa": "政治外交学科",
-        "nameZh": "政治学与国际关系系",
-        "track": "humanities"
-      },
-      {
-        "name": "전산학부",
-        "nameEn": "School of Computing",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "전기및전자공학부",
-        "nameEn": "Electrical Engineering",
+        "nameJa": "電子電気工学科",
+        "nameZh": "电子电气工程系",
         "track": "stem"
       },
       {
@@ -9128,158 +8719,10 @@
         "track": "stem"
       },
       {
-        "name": "항공우주공학과",
-        "nameEn": "Aerospace Engineering",
-        "nameJa": "航空宇宙工学科",
-        "nameZh": "航空航天工程系",
-        "track": "stem"
-      },
-      {
         "name": "신소재공학과",
         "nameEn": "Materials Science & Engineering",
-        "nameJa": "材料工学科",
+        "nameJa": "新素材工学科",
         "nameZh": "材料科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "생명화학공학과",
-        "nameEn": "Chemical & Biomolecular Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "산업및시스템공학과",
-        "nameEn": "Industrial & Systems Engineering",
-        "nameJa": "経営システム工学科",
-        "nameZh": "工业工程系",
-        "track": "stem"
-      },
-      {
-        "name": "수리과학과",
-        "nameEn": "Mathematical Sciences",
-        "nameJa": "数学科",
-        "nameZh": "数学系",
-        "track": "stem"
-      },
-      {
-        "name": "물리학과",
-        "nameEn": "Physics",
-        "nameJa": "物理学科",
-        "nameZh": "物理学系",
-        "track": "stem"
-      },
-      {
-        "name": "화학과",
-        "nameEn": "Chemistry",
-        "nameJa": "化学科",
-        "nameZh": "化学系",
-        "track": "stem"
-      },
-      {
-        "name": "무은재학부",
-        "nameEn": "무은재학부",
-        "track": "stem"
-      },
-      {
-        "name": "반도체공학과(삼성전자)",
-        "nameEn": "Semiconductor Engineering",
-        "nameJa": "半導体工学科",
-        "nameZh": "半导体工程系",
-        "track": "contract"
-      },
-      {
-        "name": "무은재학부(단일계열)",
-        "nameEn": "Mueunjae School of Undergraduate Studies",
-        "track": "stem"
-      },
-      {
-        "name": "IT융합공학과",
-        "nameEn": "Convergence IT Engineering",
-        "track": "stem"
-      },
-      {
-        "name": "컴퓨터공학과",
-        "nameEn": "Computer Science & Engineering",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "소프트웨어학과",
-        "nameEn": "Software Engineering",
-        "nameJa": "ソフトウェア学科",
-        "nameZh": "软件工程系",
-        "track": "stem"
-      },
-      {
-        "name": "인공지능학과",
-        "nameEn": "Artificial Intelligence",
-        "nameJa": "人工知能学科",
-        "nameZh": "人工智能系",
-        "track": "stem"
-      },
-      {
-        "name": "데이터사이언스학과",
-        "nameEn": "Data Science",
-        "nameJa": "データサイエンス学科",
-        "nameZh": "数据科学系",
-        "track": "stem"
-      },
-      {
-        "name": "사이버보안학과",
-        "nameEn": "Cybersecurity",
-        "nameJa": "サイバーセキュリティ学科",
-        "nameZh": "网络安全系",
-        "track": "stem"
-      },
-      {
-        "name": "정보통신공학과",
-        "nameEn": "Information & Communication Engineering",
-        "nameJa": "情報通信工学科",
-        "nameZh": "信息通信工程系",
-        "track": "stem"
-      },
-      {
-        "name": "게임공학과",
-        "nameEn": "Game Engineering",
-        "nameJa": "ゲーム工学科",
-        "nameZh": "游戏工程系",
-        "track": "stem"
-      },
-      {
-        "name": "융합소프트웨어학과",
-        "nameEn": "Convergence Software",
-        "nameJa": "融合ソフトウェア学科",
-        "nameZh": "融合软件系",
-        "track": "stem"
-      },
-      {
-        "name": "지능형로봇학과",
-        "nameEn": "Intelligent Robotics",
-        "nameJa": "知能ロボット学科",
-        "nameZh": "智能机器人系",
-        "track": "stem"
-      },
-      {
-        "name": "클라우드·네트워크공학과",
-        "nameEn": "Cloud & Network Engineering",
-        "nameJa": "クラウドネットワーク工学科",
-        "nameZh": "云计算与网络工程系",
-        "track": "stem"
-      },
-      {
-        "name": "반도체공학과",
-        "nameEn": "Semiconductor Engineering",
-        "nameJa": "半導体工学科",
-        "nameZh": "半导体工程系",
-        "track": "contract"
-      },
-      {
-        "name": "미래자동차공학과",
-        "nameEn": "Future Mobility & Automotive Engineering",
-        "nameJa": "自動車モビリティ工学科",
-        "nameZh": "车辆与智能出行工程系",
         "track": "stem"
       },
       {
@@ -9290,129 +8733,17 @@
         "track": "stem"
       },
       {
-        "name": "고분자공학과",
-        "nameEn": "Polymer Science & Engineering",
-        "nameJa": "高分子工学科",
-        "nameZh": "高分子材料与工程系",
+        "name": "산업경영공학과",
+        "nameEn": "Industrial & Management Engineering",
+        "nameJa": "産業経営工学科",
+        "nameZh": "工业管理工程系",
         "track": "stem"
       },
       {
-        "name": "에너지공학과",
-        "nameEn": "Energy Engineering",
-        "nameJa": "エネルギー工学科",
-        "nameZh": "能源工程系",
-        "track": "stem"
-      },
-      {
-        "name": "원자력공학과",
-        "nameEn": "Nuclear Engineering",
-        "nameJa": "原子力工学科",
-        "nameZh": "核工程系",
-        "track": "stem"
-      },
-      {
-        "name": "산업공학과",
-        "nameEn": "Industrial & Systems Engineering",
-        "nameJa": "経営システム工学科",
-        "nameZh": "工业工程系",
-        "track": "stem"
-      },
-      {
-        "name": "건축학과",
-        "nameEn": "Architecture (5-Year)",
-        "nameJa": "建築学科",
-        "nameZh": "建筑学系",
-        "track": "stem"
-      },
-      {
-        "name": "건축공학과",
-        "nameEn": "Architectural Engineering",
-        "nameJa": "建築工学科",
-        "nameZh": "建筑工程系",
-        "track": "stem"
-      },
-      {
-        "name": "토목공학과",
-        "nameEn": "Civil & Environmental Engineering",
-        "nameJa": "土木工学科",
-        "nameZh": "土木工程系",
-        "track": "stem"
-      },
-      {
-        "name": "도시공학과",
-        "nameEn": "Urban Planning & Engineering",
-        "nameJa": "都市工学科",
-        "nameZh": "城乡规划与城市工程系",
-        "track": "stem"
-      },
-      {
-        "name": "교통공학과",
-        "nameEn": "Transportation Engineering",
-        "nameJa": "交通工学科",
-        "nameZh": "交通工程系",
-        "track": "stem"
-      },
-      {
-        "name": "환경공학과",
-        "nameEn": "Environmental Engineering",
-        "nameJa": "環境工学科",
-        "nameZh": "环境工程系",
-        "track": "stem"
-      },
-      {
-        "name": "생명공학과",
-        "nameEn": "Biotechnology & Bioengineering",
-        "nameJa": "生命工学科",
-        "nameZh": "生物工程系",
-        "track": "stem"
-      },
-      {
-        "name": "의공학과",
-        "nameEn": "Biomedical Engineering",
-        "nameJa": "医用生体工学科",
-        "nameZh": "生物医学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "조선해양공학과",
-        "nameEn": "Naval Architecture & Ocean Engineering",
-        "nameJa": "船舶海洋工学科",
-        "nameZh": "船舶与海洋工程系",
-        "track": "stem"
-      },
-      {
-        "name": "자원환경공학과",
-        "nameEn": "Energy Resources Engineering",
-        "nameJa": "資源環境工学科",
-        "nameZh": "资源环境工程系",
-        "track": "stem"
-      },
-      {
-        "name": "섬유공학과",
-        "nameEn": "Textile & Organic Materials Engineering",
-        "nameJa": "繊維工学科",
-        "nameZh": "纺织工程系",
-        "track": "stem"
-      },
-      {
-        "name": "디스플레이공학과",
-        "nameEn": "Display Engineering",
-        "nameJa": "ディスプレイ工学科",
-        "nameZh": "显示工程系",
-        "track": "contract"
-      },
-      {
-        "name": "메카트로닉스공학과",
-        "nameEn": "Mechatronics Engineering",
-        "nameJa": "メカトロニクス工学科",
-        "nameZh": "机电一体化工程系",
-        "track": "stem"
-      },
-      {
-        "name": "안전공학과",
-        "nameEn": "Safety Engineering",
-        "nameJa": "安全工学科",
-        "nameZh": "安全工程系",
+        "name": "IT융합공학과",
+        "nameEn": "Convergence IT Engineering",
+        "nameJa": "IT融合工学科",
+        "nameZh": "IT融合工程系",
         "track": "stem"
       },
       {
@@ -9423,115 +8754,24 @@
         "track": "stem"
       },
       {
-        "name": "통계학과",
-        "nameEn": "Statistics",
-        "nameJa": "統計学科",
-        "nameZh": "统计学系",
+        "name": "물리학과",
+        "nameEn": "Physics",
+        "nameJa": "物理学科",
+        "nameZh": "物理系",
         "track": "stem"
       },
       {
-        "name": "천문우주학과",
-        "nameEn": "Astronomy & Space Science",
-        "nameJa": "天文宇宙学科",
-        "nameZh": "天文学系",
+        "name": "화학과",
+        "nameEn": "Chemistry",
+        "nameJa": "化学科",
+        "nameZh": "化学系",
         "track": "stem"
       },
       {
         "name": "생명과학과",
-        "nameEn": "Biological Sciences",
+        "nameEn": "Life Sciences",
         "nameJa": "生命科学科",
         "nameZh": "生命科学系",
-        "track": "stem"
-      },
-      {
-        "name": "생화학과",
-        "nameEn": "Biochemistry",
-        "nameJa": "生化学科",
-        "nameZh": "生物化学系",
-        "track": "stem"
-      },
-      {
-        "name": "지구환경과학과",
-        "nameEn": "Earth & Environmental Sciences",
-        "nameJa": "地球環境科学科",
-        "nameZh": "地球与环境科学系",
-        "track": "stem"
-      },
-      {
-        "name": "대기과학과",
-        "nameEn": "Atmospheric Sciences",
-        "nameJa": "大気科学科",
-        "nameZh": "大气科学系",
-        "track": "stem"
-      },
-      {
-        "name": "해양학과",
-        "nameEn": "Oceanography",
-        "nameJa": "海洋学科",
-        "nameZh": "海洋科学系",
-        "track": "stem"
-      },
-      {
-        "name": "뇌인지과학과",
-        "nameEn": "Brain & Cognitive Sciences",
-        "nameJa": "脳認知科学科",
-        "nameZh": "脑与认知科学系",
-        "track": "stem"
-      },
-      {
-        "name": "기술경영학과",
-        "nameEn": "Management of Technology",
-        "nameJa": "技術経営学科",
-        "nameZh": "技术管理系",
-        "track": "business"
-      },
-      {
-        "name": "자유전공학부",
-        "nameEn": "Liberal Studies / Open Major",
-        "nameJa": "教養学部・自由専攻",
-        "nameZh": "通识与自由专业学院",
-        "track": "humanities"
-      },
-      {
-        "name": "산업디자인학과",
-        "nameEn": "Industrial Design",
-        "nameJa": "インダストリアルデザイン学科",
-        "nameZh": "工业设计系",
-        "track": "arts"
-      },
-      {
-        "name": "자연과학통합(Natural Sciences)",
-        "nameEn": "Natural Sciences",
-        "nameJa": "自然科学部",
-        "nameZh": "自然科学综合专业",
-        "track": "stem"
-      },
-      {
-        "name": "응용수학·계산과학",
-        "nameEn": "Applied Mathematics & Computational Science",
-        "nameJa": "応用数学・計算科学",
-        "nameZh": "应用数学与计算科学",
-        "track": "stem"
-      },
-      {
-        "name": "심볼릭시스템·인지과학",
-        "nameEn": "Symbolic Systems & Cognitive Science",
-        "nameJa": "認知科学・シンボリックシステム",
-        "nameZh": "认知科学与符号系统",
-        "track": "stem"
-      },
-      {
-        "name": "전기·컴퓨터공학(EECS)",
-        "nameEn": "Electrical Engineering & Computer Sciences (EECS)",
-        "nameJa": "電気電子・情報工学 (EECS)",
-        "nameZh": "电子工程与计算机科学 (EECS)",
-        "track": "stem"
-      },
-      {
-        "name": "환경과학·지속가능성학",
-        "nameEn": "Environmental Science & Sustainability",
-        "nameJa": "環境科学・サステナビリティ学科",
-        "nameZh": "环境科学与可持续发展系",
         "track": "stem"
       }
     ],
@@ -45216,158 +44456,31 @@
     },
     "majors": [
       {
-        "name": "컴퓨터공학부",
-        "nameEn": "Computer Science",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "전기전자공학부",
-        "nameEn": "Electrical Engineering",
-        "nameJa": "電気電子工学部",
-        "nameZh": "电子电气工程学院",
-        "track": "stem"
-      },
-      {
-        "name": "경영학과",
-        "nameEn": "Business Administration",
-        "nameJa": "経営学科",
-        "nameZh": "工商管理系",
-        "track": "business"
-      },
-      {
-        "name": "경제학과",
-        "nameEn": "Economics",
-        "nameJa": "経済学科",
-        "nameZh": "经济学系",
-        "track": "business"
-      },
-      {
-        "name": "기계공학부",
-        "nameEn": "Mechanical Engineering",
-        "nameJa": "機械工学科",
-        "nameZh": "机械工程系",
-        "track": "stem"
-      },
-      {
-        "name": "화학생물공학부",
-        "nameEn": "Chemical Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "심리학과",
-        "nameEn": "Psychology",
-        "nameJa": "心理学科",
-        "nameZh": "心理学系",
-        "track": "humanities"
-      },
-      {
-        "name": "정치외교학과",
-        "nameEn": "Political Science",
-        "nameJa": "政治外交学科",
-        "nameZh": "政治学与国际关系系",
-        "track": "humanities"
-      },
-      {
-        "name": "전산학부",
-        "nameEn": "School of Computing",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "전기및전자공학부",
-        "nameEn": "Electrical Engineering",
-        "track": "stem"
-      },
-      {
-        "name": "기계공학과",
-        "nameEn": "Mechanical Engineering",
-        "nameJa": "機械工学科",
-        "nameZh": "机械工程系",
-        "track": "stem"
-      },
-      {
-        "name": "항공우주공학과",
-        "nameEn": "Aerospace Engineering",
-        "nameJa": "航空宇宙工学科",
-        "nameZh": "航空航天工程系",
-        "track": "stem"
-      },
-      {
-        "name": "신소재공학과",
-        "nameEn": "Materials Science & Engineering",
-        "nameJa": "材料工学科",
-        "nameZh": "材料科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "생명화학공학과",
-        "nameEn": "Chemical & Biomolecular Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "산업및시스템공학과",
-        "nameEn": "Industrial & Systems Engineering",
-        "nameJa": "経営システム工学科",
-        "nameZh": "工业工程系",
-        "track": "stem"
-      },
-      {
-        "name": "수리과학과",
-        "nameEn": "Mathematical Sciences",
-        "nameJa": "数学科",
-        "nameZh": "数学系",
-        "track": "stem"
-      },
-      {
-        "name": "물리학과",
-        "nameEn": "Physics",
-        "nameJa": "物理学科",
-        "nameZh": "物理学系",
-        "track": "stem"
-      },
-      {
-        "name": "화학과",
-        "nameEn": "Chemistry",
-        "nameJa": "化学科",
-        "nameZh": "化学系",
+        "name": "이공계열(무전공)",
+        "nameEn": "Science & Engineering Track (Open Major)",
+        "nameJa": "理工系列（自由専攻）",
+        "nameZh": "理工大类（自由选专业）",
         "track": "stem"
       },
       {
         "name": "경영계열(기술경영)",
-        "nameEn": "Business Administration",
-        "nameJa": "経営学科",
-        "nameZh": "工商管理系",
+        "nameEn": "Management Track (Technology Management)",
+        "nameJa": "経営系列（技術経営）",
+        "nameZh": "管理大类（技术管理）",
         "track": "business"
       },
       {
-        "name": "이공계열(신소재·배터리)",
-        "nameEn": "이공계열(신소재·배터리)",
-        "track": "stem"
-      },
-      {
-        "name": "이공계열(반도체·AI)",
-        "nameEn": "이공계열(반도체·AI)",
-        "track": "stem"
+        "name": "반도체공학과(삼성전자)",
+        "nameEn": "Semiconductor Engineering (Samsung)",
+        "nameJa": "半導体工学科（サムスン契約）",
+        "nameZh": "半导体工程系（三星合同）",
+        "track": "contract"
       },
       {
         "name": "컴퓨터공학과",
         "nameEn": "Computer Science & Engineering",
         "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "소프트웨어학과",
-        "nameEn": "Software Engineering",
-        "nameJa": "ソフトウェア学科",
-        "nameZh": "软件工程系",
+        "nameZh": "计算机工程系",
         "track": "stem"
       },
       {
@@ -45378,87 +44491,45 @@
         "track": "stem"
       },
       {
-        "name": "데이터사이언스학과",
-        "nameEn": "Data Science",
-        "nameJa": "データサイエンス学科",
-        "nameZh": "数据科学系",
+        "name": "전기전자공학과",
+        "nameEn": "Electrical Engineering",
+        "nameJa": "電気電子工学科",
+        "nameZh": "电子电气工程系",
         "track": "stem"
       },
       {
-        "name": "사이버보안학과",
-        "nameEn": "Cybersecurity",
-        "nameJa": "サイバーセキュリティ学科",
-        "nameZh": "网络安全系",
+        "name": "기계공학과",
+        "nameEn": "Mechanical Engineering",
+        "nameJa": "機械工学科",
+        "nameZh": "机械工程系",
         "track": "stem"
       },
       {
-        "name": "정보통신공학과",
-        "nameEn": "Information & Communication Engineering",
-        "nameJa": "情報通信工学科",
-        "nameZh": "信息通信工程系",
+        "name": "에너지화학공학과",
+        "nameEn": "Energy & Chemical Engineering",
+        "nameJa": "エネルギー化学工学科",
+        "nameZh": "能源化学工程系",
         "track": "stem"
       },
       {
-        "name": "게임공학과",
-        "nameEn": "Game Engineering",
-        "nameJa": "ゲーム工学科",
-        "nameZh": "游戏工程系",
+        "name": "신소재공학과",
+        "nameEn": "Materials Science & Engineering",
+        "nameJa": "新素材工学科",
+        "nameZh": "材料科学与工程系",
         "track": "stem"
       },
       {
-        "name": "융합소프트웨어학과",
-        "nameEn": "Convergence Software",
-        "nameJa": "融合ソフトウェア学科",
-        "nameZh": "融合软件系",
+        "name": "바이오메디컬공학과",
+        "nameEn": "Biomedical Engineering",
+        "nameJa": "バイオメディカル工学科",
+        "nameZh": "生物医学工程系",
         "track": "stem"
       },
       {
-        "name": "지능형로봇학과",
-        "nameEn": "Intelligent Robotics",
-        "nameJa": "知能ロボット学科",
-        "nameZh": "智能机器人系",
-        "track": "stem"
-      },
-      {
-        "name": "클라우드·네트워크공학과",
-        "nameEn": "Cloud & Network Engineering",
-        "nameJa": "クラウドネットワーク工学科",
-        "nameZh": "云计算与网络工程系",
-        "track": "stem"
-      },
-      {
-        "name": "반도체공학과",
-        "nameEn": "Semiconductor Engineering",
-        "nameJa": "半導体工学科",
-        "nameZh": "半导体工程系",
-        "track": "contract"
-      },
-      {
-        "name": "미래자동차공학과",
-        "nameEn": "Future Mobility & Automotive Engineering",
-        "nameJa": "自動車モビリティ工学科",
-        "nameZh": "车辆与智能出行工程系",
-        "track": "stem"
-      },
-      {
-        "name": "화학공학과",
-        "nameEn": "Chemical Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "고분자공학과",
-        "nameEn": "Polymer Science & Engineering",
-        "nameJa": "高分子工学科",
-        "nameZh": "高分子材料与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "에너지공학과",
-        "nameEn": "Energy Engineering",
-        "nameJa": "エネルギー工学科",
-        "nameZh": "能源工程系",
+        "name": "산업공학과",
+        "nameEn": "Industrial Engineering",
+        "nameJa": "産業工学科",
+        "nameZh": "工业工程系",
         "track": "stem"
       },
       {
@@ -45469,129 +44540,24 @@
         "track": "stem"
       },
       {
-        "name": "산업공학과",
-        "nameEn": "Industrial & Systems Engineering",
-        "nameJa": "経営システム工学科",
-        "nameZh": "工业工程系",
+        "name": "수리과학과",
+        "nameEn": "Mathematical Sciences",
+        "nameJa": "数理科学科",
+        "nameZh": "数学科学系",
         "track": "stem"
       },
       {
-        "name": "건축학과",
-        "nameEn": "Architecture (5-Year)",
-        "nameJa": "建築学科",
-        "nameZh": "建筑学系",
+        "name": "물리학과",
+        "nameEn": "Physics",
+        "nameJa": "物理学科",
+        "nameZh": "物理系",
         "track": "stem"
       },
       {
-        "name": "건축공학과",
-        "nameEn": "Architectural Engineering",
-        "nameJa": "建築工学科",
-        "nameZh": "建筑工程系",
-        "track": "stem"
-      },
-      {
-        "name": "토목공학과",
-        "nameEn": "Civil & Environmental Engineering",
-        "nameJa": "土木工学科",
-        "nameZh": "土木工程系",
-        "track": "stem"
-      },
-      {
-        "name": "도시공학과",
-        "nameEn": "Urban Planning & Engineering",
-        "nameJa": "都市工学科",
-        "nameZh": "城乡规划与城市工程系",
-        "track": "stem"
-      },
-      {
-        "name": "교통공학과",
-        "nameEn": "Transportation Engineering",
-        "nameJa": "交通工学科",
-        "nameZh": "交通工程系",
-        "track": "stem"
-      },
-      {
-        "name": "환경공학과",
-        "nameEn": "Environmental Engineering",
-        "nameJa": "環境工学科",
-        "nameZh": "环境工程系",
-        "track": "stem"
-      },
-      {
-        "name": "생명공학과",
-        "nameEn": "Biotechnology & Bioengineering",
-        "nameJa": "生命工学科",
-        "nameZh": "生物工程系",
-        "track": "stem"
-      },
-      {
-        "name": "의공학과",
-        "nameEn": "Biomedical Engineering",
-        "nameJa": "医用生体工学科",
-        "nameZh": "生物医学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "조선해양공학과",
-        "nameEn": "Naval Architecture & Ocean Engineering",
-        "nameJa": "船舶海洋工学科",
-        "nameZh": "船舶与海洋工程系",
-        "track": "stem"
-      },
-      {
-        "name": "자원환경공학과",
-        "nameEn": "Energy Resources Engineering",
-        "nameJa": "資源環境工学科",
-        "nameZh": "资源环境工程系",
-        "track": "stem"
-      },
-      {
-        "name": "섬유공학과",
-        "nameEn": "Textile & Organic Materials Engineering",
-        "nameJa": "繊維工学科",
-        "nameZh": "纺织工程系",
-        "track": "stem"
-      },
-      {
-        "name": "디스플레이공학과",
-        "nameEn": "Display Engineering",
-        "nameJa": "ディスプレイ工学科",
-        "nameZh": "显示工程系",
-        "track": "contract"
-      },
-      {
-        "name": "메카트로닉스공학과",
-        "nameEn": "Mechatronics Engineering",
-        "nameJa": "メカトロニクス工学科",
-        "nameZh": "机电一体化工程系",
-        "track": "stem"
-      },
-      {
-        "name": "안전공학과",
-        "nameEn": "Safety Engineering",
-        "nameJa": "安全工学科",
-        "nameZh": "安全工程系",
-        "track": "stem"
-      },
-      {
-        "name": "수학과",
-        "nameEn": "Mathematics",
-        "nameJa": "数学科",
-        "nameZh": "数学系",
-        "track": "stem"
-      },
-      {
-        "name": "통계학과",
-        "nameEn": "Statistics",
-        "nameJa": "統計学科",
-        "nameZh": "统计学系",
-        "track": "stem"
-      },
-      {
-        "name": "천문우주학과",
-        "nameEn": "Astronomy & Space Science",
-        "nameJa": "天文宇宙学科",
-        "nameZh": "天文学系",
+        "name": "화학과",
+        "nameEn": "Chemistry",
+        "nameJa": "化学科",
+        "nameZh": "化学系",
         "track": "stem"
       },
       {
@@ -45602,95 +44568,11 @@
         "track": "stem"
       },
       {
-        "name": "생화학과",
-        "nameEn": "Biochemistry",
-        "nameJa": "生化学科",
-        "nameZh": "生物化学系",
-        "track": "stem"
-      },
-      {
-        "name": "지구환경과학과",
-        "nameEn": "Earth & Environmental Sciences",
-        "nameJa": "地球環境科学科",
-        "nameZh": "地球与环境科学系",
-        "track": "stem"
-      },
-      {
-        "name": "대기과학과",
-        "nameEn": "Atmospheric Sciences",
-        "nameJa": "大気科学科",
-        "nameZh": "大气科学系",
-        "track": "stem"
-      },
-      {
-        "name": "해양학과",
-        "nameEn": "Oceanography",
-        "nameJa": "海洋学科",
-        "nameZh": "海洋科学系",
-        "track": "stem"
-      },
-      {
-        "name": "뇌인지과학과",
-        "nameEn": "Brain & Cognitive Sciences",
-        "nameJa": "脳認知科学科",
-        "nameZh": "脑与认知科学系",
-        "track": "stem"
-      },
-      {
-        "name": "기술경영학과",
-        "nameEn": "Management of Technology",
-        "nameJa": "技術経営学科",
-        "nameZh": "技术管理系",
-        "track": "business"
-      },
-      {
-        "name": "자유전공학부",
-        "nameEn": "Liberal Studies / Open Major",
-        "nameJa": "教養学部・自由専攻",
-        "nameZh": "通识与自由专业学院",
-        "track": "humanities"
-      },
-      {
-        "name": "산업디자인학과",
-        "nameEn": "Industrial Design",
-        "nameJa": "インダストリアルデザイン学科",
-        "nameZh": "工业设计系",
+        "name": "디자인학과",
+        "nameEn": "Design",
+        "nameJa": "デザイン学科",
+        "nameZh": "设计系",
         "track": "arts"
-      },
-      {
-        "name": "자연과학통합(Natural Sciences)",
-        "nameEn": "Natural Sciences",
-        "nameJa": "自然科学部",
-        "nameZh": "自然科学综合专业",
-        "track": "stem"
-      },
-      {
-        "name": "응용수학·계산과학",
-        "nameEn": "Applied Mathematics & Computational Science",
-        "nameJa": "応用数学・計算科学",
-        "nameZh": "应用数学与计算科学",
-        "track": "stem"
-      },
-      {
-        "name": "심볼릭시스템·인지과학",
-        "nameEn": "Symbolic Systems & Cognitive Science",
-        "nameJa": "認知科学・シンボリックシステム",
-        "nameZh": "认知科学与符号系统",
-        "track": "stem"
-      },
-      {
-        "name": "전기·컴퓨터공학(EECS)",
-        "nameEn": "Electrical Engineering & Computer Sciences (EECS)",
-        "nameJa": "電気電子・情報工学 (EECS)",
-        "nameZh": "电子工程与计算机科学 (EECS)",
-        "track": "stem"
-      },
-      {
-        "name": "환경과학·지속가능성학",
-        "nameEn": "Environmental Science & Sustainability",
-        "nameJa": "環境科学・サステナビリティ学科",
-        "nameZh": "环境科学与可持续发展系",
-        "track": "stem"
       }
     ],
     "yieldRate": 66.1,
@@ -46790,120 +45672,52 @@
     },
     "majors": [
       {
-        "name": "컴퓨터공학부",
-        "nameEn": "Computer Science",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
+        "name": "기초교육학부(무전공)",
+        "nameEn": "Division of Liberal Arts & Sciences (Open Major)",
+        "nameJa": "基礎教育学部（自由専攻）",
+        "nameZh": "基础教育学部（自由选专业）",
         "track": "stem"
       },
       {
-        "name": "전기전자공학부",
-        "nameEn": "Electrical Engineering",
-        "nameJa": "電気電子工学部",
-        "nameZh": "电子电气工程学院",
+        "name": "반도체공학과(삼성전자)",
+        "nameEn": "Semiconductor Engineering (Samsung)",
+        "nameJa": "半導体工学科（サムスン契約）",
+        "nameZh": "半导体工程系（三星合同）",
+        "track": "contract"
+      },
+      {
+        "name": "전기전자컴퓨터공학부",
+        "nameEn": "Electrical Engineering & Computer Science",
+        "nameJa": "電気電子コンピュータ工学部",
+        "nameZh": "电子电气与计算机工程学院",
         "track": "stem"
       },
       {
-        "name": "경영학과",
-        "nameEn": "Business Administration",
-        "nameJa": "経営学科",
-        "nameZh": "工商管理系",
-        "track": "business"
-      },
-      {
-        "name": "경제학과",
-        "nameEn": "Economics",
-        "nameJa": "経済学科",
-        "nameZh": "经济学系",
-        "track": "business"
-      },
-      {
-        "name": "기계공학부",
-        "nameEn": "Mechanical Engineering",
-        "nameJa": "機械工学科",
-        "nameZh": "机械工程系",
-        "track": "stem"
-      },
-      {
-        "name": "화학생물공학부",
-        "nameEn": "Chemical Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "심리학과",
-        "nameEn": "Psychology",
-        "nameJa": "心理学科",
-        "nameZh": "心理学系",
-        "track": "humanities"
-      },
-      {
-        "name": "정치외교학과",
-        "nameEn": "Political Science",
-        "nameJa": "政治外交学科",
-        "nameZh": "政治学与国际关系系",
-        "track": "humanities"
-      },
-      {
-        "name": "전산학부",
-        "nameEn": "School of Computing",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "전기및전자공학부",
-        "nameEn": "Electrical Engineering",
-        "track": "stem"
-      },
-      {
-        "name": "기계공학과",
-        "nameEn": "Mechanical Engineering",
-        "nameJa": "機械工学科",
-        "nameZh": "机械工程系",
-        "track": "stem"
-      },
-      {
-        "name": "항공우주공학과",
-        "nameEn": "Aerospace Engineering",
-        "nameJa": "航空宇宙工学科",
-        "nameZh": "航空航天工程系",
+        "name": "기계로봇공학과",
+        "nameEn": "Mechanical & Robotics Engineering",
+        "nameJa": "機械ロボット工学科",
+        "nameZh": "机械与机器人工程系",
         "track": "stem"
       },
       {
         "name": "신소재공학과",
         "nameEn": "Materials Science & Engineering",
-        "nameJa": "材料工学科",
+        "nameJa": "新素材工学科",
         "nameZh": "材料科学与工程系",
         "track": "stem"
       },
       {
-        "name": "생명화학공학과",
-        "nameEn": "Chemical & Biomolecular Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
+        "name": "환경·에너지공학과",
+        "nameEn": "Environment & Energy Engineering",
+        "nameJa": "環境・エネルギー工学科",
+        "nameZh": "环境与能源工程系",
         "track": "stem"
       },
       {
-        "name": "산업및시스템공학과",
-        "nameEn": "Industrial & Systems Engineering",
-        "nameJa": "経営システム工学科",
-        "nameZh": "工业工程系",
-        "track": "stem"
-      },
-      {
-        "name": "수리과학과",
-        "nameEn": "Mathematical Sciences",
-        "nameJa": "数学科",
-        "nameZh": "数学系",
-        "track": "stem"
-      },
-      {
-        "name": "물리학과",
-        "nameEn": "Physics",
-        "nameJa": "物理学科",
-        "nameZh": "物理学系",
+        "name": "물리·광과학과",
+        "nameEn": "Physics & Photon Science",
+        "nameJa": "物理・光科学科",
+        "nameZh": "物理与光子科学系",
         "track": "stem"
       },
       {
@@ -46914,353 +45728,17 @@
         "track": "stem"
       },
       {
-        "name": "기초교육학부(AI·전기전자)",
-        "nameEn": "Education",
-        "nameJa": "教育学科",
-        "nameZh": "教育学系",
-        "track": "humanities"
-      },
-      {
-        "name": "반도체시스템공학과",
-        "nameEn": "Semiconductor Engineering",
-        "nameJa": "半導体工学科",
-        "nameZh": "半导体工程系",
-        "track": "contract"
-      },
-      {
-        "name": "컴퓨터공학과",
-        "nameEn": "Computer Science & Engineering",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "소프트웨어학과",
-        "nameEn": "Software Engineering",
-        "nameJa": "ソフトウェア学科",
-        "nameZh": "软件工程系",
-        "track": "stem"
-      },
-      {
-        "name": "인공지능학과",
-        "nameEn": "Artificial Intelligence",
-        "nameJa": "人工知能学科",
-        "nameZh": "人工智能系",
-        "track": "stem"
-      },
-      {
-        "name": "데이터사이언스학과",
-        "nameEn": "Data Science",
-        "nameJa": "データサイエンス学科",
-        "nameZh": "数据科学系",
-        "track": "stem"
-      },
-      {
-        "name": "사이버보안학과",
-        "nameEn": "Cybersecurity",
-        "nameJa": "サイバーセキュリティ学科",
-        "nameZh": "网络安全系",
-        "track": "stem"
-      },
-      {
-        "name": "정보통신공학과",
-        "nameEn": "Information & Communication Engineering",
-        "nameJa": "情報通信工学科",
-        "nameZh": "信息通信工程系",
-        "track": "stem"
-      },
-      {
-        "name": "게임공학과",
-        "nameEn": "Game Engineering",
-        "nameJa": "ゲーム工学科",
-        "nameZh": "游戏工程系",
-        "track": "stem"
-      },
-      {
-        "name": "융합소프트웨어학과",
-        "nameEn": "Convergence Software",
-        "nameJa": "融合ソフトウェア学科",
-        "nameZh": "融合软件系",
-        "track": "stem"
-      },
-      {
-        "name": "지능형로봇학과",
-        "nameEn": "Intelligent Robotics",
-        "nameJa": "知能ロボット学科",
-        "nameZh": "智能机器人系",
-        "track": "stem"
-      },
-      {
-        "name": "클라우드·네트워크공학과",
-        "nameEn": "Cloud & Network Engineering",
-        "nameJa": "クラウドネットワーク工学科",
-        "nameZh": "云计算与网络工程系",
-        "track": "stem"
-      },
-      {
-        "name": "반도체공학과",
-        "nameEn": "Semiconductor Engineering",
-        "nameJa": "半導体工学科",
-        "nameZh": "半导体工程系",
-        "track": "contract"
-      },
-      {
-        "name": "미래자동차공학과",
-        "nameEn": "Future Mobility & Automotive Engineering",
-        "nameJa": "自動車モビリティ工学科",
-        "nameZh": "车辆与智能出行工程系",
-        "track": "stem"
-      },
-      {
-        "name": "화학공학과",
-        "nameEn": "Chemical Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "고분자공학과",
-        "nameEn": "Polymer Science & Engineering",
-        "nameJa": "高分子工学科",
-        "nameZh": "高分子材料与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "에너지공학과",
-        "nameEn": "Energy Engineering",
-        "nameJa": "エネルギー工学科",
-        "nameZh": "能源工程系",
-        "track": "stem"
-      },
-      {
-        "name": "원자력공학과",
-        "nameEn": "Nuclear Engineering",
-        "nameJa": "原子力工学科",
-        "nameZh": "核工程系",
-        "track": "stem"
-      },
-      {
-        "name": "산업공학과",
-        "nameEn": "Industrial & Systems Engineering",
-        "nameJa": "経営システム工学科",
-        "nameZh": "工业工程系",
-        "track": "stem"
-      },
-      {
-        "name": "건축학과",
-        "nameEn": "Architecture (5-Year)",
-        "nameJa": "建築学科",
-        "nameZh": "建筑学系",
-        "track": "stem"
-      },
-      {
-        "name": "건축공학과",
-        "nameEn": "Architectural Engineering",
-        "nameJa": "建築工学科",
-        "nameZh": "建筑工程系",
-        "track": "stem"
-      },
-      {
-        "name": "토목공학과",
-        "nameEn": "Civil & Environmental Engineering",
-        "nameJa": "土木工学科",
-        "nameZh": "土木工程系",
-        "track": "stem"
-      },
-      {
-        "name": "도시공학과",
-        "nameEn": "Urban Planning & Engineering",
-        "nameJa": "都市工学科",
-        "nameZh": "城乡规划与城市工程系",
-        "track": "stem"
-      },
-      {
-        "name": "교통공학과",
-        "nameEn": "Transportation Engineering",
-        "nameJa": "交通工学科",
-        "nameZh": "交通工程系",
-        "track": "stem"
-      },
-      {
-        "name": "환경공학과",
-        "nameEn": "Environmental Engineering",
-        "nameJa": "環境工学科",
-        "nameZh": "环境工程系",
-        "track": "stem"
-      },
-      {
-        "name": "생명공학과",
-        "nameEn": "Biotechnology & Bioengineering",
-        "nameJa": "生命工学科",
-        "nameZh": "生物工程系",
-        "track": "stem"
-      },
-      {
-        "name": "의공학과",
-        "nameEn": "Biomedical Engineering",
-        "nameJa": "医用生体工学科",
-        "nameZh": "生物医学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "조선해양공학과",
-        "nameEn": "Naval Architecture & Ocean Engineering",
-        "nameJa": "船舶海洋工学科",
-        "nameZh": "船舶与海洋工程系",
-        "track": "stem"
-      },
-      {
-        "name": "자원환경공학과",
-        "nameEn": "Energy Resources Engineering",
-        "nameJa": "資源環境工学科",
-        "nameZh": "资源环境工程系",
-        "track": "stem"
-      },
-      {
-        "name": "섬유공학과",
-        "nameEn": "Textile & Organic Materials Engineering",
-        "nameJa": "繊維工学科",
-        "nameZh": "纺织工程系",
-        "track": "stem"
-      },
-      {
-        "name": "디스플레이공학과",
-        "nameEn": "Display Engineering",
-        "nameJa": "ディスプレイ工学科",
-        "nameZh": "显示工程系",
-        "track": "contract"
-      },
-      {
-        "name": "메카트로닉스공학과",
-        "nameEn": "Mechatronics Engineering",
-        "nameJa": "メカトロニクス工学科",
-        "nameZh": "机电一体化工程系",
-        "track": "stem"
-      },
-      {
-        "name": "안전공학과",
-        "nameEn": "Safety Engineering",
-        "nameJa": "安全工学科",
-        "nameZh": "安全工程系",
-        "track": "stem"
-      },
-      {
-        "name": "수학과",
-        "nameEn": "Mathematics",
-        "nameJa": "数学科",
-        "nameZh": "数学系",
-        "track": "stem"
-      },
-      {
-        "name": "통계학과",
-        "nameEn": "Statistics",
-        "nameJa": "統計学科",
-        "nameZh": "统计学系",
-        "track": "stem"
-      },
-      {
-        "name": "천문우주학과",
-        "nameEn": "Astronomy & Space Science",
-        "nameJa": "天文宇宙学科",
-        "nameZh": "天文学系",
-        "track": "stem"
-      },
-      {
         "name": "생명과학과",
-        "nameEn": "Biological Sciences",
+        "nameEn": "Life Sciences",
         "nameJa": "生命科学科",
         "nameZh": "生命科学系",
         "track": "stem"
       },
       {
-        "name": "생화학과",
-        "nameEn": "Biochemistry",
-        "nameJa": "生化学科",
-        "nameZh": "生物化学系",
-        "track": "stem"
-      },
-      {
-        "name": "지구환경과학과",
-        "nameEn": "Earth & Environmental Sciences",
-        "nameJa": "地球環境科学科",
-        "nameZh": "地球与环境科学系",
-        "track": "stem"
-      },
-      {
-        "name": "대기과학과",
-        "nameEn": "Atmospheric Sciences",
-        "nameJa": "大気科学科",
-        "nameZh": "大气科学系",
-        "track": "stem"
-      },
-      {
-        "name": "해양학과",
-        "nameEn": "Oceanography",
-        "nameJa": "海洋学科",
-        "nameZh": "海洋科学系",
-        "track": "stem"
-      },
-      {
-        "name": "뇌인지과학과",
-        "nameEn": "Brain & Cognitive Sciences",
-        "nameJa": "脳認知科学科",
-        "nameZh": "脑与认知科学系",
-        "track": "stem"
-      },
-      {
-        "name": "기술경영학과",
-        "nameEn": "Management of Technology",
-        "nameJa": "技術経営学科",
-        "nameZh": "技术管理系",
-        "track": "business"
-      },
-      {
-        "name": "자유전공학부",
-        "nameEn": "Liberal Studies / Open Major",
-        "nameJa": "教養学部・自由専攻",
-        "nameZh": "通识与自由专业学院",
-        "track": "humanities"
-      },
-      {
-        "name": "산업디자인학과",
-        "nameEn": "Industrial Design",
-        "nameJa": "インダストリアルデザイン学科",
-        "nameZh": "工业设计系",
-        "track": "arts"
-      },
-      {
-        "name": "자연과학통합(Natural Sciences)",
-        "nameEn": "Natural Sciences",
-        "nameJa": "自然科学部",
-        "nameZh": "自然科学综合专业",
-        "track": "stem"
-      },
-      {
-        "name": "응용수학·계산과학",
-        "nameEn": "Applied Mathematics & Computational Science",
-        "nameJa": "応用数学・計算科学",
-        "nameZh": "应用数学与计算科学",
-        "track": "stem"
-      },
-      {
-        "name": "심볼릭시스템·인지과학",
-        "nameEn": "Symbolic Systems & Cognitive Science",
-        "nameJa": "認知科学・シンボリックシステム",
-        "nameZh": "认知科学与符号系统",
-        "track": "stem"
-      },
-      {
-        "name": "전기·컴퓨터공학(EECS)",
-        "nameEn": "Electrical Engineering & Computer Sciences (EECS)",
-        "nameJa": "電気電子・情報工学 (EECS)",
-        "nameZh": "电子工程与计算机科学 (EECS)",
-        "track": "stem"
-      },
-      {
-        "name": "환경과학·지속가능성학",
-        "nameEn": "Environmental Science & Sustainability",
-        "nameJa": "環境科学・サステナビリティ学科",
-        "nameZh": "环境科学与可持续发展系",
+        "name": "AI융합학과",
+        "nameEn": "AI Convergence",
+        "nameJa": "AI融合学科",
+        "nameZh": "AI融合系",
         "track": "stem"
       }
     ],
@@ -48390,475 +46868,59 @@
     },
     "majors": [
       {
-        "name": "컴퓨터공학부",
-        "nameEn": "Computer Science",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
+        "name": "융복합대학 기초학부(무전공)",
+        "nameEn": "School of Undergraduate Studies (Open Major)",
+        "nameJa": "融複合大学基礎学部（自由専攻）",
+        "nameZh": "融复合大学基础学部（无专业）",
         "track": "stem"
       },
       {
-        "name": "전기전자공학부",
-        "nameEn": "Electrical Engineering",
-        "nameJa": "電気電子工学部",
-        "nameZh": "电子电气工程学院",
-        "track": "stem"
-      },
-      {
-        "name": "경영학과",
-        "nameEn": "Business Administration",
-        "nameJa": "経営学科",
-        "nameZh": "工商管理系",
-        "track": "business"
-      },
-      {
-        "name": "경제학과",
-        "nameEn": "Economics",
-        "nameJa": "経済学科",
-        "nameZh": "经济学系",
-        "track": "business"
-      },
-      {
-        "name": "기계공학부",
-        "nameEn": "Mechanical Engineering",
-        "nameJa": "機械工学科",
-        "nameZh": "机械工程系",
-        "track": "stem"
-      },
-      {
-        "name": "화학생물공학부",
-        "nameEn": "Chemical Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "심리학과",
-        "nameEn": "Psychology",
-        "nameJa": "心理学科",
-        "nameZh": "心理学系",
-        "track": "humanities"
-      },
-      {
-        "name": "정치외교학과",
-        "nameEn": "Political Science",
-        "nameJa": "政治外交学科",
-        "nameZh": "政治学与国际关系系",
-        "track": "humanities"
-      },
-      {
-        "name": "전산학부",
-        "nameEn": "School of Computing",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "전기및전자공학부",
-        "nameEn": "Electrical Engineering",
-        "track": "stem"
-      },
-      {
-        "name": "기계공학과",
-        "nameEn": "Mechanical Engineering",
-        "nameJa": "機械工学科",
-        "nameZh": "机械工程系",
-        "track": "stem"
-      },
-      {
-        "name": "항공우주공학과",
-        "nameEn": "Aerospace Engineering",
-        "nameJa": "航空宇宙工学科",
-        "nameZh": "航空航天工程系",
-        "track": "stem"
-      },
-      {
-        "name": "신소재공학과",
-        "nameEn": "Materials Science & Engineering",
-        "nameJa": "材料工学科",
-        "nameZh": "材料科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "생명화학공학과",
-        "nameEn": "Chemical & Biomolecular Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "산업및시스템공학과",
-        "nameEn": "Industrial & Systems Engineering",
-        "nameJa": "経営システム工学科",
-        "nameZh": "工业工程系",
-        "track": "stem"
-      },
-      {
-        "name": "수리과학과",
-        "nameEn": "Mathematical Sciences",
-        "nameJa": "数学科",
-        "nameZh": "数学系",
-        "track": "stem"
-      },
-      {
-        "name": "물리학과",
-        "nameEn": "Physics",
-        "nameJa": "物理学科",
-        "nameZh": "物理学系",
-        "track": "stem"
-      },
-      {
-        "name": "화학과",
-        "nameEn": "Chemistry",
-        "nameJa": "化学科",
-        "nameZh": "化学系",
-        "track": "stem"
-      },
-      {
-        "name": "반도체공학과(삼성전자 계약)",
-        "nameEn": "Semiconductor Engineering",
-        "nameJa": "半導体工学科",
-        "nameZh": "半导体工程系",
+        "name": "반도체공학과(삼성전자)",
+        "nameEn": "Semiconductor Engineering (Samsung)",
+        "nameJa": "半導体工学科（サムスン契約）",
+        "nameZh": "半导体工程系（三星合同）",
         "track": "contract"
       },
       {
-        "name": "융복합대학 기초학부",
-        "nameEn": "융복합대학 기초학부",
+        "name": "전기전자컴퓨터공학과",
+        "nameEn": "Electrical Engineering & Computer Science",
+        "nameJa": "電気電子コンピュータ工学科",
+        "nameZh": "电子电气与计算机工程系",
         "track": "stem"
       },
       {
-        "name": "컴퓨터공학과",
-        "nameEn": "Computer Science & Engineering",
-        "nameJa": "コンピュータ工学科",
-        "nameZh": "计算机科学与工程系",
-        "track": "stem"
-      },
-      {
-        "name": "소프트웨어학과",
-        "nameEn": "Software Engineering",
-        "nameJa": "ソフトウェア学科",
-        "nameZh": "软件工程系",
-        "track": "stem"
-      },
-      {
-        "name": "인공지능학과",
-        "nameEn": "Artificial Intelligence",
-        "nameJa": "人工知能学科",
-        "nameZh": "人工智能系",
-        "track": "stem"
-      },
-      {
-        "name": "데이터사이언스학과",
-        "nameEn": "Data Science",
-        "nameJa": "データサイエンス学科",
-        "nameZh": "数据科学系",
-        "track": "stem"
-      },
-      {
-        "name": "사이버보안학과",
-        "nameEn": "Cybersecurity",
-        "nameJa": "サイバーセキュリティ学科",
-        "nameZh": "网络安全系",
-        "track": "stem"
-      },
-      {
-        "name": "정보통신공학과",
-        "nameEn": "Information & Communication Engineering",
-        "nameJa": "情報通信工学科",
-        "nameZh": "信息通信工程系",
-        "track": "stem"
-      },
-      {
-        "name": "게임공학과",
-        "nameEn": "Game Engineering",
-        "nameJa": "ゲーム工学科",
-        "nameZh": "游戏工程系",
-        "track": "stem"
-      },
-      {
-        "name": "융합소프트웨어학과",
-        "nameEn": "Convergence Software",
-        "nameJa": "融合ソフトウェア学科",
-        "nameZh": "融合软件系",
-        "track": "stem"
-      },
-      {
-        "name": "지능형로봇학과",
-        "nameEn": "Intelligent Robotics",
-        "nameJa": "知能ロボット学科",
-        "nameZh": "智能机器人系",
-        "track": "stem"
-      },
-      {
-        "name": "클라우드·네트워크공학과",
-        "nameEn": "Cloud & Network Engineering",
-        "nameJa": "クラウドネットワーク工学科",
-        "nameZh": "云计算与网络工程系",
-        "track": "stem"
-      },
-      {
-        "name": "반도체공학과",
-        "nameEn": "Semiconductor Engineering",
-        "nameJa": "半導体工学科",
-        "nameZh": "半导体工程系",
-        "track": "contract"
-      },
-      {
-        "name": "미래자동차공학과",
-        "nameEn": "Future Mobility & Automotive Engineering",
-        "nameJa": "自動車モビリティ工学科",
-        "nameZh": "车辆与智能出行工程系",
-        "track": "stem"
-      },
-      {
-        "name": "화학공학과",
-        "nameEn": "Chemical Engineering",
-        "nameJa": "化学工学科",
-        "nameZh": "化学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "고분자공학과",
-        "nameEn": "Polymer Science & Engineering",
-        "nameJa": "高分子工学科",
-        "nameZh": "高分子材料与工程系",
+        "name": "로봇및기계전자공학과",
+        "nameEn": "Robotics & Mechatronics Engineering",
+        "nameJa": "ロボット及び機械電子工学科",
+        "nameZh": "机器人与机电工程系",
         "track": "stem"
       },
       {
         "name": "에너지공학과",
-        "nameEn": "Energy Engineering",
+        "nameEn": "Energy Science & Engineering",
         "nameJa": "エネルギー工学科",
         "nameZh": "能源工程系",
         "track": "stem"
       },
       {
-        "name": "원자력공학과",
-        "nameEn": "Nuclear Engineering",
-        "nameJa": "原子力工学科",
-        "nameZh": "核工程系",
+        "name": "뇌과학과",
+        "nameEn": "Brain Sciences",
+        "nameJa": "脳科学科",
+        "nameZh": "脑科学系",
         "track": "stem"
       },
       {
-        "name": "산업공학과",
-        "nameEn": "Industrial & Systems Engineering",
-        "nameJa": "経営システム工学科",
-        "nameZh": "工业工程系",
+        "name": "뉴바이올로지학과",
+        "nameEn": "New Biology",
+        "nameJa": "ニューバイオロジー学科",
+        "nameZh": "新生物学系",
         "track": "stem"
       },
       {
-        "name": "건축학과",
-        "nameEn": "Architecture (5-Year)",
-        "nameJa": "建築学科",
-        "nameZh": "建筑学系",
-        "track": "stem"
-      },
-      {
-        "name": "건축공학과",
-        "nameEn": "Architectural Engineering",
-        "nameJa": "建築工学科",
-        "nameZh": "建筑工程系",
-        "track": "stem"
-      },
-      {
-        "name": "토목공학과",
-        "nameEn": "Civil & Environmental Engineering",
-        "nameJa": "土木工学科",
-        "nameZh": "土木工程系",
-        "track": "stem"
-      },
-      {
-        "name": "도시공학과",
-        "nameEn": "Urban Planning & Engineering",
-        "nameJa": "都市工学科",
-        "nameZh": "城乡规划与城市工程系",
-        "track": "stem"
-      },
-      {
-        "name": "교통공학과",
-        "nameEn": "Transportation Engineering",
-        "nameJa": "交通工学科",
-        "nameZh": "交通工程系",
-        "track": "stem"
-      },
-      {
-        "name": "환경공학과",
-        "nameEn": "Environmental Engineering",
-        "nameJa": "環境工学科",
-        "nameZh": "环境工程系",
-        "track": "stem"
-      },
-      {
-        "name": "생명공학과",
-        "nameEn": "Biotechnology & Bioengineering",
-        "nameJa": "生命工学科",
-        "nameZh": "生物工程系",
-        "track": "stem"
-      },
-      {
-        "name": "의공학과",
-        "nameEn": "Biomedical Engineering",
-        "nameJa": "医用生体工学科",
-        "nameZh": "生物医学工程系",
-        "track": "stem"
-      },
-      {
-        "name": "조선해양공학과",
-        "nameEn": "Naval Architecture & Ocean Engineering",
-        "nameJa": "船舶海洋工学科",
-        "nameZh": "船舶与海洋工程系",
-        "track": "stem"
-      },
-      {
-        "name": "자원환경공학과",
-        "nameEn": "Energy Resources Engineering",
-        "nameJa": "資源環境工学科",
-        "nameZh": "资源环境工程系",
-        "track": "stem"
-      },
-      {
-        "name": "섬유공학과",
-        "nameEn": "Textile & Organic Materials Engineering",
-        "nameJa": "繊維工学科",
-        "nameZh": "纺织工程系",
-        "track": "stem"
-      },
-      {
-        "name": "디스플레이공학과",
-        "nameEn": "Display Engineering",
-        "nameJa": "ディスプレイ工学科",
-        "nameZh": "显示工程系",
-        "track": "contract"
-      },
-      {
-        "name": "메카트로닉스공학과",
-        "nameEn": "Mechatronics Engineering",
-        "nameJa": "メカトロニクス工学科",
-        "nameZh": "机电一体化工程系",
-        "track": "stem"
-      },
-      {
-        "name": "안전공학과",
-        "nameEn": "Safety Engineering",
-        "nameJa": "安全工学科",
-        "nameZh": "安全工程系",
-        "track": "stem"
-      },
-      {
-        "name": "수학과",
-        "nameEn": "Mathematics",
-        "nameJa": "数学科",
-        "nameZh": "数学系",
-        "track": "stem"
-      },
-      {
-        "name": "통계학과",
-        "nameEn": "Statistics",
-        "nameJa": "統計学科",
-        "nameZh": "统计学系",
-        "track": "stem"
-      },
-      {
-        "name": "천문우주학과",
-        "nameEn": "Astronomy & Space Science",
-        "nameJa": "天文宇宙学科",
-        "nameZh": "天文学系",
-        "track": "stem"
-      },
-      {
-        "name": "생명과학과",
-        "nameEn": "Biological Sciences",
-        "nameJa": "生命科学科",
-        "nameZh": "生命科学系",
-        "track": "stem"
-      },
-      {
-        "name": "생화학과",
-        "nameEn": "Biochemistry",
-        "nameJa": "生化学科",
-        "nameZh": "生物化学系",
-        "track": "stem"
-      },
-      {
-        "name": "지구환경과학과",
-        "nameEn": "Earth & Environmental Sciences",
-        "nameJa": "地球環境科学科",
-        "nameZh": "地球与环境科学系",
-        "track": "stem"
-      },
-      {
-        "name": "대기과학과",
-        "nameEn": "Atmospheric Sciences",
-        "nameJa": "大気科学科",
-        "nameZh": "大气科学系",
-        "track": "stem"
-      },
-      {
-        "name": "해양학과",
-        "nameEn": "Oceanography",
-        "nameJa": "海洋学科",
-        "nameZh": "海洋科学系",
-        "track": "stem"
-      },
-      {
-        "name": "뇌인지과학과",
-        "nameEn": "Brain & Cognitive Sciences",
-        "nameJa": "脳認知科学科",
-        "nameZh": "脑与认知科学系",
-        "track": "stem"
-      },
-      {
-        "name": "기술경영학과",
-        "nameEn": "Management of Technology",
-        "nameJa": "技術経営学科",
-        "nameZh": "技术管理系",
-        "track": "business"
-      },
-      {
-        "name": "자유전공학부",
-        "nameEn": "Liberal Studies / Open Major",
-        "nameJa": "教養学部・自由専攻",
-        "nameZh": "通识与自由专业学院",
-        "track": "humanities"
-      },
-      {
-        "name": "산업디자인학과",
-        "nameEn": "Industrial Design",
-        "nameJa": "インダストリアルデザイン学科",
-        "nameZh": "工业设计系",
-        "track": "arts"
-      },
-      {
-        "name": "자연과학통합(Natural Sciences)",
-        "nameEn": "Natural Sciences",
-        "nameJa": "自然科学部",
-        "nameZh": "自然科学综合专业",
-        "track": "stem"
-      },
-      {
-        "name": "응용수학·계산과학",
-        "nameEn": "Applied Mathematics & Computational Science",
-        "nameJa": "応用数学・計算科学",
-        "nameZh": "应用数学与计算科学",
-        "track": "stem"
-      },
-      {
-        "name": "심볼릭시스템·인지과학",
-        "nameEn": "Symbolic Systems & Cognitive Science",
-        "nameJa": "認知科学・シンボリックシステム",
-        "nameZh": "认知科学与符号系统",
-        "track": "stem"
-      },
-      {
-        "name": "전기·컴퓨터공학(EECS)",
-        "nameEn": "Electrical Engineering & Computer Sciences (EECS)",
-        "nameJa": "電気電子・情報工学 (EECS)",
-        "nameZh": "电子工程与计算机科学 (EECS)",
-        "track": "stem"
-      },
-      {
-        "name": "환경과학·지속가능성학",
-        "nameEn": "Environmental Science & Sustainability",
-        "nameJa": "環境科学・サステナビリティ学科",
-        "nameZh": "环境科学与可持续发展系",
+        "name": "화학물리학과",
+        "nameEn": "Physics & Chemistry",
+        "nameJa": "化学物理学科",
+        "nameZh": "化学物理系",
         "track": "stem"
       }
     ],

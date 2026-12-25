@@ -171,6 +171,34 @@ function findUni(
   return bySlug.get(key) || byName.get(key);
 }
 
+function cleanStatStr(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  let s = raw.trim().replace(/\s+/g, " ");
+  if (!s) return undefined;
+  // Collapse duplicated prefixes like "GMAT GMAT 755", "SAT SAT 1550", "GPA GPA 3.9", "내신 내신 1.13"
+  s = s.replace(/\b(GMAT|SAT|ACT|GRE|LSAT|MCAT|IELTS|TOEFL|IB|AP|GPA|CGPA)\s+\1\b/gi, "$1");
+  s = s.replace(/(내신|수능|백분위)\s+\1/g, "$1");
+  return s;
+}
+
+function recordRichness(r: CompactLiveWireRecord): number {
+  let score = 0;
+  if (r.us) score += 100;
+  if (r.vf) score += 20;
+  score += r.aa.length * 4;
+  score += r.aa.filter((b) => Boolean(b.m)).length * 3;
+  score += (r.wl?.length || 0) * 2;
+  score += (r.rj?.length || 0) * 2;
+  if (r.gp) score += 3;
+  if (r.ts) score += 3;
+  if (r.ap) score += 2;
+  if (r.sc) score += 3;
+  if (r.ex?.length) score += 2;
+  if (r.rv) score += Math.min(10, Math.floor(r.rv.length / 40));
+  if (r.st === "등록") score += 2;
+  return score;
+}
+
 function main() {
   const t0 = Date.now();
   const universities = getUniversitiesLite();
@@ -267,7 +295,13 @@ function main() {
       findUni(s.registeredUniversity, bySlug, byName);
 
     let linkedAdmId: string | undefined;
-    if (s.id.includes("-ca-")) {
+    if (s.id.startsWith("bridge-")) {
+      const baseId = s.id.slice(7);
+      if (admById.has(baseId)) {
+        linkedAdmId = baseId;
+        consumedAdmIds.add(baseId);
+      }
+    } else if (s.id.includes("-ca-")) {
       const c = s.id.replace("-ca-", "-adm-");
       if (admById.has(c)) { linkedAdmId = c; consumedAdmIds.add(c); }
     } else if (s.id.startsWith("ca-")) {
@@ -304,24 +338,57 @@ function main() {
       }
     }
 
+    const linkedAdm = linkedAdmId ? admById.get(linkedAdmId) : undefined;
     const regKey = (regUni?.slug || s.registeredUniversity).toLowerCase();
     const regionSet = new Set<WorldRegion>();
     const regRegion: WorldRegion = regUni?.region || (/[가-힣]/.test(s.registeredUniversity) ? "KR" : "US");
     regionSet.add(regRegion);
 
-    const alsoList = toCompactBadges(s.admittedUniversities, s.admittedSlugs, new Set([regKey]), regionSet, s.admittedMajors);
+    const alsoList = toCompactBadges(
+      s.admittedUniversities?.length ? s.admittedUniversities : linkedAdm?.alsoAdmitted,
+      s.admittedUniversities?.length ? s.admittedSlugs : undefined,
+      new Set([regKey]),
+      regionSet,
+      s.admittedMajors
+    );
     const admittedKeys = new Set<string>([regKey, ...alsoList.map((b) => (b.s || b.n || "").toLowerCase())]);
-    const waitlistedList = toCompactBadges(s.waitlistedUniversities, s.waitlistedSlugs, admittedKeys, regionSet);
+    const waitlistedList = toCompactBadges(
+      s.waitlistedUniversities?.length ? s.waitlistedUniversities : linkedAdm?.waitlistedSchools,
+      s.waitlistedUniversities?.length ? s.waitlistedSlugs : undefined,
+      admittedKeys,
+      regionSet
+    );
     const rejectedList = toCompactBadges(
-      s.rejectedUniversities,
-      s.rejectedSlugs,
+      s.rejectedUniversities?.length ? s.rejectedUniversities : linkedAdm?.rejectedSchools,
+      s.rejectedUniversities?.length ? s.rejectedSlugs : undefined,
       new Set([...admittedKeys, ...waitlistedList.map((b) => (b.s || b.n || "").toLowerCase())]),
       regionSet
     );
 
-    const admissionType = s.admissionType || (regRegion === "KR" ? "수시/정시" : "RD / Regular");
-    const major = s.registeredMajor || "전공 미상";
-    const review = s.review || (s.quote && !s.quote.includes("공개 입시 아카이브") ? s.quote : undefined);
+    const admissionType = s.admissionType || linkedAdm?.admissionType || (regRegion === "KR" ? "수시/정시" : "RD / Regular");
+    const major = s.registeredMajor || linkedAdm?.major || "전공 미상";
+    const subReview = s.review || (s.quote && !s.quote.includes("공개 입시 아카이브") ? s.quote : undefined);
+    const admReview = linkedAdm?.review && linkedAdm.review.trim().length >= 4 ? linkedAdm.review.trim() : undefined;
+    const review =
+      subReview && admReview
+        ? admReview.length > subReview.length + 20
+          ? admReview
+          : subReview
+        : subReview || admReview;
+
+    const linkedScholarship = (linkedAdm?.specialSkills || []).find((sk) =>
+      /(?:grant|scholarship|full ride|full tuition|gks|\$\d)/i.test(sk)
+    );
+    const linkedEx = (linkedAdm?.specialSkills || []).filter((sk) => sk !== linkedScholarship).slice(0, 4);
+    const gpaClean = cleanStatStr(s.specs?.gpa || linkedAdm?.gpa?.unweighted);
+    const testClean = cleanStatStr(s.specs?.testScore || linkedAdm?.testScores?.score);
+    const apClean = cleanStatStr(
+      s.specs?.apIb || (linkedAdm?.gpa?.ap && linkedAdm.gpa.ap.length > 0 ? linkedAdm.gpa.ap.join(", ") : undefined)
+    );
+    const scholarshipClean = s.specs?.scholarship || (linkedScholarship ? linkedScholarship.replace(/^🏆\s*/, "") : undefined);
+    const exClean = s.specs?.extracurriculars?.length ? s.specs.extracurriculars : linkedEx;
+    const tcClean = classifyTestCategory(testClean, apClean);
+
     const rec: CompactLiveWireRecord = {
       id: s.id,
       dh: `/admissions/${encodeURIComponent(linkedAdmId || s.id)}`,
@@ -335,19 +402,19 @@ function main() {
       ...(rejectedList.length ? { rj: rejectedList } : {}),
       rg: Array.from(regionSet),
       oc: 1 + alsoList.length,
-      yr: s.year || 2025,
+      yr: s.year || linkedAdm?.year || 2025,
       pt: classifyTrack(admissionType, major, regRegion, s.subreddit),
       at: admissionType,
       st: "등록",
-      ...(s.specs?.gpa ? { gp: s.specs.gpa } : {}),
-      ...(s.specs?.testScore ? { ts: s.specs.testScore } : {}),
-      ...(classifyTestCategory(s.specs?.testScore, s.specs?.apIb) ? { tc: classifyTestCategory(s.specs?.testScore, s.specs?.apIb) } : {}),
-      ...(s.specs?.apIb ? { ap: s.specs.apIb } : {}),
-      ...(s.specs?.scholarship ? { sc: s.specs.scholarship } : {}),
-      ...(s.specs?.extracurriculars?.length ? { ex: s.specs.extracurriculars } : {}),
+      ...(gpaClean ? { gp: gpaClean } : {}),
+      ...(testClean ? { ts: testClean } : {}),
+      ...(tcClean ? { tc: tcClean } : {}),
+      ...(apClean ? { ap: apClean } : {}),
+      ...(scholarshipClean ? { sc: scholarshipClean } : {}),
+      ...(exClean?.length ? { ex: exClean } : {}),
       ...(review ? { rv: review } : {}),
       ...(s.reasonTags?.length ? { rt: s.reasonTags } : {}),
-      ...(s.verified ? { vf: 1 as const } : {}),
+      ...(s.verified || linkedAdm?.source === "verified" ? { vf: 1 as const } : {}),
       ...(s.id.startsWith("user-ca-") ? { us: 1 as const } : {}),
       sl: s.subreddit || (s.id.startsWith("legacy-") ? "CrossAdmit Archive" : "Direct DB"),
       ca: sanitizeCreatedAt(s.createdAt, s.id.startsWith("user-ca-")),
@@ -389,6 +456,11 @@ function main() {
     const review = a.review && a.review.trim().length >= 4 ? a.review.trim() : undefined;
     const isUser = a.id.startsWith("user-adm-") || a.source === "user";
 
+    const gpaCleanAdm = cleanStatStr(a.gpa?.unweighted);
+    const testCleanAdm = cleanStatStr(a.testScores?.score);
+    const apCleanAdm = cleanStatStr(apIb);
+    const tcCleanAdm = classifyTestCategory(testCleanAdm, apCleanAdm);
+
     rows.push({
       id: a.id,
       dh: `/admissions/${a.id}`,
@@ -406,10 +478,10 @@ function main() {
       pt: classifyTrack(a.admissionType || "", a.major || "", regRegion),
       at: a.admissionType || "-",
       st: recStatus,
-      ...(a.gpa?.unweighted ? { gp: a.gpa.unweighted } : {}),
-      ...(a.testScores?.score ? { ts: a.testScores.score } : {}),
-      ...(classifyTestCategory(a.testScores?.score, apIb) ? { tc: classifyTestCategory(a.testScores?.score, apIb) } : {}),
-      ...(apIb ? { ap: apIb } : {}),
+      ...(gpaCleanAdm ? { gp: gpaCleanAdm } : {}),
+      ...(testCleanAdm ? { ts: testCleanAdm } : {}),
+      ...(tcCleanAdm ? { tc: tcCleanAdm } : {}),
+      ...(apCleanAdm ? { ap: apCleanAdm } : {}),
       ...(scholarshipSkill ? { sc: scholarshipSkill.replace(/^🏆\s*/, "") } : {}),
       ...(ex.length ? { ex } : {}),
       ...(review ? { rv: review } : {}),
@@ -420,9 +492,12 @@ function main() {
     });
   }
 
-  // Deduplicate template seeds
+  // Deduplicate template seeds AND any cross-file/same-content duplicates (keep richer record)
   const deduped: CompactLiveWireRecord[] = [];
   const seenTemplateKeys = new Set<string>();
+  const seenContentIdx = new Map<string, number>();
+  let droppedContentDups = 0;
+
   for (const r of rows) {
     const isSeed = !r.us && /^(?:ca|adm)-2027-/.test(r.id);
     if (isSeed) {
@@ -430,8 +505,29 @@ function main() {
       if (seenTemplateKeys.has(key)) continue;
       seenTemplateKeys.add(key);
     }
+
+    const normRev = (r.rv || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (normRev.length >= 25) {
+      const primaryKey = (r.rs || r.ru || "").toLowerCase();
+      // Long reviews (>= 65 chars) uniquely identify the same student post;
+      // shorter phrases also require matching year + companion offers + stats so distinct records never collide.
+      const contentKey =
+        normRev.length >= 65
+          ? `L|${primaryKey}|${normRev.slice(0, 120)}`
+          : `S|${primaryKey}|${r.yr}|${r.aa.map((b) => b.s || b.n || "").sort().join(",")}|${r.gp || ""}|${r.ts || ""}|${normRev}`;
+      const existingIdx = seenContentIdx.get(contentKey);
+      if (existingIdx !== undefined) {
+        droppedContentDups++;
+        if (recordRichness(r) > recordRichness(deduped[existingIdx])) {
+          deduped[existingIdx] = r;
+        }
+        continue;
+      }
+      seenContentIdx.set(contentKey, deduped.length);
+    }
     deduped.push(r);
   }
+  console.log(`Dedup summary: consumedAdmIds=${consumedAdmIds.size}, droppedContentDups=${droppedContentDups}, finalRows=${deduped.length}`);
 
   // Pre-compute sort keys (zero regexes inside sort!)
   const sortMeta = new Map<string, { seed: number; score: number }>();
