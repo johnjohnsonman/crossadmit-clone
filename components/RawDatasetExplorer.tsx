@@ -30,6 +30,7 @@ import {
   SlidersHorizontal,
   Globe2,
   MoreHorizontal,
+  Shuffle,
 } from "lucide-react";
 import type { LiveWireRecord, LiveWireSchoolFacet } from "@/app/api/livewire/route";
 import UniversityEmblem from "./UniversityEmblem";
@@ -176,59 +177,129 @@ function normalizeScopeKey(raw: string): string {
   return up;
 }
 
+function seededRand(seed: number): () => number {
+  let a = (seed >>> 0) || 1;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffleWithRng<T>(items: T[], rng: () => number): T[] {
+  const arr = items.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
+/**
+ * Stratified random sampler across top / mid-regional / long-tail tiers so the top chip bar
+ * always surfaces an interesting mix (지방대·거점국립대·사립대·해외 주립대 등) rather than only SKY/Ivy.
+ */
+function pickStratifiedRandomSchools(
+  pool: LiveWireSchoolFacet[],
+  count: number,
+  seed: number
+): LiveWireSchoolFacet[] {
+  if (pool.length <= count) return shuffleWithRng(pool, seededRand(seed));
+  const rng = seededRand(seed);
+  // Prefer universities with meaningful data first (count >= 4) so chips never open empty lists
+  const viable = pool.filter((f) => f.count >= 4);
+  const src = (viable.length >= count * 2 ? viable : pool)
+    .slice()
+    .sort((a, b) => b.count - a.count);
+
+  const n = src.length;
+  const topCut = Math.max(4, Math.min(12, Math.floor(n * 0.12)));
+  const midCut = Math.max(topCut + 4, Math.floor(n * 0.5));
+
+  const topBucket = shuffleWithRng(src.slice(0, topCut), rng);
+  const midBucket = shuffleWithRng(src.slice(topCut, midCut), rng);
+  const tailBucket = shuffleWithRng(src.slice(midCut), rng);
+
+  const picked: LiveWireSchoolFacet[] = [];
+  const used = new Set<string>();
+  const takeFrom = (bucket: LiveWireSchoolFacet[], k: number) => {
+    for (const item of bucket) {
+      if (picked.length >= count || k <= 0) break;
+      if (used.has(item.slug)) continue;
+      used.add(item.slug);
+      picked.push(item);
+      k--;
+    }
+  };
+
+  // 1 top-tier + 3-4 mid/regional flagship + 3-4 local/long-tail gems
+  takeFrom(topBucket, count >= 6 ? 1 : 0);
+  takeFrom(midBucket, Math.ceil((count - picked.length) * 0.5));
+  takeFrom(tailBucket, count - picked.length);
+  // Fill any remainder from mid then top
+  takeFrom(midBucket, count - picked.length);
+  takeFrom(topBucket, count - picked.length);
+
+  return shuffleWithRng(picked, rng);
+}
+
 function getQuickChipsForScope(
   scope: string,
   lang: Lang,
   schoolFacets: LiveWireSchoolFacet[],
-  facetBySlug: Map<string, LiveWireSchoolFacet>
+  facetBySlug: Map<string, LiveWireSchoolFacet>,
+  seed: number
 ): Array<{ slug: string; label: string }> {
   const norm = normalizeScopeKey(scope);
-  const curated = CURATED_SCOPE_CHIPS[norm];
-  if (curated) {
-    return curated.map((item) => {
+  const toChip = (f: LiveWireSchoolFacet) => ({
+    slug: f.slug,
+    label: formatUniversityName(f.nameLocalized, lang, f.region),
+  });
+
+  if (schoolFacets.length > 0) {
+    if (norm.startsWith("CC:")) {
+      const cc = norm.slice(3);
+      const pool = schoolFacets.filter((f) => f.countryCode?.toUpperCase() === cc);
+      if (pool.length > 0) {
+        return pickStratifiedRandomSchools(pool, 8, seed).map(toChip);
+      }
+    } else if (norm !== "ALL") {
+      const pool = schoolFacets.filter((f) =>
+        norm === "EU" ? f.region === "EU" || f.region === "UK" : f.region === norm
+      );
+      if (pool.length > 0) {
+        return pickStratifiedRandomSchools(pool, 8, seed).map(toChip);
+      }
+    } else {
+      // Global "ALL": blend 5 diverse home-country schools (including 지방대/regional/mid) + 3 random global schools!
+      const homeScope = getDefaultRawScopeForLang(lang);
+      const homeCc = homeScope.startsWith("CC:") ? homeScope.slice(3) : "US";
+      const homePool = schoolFacets.filter((f) => f.countryCode?.toUpperCase() === homeCc);
+      const globalPool = schoolFacets.filter((f) => f.countryCode?.toUpperCase() !== homeCc);
+      const homePicked = pickStratifiedRandomSchools(homePool, 5, seed);
+      const globalPicked = pickStratifiedRandomSchools(globalPool, 3, seed + 131);
+      const combined = shuffleWithRng([...homePicked, ...globalPicked], seededRand(seed + 7));
+      if (combined.length > 0) {
+        return combined.map(toChip);
+      }
+    }
+  }
+
+  // Fallback before schoolFacets hydrate (initial paint)
+  const homeScope = norm.startsWith("CC:") ? norm : getDefaultRawScopeForLang(lang);
+  const homeCurated = CURATED_SCOPE_CHIPS[homeScope] || CURATED_SCOPE_CHIPS["CC:US"];
+  return shuffleWithRng(homeCurated, seededRand(seed))
+    .slice(0, 8)
+    .map((item) => {
       const meta = facetBySlug.get(item.slug);
       return {
         slug: item.slug,
-        label: meta
-          ? formatUniversityName(meta.nameLocalized, lang, meta.region)
-          : item.label || item.slug,
+        label: meta ? formatUniversityName(meta.nameLocalized, lang, meta.region) : item.label || item.slug,
       };
     });
-  }
-  if (norm.startsWith("CC:")) {
-    const cc = norm.slice(3);
-    const dynamic = schoolFacets
-      .filter((f) => f.countryCode?.toUpperCase() === cc)
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 8);
-    if (dynamic.length > 0) {
-      return dynamic.map((f) => ({
-        slug: f.slug,
-        label: formatUniversityName(f.nameLocalized, lang, f.region),
-      }));
-    }
-  } else if (norm !== "ALL") {
-    const dynamic = schoolFacets
-      .filter((f) => (norm === "EU" ? f.region === "EU" || f.region === "UK" : f.region === norm))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 8);
-    if (dynamic.length > 0) {
-      return dynamic.map((f) => ({
-        slug: f.slug,
-        label: formatUniversityName(f.nameLocalized, lang, f.region),
-      }));
-    }
-  }
-  // Global "ALL" fallback: show the visitor's home language top schools + global icons
-  const homeScope = getDefaultRawScopeForLang(lang);
-  const homeCurated = CURATED_SCOPE_CHIPS[homeScope] || CURATED_SCOPE_CHIPS["CC:US"];
-  return homeCurated.slice(0, 8).map((item) => {
-    const meta = facetBySlug.get(item.slug);
-    return {
-      slug: item.slug,
-      label: meta ? formatUniversityName(meta.nameLocalized, lang, meta.region) : item.slug,
-    };
-  });
 }
 
 // Common Korean / English abbreviations for effortless search
@@ -697,10 +768,38 @@ export default function RawDatasetExplorer() {
     return m;
   }, [schoolFacets]);
 
-  const popularSchools = useMemo(
-    () => getQuickChipsForScope(regionFilter, lang, schoolFacets, facetBySlug),
-    [regionFilter, lang, schoolFacets, facetBySlug]
-  );
+  const [chipSeed, setChipSeed] = useState<number>(42);
+  useEffect(() => {
+    setChipSeed(Math.floor(Math.random() * 1_000_000) + 1);
+  }, []);
+
+  const popularSchools = useMemo(() => {
+    const base = getQuickChipsForScope(regionFilter, lang, schoolFacets, facetBySlug, chipSeed);
+    // Keep any currently selected school visible at the front so users can see & untoggle it
+    if (selectedSchools.length === 0) return base;
+    const baseSlugs = new Set(base.map((b) => b.slug));
+    const pinned = selectedSchools
+      .filter((sl) => !baseSlugs.has(sl))
+      .map((sl) => {
+        const meta = facetBySlug.get(sl);
+        return {
+          slug: sl,
+          label: meta ? formatUniversityName(meta.nameLocalized, lang, meta.region) : sl,
+        };
+      });
+    return [...pinned, ...base].slice(0, 9);
+  }, [regionFilter, lang, schoolFacets, facetBySlug, chipSeed, selectedSchools]);
+
+  const quickTrackPills = useMemo(() => {
+    const showKoreanMed =
+      lang === "ko" || regionFilter === "CC:KR" || regionFilter === "KR";
+    const keys: SpecialTrackKey[] = showKoreanMed
+      ? ["med", "dent", "oriental", "pharm", "vet", "law"]
+      : ["med", "dent", "pharm", "mba", "law"];
+    return keys
+      .map((k) => SPECIAL_TRACKS.find((tr) => tr.key === k))
+      .filter((tr): tr is NonNullable<typeof tr> => Boolean(tr));
+  }, [lang, regionFilter]);
 
   const getScopeCount = useCallback(
     (scopeVal: string): number => {
@@ -1368,24 +1467,52 @@ export default function RawDatasetExplorer() {
             )}
           </div>
 
-          {/* ROW 2: Dynamic 1-Line Quick University Chips for Current Country/Language */}
+          {/* ROW 2: Quick Med/Dent/Oriental/Pharm Track Pills + Randomized Diverse Universities (incl. Regional & Local) */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
             <button
               type="button"
               onClick={() => {
                 setSelectedSchools([]);
+                setTrackFilter("ALL");
                 setSingleRoleFilter("ALL");
                 setPairChoiceSide("ALL");
                 setExpandedRowId(null);
               }}
               className={`rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition whitespace-nowrap shrink-0 ${
-                selectedSchools.length === 0
+                selectedSchools.length === 0 && trackFilter === "ALL"
                   ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
                   : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
               }`}
             >
               {isKo ? "전체" : lang === "ja" ? "すべて" : lang === "fr" ? "Tous" : "All"}
             </button>
+
+            {/* Quick Specialty Track Chips: 의대 · 치대 · 한의대 · 약대 · 수의대 · 로스쿨 / MBA */}
+            {quickTrackPills.map((tr) => {
+              const active = trackFilter === tr.key;
+              return (
+                <button
+                  key={tr.key}
+                  type="button"
+                  onClick={() => {
+                    setTrackFilter(active ? "ALL" : tr.key);
+                    setExpandedRowId(null);
+                  }}
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition whitespace-nowrap shrink-0 ${
+                    active
+                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                      : "bg-white text-stone-700 border-stone-200 hover:border-[#18181B] hover:bg-[#FEF9C3]"
+                  }`}
+                >
+                  <span>{tr.icon}</span>
+                  <span>{pickLang(lang, tr.shortLabel)}</span>
+                </button>
+              );
+            })}
+
+            <span className="h-4 w-px bg-stone-300/80 mx-0.5 shrink-0" aria-hidden="true" />
+
+            {/* Randomized Diverse Universities (지방대·거점국립대·사립대·해외대 랜덤 믹스) */}
             {popularSchools.map((chip) => {
               const meta = facetBySlug.get(chip.slug);
               const active = selectedSchools.includes(chip.slug);
@@ -1417,6 +1544,28 @@ export default function RawDatasetExplorer() {
                 </button>
               );
             })}
+
+            <button
+              type="button"
+              onClick={() => setChipSeed((s) => s + Math.floor(Math.random() * 997) + 17)}
+              title={isKo ? "다른 랜덤 대학 보기" : "Shuffle random universities"}
+              className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white hover:bg-[#FEF9C3] hover:border-[#18181B] px-2 py-1 text-xs font-black text-stone-700 cursor-pointer transition whitespace-nowrap shrink-0"
+            >
+              <Shuffle className="w-3 h-3" />
+              <span>
+                {pickLang(lang, {
+                  ko: "랜덤",
+                  en: "Shuffle",
+                  ja: "ランダム",
+                  zh: "换一批",
+                  fr: "Aléatoire",
+                  de: "Zufall",
+                  es: "Aleatorio",
+                  pt: "Aleatório",
+                })}
+              </span>
+            </button>
+
             {activeTrackMeta?.vsPairHref && (
               <Link
                 href={activeTrackMeta.vsPairHref}
