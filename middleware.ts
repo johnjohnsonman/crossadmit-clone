@@ -181,10 +181,10 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
   const { pathname } = req.nextUrl;
   const host = (req.headers.get("host") || "").toLowerCase();
 
-  // Canonical 301 redirect: non-www apex (crossadmit.com) -> https://www.crossadmit.com
-  // Consolidates Google Search Console indexing & link equity onto www (skips webhooks/cron/API POSTs)
+  // Canonical 301 redirect: non-www apex (crossadmit.com) & Vercel production alias (crossadmit-clone.vercel.app)
+  // -> https://www.crossadmit.com. Consolidates Google Search Console indexing & link equity onto www.
   if (
-    host === "crossadmit.com" &&
+    (host === "crossadmit.com" || host === "crossadmit-clone.vercel.app") &&
     !pathname.startsWith("/api/webhooks/") &&
     !pathname.startsWith("/api/cron/") &&
     (req.method === "GET" || req.method === "HEAD")
