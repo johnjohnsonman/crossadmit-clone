@@ -33,6 +33,7 @@ import UniversityAutocomplete, { type AutocompleteUniversity } from "./Universit
 import { VsAnimatedBar, useAnimatedPct } from "./VsAnimatedBar";
 import VsReasonsSection, { type VsReasonsMeta } from "./VsReasonsSection";
 import VsDebateComments from "./VsDebateComments";
+import GiveToGetGuideModal from "./GiveToGetGuideModal";
 import AffiliateToolkitStrip from "./AffiliateToolkitStrip";
 import AmazonContextualShelf from "./AmazonContextualShelf";
 import type { Lang, UniversityProfile, CrossAdmitSubmission, LocalizedText, WorldRegion } from "@/lib/types";
@@ -1660,6 +1661,15 @@ export default function VsDetailClient({
         rightUniNameEn={right.name.en}
         leftUniLabel={formatUniversityName(left.name, lang, left.countryCode)}
         rightUniLabel={formatUniversityName(right.name, lang, right.countryCode)}
+      />
+
+      {/* 6.7 Animated 10-Second No-Login Give-to-Get Flywheel Modal */}
+      <GiveToGetGuideModal
+        sourcePath={`/vs/${left.slug}-vs-${right.slug}`}
+        leftSlug={left.slug}
+        rightSlug={right.slug}
+        leftLabel={leftDisplay}
+        rightLabel={rightDisplay}
       />
     </main>
   );

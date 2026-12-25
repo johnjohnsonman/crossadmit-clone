@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import UniversityLoungeClient from "@/components/UniversityLoungeClient";
+import GiveToGetGuideModal from "@/components/GiveToGetGuideModal";
 import AmazonContextualShelf from "@/components/AmazonContextualShelf";
 import StructuredData from "@/components/StructuredData";
 import {
@@ -86,21 +87,72 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const canonicalUrl = `${BASE_URL}/univ/${encodeURIComponent(uni.slug)}`;
-  const isKr = uni.region === "KR";
-  const isJa = String(uni.countryCode || "").toUpperCase() === "JP";
+  const cc = String(uni.countryCode || "").toUpperCase();
+  const isKr = uni.region === "KR" || cc === "KR";
   const shortEn = uni.shortName && uni.shortName.length <= 22 ? uni.shortName : uni.name.en;
   const nameJa = uni.name.ja || uni.name.en;
-  const title = isKr
-    ? `${uni.name.ko} 동시합격 승률(${uni.yieldRate}%) · 합격 스펙 · 라이벌 비교 (2026–2027)`
-    : isJa
-    ? `${nameJa} W合格率(${uni.yieldRate}%)・併願比較・合格実績データ (2026–2027)`
-    : `${shortEn} Cross-Admit Win Rate (${uni.yieldRate}%), Peer Schools & Stats (2026–2027)`;
+  const nameZh = uni.name.zh || uni.name.en;
 
-  const description = isKr
-    ? `[2026–2027] ${uni.name.ko}(${uni.name.en}) 동시합격 선호도(${uni.yieldRate}%), 주요 라이벌 대학 VS 비교, 실제 합격·대기·불합격 스펙 DB 및 캠퍼스 게시판을 확인하세요.`
-    : isJa
-    ? `[2026–2027 実測] ${nameJa}（${uni.name.en}）のW合格選択率(${uni.yieldRate}%)、主要ライバル大学との併願VS比較、合格・不合格実測データを確認できます。`
-    : `[2026–2027 Data] ${uni.name.en} (${uni.city}, ${uni.country}) cross-admit win rate (${uni.yieldRate}%), head-to-head peer school rivals, real admitted/waitlisted/rejected profiles, and notices.`;
+  let title: string;
+  let description: string;
+  let extraKeywords: string[] = [];
+
+  if (isKr) {
+    title = `${uni.name.ko} 2027 정시·수시 입결 · 합격 스펙 · 입학처 공지 · 동시합격 승률(${uni.yieldRate}%)`;
+    description = `[2026–2027 최신] ${uni.name.ko}(${uni.name.en}) 합격자 스펙·정시/수시 입결·입학처 합격자 발표 일정·동시합격 승률(${uni.yieldRate}%) 및 라이벌 대학 비교를 한눈에 확인하세요.`;
+    extraKeywords = [
+      `${uni.name.ko} 입학처`,
+      `${uni.name.ko} 합격자 발표`,
+      `${uni.name.ko} 입결`,
+      `${uni.name.ko} 정시`,
+      `${uni.name.ko} 수시`,
+      `${uni.name.ko} 경쟁률`,
+    ];
+  } else if (cc === "JP") {
+    title = `${nameJa} W合格率(${uni.yieldRate}%)・併願比較・合格実績・入試データ (2026–2027)`;
+    description = `[2026–2027 実測] ${nameJa}（${uni.name.en}）のW合格選択率(${uni.yieldRate}%)、主要ライバル大学との併願VS比較、合格・不合格実測データとレビューを確認できます。`;
+    extraKeywords = [`${nameJa} 併願`, `${nameJa} W合格`, `${nameJa} 偏差値 比較`];
+  } else if (cc === "BR") {
+    title = `${shortEn} — Taxa de Escolha (${uni.yieldRate}%), Notas & Comparações (2026–2027)`;
+    description = `[Dados Reais 2026–2027] Veja a taxa de preferência da ${uni.name.en} (${uni.yieldRate}%), comparações diretas com universidades rivais, notas ENEM/SISU/FUVEST e avaliações reais.`;
+    extraKeywords = [`${shortEn} vestibular`, `${shortEn} SISU`, `${shortEn} nota de corte`, `comparar ${shortEn}`];
+  } else if (cc === "VN") {
+    title = `${shortEn} — Tỷ Lệ Chọn Trường (${uni.yieldRate}%), Điểm Chuẩn & So Sánh (2026–2027)`;
+    description = `[Dữ Liệu Thực Tế 2026–2027] Xem tỷ lệ chọn ${uni.name.en} (${uni.yieldRate}%) khi đậu nhiều trường, so sánh đối đầu, hồ sơ điểm số và đánh giá thật trên CrossAdmit.`;
+    extraKeywords = [`${shortEn} tuyển sinh`, `so sánh ${shortEn}`, `điểm chuẩn ${shortEn}`];
+  } else if (["MX", "CL", "AR", "CO", "ES", "PE", "UY", "EC"].includes(cc)) {
+    title = `${shortEn} — Tasa de Elección (${uni.yieldRate}%), Admisiones y Comparativas (2026–2027)`;
+    description = `[Datos Reales 2026–2027] Consulta la preferencia real de ${uni.name.en} (${uni.yieldRate}%), comparativas directas frente a universidades rivales, notas y reseñas.`;
+    extraKeywords = [`admisión ${shortEn}`, `comparar ${shortEn}`, `becas ${shortEn}`];
+  } else if (["CN", "TW", "HK", "MO"].includes(cc)) {
+    title = `${nameZh} 雙錄取勝率(${uni.yieldRate}%) · 錄取背景 · 名校對比 (2026–2027)`;
+    description = `[2026–2027 真實數據] 查看 ${nameZh}（${uni.name.en}）雙錄取偏好勝率(${uni.yieldRate}%)、主要競爭院校VS對比、真實錄取與拒絕背景及學生評價。`;
+    extraKeywords = [`${nameZh} 錄取`, `${nameZh} 排名對比`];
+  } else if (cc === "ID") {
+    title = `${shortEn} — Preferensi Penerimaan (${uni.yieldRate}%), Nilai & Perbandingan (2026–2027)`;
+    description = `[Data Nyata 2026–2027] Lihat tingkat pilihan mahasiswa di ${uni.name.en} (${uni.yieldRate}%), perbandingan langsung kampus rival, jalur SNBP/SNBT & ulasan jujur.`;
+    extraKeywords = [`${shortEn} SNBP`, `${shortEn} SNBT`, `perbandingan ${shortEn}`];
+  } else if (["FR", "BE"].includes(cc)) {
+    title = `${shortEn} — Taux de Choix (${uni.yieldRate}%), Admissions & Comparatifs (2026–2027)`;
+    description = `[Données Réelles 2026–2027] Découvrez le taux de préférence de ${uni.name.en} (${uni.yieldRate}%), comparaisons face aux écoles rivales, profils admis et avis étudiants.`;
+    extraKeywords = [`${shortEn} Parcoursup`, `classement ${shortEn}`];
+  } else if (["DE", "AT"].includes(cc)) {
+    title = `${shortEn} — Präferenzrate (${uni.yieldRate}%), Zulassungen & Uni-Vergleich (2026–2027)`;
+    description = `[Echte Daten 2026–2027] Vergleiche die Wahlquote der ${uni.name.en} (${uni.yieldRate}%), direkte Uni-Duelle, Notenprofile und echte Erfahrungsberichte.`;
+    extraKeywords = [`${shortEn} Vergleich`, `${shortEn} Zulassung`];
+  } else if (cc === "TH") {
+    title = `${shortEn} — สัดส่วนการเลือก (${uni.yieldRate}%), คะแนนและเปรียบเทียบ (2026–2027)`;
+    description = `[ข้อมูลจริง 2026–2027] ดูสถิติผู้สอบติดเลือก ${uni.name.en} (${uni.yieldRate}%) เปรียบเทียบกับมหาลัยคู่แข่ง คะแนน TCAS และรีวิวจริงบน CrossAdmit`;
+    extraKeywords = [`${shortEn} TCAS`, `เปรียบเทียบ ${shortEn}`];
+  } else if (cc === "TR") {
+    title = `${shortEn} — Tercih Oranı (%${uni.yieldRate}), YKS Verileri ve Karşılaştırma (2026–2027)`;
+    description = `[2026–2027 Gerçek Veri] ${uni.name.en} (%${uni.yieldRate}) gerçek tercih oranları, rakip üniversite karşılaştırmaları ve öğrenci yorumları.`;
+    extraKeywords = [`${shortEn} YKS`, `${shortEn} karşılaştırma`];
+  } else {
+    title = `${shortEn} Cross-Admit Win Rate (${uni.yieldRate}%), Admissions Stats & Rivals (2026–2027)`;
+    description = `[2026–2027 Real Data] ${uni.name.en} (${uni.city}, ${uni.country}) cross-admit win rate (${uni.yieldRate}%), head-to-head peer school rivals, real admitted/waitlisted/rejected profiles & reviews.`;
+    extraKeywords = [`${shortEn} yield rate`, `${shortEn} vs peer schools`];
+  }
 
   const ogImages = uni.coverPhotoUrl
     ? [{ url: uni.coverPhotoUrl, width: 1200, height: 630, alt: `${uni.name.en} Campus` }]
@@ -122,6 +174,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `${uni.name.en} admissions results`,
       `${uni.name.en} cross admit`,
       `${uni.name.en} accepted rejected stats`,
+      ...extraKeywords,
     ].filter(Boolean),
     openGraph: {
       title,
@@ -248,6 +301,11 @@ export default async function UniversityLoungePage({ params }: PageProps) {
         initialAdmissions={admissions}
         initialRawCount={initialRawCount}
         ssrLang={nativeLang}
+      />
+      <GiveToGetGuideModal
+        sourcePath={`/univ/${baseUni.slug}`}
+        leftSlug={baseUni.slug}
+        leftLabel={isKrPage ? baseUni.name.ko : baseUni.shortName || baseUni.name.en}
       />
       {(topRivals.length > 0 || parentHubs.length > 0) && (
         <section className="max-w-6xl mx-auto px-4 pb-6">
