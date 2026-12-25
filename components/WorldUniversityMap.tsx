@@ -41,7 +41,7 @@ function pick4(obj: LocalizedLabel4 | undefined, lang: Lang, fallback = ""): str
   return obj.en || obj.ko || fallback;
 }
 
-function buildRasterStyle(mode: BasemapMode, isLight: boolean): maplibregl.StyleSpecification {
+function buildMapStyle(mode: BasemapMode, isLight: boolean): string | maplibregl.StyleSpecification {
   if (mode === "satellite") {
     return {
       version: 8,
@@ -57,46 +57,31 @@ function buildRasterStyle(mode: BasemapMode, isLight: boolean): maplibregl.Style
         labels: {
           type: "raster",
           tiles: [
-            "https://a.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}@2x.png",
-            "https://b.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}@2x.png",
+            "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
           ],
           tileSize: 256,
-          attribution: "© CARTO",
+          attribution: "© Esri",
         },
       },
       layers: [
         { id: "sat-layer", type: "raster", source: "sat" },
-        { id: "sat-labels", type: "raster", source: "labels", paint: { "raster-opacity": 0.85 } },
+        { id: "sat-labels", type: "raster", source: "labels", paint: { "raster-opacity": 0.88 } },
       ],
     };
   }
 
-  const cartoVariant = isLight ? "light_all" : "dark_all";
-  return {
-    version: 8,
-    sources: {
-      carto: {
-        type: "raster",
-        tiles: [
-          `https://a.basemaps.cartocdn.com/${cartoVariant}/{z}/{x}/{y}@2x.png`,
-          `https://b.basemaps.cartocdn.com/${cartoVariant}/{z}/{x}/{y}@2x.png`,
-          `https://c.basemaps.cartocdn.com/${cartoVariant}/{z}/{x}/{y}@2x.png`,
-          `https://d.basemaps.cartocdn.com/${cartoVariant}/{z}/{x}/{y}@2x.png`,
-        ],
-        tileSize: 256,
-        attribution: "© OpenStreetMap · © CARTO",
-      },
-    },
-    layers: [{ id: "carto-base", type: "raster", source: "carto" }],
-  };
+  // OpenFreeMap: 100% free, no API key, Retina-sharp vector minimalist dark & light maps
+  return isLight
+    ? "https://tiles.openfreemap.org/styles/positron"
+    : "https://tiles.openfreemap.org/styles/dark";
 }
 
 const QUICK_CITY_SLUGS_BY_LANG: Record<string, string[]> = {
-  ko: ["seoul", "daejeon", "busan", "daegu", "gwangju", "incheon", "tokyo", "new-york", "cambridge-us", "london", "beijing", "new-delhi"],
-  ja: ["tokyo", "kyoto", "osaka", "nagoya", "fukuoka", "seoul", "new-york", "cambridge-us", "london", "paris", "beijing", "singapore"],
-  zh: ["beijing", "shanghai", "nanjing", "hong-kong", "taipei", "singapore", "seoul", "tokyo", "new-york", "cambridge-us", "london"],
-  hi: ["new-delhi", "hyderabad", "bengaluru", "mumbai", "chennai", "new-york", "cambridge-us", "london", "singapore", "seoul", "tokyo"],
-  default: ["new-york", "cambridge-us", "boston", "los-angeles", "london", "paris", "seoul", "tokyo", "beijing", "singapore", "new-delhi", "toronto"],
+  ko: ["seoul", "daejeon", "busan", "daegu", "gwangju", "incheon", "tokyo", "new-york", "cambridge-us", "london-gb", "beijing", "new-delhi"],
+  ja: ["tokyo", "kyoto", "osaka", "nagoya", "fukuoka", "seoul", "new-york", "cambridge-us", "london-gb", "paris", "beijing", "singapore"],
+  zh: ["beijing", "shanghai", "nanjing", "hong-kong", "taipei", "singapore", "seoul", "tokyo", "new-york", "cambridge-us", "london-gb"],
+  hi: ["new-delhi", "hyderabad", "bengaluru", "mumbai", "chennai", "new-york", "cambridge-us", "london-gb", "singapore", "seoul", "tokyo"],
+  default: ["new-york", "cambridge-us", "boston", "los-angeles", "london-gb", "paris", "seoul", "tokyo", "beijing", "singapore", "new-delhi", "toronto"],
 };
 
 interface HoverCardState {
@@ -394,7 +379,7 @@ export default function WorldUniversityMap({
     const initialLight = document.body.classList.contains("ca-light");
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
-      style: buildRasterStyle("clean", initialLight),
+      style: buildMapStyle("clean", initialLight),
       center: startCenter,
       zoom: startZoom,
       minZoom: 1.3,
@@ -467,17 +452,32 @@ export default function WorldUniversityMap({
 
     if (viewportBounds.zoom >= 8.6) return;
 
+    // Re-apply style cleanly when user switches Light/Dark theme OR Map/Satellite mode
     const minUnis = viewportBounds.zoom < 3.4 ? 6 : viewportBounds.zoom < 5.5 ? 4 : 3;
-    const visibleCities = cities
-      .filter(
-        (c) =>
-          (c.universityCount >= minUnis || c.totalDbCount >= 1800) &&
-          c.lng >= viewportBounds.west - 2 &&
-          c.lng <= viewportBounds.east + 2 &&
-          c.lat >= viewportBounds.south - 2 &&
-          c.lat <= viewportBounds.north + 2
-      )
-      .slice(0, 26);
+    const candidates = cities.filter(
+      (c) =>
+        (c.universityCount >= minUnis || c.totalDbCount >= 1800) &&
+        c.lng >= viewportBounds.west - 1 &&
+        c.lng <= viewportBounds.east + 1 &&
+        c.lat >= viewportBounds.south - 1 &&
+        c.lat <= viewportBounds.north + 1
+    );
+
+    // Pixel-distance collision filter (sorted by totalDbCount desc) so 수도권/영남 bubbles NEVER overlap!
+    const placed: Array<{ x: number; y: number }> = [];
+    const visibleCities: MapCityHub[] = [];
+    const minDx = 68;
+    const minDy = 30;
+    for (const c of candidates) {
+      if (visibleCities.length >= 22) break;
+      const pt = map.project([c.lng, c.lat]);
+      const collides = placed.some(
+        (p) => Math.abs(p.x - pt.x) < minDx && Math.abs(p.y - pt.y) < minDy
+      );
+      if (collides && c.slug !== selectedCitySlug) continue;
+      placed.push({ x: pt.x, y: pt.y });
+      visibleCities.push(c);
+    }
 
     for (const c of visibleCities) {
       const pill = document.createElement("button");
@@ -529,7 +529,7 @@ export default function WorldUniversityMap({
     }
     if (prevStyleKeyRef.current === key) return;
     prevStyleKeyRef.current = key;
-    map.setStyle(buildRasterStyle(basemap, isLight));
+    map.setStyle(buildMapStyle(basemap, isLight));
     map.once("style.load", () => {
       attachMapLayers(map, isLight);
     });

@@ -49,6 +49,8 @@ const CITY_I18N: Record<string, LocalizedLabel4> = {
   gangneung: { ko: "강릉", en: "Gangneung", ja: "江陵", zh: "江陵" },
   gyeongju: { ko: "경주", en: "Gyeongju", ja: "慶州", zh: "庆州" },
   iksan: { ko: "익산", en: "Iksan", ja: "益山", zh: "益山" },
+  anseong: { ko: "안성", en: "Anseong", ja: "安城", zh: "安城" },
+  naju: { ko: "나주", en: "Naju", ja: "羅州", zh: "罗州" },
   // Japan
   tokyo: { ko: "도쿄", en: "Tokyo", ja: "東京", zh: "东京" },
   kyoto: { ko: "교토", en: "Kyoto", ja: "京都", zh: "京都" },
@@ -98,8 +100,12 @@ const CITY_I18N: Record<string, LocalizedLabel4> = {
   "hong-kong": { ko: "홍콩", en: "Hong Kong", ja: "香港", zh: "香港" },
   taipei: { ko: "타이베이", en: "Taipei", ja: "台北", zh: "台北" },
   singapore: { ko: "싱가포르", en: "Singapore", ja: "シンガポール", zh: "新加坡" },
+  shenzhen: { ko: "선전", en: "Shenzhen", ja: "深セン", zh: "深圳" },
+  changsha: { ko: "창사", en: "Changsha", ja: "長沙", zh: "长沙" },
   // UK / Europe
   london: { ko: "런던", en: "London", ja: "ロンドン", zh: "伦敦" },
+  "london-gb": { ko: "런던", en: "London", ja: "ロンドン", zh: "伦敦" },
+  "london-ca": { ko: "런던 (캐나다)", en: "London, ON", ja: "ロンドン (加)", zh: "伦敦 (加)" },
   oxford: { ko: "옥스퍼드", en: "Oxford", ja: "オックスフォード", zh: "牛津" },
   "cambridge-gb": { ko: "케임브리지 (영국)", en: "Cambridge, UK", ja: "ケンブリッジ (英)", zh: "剑桥 (英国)" },
   edinburgh: { ko: "에든버러", en: "Edinburgh", ja: "エディンバラ", zh: "爱丁堡" },
@@ -113,6 +119,8 @@ const CITY_I18N: Record<string, LocalizedLabel4> = {
   amsterdam: { ko: "암스테르담", en: "Amsterdam", ja: "アムステルダム", zh: "阿姆斯特丹" },
   milan: { ko: "밀라노", en: "Milan", ja: "ミラノ", zh: "米兰" },
   istanbul: { ko: "이스탄불", en: "Istanbul", ja: "イスタンブール", zh: "伊斯坦布尔" },
+  stockholm: { ko: "스톡홀름", en: "Stockholm", ja: "ストックホルム", zh: "斯德哥尔摩" },
+  budapest: { ko: "부다페스트", en: "Budapest", ja: "ブダペスト", zh: "布达佩斯" },
   // India
   "new-delhi": { ko: "뉴델리", en: "New Delhi", ja: "ニューデリー", zh: "新德里" },
   hyderabad: { ko: "하이데라바드", en: "Hyderabad", ja: "ハイデラバード", zh: "海得拉巴" },
@@ -127,9 +135,17 @@ const CITY_I18N: Record<string, LocalizedLabel4> = {
   vancouver: { ko: "밴쿠버", en: "Vancouver", ja: "バンクーバー", zh: "温哥华" },
   melbourne: { ko: "멜버른", en: "Melbourne", ja: "メルボルン", zh: "墨尔本" },
   sydney: { ko: "시드니", en: "Sydney", ja: "シドニー", zh: "悉尼" },
+  brisbane: { ko: "브리즈번", en: "Brisbane", ja: "ブリスベン", zh: "布里斯班" },
   bangkok: { ko: "방콕", en: "Bangkok", ja: "バンコク", zh: "曼谷" },
+  hanoi: { ko: "하노이", en: "Hanoi", ja: "ハノイ", zh: "河内" },
+  dhaka: { ko: "다카", en: "Dhaka", ja: "ダッカ", zh: "达卡" },
   "mexico-city": { ko: "멕시코시티", en: "Mexico City", ja: "メキシコシティ", zh: "墨西哥城" },
   "sao-paulo": { ko: "상파울루", en: "São Paulo", ja: "サンパウロ", zh: "圣保罗" },
+  "rio-de-janeiro": { ko: "리우데자네이루", en: "Rio de Janeiro", ja: "リオデジャネイロ", zh: "里约热内卢" },
+  "buenos-aires": { ko: "부에노스아이레스", en: "Buenos Aires", ja: "ブエノスアイレス", zh: "布宜诺斯艾利斯" },
+  bogota: { ko: "보고타", en: "Bogotá", ja: "ボゴタ", zh: "波哥大" },
+  "santiago-cl": { ko: "산티아고", en: "Santiago", ja: "サンティアゴ", zh: "圣地亚哥" },
+  lima: { ko: "리마", en: "Lima", ja: "リマ", zh: "利马" },
 };
 
 // Notable single-school / 2-school college towns worth featuring in /map/[city]
