@@ -487,7 +487,7 @@ export default function SchoolRawDbPanel({
       ) : (
         <>
           {/* Mobile Zero-Horizontal-Scroll Card Feed (< 768px) */}
-          <div className="md:hidden divide-y divide-stone-200">
+          <div className="lg:hidden divide-y divide-stone-200">
             {visibleRows.map((row) => {
               const isExpanded = expandedId === row.id;
               const specTags = [
@@ -612,19 +612,19 @@ export default function SchoolRawDbPanel({
             })}
           </div>
 
-          {/* Desktop Full Table (>= 768px) */}
-          <div className="hidden md:block overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          {/* Desktop Full Table (>= 1024px, 100% width, zero horizontal scroll) */}
+          <div className="hidden lg:block overflow-hidden">
+            <table className="w-full table-fixed text-left border-collapse">
               <thead>
                 <tr className="bg-[#FAFAF9] border-b border-stone-200 text-[11px] font-black text-stone-500">
-                  <th className="py-2.5 px-3 w-[60px]">{ui.colYear}</th>
-                  <th className="py-2.5 px-2.5 w-[98px]">{ui.colRound}</th>
-                  <th className="py-2.5 px-2.5 w-[68px]">{ui.colOffers}</th>
-                  <th className="py-2.5 px-3 min-w-[200px]">{ui.colEnrolled}</th>
-                  <th className="py-2.5 px-3 min-w-[180px]">{ui.colAlso}</th>
-                  <th className="py-2.5 px-3 min-w-[155px]">{ui.colSpecs}</th>
-                  <th className="py-2.5 px-3 min-w-[220px]">{ui.colReview}</th>
-                  <th className="py-2.5 px-2 w-[40px]" />
+                  <th className="py-2.5 px-2.5 w-[5%]">{ui.colYear}</th>
+                  <th className="py-2.5 px-2 w-[8.5%]">{ui.colRound}</th>
+                  <th className="py-2.5 px-2 w-[7%]">{ui.colOffers}</th>
+                  <th className="py-2.5 px-2.5 w-[18%]">{ui.colEnrolled}</th>
+                  <th className="py-2.5 px-2.5 w-[17.5%]">{ui.colAlso}</th>
+                  <th className="py-2.5 px-2.5 w-[15%]">{ui.colSpecs}</th>
+                  <th className="py-2.5 px-2.5 w-[24%]">{ui.colReview}</th>
+                  <th className="py-2.5 px-1.5 w-[5%]" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100 text-xs">
@@ -647,17 +647,17 @@ export default function SchoolRawDbPanel({
                           isExpanded ? "bg-[#FEFCE8]" : "hover:bg-stone-50"
                         }`}
                       >
-                        <td className="py-2.5 px-3 font-black tabular text-stone-800 align-top">
+                        <td className="py-2.5 px-2.5 font-black tabular text-stone-800 align-top">
                           {row.year}
                         </td>
-                        <td className="py-2.5 px-2.5 align-top">
-                          <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700 whitespace-nowrap">
+                        <td className="py-2.5 px-2 align-top">
+                          <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700 break-words max-w-full">
                             {row.admissionType && row.admissionType !== "-" ? row.admissionType : ui.generalRound}
                           </span>
                         </td>
-                        <td className="py-2.5 px-2.5 align-top whitespace-nowrap">
+                        <td className="py-2.5 px-2 align-top">
                           <span
-                            className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-black tabular border ${
+                            className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-black tabular border break-words ${
                               row.offerCount >= 4
                                 ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
                                 : row.offerCount === 3
@@ -670,8 +670,8 @@ export default function SchoolRawDbPanel({
                             {row.offerCount >= 2 ? `${row.offerCount}${ui.offersSuffix}` : ui.singleOffer}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 align-top">
-                          <div className="flex items-start gap-2">
+                        <td className="py-2.5 px-2.5 align-top">
+                          <div className="flex items-start gap-2 min-w-0">
                             <UniversityEmblem
                               shortName={row.registeredShort}
                               color={row.registeredColor}
@@ -679,29 +679,29 @@ export default function SchoolRawDbPanel({
                               countryCode={row.registeredCountryCode}
                               size="sm"
                             />
-                            <div className="min-w-0">
-                              <div className="font-black text-[#111111] flex items-center gap-1 flex-wrap leading-snug">
-                                <span>{regDisplay}</span>
+                            <div className="min-w-0 flex-1">
+                              <div className="font-black text-[#111111] flex items-center gap-1 flex-wrap leading-snug break-words">
+                                <span className="break-words">{regDisplay}</span>
                                 {row.verified && (
                                   <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                                 )}
                               </div>
-                              <div className="text-[11px] font-semibold text-stone-500 truncate max-w-[180px]">
+                              <div className="text-[11px] font-semibold text-stone-500 break-words">
                                 {row.major}
                               </div>
                             </div>
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 align-top">
+                        <td className="py-2.5 px-2.5 align-top">
                           {row.alsoAdmitted.length > 0 ? (
-                            <div className="flex flex-wrap gap-1">
+                            <div className="flex flex-wrap gap-1 min-w-0">
                               {row.alsoAdmitted.map((other) => {
                                 const isCurrentSchool =
                                   other.slug?.toLowerCase() === schoolSlug.toLowerCase();
                                 return (
                                   <span
                                     key={`${row.id}-${other.name}`}
-                                    className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-bold ${
+                                    className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-bold max-w-full break-words ${
                                       isCurrentSchool
                                         ? "bg-[#FEF08A] border-[#18181B] text-[#111111] font-black"
                                         : "bg-white border-stone-200 text-stone-700"
@@ -715,7 +715,7 @@ export default function SchoolRawDbPanel({
                                         className="w-3.5 h-3.5 object-contain shrink-0"
                                       />
                                     )}
-                                    <span>{other.shortName}</span>
+                                    <span className="break-words">{other.shortName}</span>
                                   </span>
                                 );
                               })}
@@ -724,18 +724,18 @@ export default function SchoolRawDbPanel({
                             <span className="text-[11px] text-stone-400">-</span>
                           )}
                         </td>
-                        <td className="py-2.5 px-3 align-top">
-                          <div className="flex flex-wrap gap-1">
+                        <td className="py-2.5 px-2.5 align-top">
+                          <div className="flex flex-wrap gap-1 min-w-0">
                             {specTags.slice(0, 2).map((sp, i) => (
                               <span
                                 key={i}
-                                className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-sky-900"
+                                className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-sky-900 break-words max-w-full"
                               >
                                 {sp}
                               </span>
                             ))}
                             {row.scholarship && (
-                              <span className="rounded bg-lime-100 border border-lime-300 px-1.5 py-0.5 text-[11px] font-bold text-lime-900">
+                              <span className="rounded bg-lime-100 border border-lime-300 px-1.5 py-0.5 text-[11px] font-bold text-lime-900 break-words max-w-full">
                                 {row.scholarship}
                               </span>
                             )}
@@ -744,8 +744,8 @@ export default function SchoolRawDbPanel({
                             )}
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 align-top text-stone-700 font-medium leading-relaxed">
-                          <p className="line-clamp-2">
+                        <td className="py-2.5 px-2.5 align-top text-stone-700 font-medium leading-relaxed">
+                          <p className="line-clamp-3 [overflow-wrap:anywhere]">
                             {row.review || <span className="text-stone-400">—</span>}
                           </p>
                         </td>

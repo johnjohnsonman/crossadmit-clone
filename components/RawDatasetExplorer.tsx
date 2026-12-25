@@ -2149,7 +2149,7 @@ export default function RawDatasetExplorer() {
         ) : (
           <>
             {/* Mobile-First Zero-Horizontal-Scroll Card Feed (< 768px) */}
-            <div className="md:hidden divide-y divide-stone-200">
+            <div className="lg:hidden divide-y divide-stone-200">
               {visibleRows.map((row, idx) => {
                 const isExpanded = expandedRowId === row.id;
                 const specTags = [
@@ -2364,13 +2364,13 @@ export default function RawDatasetExplorer() {
               })}
             </div>
 
-            {/* Desktop Full Table View (>= 768px) */}
-            <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+            {/* Desktop Full Table View (>= 1024px, 100% width, zero horizontal scroll) */}
+            <div className="hidden lg:block overflow-hidden">
+              <table className="w-full table-fixed text-left border-collapse">
               <thead className="sticky top-0 z-10 bg-[#FAFAF9] border-b-2 border-stone-200 text-[11px] font-black text-stone-600">
                 <tr>
-                  <th className="py-2.5 px-3 w-[48px] text-right">#</th>
-                  <th className="py-2.5 px-2.5 w-[68px]">
+                  <th className="py-2.5 px-2 w-[3.5%] text-right">#</th>
+                  <th className="py-2.5 px-2 w-[5%]">
                     <button
                       type="button"
                       onClick={() =>
@@ -2382,7 +2382,7 @@ export default function RawDatasetExplorer() {
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="py-2.5 px-2.5 w-[108px]">
+                  <th className="py-2.5 px-2 w-[8%]">
                     {regionFilter === "US"
                       ? "ED / EA / RD"
                       : regionFilter === "KR"
@@ -2391,7 +2391,7 @@ export default function RawDatasetExplorer() {
                           : "Round"
                         : t.raw.colRound}
                   </th>
-                  <th className="py-2.5 px-2.5 w-[76px]">
+                  <th className="py-2.5 px-2 w-[7.5%]">
                     <button
                       type="button"
                       onClick={() => setSortBy("offers_desc")}
@@ -2401,7 +2401,7 @@ export default function RawDatasetExplorer() {
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="py-2.5 px-3 min-w-[220px] text-[#111111]">
+                  <th className="py-2.5 px-2.5 w-[18%] text-[#111111]">
                     <button
                       type="button"
                       onClick={() => setSortBy("univ_asc")}
@@ -2411,8 +2411,8 @@ export default function RawDatasetExplorer() {
                       <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="py-2.5 px-3 min-w-[200px]">{t.raw.colAlso}</th>
-                  <th className="py-2.5 px-3 min-w-[190px]">
+                  <th className="py-2.5 px-2.5 w-[17%]">{t.raw.colAlso}</th>
+                  <th className="py-2.5 px-2.5 w-[15%]">
                     {regionFilter === "US"
                       ? "GPA · SAT · AP"
                       : regionFilter === "KR"
@@ -2421,8 +2421,8 @@ export default function RawDatasetExplorer() {
                           : "CSAT · GPA"
                         : t.raw.colSpecs}
                   </th>
-                  <th className="py-2.5 px-3 min-w-[290px]">{t.raw.colReview}</th>
-                  <th className="py-2.5 px-2.5 w-[44px] text-center">+</th>
+                  <th className="py-2.5 px-2.5 w-[22%]">{t.raw.colReview}</th>
+                  <th className="py-2.5 px-1.5 w-[4%] text-center">+</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-100 text-xs">
@@ -2463,14 +2463,14 @@ export default function RawDatasetExplorer() {
                         <td className="py-3 px-2.5 text-[11px] font-semibold tabular text-stone-400 align-top whitespace-nowrap">
                           {row.year}
                         </td>
-                        <td className="py-3 px-2.5 align-top">
-                          <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[10px] font-semibold text-stone-600 whitespace-nowrap">
+                        <td className="py-3 px-2 align-top">
+                          <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[10px] font-semibold text-stone-600 break-words max-w-full">
                             {row.admissionType && row.admissionType !== "-" ? row.admissionType : rui.generalRound}
                           </span>
                         </td>
-                        <td className="py-3 px-2.5 align-top whitespace-nowrap">
+                        <td className="py-3 px-2 align-top">
                           <span
-                            className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-black tabular border ${
+                            className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-black tabular border break-words max-w-full ${
                               row.status === "불합격"
                                 ? "bg-rose-100 text-rose-900 border-rose-300"
                                 : row.status === "대기"
@@ -2646,18 +2646,18 @@ export default function RawDatasetExplorer() {
                             <span className="text-[11px] text-stone-400">-</span>
                           )}
                         </td>
-                        <td className="py-2.5 px-3 align-top">
-                          <div className="flex flex-wrap gap-1">
+                        <td className="py-2.5 px-2.5 align-top">
+                          <div className="flex flex-wrap gap-1 min-w-0">
                             {specTags.map((sp, i) => (
                               <span
                                 key={i}
-                                className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-sky-900"
+                                className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-sky-900 break-words max-w-full"
                               >
                                 {sp}
                               </span>
                             ))}
                             {row.scholarship && (
-                              <span className="rounded bg-lime-100 border border-lime-300 px-1.5 py-0.5 text-[11px] font-bold text-lime-900">
+                              <span className="rounded bg-lime-100 border border-lime-300 px-1.5 py-0.5 text-[11px] font-bold text-lime-900 break-words max-w-full">
                                 {row.scholarship}
                               </span>
                             )}
@@ -2666,8 +2666,8 @@ export default function RawDatasetExplorer() {
                             )}
                           </div>
                         </td>
-                        <td className="py-3 px-3 align-top text-stone-700 text-[14px] font-medium leading-relaxed">
-                          <div className={expandAllReviews ? "whitespace-pre-line" : "line-clamp-3"}>
+                        <td className="py-3 px-2.5 align-top text-stone-700 text-[13.5px] font-medium leading-relaxed">
+                          <div className={`[overflow-wrap:anywhere] ${expandAllReviews ? "whitespace-pre-line" : "line-clamp-3"}`}>
                             {row.review || <span className="text-stone-400">—</span>}
                           </div>
                         </td>

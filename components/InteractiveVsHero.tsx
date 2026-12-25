@@ -1155,7 +1155,7 @@ export default function InteractiveVsHero({
           ) : (
             <div className={`transition-opacity ${loading ? "opacity-50" : ""}`}>
               {/* Mobile Zero-Horizontal-Scroll Preview Cards (< 768px) */}
-              <div className="md:hidden divide-y divide-stone-200">
+              <div className="lg:hidden divide-y divide-stone-200">
                 {filteredPreview.slice(0, 6).map((row) => {
                   const isLeftChoice =
                     row.choiceSide === "LEFT" ||
@@ -1282,18 +1282,18 @@ export default function InteractiveVsHero({
                 })}
               </div>
 
-              {/* Desktop Table (>= 768px) */}
-              <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              {/* Desktop Table (>= 1024px, 100% width, zero horizontal scroll) */}
+              <div className="hidden lg:block overflow-hidden">
+              <table className="w-full table-fixed text-left border-collapse">
                 <thead>
                   <tr className="bg-[#FAFAF9] border-b border-stone-200 text-[11px] font-black text-stone-500">
-                    <th className="py-2.5 px-3 w-[64px]">{t.hero.colYear}</th>
-                    <th className="py-2.5 px-3 w-[112px]">{t.hero.colRound}</th>
-                    <th className="py-2.5 px-3 min-w-[180px]">{t.hero.colEnrolled}</th>
-                    <th className="py-2.5 px-3 min-w-[140px]">{t.hero.colAlso}</th>
-                    <th className="py-2.5 px-3 min-w-[150px]">{t.hero.colSpecs}</th>
-                    <th className="py-2.5 px-3 min-w-[200px]">{t.hero.colReview}</th>
-                    <th className="py-2.5 px-2 w-[32px]" />
+                    <th className="py-2.5 px-2.5 w-[6%]">{t.hero.colYear}</th>
+                    <th className="py-2.5 px-2.5 w-[10%]">{t.hero.colRound}</th>
+                    <th className="py-2.5 px-2.5 w-[21%]">{t.hero.colEnrolled}</th>
+                    <th className="py-2.5 px-2.5 w-[17%]">{t.hero.colAlso}</th>
+                    <th className="py-2.5 px-2.5 w-[16%]">{t.hero.colSpecs}</th>
+                    <th className="py-2.5 px-2.5 w-[26%]">{t.hero.colReview}</th>
+                    <th className="py-2.5 px-1.5 w-[4%]" />
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-100 text-xs">
@@ -1342,13 +1342,13 @@ export default function InteractiveVsHero({
                           <td className="py-2.5 px-3 font-black tabular text-stone-700 align-top">
                             {row.year ? `${row.year}` : "-"}
                           </td>
-                          <td className="py-2.5 px-3 align-top">
-                            <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700 whitespace-nowrap">
+                          <td className="py-2.5 px-2.5 align-top">
+                            <span className="inline-block rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-700 break-words max-w-full">
                               {row.admissionType && row.admissionType !== "-" ? localizeAdmissionType(row.admissionType, lang) : t.hero.regularRound}
                             </span>
                           </td>
-                          <td className="py-2.5 px-3 align-top">
-                            <div className="flex items-start gap-1.5">
+                          <td className="py-2.5 px-2.5 align-top">
+                            <div className="flex items-start gap-1.5 min-w-0">
                               {row.registeredLogoUrl ? (
                                 // eslint-disable-next-line @next/next/no-img-element
                                 <img
@@ -1363,25 +1363,25 @@ export default function InteractiveVsHero({
                                   style={{ backgroundColor: choiceColor }}
                                 />
                               )}
-                              <div className="min-w-0">
-                                <div className="font-black text-[#111111] flex items-center gap-1 flex-wrap">
-                                  <span>{enrolledDisplay}</span>
+                              <div className="min-w-0 flex-1">
+                                <div className="font-black text-[#111111] flex items-center gap-1 flex-wrap break-words">
+                                  <span className="break-words">{enrolledDisplay}</span>
                                   {row.verified && (
                                     <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                                   )}
                                 </div>
-                                <div className="text-[11px] font-semibold text-stone-500 truncate max-w-[180px]">
+                                <div className="text-[11px] font-semibold text-stone-500 break-words">
                                   {row.registeredMajor || t.hero.undeclared}
                                 </div>
                               </div>
                             </div>
                           </td>
-                          <td className="py-2.5 px-3 align-top">
-                            <div className="flex flex-wrap gap-1">
+                          <td className="py-2.5 px-2.5 align-top">
+                            <div className="flex flex-wrap gap-1 min-w-0">
                               {others.slice(0, 2).map((u) => (
                                 <span
                                   key={u}
-                                  className="rounded bg-white border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-600"
+                                  className="rounded bg-white border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-600 break-words max-w-full"
                                 >
                                   {u}
                                 </span>
@@ -1393,13 +1393,13 @@ export default function InteractiveVsHero({
                               )}
                             </div>
                           </td>
-                          <td className="py-2.5 px-3 align-top">
+                          <td className="py-2.5 px-2.5 align-top">
                             {specParts.length > 0 ? (
-                              <div className="flex flex-wrap gap-1">
+                              <div className="flex flex-wrap gap-1 min-w-0">
                                 {specParts.slice(0, 2).map((sp, i) => (
                                   <span
                                     key={i}
-                                    className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-sky-900"
+                                    className="rounded bg-sky-50 border border-sky-200 px-1.5 py-0.5 text-[11px] font-bold text-sky-900 [overflow-wrap:anywhere] max-w-full"
                                   >
                                     {sp}
                                   </span>
@@ -1409,8 +1409,8 @@ export default function InteractiveVsHero({
                               <span className="text-[11px] text-stone-400">{t.hero.noSpecs}</span>
                             )}
                           </td>
-                          <td className="py-2.5 px-3 align-top text-stone-700 font-medium">
-                            <p className="line-clamp-2 leading-relaxed">
+                          <td className="py-2.5 px-2.5 align-top text-stone-700 font-medium">
+                            <p className="line-clamp-3 leading-relaxed [overflow-wrap:anywhere]">
                               {fullReview || t.hero.defaultReview}
                             </p>
                           </td>

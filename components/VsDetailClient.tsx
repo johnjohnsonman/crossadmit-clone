@@ -939,7 +939,7 @@ export default function VsDetailClient({
         ) : (
           <>
             {/* Mobile Zero-Horizontal-Scroll Raw Selection Cards (< 768px) */}
-            <div className="md:hidden divide-y divide-stone-200">
+            <div className="lg:hidden divide-y divide-stone-200">
               {filteredRawRows.slice(0, rawVisible).map((s) => {
                 const isLeftChoice =
                   s.choiceSide === "LEFT" ||
@@ -1122,18 +1122,18 @@ export default function VsDetailClient({
               })}
             </div>
 
-            {/* Desktop Full Table View (>= 768px) */}
-            <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-[13px] border-collapse">
+            {/* Desktop Full Table View (>= 1024px, 100% width, zero horizontal scroll) */}
+            <div className="hidden lg:block overflow-hidden">
+              <table className="w-full table-fixed text-[13px] border-collapse">
                 <thead>
-                  <tr className="bg-stone-100 border-b-2 border-[#18181B] text-xs font-black text-stone-700 whitespace-nowrap">
-                    <th className="w-8 px-2.5 py-3 text-center">#</th>
-                    <th className="px-3 py-3 text-left">{vc.colYear}</th>
-                    <th className="px-3 py-3 text-left">{vc.colCycle}</th>
-                    <th className="px-3 py-3 text-left">{vc.colEnrolled}</th>
-                    <th className="px-3 py-3 text-left">{vc.colAlsoAdmitted}</th>
-                    <th className="px-3 py-3 text-left">{vc.colStats}</th>
-                    <th className="px-3 py-3 text-left">{vc.colReview}</th>
+                  <tr className="bg-stone-100 border-b-2 border-[#18181B] text-xs font-black text-stone-700">
+                    <th className="w-[3.5%] px-2 py-3 text-center">#</th>
+                    <th className="w-[6%] px-2.5 py-3 text-left">{vc.colYear}</th>
+                    <th className="w-[9.5%] px-2.5 py-3 text-left">{vc.colCycle}</th>
+                    <th className="w-[20%] px-2.5 py-3 text-left">{vc.colEnrolled}</th>
+                    <th className="w-[19%] px-2.5 py-3 text-left">{vc.colAlsoAdmitted}</th>
+                    <th className="w-[16%] px-2.5 py-3 text-left">{vc.colStats}</th>
+                    <th className="w-[26%] px-2.5 py-3 text-left">{vc.colReview}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-200">
@@ -1229,16 +1229,16 @@ export default function VsDetailClient({
                               <ChevronRight className="w-4 h-4 inline" />
                             )}
                           </td>
-                          <td className="px-3 py-3 font-mono font-bold tabular whitespace-nowrap">
+                          <td className="px-2.5 py-3 font-mono font-bold tabular align-top">
                             {s.year || "—"}
                           </td>
-                          <td className="px-3 py-3 whitespace-nowrap">
-                            <span className="bg-stone-100 border border-stone-300 rounded px-2 py-0.5 text-[11px] font-bold text-stone-700">
+                          <td className="px-2.5 py-3 align-top">
+                            <span className="inline-block bg-stone-100 border border-stone-300 rounded px-2 py-0.5 text-[11px] font-bold text-stone-700 break-words max-w-full">
                               {s.admissionType ? localizeAdmissionType(s.admissionType, lang) : vc.defaultCycle}
                             </span>
                           </td>
-                          <td className="px-3 py-3 whitespace-nowrap">
-                            <div className="flex items-center gap-2">
+                          <td className="px-2.5 py-3 align-top">
+                            <div className="flex items-start gap-2 min-w-0">
                               {choiceLogo ? (
                                 // eslint-disable-next-line @next/next/no-img-element
                                 <img
@@ -1248,29 +1248,29 @@ export default function VsDetailClient({
                                 />
                               ) : (
                                 <span
-                                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                                  className="w-2.5 h-2.5 mt-1 rounded-full shrink-0"
                                   style={{ backgroundColor: choiceColor === "#18181B" ? "#94A3B8" : choiceColor }}
                                 />
                               )}
-                              <div>
-                                <div className="font-black text-[#111111]">
+                              <div className="min-w-0 flex-1">
+                                <div className="font-black text-[#111111] break-words leading-snug">
                                   {enrolledDisplay}
                                 </div>
-                                <div className="text-[11px] font-semibold text-stone-500">
+                                <div className="text-[11px] font-semibold text-stone-500 break-words">
                                   {s.registeredMajor || vc.undeclared}
                                 </div>
                               </div>
                             </div>
                           </td>
-                          <td className="px-3 py-3">
-                            <div className="flex flex-wrap gap-1 max-w-[260px]">
+                          <td className="px-2.5 py-3 align-top">
+                            <div className="flex flex-wrap gap-1 min-w-0">
                               {others.slice(0, 3).map((o, idx) => (
                                 <span
                                   key={idx}
-                                  className="inline-flex items-center gap-1 bg-stone-100 border border-stone-300 rounded px-1.5 py-0.5 text-[11px] font-semibold text-stone-700 whitespace-nowrap"
+                                  className="inline-flex items-center gap-1 bg-stone-100 border border-stone-300 rounded px-1.5 py-0.5 text-[11px] font-semibold text-stone-700 break-words max-w-full"
                                   title={o.major ? `${o.label} · ${o.major}` : o.label}
                                 >
-                                  <span>{o.label}</span>
+                                  <span className="break-words">{o.label}</span>
                                   {o.major && (
                                     <span className="text-[10px] font-bold text-sky-800 max-w-[96px] truncate">
                                       ({o.major})
@@ -1285,11 +1285,15 @@ export default function VsDetailClient({
                               )}
                             </div>
                           </td>
-                          <td className="px-3 py-3 font-mono text-xs font-semibold text-stone-800 whitespace-nowrap max-w-[230px] truncate">
-                            {specParts.length > 0 ? specParts.slice(0, 2).join(" · ") : "—"}
+                          <td className="px-2.5 py-3 align-top font-mono text-xs font-semibold text-stone-800 break-words">
+                            <div className="line-clamp-3 break-words">
+                              {specParts.length > 0 ? specParts.slice(0, 2).join(" · ") : "—"}
+                            </div>
                           </td>
-                          <td className="px-3 py-3 text-xs text-stone-600 max-w-[260px] truncate">
-                            {reviewText || "—"}
+                          <td className="px-2.5 py-3 align-top text-xs text-stone-600 leading-relaxed">
+                            <p className="line-clamp-3 [overflow-wrap:anywhere]">
+                              {reviewText || "—"}
+                            </p>
                           </td>
                         </tr>
 
