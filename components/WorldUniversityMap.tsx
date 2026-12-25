@@ -41,7 +41,7 @@ function pick4(obj: LocalizedLabel4 | undefined, lang: Lang, fallback = ""): str
   return obj.en || obj.ko || fallback;
 }
 
-function buildMapStyle(mode: BasemapMode, isLight: boolean): string | maplibregl.StyleSpecification {
+function buildMapStyle(mode: BasemapMode, isLight: boolean): maplibregl.StyleSpecification {
   if (mode === "satellite") {
     return {
       version: 8,
@@ -52,6 +52,7 @@ function buildMapStyle(mode: BasemapMode, isLight: boolean): string | maplibregl
             "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
           ],
           tileSize: 256,
+          maxzoom: 18,
           attribution: "© Esri",
         },
         labels: {
@@ -60,6 +61,7 @@ function buildMapStyle(mode: BasemapMode, isLight: boolean): string | maplibregl
             "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
           ],
           tileSize: 256,
+          maxzoom: 18,
           attribution: "© Esri",
         },
       },
@@ -70,10 +72,46 @@ function buildMapStyle(mode: BasemapMode, isLight: boolean): string | maplibregl
     };
   }
 
-  // OpenFreeMap: 100% free, no API key, Retina-sharp vector minimalist dark & light maps
-  return isLight
-    ? "https://tiles.openfreemap.org/styles/positron"
-    : "https://tiles.openfreemap.org/styles/dark";
+  // Esri Canvas Dark Gray / Light Gray: ultra-minimalist, inline style (instant load, zero API key, proven in prod)
+  const basePath = isLight
+    ? "Canvas/World_Light_Gray_Base"
+    : "Canvas/World_Dark_Gray_Base";
+  const refPath = isLight
+    ? "Canvas/World_Light_Gray_Reference"
+    : "Canvas/World_Dark_Gray_Reference";
+
+  return {
+    version: 8,
+    sources: {
+      canvasBase: {
+        type: "raster",
+        tiles: [
+          `https://server.arcgisonline.com/ArcGIS/rest/services/${basePath}/MapServer/tile/{z}/{y}/{x}`,
+        ],
+        tileSize: 256,
+        maxzoom: 16,
+        attribution: "© Esri · HERE · Garmin · OpenStreetMap",
+      },
+      canvasRef: {
+        type: "raster",
+        tiles: [
+          `https://server.arcgisonline.com/ArcGIS/rest/services/${refPath}/MapServer/tile/{z}/{y}/{x}`,
+        ],
+        tileSize: 256,
+        maxzoom: 16,
+        attribution: "© Esri",
+      },
+    },
+    layers: [
+      { id: "canvas-base", type: "raster", source: "canvasBase" },
+      {
+        id: "canvas-ref",
+        type: "raster",
+        source: "canvasRef",
+        paint: { "raster-opacity": isLight ? 0.85 : 0.9 },
+      },
+    ],
+  };
 }
 
 const QUICK_CITY_SLUGS_BY_LANG: Record<string, string[]> = {
