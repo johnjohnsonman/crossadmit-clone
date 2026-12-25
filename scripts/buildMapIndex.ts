@@ -237,7 +237,7 @@ function main() {
         yr: r.yr,
         at: r.at,
         mj: r.mj,
-        st: r.st,
+        st: r.st === "지원" ? "합격" : r.st,
         ...(r.gp ? { gp: r.gp } : {}),
         ...(r.ts ? { ts: r.ts } : {}),
         ...(r.sc ? { sc: r.sc } : {}),

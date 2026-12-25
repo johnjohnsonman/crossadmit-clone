@@ -377,12 +377,27 @@ export async function buildVsPairData(options: {
       : `/raw?left=${encodeURIComponent(leftUni.slug)}&right=${encodeURIComponent(rightUni.slug)}`;
 
   const allUnis = getUniversities();
+  const KR_4YR_WOMEN = new Set(["ewha", "sookmyung", "sungshin", "duksung", "dongduk", "swu"]);
+  const KR_2YR_RX =
+    /전문대|보건대|공업전문|기능대|폴리텍|방송예술|계원예술|청강문화|부천대|동양미래|인하공전|명지전문|서일대|한양여대|배화여대|숭의여대|삼육보건|제주한라|동의과학|영진전문|경남정보|울산과학|재능대|동서울대|신구대|연성대|유한대|대림대|경복대|오산대|여주대|수원과학|수원여자|동남보건|농수산|농협|서울여자간호/;
+  const KR_CYBER_RX = /사이버대|방송통신|디지털대학|원격/;
+  const getKrPeerGroup = (u: { slug: string; region: string; name: { ko: string } }) => {
+    if (u.region !== "KR") return "global";
+    const ko = u.name.ko || "";
+    if (KR_CYBER_RX.test(ko)) return "kr-cyber";
+    if (!KR_4YR_WOMEN.has(u.slug) && KR_2YR_RX.test(ko)) return "kr-2yr";
+    return "kr-4yr";
+  };
+  const leftGroup = getKrPeerGroup(leftUni);
+  const rightGroup = getKrPeerGroup(rightUni);
+
   const peers = allUnis
     .filter(
       (u) =>
         u.slug !== leftUni.slug &&
         u.slug !== rightUni.slug &&
-        (u.region === leftUni.region || u.region === rightUni.region)
+        (u.region === leftUni.region || u.region === rightUni.region) &&
+        (getKrPeerGroup(u) === leftGroup || getKrPeerGroup(u) === rightGroup)
     )
     .sort(
       (a, b) =>
