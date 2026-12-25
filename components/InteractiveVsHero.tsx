@@ -13,11 +13,13 @@ import {
   BadgeCheck,
   ExternalLink,
   Shuffle,
+  Loader2,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { useRouteLang } from "./usePageEffectiveLang";
 import { I18N, formatUniversityName, formatShortLabel } from "@/lib/i18n";
 import { getUi12, localizeAdmissionType } from "@/lib/locales12";
+import { pickLang } from "@/lib/siteTranslations";
 import UniversityEmblem from "./UniversityEmblem";
 import UniversityAutocomplete, { type AutocompleteUniversity } from "./UniversityAutocomplete";
 import { VsAnimatedBar, useAnimatedPct } from "./VsAnimatedBar";
@@ -446,22 +448,52 @@ export default function InteractiveVsHero({
   const prevLangNonceRef = useRef<number>(langChangeNonce);
   const prevRegionRef = useRef<HomeRegion | undefined>(selectedRegion);
 
-  const [stats, setStats] = useState<VsStatsResult>({
-    leftPct: 50.0,
-    rightPct: 50.0,
-    choseLeft: 0,
-    choseRight: 0,
-    totalAdmitted: 0,
-    ciMargin: "±5.0%",
-    dataSource: "curated",
-    matchedComparisonId: null,
-  });
+  const initialMatch = useMemo(() => {
+    const [dLeft, dRight] = getRegionDefaultPair(selectedRegion, lang);
+    if (!initialComparisons || initialComparisons.length === 0) return null;
+    const matched = initialComparisons.find(
+      (c) =>
+        (c.slug1 === dLeft && c.slug2 === dRight) ||
+        (c.slug1 === dRight && c.slug2 === dLeft)
+    );
+    if (!matched || (matched.totalAdmitted || 0) <= 0) return null;
+    const directOrder = matched.slug1 === dLeft;
+    const leftPct = directOrder ? matched.percentage1 : matched.percentage2;
+    const rightPct = directOrder ? matched.percentage2 : matched.percentage1;
+    const total = matched.totalAdmitted || 0;
+    const choseLeft = Math.round((total * leftPct) / 100);
+    return {
+      leftPct,
+      rightPct,
+      choseLeft,
+      choseRight: Math.max(0, total - choseLeft),
+      totalAdmitted: total,
+      ciMargin: matched.ciMargin || "±5.0%",
+      dataSource: "curated" as const,
+      matchedComparisonId: matched.id,
+    };
+  }, [initialComparisons, selectedRegion, lang]);
+
+  const [stats, setStats] = useState<VsStatsResult>(
+    () =>
+      initialMatch || {
+        leftPct: 50.0,
+        rightPct: 50.0,
+        choseLeft: 0,
+        choseRight: 0,
+        totalAdmitted: 0,
+        ciMargin: "±5.0%",
+        dataSource: "curated",
+        matchedComparisonId: null,
+      }
+  );
   const [pairRows, setPairRows] = useState<RawPairRow[]>([]);
   const [totalPairCount, setTotalPairCount] = useState<number>(0);
   const [rawPageHref, setRawPageHref] = useState<string | null>(null);
   const [previewFilter, setPreviewFilter] = useState<"ALL" | "LEFT" | "RIGHT">("ALL");
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(!initialMatch);
+  const [hasInstantMatch, setHasInstantMatch] = useState<boolean>(Boolean(initialMatch));
 
   // Restore exact pair from URL (?left=...&right=... OR ?u1=...&u2=...) or browser Back;
   // on fresh visits/reloads without explicit query params, rotate through curated hot matchups!
@@ -585,13 +617,14 @@ export default function InteractiveVsHero({
     setLoading(true);
 
     // Instant 0ms stat hydration from SSR comparisons when an exact match exists
+    let instantMatched = false;
     if (!verifiedOnly && initialComparisons && initialComparisons.length > 0) {
       const matched = initialComparisons.find(
         (c) =>
           (c.slug1 === leftSlug && c.slug2 === rightSlug) ||
           (c.slug1 === rightSlug && c.slug2 === leftSlug)
       );
-      if (matched) {
+      if (matched && (matched.totalAdmitted || 0) > 0) {
         const directOrder = matched.slug1 === leftSlug;
         const leftPct = directOrder ? matched.percentage1 : matched.percentage2;
         const rightPct = directOrder ? matched.percentage2 : matched.percentage1;
@@ -604,21 +637,24 @@ export default function InteractiveVsHero({
           choseRight: Math.max(0, total - choseLeft),
           totalAdmitted: total,
           ciMargin: matched.ciMargin || "±5.0%",
-          dataSource: total > 0 ? "curated" : "none",
+          dataSource: "curated",
           matchedComparisonId: matched.id,
         });
-      } else {
-        setStats({
-          leftPct: 0,
-          rightPct: 0,
-          choseLeft: 0,
-          choseRight: 0,
-          totalAdmitted: 0,
-          ciMargin: "데이터 없음",
-          dataSource: "none",
-          matchedComparisonId: null,
-        });
+        instantMatched = true;
       }
+    }
+    setHasInstantMatch(instantMatched);
+    if (!instantMatched) {
+      setStats({
+        leftPct: 0,
+        rightPct: 0,
+        choseLeft: 0,
+        choseRight: 0,
+        totalAdmitted: 0,
+        ciMargin: "",
+        dataSource: "none",
+        matchedComparisonId: null,
+      });
     }
 
     fetch(
@@ -698,10 +734,45 @@ export default function InteractiveVsHero({
     setRightSlug(nextRight);
   };
 
-  const animActive = Boolean(leftUni && rightUni && !loading && stats.totalAdmitted > 0 && stats.dataSource !== "none" && stats.dataSource !== "estimated");
+  const showAnalyzing = (!pairInitialized && !hasInstantMatch) || (loading && !hasInstantMatch);
+  const hasRealData =
+    !showAnalyzing &&
+    stats.totalAdmitted > 0 &&
+    stats.dataSource !== "none" &&
+    stats.dataSource !== "estimated";
+  const animActive = Boolean(leftUni && rightUni && hasRealData);
   const animKey = `${leftSlug}-vs-${rightSlug}-${stats.totalAdmitted}`;
   const animLeftPct = useAnimatedPct(stats.leftPct, animKey, animActive);
   const animRightPct = useAnimatedPct(stats.rightPct, animKey, animActive);
+
+  const analyzingShort = pickLang(lang, {
+    ko: "분석 중...",
+    en: "Analyzing...",
+    ja: "分析中...",
+    zh: "分析中...",
+    es: "Analizando...",
+    fr: "Analyse...",
+    de: "Analyse...",
+    pt: "Analisando...",
+    vi: "Đang phân tích...",
+    id: "Menganalisis...",
+    th: "กำลังวิเคราะห์...",
+    hi: "विश्लेषण जारी...",
+  });
+  const analyzingLong = pickLang(lang, {
+    ko: "실측 복수합격 데이터 분석 중...",
+    en: "Analyzing live cross-admit data...",
+    ja: "実測W合格データを分析中...",
+    zh: "正在分析真实双录取数据...",
+    es: "Analizando datos reales de doble admisión...",
+    fr: "Analyse des données réelles en cours...",
+    de: "Echte Cross-Admit-Daten werden analysiert...",
+    pt: "Analisando dados reais de dupla aprovação...",
+    vi: "Đang phân tích dữ liệu trúng tuyển thực tế...",
+    id: "Menganalisis data penerimaan nyata...",
+    th: "กำลังวิเคราะห์ข้อมูลการเลือกจริง...",
+    hi: "वास्तविक क्रॉस-एडमिट डेटा विश्लेषण जारी...",
+  });
 
   if (!leftUni || !rightUni) {
     return (
@@ -712,7 +783,6 @@ export default function InteractiveVsHero({
   }
 
   const pairUrl = `/vs/${encodeURIComponent(leftUni.slug)}-vs-${encodeURIComponent(rightUni.slug)}`;
-  const hasRealData = stats.totalAdmitted > 0 && stats.dataSource !== "none" && stats.dataSource !== "estimated";
   const ui = getUi12(lang);
   const noDataLabel = ui.common.noData;
   const leftWins = hasRealData && stats.leftPct >= stats.rightPct;
@@ -755,10 +825,17 @@ export default function InteractiveVsHero({
             {t.hero.subAfter}
           </p>
         </div>
-        <div className="text-xs sm:text-sm font-bold text-stone-600 bg-stone-100 border border-stone-200 rounded-lg px-3.5 py-2 tabular self-start shrink-0">
-          {!hasRealData
-            ? `${ui.common.noData} (n=0)`
-            : `${t.hero.samplePrefix} n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`}
+        <div className="text-xs sm:text-sm font-bold text-stone-600 bg-stone-100 border border-stone-200 rounded-lg px-3.5 py-2 tabular self-start shrink-0 inline-flex items-center gap-1.5">
+          {showAnalyzing ? (
+            <>
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-500 shrink-0" />
+              <span>{analyzingLong}</span>
+            </>
+          ) : !hasRealData ? (
+            `${ui.common.noData} (n=0)`
+          ) : (
+            `${t.hero.samplePrefix} n=${stats.totalAdmitted.toLocaleString()} · 95% CI ${stats.ciMargin}`
+          )}
         </div>
       </div>
 
@@ -783,14 +860,21 @@ export default function InteractiveVsHero({
             </div>
           </div>
 
-          <div
-            className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tracking-tight tabular leading-none transition-opacity ${
-              loading ? "opacity-40" : ""
-            }`}
-            style={{ color: hasRealData ? (leftWins ? leftUni.color : "#71717A") : "#A1A1AA" }}
-          >
-            {hasRealData ? `${animLeftPct.toFixed(1)}%` : noDataLabel}
-          </div>
+          {showAnalyzing ? (
+            <div className="min-h-[54px] sm:min-h-[60px] flex items-center justify-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-black text-stone-600 animate-pulse">
+                <Loader2 className="w-4 h-4 animate-spin text-amber-500 shrink-0" />
+                <span>{analyzingShort}</span>
+              </span>
+            </div>
+          ) : (
+            <div
+              className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tracking-tight tabular leading-none`}
+              style={{ color: hasRealData ? (leftWins ? leftUni.color : "#71717A") : "#A1A1AA" }}
+            >
+              {hasRealData ? `${animLeftPct.toFixed(1)}%` : noDataLabel}
+            </div>
+          )}
 
           <div className="w-full pt-2 space-y-1.5 text-left">
             <UniversityAutocomplete
@@ -858,14 +942,21 @@ export default function InteractiveVsHero({
             </div>
           </div>
 
-          <div
-            className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tracking-tight tabular leading-none transition-opacity ${
-              loading ? "opacity-40" : ""
-            }`}
-            style={{ color: hasRealData ? (!leftWins ? rightUni.color : "#71717A") : "#A1A1AA" }}
-          >
-            {hasRealData ? `${animRightPct.toFixed(1)}%` : noDataLabel}
-          </div>
+          {showAnalyzing ? (
+            <div className="min-h-[54px] sm:min-h-[60px] flex items-center justify-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-black text-stone-600 animate-pulse">
+                <Loader2 className="w-4 h-4 animate-spin text-amber-500 shrink-0" />
+                <span>{analyzingShort}</span>
+              </span>
+            </div>
+          ) : (
+            <div
+              className={`${hasRealData ? "text-5xl sm:text-6xl" : "text-2xl sm:text-3xl py-2"} font-black tracking-tight tabular leading-none`}
+              style={{ color: hasRealData ? (!leftWins ? rightUni.color : "#71717A") : "#A1A1AA" }}
+            >
+              {hasRealData ? `${animRightPct.toFixed(1)}%` : noDataLabel}
+            </div>
+          )}
 
           <div className="w-full pt-2 space-y-1.5 text-left">
             <UniversityAutocomplete
@@ -892,7 +983,12 @@ export default function InteractiveVsHero({
 
       {/* Sleek Animated Split Bar */}
       <div className="space-y-4">
-        {hasRealData ? (
+        {showAnalyzing ? (
+          <div className="h-11 rounded-xl border-2 border-[#18181B] bg-stone-100 flex items-center justify-center gap-2 text-xs sm:text-sm font-black text-stone-600 overflow-hidden animate-pulse">
+            <Loader2 className="w-4 h-4 animate-spin text-amber-500 shrink-0" />
+            <span>{analyzingLong}</span>
+          </div>
+        ) : hasRealData ? (
           <VsAnimatedBar
             leftPct={stats.leftPct}
             rightPct={stats.rightPct}

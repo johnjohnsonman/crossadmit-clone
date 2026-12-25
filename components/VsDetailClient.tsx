@@ -21,6 +21,7 @@ import {
   ChevronDown,
   ChevronRight,
   Award,
+  Loader2,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { usePageEffectiveLang } from "./usePageEffectiveLang";
@@ -325,8 +326,9 @@ export default function VsDetailClient({
   if (loading && !data) {
     return (
       <main className="max-w-6xl mx-auto px-4 py-12">
-        <div className="nb-box bg-white p-10 text-center text-sm font-black">
-          {vc.loading}
+        <div className="nb-box bg-white p-12 flex flex-col items-center justify-center gap-3 text-center">
+          <Loader2 className="w-7 h-7 animate-spin text-amber-500" />
+          <div className="text-sm sm:text-base font-black">{vc.loading}</div>
         </div>
       </main>
     );

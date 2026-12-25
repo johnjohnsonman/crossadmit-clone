@@ -11,7 +11,7 @@ export function useAnimatedPct(target: number, animKey: string, active: boolean,
 
   useEffect(() => {
     if (!active) {
-      setVal(0);
+      setVal(target);
       return;
     }
     if (typeof window === "undefined") {
