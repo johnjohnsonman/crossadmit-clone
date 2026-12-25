@@ -27,6 +27,13 @@ const MAX_KIN_DOCS = Number(
   (process.argv.find((a) => a.startsWith("--max-kin=")) || "").split("=")[1] ||
     (DRY_RUN ? 45 : 3500)
 );
+const KIN_PAGES = (
+  (process.argv.find((a) => a.startsWith("--pages=")) || "").split("=")[1] ||
+  (DRY_RUN ? "1" : "1,2")
+)
+  .split(",")
+  .map(Number)
+  .filter((n) => n >= 1 && n <= 10);
 const CONCURRENCY = Number(
   (process.argv.find((a) => a.startsWith("--concurrency=")) || "").split("=")[1] || 6
 );
@@ -326,8 +333,15 @@ function primaryIsHypothetical(title, body) {
 
 function parseKoreanPost5State(title, body) {
   const cleanTitle = sanitizeText(title);
-  // Strict rejection of pure hypothetical/info questions in title
-  if (/(?:가능할까요|합격할까요|붙을까요|없나요\?|몇\s*등급|커트라인|입결\s*알려|수능\s*몇|어떻게\s*준비)/.test(cleanTitle) && !/합격했|붙었|최합|동시합격|복수합격|예비\s*\d|예비합격|불합격|떨어졌|지원했/.test(body)) {
+  // Strict rejection of tuition / hypothetical / ranking-debate questions in title
+  if (
+    /(?:등록금|만약에?|붙으셨다면|갈수있나요|갈\s*수\s*있나요|인서울갈수|내공\s*\d+|어디가\s*더\s*높|서열|가능할까요|합격할까요|붙을까요|없나요\?|몇\s*등급|커트라인|입결\s*알려|수능\s*몇|어떻게\s*준비)/.test(
+      cleanTitle
+    ) &&
+    !/합격했|붙었|최종합격|최합|최종등록|동시합격|복수합격|예비\s*\d|예비합격|불합격|떨어졌|지원했/.test(
+      cleanTitle
+    )
+  ) {
     return null;
   }
   const full = sanitizeText(`${cleanTitle}\n${body}`);
@@ -755,6 +769,18 @@ const KIN_QUERIES = [
   "수시 예비 추가합격",
   "정시 추가합격 예비",
   "수시 광탈 불합격",
+  "합격수기 최종합격",
+  "수시 6개 결과 합격",
+  "정시 가나다군 결과",
+  "편입 합격 후기",
+  "로스쿨 합격 후기",
+  "의대 치대 합격",
+  "약대 합격 후기",
+  "한의대 합격 어디",
+  "교대 합격 어디",
+  "예비번호 받았습니다",
+  "수시 1차 합격 불합격",
+  "정시 불합격 예비",
 ];
 
 const KIN_YEARS = DRY_RUN
@@ -794,10 +820,10 @@ async function collectKinCandidateLinks() {
   const activeQueries = DRY_RUN ? KIN_QUERIES.slice(0, 6) : KIN_QUERIES;
 
   // Interleave queries across ALL years 2003–2023 round-robin so every single year gets rich coverage!
-  for (const page of DRY_RUN ? [1] : [1, 2]) {
+  for (const page of KIN_PAGES) {
     for (const q of activeQueries) {
       for (const yr of KIN_YEARS) {
-        if (page === 2 && yr < 2008) continue;
+        if (page >= 2 && yr < 2008) continue;
         tasks.push({ yr, q, page });
       }
     }
@@ -855,6 +881,9 @@ async function harvestNaverKin(existingAdmIds, existingCrossIds, existingHashes)
 
       const html = await fetchText(c.url);
       fetched++;
+      if (fetched % 250 === 0) {
+        console.log(`[KIN] Progress: fetched=${fetched}/${candidates.length}, parsed=${parsedOk} (cross=${newCross.length})`);
+      }
       if (!html) continue;
 
       const titleM = html.match(/<title>([\s\S]*?)<\/title>/i);

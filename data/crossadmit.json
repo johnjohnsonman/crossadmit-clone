@@ -583,13 +583,11 @@
     "id": "kr-spreg-079",
     "admittedUniversities": [
       "우석대학교",
-      "원광대학교",
       "전북대학교"
     ],
     "registeredUniversity": "우석대학교",
     "admittedSlugs": [
       "woosuk",
-      "wku",
       "jbnu"
     ],
     "registeredSlug": "woosuk",
@@ -609,7 +607,13 @@
     "verified": false,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-02-16T09:00:00.000Z"
+    "createdAt": "2026-02-16T09:00:00.000Z",
+    "appliedSlugs": [
+      "wku"
+    ],
+    "appliedUniversities": [
+      "원광대학교"
+    ]
   },
   {
     "id": "kr-spreg-078",
@@ -26199,48 +26203,6 @@
     "createdAt": "2022-12-09T09:00:00.000Z"
   },
   {
-    "id": "kr-snumed-010",
-    "admittedUniversities": [
-      "서울대학교",
-      "아주대학교",
-      "성균관대학교"
-    ],
-    "admittedSlugs": [
-      "snu",
-      "ajou",
-      "skku"
-    ],
-    "admittedMajors": {
-      "서울대학교": "의예과",
-      "아주대학교": "의예과",
-      "성균관대학교": "의예과"
-    },
-    "rejectedUniversities": [
-      "고려대학교(서울캠)"
-    ],
-    "rejectedSlugs": [
-      "korea"
-    ],
-    "registeredUniversity": "아주대학교",
-    "registeredSlug": "ajou",
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "의예과 진학",
-      "전문직 안정성",
-      "의대 선택"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.24"
-    },
-    "admissionType": "수시 (논술)",
-    "verified": true,
-    "year": 2021,
-    "source": "seed",
-    "createdAt": "2021-12-10T09:00:00.000Z"
-  },
-  {
     "id": "kr-snumed-011",
     "admittedUniversities": [
       "서울대학교",
@@ -26499,53 +26461,6 @@
     "year": 2024,
     "source": "seed",
     "createdAt": "2024-02-16T09:00:00.000Z"
-  },
-  {
-    "id": "kr-snumed-017",
-    "admittedUniversities": [
-      "서울대학교",
-      "부산대학교"
-    ],
-    "admittedSlugs": [
-      "snu",
-      "pnu"
-    ],
-    "admittedMajors": {
-      "서울대학교": "의예과",
-      "부산대학교": "의예과"
-    },
-    "waitlistedUniversities": [
-      "울산대학교"
-    ],
-    "waitlistedSlugs": [
-      "ulsan-med"
-    ],
-    "rejectedUniversities": [
-      "가톨릭대학교"
-    ],
-    "rejectedSlugs": [
-      "catholic-med"
-    ],
-    "registeredUniversity": "부산대학교",
-    "registeredSlug": "pnu",
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "의예과 진학",
-      "전문직 안정성",
-      "의대 선택"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.31",
-      "testScore": "수능 최저 충족 (3합4 / 4합5)",
-      "scholarship": "국립대 등록금·성적장학"
-    },
-    "admissionType": "수시 (지역균형)",
-    "verified": false,
-    "year": 2024,
-    "source": "seed",
-    "createdAt": "2024-12-17T09:00:00.000Z"
   },
   {
     "id": "kr-snumed-018",
@@ -27230,43 +27145,6 @@
     "createdAt": "2025-02-08T09:00:00.000Z"
   },
   {
-    "id": "kr-snumed-034",
-    "admittedUniversities": [
-      "서울대학교",
-      "경북대학교",
-      "고려대학교(서울캠)"
-    ],
-    "admittedSlugs": [
-      "snu",
-      "knu",
-      "korea"
-    ],
-    "admittedMajors": {
-      "서울대학교": "의예과",
-      "경북대학교": "의예과",
-      "고려대학교(서울캠)": "의예과"
-    },
-    "registeredUniversity": "경북대학교",
-    "registeredSlug": "knu",
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "의예과 진학",
-      "전문직 안정성",
-      "메이저 의대"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.24",
-      "testScore": "수능 국수영탐 11111 (백분위 99.5%)"
-    },
-    "admissionType": "정시 (수능)",
-    "verified": true,
-    "year": 2025,
-    "source": "seed",
-    "createdAt": "2025-02-09T09:00:00.000Z"
-  },
-  {
     "id": "kr-snumed-035",
     "admittedUniversities": [
       "서울대학교",
@@ -27628,45 +27506,6 @@
     "year": 2025,
     "source": "seed",
     "createdAt": "2025-02-18T09:00:00.000Z"
-  },
-  {
-    "id": "kr-snumed-044",
-    "admittedUniversities": [
-      "서울대학교",
-      "가천대학교"
-    ],
-    "admittedSlugs": [
-      "snu",
-      "gachon"
-    ],
-    "admittedMajors": {
-      "서울대학교": "의예과",
-      "가천대학교": "의예과"
-    },
-    "rejectedUniversities": [
-      "울산대학교"
-    ],
-    "rejectedSlugs": [
-      "ulsan-med"
-    ],
-    "registeredUniversity": "가천대학교",
-    "registeredSlug": "gachon",
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "의예과 진학",
-      "전문직 안정성",
-      "의대 선택"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 국수영탐 11111 (백분위 99.3%)"
-    },
-    "admissionType": "정시 (수능)",
-    "verified": false,
-    "year": 2025,
-    "source": "seed",
-    "createdAt": "2025-02-19T09:00:00.000Z"
   },
   {
     "id": "kr-snumed-045",
@@ -28283,15 +28122,15 @@
     "id": "kr-snumed-059",
     "admittedUniversities": [
       "서울대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "admittedSlugs": [
       "snu",
-      "dankook"
+      "dankook-cheonan"
     ],
     "admittedMajors": {
       "서울대학교": "수리과학부",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "waitlistedUniversities": [
       "연세대학교(서울캠)"
@@ -28367,12 +28206,10 @@
   {
     "id": "kr-snumed-061",
     "admittedUniversities": [
-      "서울대학교",
       "동아대학교",
       "KAIST"
     ],
     "admittedSlugs": [
-      "snu",
       "donga",
       "kaist"
     ],
@@ -28411,7 +28248,13 @@
     "verified": true,
     "year": 2026,
     "source": "seed",
-    "createdAt": "2026-02-11T09:00:00.000Z"
+    "createdAt": "2026-02-11T09:00:00.000Z",
+    "appliedSlugs": [
+      "snu"
+    ],
+    "appliedUniversities": [
+      "서울대학교"
+    ]
   },
   {
     "id": "kr-snumed-062",
@@ -29059,45 +28902,6 @@
     "createdAt": "2024-12-02T09:00:00.000Z"
   },
   {
-    "id": "kr-snumed-078",
-    "admittedUniversities": [
-      "서울대학교",
-      "한림대학교"
-    ],
-    "admittedSlugs": [
-      "snu",
-      "hallym"
-    ],
-    "admittedMajors": {
-      "서울대학교": "의예과",
-      "한림대학교": "의예과"
-    },
-    "rejectedUniversities": [
-      "성균관대학교"
-    ],
-    "rejectedSlugs": [
-      "skku"
-    ],
-    "registeredUniversity": "한림대학교",
-    "registeredSlug": "hallym",
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "의예과 진학",
-      "전문직 안정성",
-      "의대 선택"
-    ],
-    "quote": "본과 실습 여건",
-    "review": "본과 실습 여건",
-    "specs": {
-      "gpa": "내신 1.38"
-    },
-    "admissionType": "수시 (지역인재)",
-    "verified": false,
-    "year": 2023,
-    "source": "seed",
-    "createdAt": "2023-12-03T09:00:00.000Z"
-  },
-  {
     "id": "kr-snumed-079",
     "admittedUniversities": [
       "서울대학교",
@@ -29359,56 +29163,6 @@
     "createdAt": "2025-02-09T09:00:00.000Z"
   },
   {
-    "id": "kr-snumed-085",
-    "admittedUniversities": [
-      "서울대학교",
-      "충북대학교",
-      "성균관대학교"
-    ],
-    "admittedSlugs": [
-      "snu",
-      "cbnu",
-      "skku"
-    ],
-    "admittedMajors": {
-      "서울대학교": "의예과",
-      "충북대학교": "의예과",
-      "성균관대학교": "의예과"
-    },
-    "waitlistedUniversities": [
-      "가톨릭대학교"
-    ],
-    "waitlistedSlugs": [
-      "catholic-med"
-    ],
-    "rejectedUniversities": [
-      "고려대학교(서울캠)"
-    ],
-    "rejectedSlugs": [
-      "korea"
-    ],
-    "registeredUniversity": "충북대학교",
-    "registeredSlug": "cbnu",
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "의예과 진학",
-      "전문직 안정성",
-      "의대 선택"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.03",
-      "testScore": "수능 백분위 99.6% (표점 420)",
-      "scholarship": "국립대 등록금·성적장학"
-    },
-    "admissionType": "정시 (수능)",
-    "verified": true,
-    "year": 2025,
-    "source": "seed",
-    "createdAt": "2025-02-10T09:00:00.000Z"
-  },
-  {
     "id": "kr-snumed-086",
     "admittedUniversities": [
       "서울대학교",
@@ -29624,18 +29378,18 @@
     "id": "kr-snumed-091",
     "admittedUniversities": [
       "서울대학교",
-      "단국대학교",
+      "단국대학교(천안캠)",
       "KAIST"
     ],
     "admittedSlugs": [
       "snu",
-      "dankook",
+      "dankook-cheonan",
       "kaist"
     ],
     "admittedMajors": {
       "서울대학교": "항공우주공학과",
-      "단국대학교": "의예과",
-      "KAIST": "항공우주공학과"
+      "KAIST": "항공우주공학과",
+      "단국대학교(천안캠)": "의예과"
     },
     "waitlistedUniversities": [
       "성균관대학교"
@@ -29649,8 +29403,8 @@
     "rejectedSlugs": [
       "yonsei"
     ],
-    "registeredUniversity": "단국대학교",
-    "registeredSlug": "dankook",
+    "registeredUniversity": "단국대학교(천안캠)",
+    "registeredSlug": "dankook-cheonan",
     "registeredMajor": "의예과",
     "reasonTags": [
       "의예과 진학",
@@ -30054,45 +29808,6 @@
     "createdAt": "2026-02-01T09:00:00.000Z"
   },
   {
-    "id": "kr-snumed-102",
-    "admittedUniversities": [
-      "서울대학교",
-      "한양대학교"
-    ],
-    "admittedSlugs": [
-      "snu",
-      "hanyang"
-    ],
-    "admittedMajors": {
-      "서울대학교": "의예과",
-      "한양대학교": "의예과"
-    },
-    "rejectedUniversities": [
-      "가톨릭대학교"
-    ],
-    "rejectedSlugs": [
-      "catholic-med"
-    ],
-    "registeredUniversity": "한양대학교",
-    "registeredSlug": "hanyang",
-    "registeredMajor": "의예과",
-    "reasonTags": [
-      "의예과 진학",
-      "전문직 안정성",
-      "의대 선택"
-    ],
-    "quote": "학비 및 기숙사",
-    "review": "학비 및 기숙사",
-    "specs": {
-      "testScore": "수능 국수영탐 11111 (백분위 99.1%)"
-    },
-    "admissionType": "정시 (수능)",
-    "verified": false,
-    "year": 2026,
-    "source": "seed",
-    "createdAt": "2026-02-02T09:00:00.000Z"
-  },
-  {
     "id": "kr-snumed-103",
     "admittedUniversities": [
       "서울대학교",
@@ -30489,12 +30204,10 @@
   {
     "id": "kr-snumed-112",
     "admittedUniversities": [
-      "서울대학교",
       "경북대학교",
       "POSTECH"
     ],
     "admittedSlugs": [
-      "snu",
       "knu",
       "postech"
     ],
@@ -30527,7 +30240,13 @@
     "verified": true,
     "year": 2026,
     "source": "seed",
-    "createdAt": "2026-02-12T09:00:00.000Z"
+    "createdAt": "2026-02-12T09:00:00.000Z",
+    "appliedSlugs": [
+      "snu"
+    ],
+    "appliedUniversities": [
+      "서울대학교"
+    ]
   },
   {
     "id": "v2b-559d01991458b63e",
@@ -47103,17 +46822,17 @@
     "id": "legacy-ca-1793",
     "admittedUniversities": [
       "서울대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "서울대학교",
     "admittedSlugs": [
       "snu",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "컴퓨터공학부",
-      "단국대학교": "의과대학의예과"
+      "단국대학교(천안캠)": "의과대학의예과"
     },
     "registeredMajor": "컴퓨터공학부",
     "reasonTags": [
@@ -49939,20 +49658,20 @@
     "id": "legacy-ca-1652",
     "admittedUniversities": [
       "서울대학교",
-      "단국대학교",
+      "단국대학교(천안캠)",
       "KAIST"
     ],
     "registeredUniversity": "서울대학교",
     "admittedSlugs": [
       "snu",
-      "dankook",
+      "dankook-cheonan",
       "kaist"
     ],
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "컴퓨터공학부",
-      "단국대학교": "의예과",
-      "KAIST": "무학과(무전공 선발)"
+      "KAIST": "무학과(무전공 선발)",
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "컴퓨터공학부",
     "reasonTags": [
@@ -52345,18 +52064,18 @@
   {
     "id": "legacy-ca-1567",
     "admittedUniversities": [
-      "동국대학교(서울캠)",
+      "동국대학교 WISE캠퍼스",
       "성균관대학교"
     ],
-    "registeredUniversity": "동국대학교(서울캠)",
+    "registeredUniversity": "동국대학교 WISE캠퍼스",
     "admittedSlugs": [
-      "dongguk",
+      "dongguk-wise",
       "skku"
     ],
-    "registeredSlug": "dongguk",
+    "registeredSlug": "dongguk-wise",
     "admittedMajors": {
-      "동국대학교(서울캠)": "한의예과",
-      "성균관대학교": "반도체시스템공학과"
+      "성균관대학교": "반도체시스템공학과",
+      "동국대학교 WISE캠퍼스": "한의예과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -53055,17 +52774,17 @@
     "id": "legacy-ca-1546",
     "admittedUniversities": [
       "서울대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "서울대학교",
     "admittedSlugs": [
       "snu",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "화학생명공학과",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "화학생명공학과",
     "reasonTags": [
@@ -53402,18 +53121,18 @@
   {
     "id": "legacy-ca-1534",
     "admittedUniversities": [
-      "동국대학교(서울캠)",
+      "동국대학교 WISE캠퍼스",
       "대전대학교"
     ],
-    "registeredUniversity": "동국대학교(서울캠)",
+    "registeredUniversity": "동국대학교 WISE캠퍼스",
     "admittedSlugs": [
-      "dongguk",
+      "dongguk-wise",
       "dju"
     ],
-    "registeredSlug": "dongguk",
+    "registeredSlug": "dongguk-wise",
     "admittedMajors": {
-      "동국대학교(서울캠)": "한의예과",
-      "대전대학교": "한의예과"
+      "대전대학교": "한의예과",
+      "동국대학교 WISE캠퍼스": "한의예과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -54824,13 +54543,11 @@
     "id": "legacy-ca-1492",
     "admittedUniversities": [
       "인제대학교",
-      "고려대학교(서울캠)",
       "순천향대학교"
     ],
     "registeredUniversity": "인제대학교",
     "admittedSlugs": [
       "inje",
-      "korea",
       "sch"
     ],
     "registeredSlug": "inje",
@@ -54853,7 +54570,13 @@
     },
     "admissionType": "정시",
     "review": "학비 메리트 · 자교 병원 접근성",
-    "quote": "학비 메리트 · 자교 병원 접근성"
+    "quote": "학비 메리트 · 자교 병원 접근성",
+    "appliedSlugs": [
+      "korea"
+    ],
+    "appliedUniversities": [
+      "고려대학교(서울캠)"
+    ]
   },
   {
     "id": "legacy-ca-1491",
@@ -56441,21 +56164,21 @@
   {
     "id": "legacy-ca-1445",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "인제대학교",
       "연세대학교(서울캠)"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "inje",
       "yonsei"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "의예과",
       "인제대학교": "의예과",
-      "연세대학교(서울캠)": "치의예과"
+      "연세대학교(서울캠)": "치의예과",
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -58970,21 +58693,21 @@
   {
     "id": "legacy-ca-1210",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "원광대학교",
       "제주대학교"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "wku",
       "jejunu"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
       "원광대학교": "치의예과",
-      "제주대학교": "수의예과"
+      "제주대학교": "수의예과",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "수의예과",
     "reasonTags": [
@@ -59121,18 +58844,18 @@
   {
     "id": "legacy-ca-1205",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "연세대학교(서울캠)"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "yonsei"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
-      "연세대학교(서울캠)": "화학생명공학과"
+      "연세대학교(서울캠)": "화학생명공학과",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "수의예과",
     "reasonTags": [
@@ -59160,19 +58883,19 @@
   {
     "id": "legacy-ca-1204",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "제주대학교"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "jejunu"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의학과",
       "우석대학교": "한의예과",
-      "제주대학교": "수의예과"
+      "제주대학교": "수의예과",
+      "건국대학교 글로컬캠퍼스": "수의학과"
     },
     "registeredMajor": "수의학과",
     "reasonTags": [
@@ -59222,18 +58945,18 @@
   {
     "id": "legacy-ca-1202",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "연세대학교(서울캠)"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "yonsei"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의학과",
-      "연세대학교(서울캠)": "화학생명공학과"
+      "연세대학교(서울캠)": "화학생명공학과",
+      "건국대학교 글로컬캠퍼스": "수의학과"
     },
     "registeredMajor": "수의학과",
     "reasonTags": [
@@ -59373,21 +59096,21 @@
   {
     "id": "legacy-ca-1180",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "고려대학교(서울캠)",
       "상지대학교"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "korea",
       "sangji"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의학과",
       "고려대학교(서울캠)": "생명공학과",
-      "상지대학교": "한의예과"
+      "상지대학교": "한의예과",
+      "건국대학교 글로컬캠퍼스": "수의학과"
     },
     "registeredMajor": "수의학과",
     "reasonTags": [
@@ -248405,14 +248128,12 @@
     "id": "w25-pharm-snu-004",
     "admittedUniversities": [
       "충남대학교",
-      "서울대학교",
-      "연세대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "충남대학교",
     "admittedSlugs": [
       "cnu-daejeon",
-      "snu",
-      "yonsei"
+      "snu"
     ],
     "registeredSlug": "cnu-daejeon",
     "admittedMajors": {
@@ -248434,7 +248155,13 @@
     "verified": true,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-01-24T09:00:00.000Z"
+    "createdAt": "2024-01-24T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-pharm-snu-005",
@@ -248508,28 +248235,26 @@
     "id": "w25-pharm-snu-007",
     "admittedUniversities": [
       "동국대학교(서울캠)",
-      "서울대학교",
-      "고려대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
       "dongguk",
-      "snu",
-      "korea"
+      "snu"
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
       "동국대학교(서울캠)": "약학과",
       "서울대학교": "재료공학부",
-      "고려대학교(서울캠)": "약학과"
+      "고려대학교 세종캠퍼스": "약학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
       "전공적성",
       "진로안정"
     ],
-    "quote": "자교 병원 TO 고려",
-    "review": "자교 병원 TO 고려",
+    "quote": "",
+    "review": "",
     "specs": {
       "testScore": "수능 백분위 95.6%"
     },
@@ -248537,20 +248262,24 @@
     "verified": false,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-08T09:00:00.000Z"
+    "createdAt": "2026-03-08T09:00:00.000Z",
+    "appliedSlugs": [
+      "korea-sejong"
+    ],
+    "appliedUniversities": [
+      "고려대학교 세종캠퍼스"
+    ]
   },
   {
     "id": "w25-pharm-snu-008",
     "admittedUniversities": [
       "동국대학교(서울캠)",
-      "서울대학교",
-      "연세대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
       "dongguk",
-      "snu",
-      "yonsei"
+      "snu"
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
@@ -248573,7 +248302,13 @@
     "verified": true,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-24T09:00:00.000Z"
+    "createdAt": "2026-03-24T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-pharm-snu-009",
@@ -248666,8 +248401,8 @@
       "전공적성",
       "진로안정"
     ],
-    "quote": "자교 병원 TO 고려",
-    "review": "자교 병원 TO 고려",
+    "quote": "",
+    "review": "",
     "specs": {
       "gpa": "내신 1.89",
       "testScore": "수능 최저 충족 · 모평 상위 1.3%"
@@ -248887,14 +248622,12 @@
     "id": "w25-pharm-snu-018",
     "admittedUniversities": [
       "전남대학교",
-      "서울대학교",
-      "연세대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "전남대학교",
     "admittedSlugs": [
       "jnu",
-      "snu",
-      "yonsei"
+      "snu"
     ],
     "registeredSlug": "jnu",
     "admittedMajors": {
@@ -248916,7 +248649,13 @@
     "verified": false,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-05T09:00:00.000Z"
+    "createdAt": "2026-03-05T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-pharm-snu-019",
@@ -249506,19 +249245,19 @@
     "admittedUniversities": [
       "전남대학교",
       "서울대학교",
-      "고려대학교(서울캠)"
+      "고려대학교 세종캠퍼스"
     ],
     "registeredUniversity": "전남대학교",
     "admittedSlugs": [
       "jnu",
       "snu",
-      "korea"
+      "korea-sejong"
     ],
     "registeredSlug": "jnu",
     "admittedMajors": {
       "전남대학교": "약학과",
       "서울대학교": "생명과학부",
-      "고려대학교(서울캠)": "약학과"
+      "고려대학교 세종캠퍼스": "약학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -249639,14 +249378,12 @@
     "id": "w25-pharm-snu-040",
     "admittedUniversities": [
       "한양대학교 ERICA",
-      "서울대학교",
-      "성균관대학교"
+      "서울대학교"
     ],
     "registeredUniversity": "한양대학교 ERICA",
     "admittedSlugs": [
       "hanyang-erica",
-      "snu",
-      "skku"
+      "snu"
     ],
     "registeredSlug": "hanyang-erica",
     "admittedMajors": {
@@ -249669,7 +249406,13 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-06-27T09:00:00.000Z"
+    "createdAt": "2025-06-27T09:00:00.000Z",
+    "appliedSlugs": [
+      "skku"
+    ],
+    "appliedUniversities": [
+      "성균관대학교"
+    ]
   },
   {
     "id": "w25-pharm-snu-041",
@@ -249759,8 +249502,8 @@
       "장학금",
       "연구환경"
     ],
-    "quote": "자교 병원 TO 고려",
-    "review": "자교 병원 TO 고려",
+    "quote": "",
+    "review": "",
     "specs": {
       "gpa": "내신 1.88",
       "testScore": "수능 최저 충족 · 모평 상위 2.5%"
@@ -249810,14 +249553,12 @@
     "id": "w25-pharm-snu-045",
     "admittedUniversities": [
       "덕성여자대학교",
-      "서울대학교",
-      "연세대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "덕성여자대학교",
     "admittedSlugs": [
       "duksung",
-      "snu",
-      "yonsei"
+      "snu"
     ],
     "registeredSlug": "duksung",
     "admittedMajors": {
@@ -249839,7 +249580,13 @@
     "verified": false,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-05T09:00:00.000Z"
+    "createdAt": "2026-03-05T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-pharm-snu-046",
@@ -249879,19 +249626,19 @@
     "admittedUniversities": [
       "성균관대학교",
       "서울대학교",
-      "고려대학교(서울캠)"
+      "고려대학교 세종캠퍼스"
     ],
     "registeredUniversity": "성균관대학교",
     "admittedSlugs": [
       "skku",
       "snu",
-      "korea"
+      "korea-sejong"
     ],
     "registeredSlug": "skku",
     "admittedMajors": {
       "성균관대학교": "제약학과",
       "서울대학교": "기계공학부",
-      "고려대학교(서울캠)": "제약학과"
+      "고려대학교 세종캠퍼스": "제약학과"
     },
     "registeredMajor": "제약학과",
     "reasonTags": [
@@ -250066,8 +249813,8 @@
       "커리큘럼",
       "취업아웃풋"
     ],
-    "quote": "자교 병원 TO 고려",
-    "review": "자교 병원 TO 고려",
+    "quote": "",
+    "review": "",
     "specs": {
       "testScore": "수능 백분위 99.7%"
     },
@@ -250252,19 +249999,19 @@
     "admittedUniversities": [
       "중앙대학교",
       "서울대학교",
-      "고려대학교(서울캠)"
+      "고려대학교 세종캠퍼스"
     ],
     "registeredUniversity": "중앙대학교",
     "admittedSlugs": [
       "cau",
       "snu",
-      "korea"
+      "korea-sejong"
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
       "중앙대학교": "약학과",
       "서울대학교": "전기정보공학부",
-      "고려대학교(서울캠)": "제약학과"
+      "고려대학교 세종캠퍼스": "제약학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -250422,19 +250169,19 @@
     "admittedUniversities": [
       "아주대학교",
       "서울대학교",
-      "고려대학교(서울캠)"
+      "고려대학교 세종캠퍼스"
     ],
     "registeredUniversity": "아주대학교",
     "admittedSlugs": [
       "ajou",
       "snu",
-      "korea"
+      "korea-sejong"
     ],
     "registeredSlug": "ajou",
     "admittedMajors": {
       "아주대학교": "제약학과",
       "서울대학교": "화학부",
-      "고려대학교(서울캠)": "제약학과"
+      "고려대학교 세종캠퍼스": "제약학과"
     },
     "registeredMajor": "제약학과",
     "reasonTags": [
@@ -250589,14 +250336,12 @@
     "id": "w25-dent-snu-004",
     "admittedUniversities": [
       "원광대학교",
-      "서울대학교",
-      "연세대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "원광대학교",
     "admittedSlugs": [
       "wku",
-      "snu",
-      "yonsei"
+      "snu"
     ],
     "registeredSlug": "wku",
     "admittedMajors": {
@@ -250618,7 +250363,13 @@
     "verified": true,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-11-05T09:00:00.000Z"
+    "createdAt": "2025-11-05T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-snu-005",
@@ -251023,21 +250774,21 @@
   {
     "id": "w25-dent-snu-017",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "서울대학교",
       "고려대학교(서울캠)"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "snu",
       "korea"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "치의예과",
       "서울대학교": "전기정보공학부",
-      "고려대학교(서울캠)": "섬유공학과"
+      "고려대학교(서울캠)": "섬유공학과",
+      "단국대학교(천안캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -251258,21 +251009,19 @@
   {
     "id": "w25-dent-snu-024",
     "admittedUniversities": [
-      "단국대학교",
-      "서울대학교",
-      "연세대학교(서울캠)"
+      "단국대학교(천안캠)",
+      "서울대학교"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
-      "snu",
-      "yonsei"
+      "dankook-cheonan",
+      "snu"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "치의예과",
       "서울대학교": "생명과학부",
-      "연세대학교(서울캠)": "치의학과"
+      "연세대학교(서울캠)": "치의학과",
+      "단국대학교(천안캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -251289,7 +251038,13 @@
     "verified": false,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-10-05T09:00:00.000Z"
+    "createdAt": "2024-10-05T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-snu-025",
@@ -251529,18 +251284,18 @@
   {
     "id": "w25-dent-snu-032",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "서울대학교"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "snu"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "치의예과",
-      "서울대학교": "전기정보공학부"
+      "서울대학교": "전기정보공학부",
+      "단국대학교(천안캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -251561,18 +251316,18 @@
   {
     "id": "w25-dent-snu-033",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "서울대학교"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "snu"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "치의예과",
-      "서울대학교": "기계공학부"
+      "서울대학교": "기계공학부",
+      "단국대학교(천안캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -251933,14 +251688,12 @@
     "id": "w25-dent-snu-044",
     "admittedUniversities": [
       "전북대학교",
-      "서울대학교",
-      "연세대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "전북대학교",
     "admittedSlugs": [
       "jbnu",
-      "snu",
-      "yonsei"
+      "snu"
     ],
     "registeredSlug": "jbnu",
     "admittedMajors": {
@@ -251964,7 +251717,13 @@
     "verified": true,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-27T09:00:00.000Z"
+    "createdAt": "2026-03-27T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-snu-045",
@@ -252165,18 +251924,18 @@
   {
     "id": "w25-dent-snu-051",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "서울대학교"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "snu"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "치의예과",
-      "서울대학교": "화학생물공학부"
+      "서울대학교": "화학생물공학부",
+      "단국대학교(천안캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -252265,21 +252024,21 @@
   {
     "id": "w25-dent-snu-054",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "서울대학교",
       "고려대학교(서울캠)"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "snu",
       "korea"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "치의예과",
       "서울대학교": "화학생물공학부",
-      "고려대학교(서울캠)": "자원환경공학과"
+      "고려대학교(서울캠)": "자원환경공학과",
+      "단국대학교(천안캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -252576,17 +252335,17 @@
     "id": "w25-oriental-snu-001",
     "admittedUniversities": [
       "서울대학교",
-      "동국대학교(서울캠)"
+      "동국대학교 WISE캠퍼스"
     ],
     "registeredUniversity": "서울대학교",
     "admittedSlugs": [
       "snu",
-      "dongguk"
+      "dongguk-wise"
     ],
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "화학생물공학부",
-      "동국대학교(서울캠)": "한의학과"
+      "동국대학교 WISE캠퍼스": "한의학과"
     },
     "registeredMajor": "화학생물공학부",
     "reasonTags": [
@@ -252741,18 +252500,18 @@
   {
     "id": "w25-oriental-snu-006",
     "admittedUniversities": [
-      "동국대학교(서울캠)",
+      "동국대학교 WISE캠퍼스",
       "서울대학교"
     ],
-    "registeredUniversity": "동국대학교(서울캠)",
+    "registeredUniversity": "동국대학교 WISE캠퍼스",
     "admittedSlugs": [
-      "dongguk",
+      "dongguk-wise",
       "snu"
     ],
-    "registeredSlug": "dongguk",
+    "registeredSlug": "dongguk-wise",
     "admittedMajors": {
-      "동국대학교(서울캠)": "한의학과",
-      "서울대학교": "자유전공학부"
+      "서울대학교": "자유전공학부",
+      "동국대학교 WISE캠퍼스": "한의학과"
     },
     "registeredMajor": "한의학과",
     "reasonTags": [
@@ -252844,14 +252603,12 @@
     "id": "w25-oriental-snu-009",
     "admittedUniversities": [
       "상지대학교",
-      "서울대학교",
-      "경희대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "상지대학교",
     "admittedSlugs": [
       "sangji",
-      "snu",
-      "khu"
+      "snu"
     ],
     "registeredSlug": "sangji",
     "admittedMajors": {
@@ -252875,7 +252632,13 @@
     "verified": true,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-09-26T09:00:00.000Z"
+    "createdAt": "2025-09-26T09:00:00.000Z",
+    "appliedSlugs": [
+      "khu"
+    ],
+    "appliedUniversities": [
+      "경희대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-oriental-snu-010",
@@ -252913,14 +252676,12 @@
     "id": "w25-oriental-snu-011",
     "admittedUniversities": [
       "가천대학교",
-      "서울대학교",
-      "경희대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "snu",
-      "khu"
+      "snu"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
@@ -252944,7 +252705,13 @@
     "verified": false,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-10T09:00:00.000Z"
+    "createdAt": "2026-03-10T09:00:00.000Z",
+    "appliedSlugs": [
+      "khu"
+    ],
+    "appliedUniversities": [
+      "경희대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-oriental-snu-012",
@@ -253080,18 +252847,18 @@
   {
     "id": "w25-oriental-snu-016",
     "admittedUniversities": [
-      "동국대학교(서울캠)",
+      "동국대학교 WISE캠퍼스",
       "서울대학교"
     ],
-    "registeredUniversity": "동국대학교(서울캠)",
+    "registeredUniversity": "동국대학교 WISE캠퍼스",
     "admittedSlugs": [
-      "dongguk",
+      "dongguk-wise",
       "snu"
     ],
-    "registeredSlug": "dongguk",
+    "registeredSlug": "dongguk-wise",
     "admittedMajors": {
-      "동국대학교(서울캠)": "한의학과",
-      "서울대학교": "의예과"
+      "서울대학교": "의예과",
+      "동국대학교 WISE캠퍼스": "한의학과"
     },
     "registeredMajor": "한의학과",
     "reasonTags": [
@@ -253217,18 +252984,18 @@
   {
     "id": "w25-oriental-snu-020",
     "admittedUniversities": [
-      "동국대학교(서울캠)",
+      "동국대학교 WISE캠퍼스",
       "서울대학교"
     ],
-    "registeredUniversity": "동국대학교(서울캠)",
+    "registeredUniversity": "동국대학교 WISE캠퍼스",
     "admittedSlugs": [
-      "dongguk",
+      "dongguk-wise",
       "snu"
     ],
-    "registeredSlug": "dongguk",
+    "registeredSlug": "dongguk-wise",
     "admittedMajors": {
-      "동국대학교(서울캠)": "한의예과",
-      "서울대학교": "자유전공학부"
+      "서울대학교": "자유전공학부",
+      "동국대학교 WISE캠퍼스": "한의예과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -253559,14 +253326,12 @@
     "id": "w25-oriental-snu-030",
     "admittedUniversities": [
       "상지대학교",
-      "서울대학교",
-      "경희대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "상지대학교",
     "admittedSlugs": [
       "sangji",
-      "snu",
-      "khu"
+      "snu"
     ],
     "registeredSlug": "sangji",
     "admittedMajors": {
@@ -253589,7 +253354,13 @@
     "verified": false,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-07T09:00:00.000Z"
+    "createdAt": "2026-03-07T09:00:00.000Z",
+    "appliedSlugs": [
+      "khu"
+    ],
+    "appliedUniversities": [
+      "경희대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-oriental-snu-031",
@@ -253631,21 +253402,21 @@
   {
     "id": "w25-oriental-snu-032",
     "admittedUniversities": [
-      "동국대학교(서울캠)",
+      "동국대학교 WISE캠퍼스",
       "서울대학교",
       "연세대학교(서울캠)"
     ],
-    "registeredUniversity": "동국대학교(서울캠)",
+    "registeredUniversity": "동국대학교 WISE캠퍼스",
     "admittedSlugs": [
-      "dongguk",
+      "dongguk-wise",
       "snu",
       "yonsei"
     ],
-    "registeredSlug": "dongguk",
+    "registeredSlug": "dongguk-wise",
     "admittedMajors": {
-      "동국대학교(서울캠)": "한의예과",
       "서울대학교": "의예과",
-      "연세대학교(서울캠)": "화공생명공학부"
+      "연세대학교(서울캠)": "화공생명공학부",
+      "동국대학교 WISE캠퍼스": "한의예과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -253704,18 +253475,18 @@
   {
     "id": "w25-oriental-snu-034",
     "admittedUniversities": [
-      "동국대학교(서울캠)",
+      "동국대학교 WISE캠퍼스",
       "서울대학교"
     ],
-    "registeredUniversity": "동국대학교(서울캠)",
+    "registeredUniversity": "동국대학교 WISE캠퍼스",
     "admittedSlugs": [
-      "dongguk",
+      "dongguk-wise",
       "snu"
     ],
-    "registeredSlug": "dongguk",
+    "registeredSlug": "dongguk-wise",
     "admittedMajors": {
-      "동국대학교(서울캠)": "한의학과",
-      "서울대학교": "생명과학부"
+      "서울대학교": "생명과학부",
+      "동국대학교 WISE캠퍼스": "한의학과"
     },
     "registeredMajor": "한의학과",
     "reasonTags": [
@@ -253943,18 +253714,18 @@
   {
     "id": "w25-oriental-snu-041",
     "admittedUniversities": [
-      "동국대학교(서울캠)",
+      "동국대학교 WISE캠퍼스",
       "서울대학교"
     ],
-    "registeredUniversity": "동국대학교(서울캠)",
+    "registeredUniversity": "동국대학교 WISE캠퍼스",
     "admittedSlugs": [
-      "dongguk",
+      "dongguk-wise",
       "snu"
     ],
-    "registeredSlug": "dongguk",
+    "registeredSlug": "dongguk-wise",
     "admittedMajors": {
-      "동국대학교(서울캠)": "한의학과",
-      "서울대학교": "의예과"
+      "서울대학교": "의예과",
+      "동국대학교 WISE캠퍼스": "한의학과"
     },
     "registeredMajor": "한의학과",
     "reasonTags": [
@@ -253977,14 +253748,12 @@
     "id": "w25-oriental-snu-042",
     "admittedUniversities": [
       "가천대학교",
-      "서울대학교",
-      "경희대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "snu",
-      "khu"
+      "snu"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
@@ -254006,7 +253775,13 @@
     "verified": true,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-07-27T09:00:00.000Z"
+    "createdAt": "2024-07-27T09:00:00.000Z",
+    "appliedSlugs": [
+      "khu"
+    ],
+    "appliedUniversities": [
+      "경희대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-oriental-snu-043",
@@ -254456,20 +254231,20 @@
     "id": "w25-vet-snu-002",
     "admittedUniversities": [
       "서울대학교",
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "연세대학교(서울캠)"
     ],
     "registeredUniversity": "서울대학교",
     "admittedSlugs": [
       "snu",
-      "konkuk",
+      "konkuk-glocal",
       "yonsei"
     ],
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "응용생물화학부",
-      "건국대학교(서울캠)": "수의학과",
-      "연세대학교(서울캠)": "응용생물화학부"
+      "연세대학교(서울캠)": "응용생물화학부",
+      "건국대학교 글로컬캠퍼스": "수의학과"
     },
     "registeredMajor": "응용생물화학부",
     "reasonTags": [
@@ -254493,19 +254268,19 @@
     "admittedUniversities": [
       "제주대학교",
       "서울대학교",
-      "건국대학교(서울캠)"
+      "건국대학교 글로컬캠퍼스"
     ],
     "registeredUniversity": "제주대학교",
     "admittedSlugs": [
       "jejunu",
       "snu",
-      "konkuk"
+      "konkuk-glocal"
     ],
     "registeredSlug": "jejunu",
     "admittedMajors": {
       "제주대학교": "수의학과",
       "서울대학교": "산림과학부",
-      "건국대학교(서울캠)": "수의학과"
+      "건국대학교 글로컬캠퍼스": "수의학과"
     },
     "registeredMajor": "수의학과",
     "reasonTags": [
@@ -254635,17 +254410,17 @@
     "id": "w25-vet-snu-007",
     "admittedUniversities": [
       "서울대학교",
-      "건국대학교(서울캠)"
+      "건국대학교 글로컬캠퍼스"
     ],
     "registeredUniversity": "서울대학교",
     "admittedSlugs": [
       "snu",
-      "konkuk"
+      "konkuk-glocal"
     ],
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "응용생물화학부",
-      "건국대학교(서울캠)": "수의학과"
+      "건국대학교 글로컬캠퍼스": "수의학과"
     },
     "registeredMajor": "응용생물화학부",
     "reasonTags": [
@@ -255174,19 +254949,19 @@
     "admittedUniversities": [
       "부산대학교",
       "서울대학교",
-      "건국대학교(서울캠)"
+      "건국대학교 글로컬캠퍼스"
     ],
     "registeredUniversity": "부산대학교",
     "admittedSlugs": [
       "pnu",
       "snu",
-      "konkuk"
+      "konkuk-glocal"
     ],
     "registeredSlug": "pnu",
     "admittedMajors": {
       "부산대학교": "수의예과",
       "서울대학교": "식물생산과학부",
-      "건국대학교(서울캠)": "수의예과"
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "수의예과",
     "reasonTags": [
@@ -255341,21 +255116,21 @@
   {
     "id": "w25-vet-snu-028",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "서울대학교",
       "연세대학교(서울캠)"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "snu",
       "yonsei"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
       "서울대학교": "산림과학부",
-      "연세대학교(서울캠)": "생명시스템대학"
+      "연세대학교(서울캠)": "생명시스템대학",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "수의예과",
     "reasonTags": [
@@ -255792,20 +255567,20 @@
     "id": "w25-vet-snu-041",
     "admittedUniversities": [
       "서울대학교",
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "고려대학교(서울캠)"
     ],
     "registeredUniversity": "서울대학교",
     "admittedSlugs": [
       "snu",
-      "konkuk",
+      "konkuk-glocal",
       "korea"
     ],
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "식물생산과학부",
-      "건국대학교(서울캠)": "수의학과",
-      "고려대학교(서울캠)": "식물생산과학부"
+      "고려대학교(서울캠)": "식물생산과학부",
+      "건국대학교 글로컬캠퍼스": "수의학과"
     },
     "registeredMajor": "식물생산과학부",
     "reasonTags": [
@@ -255925,17 +255700,17 @@
     "id": "w25-vet-snu-045",
     "admittedUniversities": [
       "서울대학교",
-      "건국대학교(서울캠)"
+      "건국대학교 글로컬캠퍼스"
     ],
     "registeredUniversity": "서울대학교",
     "admittedSlugs": [
       "snu",
-      "konkuk"
+      "konkuk-glocal"
     ],
     "registeredSlug": "snu",
     "admittedMajors": {
       "서울대학교": "산림과학부",
-      "건국대학교(서울캠)": "수의예과"
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "산림과학부",
     "reasonTags": [
@@ -255957,18 +255732,18 @@
   {
     "id": "w25-vet-snu-046",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "서울대학교"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "snu"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
-      "서울대학교": "화학생물공학부"
+      "서울대학교": "화학생물공학부",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "수의예과",
     "reasonTags": [
@@ -256905,14 +256680,12 @@
     "id": "w25-med-snu-028",
     "admittedUniversities": [
       "충북대학교",
-      "서울대학교",
-      "고려대학교(서울캠)"
+      "서울대학교"
     ],
     "registeredUniversity": "충북대학교",
     "admittedSlugs": [
       "cbnu",
-      "snu",
-      "korea"
+      "snu"
     ],
     "registeredSlug": "cbnu",
     "admittedMajors": {
@@ -256935,7 +256708,13 @@
     "verified": false,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-01-06T09:00:00.000Z"
+    "createdAt": "2024-01-06T09:00:00.000Z",
+    "appliedSlugs": [
+      "korea"
+    ],
+    "appliedUniversities": [
+      "고려대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-med-snu-029",
@@ -258450,14 +258229,12 @@
     "id": "w25-med-dent-002",
     "admittedUniversities": [
       "국립강릉원주대학교",
-      "고려대학교(서울캠)",
-      "연세대학교(서울캠)"
+      "고려대학교(서울캠)"
     ],
     "registeredUniversity": "국립강릉원주대학교",
     "admittedSlugs": [
       "gwnu",
-      "korea",
-      "yonsei"
+      "korea"
     ],
     "registeredSlug": "gwnu",
     "admittedMajors": {
@@ -258481,7 +258258,13 @@
     "verified": false,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-13T09:00:00.000Z"
+    "createdAt": "2026-03-13T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-med-dent-003",
@@ -259400,14 +259183,12 @@
     "id": "w25-med-dent-030",
     "admittedUniversities": [
       "원광대학교",
-      "전남대학교",
-      "연세대학교(서울캠)"
+      "전남대학교"
     ],
     "registeredUniversity": "원광대학교",
     "admittedSlugs": [
       "wku",
-      "jnu",
-      "yonsei"
+      "jnu"
     ],
     "registeredSlug": "wku",
     "admittedMajors": {
@@ -259430,20 +259211,24 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-11-24T09:00:00.000Z"
+    "createdAt": "2025-11-24T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-med-dent-031",
     "admittedUniversities": [
       "부산대학교",
-      "경북대학교",
-      "연세대학교(서울캠)"
+      "경북대학교"
     ],
     "registeredUniversity": "부산대학교",
     "admittedSlugs": [
       "pnu",
-      "knu",
-      "yonsei"
+      "knu"
     ],
     "registeredSlug": "pnu",
     "admittedMajors": {
@@ -259466,7 +259251,13 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-08-06T09:00:00.000Z"
+    "createdAt": "2025-08-06T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-med-dent-032",
@@ -260040,14 +259831,12 @@
     "id": "w25-dent-pharm-001",
     "admittedUniversities": [
       "경북대학교",
-      "경희대학교(서울캠)",
-      "연세대학교(서울캠)"
+      "경희대학교(서울캠)"
     ],
     "registeredUniversity": "경북대학교",
     "admittedSlugs": [
       "knu",
-      "khu",
-      "yonsei"
+      "khu"
     ],
     "registeredSlug": "knu",
     "admittedMajors": {
@@ -260070,7 +259859,13 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-01-03T09:00:00.000Z"
+    "createdAt": "2025-01-03T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-pharm-002",
@@ -260242,21 +260037,21 @@
   {
     "id": "w25-dent-pharm-007",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "가천대학교",
       "서울대학교"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "gachon",
       "snu"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "치의예과",
       "가천대학교": "약학과",
-      "서울대학교": "화학생물공학부"
+      "서울대학교": "화학생물공학부",
+      "단국대학교(천안캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -260549,14 +260344,12 @@
     "id": "w25-dent-pharm-016",
     "admittedUniversities": [
       "덕성여자대학교",
-      "단국대학교",
-      "연세대학교(서울캠)"
+      "단국대학교"
     ],
     "registeredUniversity": "덕성여자대학교",
     "admittedSlugs": [
       "duksung",
-      "dankook",
-      "yonsei"
+      "dankook"
     ],
     "registeredSlug": "duksung",
     "admittedMajors": {
@@ -260578,7 +260371,13 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-08-27T09:00:00.000Z"
+    "createdAt": "2025-08-27T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-pharm-017",
@@ -260617,14 +260416,12 @@
     "id": "w25-dent-pharm-018",
     "admittedUniversities": [
       "조선대학교",
-      "성균관대학교",
-      "연세대학교(서울캠)"
+      "성균관대학교"
     ],
     "registeredUniversity": "조선대학교",
     "admittedSlugs": [
       "chosun",
-      "skku",
-      "yonsei"
+      "skku"
     ],
     "registeredSlug": "chosun",
     "admittedMajors": {
@@ -260647,20 +260444,24 @@
     "verified": false,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-19T09:00:00.000Z"
+    "createdAt": "2026-03-19T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-pharm-019",
     "admittedUniversities": [
       "아주대학교",
-      "원광대학교",
-      "연세대학교(서울캠)"
+      "원광대학교"
     ],
     "registeredUniversity": "아주대학교",
     "admittedSlugs": [
       "ajou",
-      "wku",
-      "yonsei"
+      "wku"
     ],
     "registeredSlug": "ajou",
     "admittedMajors": {
@@ -260683,26 +260484,30 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-03-18T09:00:00.000Z"
+    "createdAt": "2025-03-18T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-pharm-020",
     "admittedUniversities": [
-      "단국대학교",
-      "연세대학교(서울캠)",
-      "경희대학교(서울캠)"
+      "단국대학교(천안캠)",
+      "연세대학교(서울캠)"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
-      "yonsei",
-      "khu"
+      "dankook-cheonan",
+      "yonsei"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "치의예과",
       "연세대학교(서울캠)": "약학과",
-      "경희대학교(서울캠)": "치의예과"
+      "경희대학교(서울캠)": "치의예과",
+      "단국대학교(천안캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -260719,7 +260524,13 @@
     "verified": false,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-26T09:00:00.000Z"
+    "createdAt": "2026-03-26T09:00:00.000Z",
+    "appliedSlugs": [
+      "khu"
+    ],
+    "appliedUniversities": [
+      "경희대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-pharm-021",
@@ -260791,14 +260602,12 @@
     "id": "w25-dent-pharm-023",
     "admittedUniversities": [
       "경북대학교",
-      "부산대학교",
-      "연세대학교(서울캠)"
+      "부산대학교"
     ],
     "registeredUniversity": "경북대학교",
     "admittedSlugs": [
       "knu",
-      "pnu",
-      "yonsei"
+      "pnu"
     ],
     "registeredSlug": "knu",
     "admittedMajors": {
@@ -260821,7 +260630,13 @@
     "verified": true,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-06-17T09:00:00.000Z"
+    "createdAt": "2024-06-17T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-pharm-024",
@@ -260893,14 +260708,12 @@
     "id": "w25-dent-pharm-026",
     "admittedUniversities": [
       "전북대학교",
-      "성균관대학교",
-      "경희대학교(서울캠)"
+      "성균관대학교"
     ],
     "registeredUniversity": "전북대학교",
     "admittedSlugs": [
       "jbnu",
-      "skku",
-      "khu"
+      "skku"
     ],
     "registeredSlug": "jbnu",
     "admittedMajors": {
@@ -260924,20 +260737,24 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-05-06T09:00:00.000Z"
+    "createdAt": "2025-05-06T09:00:00.000Z",
+    "appliedSlugs": [
+      "khu"
+    ],
+    "appliedUniversities": [
+      "경희대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-pharm-027",
     "admittedUniversities": [
       "전북대학교",
-      "충남대학교",
-      "연세대학교(서울캠)"
+      "충남대학교"
     ],
     "registeredUniversity": "전북대학교",
     "admittedSlugs": [
       "jbnu",
-      "cnu-daejeon",
-      "yonsei"
+      "cnu-daejeon"
     ],
     "registeredSlug": "jbnu",
     "admittedMajors": {
@@ -260960,7 +260777,13 @@
     "verified": true,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-07-09T09:00:00.000Z"
+    "createdAt": "2024-07-09T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-pharm-028",
@@ -261100,14 +260923,12 @@
     "id": "w25-dent-pharm-032",
     "admittedUniversities": [
       "충남대학교",
-      "전북대학교",
-      "서울대학교"
+      "전북대학교"
     ],
     "registeredUniversity": "충남대학교",
     "admittedSlugs": [
       "cnu-daejeon",
-      "jbnu",
-      "snu"
+      "jbnu"
     ],
     "registeredSlug": "cnu-daejeon",
     "admittedMajors": {
@@ -261129,7 +260950,13 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-09-12T09:00:00.000Z"
+    "createdAt": "2025-09-12T09:00:00.000Z",
+    "appliedSlugs": [
+      "snu"
+    ],
+    "appliedUniversities": [
+      "서울대학교"
+    ]
   },
   {
     "id": "w25-dent-pharm-033",
@@ -261299,14 +261126,12 @@
     "id": "w25-dent-pharm-038",
     "admittedUniversities": [
       "동국대학교(서울캠)",
-      "국립강릉원주대학교",
-      "서울대학교"
+      "국립강릉원주대학교"
     ],
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
       "dongguk",
-      "gwnu",
-      "snu"
+      "gwnu"
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
@@ -261329,20 +261154,24 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-07-03T09:00:00.000Z"
+    "createdAt": "2025-07-03T09:00:00.000Z",
+    "appliedSlugs": [
+      "snu"
+    ],
+    "appliedUniversities": [
+      "서울대학교"
+    ]
   },
   {
     "id": "w25-dent-pharm-039",
     "admittedUniversities": [
       "전남대학교",
-      "동국대학교(서울캠)",
-      "연세대학교(서울캠)"
+      "동국대학교(서울캠)"
     ],
     "registeredUniversity": "전남대학교",
     "admittedSlugs": [
       "jnu",
-      "dongguk",
-      "yonsei"
+      "dongguk"
     ],
     "registeredSlug": "jnu",
     "admittedMajors": {
@@ -261366,7 +261195,13 @@
     "verified": false,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-05-26T09:00:00.000Z"
+    "createdAt": "2024-05-26T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-dent-pharm-040",
@@ -261509,21 +261344,21 @@
   {
     "id": "w25-dent-pharm-044",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "가천대학교",
       "서울대학교"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "gachon",
       "snu"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "치의예과",
       "가천대학교": "약학과",
-      "서울대학교": "수리과학부"
+      "서울대학교": "수리과학부",
+      "단국대학교(천안캠)": "치의예과"
     },
     "registeredMajor": "치의예과",
     "reasonTags": [
@@ -261646,14 +261481,12 @@
     "id": "w25-dent-pharm-048",
     "admittedUniversities": [
       "부산대학교",
-      "중앙대학교",
-      "연세대학교(서울캠)"
+      "중앙대학교"
     ],
     "registeredUniversity": "부산대학교",
     "admittedSlugs": [
       "pnu",
-      "cau",
-      "yonsei"
+      "cau"
     ],
     "registeredSlug": "pnu",
     "admittedMajors": {
@@ -261677,7 +261510,13 @@
     "verified": false,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-11-14T09:00:00.000Z"
+    "createdAt": "2024-11-14T09:00:00.000Z",
+    "appliedSlugs": [
+      "yonsei"
+    ],
+    "appliedUniversities": [
+      "연세대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-pharm-oriental-001",
@@ -261821,17 +261660,17 @@
     "id": "w25-pharm-oriental-005",
     "admittedUniversities": [
       "성균관대학교",
-      "동국대학교(서울캠)"
+      "동국대학교 WISE캠퍼스"
     ],
     "registeredUniversity": "성균관대학교",
     "admittedSlugs": [
       "skku",
-      "dongguk"
+      "dongguk-wise"
     ],
     "registeredSlug": "skku",
     "admittedMajors": {
       "성균관대학교": "약학과",
-      "동국대학교(서울캠)": "한의예과"
+      "동국대학교 WISE캠퍼스": "한의예과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -261854,14 +261693,12 @@
     "id": "w25-pharm-oriental-006",
     "admittedUniversities": [
       "부산대학교",
-      "상지대학교",
-      "성균관대학교"
+      "상지대학교"
     ],
     "registeredUniversity": "부산대학교",
     "admittedSlugs": [
       "pnu",
-      "sangji",
-      "skku"
+      "sangji"
     ],
     "registeredSlug": "pnu",
     "admittedMajors": {
@@ -261884,7 +261721,13 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-02-23T09:00:00.000Z"
+    "createdAt": "2025-02-23T09:00:00.000Z",
+    "appliedSlugs": [
+      "skku"
+    ],
+    "appliedUniversities": [
+      "성균관대학교"
+    ]
   },
   {
     "id": "w25-pharm-oriental-007",
@@ -262094,20 +261937,20 @@
     "id": "w25-pharm-oriental-013",
     "admittedUniversities": [
       "중앙대학교",
-      "동국대학교(서울캠)",
+      "동국대학교 WISE캠퍼스",
       "경희대학교(서울캠)"
     ],
     "registeredUniversity": "중앙대학교",
     "admittedSlugs": [
       "cau",
-      "dongguk",
+      "dongguk-wise",
       "khu"
     ],
     "registeredSlug": "cau",
     "admittedMajors": {
       "중앙대학교": "약학과",
-      "동국대학교(서울캠)": "한의예과",
-      "경희대학교(서울캠)": "약학과"
+      "경희대학교(서울캠)": "약학과",
+      "동국대학교 WISE캠퍼스": "한의예과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -262164,14 +262007,12 @@
     "id": "w25-pharm-oriental-015",
     "admittedUniversities": [
       "경북대학교",
-      "상지대학교",
-      "성균관대학교"
+      "상지대학교"
     ],
     "registeredUniversity": "경북대학교",
     "admittedSlugs": [
       "knu",
-      "sangji",
-      "skku"
+      "sangji"
     ],
     "registeredSlug": "knu",
     "admittedMajors": {
@@ -262195,7 +262036,13 @@
     "verified": false,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-09-14T09:00:00.000Z"
+    "createdAt": "2024-09-14T09:00:00.000Z",
+    "appliedSlugs": [
+      "skku"
+    ],
+    "appliedUniversities": [
+      "성균관대학교"
+    ]
   },
   {
     "id": "w25-pharm-oriental-016",
@@ -262341,14 +262188,12 @@
     "id": "w25-pharm-oriental-020",
     "admittedUniversities": [
       "부산대학교",
-      "이화여자대학교",
-      "경희대학교(서울캠)"
+      "이화여자대학교"
     ],
     "registeredUniversity": "부산대학교",
     "admittedSlugs": [
       "pnu",
-      "ewha",
-      "khu"
+      "ewha"
     ],
     "registeredSlug": "pnu",
     "admittedMajors": {
@@ -262372,7 +262217,13 @@
     "verified": false,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-09-23T09:00:00.000Z"
+    "createdAt": "2024-09-23T09:00:00.000Z",
+    "appliedSlugs": [
+      "khu"
+    ],
+    "appliedUniversities": [
+      "경희대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-pharm-oriental-021",
@@ -262486,17 +262337,17 @@
     "id": "w25-pharm-oriental-024",
     "admittedUniversities": [
       "숙명여자대학교",
-      "동국대학교(서울캠)"
+      "동국대학교 WISE캠퍼스"
     ],
     "registeredUniversity": "숙명여자대학교",
     "admittedSlugs": [
       "sookmyung",
-      "dongguk"
+      "dongguk-wise"
     ],
     "registeredSlug": "sookmyung",
     "admittedMajors": {
       "숙명여자대학교": "약학과",
-      "동국대학교(서울캠)": "한의예과"
+      "동국대학교 WISE캠퍼스": "한의예과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -262584,14 +262435,12 @@
     "id": "w25-pharm-oriental-027",
     "admittedUniversities": [
       "원광대학교",
-      "숙명여자대학교",
-      "경희대학교(서울캠)"
+      "숙명여자대학교"
     ],
     "registeredUniversity": "원광대학교",
     "admittedSlugs": [
       "wku",
-      "sookmyung",
-      "khu"
+      "sookmyung"
     ],
     "registeredSlug": "wku",
     "admittedMajors": {
@@ -262614,7 +262463,13 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-03-07T09:00:00.000Z"
+    "createdAt": "2025-03-07T09:00:00.000Z",
+    "appliedSlugs": [
+      "khu"
+    ],
+    "appliedUniversities": [
+      "경희대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-pharm-oriental-028",
@@ -262656,18 +262511,18 @@
   {
     "id": "w25-pharm-oriental-029",
     "admittedUniversities": [
-      "동국대학교(서울캠)",
+      "동국대학교 WISE캠퍼스",
       "경희대학교(서울캠)"
     ],
-    "registeredUniversity": "동국대학교(서울캠)",
+    "registeredUniversity": "동국대학교 WISE캠퍼스",
     "admittedSlugs": [
-      "dongguk",
+      "dongguk-wise",
       "khu"
     ],
-    "registeredSlug": "dongguk",
+    "registeredSlug": "dongguk-wise",
     "admittedMajors": {
-      "동국대학교(서울캠)": "한의예과",
-      "경희대학교(서울캠)": "약학과"
+      "경희대학교(서울캠)": "약학과",
+      "동국대학교 WISE캠퍼스": "한의예과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -262828,14 +262683,12 @@
     "id": "w25-pharm-oriental-034",
     "admittedUniversities": [
       "이화여자대학교",
-      "경희대학교(서울캠)",
-      "성균관대학교"
+      "경희대학교(서울캠)"
     ],
     "registeredUniversity": "이화여자대학교",
     "admittedSlugs": [
       "ewha",
-      "khu",
-      "skku"
+      "khu"
     ],
     "registeredSlug": "ewha",
     "admittedMajors": {
@@ -262857,7 +262710,13 @@
     "verified": true,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-07-10T09:00:00.000Z"
+    "createdAt": "2025-07-10T09:00:00.000Z",
+    "appliedSlugs": [
+      "skku"
+    ],
+    "appliedUniversities": [
+      "성균관대학교"
+    ]
   },
   {
     "id": "w25-pharm-oriental-035",
@@ -263033,18 +262892,18 @@
   {
     "id": "w25-pharm-oriental-040",
     "admittedUniversities": [
-      "동국대학교(서울캠)",
+      "동국대학교 WISE캠퍼스",
       "부산대학교"
     ],
-    "registeredUniversity": "동국대학교(서울캠)",
+    "registeredUniversity": "동국대학교 WISE캠퍼스",
     "admittedSlugs": [
-      "dongguk",
+      "dongguk-wise",
       "pnu"
     ],
-    "registeredSlug": "dongguk",
+    "registeredSlug": "dongguk-wise",
     "admittedMajors": {
-      "동국대학교(서울캠)": "한의예과",
-      "부산대학교": "약학과"
+      "부산대학교": "약학과",
+      "동국대학교 WISE캠퍼스": "한의예과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [
@@ -263084,8 +262943,8 @@
       "캠퍼스·입지",
       "동문네트워크"
     ],
-    "quote": "자교 병원 TO 고려",
-    "review": "자교 병원 TO 고려",
+    "quote": "",
+    "review": "",
     "specs": {
       "testScore": "수능 백분위 98.4%"
     },
@@ -263099,14 +262958,12 @@
     "id": "w25-pharm-oriental-042",
     "admittedUniversities": [
       "숙명여자대학교",
-      "원광대학교",
-      "경희대학교(서울캠)"
+      "원광대학교"
     ],
     "registeredUniversity": "숙명여자대학교",
     "admittedSlugs": [
       "sookmyung",
-      "wku",
-      "khu"
+      "wku"
     ],
     "registeredSlug": "sookmyung",
     "admittedMajors": {
@@ -263129,7 +262986,13 @@
     "verified": true,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-08-06T09:00:00.000Z"
+    "createdAt": "2025-08-06T09:00:00.000Z",
+    "appliedSlugs": [
+      "khu"
+    ],
+    "appliedUniversities": [
+      "경희대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-pharm-oriental-043",
@@ -263168,14 +263031,12 @@
     "id": "w25-pharm-oriental-044",
     "admittedUniversities": [
       "부산대학교",
-      "충남대학교",
-      "경희대학교(서울캠)"
+      "충남대학교"
     ],
     "registeredUniversity": "부산대학교",
     "admittedSlugs": [
       "pnu",
-      "cnu-daejeon",
-      "khu"
+      "cnu-daejeon"
     ],
     "registeredSlug": "pnu",
     "admittedMajors": {
@@ -263199,7 +263060,13 @@
     "verified": true,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-09-01T09:00:00.000Z"
+    "createdAt": "2025-09-01T09:00:00.000Z",
+    "appliedSlugs": [
+      "khu"
+    ],
+    "appliedUniversities": [
+      "경희대학교(서울캠)"
+    ]
   },
   {
     "id": "w25-pharm-oriental-045",
@@ -284061,13 +283928,11 @@
     "id": "w25-skku-hanyang-003",
     "admittedUniversities": [
       "한양대학교",
-      "성균관대학교",
       "고려대학교(서울캠)"
     ],
     "registeredUniversity": "한양대학교",
     "admittedSlugs": [
       "hanyang",
-      "skku",
       "korea"
     ],
     "registeredSlug": "hanyang",
@@ -284090,7 +283955,13 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-09-02T09:00:00.000Z"
+    "createdAt": "2025-09-02T09:00:00.000Z",
+    "appliedSlugs": [
+      "skku"
+    ],
+    "appliedUniversities": [
+      "성균관대학교"
+    ]
   },
   {
     "id": "w25-skku-hanyang-004",
@@ -286872,13 +286743,11 @@
     "id": "w25-skku-hanyang-085",
     "admittedUniversities": [
       "한양대학교",
-      "성균관대학교",
       "서강대학교"
     ],
     "registeredUniversity": "한양대학교",
     "admittedSlugs": [
       "hanyang",
-      "skku",
       "sogang"
     ],
     "registeredSlug": "hanyang",
@@ -286902,7 +286771,13 @@
     "verified": false,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-06-10T09:00:00.000Z"
+    "createdAt": "2024-06-10T09:00:00.000Z",
+    "appliedSlugs": [
+      "skku"
+    ],
+    "appliedUniversities": [
+      "성균관대학교"
+    ]
   },
   {
     "id": "w25-skku-hanyang-086",
@@ -287175,13 +287050,11 @@
     "id": "w25-skku-hanyang-094",
     "admittedUniversities": [
       "한양대학교",
-      "성균관대학교",
       "고려대학교(서울캠)"
     ],
     "registeredUniversity": "한양대학교",
     "admittedSlugs": [
       "hanyang",
-      "skku",
       "korea"
     ],
     "registeredSlug": "hanyang",
@@ -287204,7 +287077,13 @@
     "verified": true,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-01-13T09:00:00.000Z"
+    "createdAt": "2025-01-13T09:00:00.000Z",
+    "appliedSlugs": [
+      "skku"
+    ],
+    "appliedUniversities": [
+      "성균관대학교"
+    ]
   },
   {
     "id": "w25-skku-hanyang-095",
@@ -287380,14 +287259,12 @@
     "id": "w25-sogang-hanyang-004",
     "admittedUniversities": [
       "한양대학교",
-      "서강대학교",
-      "성균관대학교"
+      "서강대학교"
     ],
     "registeredUniversity": "한양대학교",
     "admittedSlugs": [
       "hanyang",
-      "sogang",
-      "skku"
+      "sogang"
     ],
     "registeredSlug": "hanyang",
     "admittedMajors": {
@@ -287410,7 +287287,13 @@
     "verified": false,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-03-03T09:00:00.000Z"
+    "createdAt": "2024-03-03T09:00:00.000Z",
+    "appliedSlugs": [
+      "skku"
+    ],
+    "appliedUniversities": [
+      "성균관대학교"
+    ]
   },
   {
     "id": "w25-sogang-hanyang-005",
@@ -307265,14 +307148,12 @@
     "id": "w25-jnu-cnu-003",
     "admittedUniversities": [
       "충남대학교",
-      "전남대학교",
-      "경북대학교"
+      "전남대학교"
     ],
     "registeredUniversity": "충남대학교",
     "admittedSlugs": [
       "cnu-daejeon",
-      "jnu",
-      "knu"
+      "jnu"
     ],
     "registeredSlug": "cnu-daejeon",
     "admittedMajors": {
@@ -307295,7 +307176,13 @@
     "verified": true,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-16T09:00:00.000Z"
+    "createdAt": "2026-03-16T09:00:00.000Z",
+    "appliedSlugs": [
+      "knu"
+    ],
+    "appliedUniversities": [
+      "경북대학교"
+    ]
   },
   {
     "id": "w25-jnu-cnu-004",
@@ -308677,14 +308564,12 @@
     "id": "w25-jnu-cnu-044",
     "admittedUniversities": [
       "전남대학교",
-      "충남대학교",
-      "부산대학교"
+      "충남대학교"
     ],
     "registeredUniversity": "전남대학교",
     "admittedSlugs": [
       "jnu",
-      "cnu-daejeon",
-      "pnu"
+      "cnu-daejeon"
     ],
     "registeredSlug": "jnu",
     "admittedMajors": {
@@ -308707,7 +308592,13 @@
     "verified": false,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-03-18T09:00:00.000Z"
+    "createdAt": "2026-03-18T09:00:00.000Z",
+    "appliedSlugs": [
+      "pnu"
+    ],
+    "appliedUniversities": [
+      "부산대학교"
+    ]
   },
   {
     "id": "w25-jnu-cnu-045",
@@ -308746,14 +308637,12 @@
     "id": "w25-jnu-cnu-046",
     "admittedUniversities": [
       "충남대학교",
-      "전남대학교",
-      "경북대학교"
+      "전남대학교"
     ],
     "registeredUniversity": "충남대학교",
     "admittedSlugs": [
       "cnu-daejeon",
-      "jnu",
-      "knu"
+      "jnu"
     ],
     "registeredSlug": "cnu-daejeon",
     "admittedMajors": {
@@ -308776,7 +308665,13 @@
     "verified": false,
     "year": 2024,
     "source": "public-archive",
-    "createdAt": "2024-07-06T09:00:00.000Z"
+    "createdAt": "2024-07-06T09:00:00.000Z",
+    "appliedSlugs": [
+      "knu"
+    ],
+    "appliedUniversities": [
+      "경북대학교"
+    ]
   },
   {
     "id": "w25-jnu-cnu-047",
@@ -308883,14 +308778,12 @@
     "id": "w25-jnu-cnu-050",
     "admittedUniversities": [
       "전남대학교",
-      "충남대학교",
-      "경북대학교"
+      "충남대학교"
     ],
     "registeredUniversity": "전남대학교",
     "admittedSlugs": [
       "jnu",
-      "cnu-daejeon",
-      "knu"
+      "cnu-daejeon"
     ],
     "registeredSlug": "jnu",
     "admittedMajors": {
@@ -308913,7 +308806,13 @@
     "verified": false,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-11-11T09:00:00.000Z"
+    "createdAt": "2025-11-11T09:00:00.000Z",
+    "appliedSlugs": [
+      "knu"
+    ],
+    "appliedUniversities": [
+      "경북대학교"
+    ]
   },
   {
     "id": "w25-jnu-cnu-051",
@@ -311133,19 +311032,19 @@
     "admittedUniversities": [
       "아주대학교",
       "인하대학교",
-      "건국대학교(서울캠)"
+      "건국대학교 글로컬캠퍼스"
     ],
     "registeredUniversity": "아주대학교",
     "admittedSlugs": [
       "ajou",
       "inha",
-      "konkuk"
+      "konkuk-glocal"
     ],
     "registeredSlug": "ajou",
     "admittedMajors": {
       "아주대학교": "의예과",
       "인하대학교": "전기전자공학부",
-      "건국대학교(서울캠)": "의예과"
+      "건국대학교 글로컬캠퍼스": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -312018,19 +311917,19 @@
     "admittedUniversities": [
       "인하대학교",
       "아주대학교",
-      "건국대학교(서울캠)"
+      "건국대학교 글로컬캠퍼스"
     ],
     "registeredUniversity": "인하대학교",
     "admittedSlugs": [
       "inha",
       "ajou",
-      "konkuk"
+      "konkuk-glocal"
     ],
     "registeredSlug": "inha",
     "admittedMajors": {
       "인하대학교": "의예과",
       "아주대학교": "사이버보안학과",
-      "건국대학교(서울캠)": "의예과"
+      "건국대학교 글로컬캠퍼스": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [
@@ -486062,18 +485961,18 @@
   {
     "id": "ca-w26-00646",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "산업공학과"
+      "동국대학교(서울캠)": "산업공학과",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "수의예과",
     "quote": "",
@@ -486322,18 +486221,18 @@
   {
     "id": "ca-w26-00655",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "메카트로닉스공학과"
+      "동국대학교(서울캠)": "메카트로닉스공학과",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "수의예과",
     "quote": "",
@@ -486445,21 +486344,21 @@
   {
     "id": "ca-w26-00659",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)",
       "경희대학교(서울캠)"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk",
       "khu"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
       "동국대학교(서울캠)": "생명과학과",
-      "경희대학교(서울캠)": "신소재공학과"
+      "경희대학교(서울캠)": "신소재공학과",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "수의예과",
     "quote": "",
@@ -486535,21 +486434,21 @@
   {
     "id": "ca-w26-00662",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)",
       "경희대학교(서울캠)"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk",
       "khu"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
       "동국대학교(서울캠)": "산업공학과",
-      "경희대학교(서울캠)": "응용수학·계산과학"
+      "경희대학교(서울캠)": "응용수학·계산과학",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "수의예과",
     "quote": "",
@@ -487456,18 +487355,18 @@
   {
     "id": "ca-w26-00693",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "디스플레이공학과"
+      "동국대학교(서울캠)": "디스플레이공학과",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "수의예과",
     "quote": "",
@@ -487718,18 +487617,18 @@
   {
     "id": "ca-w26-00702",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)"
     ],
-    "registeredUniversity": "건국대학교(서울캠)",
+    "registeredUniversity": "건국대학교 글로컬캠퍼스",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk"
     ],
-    "registeredSlug": "konkuk",
+    "registeredSlug": "konkuk-glocal",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "건축공학과"
+      "동국대학교(서울캠)": "건축공학과",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "수의예과",
     "quote": "",
@@ -487958,21 +487857,21 @@
   {
     "id": "ca-w26-00710",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)",
       "한국외국어대학교"
     ],
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk",
       "hufs"
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
       "동국대학교(서울캠)": "섬유공학과",
-      "한국외국어대학교": "물리학과"
+      "한국외국어대학교": "물리학과",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "섬유공학과",
     "quote": "",
@@ -487990,18 +487889,18 @@
   {
     "id": "ca-w26-00711",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)"
     ],
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk"
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "물리학과"
+      "동국대학교(서울캠)": "물리학과",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "물리학과",
     "quote": "",
@@ -488430,18 +488329,18 @@
   {
     "id": "ca-w26-00726",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)"
     ],
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk"
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "응용수학·계산과학"
+      "동국대학교(서울캠)": "응용수학·계산과학",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "응용수학·계산과학",
     "quote": "",
@@ -488577,18 +488476,18 @@
   {
     "id": "ca-w26-00731",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)"
     ],
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk"
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "화학생물공학부"
+      "동국대학교(서울캠)": "화학생물공학부",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "화학생물공학부",
     "quote": "취업 연계",
@@ -488634,18 +488533,18 @@
   {
     "id": "ca-w26-00733",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)"
     ],
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk"
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "안전공학과"
+      "동국대학교(서울캠)": "안전공학과",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "안전공학과",
     "quote": "",
@@ -488899,21 +488798,21 @@
   {
     "id": "ca-w26-00742",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)",
       "중앙대학교"
     ],
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk",
       "cau"
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
       "동국대학교(서울캠)": "기계공학부",
-      "중앙대학교": "수학교육과"
+      "중앙대학교": "수학교육과",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "기계공학부",
     "quote": "",
@@ -489018,18 +488917,18 @@
   {
     "id": "ca-w26-00746",
     "admittedUniversities": [
-      "건국대학교(서울캠)",
+      "건국대학교 글로컬캠퍼스",
       "동국대학교(서울캠)"
     ],
     "registeredUniversity": "동국대학교(서울캠)",
     "admittedSlugs": [
-      "konkuk",
+      "konkuk-glocal",
       "dongguk"
     ],
     "registeredSlug": "dongguk",
     "admittedMajors": {
-      "건국대학교(서울캠)": "수의예과",
-      "동국대학교(서울캠)": "전기전자공학부"
+      "동국대학교(서울캠)": "전기전자공학부",
+      "건국대학교 글로컬캠퍼스": "수의예과"
     },
     "registeredMajor": "전기전자공학부",
     "quote": "취업 연계",
@@ -578500,1147 +578399,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-07-25T17:39:00.000Z"
-  },
-  {
-    "id": "ca-w26-03701",
-    "admittedUniversities": [
-      "KNU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "KNU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "KNU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.65등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-11T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03702",
-    "admittedUniversities": [
-      "Korea U. 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Korea U. 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Korea U. 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.74등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-11-11T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03703",
-    "admittedUniversities": [
-      "SKKU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "SKKU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "SKKU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.79등급",
-      "scholarship": "국가장학금"
-    },
-    "admissionType": "수시 논술",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-07-20T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03704",
-    "admittedUniversities": [
-      "Yonsei 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Yonsei 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Yonsei 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.12등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-06-17T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03705",
-    "admittedUniversities": [
-      "Yonsei 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Yonsei 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Yonsei 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "통학 가능 거리",
-    "review": "통학 가능 거리",
-    "specs": {
-      "gpa": "1.61등급",
-      "scholarship": "반액 장학금"
-    },
-    "admissionType": "수시 교과",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-27T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03706",
-    "admittedUniversities": [
-      "PNU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "PNU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "PNU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.96등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-20T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03707",
-    "admittedUniversities": [
-      "KNU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "KNU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "KNU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.59등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-09-18T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03708",
-    "admittedUniversities": [
-      "SKKU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "SKKU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "SKKU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 95.7%"
-    },
-    "admissionType": "정시 일반",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-06T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03709",
-    "admittedUniversities": [
-      "CAU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "CAU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "CAU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.28등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-10-17T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03710",
-    "admittedUniversities": [
-      "Korea U. 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Korea U. 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Korea U. 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.12등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-28T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03711",
-    "admittedUniversities": [
-      "PNU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "PNU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "PNU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.15등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-05-28T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03712",
-    "admittedUniversities": [
-      "Yonsei 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Yonsei 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Yonsei 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.54등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-04T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03713",
-    "admittedUniversities": [
-      "Korea U. 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Korea U. 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Korea U. 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.13등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-06-14T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03714",
-    "admittedUniversities": [
-      "Korea U. 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Korea U. 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Korea U. 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.75등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-05-06T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03715",
-    "admittedUniversities": [
-      "Yonsei 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Yonsei 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Yonsei 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.65등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-05T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03716",
-    "admittedUniversities": [
-      "Yonsei 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Yonsei 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Yonsei 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "통학 가능 거리",
-    "review": "통학 가능 거리",
-    "specs": {
-      "gpa": "1.36등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-04-15T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03717",
-    "admittedUniversities": [
-      "SKKU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "SKKU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "SKKU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "집에서 가까운 의대",
-    "review": "집에서 가까운 의대",
-    "specs": {
-      "gpa": "1.35등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-16T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03718",
-    "admittedUniversities": [
-      "Hanyang 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Hanyang 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Hanyang 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "기숙사 + 장학금",
-    "review": "기숙사 + 장학금",
-    "specs": {
-      "gpa": "1.28등급",
-      "scholarship": "전액 장학금"
-    },
-    "admissionType": "수시 논술",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-11-22T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03719",
-    "admittedUniversities": [
-      "Hanyang 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Hanyang 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Hanyang 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.13등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-11-06T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03720",
-    "admittedUniversities": [
-      "Korea U. 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Korea U. 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Korea U. 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "집에서 가까운 의대",
-    "review": "집에서 가까운 의대",
-    "specs": {
-      "csat": "백분위 98.6%"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-06-21T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03721",
-    "admittedUniversities": [
-      "PNU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "PNU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "PNU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "자교 병원 TO 고려",
-    "review": "자교 병원 TO 고려",
-    "specs": {
-      "gpa": "1.09등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-06-06T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03722",
-    "admittedUniversities": [
-      "SKKU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "SKKU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "SKKU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.95등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-20T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03723",
-    "admittedUniversities": [
-      "Hanyang 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Hanyang 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Hanyang 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.26등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-20T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03724",
-    "admittedUniversities": [
-      "Yonsei 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Yonsei 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Yonsei 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "자교 병원 TO 고려",
-    "review": "자교 병원 TO 고려",
-    "specs": {
-      "gpa": "1.48등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-04-14T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03725",
-    "admittedUniversities": [
-      "Yonsei 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Yonsei 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Yonsei 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.67등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-05T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03726",
-    "admittedUniversities": [
-      "SKKU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "SKKU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "SKKU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 95.6%"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-03-11T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03727",
-    "admittedUniversities": [
-      "PNU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "PNU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "PNU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.84등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-04-19T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03728",
-    "admittedUniversities": [
-      "KHU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "KHU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "KHU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.72등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-04-14T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03729",
-    "admittedUniversities": [
-      "KHU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "KHU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "KHU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 97.3%"
-    },
-    "admissionType": "정시 일반",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-04-09T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03730",
-    "admittedUniversities": [
-      "CAU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "CAU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "CAU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "자교 병원 TO 고려",
-    "review": "자교 병원 TO 고려",
-    "specs": {
-      "gpa": "1.16등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-08-09T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03731",
-    "admittedUniversities": [
-      "KHU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "KHU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "KHU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 99.4%"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-08-16T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03732",
-    "admittedUniversities": [
-      "Yonsei 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Yonsei 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Yonsei 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 99.1%"
-    },
-    "admissionType": "정시 일반",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-08-08T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03733",
-    "admittedUniversities": [
-      "Korea U. 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Korea U. 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Korea U. 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.86등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-07-12T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03734",
-    "admittedUniversities": [
-      "CAU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "CAU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "CAU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.93등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-08T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03735",
-    "admittedUniversities": [
-      "SKKU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "SKKU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "SKKU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "집에서 가까운 의대",
-    "review": "집에서 가까운 의대",
-    "specs": {
-      "gpa": "1.52등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-10-04T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03736",
-    "admittedUniversities": [
-      "KNU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "KNU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "KNU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.35등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-10-20T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03737",
-    "admittedUniversities": [
-      "PNU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "PNU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "PNU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 98.2%"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-22T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03738",
-    "admittedUniversities": [
-      "PNU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "PNU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "PNU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.20등급",
-      "scholarship": "전액 장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-09-20T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03739",
-    "admittedUniversities": [
-      "CAU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "CAU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "CAU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 98.1%"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-11-28T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03740",
-    "admittedUniversities": [
-      "Korea U. 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "Korea U. 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "Korea U. 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 95.4%",
-      "scholarship": "전액 장학금"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-25T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03741",
-    "admittedUniversities": [
-      "KNU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "KNU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "KNU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 95.2%",
-      "scholarship": "반액 장학금"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-07-13T12:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-03742",
-    "admittedUniversities": [
-      "CAU 약학과",
-      "서울대학교"
-    ],
-    "registeredUniversity": "CAU 약학과",
-    "admittedSlugs": [
-      "snu"
-    ],
-    "registeredSlug": "pharm",
-    "admittedMajors": {
-      "CAU 약학과": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "quote": "집에서 가까운 의대",
-    "review": "집에서 가까운 의대",
-    "specs": {
-      "csat": "백분위 97.1%",
-      "scholarship": "전액 장학금"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-10-10T12:00:00.000Z"
   },
   {
     "id": "ca-w26-03743",
@@ -676615,19 +675373,19 @@
     "admittedUniversities": [
       "연세대학교(서울캠)",
       "가톨릭대학교",
-      "고려대학교(서울캠)"
+      "고려대학교 세종캠퍼스"
     ],
     "registeredUniversity": "연세대학교(서울캠)",
     "admittedSlugs": [
       "yonsei",
       "catholic-med",
-      "korea"
+      "korea-sejong"
     ],
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
       "가톨릭대학교": "클라우드·네트워크공학과",
-      "고려대학교(서울캠)": "약학과"
+      "고려대학교 세종캠퍼스": "약학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -676887,19 +675645,19 @@
     "admittedUniversities": [
       "연세대학교(서울캠)",
       "가톨릭대학교",
-      "고려대학교(서울캠)"
+      "고려대학교 세종캠퍼스"
     ],
     "registeredUniversity": "연세대학교(서울캠)",
     "admittedSlugs": [
       "yonsei",
       "catholic-med",
-      "korea"
+      "korea-sejong"
     ],
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
       "가톨릭대학교": "생명과학과",
-      "고려대학교(서울캠)": "약학과"
+      "고려대학교 세종캠퍼스": "약학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -676924,19 +675682,19 @@
     "admittedUniversities": [
       "연세대학교(서울캠)",
       "가톨릭대학교",
-      "고려대학교(서울캠)"
+      "고려대학교 세종캠퍼스"
     ],
     "registeredUniversity": "연세대학교(서울캠)",
     "admittedSlugs": [
       "yonsei",
       "catholic-med",
-      "korea"
+      "korea-sejong"
     ],
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
       "가톨릭대학교": "물리학과",
-      "고려대학교(서울캠)": "약학과"
+      "고려대학교 세종캠퍼스": "약학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
@@ -677356,27 +676114,27 @@
     "admittedUniversities": [
       "연세대학교(서울캠)",
       "가톨릭대학교",
-      "고려대학교(서울캠)"
+      "고려대학교 세종캠퍼스"
     ],
     "registeredUniversity": "연세대학교(서울캠)",
     "admittedSlugs": [
       "yonsei",
       "catholic-med",
-      "korea"
+      "korea-sejong"
     ],
     "registeredSlug": "yonsei",
     "admittedMajors": {
       "연세대학교(서울캠)": "약학과",
       "가톨릭대학교": "항공우주공학과",
-      "고려대학교(서울캠)": "약학과"
+      "고려대학교 세종캠퍼스": "약학과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [
       "메디컬·서울",
       "수시(논술)"
     ],
-    "quote": "자교 병원 TO 고려",
-    "review": "자교 병원 TO 고려",
+    "quote": "",
+    "review": "",
     "specs": {
       "gpa": "내신 1.39등급"
     },
@@ -678552,41 +677310,6 @@
     "createdAt": "2025-02-01T09:25:00.000Z"
   },
   {
-    "id": "ca-w27kr-yonsei-vs-catholic-med-067",
-    "admittedUniversities": [
-      "연세대학교(서울캠)",
-      "가톨릭대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "가톨릭대학교",
-    "admittedSlugs": [
-      "yonsei",
-      "catholic-med",
-      "snu"
-    ],
-    "registeredSlug": "catholic-med",
-    "admittedMajors": {
-      "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "reasonTags": [
-      "메디컬·서울",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 96.0%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-21T09:25:00.000Z"
-  },
-  {
     "id": "ca-w27kr-yonsei-vs-catholic-med-068",
     "admittedUniversities": [
       "연세대학교(서울캠)",
@@ -678785,38 +677508,6 @@
     "createdAt": "2025-01-10T09:13:00.000Z"
   },
   {
-    "id": "ca-w27kr-yonsei-vs-catholic-med-074",
-    "admittedUniversities": [
-      "연세대학교(서울캠)",
-      "가톨릭대학교"
-    ],
-    "registeredUniversity": "가톨릭대학교",
-    "admittedSlugs": [
-      "yonsei",
-      "catholic-med"
-    ],
-    "registeredSlug": "catholic-med",
-    "admittedMajors": {
-      "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "reasonTags": [
-      "메디컬·서울",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 98.7%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-24T09:42:00.000Z"
-  },
-  {
     "id": "ca-w27kr-yonsei-vs-catholic-med-075",
     "admittedUniversities": [
       "연세대학교(서울캠)",
@@ -678879,38 +677570,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-28T09:37:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-yonsei-vs-catholic-med-077",
-    "admittedUniversities": [
-      "연세대학교(서울캠)",
-      "가톨릭대학교"
-    ],
-    "registeredUniversity": "가톨릭대학교",
-    "admittedSlugs": [
-      "yonsei",
-      "catholic-med"
-    ],
-    "registeredSlug": "catholic-med",
-    "admittedMajors": {
-      "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "reasonTags": [
-      "메디컬·서울",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.58등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-24T09:26:00.000Z"
   },
   {
     "id": "ca-w27kr-yonsei-vs-catholic-med-078",
@@ -679007,76 +677666,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-02-06T09:29:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-yonsei-vs-catholic-med-081",
-    "admittedUniversities": [
-      "연세대학교(서울캠)",
-      "가톨릭대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "가톨릭대학교",
-    "admittedSlugs": [
-      "yonsei",
-      "catholic-med",
-      "snu"
-    ],
-    "registeredSlug": "catholic-med",
-    "admittedMajors": {
-      "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "reasonTags": [
-      "메디컬·서울",
-      "수시(교과)"
-    ],
-    "quote": "학과 분위기",
-    "review": "학과 분위기",
-    "specs": {
-      "gpa": "내신 1.38등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-16T09:25:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-yonsei-vs-catholic-med-082",
-    "admittedUniversities": [
-      "연세대학교(서울캠)",
-      "가톨릭대학교",
-      "서울대학교"
-    ],
-    "registeredUniversity": "가톨릭대학교",
-    "admittedSlugs": [
-      "yonsei",
-      "catholic-med",
-      "snu"
-    ],
-    "registeredSlug": "catholic-med",
-    "admittedMajors": {
-      "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과",
-      "서울대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "reasonTags": [
-      "메디컬·서울",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 97.4%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-20T09:24:00.000Z"
   },
   {
     "id": "ca-w27kr-yonsei-vs-catholic-med-083",
@@ -679615,38 +678204,6 @@
     "createdAt": "2024-02-07T09:40:00.000Z"
   },
   {
-    "id": "ca-w27kr-yonsei-vs-catholic-med-099",
-    "admittedUniversities": [
-      "연세대학교(서울캠)",
-      "가톨릭대학교"
-    ],
-    "registeredUniversity": "가톨릭대학교",
-    "admittedSlugs": [
-      "yonsei",
-      "catholic-med"
-    ],
-    "registeredSlug": "catholic-med",
-    "admittedMajors": {
-      "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "reasonTags": [
-      "메디컬·서울",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 97.6%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-28T09:55:00.000Z"
-  },
-  {
     "id": "ca-w27kr-yonsei-vs-catholic-med-100",
     "admittedUniversities": [
       "연세대학교(서울캠)",
@@ -679910,70 +678467,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-02-24T09:13:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-yonsei-vs-catholic-med-108",
-    "admittedUniversities": [
-      "연세대학교(서울캠)",
-      "가톨릭대학교"
-    ],
-    "registeredUniversity": "가톨릭대학교",
-    "admittedSlugs": [
-      "yonsei",
-      "catholic-med"
-    ],
-    "registeredSlug": "catholic-med",
-    "admittedMajors": {
-      "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "reasonTags": [
-      "메디컬·서울",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 97.2%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-14T09:48:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-yonsei-vs-catholic-med-109",
-    "admittedUniversities": [
-      "연세대학교(서울캠)",
-      "가톨릭대학교"
-    ],
-    "registeredUniversity": "가톨릭대학교",
-    "admittedSlugs": [
-      "yonsei",
-      "catholic-med"
-    ],
-    "registeredSlug": "catholic-med",
-    "admittedMajors": {
-      "연세대학교(서울캠)": "약학과",
-      "가톨릭대학교": "약학과"
-    },
-    "registeredMajor": "약학과",
-    "reasonTags": [
-      "메디컬·서울",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 99.0%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-02T09:52:00.000Z"
   },
   {
     "id": "ca-w27kr-yonsei-vs-catholic-med-110",
@@ -999404,17 +997897,17 @@
     "id": "w30-kr-ca-00004",
     "admittedUniversities": [
       "가천대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
       "가천대학교": "한의예과",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [],
@@ -999812,17 +998305,17 @@
     "id": "w30-kr-ca-00017",
     "admittedUniversities": [
       "가천대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
       "가천대학교": "의예과",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -999942,17 +998435,17 @@
     "id": "w30-kr-ca-00021",
     "admittedUniversities": [
       "가천대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
       "가천대학교": "의예과",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -999971,17 +998464,17 @@
     "id": "w30-kr-ca-00022",
     "admittedUniversities": [
       "가천대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
       "가천대학교": "약학과",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "약학과",
     "reasonTags": [],
@@ -1000204,17 +998697,17 @@
     "id": "w30-kr-ca-00029",
     "admittedUniversities": [
       "가천대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
       "가천대학교": "한의예과",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [],
@@ -1000234,17 +998727,17 @@
     "id": "w30-kr-ca-00030",
     "admittedUniversities": [
       "가천대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
       "가천대학교": "의예과",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -1000390,17 +998883,17 @@
     "id": "w30-kr-ca-00035",
     "admittedUniversities": [
       "가천대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
       "가천대학교": "의예과",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -1000610,17 +999103,17 @@
     "id": "w30-kr-ca-00042",
     "admittedUniversities": [
       "가천대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
       "가천대학교": "의예과",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -1000669,17 +999162,17 @@
     "id": "w30-kr-ca-00044",
     "admittedUniversities": [
       "가천대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
       "가천대학교": "의예과",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -1000699,17 +999192,17 @@
     "id": "w30-kr-ca-00045",
     "admittedUniversities": [
       "가천대학교",
-      "단국대학교"
+      "단국대학교(천안캠)"
     ],
     "registeredUniversity": "가천대학교",
     "admittedSlugs": [
       "gachon",
-      "dankook"
+      "dankook-cheonan"
     ],
     "registeredSlug": "gachon",
     "admittedMajors": {
       "가천대학교": "한의예과",
-      "단국대학교": "의예과"
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "한의예과",
     "reasonTags": [],
@@ -1032084,20 +1030577,20 @@
     "id": "w30-kr-ca-01123",
     "admittedUniversities": [
       "이화여자대학교",
-      "단국대학교",
+      "단국대학교(천안캠)",
       "광운대학교"
     ],
     "registeredUniversity": "이화여자대학교",
     "admittedSlugs": [
       "ewha",
-      "dankook",
+      "dankook-cheonan",
       "kwangwoon"
     ],
     "registeredSlug": "ewha",
     "admittedMajors": {
       "이화여자대학교": "의예과",
-      "단국대학교": "의예과",
-      "광운대학교": "전자공학과"
+      "광운대학교": "전자공학과",
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -1033463,18 +1031956,18 @@
   {
     "id": "w30-kr-ca-01170",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "광운대학교"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "kwangwoon"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "의예과",
-      "광운대학교": "화학생물공학부"
+      "광운대학교": "화학생물공학부",
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -1040712,36 +1039205,6 @@
     "createdAt": "2026-01-08T18:51:00.000Z"
   },
   {
-    "id": "w30-kr-ca-01428",
-    "admittedUniversities": [
-      "계명대학교",
-      "경북대학교"
-    ],
-    "registeredUniversity": "계명대학교",
-    "admittedSlugs": [
-      "kmu",
-      "knu"
-    ],
-    "registeredSlug": "kmu",
-    "admittedMajors": {
-      "계명대학교": "의예과",
-      "경북대학교": "의예과"
-    },
-    "registeredMajor": "의예과",
-    "reasonTags": [],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.11",
-      "testScore": "수능 최저 충족 (3합 4)"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-04-07T16:39:00.000Z"
-  },
-  {
     "id": "w30-kr-ca-01429",
     "admittedUniversities": [
       "DGIST",
@@ -1040774,13 +1039237,11 @@
     "id": "w30-kr-ca-01431",
     "admittedUniversities": [
       "조선대학교",
-      "전남대학교",
       "예수대학교"
     ],
     "registeredUniversity": "조선대학교",
     "admittedSlugs": [
       "chosun",
-      "jnu",
       "jesus-u"
     ],
     "registeredSlug": "chosun",
@@ -1040802,7 +1039263,13 @@
     "verified": true,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-08-22T17:54:00.000Z"
+    "createdAt": "2026-08-22T17:54:00.000Z",
+    "appliedSlugs": [
+      "jnu"
+    ],
+    "appliedUniversities": [
+      "전남대학교"
+    ]
   },
   {
     "id": "w30-kr-ca-01432",
@@ -1041150,13 +1039617,11 @@
     "id": "w30-kr-ca-01442",
     "admittedUniversities": [
       "조선대학교",
-      "순천향대학교",
       "전남대학교"
     ],
     "registeredUniversity": "조선대학교",
     "admittedSlugs": [
       "chosun",
-      "sch",
       "jnu"
     ],
     "registeredSlug": "chosun",
@@ -1041177,7 +1039642,13 @@
     "verified": false,
     "year": 2026,
     "source": "public-archive",
-    "createdAt": "2026-10-03T19:24:00.000Z"
+    "createdAt": "2026-10-03T19:24:00.000Z",
+    "appliedSlugs": [
+      "sch"
+    ],
+    "appliedUniversities": [
+      "순천향대학교"
+    ]
   },
   {
     "id": "w30-kr-ca-01444",
@@ -1047458,14 +1045929,12 @@
     "id": "w30-kr-ca-01649",
     "admittedUniversities": [
       "대구가톨릭대학교",
-      "금오공과대학교",
-      "경북대학교"
+      "금오공과대학교"
     ],
     "registeredUniversity": "대구가톨릭대학교",
     "admittedSlugs": [
       "cu-kr",
-      "kumoh",
-      "knu"
+      "kumoh"
     ],
     "registeredSlug": "cu-kr",
     "admittedMajors": {
@@ -1047485,7 +1045954,13 @@
     "verified": true,
     "year": 2025,
     "source": "public-archive",
-    "createdAt": "2025-03-23T14:26:00.000Z"
+    "createdAt": "2025-03-23T14:26:00.000Z",
+    "appliedSlugs": [
+      "knu"
+    ],
+    "appliedUniversities": [
+      "경북대학교"
+    ]
   },
   {
     "id": "w30-kr-ca-01650",
@@ -1077003,18 +1075478,18 @@
   {
     "id": "w30-kr-ca-02574",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "용인대학교"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "yongin-u"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "의예과",
-      "용인대학교": "화학생물공학부"
+      "용인대학교": "화학생물공학부",
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -1087931,18 +1086406,18 @@
   {
     "id": "w30-kr-ca-02922",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "남서울대학교"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "nsu-kr"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "의예과",
-      "남서울대학교": "간호학과"
+      "남서울대학교": "간호학과",
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -1136937,21 +1135412,21 @@
   {
     "id": "w30-kr-ca-04497",
     "admittedUniversities": [
-      "단국대학교",
+      "단국대학교(천안캠)",
       "청운대학교",
       "세종대학교"
     ],
-    "registeredUniversity": "단국대학교",
+    "registeredUniversity": "단국대학교(천안캠)",
     "admittedSlugs": [
-      "dankook",
+      "dankook-cheonan",
       "chungwoon",
       "sejong"
     ],
-    "registeredSlug": "dankook",
+    "registeredSlug": "dankook-cheonan",
     "admittedMajors": {
-      "단국대학교": "의예과",
       "청운대학교": "간호학과",
-      "세종대학교": "신소재공학부"
+      "세종대학교": "신소재공학부",
+      "단국대학교(천안캠)": "의예과"
     },
     "registeredMajor": "의예과",
     "reasonTags": [],
@@ -1624941,5 +1623416,63 @@
     "source": "public-archive",
     "sourceHash": "a3db6ac12a0e5841",
     "createdAt": "2008-02-15T09:00:00.000Z"
+  },
+  {
+    "id": "kin-ca-372428718",
+    "admittedUniversities": [
+      "서울대학교",
+      "연세대학교(서울캠)"
+    ],
+    "registeredUniversity": "서울대학교",
+    "admittedSlugs": [
+      "snu",
+      "yonsei"
+    ],
+    "registeredSlug": "snu",
+    "admittedMajors": {
+      "서울대학교": "일반학부",
+      "연세대학교(서울캠)": "일반학부"
+    },
+    "registeredMajor": "일반학부",
+    "reasonTags": [
+      "국내·실측 아카이브"
+    ],
+    "quote": "대학교 예비번호",
+    "review": "대학교 예비번호",
+    "admissionType": "일반전형",
+    "verified": false,
+    "year": 2020,
+    "source": "public-archive",
+    "sourceHash": "63401274d8f75098",
+    "createdAt": "2020-11-04T09:00:00.000Z"
+  },
+  {
+    "id": "kin-ca-147485203",
+    "admittedUniversities": [
+      "POSTECH",
+      "서울대학교"
+    ],
+    "registeredUniversity": "POSTECH",
+    "admittedSlugs": [
+      "postech",
+      "snu"
+    ],
+    "registeredSlug": "postech",
+    "admittedMajors": {
+      "POSTECH": "일반학부",
+      "서울대학교": "의예과"
+    },
+    "registeredMajor": "일반학부",
+    "reasonTags": [
+      "국내·실측 아카이브"
+    ],
+    "quote": "서울대 카이스트 포항공대 지원 및 등록 관련 질문",
+    "review": "서울대 카이스트 포항공대 지원 및 등록 관련 질문",
+    "admissionType": "수시 (교과)",
+    "verified": false,
+    "year": 2012,
+    "source": "public-archive",
+    "sourceHash": "225b2cf4de871302",
+    "createdAt": "2012-03-11T09:00:00.000Z"
   }
 ]
