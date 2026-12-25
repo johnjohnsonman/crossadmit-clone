@@ -200,6 +200,7 @@ export default function WorldUniversityMap({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const activeMarkerRef = useRef<maplibregl.Marker | null>(null);
   const cityMarkersRef = useRef<maplibregl.Marker[]>([]);
+  const uniMarkersRef = useRef<maplibregl.Marker[]>([]);
   const [mapReady, setMapReady] = useState(false);
 
   const selectedCity = selectedCitySlug ? cityBySlug.get(selectedCitySlug) || null : null;
@@ -324,73 +325,35 @@ export default function WorldUniversityMap({
     [uniBySlug, cityBySlug, flyToLocation]
   );
 
-  // Setup interactive WebGL layers cleanly (60fps native circles, zero glyph CDN dependency)
+  // Setup clean, valid WebGL background dot layer (only shown when zoomed out < 8.4; zoomed in uses crisp Logo Markers!)
   const attachMapLayers = useCallback(
     (map: maplibregl.Map, lightTheme: boolean) => {
       if (!map.getSource("universities")) {
         map.addSource("universities", { type: "geojson", data: uniGeoJson });
       }
 
-      // Soft ambient glow on top-tier pins
-      if (!map.getLayer("uni-halo")) {
-        map.addLayer({
-          id: "uni-halo",
-          type: "circle",
-          source: "universities",
-          paint: {
-            "circle-radius": [
-              "interpolate",
-              ["linear"],
-              ["zoom"],
-              2, ["case", ["==", ["get", "tier"], 1], 7, 4],
-              8, ["case", ["==", ["get", "tier"], 1], 13, 9],
-              12, 16,
-            ],
-            "circle-color": [
-              "case",
-              ["==", ["get", "tier"], 1], "#FDE047",
-              lightTheme ? "#0F172A" : "#38BDF8",
-            ],
-            "circle-opacity": [
-              "interpolate",
-              ["linear"],
-              ["zoom"],
-              2, 0.14,
-              7, 0.18,
-              12, 0.14,
-            ],
-          },
-        });
-      }
-
-      // Crisp university dots
       if (!map.getLayer("uni-dots")) {
         map.addLayer({
           id: "uni-dots",
           type: "circle",
           source: "universities",
+          maxzoom: 8.5,
           paint: {
             "circle-radius": [
               "interpolate",
               ["linear"],
               ["zoom"],
-              2, ["case", ["==", ["get", "tier"], 1], 4.4, ["==", ["get", "tier"], 2], 3.2, 2.5],
-              7, ["case", ["==", ["get", "tier"], 1], 6.8, ["==", ["get", "tier"], 2], 5.4, 4.4],
-              12, ["case", ["==", ["get", "tier"], 1], 8.8, 7.2],
+              1.5, 2.5,
+              5, 4,
+              8.4, 5.5,
             ],
             "circle-color": [
               "case",
               ["==", ["get", "tier"], 1], "#FDE047",
-              ["==", ["get", "tier"], 2], lightTheme ? "#1E293B" : "#E2E8F0",
-              lightTheme ? "#64748B" : "#94A3B8",
+              lightTheme ? "#334155" : "#94A3B8",
             ],
-            "circle-stroke-width": [
-              "interpolate",
-              ["linear"],
-              ["zoom"],
-              2, 1,
-              9, 1.8,
-            ],
+            "circle-opacity": 0.78,
+            "circle-stroke-width": 1,
             "circle-stroke-color": lightTheme ? "#FFFFFF" : "#0B1120",
           },
         });
@@ -412,7 +375,7 @@ export default function WorldUniversityMap({
         : isKo
           ? [127.6, 36.2]
           : [18, 28];
-    const startZoom = initUni ? 11.4 : initCity ? 10.4 : isKo ? 6.2 : 1.75;
+    const startZoom = initUni ? 11.8 : initCity ? 10.8 : isKo ? 6.2 : 1.75;
 
     const initialLight = document.body.classList.contains("ca-light");
     const map = new maplibregl.Map({
@@ -445,9 +408,12 @@ export default function WorldUniversityMap({
       setMapReady(true);
     });
 
+    map.on("movestart", () => {
+      setHoverCard(null);
+    });
     map.on("moveend", updateBounds);
 
-    // Hover tooltip on university pin (EXACTLY 3 stats: CrossAdmit Rate, Rank, DB count!)
+    // Zoomed-out background dot hover & click
     map.on("mousemove", "uni-dots", (e) => {
       const feat = e.features?.[0];
       const slug = feat?.properties?.slug as string | undefined;
@@ -463,7 +429,6 @@ export default function WorldUniversityMap({
       setHoverCard(null);
     });
 
-    // Click university pin -> open sleek left real-estate detail drawer
     map.on("click", "uni-dots", (e) => {
       const slug = e.features?.[0]?.properties?.slug as string | undefined;
       if (slug) handleSelectUni(slug, true);
@@ -472,6 +437,8 @@ export default function WorldUniversityMap({
     return () => {
       for (const m of cityMarkersRef.current) m.remove();
       cityMarkersRef.current = [];
+      for (const m of uniMarkersRef.current) m.remove();
+      uniMarkersRef.current = [];
       activeMarkerRef.current?.remove();
       activeMarkerRef.current = null;
       map.remove();
@@ -481,79 +448,197 @@ export default function WorldUniversityMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Render crisp multilingual city cluster pills when zoomed out (zoom < 8.6), zero glyph CDN needed!
+  // Render collision-free City Bubbles when zoomed out (zoom < 8.4)
+  // AND crisp real University Logo Pins when zoomed in (zoom >= 8.4)!
+  // IMPORTANT: NEVER mutate style.transform on the root Marker wrapper element (MapLibre uses it for positioning!).
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady || !viewportBounds) return;
+
     for (const m of cityMarkersRef.current) m.remove();
     cityMarkersRef.current = [];
+    for (const m of uniMarkersRef.current) m.remove();
+    uniMarkersRef.current = [];
 
-    if (viewportBounds.zoom >= 8.6) return;
-
-    // Re-apply style cleanly when user switches Light/Dark theme OR Map/Satellite mode
-    const minUnis = viewportBounds.zoom < 3.4 ? 6 : viewportBounds.zoom < 5.5 ? 4 : 3;
-    const candidates = cities.filter(
-      (c) =>
-        (c.universityCount >= minUnis || c.totalDbCount >= 1800) &&
-        c.lng >= viewportBounds.west - 1 &&
-        c.lng <= viewportBounds.east + 1 &&
-        c.lat >= viewportBounds.south - 1 &&
-        c.lat <= viewportBounds.north + 1
-    );
-
-    // Pixel-distance collision filter (sorted by totalDbCount desc) so 수도권/영남 bubbles NEVER overlap!
-    const placed: Array<{ x: number; y: number }> = [];
-    const visibleCities: MapCityHub[] = [];
-    const minDx = 68;
-    const minDy = 30;
-    for (const c of candidates) {
-      if (visibleCities.length >= 22) break;
-      const pt = map.project([c.lng, c.lat]);
-      const collides = placed.some(
-        (p) => Math.abs(p.x - pt.x) < minDx && Math.abs(p.y - pt.y) < minDy
+    if (viewportBounds.zoom < 8.4) {
+      const minUnis = viewportBounds.zoom < 3.4 ? 6 : viewportBounds.zoom < 5.5 ? 4 : 3;
+      const candidates = cities.filter(
+        (c) =>
+          (c.universityCount >= minUnis || c.totalDbCount >= 1800) &&
+          c.lng >= viewportBounds.west - 1 &&
+          c.lng <= viewportBounds.east + 1 &&
+          c.lat >= viewportBounds.south - 1 &&
+          c.lat <= viewportBounds.north + 1
       );
-      if (collides && c.slug !== selectedCitySlug) continue;
-      placed.push({ x: pt.x, y: pt.y });
-      visibleCities.push(c);
+
+      const placed: Array<{ x: number; y: number }> = [];
+      const visibleCities: MapCityHub[] = [];
+      const minDx = 70;
+      const minDy = 30;
+      for (const c of candidates) {
+        if (visibleCities.length >= 22) break;
+        const pt = map.project([c.lng, c.lat]);
+        const collides = placed.some(
+          (p) => Math.abs(p.x - pt.x) < minDx && Math.abs(p.y - pt.y) < minDy
+        );
+        if (collides && c.slug !== selectedCitySlug) continue;
+        placed.push({ x: pt.x, y: pt.y });
+        visibleCities.push(c);
+      }
+
+      for (const c of visibleCities) {
+        // Outer wrapper is owned exclusively by MapLibre (never touch wrapper.style.transform!)
+        const wrapper = document.createElement("div");
+        wrapper.style.cssText = "cursor:pointer;";
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        const isSelected = selectedCitySlug === c.slug;
+        pill.style.cssText = `display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:9999px;font-size:11px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;backdrop-filter:blur(8px);transition:transform 0.14s ease, box-shadow 0.14s ease;box-shadow:0 4px 14px rgba(0,0,0,0.35);${
+          isSelected
+            ? "background:#FDE047;color:#0B111C;border:1.5px solid #0B111C;"
+            : isLight
+              ? "background:rgba(15,23,42,0.88);color:#F8FAFC;border:1px solid rgba(253,224,71,0.55);"
+              : "background:rgba(14,21,35,0.92);color:#F1F5F9;border:1px solid rgba(253,224,71,0.45);"
+        }`;
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = pick4(c.name, lang, c.slug);
+        const cntSpan = document.createElement("span");
+        cntSpan.textContent = String(c.universityCount);
+        cntSpan.style.cssText = isSelected
+          ? "font-family:monospace;font-size:10px;opacity:0.8;"
+          : "font-family:monospace;font-size:10px;color:#FDE047;";
+        pill.appendChild(nameSpan);
+        pill.appendChild(cntSpan);
+        pill.onmouseenter = () => {
+          wrapper.style.zIndex = "25";
+          pill.style.transform = "scale(1.08)";
+        };
+        pill.onmouseleave = () => {
+          wrapper.style.zIndex = "";
+          pill.style.transform = "scale(1)";
+        };
+        pill.onclick = (ev) => {
+          ev.stopPropagation();
+          handleSelectCity(c.slug, true);
+        };
+
+        wrapper.appendChild(pill);
+        const marker = new maplibregl.Marker({ element: wrapper, anchor: "center" })
+          .setLngLat([c.lng, c.lat])
+          .addTo(map);
+        cityMarkersRef.current.push(marker);
+      }
+      return;
     }
 
-    for (const c of visibleCities) {
-      const pill = document.createElement("button");
-      pill.type = "button";
-      const isSelected = selectedCitySlug === c.slug;
-      pill.style.cssText = `display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:9999px;font-size:11px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;backdrop-filter:blur(8px);transition:transform 0.12s ease;box-shadow:0 4px 16px rgba(0,0,0,0.32);${
-        isSelected
-          ? "background:#FDE047;color:#0B111C;border:1.5px solid #0B111C;"
-          : isLight
-            ? "background:rgba(15,23,42,0.88);color:#F8FAFC;border:1px solid rgba(253,224,71,0.55);"
-            : "background:rgba(14,21,35,0.9);color:#F1F5F9;border:1px solid rgba(253,224,71,0.45);"
-      }`;
-      const nameSpan = document.createElement("span");
-      nameSpan.textContent = pick4(c.name, lang, c.slug);
-      const cntSpan = document.createElement("span");
-      cntSpan.textContent = String(c.universityCount);
-      cntSpan.style.cssText = isSelected
-        ? "font-family:monospace;font-size:10px;opacity:0.8;"
-        : "font-family:monospace;font-size:10px;color:#FDE047;";
-      pill.appendChild(nameSpan);
-      pill.appendChild(cntSpan);
-      pill.onmouseenter = () => {
-        pill.style.transform = "scale(1.07)";
+    // ZOOMED IN (zoom >= 8.4): Render crisp official University Logo Pins inside current viewport!
+    const padLng = (viewportBounds.east - viewportBounds.west) * 0.08;
+    const padLat = (viewportBounds.north - viewportBounds.south) * 0.08;
+    const visibleUnis = universities
+      .filter(
+        (u) =>
+          u.lng >= viewportBounds.west - padLng &&
+          u.lng <= viewportBounds.east + padLng &&
+          u.lat >= viewportBounds.south - padLat &&
+          u.lat <= viewportBounds.north + padLat
+      )
+      .sort((a, b) => a.globalRank - b.globalRank || b.dbCount - a.dbCount)
+      .slice(0, 75);
+
+    const showShortLabel = viewportBounds.zoom >= 11.4;
+    const placedLogos: Array<{ x: number; y: number }> = [];
+    const minLogoGap = viewportBounds.zoom >= 12.2 ? 18 : viewportBounds.zoom >= 10.6 ? 26 : 32;
+
+    for (const u of visibleUnis) {
+      if (u.slug === selectedUniSlug) continue; // rendered by activeMarkerRef on top
+      const pt = map.project([u.lng, u.lat]);
+      const tooClose = placedLogos.some(
+        (p) => Math.hypot(p.x - pt.x, p.y - pt.y) < minLogoGap
+      );
+      if (tooClose) continue;
+      placedLogos.push({ x: pt.x, y: pt.y });
+
+      const isTopTier = u.globalRank <= 30 || u.countryRank <= 5;
+      const wrapper = document.createElement("div");
+      wrapper.style.cssText = "cursor:pointer;";
+
+      const inner = document.createElement("button");
+      inner.type = "button";
+      inner.style.cssText = showShortLabel
+        ? `display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 3px;border-radius:9999px;cursor:pointer;transition:transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,0.42);${
+            isLight
+              ? `background:rgba(255,255,255,0.96);color:#0F172A;border:1.5px solid ${isTopTier ? "#CA8A04" : "rgba(15,23,42,0.22)"};`
+              : `background:rgba(13,20,34,0.94);color:#F8FAFC;border:1.5px solid ${isTopTier ? "#FDE047" : "rgba(148,163,184,0.45)"};`
+          }`
+        : `width:32px;height:32px;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;padding:3px;cursor:pointer;transition:transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;background:#FFFFFF;box-shadow:0 4px 14px rgba(0,0,0,0.42);border:2px solid ${
+            isTopTier ? "#FDE047" : isLight ? "#334155" : "#94A3B8"
+          };`;
+
+      if (showShortLabel) {
+        const logoBox = document.createElement("span");
+        logoBox.style.cssText =
+          "width:22px;height:22px;border-radius:9999px;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;padding:2px;flex-shrink:0;";
+        if (u.logoUrl) {
+          const img = document.createElement("img");
+          img.src = u.logoUrl;
+          img.alt = u.shortName;
+          img.loading = "lazy";
+          img.style.cssText = "width:100%;height:100%;object-fit:contain;pointer-events:none;";
+          logoBox.appendChild(img);
+        } else {
+          const dot = document.createElement("span");
+          dot.textContent = u.shortName.slice(0, 2);
+          dot.style.cssText = "font-size:9px;font-weight:900;color:#0F172A;";
+          logoBox.appendChild(dot);
+        }
+        const lbl = document.createElement("span");
+        lbl.textContent =
+          u.region === "KR" && lang === "ko"
+            ? u.name.ko.replace(/\([^)]*캠\)$/, "").replace(/대학교$/, "대")
+            : u.shortName;
+        lbl.style.cssText = "font-size:11px;font-weight:800;line-height:1;";
+        inner.appendChild(logoBox);
+        inner.appendChild(lbl);
+      } else if (u.logoUrl) {
+        const img = document.createElement("img");
+        img.src = u.logoUrl;
+        img.alt = u.shortName;
+        img.loading = "lazy";
+        img.style.cssText = "width:100%;height:100%;object-fit:contain;border-radius:9999px;pointer-events:none;";
+        inner.appendChild(img);
+      } else {
+        const abbr = document.createElement("span");
+        abbr.textContent = u.shortName.slice(0, 2);
+        abbr.style.cssText = "font-size:10px;font-weight:900;color:#0F172A;pointer-events:none;";
+        inner.appendChild(abbr);
+      }
+
+      inner.onmouseenter = () => {
+        wrapper.style.zIndex = "30";
+        inner.style.transform = "scale(1.14)";
+        inner.style.borderColor = "#FDE047";
+        const screenPt = map.project([u.lng, u.lat]);
+        setHoverCard({ uni: u, x: screenPt.x, y: screenPt.y });
       };
-      pill.onmouseleave = () => {
-        pill.style.transform = "scale(1)";
+      inner.onmouseleave = () => {
+        wrapper.style.zIndex = "";
+        inner.style.transform = "scale(1)";
+        inner.style.borderColor = isTopTier ? (isLight && showShortLabel ? "#CA8A04" : "#FDE047") : isLight ? "#334155" : "#94A3B8";
+        setHoverCard(null);
       };
-      pill.onclick = (ev) => {
+      inner.onclick = (ev) => {
         ev.stopPropagation();
-        handleSelectCity(c.slug, true);
+        handleSelectUni(u.slug, true);
       };
 
-      const marker = new maplibregl.Marker({ element: pill, anchor: "center" })
-        .setLngLat([c.lng, c.lat])
+      wrapper.appendChild(inner);
+      const marker = new maplibregl.Marker({ element: wrapper, anchor: "center" })
+        .setLngLat([u.lng, u.lat])
         .addTo(map);
-      cityMarkersRef.current.push(marker);
+      uniMarkersRef.current.push(marker);
     }
-  }, [mapReady, viewportBounds, cities, lang, isLight, selectedCitySlug, handleSelectCity]);
+  }, [mapReady, viewportBounds, cities, universities, lang, isLight, selectedCitySlug, selectedUniSlug, handleSelectCity, handleSelectUni]);
 
   // Re-apply style cleanly when user switches Light/Dark theme OR Map/Satellite mode
   const prevStyleKeyRef = useRef<string>("");
@@ -585,19 +670,22 @@ export default function WorldUniversityMap({
     const u = uniBySlug.get(targetSlug);
     if (!u) return;
 
+    const wrapper = document.createElement("div");
+    wrapper.style.cssText = "z-index:40;cursor:pointer;";
+
     const el = document.createElement("div");
     el.className = "ca-map-active-pin";
     el.style.cssText =
-      "display:flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border-radius:9999px;background:#111827;color:#F8FAFC;border:2px solid #FDE047;box-shadow:0 10px 28px rgba(0,0,0,0.45);font-size:12px;font-weight:800;white-space:nowrap;pointer-events:none;transform:translateY(-8px);";
+      "display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:9999px;background:#111827;color:#F8FAFC;border:2px solid #FDE047;box-shadow:0 10px 28px rgba(0,0,0,0.5);font-size:12px;font-weight:800;white-space:nowrap;transform:translateY(-6px);";
 
     if (u.logoUrl) {
       const imgWrap = document.createElement("span");
       imgWrap.style.cssText =
-        "width:20px;height:20px;border-radius:9999px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:2px;flex-shrink:0;";
+        "width:22px;height:22px;border-radius:9999px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:2px;flex-shrink:0;";
       const img = document.createElement("img");
       img.src = u.logoUrl;
       img.alt = u.shortName;
-      img.style.cssText = "width:100%;height:100%;object-fit:contain;";
+      img.style.cssText = "width:100%;height:100%;object-fit:contain;pointer-events:none;";
       imgWrap.appendChild(img);
       el.appendChild(imgWrap);
     }
@@ -605,7 +693,16 @@ export default function WorldUniversityMap({
     label.textContent = `${formatUniversityName(u.name, lang, u.region)} · ${u.crossAdmitRate}%`;
     el.appendChild(label);
 
-    activeMarkerRef.current = new maplibregl.Marker({ element: el, anchor: "bottom" })
+    el.onmouseenter = () => {
+      const screenPt = map.project([u.lng, u.lat]);
+      setHoverCard({ uni: u, x: screenPt.x, y: screenPt.y });
+    };
+    el.onmouseleave = () => {
+      setHoverCard(null);
+    };
+
+    wrapper.appendChild(el);
+    activeMarkerRef.current = new maplibregl.Marker({ element: wrapper, anchor: "bottom" })
       .setLngLat([u.lng, u.lat])
       .addTo(map);
   }, [selectedUniSlug, hoveredListSlug, uniBySlug, mapReady, lang]);
@@ -1013,22 +1110,30 @@ export default function WorldUniversityMap({
                   </div>
                 </div>
 
-                {/* 3 Core CrossAdmit Metric Cards */}
+                {/* 3 Core CrossAdmit Metric Cards (each clickable to its full page!) */}
                 <div className="grid grid-cols-3 gap-2">
-                  <div className={`rounded-xl border p-3 ${subtleCard}`}>
-                    <div className={`text-[10px] font-semibold uppercase tracking-wider ${mutedText}`}>
-                      Rate
+                  <Link
+                    href={`/vs?a=${encodeURIComponent(selectedUni.slug)}`}
+                    className={`rounded-xl border p-3 transition group hover:border-[#FDE047]/70 ${subtleCard}`}
+                  >
+                    <div className={`text-[10px] font-semibold uppercase tracking-wider flex items-center justify-between ${mutedText}`}>
+                      <span>Rate</span>
+                      <ArrowUpRight className="w-3 h-3 opacity-60 group-hover:text-[#FDE047] group-hover:opacity-100" />
                     </div>
                     <div className="text-lg font-black font-mono mt-0.5 text-emerald-400">
                       {selectedUni.crossAdmitRate.toFixed(1)}%
                     </div>
                     <div className={`text-[10px] mt-0.5 ${mutedText}`}>
-                      {isKo ? "크로스어드밋 스코어" : "CrossAdmit Score"}
+                      {isKo ? "VS 비교 보기" : "Open VS"}
                     </div>
-                  </div>
-                  <div className={`rounded-xl border p-3 ${subtleCard}`}>
-                    <div className={`text-[10px] font-semibold uppercase tracking-wider ${mutedText}`}>
-                      {isKo ? "순위" : "Rank"}
+                  </Link>
+                  <Link
+                    href="/rankings"
+                    className={`rounded-xl border p-3 transition group hover:border-[#FDE047]/70 ${subtleCard}`}
+                  >
+                    <div className={`text-[10px] font-semibold uppercase tracking-wider flex items-center justify-between ${mutedText}`}>
+                      <span>{isKo ? "순위" : "Rank"}</span>
+                      <ArrowUpRight className="w-3 h-3 opacity-60 group-hover:text-[#FDE047] group-hover:opacity-100" />
                     </div>
                     <div className="text-lg font-black font-mono mt-0.5 text-[#FDE047]">
                       #{selectedUni.countryRank}
@@ -1036,32 +1141,38 @@ export default function WorldUniversityMap({
                     <div className={`text-[10px] mt-0.5 font-mono ${mutedText}`}>
                       {isKo ? `글로벌 #${selectedUni.globalRank}` : `Global #${selectedUni.globalRank}`}
                     </div>
-                  </div>
-                  <div className={`rounded-xl border p-3 ${subtleCard}`}>
-                    <div className={`text-[10px] font-semibold uppercase tracking-wider ${mutedText}`}>
-                      {labels.dbCount}
+                  </Link>
+                  <Link
+                    href={`/raw?schools=${encodeURIComponent(selectedUni.slug)}`}
+                    className={`rounded-xl border p-3 transition group hover:border-[#FDE047]/70 ${subtleCard}`}
+                  >
+                    <div className={`text-[10px] font-semibold uppercase tracking-wider flex items-center justify-between ${mutedText}`}>
+                      <span>{labels.dbCount}</span>
+                      <ArrowUpRight className="w-3 h-3 opacity-60 group-hover:text-[#FDE047] group-hover:opacity-100" />
                     </div>
                     <div className="text-lg font-black font-mono mt-0.5">
                       {selectedUni.dbCount.toLocaleString()}
                     </div>
                     <div className={`text-[10px] mt-0.5 ${mutedText}`}>
-                      {isKo ? `등록 ${selectedUni.enrolledCount.toLocaleString()}건` : `${selectedUni.enrolledCount.toLocaleString()} enrolled`}
+                      {isKo ? "전체 DB 열기" : "View all DB"}
                     </div>
-                  </div>
+                  </Link>
                 </div>
 
                 {/* Section 1: Most Frequent Cross-Admit Rivals */}
                 <section>
-                  <div className="flex items-center justify-between mb-2.5">
+                  <div className="flex items-center justify-between mb-2.5 gap-2">
                     <h2 className="text-xs font-black tracking-tight flex items-center gap-1.5">
                       <Swords className="w-3.5 h-3.5 text-[#FDE047]" />
                       <span>{labels.topRivalsTitle}</span>
                     </h2>
-                    {selectedUni.crossAdmitTotal > 0 && (
-                      <span className={`text-[11px] font-mono ${mutedText}`}>
-                        {selectedUni.crossAdmitTotal.toLocaleString()} {isKo ? "매치" : "H2H"}
-                      </span>
-                    )}
+                    <Link
+                      href={`/vs?a=${encodeURIComponent(selectedUni.slug)}`}
+                      className="text-[11px] font-bold text-[#FDE047] hover:underline inline-flex items-center gap-0.5 shrink-0"
+                    >
+                      <span>{isKo ? "전체 VS 보기" : "All VS"}</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </Link>
                   </div>
 
                   {detailLoading ? (
@@ -1087,8 +1198,8 @@ export default function WorldUniversityMap({
                             <button
                               type="button"
                               onClick={() => handleSelectUni(rv.slug, true)}
-                              title={isKo ? "지도에서 이동" : "Jump on map"}
-                              className="w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center p-0.5 shrink-0 cursor-pointer"
+                              title={isKo ? "지도에서 이 대학으로 이동" : "Jump on map"}
+                              className="w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center p-0.5 shrink-0 cursor-pointer hover:border-[#FDE047]"
                             >
                               {rv.logoUrl ? (
                                 <img src={rv.logoUrl} alt={rv.shortName} className="w-full h-full object-contain" />
@@ -1096,15 +1207,14 @@ export default function WorldUniversityMap({
                                 <Building2 className="w-3.5 h-3.5 text-slate-600" />
                               )}
                             </button>
-                            <div className="min-w-0 flex-1">
+                            <Link
+                              href={`/vs/${rv.pairSlug}`}
+                              className="min-w-0 flex-1 group block"
+                            >
                               <div className="flex items-center justify-between gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() => handleSelectUni(rv.slug, true)}
-                                  className="text-xs font-bold truncate hover:underline cursor-pointer text-left"
-                                >
+                                <span className="text-xs font-bold truncate group-hover:text-[#FDE047] transition">
                                   vs {formatUniversityName(rv.name, lang)}
-                                </button>
+                                </span>
                                 <span className={`text-[11px] font-mono shrink-0 ${mutedText}`}>
                                   {rv.total}
                                   {isKo ? "건" : ""}
@@ -1131,15 +1241,9 @@ export default function WorldUniversityMap({
                                 >
                                   {rv.winRate}%
                                 </span>
-                                <Link
-                                  href={`/vs/${rv.pairSlug}`}
-                                  title="VS"
-                                  className={`p-0.5 rounded ${mutedText} hover:text-[#FDE047]`}
-                                >
-                                  <ArrowUpRight className="w-3.5 h-3.5" />
-                                </Link>
+                                <ArrowUpRight className={`w-3.5 h-3.5 shrink-0 ${mutedText} group-hover:text-[#FDE047]`} />
                               </div>
-                            </div>
+                            </Link>
                           </div>
                         );
                       })}
@@ -1153,33 +1257,52 @@ export default function WorldUniversityMap({
                   )}
                 </section>
 
-                {/* Section 2: DB Top Majors & Admission Tracks */}
+                {/* Section 2: DB Top Majors & Admission Tracks (each item clickable to filtered /raw DB!) */}
                 {activeDetail &&
                   (activeDetail.topMajors.length > 0 || activeDetail.topAdmissionTypes.length > 0) && (
                     <section className="space-y-3">
-                      <h2 className="text-xs font-black tracking-tight">{labels.majorsTitle}</h2>
+                      <div className="flex items-center justify-between gap-2">
+                        <h2 className="text-xs font-black tracking-tight">{labels.majorsTitle}</h2>
+                        <Link
+                          href={`/raw?schools=${encodeURIComponent(selectedUni.slug)}`}
+                          className="text-[11px] font-bold text-[#FDE047] hover:underline inline-flex items-center gap-0.5 shrink-0"
+                        >
+                          <span>{isKo ? "전체 보기" : "View all"}</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </Link>
+                      </div>
                       {activeDetail.topAdmissionTypes.length > 0 && (
                         <div className="flex flex-wrap gap-1.5">
                           {activeDetail.topAdmissionTypes.map((at) => (
-                            <span
+                            <Link
                               key={at.label}
-                              className={`rounded-lg border px-2 py-1 text-[11px] font-semibold ${subtleCard}`}
+                              href={`/raw?schools=${encodeURIComponent(selectedUni.slug)}&q=${encodeURIComponent(at.label)}`}
+                              className={`rounded-lg border px-2 py-1 text-[11px] font-semibold transition hover:border-[#FDE047]/70 ${subtleCard}`}
                             >
                               {at.label}{" "}
                               <span className="font-mono text-[#FDE047] ml-0.5">{at.pct}%</span>
-                            </span>
+                            </Link>
                           ))}
                         </div>
                       )}
                       {activeDetail.topMajors.length > 0 && (
-                        <div className={`rounded-xl border p-3 space-y-2 ${subtleCard}`}>
+                        <div className={`rounded-xl border p-2 space-y-1 ${subtleCard}`}>
                           {activeDetail.topMajors.slice(0, 5).map((m) => (
-                            <div key={m.major} className="space-y-1">
+                            <Link
+                              key={m.major}
+                              href={`/raw?schools=${encodeURIComponent(selectedUni.slug)}&q=${encodeURIComponent(m.major)}`}
+                              className={`block rounded-lg px-2 py-1.5 space-y-1 transition group ${rowHover}`}
+                            >
                               <div className="flex items-center justify-between text-[11px]">
-                                <span className="font-semibold truncate pr-2">{m.major}</span>
-                                <span className={`font-mono shrink-0 ${mutedText}`}>
-                                  {m.count}
-                                  {isKo ? "건" : ""} ({m.pct}%)
+                                <span className="font-semibold truncate pr-2 group-hover:text-[#FDE047] transition">
+                                  {m.major}
+                                </span>
+                                <span className={`font-mono shrink-0 inline-flex items-center gap-1 ${mutedText}`}>
+                                  <span>
+                                    {m.count}
+                                    {isKo ? "건" : ""} ({m.pct}%)
+                                  </span>
+                                  <ArrowUpRight className="w-3 h-3 opacity-50 group-hover:opacity-100 group-hover:text-[#FDE047]" />
                                 </span>
                               </div>
                               <div
@@ -1192,7 +1315,7 @@ export default function WorldUniversityMap({
                                   style={{ width: `${Math.max(6, m.pct)}%` }}
                                 />
                               </div>
-                            </div>
+                            </Link>
                           ))}
                         </div>
                       )}
@@ -1202,10 +1325,23 @@ export default function WorldUniversityMap({
                 {/* Section 3: Recent Real Admissions DB Preview */}
                 {activeDetail && activeDetail.recentRecords.length > 0 && (
                   <section className="space-y-2">
-                    <h2 className="text-xs font-black tracking-tight flex items-center gap-1.5">
-                      <Database className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>{labels.recentTitle}</span>
-                    </h2>
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="text-xs font-black tracking-tight flex items-center gap-1.5">
+                        <Database className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>{labels.recentTitle}</span>
+                      </h2>
+                      <Link
+                        href={`/raw?schools=${encodeURIComponent(selectedUni.slug)}`}
+                        className="text-[11px] font-bold text-[#FDE047] hover:underline inline-flex items-center gap-0.5 shrink-0"
+                      >
+                        <span>
+                          {isKo
+                            ? `전체 ${selectedUni.dbCount.toLocaleString()}건`
+                            : `All ${selectedUni.dbCount.toLocaleString()}`}
+                        </span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </Link>
+                    </div>
                     <div className="space-y-2">
                       {activeDetail.recentRecords.slice(0, 4).map((rec) => (
                         <Link
@@ -1537,14 +1673,14 @@ export default function WorldUniversityMap({
           {/* SLEEK 3-METRIC HOVER TOOLTIP ON UNIVERSITY PIN */}
           {hoverCard && (
             <div
-              className="pointer-events-none absolute z-30 w-56 rounded-xl border border-slate-700/90 bg-[#0D1422]/95 text-slate-100 shadow-2xl backdrop-blur-md px-3.5 py-3"
+              className="pointer-events-none absolute z-50 w-56 rounded-xl border border-slate-700/90 bg-[#0D1422]/95 text-slate-100 shadow-2xl backdrop-blur-md px-3.5 py-3"
               style={{
                 left: Math.min(
-                  Math.max(12, hoverCard.x + 14),
-                  Math.max(12, (mapContainerRef.current?.clientWidth || 720) - 240)
+                  Math.max(12, hoverCard.x - 112),
+                  Math.max(12, (mapContainerRef.current?.clientWidth || 720) - 236)
                 ),
-                top: Math.max(120, hoverCard.y - 12),
-                transform: "translateY(-100%)",
+                top: hoverCard.y < 165 ? hoverCard.y + 24 : hoverCard.y - 24,
+                transform: hoverCard.y < 165 ? "translateY(0)" : "translateY(-100%)",
               }}
             >
               <div className="flex items-center gap-2 pb-2 border-b border-slate-800">
