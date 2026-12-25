@@ -333,11 +333,22 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
   const coAdmittedSchools = offerSchools.filter((s) => !s.isEnrolled);
   const isRejectedStatus = record.status === "불합격";
   const isWaitlistStatus = record.status === "대기";
-  const isPositiveStatus = !isRejectedStatus && !isWaitlistStatus;
+  const isAppliedStatus = record.status === "지원";
+  const isPositiveStatus = !isRejectedStatus && !isWaitlistStatus && !isAppliedStatus;
   const totalOfferCount = isPositiveStatus ? offerSchools.length : 0;
 
   const waitlistedResolved = Array.from(
     new Set([...(record.waitlistedSchools || []), ...(linkedCross?.waitlistedUniversities || [])])
+  ).map((name) => {
+    const u = findUni(name);
+    return {
+      nameKo: u ? (u.region === "KR" ? u.name.ko : u.name.en) : name,
+      nameEn: u?.name.en || name,
+      slug: u?.slug,
+    };
+  });
+  const appliedResolved = Array.from(
+    new Set([...(record.appliedSchools || []), ...(linkedCross?.appliedUniversities || [])])
   ).map((name) => {
     const u = findUni(name);
     return {
@@ -444,6 +455,7 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
         likes={likes}
         offerSchools={offerSchools}
         waitlistedResolved={waitlistedResolved}
+        appliedResolved={appliedResolved}
         rejectedResolved={rejectedResolved}
         formattedTestScore={formattedTestScore}
         gpa={gpa}

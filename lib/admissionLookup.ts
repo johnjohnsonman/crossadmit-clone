@@ -108,6 +108,7 @@ export function convertCrossAdmitToAdmission(
     specialSkills: specialSkills.length > 0 ? specialSkills : undefined,
     alsoAdmitted: otherNames,
     waitlistedSchools: sub.waitlistedUniversities,
+    appliedSchools: sub.appliedUniversities,
     rejectedSchools: sub.rejectedUniversities,
     review: sub.review || sub.quote || "",
     source: sub.verified ? "verified" : sub.source === "direct" ? "user" : "web",

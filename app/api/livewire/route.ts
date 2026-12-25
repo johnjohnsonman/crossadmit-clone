@@ -61,6 +61,7 @@ export interface LiveWireSchoolFacet {
   enrolledCount: number;
   alsoAdmittedCount: number;
   waitlistedCount: number;
+  appliedCount?: number;
   rejectedCount: number;
   yieldRate: number;
   coverPhotoUrl?: string;
@@ -84,13 +85,14 @@ export interface LiveWireRecord {
   majorCategory?: string;
   alsoAdmitted: LiveWireSchoolBadge[];
   waitlistedSchools: LiveWireSchoolBadge[];
+  appliedSchools?: LiveWireSchoolBadge[];
   rejectedSchools: LiveWireSchoolBadge[];
   regions: WorldRegion[];
   offerCount: number;
   year: number;
   programTrack: ProgramTrack;
   admissionType: string;
-  status: "등록" | "합격" | "대기" | "불합격";
+  status: "등록" | "합격" | "대기" | "지원" | "불합격";
   gpa?: string;
   testScore?: string;
   testCategory?: TestCategory;
@@ -418,7 +420,7 @@ export async function GET(request: Request) {
       const majorFilterLower = majorFilter !== "ALL" ? majorFilter.toLowerCase() : "";
 
       const isAdmittedCompactRole = (
-        role: "ENROLLED" | "ADMITTED" | "WAITLISTED" | "REJECTED" | null
+        role: "ENROLLED" | "ADMITTED" | "WAITLISTED" | "APPLIED" | "REJECTED" | null
       ) => role === "ENROLLED" || role === "ADMITTED";
 
       const baseFiltered = candidatePool.filter((r) => {
@@ -472,6 +474,8 @@ export async function GET(request: Request) {
         if (outcomeFilter === "ENROLLED" && r.st !== "등록") return false;
         if (outcomeFilter === "ADMITTED" && r.st !== "등록" && r.st !== "합격") return false;
         if (outcomeFilter === "HAS_WAITLIST" && r.st !== "대기" && (!r.wl || r.wl.length === 0)) return false;
+        if (outcomeFilter === "HAS_APPLIED" && r.st !== "지원" && (!r.apl || r.apl.length === 0)) return false;
+        if (outcomeFilter === "APPLIED_ONLY" && r.st !== "지원") return false;
         if (outcomeFilter === "HAS_REJECTED" && r.st !== "불합격" && (!r.rj || r.rj.length === 0)) return false;
         if (outcomeFilter === "REJECTED_ONLY" && r.st !== "불합격") return false;
 
@@ -516,6 +520,7 @@ export async function GET(request: Request) {
         enrolled: number;
         admittedTotal: number;
         waitlisted: number;
+        applied: number;
         rejected: number;
         topCompanions: Array<{ slug: string; count: number; facet: LiveWireSchoolFacet }>;
       } | null = null;
@@ -524,6 +529,7 @@ export async function GET(request: Request) {
         let enrolled = 0;
         let admittedTotal = 0;
         let waitlisted = 0;
+        let applied = 0;
         let rejected = 0;
         const companionCounts = new Map<string, number>();
 
@@ -536,6 +542,8 @@ export async function GET(request: Request) {
             admittedTotal++;
           } else if (role === "WAITLISTED") {
             waitlisted++;
+          } else if (role === "APPLIED") {
+            applied++;
           } else if (role === "REJECTED") {
             rejected++;
           }
@@ -568,6 +576,7 @@ export async function GET(request: Request) {
           enrolled,
           admittedTotal,
           waitlisted,
+          applied,
           rejected,
           topCompanions,
         };
@@ -614,6 +623,7 @@ export async function GET(request: Request) {
                 if (singleRoleFilter === "ENROLLED" && role !== "ENROLLED") return false;
                 if (singleRoleFilter === "ADMITTED" && role !== "ENROLLED" && role !== "ADMITTED") return false;
                 if (singleRoleFilter === "WAITLISTED" && role !== "WAITLISTED") return false;
+                if (singleRoleFilter === "APPLIED" && role !== "APPLIED") return false;
                 if (singleRoleFilter === "REJECTED" && role !== "REJECTED") return false;
               }
               if (isPairMode && primarySchoolSlug && secondSchoolSlug) {

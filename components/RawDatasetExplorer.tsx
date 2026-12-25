@@ -40,7 +40,7 @@ import { usePassEntitlement } from "./usePassEntitlement";
 import { FREE_RAW_LIMIT, PASS_PLANS } from "@/lib/premium";
 import { formatUniversityName, getDefaultRawScopeForLang } from "@/lib/i18n";
 import { pickLang } from "@/lib/siteTranslations";
-import { getUi12, fmt12, localizeAdmissionType, localizeStatus } from "@/lib/locales12";
+import { getUi12, fmt12, localizeAdmissionType, localizeStatus, localizeAppliedLabel } from "@/lib/locales12";
 import {
   SPECIAL_TRACKS,
   isSpecialTrackKey,
@@ -58,6 +58,7 @@ interface SummaryStats {
   withScholarship: number;
   withRejected?: number;
   withWaitlisted?: number;
+  withApplied?: number;
 }
 
 interface AdmissionTypeFacet {
@@ -351,6 +352,7 @@ interface SingleSchoolStats {
   enrolled: number;
   admittedTotal: number;
   waitlisted: number;
+  applied?: number;
   rejected: number;
   topCompanions: Array<{ slug: string; count: number; facet?: LiveWireSchoolFacet }>;
 }
@@ -388,16 +390,18 @@ function escapeCsvCell(v: string | number | undefined): string {
 function getSchoolRoleInRecord(
   r: LiveWireRecord,
   slug: string
-): "ENROLLED" | "ADMITTED" | "WAITLISTED" | "REJECTED" | null {
+): "ENROLLED" | "ADMITTED" | "WAITLISTED" | "APPLIED" | "REJECTED" | null {
   if (!slug || slug === "ALL") return null;
   if (r.registeredSlug === slug) {
     if (r.status === "등록") return "ENROLLED";
     if (r.status === "대기") return "WAITLISTED";
+    if (r.status === "지원") return "APPLIED";
     if (r.status === "불합격") return "REJECTED";
     return "ADMITTED";
   }
   if (r.alsoAdmitted.some((a) => a.slug === slug)) return "ADMITTED";
   if ((r.waitlistedSchools || []).some((w) => w.slug === slug)) return "WAITLISTED";
+  if ((r.appliedSchools || []).some((a) => a.slug === slug)) return "APPLIED";
   if ((r.rejectedSchools || []).some((j) => j.slug === slug)) return "REJECTED";
   return null;
 }
@@ -494,12 +498,12 @@ export default function RawDatasetExplorer() {
   const [schoolDropdownOpen, setSchoolDropdownOpen] = useState<boolean>(false);
 
   const [singleRoleFilter, setSingleRoleFilter] = useState<
-    "ALL" | "ENROLLED" | "ADMITTED" | "WAITLISTED" | "REJECTED"
+    "ALL" | "ENROLLED" | "ADMITTED" | "WAITLISTED" | "APPLIED" | "REJECTED"
   >("ALL");
   const [pairChoiceSide, setPairChoiceSide] = useState<"ALL" | "A" | "B">("ALL");
   const [outcomeFilter, setOutcomeFilter] = useState<
-    "ALL" | "ENROLLED" | "ADMITTED" | "HAS_WAITLIST" | "HAS_REJECTED" | "REJECTED_ONLY"
-  >((searchParams.get("outcome") as "ALL" | "ENROLLED" | "ADMITTED" | "HAS_WAITLIST" | "HAS_REJECTED" | "REJECTED_ONLY") || "ALL");
+    "ALL" | "ENROLLED" | "ADMITTED" | "HAS_WAITLIST" | "HAS_APPLIED" | "APPLIED_ONLY" | "HAS_REJECTED" | "REJECTED_ONLY"
+  >((searchParams.get("outcome") as "ALL" | "ENROLLED" | "ADMITTED" | "HAS_WAITLIST" | "HAS_APPLIED" | "APPLIED_ONLY" | "HAS_REJECTED" | "REJECTED_ONLY") || "ALL");
 
   const urlTrackParam = searchParams.get("track");
   const initialTrack: SpecialTrackKey | "ALL" = isSpecialTrackKey(urlTrackParam)
@@ -1589,6 +1593,8 @@ export default function RawDatasetExplorer() {
                       | "ENROLLED"
                       | "ADMITTED"
                       | "HAS_WAITLIST"
+                      | "HAS_APPLIED"
+                      | "APPLIED_ONLY"
                       | "HAS_REJECTED"
                       | "REJECTED_ONLY"
                   )
@@ -1600,6 +1606,12 @@ export default function RawDatasetExplorer() {
                 <option value="ADMITTED">{ui.raw.outcomeAdmitted}</option>
                 <option value="HAS_WAITLIST">
                   {ui.raw.outcomeWaitlist} ({summary?.withWaitlisted?.toLocaleString() || "-"})
+                </option>
+                <option value="HAS_APPLIED">
+                  📝 {localizeAppliedLabel(lang)} ({summary?.withApplied?.toLocaleString() || "-"})
+                </option>
+                <option value="APPLIED_ONLY">
+                  📝 {isKo ? "지원만 확인(합격 미확정)" : `${localizeAppliedLabel(lang)} Only`}
                 </option>
                 <option value="HAS_REJECTED">
                   {ui.raw.outcomeRejected} ({summary?.withRejected?.toLocaleString() || "-"})
@@ -1791,6 +1803,19 @@ export default function RawDatasetExplorer() {
                     >
                       ⏳ {ui.common.waitlisted} ({singleSchoolStats.waitlisted.toLocaleString()})
                     </button>
+                    {(singleSchoolStats.applied || 0) > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setSingleRoleFilter("APPLIED")}
+                        className={`rounded-md border px-2.5 py-1 text-[11px] font-black cursor-pointer ${
+                          singleRoleFilter === "APPLIED"
+                            ? "bg-sky-600 text-white border-[#18181B]"
+                            : "bg-sky-50 text-sky-900 border-sky-200 hover:bg-sky-100"
+                        }`}
+                      >
+                        📝 {localizeAppliedLabel(lang)} ({(singleSchoolStats.applied || 0).toLocaleString()})
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => setSingleRoleFilter("REJECTED")}
@@ -2089,6 +2114,8 @@ export default function RawDatasetExplorer() {
                               ? "bg-rose-100 text-rose-900 border-rose-300"
                               : row.status === "대기"
                               ? "bg-amber-100 text-amber-900 border-amber-300"
+                              : row.status === "지원"
+                              ? "bg-sky-100 text-sky-900 border-sky-300"
                               : row.offerCount >= 4
                               ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
                               : row.offerCount === 3
@@ -2102,6 +2129,8 @@ export default function RawDatasetExplorer() {
                             ? `✕ ${ui.common.rejected}`
                             : row.status === "대기"
                             ? `⏳ ${ui.common.waitlisted}`
+                            : row.status === "지원"
+                            ? `📝 ${localizeAppliedLabel(lang)}`
                             : row.offerCount >= 2
                             ? rui.offersBadge(row.offerCount)
                             : `✓ ${localizeStatus(row.status, lang)}`}
@@ -2139,9 +2168,10 @@ export default function RawDatasetExplorer() {
                       </div>
                     </div>
 
-                    {/* Also Admitted / Waitlisted / Rejected Pills */}
+                    {/* Also Admitted / Waitlisted / Applied / Rejected Pills */}
                     {(row.alsoAdmitted.length > 0 ||
                       (row.waitlistedSchools && row.waitlistedSchools.length > 0) ||
+                      (row.appliedSchools && row.appliedSchools.length > 0) ||
                       (row.rejectedSchools && row.rejectedSchools.length > 0)) && (
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="text-[11px] font-black text-stone-400">
@@ -2189,6 +2219,14 @@ export default function RawDatasetExplorer() {
                             className="inline-flex items-center rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10.5px] font-bold text-amber-900"
                           >
                             ⏳ {wl.shortName}
+                          </span>
+                        ))}
+                        {(row.appliedSchools || []).slice(0, 3).map((ap) => (
+                          <span
+                            key={`m-${row.id}-apl-${ap.name}`}
+                            className="inline-flex items-center rounded-md border border-sky-300 bg-sky-50 px-1.5 py-0.5 text-[10.5px] font-bold text-sky-900"
+                          >
+                            📝 {ap.shortName}
                           </span>
                         ))}
                         {(row.rejectedSchools || []).slice(0, 3).map((rej) => (
@@ -2362,6 +2400,8 @@ export default function RawDatasetExplorer() {
                                 ? "bg-rose-100 text-rose-900 border-rose-300"
                                 : row.status === "대기"
                                 ? "bg-amber-100 text-amber-900 border-amber-300"
+                                : row.status === "지원"
+                                ? "bg-sky-100 text-sky-900 border-sky-300"
                                 : row.offerCount >= 4
                                 ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
                                 : row.offerCount === 3
@@ -2375,6 +2415,8 @@ export default function RawDatasetExplorer() {
                               ? `✕ ${ui.common.rejected}`
                               : row.status === "대기"
                               ? `⏳ ${ui.common.waitlisted}`
+                              : row.status === "지원"
+                              ? `📝 ${localizeAppliedLabel(lang)}`
                               : row.offerCount >= 2
                               ? rui.offersBadge(row.offerCount)
                               : `✓ ${localizeStatus(row.status, lang)}`}
@@ -2419,6 +2461,7 @@ export default function RawDatasetExplorer() {
                         <td className="py-2.5 px-3 align-top">
                           {row.alsoAdmitted.length > 0 ||
                           (row.waitlistedSchools && row.waitlistedSchools.length > 0) ||
+                          (row.appliedSchools && row.appliedSchools.length > 0) ||
                           (row.rejectedSchools && row.rejectedSchools.length > 0) ? (
                             <div className="flex flex-wrap gap-1.5">
                               {row.alsoAdmitted.map((other) => {
@@ -2480,6 +2523,24 @@ export default function RawDatasetExplorer() {
                                   title={`${wl.name} (${lang === "ko" ? "대기 WL" : "Waitlisted"})`}
                                 >
                                   <span>⏳ {wl.shortName}</span>
+                                </button>
+                              ))}
+                              {(row.appliedSchools || []).slice(0, 3).map((ap) => (
+                                <button
+                                  key={`${row.id}-apl-${ap.name}`}
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    if (ap.slug) setSingleSchoolFilter(ap.slug);
+                                  }}
+                                  className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10.5px] font-bold transition cursor-pointer ${
+                                    ap.slug && selectedSchools.includes(ap.slug)
+                                      ? "bg-sky-300 border-[#18181B] text-[#111111] font-black"
+                                      : "bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-900"
+                                  }`}
+                                  title={`${ap.name} (${localizeAppliedLabel(lang)})`}
+                                >
+                                  <span>📝 {ap.shortName}</span>
                                 </button>
                               ))}
                               {(row.rejectedSchools || []).slice(0, 3).map((rej) => (

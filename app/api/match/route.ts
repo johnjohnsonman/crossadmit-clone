@@ -322,7 +322,7 @@ function getTargetOutcomeForRecord(
   };
 
   if (matches(r.universitySlug) || matches(r.university) || matches(r.universityEn)) {
-    return r.status;
+    return r.status === "지원" ? null : r.status;
   }
   if ((r.alsoAdmitted || []).some(matches)) return "합격";
   if ((r.waitlistedSchools || []).some(matches)) return "대기";

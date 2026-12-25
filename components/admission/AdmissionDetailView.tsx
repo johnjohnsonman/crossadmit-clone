@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import type { Comment } from "@/lib/types";
 import { useApp } from "@/components/AppContext";
-import { getUi12, fmt12, localizeAdmissionType } from "@/lib/locales12";
+import { getUi12, fmt12, localizeAdmissionType, localizeAppliedLabel } from "@/lib/locales12";
 import AdmissionComments from "@/components/admission/AdmissionComments";
 import LikeButton from "@/components/admission/LikeButton";
 import UniversityEmblem from "@/components/UniversityEmblem";
@@ -65,6 +65,7 @@ export interface AdmissionDetailViewProps {
   likes: number;
   offerSchools: AdmissionDetailSchool[];
   waitlistedResolved: Array<{ nameKo: string; nameEn: string; slug?: string }>;
+  appliedResolved?: Array<{ nameKo: string; nameEn: string; slug?: string }>;
   rejectedResolved: Array<{ nameKo: string; nameEn: string; slug?: string }>;
   formattedTestScore: string;
   gpa?: {
@@ -95,6 +96,7 @@ export default function AdmissionDetailView({
   likes,
   offerSchools,
   waitlistedResolved,
+  appliedResolved = [],
   rejectedResolved,
   formattedTestScore,
   gpa,
@@ -180,7 +182,8 @@ export default function AdmissionDetailView({
 
   const isRejectedStatus = status === "불합격";
   const isWaitlistStatus = status === "대기";
-  const isPositiveStatus = !isRejectedStatus && !isWaitlistStatus;
+  const isAppliedStatus = status === "지원";
+  const isPositiveStatus = !isRejectedStatus && !isWaitlistStatus && !isAppliedStatus;
   const totalOfferCount = isPositiveStatus ? offerSchools.length : 0;
   const primary = offerSchools[0];
   const coAdmittedSchools = offerSchools.filter((s) => !s.isEnrolled);
@@ -307,6 +310,10 @@ export default function AdmissionDetailView({
                   <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 text-[#111111] px-2.5 py-0.5 text-xs font-black">
                     <span>⏳ {ui.common.waitlisted}</span>
                   </span>
+                ) : isAppliedStatus ? (
+                  <span className="inline-flex items-center gap-1 rounded-md bg-sky-500 text-white px-2.5 py-0.5 text-xs font-black">
+                    <span>📝 {localizeAppliedLabel(lang)}</span>
+                  </span>
                 ) : totalOfferCount >= 2 ? (
                   <span className="inline-flex items-center gap-1 rounded-md bg-[#FDE047] text-[#111111] px-2.5 py-0.5 text-xs font-black">
                     <Trophy className="w-3.5 h-3.5" />
@@ -352,6 +359,8 @@ export default function AdmissionDetailView({
                           ? "bg-rose-600 text-white"
                           : isWaitlistStatus
                           ? "bg-amber-500 text-white"
+                          : isAppliedStatus
+                          ? "bg-sky-600 text-white"
                           : "bg-[#18181B] text-[#FDE047]"
                       }`}
                     >
@@ -363,6 +372,10 @@ export default function AdmissionDetailView({
                           ? ui.raw.rejectedSchool
                           : isWaitlistStatus
                           ? ui.raw.waitlistedSchool
+                          : isAppliedStatus
+                          ? isKo
+                            ? "지원 대학 (합격 미확정)"
+                            : `${localizeAppliedLabel(lang)} (Pending)`
                           : ui.raw.admittedSchool}
                       </span>
                     </span>
@@ -419,6 +432,10 @@ export default function AdmissionDetailView({
                       ? ui.raw.rejectedSchool
                       : isWaitlistStatus
                       ? ui.raw.waitlistedSchool
+                      : isAppliedStatus
+                      ? isKo
+                        ? "지원 대학 (결과 미확정)"
+                        : `${localizeAppliedLabel(lang)} School`
                       : totalOfferCount >= 2
                       ? fmt12(ui.raw.allAdmittedTitle, { n: totalOfferCount })
                       : ui.raw.admittedSchool}
@@ -518,7 +535,7 @@ export default function AdmissionDetailView({
                 })}
               </div>
 
-              {(waitlistedResolved.length > 0 || rejectedResolved.length > 0) && (
+              {(waitlistedResolved.length > 0 || appliedResolved.length > 0 || rejectedResolved.length > 0) && (
                 <div className="pt-4 border-t border-stone-200 space-y-2.5">
                   {waitlistedResolved.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -539,6 +556,32 @@ export default function AdmissionDetailView({
                           <span
                             key={`wl-${label}`}
                             className="rounded-md bg-amber-50 border border-amber-300 px-2.5 py-1 text-xs font-bold text-amber-900"
+                          >
+                            {label}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
+                  {appliedResolved.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs font-black text-sky-800 mr-1">
+                        📝 {localizeAppliedLabel(lang)} ({appliedResolved.length}):
+                      </span>
+                      {appliedResolved.map((ap) => {
+                        const label = isKo ? ap.nameKo : ap.nameEn || ap.nameKo;
+                        return ap.slug ? (
+                          <Link
+                            key={`apl-${ap.slug}-${label}`}
+                            href={`/raw?school=${encodeURIComponent(ap.slug)}`}
+                            className="rounded-md bg-sky-50 hover:bg-sky-100 border border-sky-300 px-2.5 py-1 text-xs font-bold text-sky-900"
+                          >
+                            {label}
+                          </Link>
+                        ) : (
+                          <span
+                            key={`apl-${label}`}
+                            className="rounded-md bg-sky-50 border border-sky-300 px-2.5 py-1 text-xs font-bold text-sky-900"
                           >
                             {label}
                           </span>

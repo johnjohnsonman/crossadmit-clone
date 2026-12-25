@@ -74,7 +74,7 @@ export interface MapRecentRecord {
   yr: number;
   at: string;
   mj: string;
-  st: "등록" | "합격" | "대기" | "불합격";
+  st: "등록" | "합격" | "대기" | "지원" | "불합격";
   gp?: string;
   ts?: string;
   sc?: string;

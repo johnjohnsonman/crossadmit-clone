@@ -194,8 +194,10 @@ export interface CrossAdmitSubmission {
   admittedSlugs?: string[];
   registeredSlug?: string;
   waitlistedUniversities?: string[];
+  appliedUniversities?: string[];
   rejectedUniversities?: string[];
   waitlistedSlugs?: string[];
+  appliedSlugs?: string[];
   rejectedSlugs?: string[];
   admittedMajors: Record<string, string>;
   registeredMajor: string;
@@ -275,12 +277,13 @@ export interface AdmissionRecord {
   major: string;
   year: number;
   admissionType: string;
-  status: "합격" | "등록" | "대기" | "불합격";
+  status: "합격" | "등록" | "대기" | "지원" | "불합격";
   createdAt: Date | string;
   source: "web" | "generated" | "verified" | "user";
   username?: string;
   alsoAdmitted?: string[];
   waitlistedSchools?: string[];
+  appliedSchools?: string[];
   rejectedSchools?: string[];
   testScores?: {
     type: string;
@@ -315,7 +318,7 @@ export interface AdmissionFilters {
   major?: string;
   year?: number;
   admissionType?: string;
-  status?: "합격" | "등록" | "대기" | "불합격";
+  status?: "합격" | "등록" | "대기" | "지원" | "불합격";
 }
 
 export interface ForumPost {

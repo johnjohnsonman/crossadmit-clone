@@ -128,6 +128,13 @@ export async function POST(request: Request) {
       registeredUniversity,
       admittedSlugs,
       registeredSlug,
+      waitlistedUniversities,
+      waitlistedSlugs,
+      appliedUniversities,
+      appliedSlugs,
+      rejectedUniversities,
+      rejectedSlugs,
+      primaryStatus,
       admittedMajors,
       registeredMajor,
       reasonTags,
@@ -142,16 +149,42 @@ export async function POST(request: Request) {
       authorToken,
     } = body;
 
-    if (!Array.isArray(admittedUniversities) || admittedUniversities.length < 1 || admittedUniversities.length > 10) {
+    const cleanAdmittedInput = Array.isArray(admittedUniversities)
+      ? sanitizeStringArray(admittedUniversities, 10, 100)
+      : [];
+    const cleanWaitlistedInput = Array.isArray(waitlistedUniversities)
+      ? sanitizeStringArray(waitlistedUniversities, 10, 100)
+      : [];
+    const cleanAppliedInput = Array.isArray(appliedUniversities)
+      ? sanitizeStringArray(appliedUniversities, 10, 100)
+      : [];
+    const cleanRejectedInput = Array.isArray(rejectedUniversities)
+      ? sanitizeStringArray(rejectedUniversities, 10, 100)
+      : [];
+
+    const totalSubmittedSchools =
+      cleanAdmittedInput.length +
+      cleanWaitlistedInput.length +
+      cleanAppliedInput.length +
+      cleanRejectedInput.length;
+
+    if (totalSubmittedSchools < 1 || totalSubmittedSchools > 12) {
       return NextResponse.json(
-        { success: false, error: "최소 1개 이상, 최대 10개 이하의 합격 대학을 선택해 주세요." },
+        { success: false, error: "최소 1개 이상, 최대 12개 이하의 대학을 선택해 주세요." },
         { status: 400 }
       );
     }
 
-    if (!registeredUniversity || !admittedUniversities.includes(registeredUniversity)) {
+    const isPositiveAdmission = cleanAdmittedInput.length >= 1;
+    if (isPositiveAdmission && (!registeredUniversity || !cleanAdmittedInput.includes(registeredUniversity))) {
       return NextResponse.json(
         { success: false, error: "최종 등록 대학은 합격 대학 목록에 포함되어 있어야 합니다." },
+        { status: 400 }
+      );
+    }
+    if (!registeredUniversity) {
+      return NextResponse.json(
+        { success: false, error: "대표 대학을 선택해 주세요." },
         { status: 400 }
       );
     }
@@ -163,7 +196,16 @@ export async function POST(request: Request) {
 
     const resolvedSlugs: string[] = Array.isArray(admittedSlugs)
       ? admittedSlugs
-      : admittedUniversities.map((n: string) => byName.get(n)?.slug || byEn.get(n)?.slug || n);
+      : cleanAdmittedInput.map((n: string) => byName.get(n)?.slug || byEn.get(n)?.slug || n);
+    const resolvedWaitlistedSlugs: string[] = Array.isArray(waitlistedSlugs)
+      ? sanitizeStringArray(waitlistedSlugs, 10, 80)
+      : cleanWaitlistedInput.map((n: string) => byName.get(n)?.slug || byEn.get(n)?.slug || n);
+    const resolvedAppliedSlugs: string[] = Array.isArray(appliedSlugs)
+      ? sanitizeStringArray(appliedSlugs, 10, 80)
+      : cleanAppliedInput.map((n: string) => byName.get(n)?.slug || byEn.get(n)?.slug || n);
+    const resolvedRejectedSlugs: string[] = Array.isArray(rejectedSlugs)
+      ? sanitizeStringArray(rejectedSlugs, 10, 80)
+      : cleanRejectedInput.map((n: string) => byName.get(n)?.slug || byEn.get(n)?.slug || n);
     const resolvedRegSlug: string =
       registeredSlug ||
       byName.get(registeredUniversity)?.slug ||
@@ -216,12 +258,22 @@ export async function POST(request: Request) {
     const authorTokenHash = rawToken.length >= 6 ? sha256Hex(rawToken) : undefined;
     const hasPassword = Boolean(passwordHash);
 
+    const idSuffix = Date.now().toString(36);
+    const resolvedPrimaryStatus: "등록" | "합격" | "대기" | "지원" | "불합격" = isPositiveAdmission
+      ? "등록"
+      : primaryStatus === "대기" || primaryStatus === "불합격" || primaryStatus === "지원"
+      ? primaryStatus
+      : "지원";
+
     const newSubmission: CrossAdmitSubmission = {
-      id: `user-ca-${Date.now().toString(36)}`,
-      admittedUniversities: sanitizeStringArray(admittedUniversities, 10, 100),
+      id: `user-ca-${idSuffix}`,
+      admittedUniversities: cleanAdmittedInput,
       registeredUniversity: sanitizeUserText(registeredUniversity, 100),
       admittedSlugs: sanitizeStringArray(resolvedSlugs, 10, 80),
       registeredSlug: sanitizeUserText(resolvedRegSlug, 80),
+      ...(cleanWaitlistedInput.length > 0 ? { waitlistedUniversities: cleanWaitlistedInput, waitlistedSlugs: resolvedWaitlistedSlugs } : {}),
+      ...(cleanAppliedInput.length > 0 ? { appliedUniversities: cleanAppliedInput, appliedSlugs: resolvedAppliedSlugs } : {}),
+      ...(cleanRejectedInput.length > 0 ? { rejectedUniversities: cleanRejectedInput, rejectedSlugs: resolvedRejectedSlugs } : {}),
       admittedMajors: cleanMajors,
       registeredMajor: cleanRegMajor,
       reasonTags: cleanTags,
@@ -238,26 +290,37 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString(),
     };
 
-    submissions.unshift(newSubmission);
-    saveCrossAdmitSubmissions(submissions);
+    if (isPositiveAdmission) {
+      submissions.unshift(newSubmission);
+      saveCrossAdmitSubmissions(submissions);
+    }
 
-    // Also mirror into all-admissions.json for the Admissions DB
+    // Mirror into all-admissions.json for the LiveWire Raw DB (supports all 5 statuses: 등록/합격/대기/지원/불합격!)
     const regUni = byName.get(registeredUniversity) || byEn.get(registeredUniversity);
     const newAdmRecord: AdmissionRecord = {
-      id: `user-adm-${newSubmission.id.replace(/^user-ca-/, "")}`,
+      id: `user-adm-${idSuffix}`,
       university: regUni?.name.ko || registeredUniversity,
       universityEn: regUni?.name.en || registeredUniversity,
       universitySlug: regUni?.slug,
       major: newSubmission.registeredMajor || "전공 미지정",
       year: parsedYear,
       admissionType: cleanAdmissionType || (regUni?.region === "KR" ? "수시/정시" : "Global Admission"),
-      status: "등록",
+      status: resolvedPrimaryStatus,
       createdAt: newSubmission.createdAt,
       source: newSubmission.verified ? "verified" : "user",
       username: cleanUsername,
       ...(authorTokenHash ? { authorTokenHash } : {}),
       ...(passwordHash ? { passwordHash, hasPassword } : {}),
-      alsoAdmitted: admittedUniversities.filter((u: string) => u !== registeredUniversity),
+      alsoAdmitted: isPositiveAdmission ? cleanAdmittedInput.filter((u: string) => u !== registeredUniversity) : [],
+      ...(cleanWaitlistedInput.length > 0
+        ? { waitlistedSchools: cleanWaitlistedInput.filter((u: string) => isPositiveAdmission || u !== registeredUniversity) }
+        : {}),
+      ...(cleanAppliedInput.length > 0
+        ? { appliedSchools: cleanAppliedInput.filter((u: string) => isPositiveAdmission || u !== registeredUniversity) }
+        : {}),
+      ...(cleanRejectedInput.length > 0
+        ? { rejectedSchools: cleanRejectedInput.filter((u: string) => isPositiveAdmission || u !== registeredUniversity) }
+        : {}),
       review: cleanQuote || undefined,
       ...(cleanSpecs?.gpa || cleanSpecs?.apIb
         ? {
@@ -284,16 +347,17 @@ export async function POST(request: Request) {
     allAdm.unshift(newAdmRecord);
     saveAdmissionRecords(allAdm);
 
-    // Persist permanently to Vercel Blob + Supabase Postgres (when configured)
+    // Persist permanently to Vercel Blob + Supabase Postgres (only write CrossAdmitSubmission when admitted >= 1 so VS stats stay 100% pure!)
     const [sbCa, sbAdm] = await Promise.all([
-      upsertCrossAdmitToSupabase(newSubmission),
+      isPositiveAdmission ? upsertCrossAdmitToSupabase(newSubmission) : Promise.resolve({ ok: true }),
       upsertAdmissionToSupabase(newAdmRecord),
     ]);
 
     const res = NextResponse.json({
       success: true,
-      id: newSubmission.id,
+      id: isPositiveAdmission ? newSubmission.id : newAdmRecord.id,
       admissionId: newAdmRecord.id,
+      primaryStatus: resolvedPrimaryStatus,
       hasPassword,
       submission: stripSecrets(newSubmission),
       persistedToSupabase: sbCa.ok && sbAdm.ok,

@@ -40,15 +40,35 @@ export function fmt12(template: string, vars: Record<string, string | number>): 
   );
 }
 
+const APPLIED_LABEL_12: Record<Lang, string> = {
+  ko: "지원",
+  en: "Applied",
+  ja: "出願",
+  zh: "申请",
+  es: "Postulado",
+  fr: "Candidat",
+  de: "Beworben",
+  pt: "Inscrito",
+  vi: "Đã nộp",
+  id: "Daftar",
+  th: "สมัครแล้ว",
+  hi: "आवेदित",
+};
+
+export function localizeAppliedLabel(lang: Lang): string {
+  return APPLIED_LABEL_12[lang] || "Applied";
+}
+
 /** Localizes raw Korean/English admission status strings cleanly across all 12 languages */
 export function localizeStatus(raw: string | undefined | null, lang: Lang): string {
   const c = getUi12(lang).common;
   const s = (raw || "").trim().toLowerCase();
   if (!s) return c.admitted;
   if (s.includes("등록") || s.includes("enroll") || s.includes("commit") || s.includes("attend")) return c.enrolled;
-  if (s.includes("추합") || s.includes("waitlist") || s.includes("예비")) return c.waitlisted;
   if (s.includes("불합") || s.includes("reject") || s.includes("탈락") || s.includes("denied")) return c.rejected;
-  if (s.includes("합격") || s.includes("admit") || s.includes("accept")) return c.admitted;
+  if (s.includes("대기") || s.includes("waitlist") || s.includes("예비")) return c.waitlisted;
+  if (s.includes("지원") || s.includes("applied") || s.includes("pending") || s.includes("interview")) return localizeAppliedLabel(lang);
+  if (s.includes("합격") || s.includes("추합") || s.includes("admit") || s.includes("accept")) return c.admitted;
   return raw || c.admitted;
 }
 

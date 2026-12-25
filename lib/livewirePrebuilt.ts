@@ -32,13 +32,14 @@ export interface CompactLiveWireRecord {
   mc?: string;
   aa: CompactBadge[];
   wl?: CompactBadge[];
+  apl?: CompactBadge[];
   rj?: CompactBadge[];
   rg: WorldRegion[];
   oc: number;
   yr: number;
   pt: ProgramTrack;
   at: string;
-  st: "등록" | "합격" | "대기" | "불합격";
+  st: "등록" | "합격" | "대기" | "지원" | "불합격";
   gp?: string;
   ts?: string;
   tc?: TestCategory;
@@ -79,6 +80,7 @@ export interface LiveWireMetaPayload {
     withScholarship: number;
     withRejected: number;
     withWaitlisted: number;
+    withApplied?: number;
   };
   availableYears: number[];
   specialTrackCounts: Record<SpecialTrackKey, number>;
@@ -166,6 +168,7 @@ export function getCompactRecordCountries(
   addSlug(r.rs);
   for (const b of r.aa) addSlug(b.s);
   if (r.wl) for (const b of r.wl) addSlug(b.s);
+  if (r.apl) for (const b of r.apl) addSlug(b.s);
   if (r.rj) for (const b of r.rj) addSlug(b.s);
   if (out.size === 0) {
     const fb = inferFallbackCountry(r.rr);
@@ -223,6 +226,7 @@ function indexCompactRecords(
     touchSlug(r.rs);
     for (const b of r.aa) touchSlug(b.s);
     if (r.wl) for (const b of r.wl) touchSlug(b.s);
+    if (r.apl) for (const b of r.apl) touchSlug(b.s);
     if (r.rj) for (const b of r.rj) touchSlug(b.s);
 
     if (countries.size === 0) {
@@ -347,6 +351,7 @@ export function hydrateCompactRecord(
     majorCategory: c.mc,
     alsoAdmitted: c.aa.map((b) => hydrateBadge(b, uniBySlug)),
     waitlistedSchools: (c.wl || []).map((b) => hydrateBadge(b, uniBySlug)),
+    appliedSchools: (c.apl || []).map((b) => hydrateBadge(b, uniBySlug)),
     rejectedSchools: (c.rj || []).map((b) => hydrateBadge(b, uniBySlug)),
     regions: c.rg,
     offerCount: c.oc,
@@ -372,17 +377,19 @@ export function hydrateCompactRecord(
 export function getCompactSchoolRole(
   c: CompactLiveWireRecord,
   slug: string
-): "ENROLLED" | "ADMITTED" | "WAITLISTED" | "REJECTED" | null {
+): "ENROLLED" | "ADMITTED" | "WAITLISTED" | "APPLIED" | "REJECTED" | null {
   if (!slug || slug === "ALL") return null;
   const sl = slug.toLowerCase();
   if (c.rs?.toLowerCase() === sl) {
     if (c.st === "등록") return "ENROLLED";
     if (c.st === "대기") return "WAITLISTED";
+    if (c.st === "지원") return "APPLIED";
     if (c.st === "불합격") return "REJECTED";
     return "ADMITTED";
   }
   if (c.aa.some((a) => a.s?.toLowerCase() === sl)) return "ADMITTED";
   if (c.wl && c.wl.some((w) => w.s?.toLowerCase() === sl)) return "WAITLISTED";
+  if (c.apl && c.apl.some((a) => a.s?.toLowerCase() === sl)) return "APPLIED";
   if (c.rj && c.rj.some((j) => j.s?.toLowerCase() === sl)) return "REJECTED";
   return null;
 }
@@ -411,6 +418,7 @@ export function getCompactSearchText(
     c.rv || "",
     ...badgeText(c.aa),
     ...badgeText(c.wl),
+    ...badgeText(c.apl),
     ...badgeText(c.rj),
     ...(c.ex || []),
   ]
@@ -488,7 +496,8 @@ export function overlayLiveSupabaseRecords(
     const aa = toBadges(s.admittedUniversities, s.admittedSlugs, new Set([regKey]), regionSet, s.admittedMajors);
     const admKeys = new Set([regKey, ...aa.map((b) => (b.s || b.n || "").toLowerCase())]);
     const wl = toBadges(s.waitlistedUniversities, s.waitlistedSlugs, admKeys, regionSet);
-    const rj = toBadges(s.rejectedUniversities, s.rejectedSlugs, new Set([...admKeys, ...wl.map((b) => (b.s || b.n || "").toLowerCase())]), regionSet);
+    const apl = toBadges(s.appliedUniversities, s.appliedSlugs, new Set([...admKeys, ...wl.map((b) => (b.s || b.n || "").toLowerCase())]), regionSet);
+    const rj = toBadges(s.rejectedUniversities, s.rejectedSlugs, new Set([...admKeys, ...wl.map((b) => (b.s || b.n || "").toLowerCase()), ...apl.map((b) => (b.s || b.n || "").toLowerCase())]), regionSet);
     const rec: CompactLiveWireRecord = {
       id: s.id,
       dh: `/admissions/${encodeURIComponent(s.id)}`,
@@ -498,6 +507,7 @@ export function overlayLiveSupabaseRecords(
       mj: s.registeredMajor || "전공 미상",
       aa,
       ...(wl.length ? { wl } : {}),
+      ...(apl.length ? { apl } : {}),
       ...(rj.length ? { rj } : {}),
       rg: Array.from(regionSet),
       oc: 1 + aa.length,
@@ -532,13 +542,14 @@ export function overlayLiveSupabaseRecords(
     const regRegion: WorldRegion = regUni?.region || (/[가-힣]/.test(a.university) ? "KR" : "US");
     const regionSet = new Set<WorldRegion>([regRegion]);
     const primaryKey = (regUni?.slug || a.university).toLowerCase();
-    const st: "등록" | "합격" | "대기" | "불합격" =
-      a.status === "등록" || a.status === "대기" || a.status === "불합격" ? a.status : "합격";
+    const st: "등록" | "합격" | "대기" | "지원" | "불합격" =
+      a.status === "등록" || a.status === "대기" || a.status === "지원" || a.status === "불합격" ? a.status : "합격";
     const isPos = st === "등록" || st === "합격";
     const aa = isPos ? toBadges(a.alsoAdmitted, undefined, new Set([primaryKey]), regionSet) : [];
     const admKeys = isPos ? new Set([primaryKey, ...aa.map((b) => (b.s || b.n || "").toLowerCase())]) : new Set<string>();
     const wl = toBadges(a.waitlistedSchools, undefined, admKeys, regionSet);
-    const rj = toBadges(a.rejectedSchools, undefined, new Set([...admKeys, ...wl.map((b) => (b.s || b.n || "").toLowerCase())]), regionSet);
+    const apl = toBadges(a.appliedSchools, undefined, new Set([...admKeys, ...wl.map((b) => (b.s || b.n || "").toLowerCase())]), regionSet);
+    const rj = toBadges(a.rejectedSchools, undefined, new Set([...admKeys, ...wl.map((b) => (b.s || b.n || "").toLowerCase()), ...apl.map((b) => (b.s || b.n || "").toLowerCase())]), regionSet);
     const rec: CompactLiveWireRecord = {
       id: a.id,
       dh: `/admissions/${encodeURIComponent(a.id)}`,
@@ -548,6 +559,7 @@ export function overlayLiveSupabaseRecords(
       mj: a.major || "전공 미상",
       aa,
       ...(wl.length ? { wl } : {}),
+      ...(apl.length ? { apl } : {}),
       ...(rj.length ? { rj } : {}),
       rg: Array.from(regionSet),
       oc: isPos ? 1 + aa.length : 0,

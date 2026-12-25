@@ -43,13 +43,14 @@ export interface CompactLiveWireRecord {
   mc?: string; // majorCategory
   aa: CompactBadge[]; // alsoAdmitted
   wl?: CompactBadge[]; // waitlistedSchools
+  apl?: CompactBadge[]; // appliedSchools (applied-only / unconfirmed)
   rj?: CompactBadge[]; // rejectedSchools
   rg: WorldRegion[]; // regions
   oc: number; // offerCount
   yr: number; // year
   pt: ProgramTrack; // programTrack
   at: string; // admissionType
-  st: "등록" | "합격" | "대기" | "불합격"; // status
+  st: "등록" | "합격" | "대기" | "지원" | "불합격"; // status
   gp?: string; // gpa
   ts?: string; // testScore
   tc?: TestCategory; // testCategory
@@ -91,6 +92,7 @@ export interface PrebuiltLiveWireBundle {
     withScholarship: number;
     withRejected: number;
     withWaitlisted: number;
+    withApplied: number;
   };
   availableYears: number[];
   specialTrackCounts: Record<SpecialTrackKey, number>;
@@ -358,10 +360,20 @@ function main() {
       admittedKeys,
       regionSet
     );
+    const appliedList = toCompactBadges(
+      s.appliedUniversities?.length ? s.appliedUniversities : linkedAdm?.appliedSchools,
+      s.appliedUniversities?.length ? s.appliedSlugs : undefined,
+      new Set([...admittedKeys, ...waitlistedList.map((b) => (b.s || b.n || "").toLowerCase())]),
+      regionSet
+    );
     const rejectedList = toCompactBadges(
       s.rejectedUniversities?.length ? s.rejectedUniversities : linkedAdm?.rejectedSchools,
       s.rejectedUniversities?.length ? s.rejectedSlugs : undefined,
-      new Set([...admittedKeys, ...waitlistedList.map((b) => (b.s || b.n || "").toLowerCase())]),
+      new Set([
+        ...admittedKeys,
+        ...waitlistedList.map((b) => (b.s || b.n || "").toLowerCase()),
+        ...appliedList.map((b) => (b.s || b.n || "").toLowerCase()),
+      ]),
       regionSet
     );
 
@@ -399,6 +411,7 @@ function main() {
       mc: classifyMajorCategory(major),
       aa: alsoList,
       ...(waitlistedList.length ? { wl: waitlistedList } : {}),
+      ...(appliedList.length ? { apl: appliedList } : {}),
       ...(rejectedList.length ? { rj: rejectedList } : {}),
       rg: Array.from(regionSet),
       oc: 1 + alsoList.length,
@@ -432,8 +445,10 @@ function main() {
     const regRegion: WorldRegion = regUni?.region || (/[가-힣]/.test(a.university) ? "KR" : "US");
     const regionSet = new Set<WorldRegion>([regRegion]);
     const primaryKey = (regUni?.slug || a.university).toLowerCase();
-    const recStatus: "등록" | "합격" | "대기" | "불합격" =
-      a.status === "등록" || a.status === "대기" || a.status === "불합격" ? a.status : "합격";
+    const recStatus: "등록" | "합격" | "대기" | "지원" | "불합격" =
+      a.status === "등록" || a.status === "대기" || a.status === "지원" || a.status === "불합격"
+        ? a.status
+        : "합격";
     const isPositivePrimary = recStatus === "등록" || recStatus === "합격";
 
     const alsoList = isPositivePrimary ? toCompactBadges(a.alsoAdmitted, undefined, new Set([primaryKey]), regionSet) : [];
@@ -441,10 +456,20 @@ function main() {
       ? new Set<string>([primaryKey, ...alsoList.map((b) => (b.s || b.n || "").toLowerCase())])
       : new Set<string>();
     const waitlistedList = toCompactBadges(a.waitlistedSchools, undefined, admittedKeys, regionSet);
+    const appliedList = toCompactBadges(
+      a.appliedSchools,
+      undefined,
+      new Set([...admittedKeys, ...waitlistedList.map((b) => (b.s || b.n || "").toLowerCase())]),
+      regionSet
+    );
     const rejectedList = toCompactBadges(
       a.rejectedSchools,
       undefined,
-      new Set([...admittedKeys, ...waitlistedList.map((b) => (b.s || b.n || "").toLowerCase())]),
+      new Set([
+        ...admittedKeys,
+        ...waitlistedList.map((b) => (b.s || b.n || "").toLowerCase()),
+        ...appliedList.map((b) => (b.s || b.n || "").toLowerCase()),
+      ]),
       regionSet
     );
 
@@ -471,6 +496,7 @@ function main() {
       mc: classifyMajorCategory(a.major),
       aa: alsoList,
       ...(waitlistedList.length ? { wl: waitlistedList } : {}),
+      ...(appliedList.length ? { apl: appliedList } : {}),
       ...(rejectedList.length ? { rj: rejectedList } : {}),
       rg: Array.from(regionSet),
       oc: isPositivePrimary ? 1 + alsoList.length : 0,
@@ -563,9 +589,9 @@ function main() {
   const specialTrackCounts: Record<SpecialTrackKey, number> = {
     law: 0, mba: 0, med: 0, dent: 0, pharm: 0, oriental: 0, vet: 0, grad: 0,
   };
-  let multi2Plus = 0, multi3Plus = 0, multi4Plus = 0, withSpecs = 0, withReview = 0, withScholarship = 0, withRejected = 0, withWaitlisted = 0;
+  let multi2Plus = 0, multi3Plus = 0, multi4Plus = 0, withSpecs = 0, withReview = 0, withScholarship = 0, withRejected = 0, withWaitlisted = 0, withApplied = 0;
 
-  const touchFacet = (u: UniversityLite, role: "enrolled" | "admitted" | "waitlisted" | "rejected") => {
+  const touchFacet = (u: UniversityLite, role: "enrolled" | "admitted" | "waitlisted" | "applied" | "rejected") => {
     let cur = schoolCounts.get(u.slug);
     if (!cur) {
       cur = {
@@ -585,6 +611,7 @@ function main() {
         enrolledCount: 0,
         alsoAdmittedCount: 0,
         waitlistedCount: 0,
+        appliedCount: 0,
         rejectedCount: 0,
         yieldRate: u.yieldRate,
         coverPhotoUrl: u.coverPhotoUrl,
@@ -595,6 +622,7 @@ function main() {
     if (role === "enrolled") cur.enrolledCount++;
     else if (role === "admitted") cur.alsoAdmittedCount++;
     else if (role === "waitlisted") cur.waitlistedCount++;
+    else if (role === "applied") cur.appliedCount = (cur.appliedCount || 0) + 1;
     else cur.rejectedCount++;
   };
 
@@ -608,6 +636,7 @@ function main() {
     if (r.sc) withScholarship++;
     if (r.st === "불합격" || (r.rj && r.rj.length > 0)) withRejected++;
     if (r.st === "대기" || (r.wl && r.wl.length > 0)) withWaitlisted++;
+    if (r.st === "지원" || (r.apl && r.apl.length > 0)) withApplied++;
 
     let mask = 0;
     const matchInput = {
@@ -636,7 +665,16 @@ function main() {
     if (r.rs) {
       const u = bySlug.get(r.rs.toLowerCase());
       if (u) {
-        const primaryRole = r.st === "등록" ? "enrolled" : r.st === "합격" ? "admitted" : r.st === "대기" ? "waitlisted" : "rejected";
+        const primaryRole =
+          r.st === "등록"
+            ? "enrolled"
+            : r.st === "합격"
+            ? "admitted"
+            : r.st === "대기"
+            ? "waitlisted"
+            : r.st === "지원"
+            ? "applied"
+            : "rejected";
         touchFacet(u, primaryRole);
         touched.add(u.slug);
       }
@@ -666,6 +704,12 @@ function main() {
         if (u) { touchFacet(u, "waitlisted"); touched.add(u.slug); }
       }
     }
+    for (const ap of r.apl || []) {
+      if (ap.s && !touched.has(ap.s)) {
+        const u = bySlug.get(ap.s.toLowerCase());
+        if (u) { touchFacet(u, "applied"); touched.add(u.slug); }
+      }
+    }
     for (const j of r.rj || []) {
       if (j.s && !touched.has(j.s)) {
         const u = bySlug.get(j.s.toLowerCase());
@@ -693,6 +737,7 @@ function main() {
       withScholarship,
       withRejected,
       withWaitlisted,
+      withApplied,
     },
     availableYears: Array.from(yearSet).sort((a, b) => b - a),
     specialTrackCounts,
