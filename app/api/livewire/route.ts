@@ -16,6 +16,7 @@ import {
   hydrateCompactRecord,
   getCompactSchoolRole,
   getCompactSearchText,
+  getCompactRecordCountries,
   TRACK_BIT_BY_KEY,
   type CompactIndexedDataset,
   type CompactLiveWireRecord,
@@ -278,11 +279,20 @@ export async function GET(request: Request) {
     if (mode === "meta") {
       const meta = loadPrebuiltMeta();
       if (meta) {
+        const baseForCountries = loadPrebuiltBaseDataset();
+        const fallbackCountryCounts: Record<string, number> = {};
+        if (!baseForCountries) {
+          for (const f of meta.schoolFacets || []) {
+            const cc = (f.countryCode || "").toUpperCase();
+            if (cc) fallbackCountryCounts[cc] = (fallbackCountryCounts[cc] || 0) + f.enrolledCount;
+          }
+        }
         return NextResponse.json(
           {
             success: true,
             summary: meta.summary,
             regionCounts: meta.regionCounts,
+            countryCounts: baseForCountries?.countryCounts || fallbackCountryCounts,
             schoolFacets: meta.schoolFacets,
             admissionTypeFacets: meta.admissionTypeFacets,
             majorFacets: meta.majorFacets,
@@ -303,7 +313,9 @@ export async function GET(request: Request) {
       facetBySlug,
       bySchoolSlug,
       byRegion,
+      byCountry,
       regionCounts,
+      countryCounts,
       admissionTypeFacets,
       majorFacets,
       topPairs,
@@ -334,7 +346,20 @@ export async function GET(request: Request) {
       const trackBit = trackFilter !== "ALL" ? TRACK_BIT_BY_KEY[trackFilter] : 0;
       const programTrack = (searchParams.get("programTrack") || "ALL").toLowerCase();
       const testFilter = searchParams.get("test") || "ALL";
-      const regionFilter = (searchParams.get("region") || "ALL").toUpperCase();
+      const regionFilterRaw = (searchParams.get("region") || "ALL").toUpperCase();
+      const countryParamRaw = (searchParams.get("country") || "ALL").toUpperCase();
+      // Allow either ?country=FR or ?region=CC:FR seamlessly
+      const countryFilter =
+        countryParamRaw !== "ALL"
+          ? countryParamRaw === "UK"
+            ? "GB"
+            : countryParamRaw
+          : regionFilterRaw.startsWith("CC:")
+          ? regionFilterRaw.slice(3) === "UK"
+            ? "GB"
+            : regionFilterRaw.slice(3)
+          : "ALL";
+      const regionFilter = regionFilterRaw.startsWith("CC:") ? "ALL" : regionFilterRaw;
       const offerFilter = searchParams.get("offers") || "ALL";
       const outcomeFilter = (searchParams.get("outcome") || "ALL").toUpperCase();
       const yearFilter = searchParams.get("year") || "ALL";
@@ -362,6 +387,7 @@ export async function GET(request: Request) {
       let candidatePool: CompactLiveWireRecord[] = records;
       let preFilteredSchool: string | null = null;
       let preFilteredRegion = false;
+      let preFilteredCountry = false;
 
       if (selectedSchools.length > 0) {
         let bestSlug = selectedSchools[0];
@@ -375,6 +401,9 @@ export async function GET(request: Request) {
         }
         candidatePool = bestArr;
         preFilteredSchool = bestSlug;
+      } else if (countryFilter !== "ALL") {
+        candidatePool = byCountry.get(countryFilter) || [];
+        preFilteredCountry = true;
       } else if (regionFilter !== "ALL") {
         candidatePool = byRegion.get(regionFilter) || [];
         preFilteredRegion = true;
@@ -418,6 +447,11 @@ export async function GET(request: Request) {
 
         if (testFilter !== "ALL" && r.tc !== testFilter) {
           return false;
+        }
+
+        if (countryFilter !== "ALL" && !preFilteredCountry) {
+          const countries = getCompactRecordCountries(r, uniBySlug);
+          if (!countries.has(countryFilter)) return false;
         }
 
         if (regionFilter !== "ALL" && !preFilteredRegion) {
@@ -694,6 +728,7 @@ export async function GET(request: Request) {
       if (includeMeta) {
         body.summary = summary;
         body.regionCounts = regionCounts;
+        body.countryCounts = countryCounts;
         body.schoolFacets = schoolFacets;
         body.admissionTypeFacets = admissionTypeFacets;
         body.majorFacets = majorFacets;

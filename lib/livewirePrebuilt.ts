@@ -96,6 +96,8 @@ export interface CompactIndexedDataset extends LiveWireMetaPayload {
   facetBySlug: Map<string, LiveWireSchoolFacet>;
   bySchoolSlug: Map<string, CompactLiveWireRecord[]>;
   byRegion: Map<string, CompactLiveWireRecord[]>;
+  byCountry: Map<string, CompactLiveWireRecord[]>;
+  countryCounts: Record<string, number>;
 }
 
 const DATA_DIR = path.join(process.cwd(), "data");
@@ -142,6 +144,36 @@ function buildUniMaps(): {
   return { uniBySlug, uniByName };
 }
 
+function inferFallbackCountry(reg: WorldRegion | undefined): string | null {
+  if (!reg) return null;
+  if (reg === "UK") return "GB";
+  if (reg === "KR" || reg === "US" || reg === "JP" || reg === "CN" || reg === "IN" || reg === "CA" || reg === "AU") {
+    return reg;
+  }
+  return null;
+}
+
+export function getCompactRecordCountries(
+  r: CompactLiveWireRecord,
+  uniBySlug: Map<string, UniversityLite>
+): Set<string> {
+  const out = new Set<string>();
+  const addSlug = (slug?: string) => {
+    if (!slug) return;
+    const cc = uniBySlug.get(slug.toLowerCase())?.countryCode;
+    if (cc) out.add(cc.toUpperCase());
+  };
+  addSlug(r.rs);
+  for (const b of r.aa) addSlug(b.s);
+  if (r.wl) for (const b of r.wl) addSlug(b.s);
+  if (r.rj) for (const b of r.rj) addSlug(b.s);
+  if (out.size === 0) {
+    const fb = inferFallbackCountry(r.rr);
+    if (fb) out.add(fb);
+  }
+  return out;
+}
+
 function indexCompactRecords(
   records: CompactLiveWireRecord[],
   meta: LiveWireMetaPayload,
@@ -150,6 +182,7 @@ function indexCompactRecords(
 ): CompactIndexedDataset {
   const bySchoolSlug = new Map<string, CompactLiveWireRecord[]>();
   const byRegion = new Map<string, CompactLiveWireRecord[]>();
+  const byCountry = new Map<string, CompactLiveWireRecord[]>();
   const recordIdSet = new Set<string>();
   const facetBySlug = new Map<string, LiveWireSchoolFacet>();
   for (const f of meta.schoolFacets) {
@@ -179,19 +212,31 @@ function indexCompactRecords(
     }
 
     const touched = new Set<string>();
-    if (r.rs) touched.add(r.rs.toLowerCase());
-    for (const b of r.aa) {
-      if (b.s) touched.add(b.s.toLowerCase());
+    const countries = new Set<string>();
+    const touchSlug = (slug?: string) => {
+      if (!slug) return;
+      const low = slug.toLowerCase();
+      touched.add(low);
+      const cc = uniBySlug.get(low)?.countryCode;
+      if (cc) countries.add(cc.toUpperCase());
+    };
+    touchSlug(r.rs);
+    for (const b of r.aa) touchSlug(b.s);
+    if (r.wl) for (const b of r.wl) touchSlug(b.s);
+    if (r.rj) for (const b of r.rj) touchSlug(b.s);
+
+    if (countries.size === 0) {
+      const fb = inferFallbackCountry(r.rr);
+      if (fb) countries.add(fb);
     }
-    if (r.wl) {
-      for (const b of r.wl) {
-        if (b.s) touched.add(b.s.toLowerCase());
+
+    for (const cc of countries) {
+      let arr = byCountry.get(cc);
+      if (!arr) {
+        arr = [];
+        byCountry.set(cc, arr);
       }
-    }
-    if (r.rj) {
-      for (const b of r.rj) {
-        if (b.s) touched.add(b.s.toLowerCase());
-      }
+      arr.push(r);
     }
 
     for (const sk of touched) {
@@ -204,6 +249,11 @@ function indexCompactRecords(
     }
   }
 
+  const countryCounts: Record<string, number> = {};
+  for (const [cc, arr] of byCountry.entries()) {
+    countryCounts[cc] = arr.length;
+  }
+
   return {
     ...meta,
     records,
@@ -213,6 +263,8 @@ function indexCompactRecords(
     facetBySlug,
     bySchoolSlug,
     byRegion,
+    byCountry,
+    countryCounts,
   };
 }
 

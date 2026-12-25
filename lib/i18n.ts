@@ -39,6 +39,8 @@ export function getDefaultRegionForLang(
   lang: Lang
 ): "US" | "JP" | "KR" | "CA" | "EU" | "CN" | "IN" | "LATAM" | "ASIA" {
   switch (lang) {
+    case "ko":
+      return "KR";
     case "ja":
       return "JP";
     case "zh":
@@ -55,10 +57,45 @@ export function getDefaultRegionForLang(
     case "id":
     case "th":
       return "ASIA";
-    case "ko":
     case "en":
     default:
       return "US";
+  }
+}
+
+/**
+ * Exact default Raw Dataset scope (country-level where available, otherwise region-level)
+ * so every visitor's default/selected language immediately surfaces their home universities!
+ * Format: "CC:<ISO2>" for exact country (e.g. "CC:FR", "CC:DE", "CC:JP", "CC:KR", "CC:US")
+ * or "<REGION>" for multi-country regions (e.g. "EU", "LATAM", "ASIA").
+ */
+export function getDefaultRawScopeForLang(lang: Lang): string {
+  switch (lang) {
+    case "ko":
+      return "CC:KR";
+    case "ja":
+      return "CC:JP";
+    case "fr":
+      return "CC:FR";
+    case "de":
+      return "CC:DE";
+    case "zh":
+      return "CC:CN";
+    case "hi":
+      return "CC:IN";
+    case "pt":
+      return "CC:BR";
+    case "es":
+      return "CC:ES";
+    case "id":
+      return "CC:ID";
+    case "th":
+      return "CC:TH";
+    case "vi":
+      return "CC:VN";
+    case "en":
+    default:
+      return "CC:US";
   }
 }
 

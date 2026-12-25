@@ -27,6 +27,9 @@ import {
   Building2,
   Lock,
   Crown,
+  SlidersHorizontal,
+  Globe2,
+  MoreHorizontal,
 } from "lucide-react";
 import type { LiveWireRecord, LiveWireSchoolFacet } from "@/app/api/livewire/route";
 import UniversityEmblem from "./UniversityEmblem";
@@ -34,7 +37,7 @@ import AmazonContextualShelf from "./AmazonContextualShelf";
 import { useApp } from "./AppContext";
 import { usePassEntitlement } from "./usePassEntitlement";
 import { FREE_RAW_LIMIT, PASS_PLANS } from "@/lib/premium";
-import { formatUniversityName, getDefaultRegionForLang } from "@/lib/i18n";
+import { formatUniversityName, getDefaultRawScopeForLang } from "@/lib/i18n";
 import { pickLang } from "@/lib/siteTranslations";
 import { getUi12, fmt12, localizeAdmissionType, localizeStatus } from "@/lib/locales12";
 import {
@@ -61,134 +64,171 @@ interface AdmissionTypeFacet {
   count: number;
 }
 
-const REGION_TABS: Array<{ key: string; label: string }> = [
-  { key: "ALL", label: "전체" },
-  { key: "US", label: "🇺🇸 미국" },
-  { key: "JP", label: "🇯🇵 일본" },
-  { key: "KR", label: "🇰🇷 한국" },
-  { key: "CA", label: "🇨🇦 캐나다" },
-  { key: "EU", label: "🇪🇺 유럽" },
-  { key: "CN", label: "🇨🇳 중국" },
-  { key: "IN", label: "🇮🇳 인도" },
-  { key: "LATAM", label: "🌎 남미" },
-  { key: "ASIA", label: "🌏 아시아" },
-  { key: "AU", label: "🇦🇺 호주·NZ" },
-  { key: "MEA", label: "🌍 중동·아프리카" },
+interface ScopeOption {
+  value: string; // "ALL", "CC:FR", "EU", etc.
+  flag: string;
+  labels: { ko: string; en: string; ja?: string; zh?: string; fr?: string; de?: string; es?: string; pt?: string };
+  group: "country" | "region";
+}
+
+const COUNTRY_SCOPE_OPTIONS: ScopeOption[] = [
+  { value: "CC:US", flag: "🇺🇸", labels: { ko: "미국", en: "United States", ja: "アメリカ", zh: "美国", fr: "États-Unis", de: "USA", es: "Estados Unidos", pt: "EUA" }, group: "country" },
+  { value: "CC:JP", flag: "🇯🇵", labels: { ko: "일본", en: "Japan", ja: "日本", zh: "日本", fr: "Japon", de: "Japan", es: "Japón", pt: "Japão" }, group: "country" },
+  { value: "CC:KR", flag: "🇰🇷", labels: { ko: "한국", en: "South Korea", ja: "韓国", zh: "韩国", fr: "Corée du Sud", de: "Südkorea", es: "Corea del Sur", pt: "Coreia do Sul" }, group: "country" },
+  { value: "CC:GB", flag: "🇬🇧", labels: { ko: "영국", en: "United Kingdom", ja: "イギリス", zh: "英国", fr: "Royaume-Uni", de: "Großbritannien", es: "Reino Unido", pt: "Reino Unido" }, group: "country" },
+  { value: "CC:FR", flag: "🇫🇷", labels: { ko: "프랑스", en: "France", ja: "フランス", zh: "法国", fr: "France", de: "Frankreich", es: "Francia", pt: "França" }, group: "country" },
+  { value: "CC:DE", flag: "🇩🇪", labels: { ko: "독일", en: "Germany", ja: "ドイツ", zh: "德国", fr: "Allemagne", de: "Deutschland", es: "Alemania", pt: "Alemanha" }, group: "country" },
+  { value: "CC:CA", flag: "🇨🇦", labels: { ko: "캐나다", en: "Canada", ja: "カナダ", zh: "加拿大", fr: "Canada", de: "Kanada", es: "Canadá", pt: "Canadá" }, group: "country" },
+  { value: "CC:CN", flag: "🇨🇳", labels: { ko: "중국", en: "China", ja: "中国", zh: "中国", fr: "Chine", de: "China", es: "China", pt: "China" }, group: "country" },
+  { value: "CC:IN", flag: "🇮🇳", labels: { ko: "인도", en: "India", ja: "インド", zh: "印度", fr: "Inde", de: "Indien", es: "India", pt: "Índia" }, group: "country" },
+  { value: "CC:BR", flag: "🇧🇷", labels: { ko: "브라질", en: "Brazil", ja: "ブラジル", zh: "巴西", fr: "Brésil", de: "Brasilien", es: "Brasil", pt: "Brasil" }, group: "country" },
+  { value: "CC:ES", flag: "🇪🇸", labels: { ko: "스페인", en: "Spain", ja: "スペイン", zh: "西班牙", fr: "Espagne", de: "Spanien", es: "España", pt: "Espanha" }, group: "country" },
+  { value: "CC:AU", flag: "🇦🇺", labels: { ko: "호주", en: "Australia", ja: "オーストラリア", zh: "澳大利亚", fr: "Australie", de: "Australien", es: "Australia", pt: "Austrália" }, group: "country" },
+  { value: "CC:MX", flag: "🇲🇽", labels: { ko: "멕시코", en: "Mexico", ja: "メキシコ", zh: "墨西哥", fr: "Mexique", de: "Mexiko", es: "México", pt: "México" }, group: "country" },
+  { value: "CC:CH", flag: "🇨🇭", labels: { ko: "스위스", en: "Switzerland", ja: "スイス", zh: "瑞士", fr: "Suisse", de: "Schweiz", es: "Suiza", pt: "Suíça" }, group: "country" },
+  { value: "CC:NL", flag: "🇳🇱", labels: { ko: "네덜란드", en: "Netherlands", ja: "オランダ", zh: "荷兰", fr: "Pays-Bas", de: "Niederlande", es: "Países Bajos", pt: "Países Baixos" }, group: "country" },
+  { value: "CC:IT", flag: "🇮🇹", labels: { ko: "이탈리아", en: "Italy", ja: "イタリア", zh: "意大利", fr: "Italie", de: "Italien", es: "Italia", pt: "Itália" }, group: "country" },
+  { value: "CC:SG", flag: "🇸🇬", labels: { ko: "싱가포르", en: "Singapore", ja: "シンガポール", zh: "新加坡", fr: "Singapour", de: "Singapur", es: "Singapur", pt: "Singapura" }, group: "country" },
+  { value: "CC:HK", flag: "🇭🇰", labels: { ko: "홍콩", en: "Hong Kong", ja: "香港", zh: "香港", fr: "Hong Kong", de: "Hongkong", es: "Hong Kong", pt: "Hong Kong" }, group: "country" },
+  { value: "CC:ID", flag: "🇮🇩", labels: { ko: "인도네시아", en: "Indonesia", ja: "インドネシア", zh: "印度尼西亚", fr: "Indonésie", de: "Indonesien", es: "Indonesia", pt: "Indonésia" }, group: "country" },
+  { value: "CC:TH", flag: "🇹🇭", labels: { ko: "태국", en: "Thailand", ja: "タイ", zh: "泰国", fr: "Thaïlande", de: "Thailand", es: "Tailandia", pt: "Tailândia" }, group: "country" },
+  { value: "CC:VN", flag: "🇻🇳", labels: { ko: "베트남", en: "Vietnam", ja: "ベトナム", zh: "越南", fr: "Vietnam", de: "Vietnam", es: "Vietnam", pt: "Vietnã" }, group: "country" },
 ];
 
-function getPopularSchoolsForLang(lang: Lang): Array<{ slug: string; label: string }> {
-  if (lang === "ja") {
-    return [
-      { slug: "utokyo", label: "東京大学" },
-      { slug: "kyoto", label: "京都大学" },
-      { slug: "waseda", label: "早稲田大学" },
-      { slug: "keio", label: "慶應義塾大学" },
-      { slug: "osaka", label: "大阪大学" },
-      { slug: "tohoku", label: "東北大学" },
-      { slug: "science-tokyo", label: "東京科学大" },
-      { slug: "nagoya", label: "名古屋大学" },
-      { slug: "hitotsubashi", label: "一橋大学" },
-      { slug: "kyushu", label: "九州大学" },
-    ];
+const REGION_SCOPE_OPTIONS: ScopeOption[] = [
+  { value: "EU", flag: "🇪🇺", labels: { ko: "유럽 전체", en: "All Europe", ja: "ヨーロッパ全体", zh: "欧洲全部", fr: "Toute l'Europe", de: "Ganz Europa", es: "Toda Europa", pt: "Toda a Europa" }, group: "region" },
+  { value: "LATAM", flag: "🌎", labels: { ko: "중남미 전체", en: "Latin America", ja: "中南米", zh: "拉丁美洲", fr: "Amérique latine", de: "Lateinamerika", es: "Latinoamérica", pt: "América Latina" }, group: "region" },
+  { value: "ASIA", flag: "🌏", labels: { ko: "아시아 전체", en: "All Asia", ja: "アジア全体", zh: "亚洲全部", fr: "Toute l'Asie", de: "Ganz Asien", es: "Toda Asia", pt: "Toda a Ásia" }, group: "region" },
+  { value: "MEA", flag: "🌍", labels: { ko: "중동·아프리카", en: "Middle East & Africa", ja: "中東・アフリカ", zh: "中东和非洲", fr: "Moyen-Orient & Afrique", de: "Naher Osten & Afrika", es: "Oriente Medio y África", pt: "Oriente Médio e África" }, group: "region" },
+];
+
+function getScopeLabel(opt: ScopeOption, lang: Lang): string {
+  const map = opt.labels as Record<string, string | undefined>;
+  return map[lang] || opt.labels.en;
+}
+
+const CURATED_SCOPE_CHIPS: Record<string, Array<{ slug: string; label?: string }>> = {
+  "CC:KR": [
+    { slug: "snu" }, { slug: "yonsei" }, { slug: "korea" }, { slug: "skku" },
+    { slug: "hanyang" }, { slug: "sogang" }, { slug: "kaist" }, { slug: "cau" },
+  ],
+  "CC:US": [
+    { slug: "harvard" }, { slug: "stanford" }, { slug: "mit" }, { slug: "ucla" },
+    { slug: "uc-berkeley" }, { slug: "columbia" }, { slug: "upenn" }, { slug: "princeton" },
+  ],
+  "CC:JP": [
+    { slug: "utokyo" }, { slug: "kyoto" }, { slug: "waseda" }, { slug: "keio" },
+    { slug: "osaka" }, { slug: "tohoku" }, { slug: "hitotsubashi" }, { slug: "meiji" },
+  ],
+  "CC:FR": [
+    { slug: "sorbonne" }, { slug: "polytechnique" }, { slug: "hec-paris" }, { slug: "sciences-po" },
+    { slug: "insead" }, { slug: "essec" }, { slug: "psl" }, { slug: "ens-lyon" },
+  ],
+  "CC:DE": [
+    { slug: "tum" }, { slug: "rwth-aachen" }, { slug: "lmu-munich" }, { slug: "heidelberg" },
+    { slug: "kit" }, { slug: "tu-berlin" }, { slug: "tu-dresden" }, { slug: "mannheim" },
+  ],
+  "CC:GB": [
+    { slug: "oxford" }, { slug: "cambridge" }, { slug: "imperial" }, { slug: "lse" },
+    { slug: "ucl" }, { slug: "edinburgh" }, { slug: "kcl" }, { slug: "warwick" },
+  ],
+  "CC:CN": [
+    { slug: "tsinghua" }, { slug: "peking" }, { slug: "fudan" }, { slug: "sjtu" },
+    { slug: "zju" }, { slug: "ustc" }, { slug: "duke-kunshan" }, { slug: "nyu-shanghai" },
+  ],
+  "CC:IN": [
+    { slug: "iit-bombay" }, { slug: "iit-delhi" }, { slug: "iit-madras" }, { slug: "iit-kanpur" },
+    { slug: "iisc" }, { slug: "bits-pilani" }, { slug: "iiit-hyderabad" }, { slug: "iit-roorkee" },
+  ],
+  "CC:BR": [
+    { slug: "usp" }, { slug: "unicamp" }, { slug: "ufrj" }, { slug: "fgv" },
+    { slug: "ita-br" }, { slug: "unesp" }, { slug: "ufmg" }, { slug: "ufrgs" },
+  ],
+  "CC:ES": [
+    { slug: "ie-university" }, { slug: "ucm-spain" }, { slug: "esade" }, { slug: "iese" },
+    { slug: "upf" }, { slug: "upc-spain" }, { slug: "ub-spain" }, { slug: "navarra" },
+  ],
+  "CC:CA": [
+    { slug: "utoronto" }, { slug: "waterloo" }, { slug: "mcgill" }, { slug: "ubc" },
+    { slug: "mcmaster" }, { slug: "sfu" }, { slug: "ualberta" },
+  ],
+  "CC:AU": [
+    { slug: "unsw" }, { slug: "usyd" }, { slug: "unimelb" }, { slug: "anu" },
+    { slug: "monash" }, { slug: "uq" },
+  ],
+  "CC:ID": [
+    { slug: "ui-id" }, { slug: "itb-id" }, { slug: "ugm-id" }, { slug: "binus-id" },
+  ],
+  "CC:TH": [
+    { slug: "mahidol" }, { slug: "chula" }, { slug: "kasetsart" }, { slug: "thammasat" },
+  ],
+  "CC:VN": [
+    { slug: "vnu-hcm" }, { slug: "vinuni-vn" }, { slug: "vnu-hanoi" }, { slug: "hust-vn" },
+  ],
+};
+
+function normalizeScopeKey(raw: string): string {
+  const up = raw.toUpperCase();
+  if (up === "US" || up === "KR" || up === "JP" || up === "CN" || up === "IN" || up === "CA" || up === "AU") {
+    return `CC:${up}`;
   }
-  if (lang === "zh") {
-    return [
-      { slug: "tsinghua", label: "清华大学" },
-      { slug: "peking", label: "北京大学" },
-      { slug: "fudan", label: "复旦大学" },
-      { slug: "sjtu", label: "上海交大" },
-      { slug: "zju", label: "浙江大学" },
-      { slug: "ustc", label: "中科大" },
-      { slug: "hku", label: "香港大学" },
-      { slug: "cuhk", label: "港中文" },
-      { slug: "snu", label: "首尔大学" },
-      { slug: "yonsei", label: "延世大学" },
-    ];
+  if (up === "UK") return "CC:GB";
+  return up;
+}
+
+function getQuickChipsForScope(
+  scope: string,
+  lang: Lang,
+  schoolFacets: LiveWireSchoolFacet[],
+  facetBySlug: Map<string, LiveWireSchoolFacet>
+): Array<{ slug: string; label: string }> {
+  const norm = normalizeScopeKey(scope);
+  const curated = CURATED_SCOPE_CHIPS[norm];
+  if (curated) {
+    return curated.map((item) => {
+      const meta = facetBySlug.get(item.slug);
+      return {
+        slug: item.slug,
+        label: meta
+          ? formatUniversityName(meta.nameLocalized, lang, meta.region)
+          : item.label || item.slug,
+      };
+    });
   }
-  if (lang === "hi") {
-    return [
-      { slug: "iit-bombay", label: "IIT Bombay" },
-      { slug: "iit-delhi", label: "IIT Delhi" },
-      { slug: "iit-madras", label: "IIT Madras" },
-      { slug: "iit-kanpur", label: "IIT Kanpur" },
-      { slug: "iisc", label: "IISc" },
-      { slug: "iim-ahmedabad", label: "IIM Ahmedabad" },
-      { slug: "iim-bangalore", label: "IIM Bangalore" },
-      { slug: "bits-pilani", label: "BITS Pilani" },
-      { slug: "iiit-hyderabad", label: "IIIT-H" },
-      { slug: "aiims-delhi", label: "AIIMS Delhi" },
-    ];
+  if (norm.startsWith("CC:")) {
+    const cc = norm.slice(3);
+    const dynamic = schoolFacets
+      .filter((f) => f.countryCode?.toUpperCase() === cc)
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 8);
+    if (dynamic.length > 0) {
+      return dynamic.map((f) => ({
+        slug: f.slug,
+        label: formatUniversityName(f.nameLocalized, lang, f.region),
+      }));
+    }
+  } else if (norm !== "ALL") {
+    const dynamic = schoolFacets
+      .filter((f) => (norm === "EU" ? f.region === "EU" || f.region === "UK" : f.region === norm))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 8);
+    if (dynamic.length > 0) {
+      return dynamic.map((f) => ({
+        slug: f.slug,
+        label: formatUniversityName(f.nameLocalized, lang, f.region),
+      }));
+    }
   }
-  if (lang === "pt") {
-    return [
-      { slug: "usp", label: "USP" },
-      { slug: "unicamp", label: "UNICAMP" },
-      { slug: "ita-br", label: "ITA" },
-      { slug: "ufrj", label: "UFRJ" },
-      { slug: "fgv", label: "FGV" },
-      { slug: "ufmg", label: "UFMG" },
-      { slug: "puc-rio", label: "PUC-Rio" },
-      { slug: "ufrgs", label: "UFRGS" },
-      { slug: "unesp", label: "UNESP" },
-      { slug: "harvard", label: "Harvard" },
-    ];
-  }
-  if (lang === "es") {
-    return [
-      { slug: "unam", label: "UNAM" },
-      { slug: "tec-monterrey", label: "Tec de Monterrey" },
-      { slug: "uc-chile", label: "UC Chile" },
-      { slug: "uchile", label: "U. de Chile" },
-      { slug: "uba", label: "UBA" },
-      { slug: "uniandes", label: "Uniandes" },
-      { slug: "unal", label: "UNAL" },
-      { slug: "pucp", label: "PUCP" },
-      { slug: "ipn-mx", label: "IPN" },
-      { slug: "itam", label: "ITAM" },
-    ];
-  }
-  if (lang === "de" || lang === "fr") {
-    return [
-      { slug: "eth-zurich", label: "ETH Zurich" },
-      { slug: "epfl", label: "EPFL" },
-      { slug: "tum", label: "TU Munich" },
-      { slug: "lmu-munich", label: "LMU Munich" },
-      { slug: "sorbonne", label: "Sorbonne" },
-      { slug: "polytechnique", label: "Polytechnique" },
-      { slug: "hec-paris", label: "HEC Paris" },
-      { slug: "oxford", label: "Oxford" },
-      { slug: "cambridge", label: "Cambridge" },
-      { slug: "tu-delft", label: "TU Delft" },
-    ];
-  }
-  if (lang === "en") {
-    return [
-      { slug: "harvard", label: "Harvard" },
-      { slug: "stanford", label: "Stanford" },
-      { slug: "mit", label: "MIT" },
-      { slug: "ucla", label: "UCLA" },
-      { slug: "uc-berkeley", label: "UC Berkeley" },
-      { slug: "oxford", label: "Oxford" },
-      { slug: "cambridge", label: "Cambridge" },
-      { slug: "columbia", label: "Columbia" },
-      { slug: "upenn", label: "UPenn" },
-      { slug: "princeton", label: "Princeton" },
-    ];
-  }
-  return [
-    { slug: "snu", label: "서울대" },
-    { slug: "yonsei", label: "연세대" },
-    { slug: "korea", label: "고려대" },
-    { slug: "skku", label: "성균관대" },
-    { slug: "hanyang", label: "한양대" },
-    { slug: "sogang", label: "서강대" },
-    { slug: "cau", label: "중앙대" },
-    { slug: "khu", label: "경희대" },
-    { slug: "kaist", label: "KAIST" },
-    { slug: "ewha", label: "이화여대" },
-    { slug: "harvard", label: "Harvard" },
-    { slug: "ucla", label: "UCLA" },
-  ];
+  // Global "ALL" fallback: show the visitor's home language top schools + global icons
+  const homeScope = getDefaultRawScopeForLang(lang);
+  const homeCurated = CURATED_SCOPE_CHIPS[homeScope] || CURATED_SCOPE_CHIPS["CC:US"];
+  return homeCurated.slice(0, 8).map((item) => {
+    const meta = facetBySlug.get(item.slug);
+    return {
+      slug: item.slug,
+      label: meta ? formatUniversityName(meta.nameLocalized, lang, meta.region) : item.slug,
+    };
+  });
 }
 
 // Common Korean / English abbreviations for effortless search
@@ -256,6 +296,7 @@ interface PairChoiceSummary {
 interface RawMetaCache {
   schoolFacets: LiveWireSchoolFacet[];
   regionCounts: Record<string, number>;
+  countryCounts: Record<string, number>;
   admissionTypeFacets: AdmissionTypeFacet[];
   majorFacets: AdmissionTypeFacet[];
   summary: SummaryStats | null;
@@ -324,7 +365,6 @@ export default function RawDatasetExplorer() {
   const { unlocked: passUnlocked, tier: passTier, startCheckout } = usePassEntitlement();
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [paywallToast, setPaywallToast] = useState<string | null>(null);
-  const popularSchools = useMemo(() => getPopularSchoolsForLang(lang), [lang]);
 
   const [records, setRecords] = useState<LiveWireRecord[]>([]);
   const [totalFiltered, setTotalFiltered] = useState<number>(0);
@@ -334,6 +374,9 @@ export default function RawDatasetExplorer() {
   );
   const [regionCounts, setRegionCounts] = useState<Record<string, number>>(
     () => cachedRawMeta?.regionCounts || {}
+  );
+  const [countryCounts, setCountryCounts] = useState<Record<string, number>>(
+    () => cachedRawMeta?.countryCounts || {}
   );
   const [admissionTypeFacets, setAdmissionTypeFacets] = useState<AdmissionTypeFacet[]>(
     () => cachedRawMeta?.admissionTypeFacets || []
@@ -393,18 +436,49 @@ export default function RawDatasetExplorer() {
     : "ALL";
   const [trackFilter, setTrackFilter] = useState<SpecialTrackKey | "ALL">(initialTrack);
 
-  const hasUrlRegion = Boolean(searchParams.get("region"));
+  const hasUrlScope = Boolean(searchParams.get("region") || searchParams.get("country"));
   const [regionFilter, setRegionFilter] = useState<string>(() => {
-    const param = searchParams.get("region");
-    if (param) return param.toUpperCase();
+    const ccParam = searchParams.get("country");
+    if (ccParam && ccParam.toUpperCase() !== "ALL") return `CC:${ccParam.toUpperCase() === "UK" ? "GB" : ccParam.toUpperCase()}`;
+    const regParam = searchParams.get("region");
+    if (regParam) return normalizeScopeKey(regParam);
     if (initialSchools.length > 0 || initialTrack !== "ALL") return "ALL";
-    return getDefaultRegionForLang(lang);
+    return getDefaultRawScopeForLang(lang);
   });
 
+  const userPickedScopeRef = useRef<boolean>(hasUrlScope);
+  const prevLangNonceRef = useRef<number>(langChangeNonce);
+
+  // Automatically sync main DB country to visitor's default/browser language on mount,
+  // and immediately switch to that country's universities whenever the user changes Navbar language!
   useEffect(() => {
-    if (hasUrlRegion || initialSchools.length > 0 || trackFilter !== "ALL") return;
-    setRegionFilter(getDefaultRegionForLang(lang));
-  }, [lang, langChangeNonce, hasUrlRegion, initialSchools.length, trackFilter]);
+    const userSwitchedLang = prevLangNonceRef.current !== langChangeNonce;
+    prevLangNonceRef.current = langChangeNonce;
+    if (userSwitchedLang) {
+      userPickedScopeRef.current = false;
+      setSelectedSchools([]);
+      setTrackFilter("ALL");
+      setRegionFilter(getDefaultRawScopeForLang(lang));
+      return;
+    }
+    if (userPickedScopeRef.current || initialSchools.length > 0 || trackFilter !== "ALL") return;
+    setRegionFilter(getDefaultRawScopeForLang(lang));
+  }, [lang, langChangeNonce, initialSchools.length, trackFilter]);
+
+  const [filtersOpen, setFiltersOpen] = useState<boolean>(() =>
+    Boolean(
+      searchParams.get("outcome") ||
+        searchParams.get("offers") ||
+        searchParams.get("year") ||
+        searchParams.get("type") ||
+        searchParams.get("major") ||
+        searchParams.get("specs") === "1" ||
+        searchParams.get("review") === "1" ||
+        searchParams.get("q")
+    )
+  );
+  const [exportMenuOpen, setExportMenuOpen] = useState<boolean>(false);
+  const exportMenuRef = useRef<HTMLDivElement | null>(null);
 
   const [offerFilter, setOfferFilter] = useState<"ALL" | "2+" | "3+" | "4+">(
     (searchParams.get("offers") as "ALL" | "2+" | "3+" | "4+") || "ALL"
@@ -456,7 +530,8 @@ export default function RawDatasetExplorer() {
       if (singleRoleFilter !== "ALL") p.set("singleRole", singleRoleFilter);
       if (pairChoiceSide !== "ALL") p.set("pairSide", pairChoiceSide);
       if (trackFilter !== "ALL") p.set("track", trackFilter);
-      if (regionFilter !== "ALL") p.set("region", regionFilter);
+      if (regionFilter.startsWith("CC:")) p.set("country", regionFilter.slice(3));
+      else if (regionFilter !== "ALL") p.set("region", regionFilter);
       if (offerFilter !== "ALL") p.set("offers", offerFilter);
       if (outcomeFilter !== "ALL") p.set("outcome", outcomeFilter);
       if (yearFilter !== "ALL") p.set("year", yearFilter);
@@ -501,6 +576,7 @@ export default function RawDatasetExplorer() {
         const meta: RawMetaCache = {
           schoolFacets: json.schoolFacets || [],
           regionCounts: json.regionCounts || {},
+          countryCounts: json.countryCounts || {},
           admissionTypeFacets: json.admissionTypeFacets || [],
           majorFacets: json.majorFacets || [],
           summary: json.summary || null,
@@ -510,6 +586,7 @@ export default function RawDatasetExplorer() {
         cachedRawMeta = meta;
         setSchoolFacets(meta.schoolFacets);
         setRegionCounts(meta.regionCounts);
+        setCountryCounts(meta.countryCounts);
         setAdmissionTypeFacets(meta.admissionTypeFacets);
         setMajorFacets(meta.majorFacets);
         setSummary(meta.summary);
@@ -606,6 +683,9 @@ export default function RawDatasetExplorer() {
       if (schoolPickerRef.current && !schoolPickerRef.current.contains(e.target as Node)) {
         setSchoolDropdownOpen(false);
       }
+      if (exportMenuRef.current && !exportMenuRef.current.contains(e.target as Node)) {
+        setExportMenuOpen(false);
+      }
     };
     document.addEventListener("mousedown", onOutside);
     return () => document.removeEventListener("mousedown", onOutside);
@@ -616,6 +696,44 @@ export default function RawDatasetExplorer() {
     for (const f of schoolFacets) m.set(f.slug, f);
     return m;
   }, [schoolFacets]);
+
+  const popularSchools = useMemo(
+    () => getQuickChipsForScope(regionFilter, lang, schoolFacets, facetBySlug),
+    [regionFilter, lang, schoolFacets, facetBySlug]
+  );
+
+  const getScopeCount = useCallback(
+    (scopeVal: string): number => {
+      if (scopeVal === "ALL") return summary?.total ?? regionCounts.ALL ?? 0;
+      if (scopeVal.startsWith("CC:")) {
+        const cc = scopeVal.slice(3);
+        if (countryCounts[cc] != null) return countryCounts[cc];
+        if (cc === "US" || cc === "KR" || cc === "JP" || cc === "CN" || cc === "IN" || cc === "CA" || cc === "AU") {
+          return regionCounts[cc] ?? 0;
+        }
+        return 0;
+      }
+      return regionCounts[scopeVal] ?? 0;
+    },
+    [summary, regionCounts, countryCounts]
+  );
+
+  const visibleSpecialTracks = useMemo(() => {
+    const showKoreanMed =
+      lang === "ko" || regionFilter === "CC:KR" || regionFilter === "KR" || trackFilter === "oriental";
+    return SPECIAL_TRACKS.filter((tr) => tr.key !== "oriental" || showKoreanMed);
+  }, [lang, regionFilter, trackFilter]);
+
+  const activeAdvancedCount =
+    (outcomeFilter !== "ALL" ? 1 : 0) +
+    (offerFilter !== "ALL" ? 1 : 0) +
+    (yearFilter !== "ALL" ? 1 : 0) +
+    (typeFilter !== "ALL" ? 1 : 0) +
+    (majorFilter !== "ALL" ? 1 : 0) +
+    (specsOnly ? 1 : 0) +
+    (reviewOnly ? 1 : 0) +
+    (scholarshipOnly ? 1 : 0) +
+    (query.trim() ? 1 : 0);
 
   const schoolSuggestions = useMemo(() => {
     return schoolFacets
@@ -632,6 +750,24 @@ export default function RawDatasetExplorer() {
 
   const addSchoolFilter = (slug: string) => {
     if (!slug || selectedSchools.includes(slug)) return;
+    const facet = facetBySlug.get(slug);
+    // If user picks a school outside the current country/region scope, automatically widen scope to ALL so it never yields 0 rows!
+    if (facet && regionFilter !== "ALL") {
+      if (regionFilter.startsWith("CC:")) {
+        const cc = regionFilter.slice(3);
+        if (facet.countryCode && facet.countryCode.toUpperCase() !== cc) {
+          userPickedScopeRef.current = true;
+          setRegionFilter("ALL");
+        }
+      } else if (
+        regionFilter === "EU"
+          ? facet.region !== "EU" && facet.region !== "UK"
+          : facet.region !== regionFilter
+      ) {
+        userPickedScopeRef.current = true;
+        setRegionFilter("ALL");
+      }
+    }
     setSelectedSchools((prev) => [...prev, slug]);
     setSingleRoleFilter("ALL");
     setPairChoiceSide("ALL");
@@ -644,7 +780,6 @@ export default function RawDatasetExplorer() {
     setSelectedSchools([slug]);
     setSingleRoleFilter("ALL");
     setPairChoiceSide("ALL");
-    setRegionFilter("ALL");
     setOfferFilter("ALL");
     setSchoolSearchInput("");
     setSchoolDropdownOpen(false);
@@ -685,7 +820,8 @@ export default function RawDatasetExplorer() {
     setSingleRoleFilter("ALL");
     setPairChoiceSide("ALL");
     setTrackFilter("ALL");
-    setRegionFilter("ALL");
+    userPickedScopeRef.current = false;
+    setRegionFilter(getDefaultRawScopeForLang(lang));
     setOfferFilter("ALL");
     setOutcomeFilter("ALL");
     setYearFilter("ALL");
@@ -829,7 +965,9 @@ export default function RawDatasetExplorer() {
       } else if (selectedSchools.length > 2) {
         params.set("schools", selectedSchools.join(","));
       }
-      if (regionFilter !== "ALL") params.set("region", regionFilter);
+      if (regionFilter.startsWith("CC:")) params.set("country", regionFilter.slice(3));
+      else if (regionFilter !== "ALL") params.set("region", regionFilter);
+      if (trackFilter !== "ALL") params.set("track", trackFilter);
       if (offerFilter !== "ALL") params.set("offers", offerFilter);
       if (outcomeFilter !== "ALL") params.set("outcome", outcomeFilter);
       if (yearFilter !== "ALL") params.set("year", yearFilter);
@@ -848,18 +986,20 @@ export default function RawDatasetExplorer() {
     }
   };
 
+  const defaultScopeForLang = getDefaultRawScopeForLang(lang);
   const hasActiveFilter =
     selectedSchools.length > 0 ||
-    regionFilter !== "ALL" ||
-    offerFilter !== "ALL" ||
-    outcomeFilter !== "ALL" ||
-    yearFilter !== "ALL" ||
-    typeFilter !== "ALL" ||
-    majorFilter !== "ALL" ||
-    specsOnly ||
-    reviewOnly ||
-    scholarshipOnly ||
-    query !== "";
+    trackFilter !== "ALL" ||
+    regionFilter !== defaultScopeForLang ||
+    activeAdvancedCount > 0;
+
+  const homeScopeOption = useMemo(
+    () =>
+      COUNTRY_SCOPE_OPTIONS.find((o) => o.value === defaultScopeForLang) ||
+      REGION_SCOPE_OPTIONS.find((o) => o.value === defaultScopeForLang) ||
+      COUNTRY_SCOPE_OPTIONS[0],
+    [defaultScopeForLang]
+  );
 
   const visibleRows = passUnlocked ? records : records.slice(0, FREE_RAW_LIMIT);
   const remainingCount = Math.max(0, totalFiltered - visibleRows.length);
@@ -908,156 +1048,153 @@ export default function RawDatasetExplorer() {
   };
 
   return (
-    <main className="max-w-[1640px] mx-auto px-3 sm:px-5 py-4 space-y-3">
-      <section className="nb-box bg-white overflow-hidden">
-        {/* Compact Dark Workbench Header */}
-        <div className="bg-[#18181B] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 bg-[#FDE047] text-[#111111] rounded-md px-2.5 py-1 text-xs font-black">
-              <Database className="w-3.5 h-3.5" />
-              <span>{t.raw.kicker}</span>
+    <main className="max-w-[1640px] mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-3">
+      <section className="nb-box bg-white overflow-visible">
+        {/* Ultra-Clean Compact Header (No duplicate Navbar Pass/Submit clutter!) */}
+        <div className="bg-[#18181B] text-white px-4 py-2.5 rounded-t-[10px] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="inline-flex items-center gap-1 bg-[#FDE047] text-[#111111] rounded-md px-2 py-0.5 text-[11px] font-black shrink-0">
+              <Database className="w-3 h-3" />
+              <span>RAW DB</span>
             </span>
-            <h1 className="text-base sm:text-lg font-black tracking-tight">
+            <h1 className="text-sm sm:text-base font-black tracking-tight truncate">
               {t.raw.title}
             </h1>
-            <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-0.5 text-xs font-black tabular text-[#FDE047]">
+            <span className="rounded-md bg-white/10 border border-white/15 px-2 py-0.5 text-[11px] font-black tabular text-[#FDE047] shrink-0">
               {loading
                 ? t.hero.loading
                 : `${totalFiltered.toLocaleString()} / ${(summary?.total || totalFiltered).toLocaleString()}`}
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          {/* Single Compact Export / Share Menu */}
+          <div ref={exportMenuRef} className="relative shrink-0">
             <button
               type="button"
-              onClick={handleCopyShareUrl}
-              className="rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+              onClick={() => setExportMenuOpen((v) => !v)}
+              className="rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
+              title={isKo ? "내보내기 및 링크 복사" : "Export & Share"}
             >
-              {copiedUrl ? <Check className="w-3.5 h-3.5 text-[#A3E635]" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedUrl ? t.raw.copiedLink : t.raw.copyLink}</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleExportCsv}
-              className="rounded-lg bg-white text-[#111111] hover:bg-[#FEF9C3] px-2.5 py-1.5 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
-            >
-              {passUnlocked ? <Download className="w-3.5 h-3.5" /> : <Lock className="w-3 h-3 text-amber-600" />}
-              <span>{t.raw.exportCsv}</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleExportJson}
-              className="rounded-lg bg-white/10 border border-white/20 hover:bg-white/20 text-white px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
-            >
-              {passUnlocked ? <FileJson className="w-3.5 h-3.5" /> : <Lock className="w-3 h-3 text-[#FDE047]" />}
-              <span>JSON</span>
-            </button>
-            <Link
-              href="/premium"
-              className={`rounded-lg px-2.5 py-1.5 text-xs font-black inline-flex items-center gap-1 transition ${
-                passUnlocked
-                  ? "bg-emerald-400/20 border border-emerald-400/50 text-emerald-300"
-                  : "bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111]"
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>
-                {passUnlocked ? ui.raw.passActive : ui.raw.unlockAllPass}
+              <MoreHorizontal className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">
+                {isKo ? "내보내기 · 공유" : lang === "ja" ? "出力・共有" : lang === "fr" ? "Exporter" : "Export"}
               </span>
-            </Link>
-            <Link
-              href="/crossadmit/register"
-              className="rounded-lg bg-[#A3E635] text-[#111111] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
-            >
-              <FilePlus2 className="w-3.5 h-3.5" />
-              <span>{t.nav.registerShort}</span>
-            </Link>
+            </button>
+
+            {exportMenuOpen && (
+              <div className="absolute right-0 top-full mt-1.5 z-40 w-48 rounded-xl border-2 border-[#18181B] bg-white text-[#111111] shadow-xl py-1 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    void handleCopyShareUrl();
+                    setExportMenuOpen(false);
+                  }}
+                  className="w-full px-3 py-2 text-left text-xs font-bold hover:bg-stone-100 flex items-center gap-2 cursor-pointer"
+                >
+                  {copiedUrl ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-stone-500" />}
+                  <span>{copiedUrl ? t.raw.copiedLink : t.raw.copyLink}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setExportMenuOpen(false);
+                    void handleExportCsv();
+                  }}
+                  className="w-full px-3 py-2 text-left text-xs font-bold hover:bg-stone-100 flex items-center justify-between gap-2 cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Download className="w-3.5 h-3.5 text-stone-500" />
+                    <span>{t.raw.exportCsv}</span>
+                  </span>
+                  {!passUnlocked && <Lock className="w-3 h-3 text-amber-600" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setExportMenuOpen(false);
+                    void handleExportJson();
+                  }}
+                  className="w-full px-3 py-2 text-left text-xs font-bold hover:bg-stone-100 flex items-center justify-between gap-2 cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <FileJson className="w-3.5 h-3.5 text-stone-500" />
+                    <span>Export JSON</span>
+                  </span>
+                  {!passUnlocked && <Lock className="w-3 h-3 text-amber-600" />}
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Filter Bar */}
-        <div className="p-3 sm:p-4 bg-[#FAFAF9] border-b border-stone-200 space-y-2.5">
-          {/* Primary Admission Track Switcher: Global / US / KR */}
-          <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-stone-200/80">
-            <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 mr-0.5">
-              {ui.raw.trackLabel}
-            </span>
-            {[
-              {
-                key: "ALL",
-                label: ui.raw.trackAll,
-                sub: "",
-              },
-              {
-                key: "US",
-                label: ui.raw.trackUs,
-                sub: "GPA · SAT · AP",
-              },
-              {
-                key: "KR",
-                label: ui.raw.trackKr,
-                sub: isKo ? "수능 · 내신 · 학종" : "CSAT · GPA",
-              },
-            ].map((item) => {
-              const active = regionFilter === item.key;
-              const cnt = regionCounts[item.key] ?? 0;
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => {
-                    setRegionFilter(item.key);
-                    setTrackFilter("ALL");
-                    setExpandedRowId(null);
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-xl border-2 px-3 py-1.5 text-xs font-black cursor-pointer transition ${
-                    active
-                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B] shadow-[2px_2px_0px_#FDE047]"
-                      : "bg-white text-stone-800 border-stone-300 hover:border-[#18181B] hover:bg-[#FEFCE8]"
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {item.sub && (
-                    <span
-                      className={`hidden sm:inline text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                        active ? "bg-white/15 text-white" : "bg-stone-100 text-stone-500"
-                      }`}
-                    >
-                      {item.sub}
-                    </span>
-                  )}
-                  {cnt > 0 && (
-                    <span className={`text-[10px] font-mono tabular ${active ? "text-[#FDE047]/90" : "text-stone-400"}`}>
-                      {cnt.toLocaleString()}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Row 1: Flexible University Include Search (1 school = all records containing it, 2+ = co-admitted!) */}
+        {/* Clean 2-Row Workbench Bar (+ Collapsible Advanced Filters) */}
+        <div className="p-3 bg-[#FAFAF9] border-b border-stone-200 space-y-2">
+          {/* ROW 1: Country/Region Scope + School Autocomplete + Pro/Grad Track + Collapsible Filters */}
           <div className="flex flex-wrap items-center gap-2">
-            <div ref={schoolPickerRef} className="relative flex-1 min-w-[260px] max-w-[540px]">
-              <div className="flex flex-wrap items-center gap-1.5 rounded-xl border-2 border-[#18181B] bg-white px-2.5 py-1.5">
-                <span className="text-[11px] font-black text-stone-500 whitespace-nowrap">
-                  {lang === "ko"
-                    ? "지원한 학교 필터"
-                    : lang === "zh"
-                    ? "申请院校筛选"
-                    : lang === "ja"
-                    ? "出願大学フィルター"
-                    : "Applied School"}
-                </span>
+            {/* 1. Language-First Country & Region Selector */}
+            <div className="relative flex items-center shrink-0">
+              <Globe2 className="w-3.5 h-3.5 absolute left-2.5 text-stone-500 pointer-events-none" />
+              <select
+                aria-label={isKo ? "국가 및 지역 선택" : "Country or Region"}
+                value={regionFilter}
+                onChange={(e) => {
+                  userPickedScopeRef.current = true;
+                  setRegionFilter(e.target.value);
+                  setSelectedSchools([]);
+                  setSingleRoleFilter("ALL");
+                  setPairChoiceSide("ALL");
+                  setExpandedRowId(null);
+                }}
+                className="rounded-xl border-2 border-[#18181B] bg-white pl-8 pr-7 py-1.5 text-xs font-black text-[#111111] cursor-pointer focus:outline-none max-w-[205px]"
+              >
+                <option value={homeScopeOption.value}>
+                  {homeScopeOption.flag} {getScopeLabel(homeScopeOption, lang)}
+                  {getScopeCount(homeScopeOption.value) > 0
+                    ? ` (${getScopeCount(homeScopeOption.value).toLocaleString()})`
+                    : ""}
+                </option>
+                <option value="ALL">
+                  🌐 {isKo ? "전 세계 전체" : lang === "ja" ? "全世界" : lang === "fr" ? "Monde entier" : lang === "de" ? "Weltweit" : "Global All"}
+                  {getScopeCount("ALL") > 0 ? ` (${getScopeCount("ALL").toLocaleString()})` : ""}
+                </option>
+                <optgroup label={isKo ? "국가별 DB" : lang === "ja" ? "国別" : lang === "fr" ? "Pays" : "Countries"}>
+                  {COUNTRY_SCOPE_OPTIONS.filter((o) => o.value !== homeScopeOption.value).map((opt) => {
+                    const cnt = getScopeCount(opt.value);
+                    return (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.flag} {getScopeLabel(opt, lang)}
+                        {cnt > 0 ? ` (${cnt.toLocaleString()})` : ""}
+                      </option>
+                    );
+                  })}
+                </optgroup>
+                <optgroup label={isKo ? "대륙·권역별" : lang === "ja" ? "地域別" : lang === "fr" ? "Régions" : "Regions"}>
+                  {REGION_SCOPE_OPTIONS.filter((o) => o.value !== homeScopeOption.value).map((opt) => {
+                    const cnt = getScopeCount(opt.value);
+                    return (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.flag} {getScopeLabel(opt, lang)}
+                        {cnt > 0 ? ` (${cnt.toLocaleString()})` : ""}
+                      </option>
+                    );
+                  })}
+                </optgroup>
+              </select>
+            </div>
+
+            {/* 2. Flexible School Picker (1 school = all records, 2+ = co-admitted!) */}
+            <div ref={schoolPickerRef} className="relative flex-1 min-w-[220px]">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-xl border-2 border-stone-300 focus-within:border-[#18181B] bg-white px-2.5 py-1 transition">
+                <Search className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                 {selectedSchools.map((slug) => {
                   const meta = facetBySlug.get(slug);
                   return (
                     <span
                       key={slug}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#18181B] text-[#FDE047] px-2 py-0.5 text-xs font-black"
+                      className="inline-flex items-center gap-1 rounded-md bg-[#18181B] text-[#FDE047] px-2 py-0.5 text-xs font-black"
                     >
                       {meta?.logoUrl && (
-                        <span className="w-4 h-4 rounded bg-white p-0.5 inline-flex items-center justify-center shrink-0">
+                        <span className="w-3.5 h-3.5 rounded bg-white p-[1px] inline-flex items-center justify-center shrink-0">
                           <img
                             src={meta.logoUrl}
                             alt={meta.shortName}
@@ -1072,7 +1209,7 @@ export default function RawDatasetExplorer() {
                         type="button"
                         onClick={() => removeSchoolFilter(slug)}
                         className="hover:text-white cursor-pointer ml-0.5"
-                        title="필터 제거"
+                        title="Remove"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -1096,7 +1233,7 @@ export default function RawDatasetExplorer() {
                     }
                   }}
                   placeholder={t.raw.schoolSearchPlaceholder}
-                  className="flex-1 min-w-[140px] text-xs font-bold text-[#111111] placeholder:text-stone-400 focus:outline-none bg-transparent py-0.5"
+                  className="flex-1 min-w-[130px] text-xs font-bold text-[#111111] placeholder:text-stone-400 focus:outline-none bg-transparent py-0.5"
                 />
               </div>
 
@@ -1105,11 +1242,11 @@ export default function RawDatasetExplorer() {
                 <div className="absolute left-0 right-0 top-full mt-1 z-30 bg-white border-2 border-[#18181B] rounded-xl shadow-xl max-h-72 overflow-y-auto divide-y divide-stone-100">
                   <div className="px-3 py-1.5 bg-[#FAFAF9] text-[10px] font-black text-stone-500">
                     {selectedSchools.length === 0
-                      ? lang === "ko"
-                        ? "지원한 학교 선택 시 최종 등록 · 합격 · 대기(WL) · 불합격 기록이 모두 표시됩니다"
-                        : "Shows all applicants who applied to this school (Enrolled, Admitted, Waitlisted & Rejected)"
-                      : lang === "ko"
-                      ? "추가 선택 시 선택한 대학들에 모두 지원·포함된 기록만 필터링됩니다"
+                      ? isKo
+                        ? "학교 선택 시 최종 등록 · 합격 · 대기(WL) · 불합격 기록이 모두 표시됩니다"
+                        : "Shows all applicants who applied to this school (Enrolled, Admitted, WL & Rejected)"
+                      : isKo
+                      ? "추가 선택 시 선택한 대학들에 모두 합격·지원한 기록만 필터링됩니다"
                       : "Filters records that include all selected universities"}
                   </div>
                   {schoolSuggestions.map((f) => (
@@ -1145,114 +1282,145 @@ export default function RawDatasetExplorer() {
               )}
             </div>
 
-            {/* One-Click Popular Single School Chips (with official logos!) */}
-            <div className="flex flex-wrap items-center gap-1">
+            {/* 3. Compact Pro & Grad Track Selector (Replaces the 9 noisy colored pills!) */}
+            <select
+              aria-label={isKo ? "전문·대학원 트랙" : "Pro & Grad Track"}
+              value={trackFilter}
+              onChange={(e) => {
+                const val = e.target.value as SpecialTrackKey | "ALL";
+                setTrackFilter(val);
+                if (val !== "ALL") {
+                  userPickedScopeRef.current = true;
+                  setRegionFilter("ALL");
+                }
+                setExpandedRowId(null);
+              }}
+              className={`rounded-xl border px-2.5 py-1.5 text-xs font-black cursor-pointer focus:outline-none shrink-0 ${
+                trackFilter !== "ALL"
+                  ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                  : "bg-white text-stone-700 border-stone-300 hover:border-[#18181B]"
+              }`}
+            >
+              <option value="ALL">
+                {pickLang(lang, {
+                  ko: "트랙: 전체",
+                  en: "Track: All",
+                  zh: "类别: 全部",
+                  ja: "トラック: すべて",
+                  fr: "Filière: Toutes",
+                  de: "Track: Alle",
+                  es: "Área: Todas",
+                  pt: "Área: Todas",
+                })}
+              </option>
+              {visibleSpecialTracks.map((tr) => {
+                const cnt = specialTrackCounts[tr.key] || 0;
+                return (
+                  <option key={tr.key} value={tr.key}>
+                    {tr.icon} {pickLang(lang, tr.label)}
+                    {cnt > 0 ? ` (${cnt.toLocaleString()})` : ""}
+                  </option>
+                );
+              })}
+            </select>
+
+            {/* 4. Collapsible Advanced Filters Toggle */}
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((v) => !v)}
+              className={`rounded-xl border px-3 py-1.5 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition shrink-0 ${
+                filtersOpen || activeAdvancedCount > 0
+                  ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                  : "bg-white text-stone-700 border-stone-300 hover:border-[#18181B]"
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>
+                {pickLang(lang, {
+                  ko: "상세 필터",
+                  en: "Filters",
+                  ja: "詳細フィルター",
+                  zh: "筛选",
+                  fr: "Filtres",
+                  de: "Filter",
+                  es: "Filtros",
+                  pt: "Filtros",
+                })}
+              </span>
+              {activeAdvancedCount > 0 && (
+                <span className="rounded-full bg-[#FDE047] text-[#111111] px-1.5 py-0 text-[10px] font-black tabular">
+                  {activeAdvancedCount}
+                </span>
+              )}
+              {filtersOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+            </button>
+
+            {hasActiveFilter && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className={`rounded-lg border px-2.5 py-1.5 text-xs font-black cursor-pointer transition ${
-                  !hasActiveFilter
-                    ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                    : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
-                }`}
+                title={t.raw.resetFilters}
+                className="rounded-xl border border-stone-300 bg-white hover:bg-stone-100 px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
               >
-                {t.raw.allOffers}
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">{t.raw.resetFilters}</span>
               </button>
-              {popularSchools.map((chip) => {
-                const meta = facetBySlug.get(chip.slug);
-                const active = selectedSchools.includes(chip.slug);
-                return (
-                  <button
-                    key={chip.slug}
-                    type="button"
-                    onClick={() => {
-                      if (active) removeSchoolFilter(chip.slug);
-                      else setSingleSchoolFilter(chip.slug);
-                    }}
-                    className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-bold cursor-pointer transition ${
-                      active
-                        ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                        : "bg-white text-stone-700 border-stone-300 hover:bg-[#FEF9C3]"
-                    }`}
-                    title={`${meta?.name || chip.label} 포함 전체 데이터 보기`}
-                  >
-                    {meta?.logoUrl && (
-                      <span className="w-3.5 h-3.5 rounded bg-white p-[1px] inline-flex items-center justify-center shrink-0">
-                        <img
-                          src={meta.logoUrl}
-                          alt={chip.label}
-                          loading="lazy"
-                          className="w-full h-full object-contain"
-                        />
-                      </span>
-                    )}
-                    <span>{chip.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            )}
           </div>
 
-          {/* Row 1.5: Special Categories & Professional Schools (Law, MBA, Med/MD, Dent/DDS, Pharm, Oriental, Vet, PhD) */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-stone-200/80">
-            <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 mr-1">
-              {pickLang(lang, {
-                ko: "특별 카테고리",
-                en: "Pro & Grad Tracks",
-                zh: "专业学院",
-                ja: "専門大学院",
-                es: "Especiales",
-                pt: "Especiais",
-              })}
-              :
-            </span>
+          {/* ROW 2: Dynamic 1-Line Quick University Chips for Current Country/Language */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
             <button
               type="button"
-              onClick={() => setTrackFilter("ALL")}
-              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition ${
-                trackFilter === "ALL"
+              onClick={() => {
+                setSelectedSchools([]);
+                setSingleRoleFilter("ALL");
+                setPairChoiceSide("ALL");
+                setExpandedRowId(null);
+              }}
+              className={`rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition whitespace-nowrap shrink-0 ${
+                selectedSchools.length === 0
                   ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                  : "bg-white text-stone-600 border-stone-300 hover:bg-stone-100"
+                  : "bg-white text-stone-700 border-stone-300 hover:bg-stone-100"
               }`}
             >
-              <span>{lang === "ko" ? "전체" : "All"}</span>
+              {isKo ? "전체" : lang === "ja" ? "すべて" : lang === "fr" ? "Tous" : "All"}
             </button>
-            {SPECIAL_TRACKS.map((tr) => {
-              const active = trackFilter === tr.key;
-              const cnt = specialTrackCounts[tr.key] || 0;
+            {popularSchools.map((chip) => {
+              const meta = facetBySlug.get(chip.slug);
+              const active = selectedSchools.includes(chip.slug);
               return (
                 <button
-                  key={tr.key}
+                  key={chip.slug}
                   type="button"
                   onClick={() => {
-                    const next = active ? "ALL" : tr.key;
-                    setTrackFilter(next);
-                    if (next !== "ALL") {
-                      setRegionFilter("ALL");
-                    }
-                    setExpandedRowId(null);
+                    if (active) removeSchoolFilter(chip.slug);
+                    else setSingleSchoolFilter(chip.slug);
                   }}
-                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold cursor-pointer transition whitespace-nowrap shrink-0 ${
                     active
-                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B] shadow-[2px_2px_0px_#FDE047]"
-                      : `${tr.accentBg} ${tr.accentText} ${tr.accentBorder} hover:border-[#18181B]`
+                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                      : "bg-white text-stone-700 border-stone-200 hover:border-[#18181B] hover:bg-[#FEF9C3]"
                   }`}
-                  title={pickLang(lang, tr.description)}
                 >
-                  <span>{tr.icon}</span>
-                  <span>{pickLang(lang, tr.label)}</span>
-                  {cnt > 0 && (
-                    <span className={`text-[10px] font-mono tabular ${active ? "text-[#FDE047]/90" : "opacity-75"}`}>
-                      {cnt.toLocaleString()}
+                  {meta?.logoUrl && (
+                    <span className="w-3.5 h-3.5 rounded bg-white p-[1px] inline-flex items-center justify-center shrink-0">
+                      <img
+                        src={meta.logoUrl}
+                        alt={chip.label}
+                        loading="lazy"
+                        className="w-full h-full object-contain"
+                      />
                     </span>
                   )}
+                  <span>{chip.label}</span>
                 </button>
               );
             })}
             {activeTrackMeta?.vsPairHref && (
               <Link
                 href={activeTrackMeta.vsPairHref}
-                className="ml-auto inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] px-2.5 py-1 text-xs font-black text-[#111111]"
+                className="ml-auto inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] px-2.5 py-1 text-xs font-black text-[#111111] whitespace-nowrap shrink-0"
               >
                 <BarChart3 className="w-3.5 h-3.5" />
                 <span>{pickLang(lang, activeTrackMeta.shortLabel)} {rui.vsSnuSuffix}</span>
@@ -1260,32 +1428,9 @@ export default function RawDatasetExplorer() {
             )}
           </div>
 
-          {/* Row 2: Region + Offer Count + Year + Admission Type + Toggles + Search */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <div className="flex flex-wrap items-center gap-1 bg-white border border-stone-200 rounded-lg p-0.5">
-                {REGION_TABS.map((reg) => {
-                  const cnt = regionCounts[reg.key] ?? 0;
-                  if (reg.key !== "ALL" && cnt === 0) return null;
-                  const active = regionFilter === reg.key;
-                  return (
-                    <button
-                      key={reg.key}
-                      type="button"
-                      onClick={() => setRegionFilter(reg.key)}
-                      className={`rounded-md px-2 py-1 text-[11px] font-black cursor-pointer transition ${
-                        active
-                          ? "bg-[#18181B] text-[#FDE047]"
-                          : "text-stone-600 hover:bg-stone-100"
-                      }`}
-                    >
-                      {(t.regions as Record<string, string>)[reg.key] || reg.label}
-                      <span className="ml-1 opacity-70 tabular">{cnt.toLocaleString()}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
+          {/* COLLAPSIBLE ADVANCED FILTERS DRAWER (Hidden by default for crisp zero-clutter layout!) */}
+          {filtersOpen && (
+            <div className="pt-2.5 border-t border-stone-200/80 flex flex-wrap items-center gap-1.5">
               <select
                 value={outcomeFilter}
                 onChange={(e) =>
@@ -1364,6 +1509,17 @@ export default function RawDatasetExplorer() {
                 ))}
               </select>
 
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t.raw.searchPlaceholder}
+                  className="rounded-lg border border-stone-300 bg-white pl-8 pr-3 py-1.5 text-xs font-bold w-48 focus:outline-none focus:border-[#18181B]"
+                />
+              </div>
+
               <button
                 type="button"
                 onClick={() => setSpecsOnly((v) => !v)}
@@ -1399,9 +1555,7 @@ export default function RawDatasetExplorer() {
               >
                 {t.raw.scholarshipOnly}
               </button>
-            </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setExpandAllReviews((v) => !v)}
@@ -1418,30 +1572,8 @@ export default function RawDatasetExplorer() {
                 )}
                 <span>{expandAllReviews ? t.raw.collapseAll : t.raw.expandAll}</span>
               </button>
-
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-400" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t.raw.searchPlaceholder}
-                  className="rounded-lg border border-stone-300 bg-white pl-8 pr-3 py-1.5 text-xs font-bold w-56 focus:outline-none focus:border-[#18181B]"
-                />
-              </div>
-
-              {hasActiveFilter && (
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="rounded-lg border border-stone-300 bg-white hover:bg-stone-100 px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{t.raw.resetFilters}</span>
-                </button>
-              )}
             </div>
-          </div>
+          )}
 
           {/* LIVE SINGLE-SCHOOL SUMMARY RIBBON (등록 + 동시합격 모두 포함!) */}
           {isSingleMode && primarySchoolMeta && singleSchoolStats && (
