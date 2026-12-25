@@ -267,6 +267,14 @@ export async function buildVsPairData(options: {
       return true;
     })
     .sort((a, b) => {
+      const mixId = (s: string) => {
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      };
       const isSeedA = /^(?:ca|adm)-2027-/.test(a.id) ? 1 : 0;
       const isSeedB = /^(?:ca|adm)-2027-/.test(b.id) ? 1 : 0;
       if (isSeedA !== isSeedB) return isSeedA - isSeedB;
@@ -274,18 +282,20 @@ export async function buildVsPairData(options: {
       const sideB = resolveSubmissionChoiceSide(b, leftUni, rightUni);
       const directA = sideA === "LEFT" || sideA === "RIGHT" ? 20 : 0;
       const directB = sideB === "LEFT" || sideB === "RIGHT" ? 20 : 0;
-      const scoreA =
-        directA +
-        getReviewQualityBoost(a.id, a.review || a.quote, a.subreddit) +
-        (a.review && a.review.length >= 25 ? 4 : a.review && a.review.length >= 8 ? 2 : 0) +
-        (a.specs?.gpa || a.specs?.testScore ? 3 : 0);
-      const scoreB =
-        directB +
-        getReviewQualityBoost(b.id, b.review || b.quote, b.subreddit) +
-        (b.review && b.review.length >= 25 ? 4 : b.review && b.review.length >= 8 ? 2 : 0) +
-        (b.specs?.gpa || b.specs?.testScore ? 3 : 0);
-      if (scoreB !== scoreA) return scoreB - scoreA;
-      return (b.year || 0) - (a.year || 0);
+      const tierA = Math.floor(
+        (directA +
+          getReviewQualityBoost(a.id, a.review || a.quote, a.subreddit) +
+          (a.review && a.review.length >= 25 ? 4 : a.review && a.review.length >= 8 ? 2 : 0) +
+          (a.specs?.gpa || a.specs?.testScore ? 3 : 0)) / 4
+      );
+      const tierB = Math.floor(
+        (directB +
+          getReviewQualityBoost(b.id, b.review || b.quote, b.subreddit) +
+          (b.review && b.review.length >= 25 ? 4 : b.review && b.review.length >= 8 ? 2 : 0) +
+          (b.specs?.gpa || b.specs?.testScore ? 3 : 0)) / 4
+      );
+      if (tierB !== tierA) return tierB - tierA;
+      return mixId(a.id) - mixId(b.id);
     });
 
   const admIds = getAdmissionIdSet();

@@ -665,24 +665,34 @@ export async function GET(request: Request) {
         };
         sorted = [...finalFiltered].sort((a, b) => nameOf(a).localeCompare(nameOf(b), "ko"));
       } else if (isPairMode && primarySchoolSlug && secondSchoolSlug) {
+        const mixId = (s: string) => {
+          let h = 2166136261;
+          for (let i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+          }
+          return h >>> 0;
+        };
         sorted = [...finalFiltered].sort((a, b) => {
           const rsA = a.rs?.toLowerCase();
           const rsB = b.rs?.toLowerCase();
           const dA = rsA === primarySchoolSlug || rsA === secondSchoolSlug ? 1 : 0;
           const dB = rsB === primarySchoolSlug || rsB === secondSchoolSlug ? 1 : 0;
           if (dB !== dA) return dB - dA;
-          const rA =
-            getReviewQualityBoost(a.id, a.rv, a.sl) +
-            (a.gp || a.ts ? 2 : 0) +
-            (a.rv ? 2 : 0) +
-            (a.at !== "-" ? 1 : 0);
-          const rB =
-            getReviewQualityBoost(b.id, b.rv, b.sl) +
-            (b.gp || b.ts ? 2 : 0) +
-            (b.rv ? 2 : 0) +
-            (b.at !== "-" ? 1 : 0);
-          if (rB !== rA) return rB - rA;
-          return b.yr - a.yr;
+          const tA = Math.floor(
+            (getReviewQualityBoost(a.id, a.rv, a.sl) +
+              (a.gp || a.ts ? 2 : 0) +
+              (a.rv ? 2 : 0) +
+              (a.at !== "-" ? 1 : 0)) / 4
+          );
+          const tB = Math.floor(
+            (getReviewQualityBoost(b.id, b.rv, b.sl) +
+              (b.gp || b.ts ? 2 : 0) +
+              (b.rv ? 2 : 0) +
+              (b.at !== "-" ? 1 : 0)) / 4
+          );
+          if (tB !== tA) return tB - tA;
+          return mixId(a.id) - mixId(b.id);
         });
       }
 

@@ -555,26 +555,73 @@ function main() {
   }
   console.log(`Dedup summary: consumedAdmIds=${consumedAdmIds.size}, droppedContentDups=${droppedContentDups}, finalRows=${deduped.length}`);
 
-  // Pre-compute sort keys (zero regexes inside sort!)
-  const sortMeta = new Map<string, { seed: number; score: number }>();
+  // Deterministic FNV-1a mix hash so default DB order blends years (2000–2027), schools & regions naturally
+  // while keeping rich, real records at the top (explicit year_desc/year_asc/latest sorts remain in API).
+  const mixHash = (str: string): number => {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  };
+
+  // Pre-compute coarse quality bucket + deterministic mix hash (zero year-desc bias!)
+  const sortMeta = new Map<string, { seed: number; tier: number; mix: number }>();
   for (const r of deduped) {
+    const rawScore =
+      getReviewQualityBoost(r.id, r.rv, r.sl) +
+      (r.oc >= 3 ? 6 : r.oc === 2 ? 4 : 0) +
+      (r.gp || r.ts ? 3 : 0) +
+      (r.rv ? 3 : 0) +
+      (r.sc ? 2 : 0);
+    // Coarse quality tier (0..4) so high-quality records from 2005, 2014, 2019, 2025, 2026 share the same top tier and blend!
+    const tier = Math.min(4, Math.floor(Math.max(0, rawScore) / 5));
     sortMeta.set(r.id, {
       seed: !r.us && /^(?:ca|adm)-2027-/.test(r.id) ? 1 : 0,
-      score:
-        getReviewQualityBoost(r.id, r.rv, r.sl) +
-        (r.oc >= 3 ? 6 : r.oc === 2 ? 4 : 0) +
-        (r.gp || r.ts ? 3 : 0) +
-        (r.rv ? 3 : 0) +
-        (r.sc ? 2 : 0),
+      tier,
+      mix: mixHash(`${r.id}|${r.yr}|${r.rs || r.ru || ""}`),
     });
   }
   deduped.sort((a, b) => {
     const ma = sortMeta.get(a.id)!;
     const mb = sortMeta.get(b.id)!;
     if (ma.seed !== mb.seed) return ma.seed - mb.seed;
-    if (mb.score !== ma.score) return mb.score - ma.score;
-    return b.yr - a.yr;
+    if (mb.tier !== ma.tier) return mb.tier - ma.tier;
+    return ma.mix - mb.mix;
   });
+
+  // Interleave top-tier records across distinct years so page 1 immediately showcases 2003–2026 diversity
+  const TOP_WINDOW = Math.min(deduped.length, 4000);
+  const byYrBuckets = new Map<number, CompactLiveWireRecord[]>();
+  for (let i = 0; i < TOP_WINDOW; i++) {
+    const rec = deduped[i];
+    const y = rec.yr || 2025;
+    let b = byYrBuckets.get(y);
+    if (!b) {
+      b = [];
+      byYrBuckets.set(y, b);
+    }
+    b.push(rec);
+  }
+  const yrKeys = Array.from(byYrBuckets.keys()).sort((a, b) => mixHash(`y-${a}`) - mixHash(`y-${b}`));
+  const interleaved: CompactLiveWireRecord[] = [];
+  let round = 0;
+  while (interleaved.length < TOP_WINDOW) {
+    let pushedAny = false;
+    for (const y of yrKeys) {
+      const b = byYrBuckets.get(y)!;
+      if (round < b.length) {
+        interleaved.push(b[round]);
+        pushedAny = true;
+      }
+    }
+    if (!pushedAny) break;
+    round++;
+  }
+  for (let i = 0; i < interleaved.length; i++) {
+    deduped[i] = interleaved[i];
+  }
 
   // Facets + Summary + Track Bitmask
   const schoolCounts = new Map<string, LiveWireSchoolFacet>();

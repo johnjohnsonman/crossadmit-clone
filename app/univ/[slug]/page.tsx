@@ -214,6 +214,14 @@ export default async function UniversityLoungePage({ params }: PageProps) {
     .map((c) => ({ ...c, reasonsLeft: [], reasonsRight: [], subBreakdown: [] }));
 
   const allAdms = getAdmissionRecords();
+  const mixHash = (str: string) => {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  };
   const admissions = allAdms
     .filter(
       (a) =>
@@ -221,6 +229,7 @@ export default async function UniversityLoungePage({ params }: PageProps) {
         a.university === baseUni.name.ko ||
         (a.universityEn || "").toLowerCase() === baseUni.name.en.toLowerCase()
     )
+    .sort((a, b) => mixHash(`${a.id}|${a.year}`) - mixHash(`${b.id}|${b.year}`))
     .slice(0, 60);
   const initialRawCount = countAppliedForUniversity(
     baseUni.slug,
