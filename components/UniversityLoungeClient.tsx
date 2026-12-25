@@ -76,6 +76,27 @@ function UniversityLoungeDetailInner({
     return "free";
   };
   const [activeTab, setActiveTab] = useState<TabKey>(resolveInitialTab);
+  const [tabHydrated, setTabHydrated] = useState(false);
+
+  useEffect(() => {
+    setTabHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !tabHydrated) return;
+    try {
+      const url = new URL(window.location.href);
+      if (activeTab !== "free") url.searchParams.set("tab", activeTab);
+      else url.searchParams.delete("tab");
+      const nextHref = `${url.pathname}${url.search}${url.hash}`;
+      const curHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (nextHref !== curHref) {
+        window.history.replaceState(window.history.state, "", nextHref);
+      }
+    } catch {
+      // ignore
+    }
+  }, [tabHydrated, activeTab]);
 
   const [university, setUniversity] = useState<UniversityProfile | null>(initialUniversity);
   const [comparisons, setComparisons] = useState<ComputedComparison[]>(initialComparisons);

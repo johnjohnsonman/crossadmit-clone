@@ -214,21 +214,80 @@ export default function WorldUniversityMap({
 
   const selectedCity = selectedCitySlug ? cityBySlug.get(selectedCitySlug) || null : null;
   const selectedUni = selectedUniSlug ? uniBySlug.get(selectedUniSlug) || null : null;
+  const [urlHydrated, setUrlHydrated] = useState(false);
 
-  // Read optional ?uni= query param on mount
+  // Restore exact ?city=, ?uni=, ?sort= from URL on mount (critical for Browser Back!)
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const sp = new URLSearchParams(window.location.search);
-    const uParam = sp.get("uni")?.toLowerCase().trim();
-    const cParam = sp.get("city")?.toLowerCase().trim();
-    if (uParam && uniBySlug.has(uParam)) {
-      setSelectedUniSlug(uParam);
-      const u = uniBySlug.get(uParam)!;
-      if (cityBySlug.has(u.citySlug)) setSelectedCitySlug(u.citySlug);
-    } else if (cParam && cityBySlug.has(cParam)) {
-      setSelectedCitySlug(cParam);
+    const applyFromUrl = (shouldFly: boolean) => {
+      const sp = new URLSearchParams(window.location.search);
+      const uParam = sp.get("uni")?.toLowerCase().trim() || null;
+      const cParam = sp.get("city")?.toLowerCase().trim() || null;
+      const sParam = sp.get("sort")?.toLowerCase().trim() as SortMode | undefined;
+
+      if (sParam === "rank" || sParam === "db" || sParam === "rate") {
+        setSortMode(sParam);
+      }
+
+      if (uParam && uniBySlug.has(uParam)) {
+        const u = uniBySlug.get(uParam)!;
+        setSelectedUniSlug(uParam);
+        if (cParam && cityBySlug.has(cParam)) setSelectedCitySlug(cParam);
+        else if (cityBySlug.has(u.citySlug)) setSelectedCitySlug(u.citySlug);
+        if (shouldFly && mapRef.current) {
+          mapRef.current.flyTo({ center: [u.lng, u.lat], zoom: Math.max(mapRef.current.getZoom(), 11.8), duration: 500 });
+        }
+      } else if (cParam && cityBySlug.has(cParam)) {
+        const c = cityBySlug.get(cParam)!;
+        setSelectedUniSlug(null);
+        setSelectedCitySlug(cParam);
+        if (shouldFly && mapRef.current) {
+          mapRef.current.flyTo({ center: [c.lng, c.lat], zoom: 10.8, duration: 500 });
+        }
+      } else if (!initialCitySlug && !initialUniSlug) {
+        setSelectedUniSlug(null);
+        setSelectedCitySlug(null);
+      }
+    };
+
+    applyFromUrl(false);
+    setUrlHydrated(true);
+
+    const onPopState = () => applyFromUrl(true);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [uniBySlug, cityBySlug, initialCitySlug, initialUniSlug]);
+
+  // Persist current city / university / sort directly into URL history entry so Browser Back restores exact state!
+  useEffect(() => {
+    if (typeof window === "undefined" || !urlHydrated) return;
+    try {
+      const url = new URL(window.location.href);
+      // On /map/[city], only add ?city= if user switched away from initialCitySlug
+      if (selectedCitySlug && selectedCitySlug !== initialCitySlug) {
+        url.searchParams.set("city", selectedCitySlug);
+      } else {
+        url.searchParams.delete("city");
+      }
+      if (selectedUniSlug) {
+        url.searchParams.set("uni", selectedUniSlug);
+      } else {
+        url.searchParams.delete("uni");
+      }
+      if (sortMode !== "db") {
+        url.searchParams.set("sort", sortMode);
+      } else {
+        url.searchParams.delete("sort");
+      }
+      const nextHref = `${url.pathname}${url.search}${url.hash}`;
+      const curHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (nextHref !== curHref) {
+        window.history.replaceState(window.history.state, "", nextHref);
+      }
+    } catch {
+      // ignore history errors
     }
-  }, [uniBySlug, cityBySlug]);
+  }, [urlHydrated, selectedCitySlug, selectedUniSlug, sortMode, initialCitySlug]);
 
   // Fetch university real CrossAdmit detail when a university is selected
   useEffect(() => {
@@ -371,12 +430,19 @@ export default function WorldUniversityMap({
     [uniGeoJson]
   );
 
-  // Initialize MapLibre once
+  // Initialize MapLibre once (respects URL ?uni= / ?city= immediately so Browser Back lands right on zoomed campus!)
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
-    const initCity = initialCitySlug ? cityBySlug.get(initialCitySlug) : null;
-    const initUni = initialUniSlug ? uniBySlug.get(initialUniSlug) : null;
+    const sp = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+    const urlUniSlug = sp?.get("uni")?.toLowerCase().trim() || null;
+    const urlCitySlug = sp?.get("city")?.toLowerCase().trim() || null;
+
+    const resolvedUniSlug = (urlUniSlug && uniBySlug.has(urlUniSlug) ? urlUniSlug : null) || initialUniSlug;
+    const resolvedCitySlug = (urlCitySlug && cityBySlug.has(urlCitySlug) ? urlCitySlug : null) || initialCitySlug;
+
+    const initUni = resolvedUniSlug ? uniBySlug.get(resolvedUniSlug) : null;
+    const initCity = resolvedCitySlug ? cityBySlug.get(resolvedCitySlug) : null;
     const startCenter: [number, number] = initUni
       ? [initUni.lng, initUni.lat]
       : initCity

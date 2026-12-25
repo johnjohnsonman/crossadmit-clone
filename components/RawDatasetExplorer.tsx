@@ -563,7 +563,9 @@ export default function RawDatasetExplorer() {
   const [majorFilter, setMajorFilter] = useState<string>(searchParams.get("major") || "ALL");
   const [specsOnly, setSpecsOnly] = useState<boolean>(searchParams.get("specs") === "1");
   const [reviewOnly, setReviewOnly] = useState<boolean>(searchParams.get("review") === "1");
-  const [scholarshipOnly, setScholarshipOnly] = useState<boolean>(false);
+  const [scholarshipOnly, setScholarshipOnly] = useState<boolean>(
+    searchParams.get("scholarship") === "1"
+  );
   const [query, setQuery] = useState<string>(searchParams.get("q") || "");
   const [debouncedQuery, setDebouncedQuery] = useState<string>(searchParams.get("q") || "");
 
@@ -575,11 +577,84 @@ export default function RawDatasetExplorer() {
   const submittedIdParam = searchParams.get("submitted");
   const [submittedId, setSubmittedId] = useState<string | null>(submittedIdParam);
 
-  const initialSort =
-    searchParams.get("sort") === "latest" || Boolean(submittedIdParam) ? "latest" : "rich";
+  const rawSortParam = searchParams.get("sort");
+  const initialSort: "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc" =
+    rawSortParam === "latest" ||
+    rawSortParam === "year_desc" ||
+    rawSortParam === "year_asc" ||
+    rawSortParam === "offers_desc" ||
+    rawSortParam === "univ_asc"
+      ? rawSortParam
+      : submittedIdParam
+        ? "latest"
+        : "rich";
   const [sortBy, setSortBy] = useState<
     "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc"
   >(initialSort);
+
+  // Persist current /raw filters directly into URL history entry so Browser Back from /admissions/[id] restores exact view!
+  const rawUrlMountedRef = useRef<boolean>(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!rawUrlMountedRef.current) {
+      rawUrlMountedRef.current = true;
+      return;
+    }
+    try {
+      const url = new URL(window.location.href);
+      const setOrDel = (k: string, v: string | null | undefined) => {
+        if (v) url.searchParams.set(k, v);
+        else url.searchParams.delete(k);
+      };
+      url.searchParams.delete("school");
+      url.searchParams.delete("left");
+      url.searchParams.delete("right");
+      setOrDel("schools", selectedSchools.length > 0 ? selectedSchools.join(",") : null);
+      setOrDel("track", trackFilter !== "ALL" ? trackFilter : null);
+      if (regionFilter.startsWith("CC:")) {
+        url.searchParams.set("country", regionFilter.slice(3));
+        url.searchParams.delete("region");
+      } else if (regionFilter !== "ALL") {
+        url.searchParams.set("region", regionFilter);
+        url.searchParams.delete("country");
+      } else {
+        url.searchParams.delete("country");
+        if (userPickedScopeRef.current) url.searchParams.set("region", "ALL");
+        else url.searchParams.delete("region");
+      }
+      setOrDel("outcome", outcomeFilter !== "ALL" ? outcomeFilter : null);
+      setOrDel("offers", offerFilter !== "ALL" ? offerFilter : null);
+      setOrDel("year", yearFilter !== "ALL" ? yearFilter : null);
+      setOrDel("type", typeFilter !== "ALL" ? typeFilter : null);
+      setOrDel("major", majorFilter !== "ALL" ? majorFilter : null);
+      setOrDel("specs", specsOnly ? "1" : null);
+      setOrDel("review", reviewOnly ? "1" : null);
+      setOrDel("scholarship", scholarshipOnly ? "1" : null);
+      setOrDel("q", debouncedQuery.trim() || null);
+      setOrDel("sort", sortBy !== "rich" ? sortBy : null);
+      const nextHref = `${url.pathname}${url.search}${url.hash}`;
+      const curHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (nextHref !== curHref) {
+        window.history.replaceState(window.history.state, "", nextHref);
+      }
+    } catch {
+      // ignore history errors
+    }
+  }, [
+    selectedSchools,
+    trackFilter,
+    regionFilter,
+    outcomeFilter,
+    offerFilter,
+    yearFilter,
+    typeFilter,
+    majorFilter,
+    specsOnly,
+    reviewOnly,
+    scholarshipOnly,
+    debouncedQuery,
+    sortBy,
+  ]);
   const [expandAllReviews, setExpandAllReviews] = useState<boolean>(false);
   const [expandedRowId, setExpandedRowId] = useState<string | null>(submittedIdParam);
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);

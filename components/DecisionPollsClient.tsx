@@ -130,6 +130,7 @@ export default function DecisionPollsClient() {
   const [shuffleSeed, setShuffleSeed] = useState<number>(0);
   const [query, setQuery] = useState("");
   const [bookmarksOnly, setBookmarksOnly] = useState(false);
+  const [pollUrlHydrated, setPollUrlHydrated] = useState(false);
 
   // Local client states (zero-login!)
   const [votedMap, setVotedMap] = useState<Record<string, string>>({});
@@ -194,6 +195,13 @@ export default function DecisionPollsClient() {
       if (openFilter && QUICK_FILTER_KEYS.includes(openFilter as QuickFilterKey)) {
         setQuickFilter(openFilter as QuickFilterKey);
       }
+      const openSort = sp.get("sort");
+      if (openSort && ["random", "trending", "closing", "newest"].includes(openSort)) {
+        setSortBy(openSort as SortKey);
+      }
+      const openQ = sp.get("q");
+      if (openQ) setQuery(openQ);
+      if (sp.get("bm") === "1") setBookmarksOnly(true);
       if (sp.get("create") === "1") {
         setCreateOpen(true);
       }
@@ -204,7 +212,30 @@ export default function DecisionPollsClient() {
     } catch {
       // ignore
     }
+    setPollUrlHydrated(true);
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !pollUrlHydrated) return;
+    try {
+      const url = new URL(window.location.href);
+      if (quickFilter !== "all") url.searchParams.set("filter", quickFilter);
+      else url.searchParams.delete("filter");
+      if (sortBy !== "random") url.searchParams.set("sort", sortBy);
+      else url.searchParams.delete("sort");
+      if (query.trim()) url.searchParams.set("q", query.trim());
+      else url.searchParams.delete("q");
+      if (bookmarksOnly) url.searchParams.set("bm", "1");
+      else url.searchParams.delete("bm");
+      const nextHref = `${url.pathname}${url.search}${url.hash}`;
+      const curHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (nextHref !== curHref) {
+        window.history.replaceState(window.history.state, "", nextHref);
+      }
+    } catch {
+      // ignore
+    }
+  }, [pollUrlHydrated, quickFilter, sortBy, query, bookmarksOnly]);
 
   const activePoll = useMemo(
     () => polls.find((p) => p.id === activePollId) || null,

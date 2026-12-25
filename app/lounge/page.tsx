@@ -45,16 +45,49 @@ export default function LoungeDirectoryPage() {
   const { lang, langChangeNonce, t } = useApp();
   const [universities, setUniversities] = useState<LoungeSummary[]>([]);
   const [region, setRegion] = useState<string>(() => getDefaultRegionForLang(lang));
-
-  useEffect(() => {
-    setRegion(getDefaultRegionForLang(lang));
-    setVisibleCount(60);
-  }, [lang, langChangeNonce]);
   const [search, setSearch] = useState<string>("");
   const [studyKoreaOnly, setStudyKoreaOnly] = useState<boolean>(false);
   const [visibleCount, setVisibleCount] = useState<number>(60);
+  const [urlHydrated, setUrlHydrated] = useState<boolean>(false);
   const [imgErr, setImgErr] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const r = sp.get("region")?.toUpperCase();
+    if (r && (REGION_IDS as readonly string[]).includes(r)) setRegion(r);
+    const q = sp.get("q");
+    if (q) setSearch(q);
+    if (sp.get("sik") === "1") setStudyKoreaOnly(true);
+    setUrlHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (langChangeNonce > 0) {
+      setRegion(getDefaultRegionForLang(lang));
+      setVisibleCount(60);
+    }
+  }, [lang, langChangeNonce]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !urlHydrated) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("region", region);
+      if (search.trim()) url.searchParams.set("q", search.trim());
+      else url.searchParams.delete("q");
+      if (studyKoreaOnly) url.searchParams.set("sik", "1");
+      else url.searchParams.delete("sik");
+      const nextHref = `${url.pathname}${url.search}${url.hash}`;
+      const curHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (nextHref !== curHref) {
+        window.history.replaceState(window.history.state, "", nextHref);
+      }
+    } catch {
+      // ignore
+    }
+  }, [urlHydrated, region, search, studyKoreaOnly]);
 
   useEffect(() => {
     const load = async () => {

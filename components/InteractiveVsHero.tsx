@@ -557,7 +557,7 @@ export default function InteractiveVsHero({
         if (url.searchParams.get("left") !== leftSlug || url.searchParams.get("right") !== rightSlug) {
           url.searchParams.set("left", leftSlug);
           url.searchParams.set("right", rightSlug);
-          window.history.replaceState(null, "", url.pathname + url.search);
+          window.history.replaceState(window.history.state, "", url.pathname + url.search);
         }
       }
     } catch {

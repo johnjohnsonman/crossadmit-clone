@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Trophy,
@@ -61,8 +61,47 @@ export default function GlobalRankingsClient() {
       setRegion(getDefaultRegionForLang(lang));
     }
   }, [lang, langChangeNonce]);
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState(() => {
+    if (typeof window !== "undefined") {
+      return new URLSearchParams(window.location.search).get("q") || "";
+    }
+    return "";
+  });
+  const [page, setPage] = useState(() => {
+    if (typeof window !== "undefined") {
+      const p = parseInt(new URLSearchParams(window.location.search).get("page") || "1", 10);
+      if (Number.isFinite(p) && p >= 1) return p;
+    }
+    return 1;
+  });
+  const isFirstFetchRef = useRef(true);
+  const urlMountedRef = useRef(false);
+
+  // Sync region / sort / search / page to URL so Browser Back from /univ or /vs restores exact page & filters!
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!urlMountedRef.current) {
+      urlMountedRef.current = true;
+      return;
+    }
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("region", region);
+      if (sort !== "preference") url.searchParams.set("sort", sort);
+      else url.searchParams.delete("sort");
+      if (search.trim()) url.searchParams.set("q", search.trim());
+      else url.searchParams.delete("q");
+      if (page > 1) url.searchParams.set("page", String(page));
+      else url.searchParams.delete("page");
+      const nextHref = `${url.pathname}${url.search}${url.hash}`;
+      const curHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (nextHref !== curHref) {
+        window.history.replaceState(window.history.state, "", nextHref);
+      }
+    } catch {
+      // ignore
+    }
+  }, [region, sort, search, page]);
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState<RankedUniversityRow[]>([]);
   const [meta, setMeta] = useState({
@@ -98,7 +137,11 @@ export default function GlobalRankingsClient() {
           totalAdmissionsRecords: data.totalAdmissionsRecords || 0,
           regionCounts: data.regionCounts || {},
         });
-        setPage(1);
+        if (isFirstFetchRef.current) {
+          isFirstFetchRef.current = false;
+        } else {
+          setPage(1);
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
