@@ -7533,8 +7533,8 @@
           "ja": "[入学処] KAIST 2027年度 随時募集(Susi)合格発表・登録スケジュール案内"
         },
         "summary": {
-          "ko": "KAIST 2027학년도 수시모집(컴퓨터공학부·전기전자공학부·경영학과·경제학과 등 전 모집단위) 최초 합격자 및 1~5차 충원합격자 발표, 등록확인예치금(문서등록) 납부 마감 일정을 안내합니다.\n\n• 필수 확인: 수시 합격자는 충원 합격 포함 정시모집 지원 불가\n• 복수합격자는 최종 1개 대학에만 등록해야 하며 이중등록 시 합격이 취소될 수 있습니다.",
-          "en": "Official 2027 Early Admission (Susi) results, waitlist rounds, and deposit registration deadlines for KAIST (컴퓨터공학부·전기전자공학부·경영학과·경제학과). Dual-admitted students must finalize enrollment at one university before the closing deadline.",
+          "ko": "KAIST 2027학년도 수시모집(무학과(무전공 선발)·반도체시스템공학과(삼성전자)·전산학부·전기및전자공학부 등 전 모집단위) 최초 합격자 및 1~5차 충원합격자 발표, 등록확인예치금(문서등록) 납부 마감 일정을 안내합니다.\n\n• 필수 확인: 수시 합격자는 충원 합격 포함 정시모집 지원 불가\n• 복수합격자는 최종 1개 대학에만 등록해야 하며 이중등록 시 합격이 취소될 수 있습니다.",
+          "en": "Official 2027 Early Admission (Susi) results, waitlist rounds, and deposit registration deadlines for KAIST (무학과(무전공 선발)·반도체시스템공학과(삼성전자)·전산학부·전기및전자공학부). Dual-admitted students must finalize enrollment at one university before the closing deadline.",
           "zh": "韩国科学技术院 (KAIST) 2027学年随时招生录取公布、候补递补及确认注册日程通知。同时获得多所大学录取的学生须在截止前选定最终入读学校。",
           "ja": "KAIST 2027年度随時募集の合格発表・追加合格および登録手続き案内です。複数合格者は締切までに1校へ登録を確定してください。"
         }
@@ -7554,10 +7554,10 @@
           "ja": "[入学処] KAIST 2027年度 定時募集(修能)出願要項・科目反映比率のご案内"
         },
         "summary": {
-          "ko": "KAIST 2027학년도 정시모집 원서접수 일정, 계열별 수능 영역별 반영비율(국어·수학·영어 등급별 환산점수·탐구 변환표준점수), 가산점 기준 및 군별 모집인원을 확인하세요.\n\n• 주요 모집단위: 컴퓨터공학부·전기전자공학부·경영학과·경제학과\n• 원서접수 마감일 18:00 이전 최종 결제 완료 필수",
-          "en": "Complete 2027 Regular Admission (CSAT/Jeongsi) guide for KAIST, including CSAT subject weights, English grade conversion, and department quotas for 컴퓨터공학부·전기전자공학부·경영학과·경제학과.",
-          "zh": "韩国科学技术院 (KAIST) 2027学年定时招生(韩国高考)报名时间、各科目换算比例及主要专业(컴퓨터공학부·전기전자공학부·경영학과·경제학과)招生名额说明。",
-          "ja": "KAIST 2027年度定時募集の出願日程・修能科目別配点・募集人数(컴퓨터공학부·전기전자공학부·경영학과·경제학과)のご案内です。"
+          "ko": "KAIST 2027학년도 정시모집 원서접수 일정, 계열별 수능 영역별 반영비율(국어·수학·영어 등급별 환산점수·탐구 변환표준점수), 가산점 기준 및 군별 모집인원을 확인하세요.\n\n• 주요 모집단위: 무학과(무전공 선발)·반도체시스템공학과(삼성전자)·전산학부·전기및전자공학부\n• 원서접수 마감일 18:00 이전 최종 결제 완료 필수",
+          "en": "Complete 2027 Regular Admission (CSAT/Jeongsi) guide for KAIST, including CSAT subject weights, English grade conversion, and department quotas for 무학과(무전공 선발)·반도체시스템공학과(삼성전자)·전산학부·전기및전자공학부.",
+          "zh": "韩国科学技术院 (KAIST) 2027学年定时招生(韩国高考)报名时间、各科目换算比例及主要专业(무학과(무전공 선발)·반도체시스템공학과(삼성전자)·전산학부·전기및전자공학부)招生名额说明。",
+          "ja": "KAIST 2027年度定時募集の出願日程・修能科目別配点・募集人数(무학과(무전공 선발)·반도체시스템공학과(삼성전자)·전산학부·전기및전자공학부)のご案内です。"
         }
       },
       {
@@ -8884,8 +8884,8 @@
           "ja": "[入学処] POSTECH 2027年度 随時募集(Susi)合格発表・登録スケジュール案内"
         },
         "summary": {
-          "ko": "POSTECH 2027학년도 수시모집(컴퓨터공학부·전기전자공학부·경영학과·경제학과 등 전 모집단위) 최초 합격자 및 1~5차 충원합격자 발표, 등록확인예치금(문서등록) 납부 마감 일정을 안내합니다.\n\n• 필수 확인: 수시 합격자는 충원 합격 포함 정시모집 지원 불가\n• 복수합격자는 최종 1개 대학에만 등록해야 하며 이중등록 시 합격이 취소될 수 있습니다.",
-          "en": "Official 2027 Early Admission (Susi) results, waitlist rounds, and deposit registration deadlines for POSTECH (컴퓨터공학부·전기전자공학부·경영학과·경제학과). Dual-admitted students must finalize enrollment at one university before the closing deadline.",
+          "ko": "POSTECH 2027학년도 수시모집(무은재학부(단일계열 무전공)·반도체공학과(삼성전자)·컴퓨터공학과·전자전기공학과 등 전 모집단위) 최초 합격자 및 1~5차 충원합격자 발표, 등록확인예치금(문서등록) 납부 마감 일정을 안내합니다.\n\n• 필수 확인: 수시 합격자는 충원 합격 포함 수시모집(학생부종합) 지원 불가\n• 복수합격자는 최종 1개 대학에만 등록해야 하며 이중등록 시 합격이 취소될 수 있습니다.",
+          "en": "Official 2027 Early Admission (Susi) results, waitlist rounds, and deposit registration deadlines for POSTECH (무은재학부(단일계열 무전공)·반도체공학과(삼성전자)·컴퓨터공학과·전자전기공학과). Dual-admitted students must finalize enrollment at one university before the closing deadline.",
           "zh": "浦项工科大学 (POSTECH) 2027学年随时招生录取公布、候补递补及确认注册日程通知。同时获得多所大学录取的学生须在截止前选定最终入读学校。",
           "ja": "POSTECH 2027年度随時募集の合格発表・追加合格および登録手続き案内です。複数合格者は締切までに1校へ登録を確定してください。"
         }
@@ -8899,16 +8899,16 @@
         "sourceUrl": "https://www.postech.ac.kr/eng",
         "date": "2026.12.09",
         "title": {
-          "ko": "[입학처] POSTECH 2027학년도 정시모집(가·나·다군) 원서접수 · 수능 반영비율 · 모집요강",
+          "ko": "[입학처] POSTECH 2027학년도 수시모집(학생부종합)(가·나·다군) 원서접수 · 수능 반영비율 · 모집요강",
           "en": "[Admissions] POSTECH 2027 Regular Admission (Jeongsi / CSAT) Application Guide",
           "zh": "[招生处] 浦项工科大学 (POSTECH) 2027学年定时招生(Jeongsi/高考)报名日程与招生简章",
           "ja": "[入学処] POSTECH 2027年度 定時募集(修能)出願要項・科目反映比率のご案内"
         },
         "summary": {
-          "ko": "POSTECH 2027학년도 정시모집 원서접수 일정, 계열별 수능 영역별 반영비율(국어·수학·영어 등급별 환산점수·탐구 변환표준점수), 가산점 기준 및 군별 모집인원을 확인하세요.\n\n• 주요 모집단위: 컴퓨터공학부·전기전자공학부·경영학과·경제학과\n• 원서접수 마감일 18:00 이전 최종 결제 완료 필수",
-          "en": "Complete 2027 Regular Admission (CSAT/Jeongsi) guide for POSTECH, including CSAT subject weights, English grade conversion, and department quotas for 컴퓨터공학부·전기전자공학부·경영학과·경제학과.",
-          "zh": "浦项工科大学 (POSTECH) 2027学年定时招生(韩国高考)报名时间、各科目换算比例及主要专业(컴퓨터공학부·전기전자공학부·경영학과·경제학과)招生名额说明。",
-          "ja": "POSTECH 2027年度定時募集の出願日程・修能科目別配点・募集人数(컴퓨터공학부·전기전자공학부·경영학과·경제학과)のご案内です。"
+          "ko": "POSTECH 2027학년도 수시모집(학생부종합) 원서접수 일정, 계열별 수능 영역별 반영비율(국어·수학·영어 등급별 환산점수·탐구 변환표준점수), 가산점 기준 및 군별 모집인원을 확인하세요.\n\n• 주요 모집단위: 무은재학부(단일계열 무전공)·반도체공학과(삼성전자)·컴퓨터공학과·전자전기공학과\n• 원서접수 마감일 18:00 이전 최종 결제 완료 필수",
+          "en": "Complete 2027 Regular Admission (CSAT/Jeongsi) guide for POSTECH, including CSAT subject weights, English grade conversion, and department quotas for 무은재학부(단일계열 무전공)·반도체공학과(삼성전자)·컴퓨터공학과·전자전기공학과.",
+          "zh": "浦项工科大学 (POSTECH) 2027学年定时招生(韩国高考)报名时间、各科目换算比例及主要专业(무은재학부(단일계열 무전공)·반도체공학과(삼성전자)·컴퓨터공학과·전자전기공학과)招生名额说明。",
+          "ja": "POSTECH 2027年度定時募集の出願日程・修能科目別配点・募集人数(무은재학부(단일계열 무전공)·반도체공학과(삼성전자)·컴퓨터공학과·전자전기공학과)のご案内です。"
         }
       },
       {
@@ -44684,8 +44684,8 @@
           "ja": "[入学処] UNIST 2027年度 随時募集(Susi)合格発表・登録スケジュール案内"
         },
         "summary": {
-          "ko": "UNIST 2027학년도 수시모집(컴퓨터공학부·전기전자공학부·경영학과·경제학과 등 전 모집단위) 최초 합격자 및 1~5차 충원합격자 발표, 등록확인예치금(문서등록) 납부 마감 일정을 안내합니다.\n\n• 필수 확인: 수시 합격자는 충원 합격 포함 정시모집 지원 불가\n• 복수합격자는 최종 1개 대학에만 등록해야 하며 이중등록 시 합격이 취소될 수 있습니다.",
-          "en": "Official 2027 Early Admission (Susi) results, waitlist rounds, and deposit registration deadlines for UNIST (컴퓨터공학부·전기전자공학부·경영학과·경제학과). Dual-admitted students must finalize enrollment at one university before the closing deadline.",
+          "ko": "UNIST 2027학년도 수시모집(이공계열(무전공)·경영계열(기술경영)·반도체공학과(삼성전자)·인공지능학과 등 전 모집단위) 최초 합격자 및 1~5차 충원합격자 발표, 등록확인예치금(문서등록) 납부 마감 일정을 안내합니다.\n\n• 필수 확인: 수시 합격자는 충원 합격 포함 정시모집 지원 불가\n• 복수합격자는 최종 1개 대학에만 등록해야 하며 이중등록 시 합격이 취소될 수 있습니다.",
+          "en": "Official 2027 Early Admission (Susi) results, waitlist rounds, and deposit registration deadlines for UNIST (이공계열(무전공)·경영계열(기술경영)·반도체공학과(삼성전자)·인공지능학과). Dual-admitted students must finalize enrollment at one university before the closing deadline.",
           "zh": "蔚山科学技术院 (UNIST) 2027学年随时招生录取公布、候补递补及确认注册日程通知。同时获得多所大学录取的学生须在截止前选定最终入读学校。",
           "ja": "UNIST 2027年度随時募集の合格発表・追加合格および登録手続き案内です。複数合格者は締切までに1校へ登録を確定してください。"
         }
@@ -44705,10 +44705,10 @@
           "ja": "[入学処] UNIST 2027年度 定時募集(修能)出願要項・科目反映比率のご案内"
         },
         "summary": {
-          "ko": "UNIST 2027학년도 정시모집 원서접수 일정, 계열별 수능 영역별 반영비율(국어·수학·영어 등급별 환산점수·탐구 변환표준점수), 가산점 기준 및 군별 모집인원을 확인하세요.\n\n• 주요 모집단위: 컴퓨터공학부·전기전자공학부·경영학과·경제학과\n• 원서접수 마감일 18:00 이전 최종 결제 완료 필수",
-          "en": "Complete 2027 Regular Admission (CSAT/Jeongsi) guide for UNIST, including CSAT subject weights, English grade conversion, and department quotas for 컴퓨터공학부·전기전자공학부·경영학과·경제학과.",
-          "zh": "蔚山科学技术院 (UNIST) 2027学年定时招生(韩国高考)报名时间、各科目换算比例及主要专业(컴퓨터공학부·전기전자공학부·경영학과·경제학과)招生名额说明。",
-          "ja": "UNIST 2027年度定時募集の出願日程・修能科目別配点・募集人数(컴퓨터공학부·전기전자공학부·경영학과·경제학과)のご案内です。"
+          "ko": "UNIST 2027학년도 정시모집 원서접수 일정, 계열별 수능 영역별 반영비율(국어·수학·영어 등급별 환산점수·탐구 변환표준점수), 가산점 기준 및 군별 모집인원을 확인하세요.\n\n• 주요 모집단위: 이공계열(무전공)·경영계열(기술경영)·반도체공학과(삼성전자)·인공지능학과\n• 원서접수 마감일 18:00 이전 최종 결제 완료 필수",
+          "en": "Complete 2027 Regular Admission (CSAT/Jeongsi) guide for UNIST, including CSAT subject weights, English grade conversion, and department quotas for 이공계열(무전공)·경영계열(기술경영)·반도체공학과(삼성전자)·인공지능학과.",
+          "zh": "蔚山科学技术院 (UNIST) 2027学年定时招生(韩国高考)报名时间、各科目换算比例及主要专业(이공계열(무전공)·경영계열(기술경영)·반도체공학과(삼성전자)·인공지능학과)招生名额说明。",
+          "ja": "UNIST 2027年度定時募集の出願日程・修能科目別配点・募集人数(이공계열(무전공)·경영계열(기술경영)·반도체공학과(삼성전자)·인공지능학과)のご案内です。"
         }
       },
       {
@@ -45851,8 +45851,8 @@
           "ja": "[入学処] GIST 2027年度 随時募集(Susi)合格発表・登録スケジュール案内"
         },
         "summary": {
-          "ko": "GIST 2027학년도 수시모집(컴퓨터공학부·전기전자공학부·경영학과·경제학과 등 전 모집단위) 최초 합격자 및 1~5차 충원합격자 발표, 등록확인예치금(문서등록) 납부 마감 일정을 안내합니다.\n\n• 필수 확인: 수시 합격자는 충원 합격 포함 정시모집 지원 불가\n• 복수합격자는 최종 1개 대학에만 등록해야 하며 이중등록 시 합격이 취소될 수 있습니다.",
-          "en": "Official 2027 Early Admission (Susi) results, waitlist rounds, and deposit registration deadlines for GIST (컴퓨터공학부·전기전자공학부·경영학과·경제학과). Dual-admitted students must finalize enrollment at one university before the closing deadline.",
+          "ko": "GIST 2027학년도 수시모집(기초교육학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학부·AI융합학과 등 전 모집단위) 최초 합격자 및 1~5차 충원합격자 발표, 등록확인예치금(문서등록) 납부 마감 일정을 안내합니다.\n\n• 필수 확인: 수시 합격자는 충원 합격 포함 정시모집 지원 불가\n• 복수합격자는 최종 1개 대학에만 등록해야 하며 이중등록 시 합격이 취소될 수 있습니다.",
+          "en": "Official 2027 Early Admission (Susi) results, waitlist rounds, and deposit registration deadlines for GIST (기초교육학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학부·AI융합학과). Dual-admitted students must finalize enrollment at one university before the closing deadline.",
           "zh": "光州科学技术院 (GIST) 2027学年随时招生录取公布、候补递补及确认注册日程通知。同时获得多所大学录取的学生须在截止前选定最终入读学校。",
           "ja": "GIST 2027年度随時募集の合格発表・追加合格および登録手続き案内です。複数合格者は締切までに1校へ登録を確定してください。"
         }
@@ -45872,10 +45872,10 @@
           "ja": "[入学処] GIST 2027年度 定時募集(修能)出願要項・科目反映比率のご案内"
         },
         "summary": {
-          "ko": "GIST 2027학년도 정시모집 원서접수 일정, 계열별 수능 영역별 반영비율(국어·수학·영어 등급별 환산점수·탐구 변환표준점수), 가산점 기준 및 군별 모집인원을 확인하세요.\n\n• 주요 모집단위: 컴퓨터공학부·전기전자공학부·경영학과·경제학과\n• 원서접수 마감일 18:00 이전 최종 결제 완료 필수",
-          "en": "Complete 2027 Regular Admission (CSAT/Jeongsi) guide for GIST, including CSAT subject weights, English grade conversion, and department quotas for 컴퓨터공학부·전기전자공학부·경영학과·경제학과.",
-          "zh": "光州科学技术院 (GIST) 2027学年定时招生(韩国高考)报名时间、各科目换算比例及主要专业(컴퓨터공학부·전기전자공학부·경영학과·경제학과)招生名额说明。",
-          "ja": "GIST 2027年度定時募集の出願日程・修能科目別配点・募集人数(컴퓨터공학부·전기전자공학부·경영학과·경제학과)のご案内です。"
+          "ko": "GIST 2027학년도 정시모집 원서접수 일정, 계열별 수능 영역별 반영비율(국어·수학·영어 등급별 환산점수·탐구 변환표준점수), 가산점 기준 및 군별 모집인원을 확인하세요.\n\n• 주요 모집단위: 기초교육학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학부·AI융합학과\n• 원서접수 마감일 18:00 이전 최종 결제 완료 필수",
+          "en": "Complete 2027 Regular Admission (CSAT/Jeongsi) guide for GIST, including CSAT subject weights, English grade conversion, and department quotas for 기초교육학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학부·AI융합학과.",
+          "zh": "光州科学技术院 (GIST) 2027学年定时招生(韩国高考)报名时间、各科目换算比例及主要专业(기초교육학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학부·AI융합학과)招生名额说明。",
+          "ja": "GIST 2027年度定時募集の出願日程・修能科目別配点・募集人数(기초교육학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학부·AI융합학과)のご案内です。"
         }
       },
       {
@@ -47033,8 +47033,8 @@
           "ja": "[入学処] DGIST 2027年度 随時募集(Susi)合格発表・登録スケジュール案内"
         },
         "summary": {
-          "ko": "DGIST 2027학년도 수시모집(컴퓨터공학부·전기전자공학부·경영학과·경제학과 등 전 모집단위) 최초 합격자 및 1~5차 충원합격자 발표, 등록확인예치금(문서등록) 납부 마감 일정을 안내합니다.\n\n• 필수 확인: 수시 합격자는 충원 합격 포함 정시모집 지원 불가\n• 복수합격자는 최종 1개 대학에만 등록해야 하며 이중등록 시 합격이 취소될 수 있습니다.",
-          "en": "Official 2027 Early Admission (Susi) results, waitlist rounds, and deposit registration deadlines for DGIST (컴퓨터공학부·전기전자공학부·경영학과·경제학과). Dual-admitted students must finalize enrollment at one university before the closing deadline.",
+          "ko": "DGIST 2027학년도 수시모집(융복합대학 기초학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학과·로봇및기계전자공학과 등 전 모집단위) 최초 합격자 및 1~5차 충원합격자 발표, 등록확인예치금(문서등록) 납부 마감 일정을 안내합니다.\n\n• 필수 확인: 수시 합격자는 충원 합격 포함 정시모집 지원 불가\n• 복수합격자는 최종 1개 대학에만 등록해야 하며 이중등록 시 합격이 취소될 수 있습니다.",
+          "en": "Official 2027 Early Admission (Susi) results, waitlist rounds, and deposit registration deadlines for DGIST (융복합대학 기초학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학과·로봇및기계전자공학과). Dual-admitted students must finalize enrollment at one university before the closing deadline.",
           "zh": "大邱庆北科学技术院 2027学年随时招生录取公布、候补递补及确认注册日程通知。同时获得多所大学录取的学生须在截止前选定最终入读学校。",
           "ja": "DGIST 2027年度随時募集の合格発表・追加合格および登録手続き案内です。複数合格者は締切までに1校へ登録を確定してください。"
         }
@@ -47054,10 +47054,10 @@
           "ja": "[入学処] DGIST 2027年度 定時募集(修能)出願要項・科目反映比率のご案内"
         },
         "summary": {
-          "ko": "DGIST 2027학년도 정시모집 원서접수 일정, 계열별 수능 영역별 반영비율(국어·수학·영어 등급별 환산점수·탐구 변환표준점수), 가산점 기준 및 군별 모집인원을 확인하세요.\n\n• 주요 모집단위: 컴퓨터공학부·전기전자공학부·경영학과·경제학과\n• 원서접수 마감일 18:00 이전 최종 결제 완료 필수",
-          "en": "Complete 2027 Regular Admission (CSAT/Jeongsi) guide for DGIST, including CSAT subject weights, English grade conversion, and department quotas for 컴퓨터공학부·전기전자공학부·경영학과·경제학과.",
-          "zh": "大邱庆北科学技术院 2027学年定时招生(韩国高考)报名时间、各科目换算比例及主要专业(컴퓨터공학부·전기전자공학부·경영학과·경제학과)招生名额说明。",
-          "ja": "DGIST 2027年度定時募集の出願日程・修能科目別配点・募集人数(컴퓨터공학부·전기전자공학부·경영학과·경제학과)のご案内です。"
+          "ko": "DGIST 2027학년도 정시모집 원서접수 일정, 계열별 수능 영역별 반영비율(국어·수학·영어 등급별 환산점수·탐구 변환표준점수), 가산점 기준 및 군별 모집인원을 확인하세요.\n\n• 주요 모집단위: 융복합대학 기초학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학과·로봇및기계전자공학과\n• 원서접수 마감일 18:00 이전 최종 결제 완료 필수",
+          "en": "Complete 2027 Regular Admission (CSAT/Jeongsi) guide for DGIST, including CSAT subject weights, English grade conversion, and department quotas for 융복합대학 기초학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학과·로봇및기계전자공학과.",
+          "zh": "大邱庆北科学技术院 2027学年定时招生(韩国高考)报名时间、各科目换算比例及主要专业(융복합대학 기초학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학과·로봇및기계전자공학과)招生名额说明。",
+          "ja": "DGIST 2027年度定時募集の出願日程・修能科目別配点・募集人数(융복합대학 기초학부(무전공)·반도체공학과(삼성전자)·전기전자컴퓨터공학과·로봇및기계전자공학과)のご案内です。"
         }
       },
       {
