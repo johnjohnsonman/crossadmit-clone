@@ -93,6 +93,8 @@ function UniversityLoungeDetailInner({
   );
   const [expandedPostId, setExpandedPostId] = useState<string | null>(null);
   const [expandedNoticeId, setExpandedNoticeId] = useState<string | null>(null);
+  const [showAllNotices, setShowAllNotices] = useState(false);
+  const [showAllMajors, setShowAllMajors] = useState(false);
   const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
   const [boardNotice, setBoardNotice] = useState<string | null>(null);
 
@@ -172,6 +174,8 @@ function UniversityLoungeDetailInner({
     setLiveYoutube(null);
     setExpandedPostId(null);
     setExpandedNoticeId(null);
+    setShowAllNotices(false);
+    setShowAllMajors(false);
     loadData();
     loadYoutubeVideos(slug);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -908,72 +912,116 @@ function UniversityLoungeDetailInner({
                   </div>
 
                   <div className="divide-y divide-stone-100">
-                    {/* Pinned School Official Notices at Top of Board */}
-                    {(freeFilter === "ALL" || freeFilter === "NOTICE") &&
-                      university.notices.map((n) => {
-                        const isNoticeOpen = expandedNoticeId === n.id;
-                        return (
-                          <article key={`notice-${n.id}`} className="bg-[#FFFDF2] transition">
-                            <div
-                              onClick={() => setExpandedNoticeId(isNoticeOpen ? null : n.id)}
-                              className={`px-4 py-3 cursor-pointer hover:bg-[#FEF9C3]/70 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-2 items-center ${
-                                isNoticeOpen ? "bg-[#FEF9C3]/60" : ""
-                              }`}
-                            >
-                              <div className="sm:col-span-2 flex items-center gap-1 flex-wrap">
-                                <span
-                                  className={`rounded px-2 py-0.5 text-[11px] font-black border border-[#18181B] ${
-                                    n.urgent
-                                      ? "bg-[#FDE047] text-[#111111]"
-                                      : "bg-[#A3E635] text-[#111111]"
+                    {/* Pinned School Official Notices at Top of Board (default top 4 on ALL tab so community posts are visible immediately!) */}
+                    {(() => {
+                      if (freeFilter !== "ALL" && freeFilter !== "NOTICE") return null;
+                      const DEFAULT_VISIBLE_NOTICES = 4;
+                      const isNoticeTab = freeFilter === "NOTICE";
+                      const visibleNotices =
+                        isNoticeTab || showAllNotices
+                          ? university.notices
+                          : university.notices.slice(0, DEFAULT_VISIBLE_NOTICES);
+                      const hiddenCount = university.notices.length - visibleNotices.length;
+
+                      return (
+                        <>
+                          {visibleNotices.map((n) => {
+                            const isNoticeOpen = expandedNoticeId === n.id;
+                            return (
+                              <article key={`notice-${n.id}`} className="bg-[#FFFDF2] transition">
+                                <div
+                                  onClick={() => setExpandedNoticeId(isNoticeOpen ? null : n.id)}
+                                  className={`px-4 py-3.5 cursor-pointer hover:bg-[#FEF9C3]/70 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-2 items-center ${
+                                    isNoticeOpen ? "bg-[#FEF9C3]/60" : ""
                                   }`}
                                 >
-                                  {isEnUI ? "📢 Notice" : "📢 공지"}
-                                </span>
-                                {n.dday && (
-                                  <span className="rounded bg-[#18181B] text-[#FDE047] px-1.5 py-0.5 text-[10px] font-black tabular">
-                                    {n.dday}
+                                  <div className="sm:col-span-2 flex items-center gap-1 flex-wrap">
+                                    <span
+                                      className={`rounded px-2 py-0.5 text-[11px] font-bold border border-[#18181B] ${
+                                        n.urgent
+                                          ? "bg-[#FDE047] text-[#111111]"
+                                          : "bg-[#A3E635] text-[#111111]"
+                                      }`}
+                                    >
+                                      {isEnUI ? "📢 Notice" : "📢 공지"}
+                                    </span>
+                                    {n.dday && (
+                                      <span className="rounded bg-[#18181B] text-[#FDE047] px-1.5 py-0.5 text-[10px] font-bold tabular">
+                                        {n.dday}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="sm:col-span-5 text-[14px] sm:text-[15px] font-semibold text-[#111111] leading-snug flex items-center gap-1.5 min-w-0">
+                                    <span className="truncate">{pickText(n.title, lang)}</span>
+                                  </div>
+                                  <div className="sm:col-span-2 text-xs font-medium text-stone-600 truncate">
+                                    {n.source || university.shortName}
+                                  </div>
+                                  <div className="sm:col-span-2 sm:text-center text-xs font-normal text-stone-500 tabular">
+                                    {n.date}
+                                  </div>
+                                  <div className="sm:col-span-1 sm:text-right text-xs font-semibold text-amber-700">
+                                    {n.tag || (isEnUI ? "Official" : "공식")}
+                                  </div>
+                                </div>
+
+                                {isNoticeOpen && (
+                                  <div className="px-4 pb-4 pt-2.5 bg-[#FFFBEB] border-t border-amber-200 space-y-2.5">
+                                    <div className="text-[14px] font-normal text-stone-800 whitespace-pre-line leading-relaxed">
+                                      {pickText(n.summary, lang)}
+                                    </div>
+                                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                                      <span className="font-medium text-stone-500">
+                                        {isEnUI ? "Official Notice" : "학교 공식 공지사항"} · {n.source} ({n.date})
+                                      </span>
+                                      <a
+                                        href={n.sourceUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-white hover:bg-[#FDE047] px-3 py-1.5 font-bold text-[#111111]"
+                                      >
+                                        <span>{isEnUI ? "Official Link" : "공식 원문 보기"}</span>
+                                        <ExternalLink className="w-3.5 h-3.5" />
+                                      </a>
+                                    </div>
+                                  </div>
+                                )}
+                              </article>
+                            );
+                          })}
+
+                          {!isNoticeTab && university.notices.length > DEFAULT_VISIBLE_NOTICES && (
+                            <div className="px-4 py-2.5 bg-[#FAFAF9] flex items-center justify-between gap-2">
+                              <button
+                                type="button"
+                                onClick={() => setShowAllNotices((v) => !v)}
+                                className="w-full py-1.5 rounded-lg border border-stone-300 hover:border-[#FDE047] bg-white hover:bg-[#FEF9C3]/40 text-xs font-semibold text-stone-700 transition cursor-pointer flex items-center justify-center gap-1.5"
+                              >
+                                {showAllNotices ? (
+                                  <span>
+                                    {pickLang(lang, {
+                                      ko: `공지 접기 (상위 ${DEFAULT_VISIBLE_NOTICES}건만 보기) ▴`,
+                                      en: `Collapse notices (show top ${DEFAULT_VISIBLE_NOTICES}) ▴`,
+                                      ja: `お知らせを折りたたむ（上位${DEFAULT_VISIBLE_NOTICES}件のみ表示） ▴`,
+                                      zh: `收起公告（仅显示前 ${DEFAULT_VISIBLE_NOTICES} 条） ▴`,
+                                    })}
+                                  </span>
+                                ) : (
+                                  <span>
+                                    {pickLang(lang, {
+                                      ko: `📢 공지 ${hiddenCount}건 더보기 (전체 ${university.notices.length}건) ▾`,
+                                      en: `📢 Show ${hiddenCount} more official notices (${university.notices.length} total) ▾`,
+                                      ja: `📢 公式お知らせをさらに${hiddenCount}件見る（全${university.notices.length}件） ▾`,
+                                      zh: `📢 查看其余 ${hiddenCount} 条官方公告（共 ${university.notices.length} 条） ▾`,
+                                    })}
                                   </span>
                                 )}
-                              </div>
-                              <div className="sm:col-span-5 text-xs sm:text-sm font-black text-[#111111] flex items-center gap-1.5 min-w-0">
-                                <span className="truncate">{pickText(n.title, lang)}</span>
-                              </div>
-                              <div className="sm:col-span-2 text-xs font-bold text-stone-600 truncate">
-                                {n.source || university.shortName}
-                              </div>
-                              <div className="sm:col-span-2 sm:text-center text-[11px] font-semibold text-stone-500 tabular">
-                                {n.date}
-                              </div>
-                              <div className="sm:col-span-1 sm:text-right text-[11px] font-black text-amber-700">
-                                {n.tag || (isEnUI ? "Official" : "공식")}
-                              </div>
+                              </button>
                             </div>
-
-                            {isNoticeOpen && (
-                              <div className="px-4 pb-4 pt-2 bg-[#FFFBEB] border-t border-amber-200 space-y-2.5">
-                                <div className="text-xs sm:text-sm font-medium text-stone-800 whitespace-pre-line leading-relaxed">
-                                  {pickText(n.summary, lang)}
-                                </div>
-                                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-                                  <span className="font-bold text-stone-500">
-                                    {isEnUI ? "Official Notice" : "학교 공식 공지사항"} · {n.source} ({n.date})
-                                  </span>
-                                  <a
-                                    href={n.sourceUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-white hover:bg-[#FDE047] px-3 py-1 font-black text-[#111111]"
-                                  >
-                                    <span>{isEnUI ? "Official Link" : "공식 원문 보기"}</span>
-                                    <ExternalLink className="w-3.5 h-3.5" />
-                                  </a>
-                                </div>
-                              </div>
-                            )}
-                          </article>
-                        );
-                      })}
+                          )}
+                        </>
+                      );
+                    })()}
 
                     {freeFilter !== "NOTICE" &&
                       university.freePosts
@@ -1012,26 +1060,26 @@ function UniversityLoungeDetailInner({
                               </div>
 
                               <div className="sm:col-span-5 flex items-center gap-1.5 min-w-0">
-                                <h3 className="text-xs sm:text-sm font-black text-[#111111] truncate">
+                                <h3 className="text-[14px] sm:text-[15px] font-semibold text-[#111111] leading-snug truncate">
                                   {post.title}
                                 </h3>
                                 {(post.comments > 0 || cmtList.length > 0) && (
-                                  <span className="text-[11px] font-black text-rose-600 shrink-0 tabular">
+                                  <span className="text-xs font-bold text-rose-500 shrink-0 tabular">
                                     [{Math.max(post.comments, cmtList.length)}]
                                   </span>
                                 )}
                               </div>
 
-                              <div className="sm:col-span-2 flex items-center gap-1 text-xs text-stone-600 font-bold truncate">
+                              <div className="sm:col-span-2 flex items-center gap-1 text-xs text-stone-600 font-medium truncate">
                                 <span className="truncate">{post.user}</span>
-                                <span className="text-[10px] text-stone-400">({post.badge})</span>
+                                <span className="text-[11px] text-stone-400">({post.badge})</span>
                               </div>
 
-                              <div className="sm:col-span-2 text-[11px] font-semibold text-stone-400 sm:text-center tabular">
+                              <div className="sm:col-span-2 text-xs font-normal text-stone-400 sm:text-center tabular">
                                 {post.createdAt}
                               </div>
 
-                              <div className="sm:col-span-1 text-xs font-black text-stone-700 sm:text-right tabular">
+                              <div className="sm:col-span-1 text-xs font-semibold text-stone-700 sm:text-right tabular">
                                 👍 {post.likes}
                               </div>
                             </div>
@@ -1751,7 +1799,7 @@ function UniversityLoungeDetailInner({
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {university.majors.map((m) => {
+                {(showAllMajors ? university.majors : university.majors.slice(0, 18)).map((m) => {
                   const trackDot =
                     m.track === "medical"
                       ? "bg-emerald-500"
@@ -1765,7 +1813,7 @@ function UniversityLoungeDetailInner({
                     <Link
                       key={m.name}
                       href={`/raw?school=${encodeURIComponent(university.slug)}&q=${encodeURIComponent(searchTerm)}`}
-                      className="inline-flex items-center gap-1.5 rounded-md text-xs font-bold bg-[#FAFAF9] hover:bg-[#FEF9C3] border border-stone-200 hover:border-[#18181B] px-2 py-1 text-stone-700 hover:text-[#111111] transition"
+                      className="inline-flex items-center gap-1.5 rounded-md text-xs font-medium bg-[#FAFAF9] hover:bg-[#FEF9C3] border border-stone-200 hover:border-[#18181B] px-2.5 py-1 text-stone-700 hover:text-[#111111] transition"
                     >
                       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${trackDot}`} />
                       <span>{lang === "ko" ? m.name : m.nameEn}</span>
@@ -1773,6 +1821,27 @@ function UniversityLoungeDetailInner({
                   );
                 })}
               </div>
+              {university.majors.length > 18 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllMajors((v) => !v)}
+                  className="w-full py-1.5 rounded-lg border border-stone-200 hover:border-[#FDE047] bg-[#FAFAF9] text-xs font-semibold text-stone-600 transition cursor-pointer"
+                >
+                  {showAllMajors
+                    ? pickLang(lang, {
+                        ko: "학과 접기 ▴",
+                        en: "Show fewer majors ▴",
+                        ja: "専攻を折りたたむ ▴",
+                        zh: "收起专业列表 ▴",
+                      })
+                    : pickLang(lang, {
+                        ko: `전체 ${university.majors.length}개 학과 보기 (+${university.majors.length - 18}) ▾`,
+                        en: `Show all ${university.majors.length} majors (+${university.majors.length - 18}) ▾`,
+                        ja: `全${university.majors.length}専攻を見る (+${university.majors.length - 18}) ▾`,
+                        zh: `查看全部 ${university.majors.length} 个专业 (+${university.majors.length - 18}) ▾`,
+                      })}
+                </button>
+              )}
             </div>
 
             <div className="nb-box bg-white p-4 space-y-2.5">

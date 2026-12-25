@@ -5,7 +5,9 @@
 :root {
   --background: #0d131d;
   --foreground: #f1f5f9;
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-sans: "Pretendard Variable", "Pretendard JP Variable", Pretendard, "Pretendard JP", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Malgun Gothic", sans-serif;
+  --font-serif: var(--font-sans);
+  --font-mono: var(--font-sans);
   color-scheme: dark;
 }
 
@@ -13,10 +15,61 @@ html,
 body {
   color: #f1f5f9;
   background-color: #0d131d;
-  font-family: var(--font-sans);
+  font-family: var(--font-sans) !important;
+  font-feature-settings: "ss05" 1;
+  letter-spacing: -0.01em;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
   max-width: 100vw;
+}
+
+/* Force unified Pretendard across ALL pages, UI controls & foreign languages */
+body,
+button,
+input,
+select,
+textarea,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span,
+div,
+td,
+th,
+li,
+code,
+pre,
+.font-sans,
+.font-serif,
+.font-mono {
+  font-family: var(--font-sans) !important;
+}
+
+/* Crisp dark-mode Pretendard stroke clarity:
+   900 (font-black) on dark slate causes white-on-dark stroke halation/blur;
+   tuning body/UI font-black -> 700 (Bold) and large display headings -> 800
+   makes Korean, English, Japanese, Vietnamese & all scripts razor-sharp. */
+body.ca-dark .font-black {
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+body.ca-dark h1.font-black,
+body.ca-dark .text-2xl.font-black,
+body.ca-dark .text-3xl.font-black,
+body.ca-dark .text-4xl.font-black,
+body.ca-dark .text-5xl.font-black {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+body.ca-dark .font-bold {
+  font-weight: 600;
 }
 
 /* Unified Polymarket Dark Slate Terminal Design System */
