@@ -129,6 +129,39 @@ export default function Navbar() {
       match: (p: string) => p.startsWith("/rankings") || p.startsWith("/tier"),
     },
     {
+      href: "/map",
+      label: pickLang(lang, {
+        ko: "대학 지도",
+        en: "World Map",
+        zh: "大学地图",
+        ja: "大学マップ",
+        es: "Mapa",
+        fr: "Carte",
+        de: "Karte",
+        pt: "Mapa",
+        vi: "Bản đồ",
+        id: "Peta",
+        th: "แผนที่",
+        hi: "मैप",
+      }),
+      compactLabel: pickLang(lang, {
+        ko: "지도",
+        en: "Map",
+        zh: "地图",
+        ja: "地図",
+        es: "Mapa",
+        fr: "Carte",
+        de: "Karte",
+        pt: "Mapa",
+        vi: "Bản đồ",
+        id: "Peta",
+        th: "แผนที่",
+        hi: "मैप",
+      }),
+      icon: Map,
+      match: (p: string) => p.startsWith("/map"),
+    },
+    {
       href: "/lounge",
       label: t.nav.lounge,
       compactLabel: pickLang(lang, {
@@ -325,10 +358,10 @@ export default function Navbar() {
                 active: Boolean(pathname?.startsWith("/rankings") || pathname?.startsWith("/tier")),
               },
               {
-                href: "/lounge",
+                href: "/map",
                 label: navItems[4].compactLabel,
-                icon: Building2,
-                active: Boolean(pathname?.startsWith("/lounge") || pathname?.startsWith("/univ")),
+                icon: Map,
+                active: Boolean(pathname?.startsWith("/map")),
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -395,14 +428,6 @@ export default function Navbar() {
                     hi: "प्रोफ़ाइल मैच",
                   })}
                 </span>
-              </Link>
-              <Link
-                href="/map"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl border border-slate-700 bg-[#17202E] text-slate-200 px-3 py-2 text-xs font-black flex items-center gap-1.5"
-              >
-                <Map className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">{t.nav.map}</span>
               </Link>
               <Link
                 href="/guides"

@@ -8,6 +8,7 @@ import {
 import { GUIDE_ARTICLES } from "@/lib/guidesData";
 import { SEED_DECISION_POLLS } from "@/lib/decisionPolls";
 import { RANKING_HUBS } from "@/lib/rankingHubs";
+import { getMapFeaturedCities } from "@/lib/mapStore";
 
 /**
  * Google-Safe High-Signal Sitemap (2026 Compliance)
@@ -113,8 +114,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
+  // Chairpedia-style featured university city boards (/map/[city])
+  const cityMapRoutes: MetadataRoute.Sitemap = getMapFeaturedCities().map((c) => ({
+    url: `${baseUrl}/map/${c.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: c.totalDbCount >= 2000 ? 0.9 : 0.84,
+  }));
+
   return [
     ...staticRoutes,
+    ...cityMapRoutes,
     ...rankingHubRoutes,
     ...pollRoutes,
     ...guideRoutes,

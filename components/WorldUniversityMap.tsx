@@ -6,1019 +6,1556 @@ import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import {
   Search,
-  MapPin,
-  Building2,
-  Globe2,
-  GraduationCap,
   X,
-  PlaySquare,
-  BarChart3,
+  ChevronLeft,
+  ArrowUpRight,
+  Database,
+  Building2,
+  MapPin,
+  Swords,
+  Globe2,
   Layers,
-  RotateCcw,
-  Sparkles,
+  List,
+  Map as MapIcon,
 } from "lucide-react";
 import { useApp } from "./AppContext";
-import UniversityEmblem from "./UniversityEmblem";
-import { pickText, getDefaultRegionForLang } from "@/lib/i18n";
-import { getUi12 } from "@/lib/locales12";
-import type { StudyInKoreaInfo, UniversityNotice, WorldRegion } from "@/lib/types";
+import { useRouteLang } from "./usePageEffectiveLang";
+import { formatUniversityName } from "@/lib/i18n";
+import { pickLang } from "@/lib/siteTranslations";
+import type {
+  LocalizedLabel4,
+  MapCityHub,
+  MapUniDetail,
+  MapUniSummary,
+} from "@/lib/mapTypes";
+import type { Lang } from "@/lib/types";
 
-interface MapUniversity {
-  slug: string;
-  name: { ko: string; en: string; zh: string; ja: string };
-  shortName: string;
-  country: string;
-  countryCode: string;
-  region: WorldRegion;
-  city: string;
-  lat: number;
-  lng: number;
-  color: string;
-  type?: string;
-  hasMedical: boolean;
-  studyInKorea?: StudyInKoreaInfo;
-  yieldRate: number;
-  members: number;
-  logoUrl?: string;
-  coverPhotoUrl?: string;
-  coverGradient: string;
-  topNotice: UniversityNotice | null;
-  counts?: {
-    notices: number;
-    news: number;
-    gallery: number;
-    youtube: number;
-    free: number;
-  };
+type BasemapMode = "clean" | "satellite";
+type SortMode = "rank" | "db" | "rate";
+
+function pick4(obj: LocalizedLabel4 | undefined, lang: Lang, fallback = ""): string {
+  if (!obj) return fallback;
+  if (lang === "ko") return obj.ko || obj.en || fallback;
+  if (lang === "ja") return obj.ja || obj.en || fallback;
+  if (lang === "zh") return obj.zh || obj.en || fallback;
+  return obj.en || obj.ko || fallback;
 }
 
-type MapStyleKey = "voyager" | "satellite" | "dark";
-type SortKey = "yield" | "members" | "name";
-
-const REGION_VIEWS: Record<
-  string,
-  { label: string; center: [number, number]; zoom: number }
-> = {
-  ALL: { label: "🌍 전 세계", center: [22, 24], zoom: 1.5 },
-  US: { label: "🇺🇸 미국", center: [-96, 38.5], zoom: 3.6 },
-  JP: { label: "🇯🇵 일본", center: [138.2, 36.2], zoom: 5.3 },
-  KR: { label: "🇰🇷 한국", center: [127.7, 36.4], zoom: 6.5 },
-  CA: { label: "🇨🇦 캐나다", center: [-96.0, 48.0], zoom: 3.4 },
-  EU: { label: "🇪🇺 유럽", center: [8.0, 50.0], zoom: 4.1 },
-  CN: { label: "🇨🇳 중국", center: [113.0, 34.0], zoom: 4.2 },
-  IN: { label: "🇮🇳 인도", center: [79.0, 21.5], zoom: 4.4 },
-  LATAM: { label: "🌎 중남미", center: [-68.0, -10.0], zoom: 2.7 },
-  ASIA: { label: "🌏 동남아·홍콩·대만", center: [110.0, 12.0], zoom: 3.7 },
-  AU: { label: "🇦🇺 호주·NZ", center: [145.0, -32.0], zoom: 3.7 },
-  MEA: { label: "🌍 중동·아프리카", center: [36.0, 14.0], zoom: 2.8 },
-};
-
-const CITY_HOTSPOTS: Array<{
-  id: string;
-  labelKo: string;
-  labelEn: string;
-  center: [number, number];
-  zoom: number;
-}> = [
-  { id: "seoul", labelKo: "🇰🇷 서울 (SKY)", labelEn: "🇰🇷 Seoul", center: [126.98, 37.56], zoom: 11.2 },
-  { id: "boston", labelKo: "🇺🇸 보스턴 (아이비)", labelEn: "🇺🇸 Boston", center: [-71.10, 42.36], zoom: 11.5 },
-  { id: "bay", labelKo: "🇺🇸 실리콘밸리", labelEn: "🇺🇸 Bay Area", center: [-122.22, 37.65], zoom: 9.2 },
-  { id: "tokyo", labelKo: "🇯🇵 도쿄", labelEn: "🇯🇵 Tokyo", center: [139.74, 35.69], zoom: 11.2 },
-  { id: "london", labelKo: "🇬🇧 런던", labelEn: "🇬🇧 London", center: [-0.13, 51.51], zoom: 11.0 },
-  { id: "beijing", labelKo: "🇨🇳 베이징", labelEn: "🇨🇳 Beijing", center: [116.32, 39.99], zoom: 11.2 },
-];
-
-function buildBasemapStyle(styleKey: MapStyleKey): maplibregl.StyleSpecification {
-  if (styleKey === "satellite") {
+function buildRasterStyle(mode: BasemapMode, isLight: boolean): maplibregl.StyleSpecification {
+  if (mode === "satellite") {
     return {
       version: 8,
       sources: {
-        esriSat: {
+        sat: {
           type: "raster",
           tiles: [
             "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
           ],
           tileSize: 256,
-          maxzoom: 18,
-          attribution: "© Esri World Imagery",
+          attribution: "© Esri",
         },
-        esriLabels: {
+        labels: {
           type: "raster",
           tiles: [
-            "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+            "https://a.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}@2x.png",
+            "https://b.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}@2x.png",
           ],
           tileSize: 256,
-          maxzoom: 18,
-          attribution: "© Esri Reference",
+          attribution: "© CARTO",
         },
       },
       layers: [
-        { id: "esri-sat", type: "raster", source: "esriSat" },
-        { id: "esri-labels", type: "raster", source: "esriLabels", paint: { "raster-opacity": 0.92 } },
+        { id: "sat-layer", type: "raster", source: "sat" },
+        { id: "sat-labels", type: "raster", source: "labels", paint: { "raster-opacity": 0.85 } },
       ],
     };
   }
 
-  if (styleKey === "dark") {
-    return {
-      version: 8,
-      sources: {
-        esriDark: {
-          type: "raster",
-          tiles: [
-            "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-          ],
-          tileSize: 256,
-          maxzoom: 16,
-          attribution: "© Esri Dark Gray Canvas",
-        },
-        esriDarkRef: {
-          type: "raster",
-          tiles: [
-            "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
-          ],
-          tileSize: 256,
-          maxzoom: 16,
-          attribution: "© Esri Reference",
-        },
-      },
-      layers: [
-        { id: "esri-dark-base", type: "raster", source: "esriDark" },
-        { id: "esri-dark-ref", type: "raster", source: "esriDarkRef", paint: { "raster-opacity": 0.9 } },
-      ],
-    };
-  }
-
-  // Default: Esri World Street Map (100% free, zero API key watermark, colorful & crisp globally)
+  const cartoVariant = isLight ? "light_all" : "dark_all";
   return {
     version: 8,
     sources: {
-      esriStreet: {
+      carto: {
         type: "raster",
         tiles: [
-          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+          `https://a.basemaps.cartocdn.com/${cartoVariant}/{z}/{x}/{y}@2x.png`,
+          `https://b.basemaps.cartocdn.com/${cartoVariant}/{z}/{x}/{y}@2x.png`,
+          `https://c.basemaps.cartocdn.com/${cartoVariant}/{z}/{x}/{y}@2x.png`,
+          `https://d.basemaps.cartocdn.com/${cartoVariant}/{z}/{x}/{y}@2x.png`,
         ],
         tileSize: 256,
-        maxzoom: 18,
-        attribution: "© Esri · OpenStreetMap · GIS User Community",
+        attribution: "© OpenStreetMap · © CARTO",
       },
     },
-    layers: [{ id: "esri-street-tiles", type: "raster", source: "esriStreet" }],
+    layers: [{ id: "carto-base", type: "raster", source: "carto" }],
   };
 }
 
-interface MapCluster {
-  id: string;
-  lng: number;
-  lat: number;
-  items: MapUniversity[];
-  topUni: MapUniversity;
+const QUICK_CITY_SLUGS_BY_LANG: Record<string, string[]> = {
+  ko: ["seoul", "daejeon", "busan", "daegu", "gwangju", "incheon", "tokyo", "new-york", "cambridge-us", "london", "beijing", "new-delhi"],
+  ja: ["tokyo", "kyoto", "osaka", "nagoya", "fukuoka", "seoul", "new-york", "cambridge-us", "london", "paris", "beijing", "singapore"],
+  zh: ["beijing", "shanghai", "nanjing", "hong-kong", "taipei", "singapore", "seoul", "tokyo", "new-york", "cambridge-us", "london"],
+  hi: ["new-delhi", "hyderabad", "bengaluru", "mumbai", "chennai", "new-york", "cambridge-us", "london", "singapore", "seoul", "tokyo"],
+  default: ["new-york", "cambridge-us", "boston", "los-angeles", "london", "paris", "seoul", "tokyo", "beijing", "singapore", "new-delhi", "toronto"],
+};
+
+interface HoverCardState {
+  uni: MapUniSummary;
+  x: number;
+  y: number;
 }
-
-/**
- * Ultra-fast, zero-worker pixel-space grid clustering.
- * Always renders 15-45 crisp non-overlapping bubbles/logo-pins on screen
- * regardless of zoom, browser, or WebGL worker restrictions!
- */
-function clusterInViewport(
-  map: maplibregl.Map,
-  list: MapUniversity[],
-  cellPx: number
-): MapCluster[] {
-  const container = map.getContainer();
-  const w = container.clientWidth || 900;
-  const h = container.clientHeight || 600;
-  const pad = 60;
-
-  const buckets = new Map<string, MapUniversity[]>();
-  for (const u of list) {
-    if (!Number.isFinite(u.lat) || !Number.isFinite(u.lng)) continue;
-    const pt = map.project([u.lng, u.lat]);
-    if (pt.x < -pad || pt.x > w + pad || pt.y < -pad || pt.y > h + pad) continue;
-    const gx = Math.floor(pt.x / cellPx);
-    const gy = Math.floor(pt.y / cellPx);
-    const key = `${gx}:${gy}`;
-    const arr = buckets.get(key);
-    if (arr) arr.push(u);
-    else buckets.set(key, [u]);
-  }
-
-  const clusters: MapCluster[] = [];
-  for (const [key, items] of buckets.entries()) {
-    let sumLat = 0;
-    let sumLng = 0;
-    let topUni = items[0];
-    for (const u of items) {
-      sumLat += u.lat;
-      sumLng += u.lng;
-      if (u.yieldRate > topUni.yieldRate) topUni = u;
-    }
-    clusters.push({
-      id: key,
-      lat: sumLat / items.length,
-      lng: sumLng / items.length,
-      items,
-      topUni,
-    });
-  }
-  return clusters;
-}
-
-function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-export type { MapUniversity };
 
 export default function WorldUniversityMap({
-  initialUniversities,
+  universities,
+  cities,
+  totalDbRecords,
+  initialCitySlug = null,
+  initialUniSlug = null,
 }: {
-  initialUniversities?: MapUniversity[];
-} = {}) {
-  const { lang, langChangeNonce, t } = useApp();
+  universities: MapUniSummary[];
+  cities: MapCityHub[];
+  totalDbRecords: number;
+  initialCitySlug?: string | null;
+  initialUniSlug?: string | null;
+}) {
+  const { lang: appLang } = useApp();
+  const routeLang = useRouteLang();
+  const lang: Lang = routeLang || appLang || "ko";
   const isKo = lang === "ko";
-  const ui = getUi12(lang);
+
+  // Sync light/dark theme with body.ca-light
+  const [isLight, setIsLight] = useState(false);
+  useEffect(() => {
+    const sync = () => setIsLight(document.body.classList.contains("ca-light"));
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
+
+  const uniBySlug = useMemo(() => {
+    const m = new Map<string, MapUniSummary>();
+    for (const u of universities) m.set(u.slug, u);
+    return m;
+  }, [universities]);
+
+  const cityBySlug = useMemo(() => {
+    const m = new Map<string, MapCityHub>();
+    for (const c of cities) m.set(c.slug, c);
+    return m;
+  }, [cities]);
+
+  const [selectedCitySlug, setSelectedCitySlug] = useState<string | null>(
+    initialCitySlug && cityBySlug.has(initialCitySlug) ? initialCitySlug : null
+  );
+  const [selectedUniSlug, setSelectedUniSlug] = useState<string | null>(
+    initialUniSlug && uniBySlug.has(initialUniSlug) ? initialUniSlug : null
+  );
+  const [sortMode, setSortMode] = useState<SortMode>("rank");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchFocused, setSearchFocused] = useState(false);
+  const [basemap, setBasemap] = useState<BasemapMode>("clean");
+  const [mobileView, setMobileView] = useState<"map" | "list">(
+    initialCitySlug || initialUniSlug ? "list" : "map"
+  );
+  const [hoverCard, setHoverCard] = useState<HoverCardState | null>(null);
+  const [hoveredListSlug, setHoveredListSlug] = useState<string | null>(null);
+  const [viewportBounds, setViewportBounds] = useState<{
+    west: number;
+    east: number;
+    south: number;
+    north: number;
+    zoom: number;
+  } | null>(null);
+
+  // Detail cache & active detail state (loaded instantly on university click)
+  const detailCacheRef = useRef<Map<string, MapUniDetail>>(new Map());
+  const [activeDetail, setActiveDetail] = useState<MapUniDetail | null>(null);
+  const [detailLoading, setDetailLoading] = useState(false);
+
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
-  const clusterMarkersRef = useRef<maplibregl.Marker[]>([]);
-  const selectedMarkerRef = useRef<maplibregl.Marker | null>(null);
-  const uniBySlugRef = useRef<Record<string, MapUniversity>>(
-    (() => {
-      const m: Record<string, MapUniversity> = {};
-      if (initialUniversities) {
-        for (const u of initialUniversities) m[u.slug] = u;
-      }
-      return m;
-    })()
-  );
-  const filteredRef = useRef<MapUniversity[]>(initialUniversities || []);
-  const langRef = useRef(lang);
-  const mapStyleRef = useRef<MapStyleKey>("voyager");
+  const activeMarkerRef = useRef<maplibregl.Marker | null>(null);
+  const cityMarkersRef = useRef<maplibregl.Marker[]>([]);
+  const [mapReady, setMapReady] = useState(false);
 
-  const [universities, setUniversities] = useState<MapUniversity[]>(initialUniversities || []);
-  const [region, setRegion] = useState<string>(() => getDefaultRegionForLang(lang));
+  const selectedCity = selectedCitySlug ? cityBySlug.get(selectedCitySlug) || null : null;
+  const selectedUni = selectedUniSlug ? uniBySlug.get(selectedUniSlug) || null : null;
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const sp = new URLSearchParams(window.location.search);
-      if (sp.get("region") || sp.get("filter")) return;
-    }
-    setRegion(getDefaultRegionForLang(lang));
-  }, [lang, langChangeNonce]);
-  const [search, setSearch] = useState<string>("");
-  const [onlyStudyKorea, setOnlyStudyKorea] = useState<boolean>(false);
-  const [onlyGks, setOnlyGks] = useState<boolean>(false);
-  const [onlyMedical, setOnlyMedical] = useState<boolean>(false);
-  const [sortBy, setSortBy] = useState<SortKey>("yield");
-  const [mapStyle, setMapStyle] = useState<MapStyleKey>("voyager");
-  const [selected, setSelected] = useState<MapUniversity | null>(null);
-  const [imgFailed, setImgFailed] = useState<Record<string, boolean>>({});
-  const [loading, setLoading] = useState<boolean>(!(initialUniversities && initialUniversities.length > 0));
-  const [listLimit, setListLimit] = useState<number>(80);
-
-  langRef.current = lang;
-
-  // Read optional URL params (?filter=studyInKorea or ?region=KR)
+  // Read optional ?uni= query param on mount
   useEffect(() => {
     if (typeof window === "undefined") return;
     const sp = new URLSearchParams(window.location.search);
-    const fParam = sp.get("filter");
-    const rParam = sp.get("region")?.toUpperCase();
-    if (fParam === "studyInKorea") {
-      setRegion("KR");
-      setOnlyStudyKorea(true);
-    } else if (rParam && REGION_VIEWS[rParam]) {
-      setRegion(rParam);
+    const uParam = sp.get("uni")?.toLowerCase().trim();
+    const cParam = sp.get("city")?.toLowerCase().trim();
+    if (uParam && uniBySlug.has(uParam)) {
+      setSelectedUniSlug(uParam);
+      const u = uniBySlug.get(uParam)!;
+      if (cityBySlug.has(u.citySlug)) setSelectedCitySlug(u.citySlug);
+    } else if (cParam && cityBySlug.has(cParam)) {
+      setSelectedCitySlug(cParam);
     }
-  }, []);
+  }, [uniBySlug, cityBySlug]);
 
+  // Fetch university real CrossAdmit detail when a university is selected
   useEffect(() => {
-    if (initialUniversities && initialUniversities.length > 0) return;
-    const load = async () => {
-      try {
-        const res = await fetch("/api/universities?compact=true");
-        const json = await res.json();
-        if (json.success && Array.isArray(json.universities)) {
-          const list = json.universities as MapUniversity[];
-          setUniversities(list);
-          const mapBySlug: Record<string, MapUniversity> = {};
-          for (const u of list) mapBySlug[u.slug] = u;
-          uniBySlugRef.current = mapBySlug;
+    if (!selectedUniSlug) {
+      setActiveDetail(null);
+      setDetailLoading(false);
+      return;
+    }
+    const cached = detailCacheRef.current.get(selectedUniSlug);
+    if (cached) {
+      setActiveDetail(cached);
+      setDetailLoading(false);
+      return;
+    }
+    let alive = true;
+    setDetailLoading(true);
+    fetch(`/api/map/uni/${encodeURIComponent(selectedUniSlug)}`)
+      .then((r) => r.json())
+      .then((json) => {
+        if (!alive) return;
+        if (json?.success && json.detail) {
+          detailCacheRef.current.set(selectedUniSlug, json.detail);
+          setActiveDetail(json.detail);
+        } else {
+          setActiveDetail(null);
         }
-      } finally {
-        setLoading(false);
-      }
+      })
+      .catch(() => {
+        if (alive) setActiveDetail(null);
+      })
+      .finally(() => {
+        if (alive) setDetailLoading(false);
+      });
+    return () => {
+      alive = false;
     };
-    load();
-  }, [initialUniversities]);
+  }, [selectedUniSlug]);
 
-  const regionCounts = useMemo(() => {
-    const counts: Record<string, number> = { ALL: universities.length };
-    for (const u of universities) {
-      counts[u.region] = (counts[u.region] || 0) + 1;
-    }
-    return counts;
-  }, [universities]);
+  // GeoJSON data for MapLibre native WebGL rendering (60fps, 0 DOM jank across 1,142 pins!)
+  const uniGeoJson = useMemo(() => {
+    return {
+      type: "FeatureCollection" as const,
+      features: universities.map((u) => ({
+        type: "Feature" as const,
+        geometry: {
+          type: "Point" as const,
+          coordinates: [u.lng, u.lat],
+        },
+        properties: {
+          slug: u.slug,
+          label: u.region === "KR" && lang === "ko" ? u.name.ko.replace(/\([^)]*캠\)$/, "") : u.shortName,
+          globalRank: u.globalRank,
+          dbCount: u.dbCount,
+          crossAdmitRate: u.crossAdmitRate,
+          tier: u.globalRank <= 30 || u.countryRank <= 3 ? 1 : u.dbCount >= 150 ? 2 : 3,
+          citySlug: u.citySlug,
+        },
+      })),
+    };
+  }, [universities, lang]);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    const list = universities.filter((u) => {
-      if (region !== "ALL") {
-        if (region === "EU") {
-          if (u.region !== "EU" && u.region !== "UK") return false;
-        } else if (u.region !== region) {
-          return false;
-        }
-      }
-      if (onlyStudyKorea && !u.studyInKorea?.englishTrack) return false;
-      if (onlyGks && !u.studyInKorea?.gksAvailable) return false;
-      if (onlyMedical && !u.hasMedical) return false;
-      if (!q) return true;
-      return (
-        u.name.ko.toLowerCase().includes(q) ||
-        u.name.en.toLowerCase().includes(q) ||
-        u.name.zh.toLowerCase().includes(q) ||
-        u.name.ja.toLowerCase().includes(q) ||
-        u.shortName.toLowerCase().includes(q) ||
-        u.city.toLowerCase().includes(q) ||
-        u.country.toLowerCase().includes(q)
-      );
-    });
-
-    const sorted = [...list];
-    if (sortBy === "yield") {
-      sorted.sort((a, b) => b.yieldRate - a.yieldRate || b.members - a.members);
-    } else if (sortBy === "members") {
-      sorted.sort((a, b) => b.members - a.members);
-    } else {
-      sorted.sort((a, b) => pickText(a.name, lang).localeCompare(pickText(b.name, lang)));
-    }
-    return sorted;
-  }, [universities, region, search, onlyStudyKorea, onlyGks, onlyMedical, sortBy, lang]);
-
-  filteredRef.current = filtered;
-
-  // Reset sidebar pagination whenever filters change
-  useEffect(() => {
-    setListLimit(80);
-  }, [region, search, onlyStudyKorea, onlyGks, onlyMedical, sortBy]);
-
-  // Render crisp non-overlapping cluster bubbles (world/continent) & logo pins (city/campus)
-  const renderViewportMarkers = useCallback(() => {
+  const flyToLocation = useCallback((lng: number, lat: number, zoom: number) => {
     const map = mapRef.current;
     if (!map) return;
-
-    clusterMarkersRef.current.forEach((m) => m.remove());
-    clusterMarkersRef.current = [];
-
-    const zoom = map.getZoom();
-    const cellPx = zoom < 3.5 ? 74 : zoom < 6.5 ? 68 : zoom < 10 ? 58 : 42;
-    const clusters = clusterInViewport(map, filteredRef.current, cellPx);
-    const activeLang = langRef.current;
-
-    for (const cl of clusters) {
-      const count = cl.items.length;
-      const el = document.createElement("button");
-      el.type = "button";
-      el.className = "cursor-pointer transition-transform hover:scale-110";
-
-      if (count > 1) {
-        const isLarge = count >= 50;
-        const isMed = count >= 10 && count < 50;
-        const size = isLarge ? 46 : isMed ? 38 : 32;
-        const bg = isLarge ? "#18181B" : isMed ? "#FDE047" : "#A3E635";
-        const fg = isLarge ? "#FDE047" : "#111111";
-        const ring = isLarge ? "#FDE047" : "#18181B";
-        const topName = escapeHtml(pickText(cl.topUni.name, activeLang));
-
-        el.title = `${count}개 대학 (${topName} 외) — 클릭하여 확대`;
-        el.style.cssText = `
-          width:${size}px;
-          height:${size}px;
-          border-radius:9999px;
-          background:${bg};
-          color:${fg};
-          border:3px solid ${ring};
-          box-shadow:0 4px 12px rgba(0,0,0,0.32);
-          display:flex;
-          align-items:center;
-          justify-content:center;
-          font-size:${isLarge ? 14 : 12}px;
-          font-weight:900;
-          letter-spacing:-0.02em;
-          z-index:${isLarge ? 25 : isMed ? 20 : 15};
-        `;
-        el.textContent = String(count);
-        el.onclick = () => {
-          map.flyTo({
-            center: [cl.lng, cl.lat],
-            zoom: Math.min(13.5, map.getZoom() + (isLarge ? 2.6 : 2.3)),
-            duration: 650,
-          });
-        };
-      } else {
-        const u = cl.topUni;
-        const label = escapeHtml(
-          activeLang === "ko"
-            ? u.name.ko.replace(/대학교$/, "대").slice(0, 12)
-            : u.shortName.slice(0, 14)
-        );
-        const logoBadge = u.logoUrl
-          ? `<img src="${escapeHtml(u.logoUrl)}" alt="" style="width:18px;height:18px;border-radius:9999px;object-fit:contain;background:#fff;flex-shrink:0;" />`
-          : `<span style="width:10px;height:10px;border-radius:9999px;background:${escapeHtml(u.color)};border:1.5px solid #111;display:inline-block;flex-shrink:0;"></span>`;
-
-        el.title = `${pickText(u.name, activeLang)} (${u.yieldRate}%)`;
-        el.style.cssText = `
-          display:inline-flex;
-          align-items:center;
-          gap:5px;
-          padding:4px 8px 4px 5px;
-          border-radius:9999px;
-          background:#FFFFFF;
-          color:#111111;
-          border:2px solid #18181B;
-          box-shadow:0 3px 10px rgba(0,0,0,0.24);
-          font-size:11px;
-          font-weight:900;
-          white-space:nowrap;
-          z-index:18;
-        `;
-        el.innerHTML = `${logoBadge}<span>${label}</span>`;
-        el.onclick = () => {
-          setSelected(u);
-          map.flyTo({
-            center: [u.lng, u.lat],
-            zoom: Math.max(map.getZoom(), 10.5),
-            duration: 650,
-          });
-        };
-      }
-
-      const marker = new maplibregl.Marker({ element: el, anchor: "center" })
-        .setLngLat([cl.lng, cl.lat])
-        .addTo(map);
-      clusterMarkersRef.current.push(marker);
-    }
+    map.flyTo({ center: [lng, lat], zoom, duration: 750, essential: true });
   }, []);
 
-  // Initialize MapLibre GL map once
+  const handleSelectCity = useCallback(
+    (citySlug: string | null, shouldFly = true) => {
+      setSelectedUniSlug(null);
+      setSelectedCitySlug(citySlug);
+      setHoverCard(null);
+      if (!citySlug) {
+        if (shouldFly) flyToLocation(isKo ? 127.6 : 18, isKo ? 36.2 : 28, isKo ? 6.2 : 1.7);
+        return;
+      }
+      const c = cityBySlug.get(citySlug);
+      if (c && shouldFly) {
+        const z = c.universityCount >= 20 ? 10.7 : c.universityCount >= 6 ? 10.2 : 10.8;
+        flyToLocation(c.lng, c.lat, z);
+      }
+    },
+    [cityBySlug, flyToLocation, isKo]
+  );
+
+  const handleSelectUni = useCallback(
+    (slug: string, shouldFly = true) => {
+      const u = uniBySlug.get(slug);
+      if (!u) return;
+      setSelectedUniSlug(slug);
+      if (cityBySlug.has(u.citySlug)) {
+        setSelectedCitySlug(u.citySlug);
+      }
+      setHoverCard(null);
+      if (typeof window !== "undefined" && window.innerWidth < 1024) {
+        setMobileView("list");
+      }
+      if (shouldFly) {
+        const currentZoom = mapRef.current?.getZoom() || 4;
+        flyToLocation(u.lng, u.lat, Math.max(currentZoom, 11.4));
+      }
+    },
+    [uniBySlug, cityBySlug, flyToLocation]
+  );
+
+  // Setup interactive WebGL layers cleanly (60fps native circles, zero glyph CDN dependency)
+  const attachMapLayers = useCallback(
+    (map: maplibregl.Map, lightTheme: boolean) => {
+      if (!map.getSource("universities")) {
+        map.addSource("universities", { type: "geojson", data: uniGeoJson });
+      }
+
+      // Soft ambient glow on top-tier pins
+      if (!map.getLayer("uni-halo")) {
+        map.addLayer({
+          id: "uni-halo",
+          type: "circle",
+          source: "universities",
+          paint: {
+            "circle-radius": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              2, ["case", ["==", ["get", "tier"], 1], 7, 4],
+              8, ["case", ["==", ["get", "tier"], 1], 13, 9],
+              12, 16,
+            ],
+            "circle-color": [
+              "case",
+              ["==", ["get", "tier"], 1], "#FDE047",
+              lightTheme ? "#0F172A" : "#38BDF8",
+            ],
+            "circle-opacity": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              2, 0.14,
+              7, 0.18,
+              12, 0.14,
+            ],
+          },
+        });
+      }
+
+      // Crisp university dots
+      if (!map.getLayer("uni-dots")) {
+        map.addLayer({
+          id: "uni-dots",
+          type: "circle",
+          source: "universities",
+          paint: {
+            "circle-radius": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              2, ["case", ["==", ["get", "tier"], 1], 4.4, ["==", ["get", "tier"], 2], 3.2, 2.5],
+              7, ["case", ["==", ["get", "tier"], 1], 6.8, ["==", ["get", "tier"], 2], 5.4, 4.4],
+              12, ["case", ["==", ["get", "tier"], 1], 8.8, 7.2],
+            ],
+            "circle-color": [
+              "case",
+              ["==", ["get", "tier"], 1], "#FDE047",
+              ["==", ["get", "tier"], 2], lightTheme ? "#1E293B" : "#E2E8F0",
+              lightTheme ? "#64748B" : "#94A3B8",
+            ],
+            "circle-stroke-width": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              2, 1,
+              9, 1.8,
+            ],
+            "circle-stroke-color": lightTheme ? "#FFFFFF" : "#0B1120",
+          },
+        });
+      }
+    },
+    [uniGeoJson]
+  );
+
+  // Initialize MapLibre once
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
-    const initialView = REGION_VIEWS.ALL;
+    const initCity = initialCitySlug ? cityBySlug.get(initialCitySlug) : null;
+    const initUni = initialUniSlug ? uniBySlug.get(initialUniSlug) : null;
+    const startCenter: [number, number] = initUni
+      ? [initUni.lng, initUni.lat]
+      : initCity
+        ? [initCity.lng, initCity.lat]
+        : isKo
+          ? [127.6, 36.2]
+          : [18, 28];
+    const startZoom = initUni ? 11.4 : initCity ? 10.4 : isKo ? 6.2 : 1.75;
+
+    const initialLight = document.body.classList.contains("ca-light");
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
-      style: buildBasemapStyle("voyager"),
-      center: initialView.center,
-      zoom: initialView.zoom,
-      minZoom: 1.1,
-      maxZoom: 18,
+      style: buildRasterStyle("clean", initialLight),
+      center: startCenter,
+      zoom: startZoom,
+      minZoom: 1.3,
+      maxZoom: 17,
       attributionControl: false,
     });
 
-    map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
-
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
     mapRef.current = map;
 
-    const sync = () => renderViewportMarkers();
-    map.on("load", sync);
-    map.on("moveend", sync);
-    map.on("zoomend", sync);
-    // Initial render immediately so clusters appear right away on first paint!
-    sync();
+    const updateBounds = () => {
+      const b = map.getBounds();
+      setViewportBounds({
+        west: b.getWest(),
+        east: b.getEast(),
+        south: b.getSouth(),
+        north: b.getNorth(),
+        zoom: map.getZoom(),
+      });
+    };
+
+    map.on("load", () => {
+      attachMapLayers(map, initialLight);
+      updateBounds();
+      setMapReady(true);
+    });
+
+    map.on("moveend", updateBounds);
+
+    // Hover tooltip on university pin (EXACTLY 3 stats: CrossAdmit Rate, Rank, DB count!)
+    map.on("mousemove", "uni-dots", (e) => {
+      const feat = e.features?.[0];
+      const slug = feat?.properties?.slug as string | undefined;
+      if (!slug) return;
+      const u = uniBySlug.get(slug);
+      if (!u) return;
+      map.getCanvas().style.cursor = "pointer";
+      setHoverCard({ uni: u, x: e.point.x, y: e.point.y });
+    });
+
+    map.on("mouseleave", "uni-dots", () => {
+      map.getCanvas().style.cursor = "";
+      setHoverCard(null);
+    });
+
+    // Click university pin -> open sleek left real-estate detail drawer
+    map.on("click", "uni-dots", (e) => {
+      const slug = e.features?.[0]?.properties?.slug as string | undefined;
+      if (slug) handleSelectUni(slug, true);
+    });
 
     return () => {
-      clusterMarkersRef.current.forEach((m) => m.remove());
-      clusterMarkersRef.current = [];
-      selectedMarkerRef.current?.remove();
-      selectedMarkerRef.current = null;
+      for (const m of cityMarkersRef.current) m.remove();
+      cityMarkersRef.current = [];
+      activeMarkerRef.current?.remove();
+      activeMarkerRef.current = null;
       map.remove();
       mapRef.current = null;
+      setMapReady(false);
     };
-  }, [renderViewportMarkers]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  // Re-cluster immediately whenever filtered list or language changes
+  // Render crisp multilingual city cluster pills when zoomed out (zoom < 8.6), zero glyph CDN needed!
   useEffect(() => {
-    renderViewportMarkers();
-  }, [filtered, lang, renderViewportMarkers]);
-
-  // Switch basemap style cleanly while preserving camera & markers
-  const handleStyleChange = (nextStyle: MapStyleKey) => {
-    mapStyleRef.current = nextStyle;
-    setMapStyle(nextStyle);
     const map = mapRef.current;
-    if (!map) return;
-    map.setStyle(buildBasemapStyle(nextStyle));
+    if (!map || !mapReady || !viewportBounds) return;
+    for (const m of cityMarkersRef.current) m.remove();
+    cityMarkersRef.current = [];
+
+    if (viewportBounds.zoom >= 8.6) return;
+
+    const minUnis = viewportBounds.zoom < 3.4 ? 6 : viewportBounds.zoom < 5.5 ? 4 : 3;
+    const visibleCities = cities
+      .filter(
+        (c) =>
+          (c.universityCount >= minUnis || c.totalDbCount >= 1800) &&
+          c.lng >= viewportBounds.west - 2 &&
+          c.lng <= viewportBounds.east + 2 &&
+          c.lat >= viewportBounds.south - 2 &&
+          c.lat <= viewportBounds.north + 2
+      )
+      .slice(0, 26);
+
+    for (const c of visibleCities) {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      const isSelected = selectedCitySlug === c.slug;
+      pill.style.cssText = `display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:9999px;font-size:11px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;backdrop-filter:blur(8px);transition:transform 0.12s ease;box-shadow:0 4px 16px rgba(0,0,0,0.32);${
+        isSelected
+          ? "background:#FDE047;color:#0B111C;border:1.5px solid #0B111C;"
+          : isLight
+            ? "background:rgba(15,23,42,0.88);color:#F8FAFC;border:1px solid rgba(253,224,71,0.55);"
+            : "background:rgba(14,21,35,0.9);color:#F1F5F9;border:1px solid rgba(253,224,71,0.45);"
+      }`;
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = pick4(c.name, lang, c.slug);
+      const cntSpan = document.createElement("span");
+      cntSpan.textContent = String(c.universityCount);
+      cntSpan.style.cssText = isSelected
+        ? "font-family:monospace;font-size:10px;opacity:0.8;"
+        : "font-family:monospace;font-size:10px;color:#FDE047;";
+      pill.appendChild(nameSpan);
+      pill.appendChild(cntSpan);
+      pill.onmouseenter = () => {
+        pill.style.transform = "scale(1.07)";
+      };
+      pill.onmouseleave = () => {
+        pill.style.transform = "scale(1)";
+      };
+      pill.onclick = (ev) => {
+        ev.stopPropagation();
+        handleSelectCity(c.slug, true);
+      };
+
+      const marker = new maplibregl.Marker({ element: pill, anchor: "center" })
+        .setLngLat([c.lng, c.lat])
+        .addTo(map);
+      cityMarkersRef.current.push(marker);
+    }
+  }, [mapReady, viewportBounds, cities, lang, isLight, selectedCitySlug, handleSelectCity]);
+
+  // Re-apply style cleanly when user switches Light/Dark theme OR Map/Satellite mode
+  const prevStyleKeyRef = useRef<string>("");
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const key = `${basemap}:${isLight}`;
+    if (!prevStyleKeyRef.current) {
+      prevStyleKeyRef.current = key;
+      return;
+    }
+    if (prevStyleKeyRef.current === key) return;
+    prevStyleKeyRef.current = key;
+    map.setStyle(buildRasterStyle(basemap, isLight));
     map.once("style.load", () => {
-      renderViewportMarkers();
+      attachMapLayers(map, isLight);
     });
-  };
+  }, [basemap, isLight, mapReady, attachMapLayers]);
 
-  // Highlight selected university with a single crisp logo pin
+  // Keep selected / list-hovered university highlighted with a crisp elevated logo marker
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
-    selectedMarkerRef.current?.remove();
-    selectedMarkerRef.current = null;
+    if (!map || !mapReady) return;
+    activeMarkerRef.current?.remove();
+    activeMarkerRef.current = null;
 
-    if (!selected) return;
+    const targetSlug = selectedUniSlug || hoveredListSlug;
+    if (!targetSlug) return;
+    const u = uniBySlug.get(targetSlug);
+    if (!u) return;
 
     const el = document.createElement("div");
-    el.style.cssText = `
-      display:flex;
-      align-items:center;
-      gap:6px;
-      padding:5px 10px 5px 6px;
-      background:#18181B;
-      color:#FDE047;
-      border:3px solid #FDE047;
-      border-radius:9999px;
-      box-shadow:0 6px 20px rgba(0,0,0,0.4);
-      font-size:12px;
-      font-weight:900;
-      white-space:nowrap;
-      z-index:40;
-      pointer-events:none;
-    `;
-    const dotOrImg = selected.logoUrl
-      ? `<img src="${selected.logoUrl}" alt="" style="width:22px;height:22px;border-radius:9999px;background:#fff;object-fit:contain;padding:2px;" />`
-      : `<span style="width:14px;height:14px;border-radius:9999px;background:${selected.color};border:2px solid #fff;display:inline-block;"></span>`;
-    el.innerHTML = `${dotOrImg}<span>${pickText(selected.name, lang)}</span>`;
+    el.className = "ca-map-active-pin";
+    el.style.cssText =
+      "display:flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border-radius:9999px;background:#111827;color:#F8FAFC;border:2px solid #FDE047;box-shadow:0 10px 28px rgba(0,0,0,0.45);font-size:12px;font-weight:800;white-space:nowrap;pointer-events:none;transform:translateY(-8px);";
 
-    const marker = new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -10] })
-      .setLngLat([selected.lng, selected.lat])
+    if (u.logoUrl) {
+      const imgWrap = document.createElement("span");
+      imgWrap.style.cssText =
+        "width:20px;height:20px;border-radius:9999px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:2px;flex-shrink:0;";
+      const img = document.createElement("img");
+      img.src = u.logoUrl;
+      img.alt = u.shortName;
+      img.style.cssText = "width:100%;height:100%;object-fit:contain;";
+      imgWrap.appendChild(img);
+      el.appendChild(imgWrap);
+    }
+    const label = document.createElement("span");
+    label.textContent = `${formatUniversityName(u.name, lang, u.region)} · ${u.crossAdmitRate}%`;
+    el.appendChild(label);
+
+    activeMarkerRef.current = new maplibregl.Marker({ element: el, anchor: "bottom" })
+      .setLngLat([u.lng, u.lat])
       .addTo(map);
-    selectedMarkerRef.current = marker;
-  }, [selected, lang]);
+  }, [selectedUniSlug, hoveredListSlug, uniBySlug, mapReady, lang]);
 
-  // Fly to region when URL param initialized region to KR
-  useEffect(() => {
-    if (region !== "ALL" && mapRef.current && REGION_VIEWS[region]) {
-      const view = REGION_VIEWS[region];
-      mapRef.current.flyTo({ center: view.center, zoom: view.zoom, duration: 850 });
-    }
-  }, [region]);
+  // Quick cities bar
+  const quickCities = useMemo(() => {
+    const list = QUICK_CITY_SLUGS_BY_LANG[lang] || QUICK_CITY_SLUGS_BY_LANG.default;
+    return list
+      .map((sl) => cityBySlug.get(sl))
+      .filter((c): c is MapCityHub => Boolean(c));
+  }, [lang, cityBySlug]);
 
-  const handleRegionJump = (key: string) => {
-    setRegion(key);
-    const view = REGION_VIEWS[key];
-    if (view && mapRef.current) {
-      mapRef.current.flyTo({ center: view.center, zoom: view.zoom, duration: 800 });
+  // Search dropdown results (cities + universities)
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return { matchedCities: [] as MapCityHub[], matchedUnis: [] as MapUniSummary[] };
+    const matchedCities = cities
+      .filter(
+        (c) =>
+          c.name.ko.toLowerCase().includes(q) ||
+          c.name.en.toLowerCase().includes(q) ||
+          c.name.ja.toLowerCase().includes(q) ||
+          c.name.zh.toLowerCase().includes(q) ||
+          c.country.toLowerCase().includes(q)
+      )
+      .slice(0, 5);
+    const matchedUnis = universities
+      .filter(
+        (u) =>
+          u.name.ko.toLowerCase().includes(q) ||
+          u.name.en.toLowerCase().includes(q) ||
+          u.name.ja.toLowerCase().includes(q) ||
+          u.shortName.toLowerCase().includes(q) ||
+          u.city.toLowerCase().includes(q)
+      )
+      .sort((a, b) => a.globalRank - b.globalRank)
+      .slice(0, 7);
+    return { matchedCities, matchedUnis };
+  }, [searchQuery, cities, universities]);
+
+  // Left panel university list (either selected city's universities OR current viewport universities!)
+  const displayedUnis = useMemo(() => {
+    let base: MapUniSummary[];
+    if (selectedCity) {
+      base = selectedCity.universitySlugs
+        .map((sl) => uniBySlug.get(sl))
+        .filter((u): u is MapUniSummary => Boolean(u));
+    } else if (viewportBounds) {
+      base = universities.filter(
+        (u) =>
+          u.lng >= viewportBounds.west &&
+          u.lng <= viewportBounds.east &&
+          u.lat >= viewportBounds.south &&
+          u.lat <= viewportBounds.north
+      );
+      if (base.length === 0) base = universities;
+    } else {
+      base = universities;
     }
+
+    const sorted = base.slice().sort((a, b) => {
+      if (sortMode === "db") return b.dbCount - a.dbCount || a.globalRank - b.globalRank;
+      if (sortMode === "rate") return b.crossAdmitRate - a.crossAdmitRate || b.dbCount - a.dbCount;
+      return a.globalRank - b.globalRank;
+    });
+    return selectedCity ? sorted : sorted.slice(0, 60);
+  }, [selectedCity, uniBySlug, viewportBounds, universities, sortMode]);
+
+  // Theme tokens for razor-sharp sleek dark & light aesthetics
+  const surfaceBg = isLight ? "bg-white text-slate-900" : "bg-[#0B111C] text-slate-100";
+  const panelBg = isLight ? "bg-white border-slate-200" : "bg-[#0E1523] border-slate-800/90";
+  const subtleCard = isLight
+    ? "bg-slate-50 border-slate-200/90"
+    : "bg-[#131C2E]/90 border-slate-800/90";
+  const mutedText = isLight ? "text-slate-500" : "text-slate-400";
+  const rowHover = isLight ? "hover:bg-slate-50" : "hover:bg-[#162033]";
+  const hairline = isLight ? "border-slate-200/80" : "border-slate-800/80";
+
+  const labels = {
+    searchPlaceholder: pickLang(lang, {
+      ko: "도시 또는 대학 검색 (예: 서울, 부산, 도쿄, Boston, SNU)...",
+      en: "Search city or university (e.g. Seoul, Boston, Tokyo, MIT)...",
+      ja: "都市・大学を検索（例：東京、ソウル、ボストン）...",
+      zh: "搜索城市或大学（如：北京、首尔、东京、纽约）...",
+      fr: "Rechercher une ville ou université...",
+      de: "Stadt oder Universität suchen...",
+      es: "Buscar ciudad o universidad...",
+      pt: "Buscar cidade ou universidade...",
+    }),
+    allWorld: pickLang(lang, {
+      ko: "전체",
+      en: "All",
+      ja: "すべて",
+      zh: "全部",
+      fr: "Tous",
+      de: "Alle",
+      es: "Todos",
+      pt: "Todos",
+    }),
+    sortRank: pickLang(lang, { ko: "CrossAdmit 순위순", en: "CrossAdmit Rank", ja: "順位順", zh: "按排名" }),
+    sortDb: pickLang(lang, { ko: "DB 많은순", en: "Most DB Records", ja: "DB件数順", zh: "按记录数" }),
+    sortRate: pickLang(lang, { ko: "Rate 높은순", en: "Highest Rate", ja: "選択率順", zh: "按选择率" }),
+    caRate: "CrossAdmit Rate",
+    caRank: pickLang(lang, { ko: "CrossAdmit 순위", en: "CrossAdmit Rank", ja: "順位", zh: "排名" }),
+    dbCount: pickLang(lang, { ko: "누적 DB", en: "DB Records", ja: "累計DB", zh: "累计数据" }),
+    topRivalsTitle: pickLang(lang, {
+      ko: "가장 많이 중복 합격한 대학",
+      en: "Most Frequent Cross-Admit Rivals",
+      ja: "併願・W合格が多いライバル大学",
+      zh: "最常见同时录取对比院校",
+    }),
+    majorsTitle: pickLang(lang, {
+      ko: "DB 인기 전공 · 전형 분포",
+      en: "Top Majors & Admission Tracks in DB",
+      ja: "DB上位専攻・入試区分",
+      zh: "热门专业与录取渠道分布",
+    }),
+    recentTitle: pickLang(lang, {
+      ko: "최근 실제 합격·동시합격 DB",
+      en: "Recent Admissions & Cross-Admit Records",
+      ja: "最新の合格・併願データ",
+      zh: "最新真实录取记录",
+    }),
+    openRawDb: pickLang(lang, {
+      ko: "전체 DB 보기",
+      en: "View Full DB",
+      ja: "全DBを見る",
+      zh: "查看全部数据",
+    }),
+    openLounge: pickLang(lang, {
+      ko: "대학 라운지",
+      en: "University Hub",
+      ja: "大学ラウンジ",
+      zh: "大学主页",
+    }),
+    backToCities: pickLang(lang, {
+      ko: "전체 도시",
+      en: "All Cities",
+      ja: "全都市",
+      zh: "所有城市",
+    }),
+    majorCities: pickLang(lang, {
+      ko: "주요 대학 도시",
+      en: "Major University Cities",
+      ja: "主要大学都市",
+      zh: "主要大学城市",
+    }),
+    inMapView: pickLang(lang, {
+      ko: "현재 지도 영역 대학",
+      en: "Universities in Map View",
+      ja: "表示エリアの大学",
+      zh: "当前地图区域高校",
+    }),
   };
-
-  const handleHotspotFly = (center: [number, number], zoom: number) => {
-    if (mapRef.current) {
-      mapRef.current.flyTo({ center, zoom, duration: 850 });
-    }
-  };
-
-  const focusUniversity = (u: MapUniversity) => {
-    setSelected(u);
-    if (mapRef.current) {
-      mapRef.current.flyTo({ center: [u.lng, u.lat], zoom: 11.5, duration: 850 });
-    }
-  };
-
-  const resetAllFilters = () => {
-    setRegion("ALL");
-    setSearch("");
-    setOnlyStudyKorea(false);
-    setOnlyGks(false);
-    setOnlyMedical(false);
-    setSelected(null);
-    if (mapRef.current) {
-      mapRef.current.flyTo({
-        center: REGION_VIEWS.ALL.center,
-        zoom: REGION_VIEWS.ALL.zoom,
-        duration: 750,
-      });
-    }
-  };
-
-  const visibleList = filtered.slice(0, listLimit);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-5 space-y-4">
-      {/* Top Filter & Region Jump Toolbar */}
-      <div className="nb-box bg-white p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-md bg-[#18181B] text-[#A3E635] px-2.5 py-0.5 text-xs font-black">
-              <Globe2 className="w-3.5 h-3.5" />
-              <span>{t.map.kicker}</span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-black mt-1 text-[#111111]">
-              {t.map.title}{" "}
-              <span className="text-stone-500 text-base sm:text-lg font-extrabold tabular">
-                ({filtered.length.toLocaleString()} / {universities.length.toLocaleString()})
-              </span>
-            </h1>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 min-w-[220px] sm:w-72">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-500" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={t.map.searchPlaceholder}
-                className="w-full rounded-xl border-2 border-[#18181B] bg-[#FFFBEB] pl-9 pr-8 py-2 text-xs sm:text-sm font-bold outline-none"
-              />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-500 hover:text-[#111111] cursor-pointer"
-                  aria-label="Clear search"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-
+    <div className={`w-full ${surfaceBg} flex flex-col`} style={{ height: "calc(100vh - 57px)" }}>
+      {/* TOP ULTRA-SLIM CONTROL BAR */}
+      <div
+        className={`shrink-0 border-b ${panelBg} px-3 sm:px-4 py-2 flex items-center gap-2 z-30`}
+      >
+        {/* Minimal Search Box */}
+        <div className="relative w-56 sm:w-72 shrink-0">
+          <Search
+            className={`w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none ${mutedText}`}
+          />
+          <input
+            type="text"
+            value={searchQuery}
+            onFocus={() => setSearchFocused(true)}
+            onBlur={() => setTimeout(() => setSearchFocused(false), 160)}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={labels.searchPlaceholder}
+            className={`w-full rounded-lg border pl-8 pr-7 py-1.5 text-xs font-medium focus:outline-none transition ${
+              isLight
+                ? "bg-slate-50 border-slate-200 text-slate-900 focus:border-slate-900 focus:bg-white"
+                : "bg-[#131C2E] border-slate-700/80 text-slate-100 placeholder:text-slate-500 focus:border-[#FDE047]"
+            }`}
+          />
+          {searchQuery && (
             <button
               type="button"
-              onClick={() => {
-                setOnlyStudyKorea((v) => !v);
-                if (!onlyStudyKorea) setRegion("KR");
-              }}
-              className={`rounded-xl border-2 border-[#18181B] px-3 py-2 text-xs font-black cursor-pointer transition ${
-                onlyStudyKorea ? "bg-[#FDE047] text-[#111111]" : "bg-white hover:bg-stone-50"
-              }`}
+              onClick={() => setSearchQuery("")}
+              className={`absolute right-2 top-1/2 -translate-y-1/2 ${mutedText} hover:text-current cursor-pointer`}
             >
-              {t.map.studyKoreaFilter}
+              <X className="w-3.5 h-3.5" />
             </button>
+          )}
 
-            <button
-              type="button"
-              onClick={() => {
-                setOnlyGks((v) => !v);
-                if (!onlyGks) setRegion("KR");
-              }}
-              className={`rounded-xl border-2 border-[#18181B] px-3 py-2 text-xs font-black cursor-pointer transition ${
-                onlyGks ? "bg-[#38BDF8] text-[#111111]" : "bg-white hover:bg-stone-50"
-              }`}
-            >
-              🏆 {isKo ? "GKS 장학" : "GKS"}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setOnlyMedical((v) => !v)}
-              className={`rounded-xl border-2 border-[#18181B] px-3 py-2 text-xs font-black cursor-pointer transition ${
-                onlyMedical ? "bg-[#A3E635] text-[#111111]" : "bg-white hover:bg-stone-50"
-              }`}
-            >
-              {t.map.medicalFilter}
-            </button>
-          </div>
-        </div>
-
-        {/* Region Jump Chips with Counts */}
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {Object.entries(REGION_VIEWS).map(([key, info]) => {
-            const regionLabel = (t.regions as Record<string, string>)[key] || info.label;
-            const cnt = regionCounts[key] || 0;
-            const active = region === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => handleRegionJump(key)}
-                className={`rounded-xl border-2 px-3 py-1.5 text-xs font-black cursor-pointer transition inline-flex items-center gap-1.5 ${
-                  active
-                    ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                    : "bg-[#FAFAF9] text-[#111111] border-stone-300 hover:border-[#18181B]"
+          {/* Instant Search Dropdown */}
+          {searchFocused &&
+            searchQuery.trim().length > 0 &&
+            (searchResults.matchedCities.length > 0 || searchResults.matchedUnis.length > 0) && (
+              <div
+                className={`absolute left-0 right-0 top-full mt-1.5 rounded-xl border shadow-2xl overflow-hidden z-50 ${
+                  isLight ? "bg-white border-slate-200" : "bg-[#111928] border-slate-700"
                 }`}
               >
-                <span>{regionLabel}</span>
-                {cnt > 0 && (
-                  <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full tabular ${
-                      active ? "bg-white/20 text-[#A3E635]" : "bg-stone-200 text-stone-600"
-                    }`}
-                  >
-                    {cnt}
-                  </span>
+                {searchResults.matchedCities.length > 0 && (
+                  <div className={`p-1.5 border-b ${hairline}`}>
+                    <div className={`px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${mutedText}`}>
+                      {isKo ? "도시" : "Cities"}
+                    </div>
+                    {searchResults.matchedCities.map((c) => (
+                      <button
+                        key={c.slug}
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          handleSelectCity(c.slug, true);
+                          setSearchQuery("");
+                          setMobileView("list");
+                        }}
+                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-left cursor-pointer ${rowHover}`}
+                      >
+                        <span className="font-bold flex items-center gap-1.5">
+                          <MapPin className="w-3 h-3 text-[#FDE047]" />
+                          {pick4(c.name, lang, c.slug)}
+                          <span className={`font-normal ${mutedText}`}>{c.country}</span>
+                        </span>
+                        <span className={`text-[11px] font-mono ${mutedText}`}>
+                          {c.universityCount}
+                          {isKo ? "교" : ""}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
                 )}
+                {searchResults.matchedUnis.length > 0 && (
+                  <div className="p-1.5">
+                    <div className={`px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${mutedText}`}>
+                      {isKo ? "대학" : "Universities"}
+                    </div>
+                    {searchResults.matchedUnis.map((u) => (
+                      <button
+                        key={u.slug}
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          handleSelectUni(u.slug, true);
+                          setSearchQuery("");
+                          setMobileView("list");
+                        }}
+                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left cursor-pointer ${rowHover}`}
+                      >
+                        <span className="font-bold truncate">
+                          {formatUniversityName(u.name, lang, u.region)}
+                        </span>
+                        <span className="text-[11px] font-mono font-bold text-emerald-400 shrink-0">
+                          {u.crossAdmitRate}%
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+        </div>
+
+        {/* Sleek City Quick Chips */}
+        <div className="hidden md:flex flex-1 items-center gap-1 overflow-x-auto no-scrollbar min-w-0">
+          <button
+            type="button"
+            onClick={() => handleSelectCity(null, true)}
+            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition whitespace-nowrap cursor-pointer shrink-0 ${
+              !selectedCitySlug && !selectedUniSlug
+                ? "bg-[#FDE047] text-[#0B111C]"
+                : isLight
+                  ? "text-slate-600 hover:bg-slate-100"
+                  : "text-slate-300 hover:bg-slate-800"
+            }`}
+          >
+            {labels.allWorld}
+          </button>
+          {quickCities.map((c) => {
+            const active = selectedCitySlug === c.slug;
+            return (
+              <button
+                key={c.slug}
+                type="button"
+                onClick={() => handleSelectCity(c.slug, true)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition whitespace-nowrap cursor-pointer shrink-0 flex items-center gap-1 ${
+                  active
+                    ? "bg-[#FDE047] text-[#0B111C] font-bold"
+                    : isLight
+                      ? "text-slate-600 hover:bg-slate-100"
+                      : "text-slate-300 hover:bg-slate-800"
+                }`}
+              >
+                <span>{pick4(c.name, lang, c.slug)}</span>
+                <span className={`text-[10px] font-mono ${active ? "text-[#0B111C]/70" : mutedText}`}>
+                  {c.universityCount}
+                </span>
               </button>
             );
           })}
         </div>
+
+        {/* Minimal Sort Selector */}
+        <select
+          aria-label="Sort universities"
+          value={sortMode}
+          onChange={(e) => setSortMode(e.target.value as SortMode)}
+          className={`hidden sm:block rounded-lg border px-2.5 py-1.5 text-xs font-semibold cursor-pointer focus:outline-none shrink-0 ${
+            isLight
+              ? "bg-white border-slate-200 text-slate-700"
+              : "bg-[#131C2E] border-slate-700/80 text-slate-200"
+          }`}
+        >
+          <option value="rank">{labels.sortRank}</option>
+          <option value="db">{labels.sortDb}</option>
+          <option value="rate">{labels.sortRate}</option>
+        </select>
+
+        {/* Mobile Map/List Toggle */}
+        <div className="flex lg:hidden items-center ml-auto rounded-lg border border-slate-700/70 overflow-hidden shrink-0">
+          <button
+            type="button"
+            onClick={() => setMobileView("map")}
+            className={`px-2.5 py-1 text-xs font-bold flex items-center gap-1 cursor-pointer ${
+              mobileView === "map" ? "bg-[#FDE047] text-[#0B111C]" : mutedText
+            }`}
+          >
+            <MapIcon className="w-3.5 h-3.5" />
+            <span>{isKo ? "지도" : "Map"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileView("list")}
+            className={`px-2.5 py-1 text-xs font-bold flex items-center gap-1 cursor-pointer ${
+              mobileView === "list" ? "bg-[#FDE047] text-[#0B111C]" : mutedText
+            }`}
+          >
+            <List className="w-3.5 h-3.5" />
+            <span>{isKo ? "목록" : "List"}</span>
+          </button>
+        </div>
       </div>
 
-      {/* Main Split Workspace: Left Synced Logo List + Right Interactive Multi-Style Map */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        {/* Left University List */}
-        <aside className="lg:col-span-4 nb-box bg-white flex flex-col max-h-[660px]">
-          <div className="px-4 py-3 border-b-2 border-[#18181B] bg-[#FEF9C3] flex items-center justify-between gap-2 text-xs font-black">
-            <span>
-              {filtered.length.toLocaleString()} {t.map.showingCountSuffix}
-            </span>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortKey)}
-              className="rounded-lg border border-[#18181B] bg-white px-2 py-1 text-[11px] font-black cursor-pointer outline-none"
-              aria-label="Sort universities"
-            >
-              <option value="yield">{ui.lounge.yieldRate}</option>
-              <option value="members">{ui.vs.sortPopular}</option>
-              <option value="name">A–Z</option>
-            </select>
-          </div>
-
-          <div className="overflow-y-auto divide-y divide-stone-200 flex-1">
-            {loading ? (
-              <div className="p-8 text-center text-sm font-bold text-stone-500">{t.map.loading}</div>
-            ) : filtered.length === 0 ? (
-              <div className="p-8 text-center space-y-2">
-                <div className="text-sm font-bold text-stone-600">{t.common.noMatchUniv}</div>
+      {/* MAIN SPLIT-SCREEN REAL-ESTATE BODY */}
+      <div className="flex-1 flex min-h-0 relative overflow-hidden">
+        {/* LEFT PANEL: REAL-ESTATE UNIVERSITY DRAWER OR CHAIRPEDIA CITY BOARD */}
+        <aside
+          className={`${
+            mobileView === "list" ? "flex" : "hidden lg:flex"
+          } w-full lg:w-[400px] xl:w-[430px] shrink-0 flex-col border-r ${panelBg} min-h-0 z-20`}
+        >
+          {/* STATE B: UNIVERSITY REAL-ESTATE DETAIL DRAWER */}
+          {selectedUni ? (
+            <div className="flex-1 flex flex-col min-h-0">
+              {/* Top Back Header */}
+              <div className={`px-4 py-3 border-b ${hairline} flex items-center justify-between gap-2 shrink-0`}>
                 <button
                   type="button"
-                  onClick={resetAllFilters}
-                  className="rounded-lg border-2 border-[#18181B] bg-[#FDE047] px-3 py-1.5 text-xs font-black cursor-pointer"
+                  onClick={() => setSelectedUniSlug(null)}
+                  className={`inline-flex items-center gap-1 text-xs font-semibold cursor-pointer ${mutedText} hover:text-current transition`}
                 >
-                  {ui.common.reset}
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>
+                    {selectedCity
+                      ? `${pick4(selectedCity.name, lang, selectedCity.slug)} ${isKo ? "대학 목록" : "List"}`
+                      : labels.backToCities}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedUniSlug(null)}
+                  aria-label="Close detail"
+                  className={`p-1 rounded-lg ${rowHover} ${mutedText} cursor-pointer`}
+                >
+                  <X className="w-4 h-4" />
                 </button>
               </div>
-            ) : (
-              <>
-                {visibleList.map((u) => {
-                  const active = selected?.slug === u.slug;
-                  return (
-                    <button
-                      key={u.slug}
-                      type="button"
-                      onClick={() => focusUniversity(u)}
-                      className={`w-full p-3.5 text-left transition cursor-pointer flex items-center justify-between gap-3 ${
-                        active ? "bg-[#FEF9C3]" : "bg-white hover:bg-[#FAFAF9]"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <UniversityEmblem
-                          shortName={u.shortName}
-                          color={u.color}
-                          logoUrl={u.logoUrl}
-                          countryCode={u.countryCode}
-                          size="sm"
+
+              {/* Scrollable Pure CrossAdmit Data Body */}
+              <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
+                {/* Identity */}
+                <div className="flex items-start gap-3">
+                  <div
+                    className={`w-11 h-11 rounded-xl border flex items-center justify-center p-1.5 shrink-0 ${
+                      isLight ? "bg-white border-slate-200" : "bg-white border-slate-700"
+                    }`}
+                  >
+                    {selectedUni.logoUrl ? (
+                      <img
+                        src={selectedUni.logoUrl}
+                        alt={selectedUni.shortName}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <Building2 className="w-5 h-5 text-slate-700" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h1 className="text-base font-black tracking-tight leading-snug">
+                      {formatUniversityName(selectedUni.name, lang, selectedUni.region)}
+                    </h1>
+                    <div className={`text-xs mt-0.5 flex items-center gap-1.5 ${mutedText}`}>
+                      <span>
+                        {selectedCity ? pick4(selectedCity.name, lang, selectedUni.city) : selectedUni.city}
+                      </span>
+                      <span>·</span>
+                      <span>{selectedUni.country}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3 Core CrossAdmit Metric Cards */}
+                <div className="grid grid-cols-3 gap-2">
+                  <div className={`rounded-xl border p-3 ${subtleCard}`}>
+                    <div className={`text-[10px] font-semibold uppercase tracking-wider ${mutedText}`}>
+                      Rate
+                    </div>
+                    <div className="text-lg font-black font-mono mt-0.5 text-emerald-400">
+                      {selectedUni.crossAdmitRate.toFixed(1)}%
+                    </div>
+                    <div className={`text-[10px] mt-0.5 ${mutedText}`}>
+                      {isKo ? "동시합격 선택률" : "Preference"}
+                    </div>
+                  </div>
+                  <div className={`rounded-xl border p-3 ${subtleCard}`}>
+                    <div className={`text-[10px] font-semibold uppercase tracking-wider ${mutedText}`}>
+                      {isKo ? "순위" : "Rank"}
+                    </div>
+                    <div className="text-lg font-black font-mono mt-0.5 text-[#FDE047]">
+                      #{selectedUni.countryRank}
+                    </div>
+                    <div className={`text-[10px] mt-0.5 font-mono ${mutedText}`}>
+                      {isKo ? `글로벌 #${selectedUni.globalRank}` : `Global #${selectedUni.globalRank}`}
+                    </div>
+                  </div>
+                  <div className={`rounded-xl border p-3 ${subtleCard}`}>
+                    <div className={`text-[10px] font-semibold uppercase tracking-wider ${mutedText}`}>
+                      {labels.dbCount}
+                    </div>
+                    <div className="text-lg font-black font-mono mt-0.5">
+                      {selectedUni.dbCount.toLocaleString()}
+                    </div>
+                    <div className={`text-[10px] mt-0.5 ${mutedText}`}>
+                      {isKo ? `등록 ${selectedUni.enrolledCount.toLocaleString()}건` : `${selectedUni.enrolledCount.toLocaleString()} enrolled`}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Section 1: Most Frequent Cross-Admit Rivals */}
+                <section>
+                  <div className="flex items-center justify-between mb-2.5">
+                    <h2 className="text-xs font-black tracking-tight flex items-center gap-1.5">
+                      <Swords className="w-3.5 h-3.5 text-[#FDE047]" />
+                      <span>{labels.topRivalsTitle}</span>
+                    </h2>
+                    {selectedUni.crossAdmitTotal > 0 && (
+                      <span className={`text-[11px] font-mono ${mutedText}`}>
+                        {selectedUni.crossAdmitTotal.toLocaleString()} {isKo ? "매치" : "H2H"}
+                      </span>
+                    )}
+                  </div>
+
+                  {detailLoading ? (
+                    <div className="space-y-2">
+                      {[1, 2, 3, 4].map((n) => (
+                        <div
+                          key={n}
+                          className={`h-11 rounded-xl animate-pulse ${
+                            isLight ? "bg-slate-100" : "bg-slate-800/60"
+                          }`}
                         />
-                        <div className="min-w-0">
-                          <div className="text-sm font-black text-[#111111] truncate">
-                            {pickText(u.name, lang)}
+                      ))}
+                    </div>
+                  ) : activeDetail && activeDetail.rivals.length > 0 ? (
+                    <div className={`rounded-xl border divide-y ${subtleCard} ${hairline}`}>
+                      {activeDetail.rivals.slice(0, 7).map((rv) => {
+                        const win = rv.winRate >= 50;
+                        return (
+                          <div
+                            key={rv.slug}
+                            className={`px-3 py-2.5 flex items-center gap-2.5 transition ${rowHover}`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => handleSelectUni(rv.slug, true)}
+                              title={isKo ? "지도에서 이동" : "Jump on map"}
+                              className="w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center p-0.5 shrink-0 cursor-pointer"
+                            >
+                              {rv.logoUrl ? (
+                                <img src={rv.logoUrl} alt={rv.shortName} className="w-full h-full object-contain" />
+                              ) : (
+                                <Building2 className="w-3.5 h-3.5 text-slate-600" />
+                              )}
+                            </button>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => handleSelectUni(rv.slug, true)}
+                                  className="text-xs font-bold truncate hover:underline cursor-pointer text-left"
+                                >
+                                  vs {formatUniversityName(rv.name, lang)}
+                                </button>
+                                <span className={`text-[11px] font-mono shrink-0 ${mutedText}`}>
+                                  {rv.total}
+                                  {isKo ? "건" : ""}
+                                </span>
+                              </div>
+                              {/* Minimal Win-Rate Bar */}
+                              <div className="mt-1 flex items-center gap-2">
+                                <div
+                                  className={`flex-1 h-1.5 rounded-full overflow-hidden ${
+                                    isLight ? "bg-slate-200" : "bg-slate-800"
+                                  }`}
+                                >
+                                  <div
+                                    className={`h-full rounded-full ${
+                                      win ? "bg-emerald-400" : "bg-rose-400"
+                                    }`}
+                                    style={{ width: `${Math.max(4, rv.winRate)}%` }}
+                                  />
+                                </div>
+                                <span
+                                  className={`text-[11px] font-mono font-bold w-9 text-right ${
+                                    win ? "text-emerald-400" : "text-rose-400"
+                                  }`}
+                                >
+                                  {rv.winRate}%
+                                </span>
+                                <Link
+                                  href={`/vs/${rv.pairSlug}`}
+                                  title="VS"
+                                  className={`p-0.5 rounded ${mutedText} hover:text-[#FDE047]`}
+                                >
+                                  <ArrowUpRight className="w-3.5 h-3.5" />
+                                </Link>
+                              </div>
+                            </div>
                           </div>
-                          <div className="text-[11px] font-semibold text-stone-500 mt-0.5 flex items-center gap-1">
-                            <MapPin className="w-3 h-3 shrink-0" />
-                            <span className="truncate">
-                              {u.city}, {u.country}
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className={`rounded-xl border p-3.5 text-xs ${subtleCard} ${mutedText}`}>
+                      {isKo
+                        ? "아직 집계된 동시합격 라이벌 페어가 적습니다."
+                        : "Few cross-admit head-to-head matchups recorded yet."}
+                    </div>
+                  )}
+                </section>
+
+                {/* Section 2: DB Top Majors & Admission Tracks */}
+                {activeDetail &&
+                  (activeDetail.topMajors.length > 0 || activeDetail.topAdmissionTypes.length > 0) && (
+                    <section className="space-y-3">
+                      <h2 className="text-xs font-black tracking-tight">{labels.majorsTitle}</h2>
+                      {activeDetail.topAdmissionTypes.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
+                          {activeDetail.topAdmissionTypes.map((at) => (
+                            <span
+                              key={at.label}
+                              className={`rounded-lg border px-2 py-1 text-[11px] font-semibold ${subtleCard}`}
+                            >
+                              {at.label}{" "}
+                              <span className="font-mono text-[#FDE047] ml-0.5">{at.pct}%</span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {activeDetail.topMajors.length > 0 && (
+                        <div className={`rounded-xl border p-3 space-y-2 ${subtleCard}`}>
+                          {activeDetail.topMajors.slice(0, 5).map((m) => (
+                            <div key={m.major} className="space-y-1">
+                              <div className="flex items-center justify-between text-[11px]">
+                                <span className="font-semibold truncate pr-2">{m.major}</span>
+                                <span className={`font-mono shrink-0 ${mutedText}`}>
+                                  {m.count}
+                                  {isKo ? "건" : ""} ({m.pct}%)
+                                </span>
+                              </div>
+                              <div
+                                className={`h-1 rounded-full overflow-hidden ${
+                                  isLight ? "bg-slate-200" : "bg-slate-800"
+                                }`}
+                              >
+                                <div
+                                  className="h-full rounded-full bg-[#FDE047]/80"
+                                  style={{ width: `${Math.max(6, m.pct)}%` }}
+                                />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </section>
+                  )}
+
+                {/* Section 3: Recent Real Admissions DB Preview */}
+                {activeDetail && activeDetail.recentRecords.length > 0 && (
+                  <section className="space-y-2">
+                    <h2 className="text-xs font-black tracking-tight flex items-center gap-1.5">
+                      <Database className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>{labels.recentTitle}</span>
+                    </h2>
+                    <div className="space-y-2">
+                      {activeDetail.recentRecords.slice(0, 4).map((rec) => (
+                        <Link
+                          key={rec.id}
+                          href={rec.dh}
+                          className={`block rounded-xl border p-3 transition ${subtleCard} hover:border-[#FDE047]/60`}
+                        >
+                          <div className="flex items-center justify-between gap-2 text-[11px]">
+                            <span className="font-bold truncate">
+                              {rec.mj}
+                            </span>
+                            <span className={`font-mono shrink-0 ${mutedText}`}>
+                              {rec.yr} · {rec.at}
                             </span>
                           </div>
-                          <div className="flex flex-wrap gap-1 mt-1">
-                            {u.studyInKorea?.englishTrack && (
-                              <span className="text-[10px] font-black rounded bg-sky-100 text-sky-900 px-1.5 py-0.5">
-                                EN Track
-                              </span>
-                            )}
-                            {u.studyInKorea?.gksAvailable && (
-                              <span className="text-[10px] font-black rounded bg-amber-100 text-amber-900 px-1.5 py-0.5">
-                                GKS
-                              </span>
-                            )}
-                            {u.hasMedical && (
-                              <span className="text-[10px] font-black rounded bg-lime-200 text-lime-950 px-1.5 py-0.5">
-                                MED
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="text-right shrink-0">
-                        <div className="text-sm font-black text-[#111111] tabular">{u.yieldRate}%</div>
-                        <div className="text-[10px] font-bold text-stone-500">{t.map.yieldLabel}</div>
-                      </div>
-                    </button>
-                  );
-                })}
-
-                {filtered.length > listLimit && (
-                  <div className="p-3 text-center">
-                    <button
-                      type="button"
-                      onClick={() => setListLimit((n) => n + 100)}
-                      className="w-full rounded-xl border-2 border-[#18181B] bg-[#FAFAF9] hover:bg-[#FDE047] py-2.5 text-xs font-black cursor-pointer transition"
-                    >
-                      {isKo
-                        ? `대학 더 보기 (+${Math.min(100, filtered.length - listLimit)}개 / 남은 ${filtered.length - listLimit}개)`
-                        : `Show More (+${Math.min(100, filtered.length - listLimit)})`}
-                    </button>
-                  </div>
+                          {rec.aa.length > 0 && (
+                            <div className="mt-1.5 flex flex-wrap gap-1">
+                              {rec.aa.slice(0, 3).map((b, i) => (
+                                <span
+                                  key={`${rec.id}-${i}`}
+                                  className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                                    isLight
+                                      ? "bg-slate-200/70 text-slate-700"
+                                      : "bg-slate-800 text-slate-300"
+                                  }`}
+                                >
+                                  +{b.n}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          {(rec.gp || rec.ts) && (
+                            <div className={`mt-1.5 text-[11px] font-mono ${mutedText} truncate`}>
+                              {[rec.gp, rec.ts].filter(Boolean).join(" · ")}
+                            </div>
+                          )}
+                          {rec.rv && (
+                            <p className={`mt-1.5 text-[11px] leading-relaxed line-clamp-2 ${mutedText}`}>
+                              {rec.rv}
+                            </p>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
+                  </section>
                 )}
-              </>
-            )}
-          </div>
-        </aside>
+              </div>
 
-        {/* Right Interactive Map + Style Switcher + City Hotspots + Rich Preview Card */}
-        <section className="lg:col-span-8 nb-box bg-[#CBD5E1] relative h-[560px] lg:h-[660px] overflow-hidden">
-          <div ref={mapContainerRef} className="w-full h-full" />
-
-          {/* Top-Left Map Style Switcher & Reset World Button */}
-          <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5 max-w-[calc(100%-64px)]">
-            <div className="inline-flex items-center rounded-xl border-2 border-[#18181B] bg-white/95 backdrop-blur p-1 shadow-md">
-              <Layers className="w-3.5 h-3.5 mx-1.5 text-stone-500 hidden sm:block" />
-              {(
-                [
-                  { key: "voyager" as MapStyleKey, label: isKo ? "🗺️ 일반" : "🗺️ Map" },
-                  { key: "satellite" as MapStyleKey, label: isKo ? "🛰️ 위성" : "🛰️ Satellite" },
-                  { key: "dark" as MapStyleKey, label: isKo ? "🌙 다크" : "🌙 Dark" },
-                ] as const
-              ).map((s) => (
-                <button
-                  key={s.key}
-                  type="button"
-                  onClick={() => handleStyleChange(s.key)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-black cursor-pointer transition ${
-                    mapStyle === s.key
-                      ? "bg-[#18181B] text-[#FDE047]"
-                      : "text-stone-700 hover:bg-stone-100"
+              {/* Sticky Clean Bottom CTA Footer */}
+              <div className={`p-3 border-t ${hairline} grid grid-cols-2 gap-2 shrink-0`}>
+                <Link
+                  href={`/raw?schools=${encodeURIComponent(selectedUni.slug)}`}
+                  className="rounded-xl bg-[#FDE047] hover:bg-[#FEF08A] text-[#0B111C] py-2.5 px-3 text-xs font-black text-center flex items-center justify-center gap-1 transition"
+                >
+                  <span>
+                    {labels.openRawDb} ({selectedUni.dbCount.toLocaleString()})
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href={`/univ/${encodeURIComponent(selectedUni.slug)}`}
+                  className={`rounded-xl border py-2.5 px-3 text-xs font-bold text-center flex items-center justify-center gap-1 transition ${
+                    isLight
+                      ? "border-slate-300 text-slate-800 hover:bg-slate-50"
+                      : "border-slate-700 text-slate-200 hover:bg-slate-800"
                   }`}
                 >
-                  {s.label}
-                </button>
-              ))}
+                  <span>{labels.openLounge}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
+          ) : selectedCity ? (
+            /* STATE A: CHAIRPEDIA-STYLE CITY BOARD (Concise City Intro + Full University List) */
+            <div className="flex-1 flex flex-col min-h-0">
+              <div className={`px-4 py-3.5 border-b ${hairline} space-y-2.5 shrink-0`}>
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleSelectCity(null, true)}
+                    className={`inline-flex items-center gap-1 text-xs font-semibold cursor-pointer ${mutedText} hover:text-current`}
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    <span>{labels.backToCities}</span>
+                  </button>
+                  {selectedCity.featured && (
+                    <Link
+                      href={`/map/${selectedCity.slug}`}
+                      className={`text-[11px] font-semibold inline-flex items-center gap-0.5 ${mutedText} hover:text-[#FDE047]`}
+                    >
+                      <span>{isKo ? "도시 페이지" : "City Page"}</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </Link>
+                  )}
+                </div>
 
+                <div>
+                  <div className="flex items-baseline gap-2">
+                    <h1 className="text-lg font-black tracking-tight">
+                      {pick4(selectedCity.name, lang, selectedCity.slug)}
+                    </h1>
+                    <span className={`text-xs font-medium ${mutedText}`}>{selectedCity.country}</span>
+                  </div>
+                  <p className={`text-xs leading-relaxed mt-1 ${mutedText}`}>
+                    {pick4(selectedCity.summary, lang)}
+                  </p>
+                </div>
+
+                {/* City Aggregate Strip */}
+                <div className="grid grid-cols-3 gap-2 pt-0.5">
+                  <div className={`rounded-lg border px-2.5 py-2 ${subtleCard}`}>
+                    <div className={`text-[10px] ${mutedText}`}>{isKo ? "대학" : "Schools"}</div>
+                    <div className="text-sm font-black font-mono mt-0.5">
+                      {selectedCity.universityCount}
+                      {isKo ? "개교" : ""}
+                    </div>
+                  </div>
+                  <div className={`rounded-lg border px-2.5 py-2 ${subtleCard}`}>
+                    <div className={`text-[10px] ${mutedText}`}>{labels.dbCount}</div>
+                    <div className="text-sm font-black font-mono mt-0.5 text-[#FDE047]">
+                      {selectedCity.totalDbCount.toLocaleString()}
+                    </div>
+                  </div>
+                  <div className={`rounded-lg border px-2.5 py-2 ${subtleCard}`}>
+                    <div className={`text-[10px] ${mutedText}`}>{isKo ? "평균 Rate" : "Avg Rate"}</div>
+                    <div className="text-sm font-black font-mono mt-0.5 text-emerald-400">
+                      {selectedCity.avgCrossAdmitRate.toFixed(1)}%
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean City University List */}
+              <div className={`flex-1 overflow-y-auto divide-y ${hairline}`}>
+                {displayedUnis.map((u, idx) => (
+                  <button
+                    key={u.slug}
+                    type="button"
+                    onClick={() => handleSelectUni(u.slug, true)}
+                    onMouseEnter={() => setHoveredListSlug(u.slug)}
+                    onMouseLeave={() => setHoveredListSlug(null)}
+                    className={`w-full px-4 py-3 flex items-center gap-3 text-left transition cursor-pointer ${rowHover}`}
+                  >
+                    <span className={`w-5 text-[11px] font-mono font-bold text-right shrink-0 ${mutedText}`}>
+                      {idx + 1}
+                    </span>
+                    <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center p-1 shrink-0">
+                      {u.logoUrl ? (
+                        <img src={u.logoUrl} alt={u.shortName} loading="lazy" className="w-full h-full object-contain" />
+                      ) : (
+                        <Building2 className="w-4 h-4 text-slate-600" />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold truncate">
+                        {formatUniversityName(u.name, lang, u.region)}
+                      </div>
+                      <div className={`text-[11px] mt-0.5 truncate ${mutedText}`}>
+                        {u.topRival
+                          ? `${isKo ? "최다 중복" : "Top VS"}: ${
+                              isKo ? u.topRival.koName : u.topRival.shortName
+                            } (${u.topRival.total})`
+                          : `${isKo ? "글로벌" : "Global"} #${u.globalRank}`}
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="text-xs font-mono font-black text-emerald-400">
+                        {u.crossAdmitRate.toFixed(1)}%
+                      </div>
+                      <div className={`text-[10px] font-mono mt-0.5 ${mutedText}`}>
+                        DB {u.dbCount.toLocaleString()}
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            /* STATE 0: GLOBAL OVERVIEW — MAJOR CITIES DIRECTORY + VIEWPORT RANKED UNIVERSITIES */
+            <div className="flex-1 flex flex-col min-h-0 overflow-y-auto">
+              {/* Minimalist Overview Header */}
+              <div className={`px-4 py-3.5 border-b ${hairline} shrink-0`}>
+                <div className="flex items-center justify-between">
+                  <h1 className="text-sm font-black tracking-tight flex items-center gap-1.5">
+                    <Globe2 className="w-4 h-4 text-[#FDE047]" />
+                    <span>
+                      {pickLang(lang, {
+                        ko: "세계 대학 지도",
+                        en: "World University Map",
+                        ja: "世界大学マップ",
+                        zh: "世界大学地图",
+                      })}
+                    </span>
+                  </h1>
+                  <span className={`text-[11px] font-mono ${mutedText}`}>
+                    {universities.length.toLocaleString()} · {totalDbRecords.toLocaleString()} DB
+                  </span>
+                </div>
+                <p className={`text-[11px] mt-1 ${mutedText}`}>
+                  {pickLang(lang, {
+                    ko: "도시를 클릭하면 대학 목록을, 대학을 클릭하면 CrossAdmit 실데이터 상세를 바로 확인합니다.",
+                    en: "Click any city for its university board, or any pin for real CrossAdmit data.",
+                    ja: "都市をクリックすると大学一覧、大学をクリックするとCrossAdmit実測データが表示されます。",
+                    zh: "点击城市查看高校列表，点击大学即可查看 CrossAdmit 真实录取与对比数据。",
+                  })}
+                </p>
+              </div>
+
+              {/* Chairpedia-style Major Cities Grid */}
+              <div className={`px-4 py-3 border-b ${hairline} shrink-0`}>
+                <div className={`text-[11px] font-bold mb-2 ${mutedText}`}>{labels.majorCities}</div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {quickCities.slice(0, 10).map((c) => (
+                    <button
+                      key={c.slug}
+                      type="button"
+                      onClick={() => handleSelectCity(c.slug, true)}
+                      className={`rounded-xl border px-3 py-2 text-left transition cursor-pointer flex items-center justify-between gap-1 ${subtleCard} hover:border-[#FDE047]/70`}
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold truncate">{pick4(c.name, lang, c.slug)}</div>
+                        <div className={`text-[10px] font-mono ${mutedText}`}>
+                          DB {c.totalDbCount.toLocaleString()}
+                        </div>
+                      </div>
+                      <span className="text-[11px] font-mono font-bold text-[#FDE047] shrink-0">
+                        {c.universityCount}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Live Viewport Universities List */}
+              <div className={`px-4 py-2 border-b ${hairline} flex items-center justify-between shrink-0`}>
+                <span className={`text-[11px] font-bold ${mutedText}`}>{labels.inMapView}</span>
+                <span className={`text-[10px] font-mono ${mutedText}`}>
+                  {displayedUnis.length}
+                  {isKo ? "개교" : ""}
+                </span>
+              </div>
+              <div className={`divide-y ${hairline}`}>
+                {displayedUnis.map((u) => (
+                  <button
+                    key={u.slug}
+                    type="button"
+                    onClick={() => handleSelectUni(u.slug, true)}
+                    onMouseEnter={() => setHoveredListSlug(u.slug)}
+                    onMouseLeave={() => setHoveredListSlug(null)}
+                    className={`w-full px-4 py-2.5 flex items-center gap-3 text-left transition cursor-pointer ${rowHover}`}
+                  >
+                    <span className={`w-7 text-[11px] font-mono font-bold text-right shrink-0 ${mutedText}`}>
+                      #{u.globalRank}
+                    </span>
+                    <div className="w-7 h-7 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center p-1 shrink-0">
+                      {u.logoUrl ? (
+                        <img src={u.logoUrl} alt={u.shortName} loading="lazy" className="w-full h-full object-contain" />
+                      ) : (
+                        <Building2 className="w-3.5 h-3.5 text-slate-600" />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold truncate">
+                        {formatUniversityName(u.name, lang, u.region)}
+                      </div>
+                      <div className={`text-[10px] truncate ${mutedText}`}>
+                        {cityBySlug.has(u.citySlug)
+                          ? pick4(cityBySlug.get(u.citySlug)!.name, lang, u.city)
+                          : u.city}
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="text-xs font-mono font-black text-emerald-400">
+                        {u.crossAdmitRate.toFixed(1)}%
+                      </div>
+                      <div className={`text-[10px] font-mono ${mutedText}`}>
+                        DB {u.dbCount.toLocaleString()}
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </aside>
+
+        {/* RIGHT FULL-BLEED MINIMALIST MAP CANVAS */}
+        <div
+          className={`${
+            mobileView === "map" ? "flex" : "hidden lg:flex"
+          } flex-1 relative min-w-0 min-h-0`}
+        >
+          <div ref={mapContainerRef} className="w-full h-full" />
+
+          {/* Minimal Floating Map/Satellite Switcher (top-right, ultra-clean glass pill) */}
+          <div
+            className={`absolute top-3 right-3 z-10 inline-flex items-center rounded-xl border p-0.5 backdrop-blur-md shadow-lg ${
+              isLight
+                ? "bg-white/90 border-slate-200"
+                : "bg-[#0E1523]/85 border-slate-700/80"
+            }`}
+          >
             <button
               type="button"
-              onClick={resetAllFilters}
-              className="rounded-xl border-2 border-[#18181B] bg-white/95 hover:bg-[#FDE047] px-2.5 py-1.5 text-xs font-black text-[#111111] inline-flex items-center gap-1 shadow-md cursor-pointer transition"
-              title="Reset world view"
+              onClick={() => setBasemap("clean")}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition flex items-center gap-1 ${
+                basemap === "clean"
+                  ? "bg-[#FDE047] text-[#0B111C]"
+                  : mutedText
+              }`}
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{ui.lounge.worldMap}</span>
+              <MapIcon className="w-3 h-3" />
+              <span>{isKo ? "기본" : "Map"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setBasemap("satellite")}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition flex items-center gap-1 ${
+                basemap === "satellite"
+                  ? "bg-[#FDE047] text-[#0B111C]"
+                  : mutedText
+              }`}
+            >
+              <Layers className="w-3 h-3" />
+              <span>{isKo ? "위성" : "Satellite"}</span>
             </button>
           </div>
 
-          {/* Quick Campus City Hotspots Bar (Bottom-Right when no card, or below top bar) */}
-          <div className="hidden md:flex absolute top-14 left-3 z-10 flex-wrap gap-1.5 max-w-[calc(100%-70px)]">
-            {CITY_HOTSPOTS.map((h) => (
-              <button
-                key={h.id}
-                type="button"
-                onClick={() => handleHotspotFly(h.center, h.zoom)}
-                className="rounded-full border border-[#18181B] bg-white/90 hover:bg-[#A3E635] backdrop-blur px-2.5 py-1 text-[11px] font-black text-[#111111] shadow-sm cursor-pointer transition"
-              >
-                {isKo ? h.labelKo : h.labelEn}
-              </button>
-            ))}
-          </div>
-
-          {/* Interactive Hint Pill (when nothing selected) */}
-          {!selected && (
-            <div className="absolute bottom-4 left-4 z-10 rounded-xl border-2 border-[#18181B] bg-[#18181B]/90 text-white px-3.5 py-2 text-xs font-bold shadow-lg flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#FDE047] shrink-0" />
-              <span>
-                {isKo
-                  ? "숫자 버블을 클릭하면 해당 지역으로 확대되고, 대학 점을 클릭하면 캠퍼스 정보와 VS·유튜브로 바로 이동합니다."
-                  : "Click any cluster bubble to zoom in, or click a university pin for details, VS stats & campus tours."}
-              </span>
-            </div>
-          )}
-
-          {/* Floating Selected University Rich Preview Card */}
-          {selected && (
-            <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:w-[400px] z-20 nb-box bg-white overflow-hidden shadow-2xl">
-              <div
-                className="h-32 relative p-3.5 flex flex-col justify-between text-white border-b-2 border-[#18181B]"
-                style={{ background: selected.coverGradient }}
-              >
-                {selected.coverPhotoUrl && !imgFailed[selected.slug] && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={selected.coverPhotoUrl}
-                    alt={selected.name.en}
-                    onError={() => setImgFailed((prev) => ({ ...prev, [selected.slug]: true }))}
-                    className="absolute inset-0 w-full h-full object-cover opacity-80"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="rounded-md bg-[#18181B] text-[#FDE047] px-2.5 py-0.5 text-[11px] font-black">
-                    {selected.topNotice?.dday || "LIVE"} · {selected.country}
+          {/* SLEEK 3-METRIC HOVER TOOLTIP ON UNIVERSITY PIN */}
+          {hoverCard && (
+            <div
+              className="pointer-events-none absolute z-30 w-56 rounded-xl border border-slate-700/90 bg-[#0D1422]/95 text-slate-100 shadow-2xl backdrop-blur-md px-3.5 py-3"
+              style={{
+                left: Math.min(
+                  Math.max(12, hoverCard.x + 14),
+                  Math.max(12, (mapContainerRef.current?.clientWidth || 720) - 240)
+                ),
+                top: Math.max(120, hoverCard.y - 12),
+                transform: "translateY(-100%)",
+              }}
+            >
+              <div className="flex items-center gap-2 pb-2 border-b border-slate-800">
+                {hoverCard.uni.logoUrl && (
+                  <span className="w-6 h-6 rounded-md bg-white p-0.5 flex items-center justify-center shrink-0">
+                    <img
+                      src={hoverCard.uni.logoUrl}
+                      alt={hoverCard.uni.shortName}
+                      className="w-full h-full object-contain"
+                    />
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setSelected(null)}
-                    className="rounded-lg bg-[#FDE047] text-[#111111] border-2 border-[#18181B] p-1 cursor-pointer"
-                    aria-label="Close card"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                <div className="relative z-10 flex items-end gap-2.5">
-                  <UniversityEmblem
-                    shortName={selected.shortName}
-                    color={selected.color}
-                    logoUrl={selected.logoUrl}
-                    countryCode={selected.countryCode}
-                    size="md"
-                  />
-                  <div className="min-w-0">
-                    <div className="text-base font-black leading-tight text-white drop-shadow truncate">
-                      {pickText(selected.name, lang)}
-                    </div>
-                    <div className="text-xs text-stone-200 font-semibold truncate">
-                      {selected.city}, {selected.country}
-                    </div>
+                )}
+                <div className="min-w-0">
+                  <div className="text-xs font-black truncate">
+                    {formatUniversityName(hoverCard.uni.name, lang, hoverCard.uni.region)}
+                  </div>
+                  <div className="text-[10px] text-slate-400 truncate">
+                    {cityBySlug.has(hoverCard.uni.citySlug)
+                      ? pick4(cityBySlug.get(hoverCard.uni.citySlug)!.name, lang, hoverCard.uni.city)
+                      : hoverCard.uni.city}
                   </div>
                 </div>
               </div>
-
-              <div className="p-4 space-y-3">
-                <div className="grid grid-cols-3 gap-2 text-xs">
-                  <div className="rounded-xl bg-[#FFFBEB] border-2 border-[#18181B] px-2.5 py-2">
-                    <div className="text-[10px] font-bold text-stone-500">{t.map.yieldLabel}</div>
-                    <div className="text-sm font-black tabular text-[#111111]">{selected.yieldRate}%</div>
-                  </div>
-                  <div className="rounded-xl bg-[#FAFAF9] border border-stone-300 px-2.5 py-2">
-                    <div className="text-[10px] font-bold text-stone-500">{t.map.membersLabel}</div>
-                    <div className="text-sm font-black tabular text-[#111111]">
-                      {selected.members.toLocaleString()}
-                    </div>
-                  </div>
-                  <div className="rounded-xl bg-[#FAFAF9] border border-stone-300 px-2.5 py-2">
-                    <div className="text-[10px] font-bold text-stone-500">
-                      {isKo ? "캠퍼스 영상" : "Videos"}
-                    </div>
-                    <div className="text-sm font-black tabular text-rose-600">
-                      {selected.counts?.youtube ?? 3}+
-                    </div>
-                  </div>
+              <div className="pt-2 space-y-1.5 text-[11px]">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">{labels.caRate}</span>
+                  <span className="font-mono font-black text-emerald-400">
+                    {hoverCard.uni.crossAdmitRate.toFixed(1)}%
+                  </span>
                 </div>
-
-                {selected.studyInKorea && (
-                  <div className="flex flex-wrap gap-1.5 text-[11px] font-black">
-                    {selected.studyInKorea.englishTrack && (
-                      <span className="rounded-md bg-sky-100 text-sky-900 px-2 py-0.5">
-                        🇬🇧 English Track
-                      </span>
-                    )}
-                    {selected.studyInKorea.gksAvailable && (
-                      <span className="rounded-md bg-amber-100 text-amber-900 px-2 py-0.5">
-                        🏆 GKS Scholarship
-                      </span>
-                    )}
-                    {selected.studyInKorea.topikRequirement && (
-                      <span className="rounded-md bg-emerald-100 text-emerald-900 px-2 py-0.5">
-                        {selected.studyInKorea.topikRequirement}
-                      </span>
-                    )}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-2 gap-2 pt-0.5">
-                  <Link
-                    href={`/univ/${selected.slug}`}
-                    className="nb-btn bg-[#18181B] text-[#FDE047] py-2.5 text-xs font-black flex items-center justify-center gap-1.5"
-                  >
-                    <Building2 className="w-3.5 h-3.5" />
-                    <span>{t.map.openLounge}</span>
-                  </Link>
-                  <Link
-                    href={`/vs?u1=${encodeURIComponent(selected.slug)}`}
-                    className="nb-btn bg-[#FDE047] text-[#111111] py-2.5 text-xs font-black flex items-center justify-center gap-1.5"
-                  >
-                    <BarChart3 className="w-3.5 h-3.5" />
-                    <span>{isKo ? "VS 동시합격 비교" : "VS Compare"}</span>
-                  </Link>
-                  <Link
-                    href={`/youtube?uni=${encodeURIComponent(selected.slug)}`}
-                    className="rounded-xl border-2 border-[#18181B] bg-white hover:bg-rose-50 py-2 text-xs font-black text-[#111111] flex items-center justify-center gap-1.5 transition"
-                  >
-                    <PlaySquare className="w-3.5 h-3.5 text-rose-600" />
-                    <span>{isKo ? "캠퍼스 유튜브" : "YouTube"}</span>
-                  </Link>
-                  <Link
-                    href={`/raw?school=${encodeURIComponent(selected.slug)}`}
-                    className="rounded-xl border-2 border-[#18181B] bg-[#A3E635] hover:bg-[#bef264] py-2 text-xs font-black text-[#111111] flex items-center justify-center gap-1.5 transition"
-                  >
-                    <GraduationCap className="w-3.5 h-3.5" />
-                    <span>{t.nav.raw} →</span>
-                  </Link>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">{labels.caRank}</span>
+                  <span className="font-mono font-black text-[#FDE047]">
+                    {isKo
+                      ? `국내 #${hoverCard.uni.countryRank} · 글로벌 #${hoverCard.uni.globalRank}`
+                      : `#${hoverCard.uni.globalRank} Global`}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">{labels.dbCount}</span>
+                  <span className="font-mono font-bold text-slate-100">
+                    {hoverCard.uni.dbCount.toLocaleString()}
+                    {isKo ? "건" : ""}
+                  </span>
                 </div>
               </div>
             </div>
           )}
-        </section>
+        </div>
       </div>
     </div>
   );
