@@ -8,10 +8,10 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "전 세계 1,142개 대학 지도 · 도시별 CrossAdmit 순위 & DB | World University Map",
   description:
-    "전 세계 120개국 1,142개 대학과 주요 대학 도시의 CrossAdmit Rate, 순위, 누적 합격 DB, 최다 중복합격 라이벌을 인터랙티브 세계 지도에서 한눈에 탐색하세요.",
+    "전 세계 120개국 1,142개 대학과 주요 대학 도시의 크로스어드밋 스코어, 순위, 누적 합격 DB, 최다 중복합격 라이벌을 인터랙티브 세계 지도에서 한눈에 탐색하세요.",
   alternates: { canonical: "https://www.crossadmit.com/map" },
   openGraph: {
-    title: "World University Map — CrossAdmit Rate, Rankings & Real DB",
+    title: "World University Map — 크로스어드밋 스코어, Rankings & Real DB",
     description:
       "Explore 1,142 universities across 167 cities with real CrossAdmit preference rates, rankings, and head-to-head overlap data.",
     url: "https://www.crossadmit.com/map",
@@ -40,7 +40,7 @@ export default function MapPage() {
               전 세계 주요 대학 도시 게시판 · Global University City Boards
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              도시를 선택하면 해당 도시 소개와 소속 대학들의 CrossAdmit Rate · 순위 · 누적 DB 리스트를 바로 확인할 수 있습니다.
+              도시를 선택하면 해당 도시 소개와 소속 대학들의 크로스어드밋 스코어 · 순위 · 누적 DB 리스트를 바로 확인할 수 있습니다.
             </p>
           </div>
           <span className="text-xs font-mono text-slate-400">

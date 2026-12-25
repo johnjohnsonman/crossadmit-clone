@@ -669,7 +669,7 @@ export default function WorldUniversityMap({
     }),
     sortRank: pickLang(lang, { ko: "CrossAdmit 순위순", en: "CrossAdmit Rank", ja: "順位順", zh: "按排名" }),
     sortDb: pickLang(lang, { ko: "DB 많은순", en: "Most DB Records", ja: "DB件数順", zh: "按记录数" }),
-    sortRate: pickLang(lang, { ko: "Rate 높은순", en: "Highest Rate", ja: "選択率順", zh: "按选择率" }),
+    sortRate: pickLang(lang, { ko: "스코어 높은순", en: "Highest Score", ja: "スコア順", zh: "按评分" }),
     caRate: isKo ? "크로스어드밋 스코어" : "CrossAdmit Score",
     caRank: pickLang(lang, { ko: "CrossAdmit 순위", en: "CrossAdmit Rank", ja: "順位", zh: "排名" }),
     dbCount: pickLang(lang, { ko: "누적 DB", en: "DB Records", ja: "累計DB", zh: "累计数据" }),
