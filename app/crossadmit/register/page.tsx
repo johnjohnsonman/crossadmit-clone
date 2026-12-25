@@ -245,8 +245,8 @@ function RegisterFlowInner() {
               </h2>
               <p className="text-xs font-semibold text-stone-500">
                 {lang === "ko"
-                  ? `전 세계 120개국 ${universities.length.toLocaleString() || "1,142"}개 수록 대학 중에서 검색해 담을 수 있습니다.`
-                  : `Search across ${universities.length.toLocaleString() || "1,142"} universities in 120 countries.`}
+                  ? `전 세계 120개국 ${universities.length.toLocaleString() || "5,353"}개 수록 대학 중에서 검색해 담을 수 있습니다.`
+                  : `Search across ${universities.length.toLocaleString() || "5,353"} universities in 120 countries.`}
               </p>
             </div>
             <span className="bg-[#A3E635] border-2 border-[#111111] px-3 py-1 text-xs font-black tabular">

@@ -95,10 +95,11 @@ export default async function CityMapPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }}
       />
 
-      {/* Interactive Split-Screen Map Focused Directly on This City */}
+      {/* Interactive Split-Screen Map Focused Directly on This City (lean SSR props + cached /api/map/summary!) */}
       <WorldUniversityMap
-        universities={bundle.universities}
-        cities={bundle.cities}
+        initialUniversities={cityUnis}
+        initialCities={[city, ...relatedCities]}
+        totalUniversitiesHint={bundle.totalUniversities}
         totalDbRecords={bundle.totalDbRecords}
         initialCitySlug={city.slug}
       />

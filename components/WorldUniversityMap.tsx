@@ -26,6 +26,7 @@ import { COUNTRY_LABELS_KO } from "@/lib/usNewsRankings";
 import type {
   LocalizedLabel4,
   MapCityHub,
+  MapSummaryBundle,
   MapUniDetail,
   MapUniSummary,
 } from "@/lib/mapTypes";
@@ -124,11 +125,11 @@ function buildMapStyle(mode: BasemapMode, isLight: boolean): maplibregl.StyleSpe
 }
 
 const QUICK_CITY_SLUGS_BY_LANG: Record<string, string[]> = {
-  ko: ["seoul", "daejeon", "busan", "daegu", "gwangju", "incheon", "tokyo", "new-york", "cambridge-us", "london-gb", "beijing", "new-delhi"],
-  ja: ["tokyo", "kyoto", "osaka", "nagoya", "fukuoka", "seoul", "new-york", "cambridge-us", "london-gb", "paris", "beijing", "singapore"],
-  zh: ["beijing", "shanghai", "nanjing", "hong-kong", "taipei", "singapore", "seoul", "tokyo", "new-york", "cambridge-us", "london-gb"],
-  hi: ["new-delhi", "hyderabad", "bengaluru", "mumbai", "chennai", "new-york", "cambridge-us", "london-gb", "singapore", "seoul", "tokyo"],
-  default: ["new-york", "cambridge-us", "boston", "los-angeles", "london-gb", "paris", "seoul", "tokyo", "beijing", "singapore", "new-delhi", "toronto"],
+  ko: ["seoul", "tokyo", "new-york", "osaka", "los-angeles", "boston", "london-gb", "paris", "new-delhi", "beijing", "busan", "daejeon"],
+  ja: ["tokyo", "osaka", "kyoto", "nagoya", "fukuoka", "seoul", "new-york", "boston", "los-angeles", "london-gb", "paris", "new-delhi"],
+  zh: ["beijing", "shanghai", "hong-kong", "taipei", "tokyo", "new-york", "los-angeles", "boston", "london-gb", "seoul", "singapore", "new-delhi"],
+  hi: ["new-delhi", "hyderabad", "bengaluru", "mumbai", "chennai", "new-york", "boston", "los-angeles", "london-gb", "tokyo", "seoul", "singapore"],
+  default: ["new-york", "boston", "los-angeles", "chicago", "tokyo", "osaka", "london-gb", "paris", "new-delhi", "seoul", "beijing", "toronto"],
 };
 
 interface HoverCardState {
@@ -137,15 +138,40 @@ interface HoverCardState {
   y: number;
 }
 
+let cachedMapSummary: MapSummaryBundle | null = null;
+let inflightMapSummary: Promise<MapSummaryBundle | null> | null = null;
+
+function fetchMapSummaryOnce(): Promise<MapSummaryBundle | null> {
+  if (cachedMapSummary) return Promise.resolve(cachedMapSummary);
+  if (!inflightMapSummary) {
+    inflightMapSummary = fetch("/api/map/summary")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: MapSummaryBundle | null) => {
+        if (data && Array.isArray(data.universities)) {
+          cachedMapSummary = data;
+          return data;
+        }
+        return null;
+      })
+      .catch(() => null)
+      .finally(() => {
+        inflightMapSummary = null;
+      });
+  }
+  return inflightMapSummary;
+}
+
 export default function WorldUniversityMap({
-  universities,
-  cities,
+  initialUniversities = [],
+  initialCities = [],
+  totalUniversitiesHint,
   totalDbRecords,
   initialCitySlug = null,
   initialUniSlug = null,
 }: {
-  universities: MapUniSummary[];
-  cities: MapCityHub[];
+  initialUniversities?: MapUniSummary[];
+  initialCities?: MapCityHub[];
+  totalUniversitiesHint?: number;
   totalDbRecords: number;
   initialCitySlug?: string | null;
   initialUniSlug?: string | null;
@@ -154,6 +180,34 @@ export default function WorldUniversityMap({
   const routeLang = useRouteLang();
   const lang: Lang = routeLang || appLang || "ko";
   const isKo = lang === "ko";
+
+  const [universities, setUniversities] = useState<MapUniSummary[]>(
+    () => cachedMapSummary?.universities || initialUniversities
+  );
+  const [cities, setCities] = useState<MapCityHub[]>(
+    () => cachedMapSummary?.cities || initialCities
+  );
+  const [bundleLoaded, setBundleLoaded] = useState<boolean>(() => Boolean(cachedMapSummary));
+
+  // Hydrate full 4,500+ global university summary once per session via cached /api/map/summary
+  useEffect(() => {
+    if (cachedMapSummary) {
+      setUniversities(cachedMapSummary.universities);
+      setCities(cachedMapSummary.cities);
+      setBundleLoaded(true);
+      return;
+    }
+    let alive = true;
+    fetchMapSummaryOnce().then((data) => {
+      if (!alive || !data) return;
+      setUniversities(data.universities);
+      setCities(data.cities);
+      setBundleLoaded(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   // Sync light/dark theme with body.ca-light
   const [isLight, setIsLight] = useState(false);
@@ -251,12 +305,14 @@ export default function WorldUniversityMap({
     };
 
     applyFromUrl(false);
-    setUrlHydrated(true);
+    if (bundleLoaded || universities.length > 500) {
+      setUrlHydrated(true);
+    }
 
     const onPopState = () => applyFromUrl(true);
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [uniBySlug, cityBySlug, initialCitySlug, initialUniSlug]);
+  }, [uniBySlug, cityBySlug, initialCitySlug, initialUniSlug, bundleLoaded, universities.length]);
 
   // Persist current city / university / sort directly into URL history entry so Browser Back restores exact state!
   useEffect(() => {
@@ -326,7 +382,7 @@ export default function WorldUniversityMap({
     };
   }, [selectedUniSlug]);
 
-  // GeoJSON data for MapLibre native WebGL rendering (60fps, 0 DOM jank across 1,142 pins!)
+  // GeoJSON data for MapLibre native WebGL rendering (60fps, 0 DOM jank across 5,353 pins!)
   const uniGeoJson = useMemo(() => {
     return {
       type: "FeatureCollection" as const,
@@ -523,6 +579,30 @@ export default function WorldUniversityMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Keep MapLibre GeoJSON source synced once full /api/map/summary finishes hydrating
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const src = map.getSource("universities") as maplibregl.GeoJSONSource | undefined;
+    if (src) {
+      src.setData(uniGeoJson);
+    }
+    // If user landed via Back on ?uni=... or ?city=... before bundle finished loading, fly cleanly now!
+    if (bundleLoaded && typeof window !== "undefined") {
+      const sp = new URLSearchParams(window.location.search);
+      const uParam = sp.get("uni")?.toLowerCase().trim();
+      const cParam = sp.get("city")?.toLowerCase().trim();
+      if (uParam && uniBySlug.has(uParam)) {
+        const u = uniBySlug.get(uParam)!;
+        map.jumpTo({ center: [u.lng, u.lat], zoom: 11.8 });
+      } else if (cParam && cityBySlug.has(cParam)) {
+        const c = cityBySlug.get(cParam)!;
+        map.jumpTo({ center: [c.lng, c.lat], zoom: 10.8 });
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uniGeoJson, mapReady, bundleLoaded]);
+
   // Render collision-free City Bubbles when zoomed out (zoom < 8.4)
   // AND crisp real University Logo Pins when zoomed in (zoom >= 8.4)!
   // IMPORTANT: NEVER mutate style.transform on the root Marker wrapper element (MapLibre uses it for positioning!).
@@ -536,7 +616,7 @@ export default function WorldUniversityMap({
     uniMarkersRef.current = [];
 
     if (viewportBounds.zoom < 8.4) {
-      const minUnis = viewportBounds.zoom < 3.4 ? 6 : viewportBounds.zoom < 5.5 ? 4 : 3;
+      const minUnis = viewportBounds.zoom < 2.8 ? 14 : viewportBounds.zoom < 4.5 ? 7 : viewportBounds.zoom < 6.5 ? 4 : 3;
       const candidates = cities.filter(
         (c) =>
           (c.universityCount >= minUnis || c.totalDbCount >= 1800) &&
@@ -660,6 +740,13 @@ export default function WorldUniversityMap({
           img.alt = u.shortName;
           img.loading = "lazy";
           img.style.cssText = "width:100%;height:100%;object-fit:contain;pointer-events:none;";
+          img.onerror = () => {
+            img.remove();
+            const dot = document.createElement("span");
+            dot.textContent = u.shortName.slice(0, 2);
+            dot.style.cssText = "font-size:9px;font-weight:900;color:#0F172A;";
+            logoBox.appendChild(dot);
+          };
           logoBox.appendChild(img);
         } else {
           const dot = document.createElement("span");
@@ -681,6 +768,13 @@ export default function WorldUniversityMap({
         img.alt = u.shortName;
         img.loading = "lazy";
         img.style.cssText = "width:100%;height:100%;object-fit:contain;border-radius:9999px;pointer-events:none;";
+        img.onerror = () => {
+          img.remove();
+          const abbr = document.createElement("span");
+          abbr.textContent = u.shortName.slice(0, 2);
+          abbr.style.cssText = "font-size:10px;font-weight:900;color:#0F172A;pointer-events:none;";
+          inner.appendChild(abbr);
+        };
         inner.appendChild(img);
       } else {
         const abbr = document.createElement("span");
@@ -1617,7 +1711,7 @@ export default function WorldUniversityMap({
                     </span>
                   </h1>
                   <span className={`text-[11px] font-mono ${mutedText}`}>
-                    {universities.length.toLocaleString()} · {totalDbRecords.toLocaleString()} DB
+                    {(totalUniversitiesHint || universities.length).toLocaleString()} · {totalDbRecords.toLocaleString()} DB
                   </span>
                 </div>
                 <p className={`text-[11px] mt-1 ${mutedText}`}>

@@ -110,25 +110,22 @@ export async function GET(request: Request) {
             countryCode: u.countryCode,
             region: u.region,
             city: u.city,
-            lat: u.lat,
-            lng: u.lng,
             color: u.color,
-            type: u.type,
-            hasMedical: u.hasMedical,
-            studyInKorea: u.studyInKorea,
+            ...(u.hasMedical ? { hasMedical: true } : {}),
+            ...(u.studyInKorea
+              ? {
+                  studyInKorea: {
+                    englishTrack: Boolean(u.studyInKorea.englishTrack),
+                    gksAvailable: Boolean(u.studyInKorea.gksAvailable),
+                  },
+                }
+              : {}),
             yieldRate: u.yieldRate,
             members: u.members,
-            logoUrl: u.logoUrl,
-            coverPhotoUrl: u.coverPhotoUrl,
-            coverGradient: u.coverGradient,
-            topNotice: u.notices[0] || null,
-            counts: {
-              notices: u.notices.length,
-              news: u.news.length,
-              gallery: u.gallery.length,
-              youtube: u.youtube.length,
-              free: u.freePosts.length,
-            },
+            ...(u.logoUrl ? { logoUrl: u.logoUrl } : {}),
+            ...(u.coverPhotoUrl ? { coverPhotoUrl: u.coverPhotoUrl } : {}),
+            ...(u.coverGradient ? { coverGradient: u.coverGradient } : {}),
+            ...(u.notices?.[0]?.title ? { topNotice: { title: u.notices[0].title } } : {}),
           }))
         : list;
 

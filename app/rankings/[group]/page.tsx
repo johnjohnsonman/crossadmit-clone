@@ -429,7 +429,7 @@ export default async function RankingHubPage({
             {isKoPrimary ? "다른 그룹별 동시합격 랭킹 보기" : isJaPrimary ? "他のグループ別W合格ランキング" : "Explore More Cross-Admit Ranking Hubs"}
           </h2>
           <Link href="/rankings" className="text-xs font-black text-stone-500 hover:underline">
-            {isKoPrimary ? "전체 1,142개교 랭킹 →" : isJaPrimary ? "全1,142大学ランキング →" : "Full 1,142-School Leaderboard →"}
+            {isKoPrimary ? "전체 5,353개교 랭킹 →" : isJaPrimary ? "全5,353大学ランキング →" : "Full 5,353-School Leaderboard →"}
           </Link>
         </div>
         <div className="flex flex-wrap gap-2">

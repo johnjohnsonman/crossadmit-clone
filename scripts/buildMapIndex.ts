@@ -62,6 +62,15 @@ const CITY_I18N: Record<string, LocalizedLabel4> = {
   sendai: { ko: "센다이", en: "Sendai", ja: "仙台", zh: "仙台" },
   tsukuba: { ko: "쓰쿠바", en: "Tsukuba", ja: "つくば", zh: "筑波" },
   hiroshima: { ko: "히로시마", en: "Hiroshima", ja: "広島", zh: "广岛" },
+  chiba: { ko: "지바", en: "Chiba", ja: "千葉", zh: "千叶" },
+  saitama: { ko: "사이타마", en: "Saitama", ja: "さいたま", zh: "埼玉" },
+  okayama: { ko: "오카야마", en: "Okayama", ja: "岡山", zh: "冈山" },
+  kanazawa: { ko: "가나자와", en: "Kanazawa", ja: "金沢", zh: "金泽" },
+  niigata: { ko: "니가타", en: "Niigata", ja: "新潟", zh: "新潟" },
+  kumamoto: { ko: "구마모토", en: "Kumamoto", ja: "熊本", zh: "熊本" },
+  nagasaki: { ko: "나가사키", en: "Nagasaki", ja: "長崎", zh: "长崎" },
+  naha: { ko: "나하", en: "Naha", ja: "那覇", zh: "那霸" },
+  shizuoka: { ko: "시즈오카", en: "Shizuoka", ja: "静岡", zh: "静冈" },
   // US
   "new-york": { ko: "뉴욕", en: "New York", ja: "ニューヨーク", zh: "纽约" },
   boston: { ko: "보스턴", en: "Boston", ja: "ボストン", zh: "波士顿" },
@@ -70,6 +79,7 @@ const CITY_I18N: Record<string, LocalizedLabel4> = {
   "los-angeles": { ko: "로스앤젤레스", en: "Los Angeles", ja: "ロサンゼルス", zh: "洛杉矶" },
   "san-diego": { ko: "샌디에이고", en: "San Diego", ja: "サンディエゴ", zh: "圣地亚哥" },
   "san-francisco": { ko: "샌프란시스코", en: "San Francisco", ja: "サンフランシスコ", zh: "旧金山" },
+  "san-jose": { ko: "산호세", en: "San Jose", ja: "サンノゼ", zh: "圣何塞" },
   stanford: { ko: "스탠포드", en: "Stanford", ja: "スタンフォード", zh: "斯坦福" },
   berkeley: { ko: "버클리", en: "Berkeley", ja: "バークレー", zh: "伯克利" },
   philadelphia: { ko: "필라델피아", en: "Philadelphia", ja: "フィラデルフィア", zh: "费城" },
@@ -78,6 +88,23 @@ const CITY_I18N: Record<string, LocalizedLabel4> = {
   pittsburgh: { ko: "피츠버그", en: "Pittsburgh", ja: "ピッツバーグ", zh: "匹兹堡" },
   atlanta: { ko: "애틀랜타", en: "Atlanta", ja: "アトランタ", zh: "亚特兰大" },
   houston: { ko: "휴스턴", en: "Houston", ja: "ヒューストン", zh: "休斯敦" },
+  dallas: { ko: "댈러스", en: "Dallas", ja: "ダラス", zh: "达拉斯" },
+  miami: { ko: "마이애미", en: "Miami", ja: "マイアミ", zh: "迈阿密" },
+  denver: { ko: "덴버", en: "Denver", ja: "デンバー", zh: "丹佛" },
+  minneapolis: { ko: "미니애폴리스", en: "Minneapolis", ja: "ミネアポリス", zh: "明尼阿波利斯" },
+  portland: { ko: "포틀랜드", en: "Portland", ja: "ポートランド", zh: "波特兰" },
+  "portland-or": { ko: "포틀랜드 (OR)", en: "Portland, OR", ja: "ポートランド (OR)", zh: "波特兰 (OR)" },
+  "portland-me": { ko: "포틀랜드 (ME)", en: "Portland, ME", ja: "ポートランド (ME)", zh: "波特兰 (ME)" },
+  baltimore: { ko: "볼티모어", en: "Baltimore", ja: "ボルチモア", zh: "巴尔的摩" },
+  detroit: { ko: "디트로이트", en: "Detroit", ja: "デトロイト", zh: "底特律" },
+  nashville: { ko: "내슈빌", en: "Nashville", ja: "ナッシュビル", zh: "纳什维尔" },
+  "st-louis": { ko: "세인트루이스", en: "St. Louis", ja: "セントルイス", zh: "圣路易斯" },
+  "new-orleans": { ko: "뉴올리언스", en: "New Orleans", ja: "ニューオーリンズ", zh: "新奥尔良" },
+  columbus: { ko: "콜럼버스", en: "Columbus", ja: "コロンバス", zh: "哥伦布" },
+  "columbus-oh": { ko: "콜럼버스 (OH)", en: "Columbus, OH", ja: "コロンバス (OH)", zh: "哥伦布 (OH)" },
+  "columbus-ga": { ko: "콜럼버스 (GA)", en: "Columbus, GA", ja: "コロンバス (GA)", zh: "哥伦布 (GA)" },
+  indianapolis: { ko: "인디애나폴리스", en: "Indianapolis", ja: "インディアナポリス", zh: "印第安纳波利斯" },
+  phoenix: { ko: "피닉스", en: "Phoenix", ja: "フェニックス", zh: "菲尼克斯" },
   providence: { ko: "프로비던스", en: "Providence", ja: "プロビデンス", zh: "普罗维登斯" },
   seattle: { ko: "시애틀", en: "Seattle", ja: "シアトル", zh: "西雅图" },
   austin: { ko: "오스틴", en: "Austin", ja: "オースティン", zh: "奥斯汀" },
@@ -120,6 +147,29 @@ const CITY_I18N: Record<string, LocalizedLabel4> = {
   istanbul: { ko: "이스탄불", en: "Istanbul", ja: "イスタンブール", zh: "伊斯坦布尔" },
   stockholm: { ko: "스톡홀름", en: "Stockholm", ja: "ストックホルム", zh: "斯德哥尔摩" },
   budapest: { ko: "부다페스트", en: "Budapest", ja: "ブダペスト", zh: "布达佩斯" },
+  rome: { ko: "로마", en: "Rome", ja: "ローマ", zh: "罗马" },
+  bologna: { ko: "볼로냐", en: "Bologna", ja: "ボローニャ", zh: "博洛尼亚" },
+  naples: { ko: "나폴리", en: "Naples", ja: "ナポリ", zh: "那不勒斯" },
+  turin: { ko: "토리노", en: "Turin", ja: "トリノ", zh: "都灵" },
+  lyon: { ko: "리옹", en: "Lyon", ja: "リヨン", zh: "里昂" },
+  toulouse: { ko: "툴루즈", en: "Toulouse", ja: "トゥールーズ", zh: "图卢兹" },
+  hamburg: { ko: "함부르크", en: "Hamburg", ja: "ハンブルク", zh: "汉堡" },
+  frankfurt: { ko: "프랑크푸르트", en: "Frankfurt", ja: "フランクフルト", zh: "法兰克福" },
+  cologne: { ko: "쾰른", en: "Cologne", ja: "ケルン", zh: "科隆" },
+  vienna: { ko: "빈", en: "Vienna", ja: "ウィーン", zh: "维也纳" },
+  prague: { ko: "프라하", en: "Prague", ja: "プラハ", zh: "布拉格" },
+  warsaw: { ko: "바르샤바", en: "Warsaw", ja: "ワルシャワ", zh: "华沙" },
+  krakow: { ko: "크라쿠프", en: "Kraków", ja: "クラクフ", zh: "克拉科夫" },
+  dublin: { ko: "더블린", en: "Dublin", ja: "ダブリン", zh: "都柏林" },
+  glasgow: { ko: "글래스고", en: "Glasgow", ja: "グラスゴー", zh: "格拉斯哥" },
+  birmingham: { ko: "버밍엄", en: "Birmingham", ja: "バーミンガム", zh: "伯明翰" },
+  lisbon: { ko: "리스본", en: "Lisbon", ja: "リスボン", zh: "里斯本" },
+  athens: { ko: "아테네", en: "Athens", ja: "アテネ", zh: "雅典" },
+  moscow: { ko: "모스크바", en: "Moscow", ja: "モスクワ", zh: "莫斯科" },
+  "saint-petersburg": { ko: "상트페테르부르크", en: "Saint Petersburg", ja: "サンクトペテルブルク", zh: "圣彼得堡" },
+  kyiv: { ko: "키이우", en: "Kyiv", ja: "キーウ", zh: "基辅" },
+  ankara: { ko: "앙카라", en: "Ankara", ja: "アンカラ", zh: "安卡拉" },
+  izmir: { ko: "이즈미르", en: "İzmir", ja: "イズミル", zh: "伊兹密尔" },
   // India
   "new-delhi": { ko: "뉴델리", en: "New Delhi", ja: "ニューデリー", zh: "新德里" },
   hyderabad: { ko: "하이데라바드", en: "Hyderabad", ja: "ハイデラバード", zh: "海得拉巴" },
@@ -127,17 +177,37 @@ const CITY_I18N: Record<string, LocalizedLabel4> = {
   mumbai: { ko: "뭄바이", en: "Mumbai", ja: "ムンバイ", zh: "孟买" },
   chennai: { ko: "첸나이", en: "Chennai", ja: "チェンナイ", zh: "金奈" },
   kolkata: { ko: "콜카타", en: "Kolkata", ja: "コルカタ", zh: "加尔各答" },
+  pune: { ko: "푸네", en: "Pune", ja: "プネー", zh: "浦那" },
+  ahmedabad: { ko: "아마다바드", en: "Ahmedabad", ja: "アフマダーバード", zh: "艾哈迈达巴德" },
+  jaipur: { ko: "자이푸르", en: "Jaipur", ja: "ジャイプル", zh: "斋浦尔" },
+  lucknow: { ko: "러크나우", en: "Lucknow", ja: "ラクナウ", zh: "勒克瑙" },
+  chandigarh: { ko: "찬디가르", en: "Chandigarh", ja: "チャンディーガル", zh: "昌迪加尔" },
   varanasi: { ko: "바라나시", en: "Varanasi", ja: "バラナシ", zh: "瓦拉纳西" },
-  // CA / AU / SEA / LATAM
+  // CA / AU / SEA / LATAM / MEA
   toronto: { ko: "토론토", en: "Toronto", ja: "トロント", zh: "多伦多" },
   montreal: { ko: "몬트리올", en: "Montreal", ja: "モントリオール", zh: "蒙特利尔" },
   vancouver: { ko: "밴쿠버", en: "Vancouver", ja: "バンクーバー", zh: "温哥华" },
+  ottawa: { ko: "오타와", en: "Ottawa", ja: "オタワ", zh: "渥太华" },
   melbourne: { ko: "멜버른", en: "Melbourne", ja: "メルボルン", zh: "墨尔本" },
   sydney: { ko: "시드니", en: "Sydney", ja: "シドニー", zh: "悉尼" },
   brisbane: { ko: "브리즈번", en: "Brisbane", ja: "ブリスベン", zh: "布里斯班" },
+  perth: { ko: "퍼스", en: "Perth", ja: "パース", zh: "珀斯" },
+  auckland: { ko: "오클랜드", en: "Auckland", ja: "オークランド", zh: "奥克兰" },
   bangkok: { ko: "방콕", en: "Bangkok", ja: "バンコク", zh: "曼谷" },
+  jakarta: { ko: "자카르타", en: "Jakarta", ja: "ジャカルタ", zh: "雅加达" },
+  manila: { ko: "마닐라", en: "Manila", ja: "マニラ", zh: "马尼拉" },
+  "kuala-lumpur": { ko: "쿠알라룸푸르", en: "Kuala Lumpur", ja: "クアラルンプール", zh: "吉隆坡" },
+  "ho-chi-minh-city": { ko: "호치민", en: "Ho Chi Minh City", ja: "ホーチミン", zh: "胡志明市" },
   hanoi: { ko: "하노이", en: "Hanoi", ja: "ハノイ", zh: "河内" },
   dhaka: { ko: "다카", en: "Dhaka", ja: "ダッカ", zh: "达卡" },
+  lahore: { ko: "라호르", en: "Lahore", ja: "ラホール", zh: "拉合尔" },
+  karachi: { ko: "카라치", en: "Karachi", ja: "カラチ", zh: "卡拉奇" },
+  islamabad: { ko: "이슬라마바드", en: "Islamabad", ja: "イスラマ바드", zh: "伊斯兰堡" },
+  cairo: { ko: "카이로", en: "Cairo", ja: "カイロ", zh: "开罗" },
+  riyadh: { ko: "리야드", en: "Riyadh", ja: "リヤド", zh: "利雅得" },
+  dubai: { ko: "두바이", en: "Dubai", ja: "ドバイ", zh: "迪拜" },
+  tehran: { ko: "테헤란", en: "Tehran", ja: "テヘ란", zh: "德黑兰" },
+  johannesburg: { ko: "요하네스버그", en: "Johannesburg", ja: "ヨハネスブルグ", zh: "约翰内斯堡" },
   "mexico-city": { ko: "멕시코시티", en: "Mexico City", ja: "メキシコシティ", zh: "墨西哥城" },
   "sao-paulo": { ko: "상파울루", en: "São Paulo", ja: "サンパウロ", zh: "圣保罗" },
   "rio-de-janeiro": { ko: "리우데자네이루", en: "Rio de Janeiro", ja: "リオデジャネイロ", zh: "里约热内卢" },
@@ -297,26 +367,54 @@ function main() {
     }
   }
 
-  // 3. Determine city slug collision disambiguation (e.g. Cambridge US vs Cambridge GB)
+  // 3. Determine city slug collision disambiguation (cross-country & cross-US-state)
   const cityBaseCountries = new Map<string, Set<string>>();
+  const usBaseStates = new Map<string, Set<string>>();
   for (const u of universities) {
-    const base = (u.city || "").split(",")[0].trim();
+    const raw = (u.city || "").trim();
+    if (!raw) continue;
+    const parts = raw.split(",").map((s) => s.trim());
+    const base = parts[0];
     if (!base) continue;
     const bSlug = slugifyCity(base);
     if (!bSlug) continue;
     let set = cityBaseCountries.get(bSlug);
     if (!set) { set = new Set(); cityBaseCountries.set(bSlug, set); }
     set.add((u.countryCode || "XX").toUpperCase());
+    if ((u.countryCode || "").toUpperCase() === "US" && parts[1] && /^[A-Z]{2}$/.test(parts[1])) {
+      let stSet = usBaseStates.get(bSlug);
+      if (!stSet) { stSet = new Set(); usBaseStates.set(bSlug, stSet); }
+      stSet.add(parts[1]);
+    }
   }
 
   const getCitySlugForUni = (u: (typeof universities)[number]): { citySlug: string; cityBase: string } => {
-    const cityBase = (u.city || "").split(",")[0].trim() || u.country;
-    const baseSlug = slugifyCity(cityBase) || slugifyCity(u.country) || "other";
+    const raw = (u.city || "").trim();
+    const parts = raw.split(",").map((s) => s.trim());
+    const base = parts[0] || u.country;
+    const state = parts[1] && /^[A-Z]{2}$/.test(parts[1]) ? parts[1] : "";
+    const cc = (u.countryCode || "XX").toUpperCase();
+    const baseSlug = slugifyCity(base) || slugifyCity(u.country) || "other";
+
+    // Preserve canonical legacy slugs for Washington D.C. & Cambridge MA
+    if (cc === "US" && (raw === "Washington, D.C." || (baseSlug === "washington" && u.lng > -78))) {
+      return { citySlug: "washington", cityBase: "Washington, D.C." };
+    }
+    if (cc === "US" && baseSlug === "cambridge" && (state === "MA" || u.lat > 42)) {
+      return { citySlug: "cambridge-us", cityBase: "Cambridge, MA" };
+    }
+
+    // Disambiguate US cities that share a name across multiple US states (e.g. Portland, OR vs Portland, ME)
+    const usStates = usBaseStates.get(baseSlug);
+    if (cc === "US" && state && usStates && usStates.size > 1) {
+      return { citySlug: `${baseSlug}-${state.toLowerCase()}`, cityBase: `${base}, ${state}` };
+    }
+
     const countries = cityBaseCountries.get(baseSlug);
     if (countries && countries.size > 1) {
-      return { citySlug: `${baseSlug}-${(u.countryCode || "xx").toLowerCase()}`, cityBase };
+      return { citySlug: `${baseSlug}-${cc.toLowerCase()}`, cityBase: state ? `${base}, ${state}` : base };
     }
-    return { citySlug: baseSlug, cityBase };
+    return { citySlug: baseSlug, cityBase: state && usStates && usStates.size > 1 ? `${base}, ${state}` : base };
   };
 
   // 4. Compute CrossAdmit Score & CrossAdmit Score Rank IDENTICALLY to app/api/rankings/route.ts (sort=preference)
@@ -498,8 +596,15 @@ function main() {
     // Sort city universities by DB volume & CrossAdmit Score so major flagship schools show cleanly first
     list.sort((a, b) => b.dbCount - a.dbCount || b.crossAdmitRate - a.crossAdmitRate);
     const first = list[0];
-    const lat = Math.round((list.reduce((s, x) => s + x.lat, 0) / list.length) * 10000) / 10000;
-    const lng = Math.round((list.reduce((s, x) => s + x.lng, 0) / list.length) * 10000) / 10000;
+    // Use median-guarded centroid so no lone outlier campus can ever skew a city hub pin
+    const sortedLats = list.map((x) => x.lat).sort((a, b) => a - b);
+    const sortedLngs = list.map((x) => x.lng).sort((a, b) => a - b);
+    const medLat = sortedLats[Math.floor(sortedLats.length / 2)];
+    const medLng = sortedLngs[Math.floor(sortedLngs.length / 2)];
+    const inliers = list.filter((x) => Math.abs(x.lat - medLat) <= 0.8 && Math.abs(x.lng - medLng) <= 0.8);
+    const centroidSource = inliers.length > 0 ? inliers : list;
+    const lat = Math.round((centroidSource.reduce((s, x) => s + x.lat, 0) / centroidSource.length) * 10000) / 10000;
+    const lng = Math.round((centroidSource.reduce((s, x) => s + x.lng, 0) / centroidSource.length) * 10000) / 10000;
     const totalDbCount = list.reduce((s, x) => s + x.dbCount, 0);
     const avgCrossAdmitRate =
       Math.round((list.reduce((s, x) => s + x.crossAdmitRate, 0) / list.length) * 10) / 10;
@@ -523,7 +628,7 @@ function main() {
       zh: `${localizedName.zh}汇聚了${top3Zh}等 ${list.length} 所大学，CrossAdmit 累计收录 ${totalDbCount.toLocaleString()} 条真实录取与双录取记录。`,
     };
 
-    const featured = list.length >= 3 || NOTABLE_COLLEGE_TOWNS.has(citySlug);
+    const featured = list.length >= 6 || totalDbCount >= 1200 || NOTABLE_COLLEGE_TOWNS.has(citySlug);
 
     cities.push({
       slug: citySlug,
@@ -543,10 +648,21 @@ function main() {
     });
   }
 
-  cities.sort((a, b) => b.totalDbCount - a.totalDbCount || b.universityCount - a.universityCount);
+  cities.sort(
+    (a, b) =>
+      b.universityCount * 160 + b.totalDbCount - (a.universityCount * 160 + a.totalDbCount)
+  );
+  // Keep featured SSG city pages capped cleanly at top 135 hubs (all other cities render via dynamicParams!)
+  let featuredUsed = 0;
+  for (const c of cities) {
+    if (c.featured) {
+      featuredUsed++;
+      if (featuredUsed > 135) c.featured = false;
+    }
+  }
 
   const summaryBundle: MapSummaryBundle = {
-    version: 1,
+    version: 2,
     builtAt: new Date().toISOString(),
     totalUniversities: uniSummaries.length,
     totalDbRecords: lwBundle.records.length,
@@ -555,11 +671,14 @@ function main() {
     cities,
   };
 
-  const summaryPath = path.join(process.cwd(), "data", "map-summary.json");
+  const summaryGzPath = path.join(process.cwd(), "data", "map-summary.json.gz");
+  const legacySummaryJsonPath = path.join(process.cwd(), "data", "map-summary.json");
   const detailsPath = path.join(process.cwd(), "data", "map-details.json.gz");
 
   const summaryJson = JSON.stringify(summaryBundle);
-  fs.writeFileSync(summaryPath, summaryJson, "utf8");
+  const summaryGz = zlib.gzipSync(summaryJson, { level: 6 });
+  fs.writeFileSync(summaryGzPath, summaryGz);
+  if (fs.existsSync(legacySummaryJsonPath)) fs.unlinkSync(legacySummaryJsonPath);
 
   const detailsJson = JSON.stringify(uniDetails);
   const detailsGz = zlib.gzipSync(detailsJson, { level: 6 });
@@ -567,7 +686,7 @@ function main() {
 
   const featuredCount = cities.filter((c) => c.featured).length;
   console.log(
-    `Built map-summary.json (${Math.round(summaryJson.length / 1024)}KB) + map-details.json.gz (${Math.round(detailsGz.length / 1024)}KB) in ${Date.now() - t0}ms | unis=${uniSummaries.length} | cities=${cities.length} (featured SSG=${featuredCount})`
+    `Built map-summary.json.gz (${Math.round(summaryGz.length / 1024)}KB gz / ${Math.round(summaryJson.length / 1024)}KB raw) + map-details.json.gz (${Math.round(detailsGz.length / 1024)}KB) in ${Date.now() - t0}ms | unis=${uniSummaries.length} | cities=${cities.length} (featured SSG=${featuredCount})`
   );
   console.log(
     "Top 10 Global Rank:",

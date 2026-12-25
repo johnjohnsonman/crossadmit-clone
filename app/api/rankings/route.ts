@@ -212,6 +212,8 @@ export async function GET(request: Request) {
         }
       }
 
+      const wcTags = computeWorldCupTags(u);
+      const usNews = US_NEWS_RANKINGS[u.slug];
       return {
         slug: u.slug,
         name: u.name,
@@ -221,15 +223,14 @@ export async function GET(request: Request) {
         countryCode: u.countryCode,
         city: u.city,
         color: u.color,
-        type: u.type,
-        hasMedical: u.hasMedical,
-        englishTrack: u.studyInKorea?.englishTrack,
-        gksAvailable: u.studyInKorea?.gksAvailable,
-        tuitionSummary: u.studyInKorea?.tuitionSummary,
-        coverGradient: u.coverGradient,
-        worldcupTags: computeWorldCupTags(u),
-        logoUrl: u.logoUrl,
-        coverPhotoUrl: u.coverPhotoUrl,
+        ...(u.type ? { type: u.type } : {}),
+        ...(u.hasMedical ? { hasMedical: true } : {}),
+        ...(u.studyInKorea?.englishTrack ? { englishTrack: true } : {}),
+        ...(u.studyInKorea?.gksAvailable ? { gksAvailable: true } : {}),
+        ...(u.studyInKorea?.tuitionSummary ? { tuitionSummary: u.studyInKorea.tuitionSummary } : {}),
+        ...(wcTags.length > 0 ? { worldcupTags: wcTags } : {}),
+        ...(u.logoUrl ? { logoUrl: u.logoUrl } : {}),
+        ...(u.coverPhotoUrl ? { coverPhotoUrl: u.coverPhotoUrl } : {}),
         yieldRate: u.yieldRate,
         caWins,
         caLosses,
@@ -237,24 +238,26 @@ export async function GET(request: Request) {
         caWinRate,
         admissionsCount,
         preferenceScore,
-        usNewsGlobalRank: US_NEWS_RANKINGS[u.slug]?.global ?? null,
-        usNewsNationalRank: US_NEWS_RANKINGS[u.slug]?.national ?? null,
-        usNewsNationalType: US_NEWS_RANKINGS[u.slug]?.nationalType ?? null,
-        officialStats: u.officialStats
+        ...(usNews?.global != null ? { usNewsGlobalRank: usNews.global } : {}),
+        ...(usNews?.national != null ? { usNewsNationalRank: usNews.national } : {}),
+        ...(usNews?.nationalType ? { usNewsNationalType: usNews.nationalType } : {}),
+        ...(u.officialStats
           ? {
-              year: u.officialStats.year,
-              competitionRate: u.officialStats.competitionRate,
-              acceptanceRate: u.officialStats.acceptanceRate,
-              officialYieldRate: u.officialStats.officialYieldRate,
-              totalStudents: u.officialStats.totalStudents,
-              source: u.officialStats.source,
+              officialStats: {
+                ...(u.officialStats.year != null ? { year: u.officialStats.year } : {}),
+                ...(u.officialStats.competitionRate != null ? { competitionRate: u.officialStats.competitionRate } : {}),
+                ...(u.officialStats.acceptanceRate != null ? { acceptanceRate: u.officialStats.acceptanceRate } : {}),
+                ...(u.officialStats.officialYieldRate != null ? { officialYieldRate: u.officialStats.officialYieldRate } : {}),
+                ...(u.officialStats.totalStudents != null ? { totalStudents: u.officialStats.totalStudents } : {}),
+                ...(u.officialStats.source ? { source: u.officialStats.source } : {}),
+              },
             }
-          : undefined,
-        topRival,
+          : {}),
+        ...(topRival ? { topRival } : {}),
       };
     });
 
-    // Compute authoritative per-country rank across ALL 1,142 universities before region/search filtering
+    // Compute authoritative per-country rank across ALL 5,353 universities before region/search filtering
     const byCountry = new Map<string, RankedUniversityRow[]>();
     for (const r of rows) {
       const cc = r.countryCode || r.country || "OTHER";

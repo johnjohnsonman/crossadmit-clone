@@ -9,7 +9,7 @@ const BASE_URL = "https://www.crossadmit.com";
 export const metadata: Metadata = {
   title: "2026–2027 Global CrossAdmit Score Rankings | University Preference Leaderboard",
   description:
-    "Compare 1,142 global universities across 120 countries by real CrossAdmit Score (2026–2027) — Ivy League, UC Schools, US CS/MBA/Law/Med, Korea SKY, UK Russell Group, Japan & China C9.",
+    "Compare 5,353 global universities across 120 countries by real CrossAdmit Score (2026–2027) — Ivy League, UC Schools, US CS/MBA/Law/Med, Korea SKY, UK Russell Group, Japan & China C9.",
   alternates: { canonical: `${BASE_URL}/rankings` },
   keywords: [
     "CrossAdmit Score",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "2026–2027 Global CrossAdmit Score Rankings | CrossAdmit",
     description:
-      "Compare real CrossAdmit Score across 1,142 global universities in 120 countries.",
+      "Compare real CrossAdmit Score across 5,353 global universities in 120 countries.",
     url: `${BASE_URL}/rankings`,
     siteName: "CrossAdmit",
     type: "website",

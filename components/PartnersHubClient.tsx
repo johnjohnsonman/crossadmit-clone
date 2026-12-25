@@ -312,7 +312,7 @@ export default function PartnersHubClient() {
           {[
             { num: "3.37M+", label: isEn ? "Cumulative Visitors" : "누적 방문자 수", sub: isEn ? "10+ yrs global organic" : "10년+ 글로벌 오가닉" },
             { num: "101,500+", label: isEn ? "Verified Raw Records" : "실측 합격·복수합격 DB", sub: isEn ? "Undergrad · Med · Law · MBA" : "학부·의치약·로스쿨·MBA" },
-            { num: "1,142", label: isEn ? "Universities (120 Countries)" : "글로벌 대학 (한국 252)", sub: isEn ? "12 languages supported" : "12개 언어 자동 지원" },
+            { num: "5,353", label: isEn ? "Universities (120 Countries)" : "글로벌 대학 (한국 252)", sub: isEn ? "12 languages supported" : "12개 언어 자동 지원" },
             { num: "100 / 100", label: isEn ? "SEO & AI Search (GEO)" : "구글 1페이지 · AI 검색", sub: isEn ? "Cited by ChatGPT & Perplexity" : "ChatGPT·Perplexity 인용" },
           ].map((k) => (
             <div key={k.label} className="rounded-xl border border-white/15 bg-white/5 p-3.5">

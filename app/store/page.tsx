@@ -7,7 +7,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Admit & Campus Store — College Merch, Dorm Essentials & Exam Prep | CrossAdmit",
   description:
-    "Curated Amazon essentials for newly admitted college students: official university hoodies across 1,142 schools, dorm move-in gear, MCAT/LSAT/GMAT/SAT books, Study in Korea kits, and Amazon Prime Student 6-month free trial.",
+    "Curated Amazon essentials for newly admitted college students: official university hoodies across 5,353 schools, dorm move-in gear, MCAT/LSAT/GMAT/SAT books, Study in Korea kits, and Amazon Prime Student 6-month free trial.",
   alternates: {
     canonical: "https://www.crossadmit.com/store",
   },

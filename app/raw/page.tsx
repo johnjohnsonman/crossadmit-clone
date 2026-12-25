@@ -5,7 +5,7 @@ import RawDatasetExplorer from "@/components/RawDatasetExplorer";
 export const metadata: Metadata = {
   title: "전체 로우 데이터셋 (31,000+ 합격·복수합격 원본) | CrossAdmit",
   description:
-    "전 세계 120개국 1,142개 대학 31,000+건 실제 합격·복수합격 선택 로우 데이터를 연도·전형·대학 조합·스펙·후기 기준으로 한눈에 탐색하세요.",
+    "전 세계 120개국 5,353개 대학 31,000+건 실제 합격·복수합격 선택 로우 데이터를 연도·전형·대학 조합·스펙·후기 기준으로 한눈에 탐색하세요.",
 };
 
 export default function RawDatasetPage() {

@@ -74,7 +74,7 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   }
 
   const tracks = getTrackGroupConfigs().map((t) => t.profile);
-  // Keep SSR picker lean (~185 top regional & flagship schools); client lazily hydrates full 1,142 picker list!
+  // Keep SSR picker lean (~185 top regional & flagship schools); client lazily hydrates full 5,353 picker list!
   const sortedByYield = [...allUnis].sort((a, b) => (b.yieldRate || 0) - (a.yieldRate || 0));
   const perRegUniCount = new Map<string, number>();
   const ssrUnis: UniversityProfile[] = [];

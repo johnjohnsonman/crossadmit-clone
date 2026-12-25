@@ -10,8 +10,15 @@ let cachedDetails: Record<string, MapUniDetail> | null = null;
 
 export function getMapSummaryBundle(): MapSummaryBundle {
   if (cachedSummary) return cachedSummary;
-  const p = path.join(DATA_DIR, "map-summary.json");
-  cachedSummary = JSON.parse(fs.readFileSync(p, "utf8")) as MapSummaryBundle;
+  const gzPath = path.join(DATA_DIR, "map-summary.json.gz");
+  if (fs.existsSync(gzPath)) {
+    cachedSummary = JSON.parse(
+      zlib.gunzipSync(fs.readFileSync(gzPath)).toString("utf8")
+    ) as MapSummaryBundle;
+    return cachedSummary;
+  }
+  const jsonPath = path.join(DATA_DIR, "map-summary.json");
+  cachedSummary = JSON.parse(fs.readFileSync(jsonPath, "utf8")) as MapSummaryBundle;
   return cachedSummary;
 }
 

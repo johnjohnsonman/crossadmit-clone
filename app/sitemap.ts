@@ -59,13 +59,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getTrackGroupConfigs().map((t) => t.slug),
   ]);
 
-  // All 1,142 global university hub pages
-  const uniRoutes: MetadataRoute.Sitemap = universities.map((u) => ({
-    url: `${baseUrl}/univ/${u.slug}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: u.yieldRate >= 70 ? 0.86 : 0.78,
-  }));
+  // High-signal university hub pages (avoid dumping thousands of 0-DB catalog entries into sitemap all at once)
+  const uniRoutes: MetadataRoute.Sitemap = universities
+    .filter((u) => (u.notices?.length || 0) > 0 || (u.freePosts?.length || 0) > 0 || u.yieldRate >= 52)
+    .slice(0, 1800)
+    .map((u) => ({
+      url: `${baseUrl}/univ/${u.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: u.yieldRate >= 70 ? 0.86 : 0.78,
+    }));
 
   // ONLY real data-backed /vs/[pair] pages with n >= 15 (strictly capped at 1,000 highest-signal pairs)
   const seenPairs = new Set<string>();

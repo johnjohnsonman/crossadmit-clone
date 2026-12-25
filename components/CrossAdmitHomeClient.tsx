@@ -201,7 +201,7 @@ export default function CrossAdmitHomeClient({
     }
   };
 
-  // Lazily hydrate full 1,142 university autocomplete picker after fast lean SSR paint
+  // Lazily hydrate full 5,353 university autocomplete picker after fast lean SSR paint
   useEffect(() => {
     if (universities.length >= 400) return;
     let active = true;
@@ -339,7 +339,7 @@ export default function CrossAdmitHomeClient({
 
   const catKeys = ["all", "medical", "global", "koreaStudy", "rival", "contract"] as const;
   const activeRegionMeta = HOME_REGIONS.find((r) => r.id === selectedRegion) || HOME_REGIONS[0];
-  const realSchoolCount = Math.max(1142, universities.length - 5);
+  const realSchoolCount = Math.max(5353, universities.length - 5);
 
   return (
     <main className="max-w-7xl mx-auto px-3 sm:px-4 py-3.5 sm:py-8 space-y-8 sm:space-y-14">
@@ -1140,11 +1140,11 @@ export default function CrossAdmitHomeClient({
               </div>
               <h3 className="text-base sm:text-lg font-black text-[#111111] group-hover:underline">
                 {pickLang(lang, {
-                  ko: "합격자 캠퍼스 스토어 — 전 세계 1,142개 대학 공식 후드티 · 기숙사 · 의대/로스쿨/유학 필수템",
-                  en: "Admit & Campus Store — Official Merch for 1,142 Universities, Dorm Move-In & Exam Prep",
-                  zh: "录取生校园商店 — 1,142 所大学官方卫衣 · 宿舍好物 · 留韩必备 (Amazon 8国直达)",
-                  ja: "合格者キャンパスストア — 世界1,142大学の公式フーディー・寮・留学グッズ (Amazon)",
-                  es: "Tienda Universitaria — Sudaderas oficiales de 1,142 universidades, residencia y preparación",
+                  ko: "합격자 캠퍼스 스토어 — 전 세계 5,353개 대학 공식 후드티 · 기숙사 · 의대/로스쿨/유학 필수템",
+                  en: "Admit & Campus Store — Official Merch for 5,353 Universities, Dorm Move-In & Exam Prep",
+                  zh: "录取生校园商店 — 5,353 所大学官方卫衣 · 宿舍好物 · 留韩必备 (Amazon 8国直达)",
+                  ja: "合格者キャンパスストア — 世界5,353大学の公式フーディー・寮・留学グッズ (Amazon)",
+                  es: "Tienda Universitaria — Sudaderas oficiales de 5,353 universidades, residencia y preparación",
                   fr: "Boutique Campus — Merch officiel de 1 142 universités, logement et examens",
                   de: "Campus-Shop — Offizielles Merch für 1.142 Universitäten, Wohnheim & Prüfungsvorbereitung",
                   pt: "Loja Universitária — Produtos oficiais de 1.142 universidades, dormitório e estudos",

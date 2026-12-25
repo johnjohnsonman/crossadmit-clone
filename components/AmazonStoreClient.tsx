@@ -103,7 +103,7 @@ export default function AmazonStoreClient({
       {
         id: "merch",
         image: AMAZON_HERO_IMAGES.merch,
-        kicker: isKo ? "1,142 UNIVERSITIES · OFFICIAL MERCH" : "1,142 UNIVERSITIES · OFFICIAL MERCH",
+        kicker: isKo ? "5,353 UNIVERSITIES · OFFICIAL MERCH" : "5,353 UNIVERSITIES · OFFICIAL MERCH",
         title: isKo
           ? "내 합격 대학 공식 후드티"
           : isZh
@@ -424,12 +424,12 @@ export default function AmazonStoreClient({
         </div>
       </section>
 
-      {/* 2. BIG VISUAL 1,142-UNIVERSITY OFFICIAL MERCH FINDER */}
+      {/* 2. BIG VISUAL 5,353-UNIVERSITY OFFICIAL MERCH FINDER */}
       <section ref={merchFinderRef} className="space-y-5 scroll-mt-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
             <span className="text-xs font-black text-amber-700 uppercase tracking-wider">
-              1,142 UNIVERSITIES
+              5,353 UNIVERSITIES
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-[#111111] tracking-tight">
               {ui.store.merchTitle}

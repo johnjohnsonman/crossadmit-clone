@@ -36,7 +36,7 @@ export interface MapUniSummary {
   // Core CrossAdmit metrics (shown directly on Hover & Left Drawer!)
   crossAdmitRate: number; // CrossAdmit Revealed Preference / Win Rate (%)
   rateSource: "measured" | "estimated";
-  globalRank: number; // 1..1142
+  globalRank: number; // 1..5353
   countryRank: number; // 1..N within countryCode
   dbCount: number; // total records touching this university in LiveWire DB
   enrolledCount: number;

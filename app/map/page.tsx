@@ -5,30 +5,33 @@ import { getMapFeaturedCities, getMapSummaryBundle } from "@/lib/mapStore";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "전 세계 1,142개 대학 지도 · 도시별 CrossAdmit 순위 & DB | World University Map",
-  description:
-    "전 세계 120개국 1,142개 대학과 주요 대학 도시의 크로스어드밋 스코어, 순위, 누적 합격 DB, 최다 중복합격 라이벌을 인터랙티브 세계 지도에서 한눈에 탐색하세요.",
-  alternates: { canonical: "https://www.crossadmit.com/map" },
-  openGraph: {
-    title: "World University Map — 크로스어드밋 스코어, Rankings & Real DB",
-    description:
-      "Explore 1,142 universities across 167 cities with real CrossAdmit preference rates, rankings, and head-to-head overlap data.",
-    url: "https://www.crossadmit.com/map",
-    siteName: "CrossAdmit",
-    type: "website",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const bundle = getMapSummaryBundle();
+  const countStr = bundle.totalUniversities.toLocaleString();
+  return {
+    title: `전 세계 ${countStr}개 대학 지도 · 도시별 크로스어드밋 스코어 & DB | World University Map`,
+    description: `전 세계 ${countStr}개 대학과 ${bundle.totalCities}개 주요 대학 도시의 크로스어드밋 스코어, 순위, 누적 합격 DB, 최다 중복합격 라이벌을 인터랙티브 세계 지도에서 한눈에 탐색하세요.`,
+    alternates: { canonical: "https://www.crossadmit.com/map" },
+    openGraph: {
+      title: `World University Map — ${countStr} Universities & Real CrossAdmit DB`,
+      description: `Explore ${countStr} universities across ${bundle.totalCities} cities with real CrossAdmit scores, rankings, and head-to-head overlap data.`,
+      url: "https://www.crossadmit.com/map",
+      siteName: "CrossAdmit",
+      type: "website",
+    },
+  };
+}
 
 export default function MapPage() {
   const bundle = getMapSummaryBundle();
-  const featuredCities = getMapFeaturedCities().slice(0, 48);
+  const featuredCities = getMapFeaturedCities().slice(0, 60);
 
   return (
     <div className="min-h-screen">
+      {/* Lightweight SSR shell: full 4,500+ university catalog hydrates cleanly from cached /api/map/summary */}
       <WorldUniversityMap
-        universities={bundle.universities}
-        cities={bundle.cities}
+        initialCities={featuredCities}
+        totalUniversitiesHint={bundle.totalUniversities}
         totalDbRecords={bundle.totalDbRecords}
       />
 
@@ -44,7 +47,7 @@ export default function MapPage() {
             </p>
           </div>
           <span className="text-xs font-mono text-slate-400">
-            {bundle.totalCities} cities · {bundle.totalUniversities.toLocaleString()} universities
+            {bundle.totalCities.toLocaleString()} cities · {bundle.totalUniversities.toLocaleString()} universities
           </span>
         </div>
 
@@ -64,7 +67,7 @@ export default function MapPage() {
                 </span>
               </div>
               <div className="text-[10px] text-slate-400 truncate mt-0.5">
-                {c.name.en} · DB {c.totalDbCount.toLocaleString()}
+                {c.name.en} · {c.totalDbCount > 0 ? `DB ${c.totalDbCount.toLocaleString()}` : `${c.universityCount} schools`}
               </div>
             </Link>
           ))}

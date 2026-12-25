@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "CrossAdmit Global | University Cross-Admit Statistics & Study in Korea",
   description:
-    "Compare real cross-admit enrollment rates across 1,142 global universities, explore the World University Map, and track Study in Korea deadlines.",
+    "Compare real cross-admit enrollment rates across 5,353 global universities, explore the World University Map, and track Study in Korea deadlines.",
 };
 
 /**

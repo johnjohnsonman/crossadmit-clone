@@ -265,7 +265,7 @@ const KO: VsCopy = {
   openFullRawView: "로우 데이터 전용 페이지에서 크게 보기 →",
 
   factsTitle: "두 대학 일반 정보 한눈에 비교",
-  factsBadge: "전 세계 120개국 1,142개 대학 DB 기반 자동 비교표",
+  factsBadge: "전 세계 120개국 5,353개 대학 DB 기반 자동 비교표",
   visitLounge: "{name} 라운지 바로가기 →",
   officialWebsite: "공식 사이트",
   colMetric: "비교 항목",
@@ -467,7 +467,7 @@ const EN: VsCopy = {
   openFullRawView: "Open Full Raw Dataset View →",
 
   factsTitle: "University Facts Side-by-Side",
-  factsBadge: "Auto-generated from CrossAdmit 1,142-University Global DB",
+  factsBadge: "Auto-generated from CrossAdmit 5,353-University Global DB",
   visitLounge: "Visit {name} Lounge →",
   officialWebsite: "Official Website",
   colMetric: "Metric",
@@ -1073,7 +1073,7 @@ const JA: VsCopy = {
   openFullRawView: "ローデータ専用ページで見る →",
 
   factsTitle: "2大学の基本情報 並べて比較",
-  factsBadge: "世界120カ国1,142大学DBに基づく自動比較表",
+  factsBadge: "世界120カ国5,353大学DBに基づく自動比較表",
   visitLounge: "{name} ラウンジを見る →",
   officialWebsite: "公式サイト",
   colMetric: "比較項目",
@@ -1275,7 +1275,7 @@ const ZH: VsCopy = {
   openFullRawView: "打开原始数据专页 →",
 
   factsTitle: "两校基本信息横向对比",
-  factsBadge: "基于 CrossAdmit 全球120国 1,142 所大学数据库自动生成",
+  factsBadge: "基于 CrossAdmit 全球120国 5,353 所大学数据库自动生成",
   visitLounge: "进入 {name} 社区 →",
   officialWebsite: "官方网站",
   colMetric: "对比项目",
@@ -2285,7 +2285,7 @@ const TH: VsCopy = {
   openFullRawView: "เปิดหน้าตารางข้อมูลเต็ม →",
 
   factsTitle: "เปรียบเทียบข้อมูลพื้นฐานสองสถาบัน",
-  factsBadge: "สร้างอัตโนมัติจากฐานข้อมูล CrossAdmit 1,142 มหาวิทยาลัยทั่วโลก",
+  factsBadge: "สร้างอัตโนมัติจากฐานข้อมูล CrossAdmit 5,353 มหาวิทยาลัยทั่วโลก",
   visitLounge: "เข้าคอมมูนิตี้ {name} →",
   officialWebsite: "เว็บไซต์ทางการ",
   colMetric: "หัวข้อเปรียบเทียบ",
@@ -2487,7 +2487,7 @@ const HI: VsCopy = {
   openFullRawView: "पूर्ण डेटा तालिका खोलें →",
 
   factsTitle: "दोनों विश्वविद्यालयों की सामान्य तुलना",
-  factsBadge: "CrossAdmit 1,142 वैश्विक विश्वविद्यालय डेटाबेस पर आधारित",
+  factsBadge: "CrossAdmit 5,353 वैश्विक विश्वविद्यालय डेटाबेस पर आधारित",
   visitLounge: "{name} मंच पर जाएँ →",
   officialWebsite: "आधिकारिक वेबसाइट",
   colMetric: "मापदंड",

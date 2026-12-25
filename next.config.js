@@ -24,7 +24,7 @@ const nextConfig = {
       "./data/universities-lite.json",
       "./data/livewire-prebuilt.json.gz",
       "./data/livewire-meta.json",
-      "./data/map-summary.json",
+      "./data/map-summary.json.gz",
       "./data/map-details.json.gz",
     ],
     "/admissions/**/*": [
@@ -59,7 +59,7 @@ const nextConfig = {
       "./data/crossadmit.json",
       "./data/curated-matchups.json",
       "./data/universities.json",
-      "./data/map-summary.json",
+      "./data/map-summary.json.gz",
     ],
     "/videos": [
       "./data/universities.json",
@@ -69,11 +69,11 @@ const nextConfig = {
     ],
     "/map": [
       "./data/universities.json",
-      "./data/map-summary.json",
+      "./data/map-summary.json.gz",
     ],
     "/map/**/*": [
       "./data/universities.json",
-      "./data/map-summary.json",
+      "./data/map-summary.json.gz",
     ],
     "/llms.txt": [
       "./data/all-admissions.json",
