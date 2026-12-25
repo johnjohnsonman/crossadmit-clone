@@ -22,6 +22,7 @@ import { useApp } from "./AppContext";
 import { useRouteLang } from "./usePageEffectiveLang";
 import { formatUniversityName } from "@/lib/i18n";
 import { pickLang } from "@/lib/siteTranslations";
+import { COUNTRY_LABELS_KO } from "@/lib/usNewsRankings";
 import type {
   LocalizedLabel4,
   MapCityHub,
@@ -32,6 +33,14 @@ import type { Lang } from "@/lib/types";
 
 type BasemapMode = "clean" | "satellite";
 type SortMode = "rank" | "db" | "rate";
+
+function formatCountry(country: string, countryCode: string, lang: Lang): string {
+  const entry = COUNTRY_LABELS_KO[(countryCode || "").toUpperCase()];
+  if (entry) {
+    return lang === "ko" ? entry.ko : entry.en;
+  }
+  return country;
+}
 
 function pick4(obj: LocalizedLabel4 | undefined, lang: Lang, fallback = ""): string {
   if (!obj) return fallback;
@@ -174,7 +183,7 @@ export default function WorldUniversityMap({
   const [selectedUniSlug, setSelectedUniSlug] = useState<string | null>(
     initialUniSlug && uniBySlug.has(initialUniSlug) ? initialUniSlug : null
   );
-  const [sortMode, setSortMode] = useState<SortMode>("rank");
+  const [sortMode, setSortMode] = useState<SortMode>("db");
   const [searchQuery, setSearchQuery] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const [basemap, setBasemap] = useState<BasemapMode>("clean");
@@ -543,7 +552,7 @@ export default function WorldUniversityMap({
           u.lat >= viewportBounds.south - padLat &&
           u.lat <= viewportBounds.north + padLat
       )
-      .sort((a, b) => a.globalRank - b.globalRank || b.dbCount - a.dbCount)
+      .sort((a, b) => b.dbCount - a.dbCount || b.crossAdmitRate - a.crossAdmitRate)
       .slice(0, 75);
 
     const showShortLabel = viewportBounds.zoom >= 11.4;
@@ -559,7 +568,7 @@ export default function WorldUniversityMap({
       if (tooClose) continue;
       placedLogos.push({ x: pt.x, y: pt.y });
 
-      const isTopTier = u.globalRank <= 30 || u.countryRank <= 5;
+      const isTopTier = u.dbCount >= 1000 || u.globalRank <= 30 || u.countryRank <= 10;
       const wrapper = document.createElement("div");
       wrapper.style.cssText = "cursor:pointer;";
 
@@ -802,11 +811,12 @@ export default function WorldUniversityMap({
       es: "Todos",
       pt: "Todos",
     }),
-    sortRank: pickLang(lang, { ko: "CrossAdmit 순위순", en: "CrossAdmit Rank", ja: "順位順", zh: "按排名" }),
+    sortRank: pickLang(lang, { ko: "크로스어드밋 스코어 순위순", en: "CrossAdmit Score Rank", ja: "スコア順位順", zh: "按 CrossAdmit 评分排名" }),
     sortDb: pickLang(lang, { ko: "DB 많은순", en: "Most DB Records", ja: "DB件数順", zh: "按记录数" }),
-    sortRate: pickLang(lang, { ko: "스코어 높은순", en: "Highest Score", ja: "スコア順", zh: "按评分" }),
-    caRate: isKo ? "크로스어드밋 스코어" : "CrossAdmit Score",
-    caRank: pickLang(lang, { ko: "CrossAdmit 순위", en: "CrossAdmit Rank", ja: "順位", zh: "排名" }),
+    sortRate: pickLang(lang, { ko: "스코어 높은순", en: "Highest Score", ja: "スコア高い順", zh: "评分从高到低" }),
+    caRate: pickLang(lang, { ko: "크로스어드밋 스코어", en: "CrossAdmit Score", ja: "CrossAdmitスコア", zh: "CrossAdmit 评分" }),
+    caRank: pickLang(lang, { ko: "크로스어드밋 스코어 순위", en: "CrossAdmit Score Rank", ja: "スコア順位", zh: "评分排名" }),
+    caRankShort: pickLang(lang, { ko: "스코어 순위", en: "Score Rank", ja: "スコア順位", zh: "评分排名" }),
     dbCount: pickLang(lang, { ko: "누적 DB", en: "DB Records", ja: "累計DB", zh: "累计数据" }),
     topRivalsTitle: pickLang(lang, {
       ko: "가장 많이 중복 합격한 대학",
@@ -921,7 +931,9 @@ export default function WorldUniversityMap({
                         <span className="font-bold flex items-center gap-1.5">
                           <MapPin className="w-3 h-3 text-[#FDE047]" />
                           {pick4(c.name, lang, c.slug)}
-                          <span className={`font-normal ${mutedText}`}>{c.country}</span>
+                          <span className={`font-normal ${mutedText}`}>
+                            {formatCountry(c.country, c.countryCode, lang)}
+                          </span>
                         </span>
                         <span className={`text-[11px] font-mono ${mutedText}`}>
                           {c.universityCount}
@@ -1105,7 +1117,7 @@ export default function WorldUniversityMap({
                         {selectedCity ? pick4(selectedCity.name, lang, selectedUni.city) : selectedUni.city}
                       </span>
                       <span>·</span>
-                      <span>{selectedUni.country}</span>
+                      <span>{formatCountry(selectedUni.country, selectedUni.countryCode, lang)}</span>
                     </div>
                   </div>
                 </div>
@@ -1116,8 +1128,8 @@ export default function WorldUniversityMap({
                     href={`/vs?a=${encodeURIComponent(selectedUni.slug)}`}
                     className={`rounded-xl border p-3 transition group hover:border-[#FDE047]/70 ${subtleCard}`}
                   >
-                    <div className={`text-[10px] font-semibold uppercase tracking-wider flex items-center justify-between ${mutedText}`}>
-                      <span>Rate</span>
+                    <div className={`text-[10px] font-semibold tracking-tight flex items-center justify-between ${mutedText}`}>
+                      <span>{isKo ? "스코어" : "Score"}</span>
                       <ArrowUpRight className="w-3 h-3 opacity-60 group-hover:text-[#FDE047] group-hover:opacity-100" />
                     </div>
                     <div className="text-lg font-black font-mono mt-0.5 text-emerald-400">
@@ -1128,11 +1140,11 @@ export default function WorldUniversityMap({
                     </div>
                   </Link>
                   <Link
-                    href="/rankings"
+                    href={`/rankings?region=${encodeURIComponent(selectedUni.region)}&sort=preference`}
                     className={`rounded-xl border p-3 transition group hover:border-[#FDE047]/70 ${subtleCard}`}
                   >
-                    <div className={`text-[10px] font-semibold uppercase tracking-wider flex items-center justify-between ${mutedText}`}>
-                      <span>{isKo ? "순위" : "Rank"}</span>
+                    <div className={`text-[10px] font-semibold tracking-tight flex items-center justify-between ${mutedText}`}>
+                      <span>{labels.caRankShort}</span>
                       <ArrowUpRight className="w-3 h-3 opacity-60 group-hover:text-[#FDE047] group-hover:opacity-100" />
                     </div>
                     <div className="text-lg font-black font-mono mt-0.5 text-[#FDE047]">
@@ -1213,7 +1225,7 @@ export default function WorldUniversityMap({
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <span className="text-xs font-bold truncate group-hover:text-[#FDE047] transition">
-                                  vs {formatUniversityName(rv.name, lang)}
+                                  vs {formatUniversityName(rv.name, lang, uniBySlug.get(rv.slug)?.region)}
                                 </span>
                                 <span className={`text-[11px] font-mono shrink-0 ${mutedText}`}>
                                   {rv.total}
@@ -1443,7 +1455,9 @@ export default function WorldUniversityMap({
                     <h1 className="text-lg font-black tracking-tight">
                       {pick4(selectedCity.name, lang, selectedCity.slug)}
                     </h1>
-                    <span className={`text-xs font-medium ${mutedText}`}>{selectedCity.country}</span>
+                    <span className={`text-xs font-medium ${mutedText}`}>
+                      {formatCountry(selectedCity.country, selectedCity.countryCode, lang)}
+                    </span>
                   </div>
                   <p className={`text-xs leading-relaxed mt-1 ${mutedText}`}>
                     {pick4(selectedCity.summary, lang)}

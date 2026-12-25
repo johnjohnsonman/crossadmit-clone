@@ -38,12 +38,28 @@ export default function GlobalRankingsClient() {
   const { lang, langChangeNonce, t } = useApp();
   const ui = getUi12(lang);
 
-  const [region, setRegion] = useState<string>(() => getDefaultRegionForLang(lang));
-  const [sort, setSort] = useState("preference");
+  const [region, setRegion] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      const sp = new URLSearchParams(window.location.search);
+      const rParam = sp.get("region")?.toUpperCase();
+      if (rParam && (REGION_IDS as readonly string[]).includes(rParam)) return rParam;
+    }
+    return getDefaultRegionForLang(lang);
+  });
+  const [sort, setSort] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      const sp = new URLSearchParams(window.location.search);
+      const sParam = sp.get("sort")?.toLowerCase();
+      if (sParam && ["preference", "winrate", "usnews", "samples"].includes(sParam)) return sParam;
+    }
+    return "preference";
+  });
 
-  // Auto-sync region whenever language changes (e.g. ja -> JP, zh -> CN, hi -> IN, es/pt -> LATAM)
+  // Auto-sync region only when user explicitly switches language via navbar (langChangeNonce > 0)
   useEffect(() => {
-    setRegion(getDefaultRegionForLang(lang));
+    if (langChangeNonce > 0) {
+      setRegion(getDefaultRegionForLang(lang));
+    }
   }, [lang, langChangeNonce]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);

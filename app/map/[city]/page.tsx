@@ -154,8 +154,8 @@ export default async function CityMapPage({
               <tr className="border-b border-slate-800 text-[11px] font-bold text-slate-400">
                 <th className="py-3 px-4 w-12 text-right">#</th>
                 <th className="py-3 px-4">대학 (University)</th>
-                <th className="py-3 px-4 text-right">CrossAdmit Rate</th>
-                <th className="py-3 px-4 text-right">CrossAdmit 순위</th>
+                <th className="py-3 px-4 text-right">크로스어드밋 스코어</th>
+                <th className="py-3 px-4 text-right">크로스어드밋 스코어 순위</th>
                 <th className="py-3 px-4 text-right">누적 DB</th>
                 <th className="py-3 px-4">최다 중복합격 라이벌</th>
                 <th className="py-3 px-4 text-right">바로가기</th>

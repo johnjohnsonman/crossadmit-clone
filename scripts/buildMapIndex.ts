@@ -2,7 +2,6 @@ import fs from "fs";
 import path from "path";
 import zlib from "zlib";
 import { getUniversities, getCrossAdmitSubmissions } from "../lib/dataStore";
-import { US_NEWS_RANKINGS } from "../lib/usNewsRankings";
 import type { PrebuiltLiveWireBundle } from "./buildLivewirePrebuilt";
 import type {
   LocalizedLabel4,
@@ -282,14 +281,18 @@ function main() {
   for (const s of subs) {
     const regSlug = resolveSlug(s.registeredSlug, s.registeredUniversity);
     if (!regSlug) continue;
-    const seenLosers = new Set<string>();
+    // Match app/api/rankings/route.ts EXACTLY so CrossAdmit Score & Score Rank are 100% identical site-wide
+    const admittedSet = new Set<string>();
     const names = s.admittedUniversities || [];
     const slugs = s.admittedSlugs || [];
     const len = Math.max(names.length, slugs.length);
     for (let i = 0; i < len; i++) {
-      const other = resolveSlug(slugs[i], names[i]);
-      if (!other || other === regSlug || seenLosers.has(other)) continue;
-      seenLosers.add(other);
+      const sl = resolveSlug(slugs[i], names[i]);
+      if (sl) admittedSet.add(sl);
+    }
+    if (admittedSet.size < 2 || !admittedSet.has(regSlug)) continue;
+    for (const other of admittedSet) {
+      if (other === regSlug) continue;
       recordOutcome(regSlug, other);
     }
   }
@@ -316,54 +319,7 @@ function main() {
     return { citySlug: baseSlug, cityBase };
   };
 
-  // 4. Compute authoritative CrossAdmit Rate + Anchored Bradley-Terry Elo Ranking
-  const initPrior = new Map<string, number>();
-  const elo = new Map<string, number>();
-  for (const u of universities) {
-    const usNews = US_NEWS_RANKINGS[u.slug];
-    let prior = 1300 + ((u.yieldRate || 45) - 50) * 2.2;
-    if (usNews?.global != null) {
-      prior = Math.max(1460, 2000 - Math.log2(usNews.global) * 52);
-    } else if (usNews?.national != null) {
-      const base = usNews.nationalType === "LAC" ? 1820 : 1940;
-      prior = Math.max(1480, base - Math.log2(usNews.national) * 46);
-    } else {
-      // Unranked specialty schools stay capped below ranked research universities
-      prior = Math.min(1440, prior);
-    }
-    initPrior.set(u.slug, prior);
-    elo.set(u.slug, prior);
-  }
-
-  // 15 iterations anchored to fixed initPrior so isolated clusters cannot drift upward artificially
-  for (let iter = 0; iter < 15; iter++) {
-    const nextElo = new Map<string, number>();
-    for (const u of universities) {
-      const slug = u.slug;
-      const base = initPrior.get(slug) || 1320;
-      const rMap = pairStats.get(slug);
-      if (!rMap || rMap.size === 0) {
-        nextElo.set(slug, base);
-        continue;
-      }
-      let weightedPerf = 0;
-      let totalW = 0;
-      for (const [opp, st] of rMap.entries()) {
-        const oppElo = elo.get(opp) || 1320;
-        const n = st.wins + st.losses;
-        const p = (st.wins + 1) / (n + 2);
-        const diff = Math.max(-180, Math.min(180, 280 * Math.log10(p / (1 - p))));
-        const w = Math.min(n, 25);
-        weightedPerf += (oppElo + diff) * w;
-        totalW += w;
-      }
-      const priorWeight = Math.max(totalW * 1.4, 30);
-      const updated = (base * priorWeight + weightedPerf) / (priorWeight + totalW);
-      nextElo.set(slug, Math.max(base - 105, Math.min(base + 105, updated)));
-    }
-    for (const [k, v] of nextElo.entries()) elo.set(k, v);
-  }
-
+  // 4. Compute CrossAdmit Score & CrossAdmit Score Rank IDENTICALLY to app/api/rankings/route.ts (sort=preference)
   const rawUniItems = universities
     .filter((u) => Number.isFinite(u.lat) && Number.isFinite(u.lng))
     .map((u) => {
@@ -374,18 +330,13 @@ function main() {
       const totalH2H = wins + losses;
       const measured = totalH2H >= 5;
 
-      // CrossAdmit Rate: Bayesian-blended Revealed Preference Rate (matching /api/rankings)
+      // Exact same Bayesian Revealed Preference Score formula as /api/rankings (prior = u.yieldRate, weight = 12)
       const blendedPref =
         totalH2H > 0
           ? (u.yieldRate * 12 + (wins / totalH2H) * 100 * totalH2H) / (12 + totalH2H)
           : u.yieldRate;
       const crossAdmitRate = Math.round(blendedPref * 10) / 10;
 
-      // Combine opponent-adjusted Elo + revealed CrossAdmit Rate + DB volume confidence
-      const rankScore =
-        (elo.get(slug) || 1320) +
-        (crossAdmitRate - 50) * 3.0 +
-        Math.min(55, Math.log10((facet?.count || 0) + 1) * 16);
       const { citySlug, cityBase } = getCitySlugForUni(u);
 
       return {
@@ -399,12 +350,16 @@ function main() {
         totalH2H,
         measured,
         crossAdmitRate,
-        rankScore,
       };
     });
 
-  // Assign globalRank & countryRank
-  rawUniItems.sort((a, b) => b.rankScore - a.rankScore || (b.facet?.count || 0) - (a.facet?.count || 0));
+  // Assign globalRank & countryRank strictly by CrossAdmit Score (matches /rankings default sort=preference 1:1!)
+  rawUniItems.sort(
+    (a, b) =>
+      b.crossAdmitRate - a.crossAdmitRate ||
+      b.totalH2H - a.totalH2H ||
+      (b.facet?.count || 0) - (a.facet?.count || 0)
+  );
   const globalRankMap = new Map<string, number>();
   const countryRankCounter = new Map<string, number>();
   const countryRankMap = new Map<string, number>();
@@ -540,7 +495,8 @@ function main() {
   for (const [citySlug, list] of byCity.entries()) {
     // Include all cities with >= 2 universities OR notable college towns
     if (list.length < 2 && !NOTABLE_COLLEGE_TOWNS.has(citySlug)) continue;
-    list.sort((a, b) => a.globalRank - b.globalRank || b.dbCount - a.dbCount);
+    // Sort city universities by DB volume & CrossAdmit Score so major flagship schools show cleanly first
+    list.sort((a, b) => b.dbCount - a.dbCount || b.crossAdmitRate - a.crossAdmitRate);
     const first = list[0];
     const lat = Math.round((list.reduce((s, x) => s + x.lat, 0) / list.length) * 10000) / 10000;
     const lng = Math.round((list.reduce((s, x) => s + x.lng, 0) / list.length) * 10000) / 10000;
