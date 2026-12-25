@@ -374,7 +374,7 @@ function main() {
     const raw = (u.city || "").trim();
     if (!raw) continue;
     const parts = raw.split(",").map((s) => s.trim());
-    const base = parts[0];
+    const base = (parts[0] || "").split("/")[0].trim();
     if (!base) continue;
     const bSlug = slugifyCity(base);
     if (!bSlug) continue;
@@ -391,7 +391,7 @@ function main() {
   const getCitySlugForUni = (u: (typeof universities)[number]): { citySlug: string; cityBase: string } => {
     const raw = (u.city || "").trim();
     const parts = raw.split(",").map((s) => s.trim());
-    const base = parts[0] || u.country;
+    const base = (parts[0] || "").split("/")[0].trim() || u.country;
     const state = parts[1] && /^[A-Z]{2}$/.test(parts[1]) ? parts[1] : "";
     const cc = (u.countryCode || "XX").toUpperCase();
     const baseSlug = slugifyCity(base) || slugifyCity(u.country) || "other";
