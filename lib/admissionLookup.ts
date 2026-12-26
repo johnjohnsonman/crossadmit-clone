@@ -154,6 +154,13 @@ export async function resolveAdmissionById(rawId: string): Promise<ResolvedAdmis
     };
   }
 
+  // Fallbacks 3A & 3B ONLY apply to live user-submitted records (user-adm-* / user-ca-*).
+  // Never resurrect purged static/scraped records (g*-adm-*, v*-adm-*, kin-*, etc.) from stale Supabase snapshots!
+  const isUserSubmittedId = candidates.some((c) => /^user-(?:adm|ca)-/i.test(c));
+  if (!isUserSubmittedId) {
+    return null;
+  }
+
   // Fallback 3A: Live Vercel Blob store (instant lookup for freshly submitted user records!)
   try {
     const blobAdms = await fetchAdmissionsFromBlob();
