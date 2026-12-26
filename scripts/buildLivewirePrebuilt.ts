@@ -102,22 +102,22 @@ function classifyMajorCategory(major?: string): string {
   const m = (major || "").trim();
   if (!m || /전공\s*미상|undecided|unknown|general|미정/i.test(m)) return "기타/전공 미상";
   if (/한의예|한의학|한의대/i.test(m)) return "한의예·한의학";
-  if (/치의예|치의학|치대/i.test(m)) return "치의예·치의학";
-  if (/수의예|수의학|수의대|veterinary/i.test(m)) return "수의예·수의학";
-  if (/약학|약대|pharmacy|pharmd/i.test(m)) return "약학·약대";
-  if (/(?<![한치수])(?:의예|의대|의학과|의과대)|pre-?med|medicine|\bmd\b/i.test(m)) return "의예·의학";
-  if (/간호|nursing|보건|public health|health/i.test(m)) return "간호·보건";
-  if (/컴퓨터|컴공|전산|소프트웨어|인공지능|데이터|정보통신|사이버|computer|software|\bcs\b|eecs|data\s*science|\bai\b|informatics/i.test(m)) return "컴퓨터·SW·AI";
+  if (/치의예|치의학|치대|歯学/i.test(m)) return "치의예·치의학";
+  if (/수의예|수의학|수의대|veterinary|獣医/i.test(m)) return "수의예·수의학";
+  if (/약학|약대|pharmacy|pharmd|薬学/i.test(m)) return "약학·약대";
+  if (/(?<![한치수])(?:의예|의대|의학과|의과대)|pre-?med|medicine|\bmd\b|医学/i.test(m)) return "의예·의학";
+  if (/간호|nursing|보건|public health|health|看護|保健/i.test(m)) return "간호·보건";
+  if (/컴퓨터|컴공|전산|소프트웨어|인공지능|데이터|정보통신|사이버|computer|software|\bcs\b|eecs|data\s*science|\bai\b|informatics|情報/i.test(m)) return "컴퓨터·SW·AI";
   if (/전기|전자|반도체|통신|로봇|electrical|electronic|\bece\b|semiconductor/i.test(m)) return "전기·전자·반도체";
   if (/기계|항공|우주|조선|해양|산업공|메카트로닉스|mechanical|aerospace|industrial|naval|ocean/i.test(m)) return "기계·항공·산업";
-  if (/화학공|화생공|신소재|재료|건축|토목|건설|환경|에너지|원자핵|chemical|materials|civil|architecture|engineering/i.test(m)) return "화공·신소재·건축";
-  if (/생명|생물|바이오|뇌과학|biology|biochem|neuroscience|biomedical|bioeng/i.test(m)) return "생명·바이오";
-  if (/수학|수리|통계|물리|화학|math|stat|physics|chemistry|actuarial/i.test(m)) return "수학·통계·자연과학";
-  if (/경영|경제|금융|회계|무역|물류|business|econ|finance|mba|accounting|management|marketing|commerce/i.test(m)) return "경영·경제·금융";
-  if (/법학|로스쿨|law|\bjd\b|legal/i.test(m)) return "법학·로스쿨";
-  if (/교육|사범|초등|education/i.test(m)) return "교육·사범·교대";
-  if (/심리|정치|외교|행정|사회|철학|사학|국문|영문|언어|국제|미디어|언론|자유전공|psych|poli|international|policy|history|philosophy|english|comm|journalism|sociology/i.test(m)) return "인문·사회·정치·심리";
-  if (/디자인|미술|음악|영상|연극|예술|art|design|music|film|theater/i.test(m)) return "예술·디자인·미디어";
+  if (/화학공|화생공|신소재|재료|건축|토목|건설|환경|에너지|원자핵|chemical|materials|civil|architecture|engineering|工学|理工|建築/i.test(m)) return "화공·신소재·건축";
+  if (/생명|생물|바이오|뇌과학|biology|biochem|neuroscience|biomedical|bioeng|生命|農学/i.test(m)) return "생명·바이오";
+  if (/수학|수리|통계|물리|화학|math|stat|physics|chemistry|actuarial|理学/i.test(m)) return "수학·통계·자연과학";
+  if (/경영|경제|금융|회계|무역|물류|business|econ|finance|mba|accounting|management|marketing|commerce|経済|経営|商学/i.test(m)) return "경영·경제·금융";
+  if (/법학|로스쿨|law|\bjd\b|legal|法学/i.test(m)) return "법학·로스쿨";
+  if (/교육|사범|초등|education|教育/i.test(m)) return "교육·사범·교대";
+  if (/심리|정치|외교|행정|사회|철학|사학|국문|영문|언어|국제|미디어|언론|자유전공|psych|poli|international|policy|history|philosophy|english|comm|journalism|sociology|文学|人文|社会|心理|国際|外国語|政策/i.test(m)) return "인문·사회·정치·심리";
+  if (/디자인|미술|음악|영상|연극|예술|art|design|music|film|theater|芸術|美術|デザイン/i.test(m)) return "예술·디자인·미디어";
   return "기타/전공 미상";
 }
 
@@ -141,10 +141,10 @@ function classifyTrack(
   ) {
     return "law";
   }
-  if (combined.includes("transfer") || combined.includes("편입")) return "transfer";
+  if (combined.includes("transfer") || combined.includes("편입") || combined.includes("編入")) return "transfer";
   if (
     !isUndergradCycle &&
-    /(?:\bphd\b|\bph\.d\.|석사|박사|대학원|\bmaster\b|\bms\/|gradadmissions)/i.test(combined)
+    /(?:\bphd\b|\bph\.d\.|석사|박사|대학원|大学院|修士|博士|\bmasters?\b|\bgraduate\b|\bmfa\b|\bedd\b|\bms\/|gradadmissions)/i.test(combined)
   ) {
     return "grad";
   }

@@ -8,7 +8,7 @@ import {
 import { GUIDE_ARTICLES } from "@/lib/guidesData";
 import { SEED_DECISION_POLLS } from "@/lib/decisionPolls";
 import { RANKING_HUBS } from "@/lib/rankingHubs";
-import { getMapFeaturedCities } from "@/lib/mapStore";
+import { getMapFeaturedCities, getMapSummaryBundle } from "@/lib/mapStore";
 
 /**
  * Google-Safe High-Signal Sitemap (2026 Compliance)
@@ -59,16 +59,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getTrackGroupConfigs().map((t) => t.slug),
   ]);
 
-  // High-signal university hub pages (avoid dumping thousands of 0-DB catalog entries into sitemap all at once)
+  // High-signal university hub pages: include EVERY university backed by real admissions DB records
+  // (including newly populated mid-tier/regional US, Japan, Europe, Asia universities for long-tail GSC indexing)
+  // while strictly excluding 0-DB catalog stubs to avoid thin programmatic dilution.
+  const dbCountBySlug = new Map<string, number>();
+  for (const mu of getMapSummaryBundle().universities) {
+    if (mu.dbCount > 0) dbCountBySlug.set(mu.slug, mu.dbCount);
+  }
+
   const uniRoutes: MetadataRoute.Sitemap = universities
-    .filter((u) => (u.notices?.length || 0) > 0 || (u.freePosts?.length || 0) > 0 || u.yieldRate >= 52)
-    .slice(0, 1800)
-    .map((u) => ({
-      url: `${baseUrl}/univ/${u.slug}`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: u.yieldRate >= 70 ? 0.86 : 0.78,
-    }));
+    .filter((u) => (dbCountBySlug.get(u.slug) || 0) >= 1 || (u.notices?.length || 0) > 0 || (u.freePosts?.length || 0) > 0)
+    .sort((a, b) => (dbCountBySlug.get(b.slug) || 0) - (dbCountBySlug.get(a.slug) || 0))
+    .slice(0, 2800)
+    .map((u) => {
+      const dbN = dbCountBySlug.get(u.slug) || 0;
+      return {
+        url: `${baseUrl}/univ/${u.slug}`,
+        lastModified: now,
+        changeFrequency: "weekly" as const,
+        priority: dbN >= 50 || u.yieldRate >= 70 ? 0.86 : dbN >= 5 ? 0.8 : 0.75,
+      };
+    });
 
   // ONLY real data-backed /vs/[pair] pages with n >= 15 (strictly capped at 1,000 highest-signal pairs)
   const seenPairs = new Set<string>();
