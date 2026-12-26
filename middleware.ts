@@ -181,10 +181,21 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
   const { pathname } = req.nextUrl;
   const host = (req.headers.get("host") || "").toLowerCase();
 
-  // Canonical 301 redirect: non-www apex (crossadmit.com) & Vercel production alias (crossadmit-clone.vercel.app)
-  // -> https://www.crossadmit.com. Consolidates Google Search Console indexing & link equity onto www.
+  // Canonical 301 redirect + strict noindex for non-www apex & ALL *.vercel.app hosts.
+  // Prevents crossadmit-clone.vercel.app (and preview URLs) from cannibalizing www.crossadmit.com in Google Search Console.
+  const isVercelHost = host.endsWith(".vercel.app");
+  if (isVercelHost && pathname === "/robots.txt") {
+    return new NextResponse("User-agent: *\nDisallow: /\n", {
+      status: 200,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "public, max-age=3600",
+      },
+    });
+  }
   if (
-    (host === "crossadmit.com" || host === "crossadmit-clone.vercel.app") &&
+    (host === "crossadmit.com" || isVercelHost) &&
     !pathname.startsWith("/api/webhooks/") &&
     !pathname.startsWith("/api/cron/") &&
     (req.method === "GET" || req.method === "HEAD")
@@ -193,7 +204,11 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
     dest.protocol = "https:";
     dest.hostname = "www.crossadmit.com";
     dest.port = "";
-    return NextResponse.redirect(dest, 301);
+    const redir = NextResponse.redirect(dest, 301);
+    if (isVercelHost) {
+      redir.headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
+    return redir;
   }
 
   // Always allow static / metadata / favicon / sitemap / llms endpoints untouched
