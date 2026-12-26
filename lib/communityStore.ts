@@ -5,6 +5,7 @@ import {
   buildAllComparisons,
 } from "./dataStore";
 import { SEED_DECISION_POLLS } from "./decisionPolls";
+import { HUMAN_COMMUNITY_POSTS } from "./communityHumanSeed";
 import {
   fetchCommunityPostsFromBlob,
   fetchSingleCommunityPostFromBlob,
@@ -128,6 +129,47 @@ function buildSeedCommunityPosts(): CommunityPost[] {
   const uniBySlug = new Map(unis.map((u) => [u.slug.toLowerCase(), u]));
   const posts: CommunityPost[] = [];
 
+  // 0. Natural, authentic human-written anonymous posts (varied voices, ZERO robotic templates!)
+  const nowMs = Date.now();
+  for (const hp of HUMAN_COMMUNITY_POSTS) {
+    const u = hp.universitySlug ? uniBySlug.get(hp.universitySlug.toLowerCase()) : undefined;
+    const createdIso = new Date(nowMs - hp.hoursAgo * 3_600_000).toISOString();
+    posts.push({
+      id: hp.id,
+      board: hp.board,
+      locale: hp.locale,
+      title: hp.title,
+      content: hp.content,
+      author: hp.author,
+      authorRole: hp.authorRole,
+      ...(u
+        ? {
+            universitySlug: u.slug,
+            universityNameKo: u.name.ko,
+            universityNameEn: u.name.en,
+            universityNameJa: u.name.ja,
+            universityShort: u.shortName,
+            universityLogo: u.logoUrl,
+            universityColor: u.color,
+          }
+        : {}),
+      ...(hp.specSummary ? { specSummary: hp.specSummary } : {}),
+      likes: hp.likes,
+      views: hp.views,
+      comments: hp.comments.map((c, idx) => ({
+        id: `${hp.id}-c${idx}`,
+        author: c.author,
+        role: c.role,
+        ...(c.schoolLabel ? { schoolLabel: c.schoolLabel } : {}),
+        text: c.text,
+        likes: c.likes,
+        createdAt: new Date(nowMs - c.hoursAgo * 3_600_000).toISOString(),
+      })),
+      createdAt: createdIso,
+      source: "univ",
+    });
+  }
+
   // 1. Bridge high-engagement decision polls into natural "고민·VS" anonymous threads (KO + EN cleanly separated!)
   for (const p of SEED_DECISION_POLLS) {
     let leftSlug: string | undefined;
@@ -231,7 +273,30 @@ function buildSeedCommunityPosts(): CommunityPost[] {
     }
   }
 
-  // 2. Mirror existing university board posts (freePosts + careerPosts + lifeQA) into unified feed
+  // 2. Mirror ONLY unique/non-template university board posts (filter out mass-cloned robotic templates!)
+  const normTemplateTitle = (title: string, u: (typeof unis)[number]) =>
+    String(title || "")
+      .replace(u.name.ko, "{U}")
+      .replace(u.name.en, "{U}")
+      .replace(u.shortName, "{U}")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  const templateTitleFreq = new Map<string, number>();
+  for (const u of unis) {
+    for (const p of [...(u.freePosts || []), ...(u.careerPosts || [])]) {
+      const k = normTemplateTitle(p.title, u);
+      templateTitleFreq.set(k, (templateTitleFreq.get(k) || 0) + 1);
+    }
+  }
+  const isRoboticTemplate = (title: string, u: (typeof unis)[number]) => {
+    const k = normTemplateTitle(title, u);
+    if ((templateTitleFreq.get(k) || 0) >= 4) return true;
+    return /졸업 후 (?:국내 대기업|현지 빅테크|진로·취업|커리어 패스|취업·편입)|자교 대학원 vs 타대|재학생·졸업생 온라인 멘토링|recruiting pipeline & internship timeline|Graduate school & international mobility after|Tuition ROI & first-job outcomes/i.test(
+      title
+    );
+  };
+
   for (const u of unis) {
     const hasBoardContent =
       (u.freePosts?.length || 0) > 0 ||
@@ -240,6 +305,7 @@ function buildSeedCommunityPosts(): CommunityPost[] {
     if (!hasBoardContent) continue;
 
     for (const fp of u.freePosts || []) {
+      if (isRoboticTemplate(fp.title, u)) continue;
       const locale = detectLocale(`${fp.title} ${fp.content}`, u.countryCode);
       const board = mapLegacyTagToBoard(fp.tag, "free");
       const createdIso = normalizeIsoDate(fp.createdAt);
@@ -274,6 +340,7 @@ function buildSeedCommunityPosts(): CommunityPost[] {
     }
 
     for (const cp of u.careerPosts || []) {
+      if (isRoboticTemplate(cp.title, u)) continue;
       const locale = detectLocale(`${cp.title} ${cp.content}`, u.countryCode);
       const createdIso = normalizeIsoDate(cp.createdAt);
       posts.push({
@@ -498,13 +565,19 @@ export async function queryCommunityFeed(params: CommunityFeedQuery) {
     });
   }
 
-  // Natural sorting: live user posts always float cleanly at the top on "recent", mixed with recent discussions
+  // Natural sorting: live user posts first, then natural regular discussions with polls gently woven in (~1 poll per 5-6 normal posts!)
   const scoreHot = (p: CommunityPost) => {
     const pollVotes = p.poll ? p.poll.options.reduce((s, o) => s + o.votes, 0) : 0;
-    return p.likes * 3 + p.comments.length * 6 + Math.min(40, Math.round(pollVotes / 25)) + (p.source === "user" ? 25 : 0);
+    const isHumanSeed = p.id.startsWith("hm-");
+    return (
+      p.likes * 3 +
+      p.comments.length * 7 +
+      Math.min(35, Math.round(pollVotes / 30)) +
+      (p.source === "user" ? 40 : isHumanSeed ? 22 : 0)
+    );
   };
 
-  base.sort((a, b) => {
+  const sortCore = (a: CommunityPost, b: CommunityPost) => {
     if (sort === "hot" || board === "hot") {
       return scoreHot(b) - scoreHot(a);
     }
@@ -512,18 +585,46 @@ export async function queryCommunityFeed(params: CommunityFeedQuery) {
       if (b.comments.length !== a.comments.length) return b.comments.length - a.comments.length;
       return b.likes - a.likes;
     }
-    // Recent: user-submitted posts first by timestamp, then newest createdAt with deterministic mix across schools
     const aUser = a.source === "user" ? 1 : 0;
     const bUser = b.source === "user" ? 1 : 0;
     if (aUser !== bUser) return bUser - aUser;
+    const aHm = a.id.startsWith("hm-") ? 1 : 0;
+    const bHm = b.id.startsWith("hm-") ? 1 : 0;
+    if (aHm !== bHm) return bHm - aHm;
     const tDiff = new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     if (Math.abs(tDiff) > 86_400_000) return tDiff;
     return scoreHot(b) - scoreHot(a);
-  });
+  };
 
-  // Top 5 hot posts for right sidebar (within current locale)
+  // On default "all" or "hot" board, keep normal discussions as the vast majority (~83%)
+  // and weave polls in gently (1 poll every 5 regular posts) instead of stacking 20+ polls at the top!
+  if ((board === "all" || board === "hot") && !school && pairSlugs.length === 0) {
+    const userPosts = base.filter((p) => p.source === "user").sort(sortCore);
+    const normalPosts = base.filter((p) => p.source !== "user" && !p.poll).sort(sortCore);
+    const pollPosts = base.filter((p) => p.source !== "user" && Boolean(p.poll)).sort(sortCore);
+
+    const interleaved: CommunityPost[] = [...userPosts];
+    let ni = 0;
+    let pi = 0;
+    while (ni < normalPosts.length || pi < pollPosts.length) {
+      for (let k = 0; k < 5 && ni < normalPosts.length; k++) {
+        interleaved.push(normalPosts[ni++]);
+      }
+      if (pi < pollPosts.length) {
+        interleaved.push(pollPosts[pi++]);
+      } else if (ni < normalPosts.length) {
+        interleaved.push(normalPosts[ni++]);
+      }
+    }
+    base = interleaved;
+  } else {
+    base.sort(sortCore);
+  }
+
+  // Top 5 hot posts for right sidebar (prioritize real human discussions & user posts — NEVER template spam!)
   const hotPool = all
     .filter((p) => locale === "all" || p.locale === (["ko", "ja", "zh"].includes(locale) ? locale : "en"))
+    .filter((p) => p.source === "user" || p.id.startsWith("hm-") || (p.source === "poll" && p.likes >= 20))
     .sort((a, b) => scoreHot(b) - scoreHot(a))
     .slice(0, 5)
     .map(sanitizeCommunityPost);

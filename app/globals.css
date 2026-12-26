@@ -513,12 +513,41 @@ body.ca-dark .hover\:bg-\[\#FCFCFB\]:hover,
 body.ca-dark .hover\:bg-\[\#FFFBEB\]:hover,
 body.ca-dark .hover\:bg-\[\#FFFDF5\]:hover,
 body.ca-dark .hover\:bg-\[\#FEF9C3\]:hover,
+body.ca-dark .hover\:bg-\[\#FEF9C3\]\/40:hover,
+body.ca-dark .hover\:bg-\[\#FEF9C3\]\/50:hover,
 body.ca-dark .hover\:bg-\[\#FEF9C3\]\/70:hover,
 body.ca-dark .hover\:bg-\[\#FEFCE8\]:hover,
 body.ca-dark .hover\:bg-stone-50:hover,
+body.ca-dark .hover\:bg-stone-50\/60:hover,
 body.ca-dark .hover\:bg-stone-50\/70:hover,
+body.ca-dark .hover\:bg-stone-50\/80:hover,
+body.ca-dark .hover\:bg-stone-50\/90:hover,
 body.ca-dark .hover\:bg-stone-100:hover {
-  background-color: #202d42 !important;
+  background-color: #1f2b3e !important;
+}
+
+/* Sleek theme-aware board row hover (never flashes white in dark mode!) */
+.ca-board-row {
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.ca-board-row:hover {
+  background-color: #1e2a3d !important;
+}
+body.ca-light .ca-board-row:hover {
+  background-color: #f8fafc !important;
+}
+
+/* Subtle pill hover for school flairs & tags */
+.ca-chip-hover {
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.ca-chip-hover:hover {
+  background-color: #25344b !important;
+  border-color: #475569 !important;
+}
+body.ca-light .ca-chip-hover:hover {
+  background-color: #fef9c3 !important;
+  border-color: #18181b !important;
 }
 
 /* Crisp dark-mode borders & table dividers */

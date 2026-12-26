@@ -886,7 +886,7 @@ function UniversityLoungeDetailInner({
                         <Link
                           key={p.id}
                           href={`/lounge/${encodeURIComponent(p.id)}`}
-                          className="block px-4 py-3.5 hover:bg-stone-50/90 transition group"
+                          className="block px-4 py-3.5 ca-board-row group"
                         >
                           <div className="flex flex-wrap items-center gap-1.5 text-[11px] mb-1">
                             <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 font-bold text-stone-600">

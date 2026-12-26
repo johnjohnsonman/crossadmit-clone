@@ -869,7 +869,7 @@ export default function GlobalCommunityBoardClient({
                   return (
                     <article
                       key={p.id}
-                      className="px-4 py-3.5 hover:bg-stone-50/90 transition"
+                      className="px-4 py-3.5 ca-board-row"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1 space-y-1.5">
@@ -881,7 +881,7 @@ export default function GlobalCommunityBoardClient({
                             {p.universitySlug && uniLabel && (
                               <Link
                                 href={`/univ/${encodeURIComponent(p.universitySlug)}`}
-                                className="inline-flex items-center gap-1 rounded bg-stone-50 hover:bg-[#FEF9C3] border border-stone-200 px-1.5 py-0.5 font-bold text-stone-700 transition"
+                                className="inline-flex items-center gap-1 rounded bg-stone-50 ca-chip-hover border border-stone-200 px-1.5 py-0.5 font-bold text-stone-700"
                               >
                                 {p.universityLogo && (
                                   // eslint-disable-next-line @next/next/no-img-element
