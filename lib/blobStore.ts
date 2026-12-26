@@ -107,7 +107,7 @@ async function listJsonBlobs<T>(
         slice.map(async (b) => {
           try {
             const r = await fetch(b.url, {
-              cache: "no-store",
+              next: { revalidate: 30 },
               signal: AbortSignal.timeout(BLOB_READ_TIMEOUT_MS),
             });
             if (!r.ok) return null;
@@ -221,7 +221,7 @@ export async function fetchSingleCommunityPostFromBlob<T>(id: string): Promise<T
       return null;
     }
     const r = await fetch(exact.url, {
-      cache: "no-store",
+      next: { revalidate: 30 },
       signal: AbortSignal.timeout(1200),
     });
     if (!r.ok) return null;

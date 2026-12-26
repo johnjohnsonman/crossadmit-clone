@@ -74,8 +74,24 @@ function ensureLeanUniversities(): LeanUnivMaps | null {
   }
 }
 
+const LEGACY_SLUG_MAP: Record<string, string> = {
+  "seoul-national": "snu",
+  sungkunkwan: "skku",
+  chungang: "cau",
+  "seoul-city": "uos",
+  kyunghee: "khu",
+  pusan: "pnu",
+  berkeley: "uc-berkeley",
+};
+
 export function getLeanUniversityBySlugOrName(slugOrName: string): UniversityProfile | undefined {
-  const key = (slugOrName || "").trim().toLowerCase();
+  let decoded = slugOrName || "";
+  try {
+    decoded = decodeURIComponent(decoded);
+  } catch {
+    // keep raw if malformed URI
+  }
+  const key = decoded.trim().toLowerCase();
   if (!key) return undefined;
 
   const track = getTrackGroupBySlugOrName(key);
@@ -85,7 +101,25 @@ export function getLeanUniversityBySlugOrName(slugOrName: string): UniversityPro
   if (!maps) {
     return getUniversityBySlugOrName(slugOrName);
   }
-  return maps.bySlug.get(key) || maps.byName.get(key);
+
+  const direct = maps.bySlug.get(key);
+  if (direct) return direct;
+
+  const aliasedSlug = LEGACY_SLUG_MAP[key];
+  if (aliasedSlug) {
+    const aliased = maps.bySlug.get(aliasedSlug);
+    if (aliased) return aliased;
+  }
+
+  const exactName = maps.byName.get(key);
+  if (exactName) return exactName;
+
+  // Substring fallback (matches e.g. /univ/jeonbuk, /univ/kyungsung, /univ/서울대)
+  return maps.list.find(
+    (u) =>
+      u.name.ko.toLowerCase().includes(key) ||
+      u.name.en.toLowerCase().includes(key)
+  );
 }
 
 /**

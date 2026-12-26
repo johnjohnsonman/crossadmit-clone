@@ -15,6 +15,8 @@ import {
   sanitizeCommunityPost,
 } from "@/lib/communityTypes";
 
+export const dynamic = "force-dynamic";
+
 const VALID_BOARDS = new Set<CommunityBoardKey>(["free", "vs", "specs", "life", "career", "parent"]);
 const VALID_ROLES = new Set<AuthorRoleKey>(["anon", "student", "admit", "applicant", "parent", "alumni"]);
 
@@ -44,7 +46,11 @@ export async function GET(request: Request) {
 
     return NextResponse.json(
       { success: true, ...data },
-      { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=120" } }
+      {
+        headers: {
+          "Cache-Control": "public, max-age=15, s-maxage=30, stale-while-revalidate=120",
+        },
+      }
     );
   } catch (err) {
     console.error("[GET /api/community]", err);
