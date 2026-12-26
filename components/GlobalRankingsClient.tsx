@@ -105,7 +105,7 @@ export default function GlobalRankingsClient() {
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState<RankedUniversityRow[]>([]);
   const [meta, setMeta] = useState({
-    totalUniversities: 5353,
+    totalUniversities: 7054,
     totalCountries: 120,
     totalCrossAdmitRecords: 0,
     totalAdmissionsRecords: 0,
@@ -131,7 +131,7 @@ export default function GlobalRankingsClient() {
         if (!active || !data.success) return;
         setRows(data.rankings || []);
         setMeta({
-          totalUniversities: data.totalUniversities || 5353,
+          totalUniversities: data.totalUniversities || 7054,
           totalCountries: data.totalCountries || 120,
           totalCrossAdmitRecords: data.totalCrossAdmitRecords || 0,
           totalAdmissionsRecords: data.totalAdmissionsRecords || 0,

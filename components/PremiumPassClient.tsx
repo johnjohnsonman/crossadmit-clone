@@ -72,7 +72,7 @@ export default function PremiumPassClient() {
             <span>{ui.premium.badge}</span>
           </span>
           <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1 text-xs font-bold text-stone-200">
-            101,500+{ui.common.records} · 5,353
+            101,500+{ui.common.records} · 7,054
           </span>
         </div>
 
@@ -153,8 +153,8 @@ export default function PremiumPassClient() {
                 : "Full verified specs, GPA, SAT/ACT, scholarships & real decision rationales across 83,577+ records.",
             },
             {
-              num: "5,353",
-              title: isKo ? "전 세계 120개국 대학 커버" : "Universities Across 120 Countries",
+              num: "7,054",
+              title: isKo ? "전 세계 170개국 대학 커버" : "Universities Across 170 Countries",
               desc: isKo
                 ? "국내 수시·정시·편입·대학원부터 미국·영국·일본·중국·유럽 유학까지 3년간 무제한 비교"
                 : "From Korea SKY/Med & US Ivy League to UK, Japan, China, Europe & grad schools.",
@@ -234,7 +234,7 @@ export default function PremiumPassClient() {
             <ul className="space-y-2.5 text-xs sm:text-sm font-semibold text-stone-700 pt-2 border-t border-stone-200">
               <li className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>{isKo ? "전 세계 5,353개 대학 VS 선호도 비교 무제한" : "Unlimited 5,353-university VS scoreboards"}</span>
+                <span>{isKo ? "전 세계 7,054개 대학 VS 선호도 비교 무제한" : "Unlimited 7,054-university VS scoreboards"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -560,8 +560,8 @@ export default function PremiumPassClient() {
                 <Database className="w-4 h-4 text-[#18181B] shrink-0 mt-0.5" />
                 <span>
                   {isKo
-                    ? "결제 즉시 전 세계 5,353개 대학 83,577+건 실측 DB 전체 & CSV/JSON 추출이 열립니다."
-                    : "Instant access to all 83,577+ verified admissions records across 5,353 universities + CSV/JSON exports."}
+                    ? "결제 즉시 전 세계 7,054개 대학 83,577+건 실측 DB 전체 & CSV/JSON 추출이 열립니다."
+                    : "Instant access to all 83,577+ verified admissions records across 7,054 universities + CSV/JSON exports."}
                 </span>
               </div>
               <div className="flex items-start gap-2">

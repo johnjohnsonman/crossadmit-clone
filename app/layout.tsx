@@ -22,11 +22,11 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   title: {
-    default: "CrossAdmit | 전 세계 120개국 5,353개 대학 크로스어드밋 스코어 · 합격 DB",
+    default: "CrossAdmit | 전 세계 170개국 7,054개 대학 크로스어드밋 스코어 · 합격 DB",
     template: "%s | CrossAdmit",
   },
   description:
-    "전 세계 120개국 5,353개 대학의 크로스어드밋 스코어(CrossAdmit Score)와 1:1 대학 비교 데이터를 확인하세요. 미국 1,259·일본 686·인도 509·중국 328·한국 252개교 실측 랭킹, 합격 스펙 DB, 대학별 라운지를 제공합니다.",
+    "전 세계 170개국 7,054개 대학의 크로스어드밋 스코어(CrossAdmit Score)와 1:1 대학 비교 데이터를 확인하세요. 미국 1,259·일본 686·인도 509·중국 328·한국 252개교 실측 랭킹, 합격 스펙 DB, 대학별 라운지를 제공합니다.",
   alternates: {
     canonical: "https://www.crossadmit.com",
     languages: {
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     siteName: "CrossAdmit Global DB",
     title: "CrossAdmit | Global CrossAdmit Score University Rankings & Admissions DB",
     description:
-      "Compare real CrossAdmit Score across 5,353 global universities in 120 countries — where dual-admitted students actually enroll.",
+      "Compare real CrossAdmit Score across 7,054 global universities in 170 countries — where dual-admitted students actually enroll.",
     images: [{ url: "/api/og/card", width: 1200, height: 630, alt: "CrossAdmit Global DB" }],
   },
   robots: {

@@ -1,3 +1,4 @@
+import zlib from "zlib";
 import { NextResponse } from "next/server";
 import { getUniversities, getTrackGroupConfigs } from "@/lib/dataStore";
 
@@ -129,18 +130,32 @@ export async function GET(request: Request) {
           }))
         : list;
 
-    return NextResponse.json(
-      {
-        success: true,
-        total: payload.length,
-        universities: payload,
-      },
-      {
+    const bodyJson = JSON.stringify({
+      success: true,
+      total: payload.length,
+      universities: payload,
+    });
+    const acceptEncoding = request.headers.get("accept-encoding") || "";
+    if (bodyJson.length > 65536 && /\bgzip\b/i.test(acceptEncoding)) {
+      const gz = zlib.gzipSync(bodyJson, { level: 6 });
+      return new NextResponse(new Uint8Array(gz), {
+        status: 200,
         headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Encoding": "gzip",
+          Vary: "Accept-Encoding",
           "Cache-Control": "public, max-age=120, s-maxage=600, stale-while-revalidate=600",
         },
-      }
-    );
+      });
+    }
+
+    return new NextResponse(bodyJson, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=120, s-maxage=600, stale-while-revalidate=600",
+      },
+    });
   } catch (error) {
     console.error("[API /universities] Error:", error);
     return NextResponse.json({ success: false, error: "Failed to load universities" }, { status: 500 });

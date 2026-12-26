@@ -790,7 +790,7 @@ export default function InteractiveVsHero({
   const rightDisplayName = formatUniversityName(rightUni.name, lang, rightUni.countryCode);
   const leftShortDisplay = formatShortLabel(leftUni.shortName, lang);
   const rightShortDisplay = formatShortLabel(rightUni.shortName, lang);
-  const realCount = Math.max(5353, universities.length - 5);
+  const realCount = Math.max(7054, universities.length - 5);
   const presets = getRegionQuickPresets(selectedRegion, lang);
 
   return (

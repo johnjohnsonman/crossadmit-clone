@@ -125,11 +125,11 @@ function buildMapStyle(mode: BasemapMode, isLight: boolean): maplibregl.StyleSpe
 }
 
 const QUICK_CITY_SLUGS_BY_LANG: Record<string, string[]> = {
-  ko: ["seoul", "tokyo", "new-york", "osaka", "los-angeles", "boston", "london-gb", "paris", "new-delhi", "beijing", "busan", "daejeon"],
-  ja: ["tokyo", "osaka", "kyoto", "nagoya", "fukuoka", "seoul", "new-york", "boston", "los-angeles", "london-gb", "paris", "new-delhi"],
-  zh: ["beijing", "shanghai", "hong-kong", "taipei", "tokyo", "new-york", "los-angeles", "boston", "london-gb", "seoul", "singapore", "new-delhi"],
-  hi: ["new-delhi", "hyderabad", "bengaluru", "mumbai", "chennai", "new-york", "boston", "los-angeles", "london-gb", "tokyo", "seoul", "singapore"],
-  default: ["new-york", "boston", "los-angeles", "chicago", "tokyo", "osaka", "london-gb", "paris", "new-delhi", "seoul", "beijing", "toronto"],
+  ko: ["seoul", "tokyo", "new-york", "london-gb", "paris", "los-angeles", "cairo", "johannesburg", "sao-paulo", "new-delhi", "beijing", "sydney"],
+  ja: ["tokyo", "osaka", "kyoto", "seoul", "new-york", "london-gb", "paris", "cairo", "johannesburg", "sao-paulo", "new-delhi", "sydney"],
+  zh: ["beijing", "shanghai", "hong-kong", "taipei", "tokyo", "new-york", "london-gb", "seoul", "cairo", "johannesburg", "sao-paulo", "sydney"],
+  hi: ["new-delhi", "hyderabad", "bengaluru", "mumbai", "new-york", "london-gb", "tokyo", "seoul", "cairo", "johannesburg", "sao-paulo", "sydney"],
+  default: ["new-york", "boston", "los-angeles", "london-gb", "paris", "tokyo", "seoul", "cairo", "johannesburg", "lagos", "sao-paulo", "sydney"],
 };
 
 interface HoverCardState {
@@ -417,7 +417,7 @@ export default function WorldUniversityMap({
       setSelectedCitySlug(citySlug);
       setHoverCard(null);
       if (!citySlug) {
-        if (shouldFly) flyToLocation(isKo ? 127.6 : 18, isKo ? 36.2 : 28, isKo ? 6.2 : 1.7);
+        if (shouldFly) flyToLocation(16, 18, 1.7);
         return;
       }
       const c = cityBySlug.get(citySlug);
@@ -467,16 +467,17 @@ export default function WorldUniversityMap({
               "interpolate",
               ["linear"],
               ["zoom"],
-              1.5, 2.5,
-              5, 4,
-              8.4, 5.5,
+              1.3, 2.8,
+              4.0, 4.0,
+              6.5, 4.8,
+              8.4, 5.8,
             ],
             "circle-color": [
               "case",
               ["==", ["get", "tier"], 1], "#FDE047",
-              lightTheme ? "#334155" : "#94A3B8",
+              lightTheme ? "#1E293B" : "#CBD5E1",
             ],
-            "circle-opacity": 0.78,
+            "circle-opacity": 0.86,
             "circle-stroke-width": 1,
             "circle-stroke-color": lightTheme ? "#FFFFFF" : "#0B1120",
           },
@@ -503,10 +504,8 @@ export default function WorldUniversityMap({
       ? [initUni.lng, initUni.lat]
       : initCity
         ? [initCity.lng, initCity.lat]
-        : isKo
-          ? [127.6, 36.2]
-          : [18, 28];
-    const startZoom = initUni ? 11.8 : initCity ? 10.8 : isKo ? 6.2 : 1.75;
+        : [18, 20];
+    const startZoom = initUni ? 11.8 : initCity ? 10.8 : 1.75;
 
     const initialLight = document.body.classList.contains("ca-light");
     const map = new maplibregl.Map({
@@ -616,10 +615,14 @@ export default function WorldUniversityMap({
     uniMarkersRef.current = [];
 
     if (viewportBounds.zoom < 8.4) {
-      const minUnis = viewportBounds.zoom < 2.8 ? 14 : viewportBounds.zoom < 4.5 ? 7 : viewportBounds.zoom < 6.5 ? 4 : 3;
+      // Spatial collision-free global city pills:
+      // Low minimum threshold + generous non-overlapping budget ensures Africa, South America,
+      // Oceania, Central Asia, Middle East, and Canada ALL show rich city hubs alongside US/EU/Asia!
+      const minUnis = viewportBounds.zoom < 5.0 ? 2 : 1;
+      const maxPills = viewportBounds.zoom < 2.8 ? 72 : viewportBounds.zoom < 5.5 ? 58 : 44;
       const candidates = cities.filter(
         (c) =>
-          (c.universityCount >= minUnis || c.totalDbCount >= 1800) &&
+          (c.universityCount >= minUnis || c.totalDbCount >= 1200) &&
           c.lng >= viewportBounds.west - 1 &&
           c.lng <= viewportBounds.east + 1 &&
           c.lat >= viewportBounds.south - 1 &&
@@ -628,10 +631,10 @@ export default function WorldUniversityMap({
 
       const placed: Array<{ x: number; y: number }> = [];
       const visibleCities: MapCityHub[] = [];
-      const minDx = 70;
-      const minDy = 30;
+      const minDx = viewportBounds.zoom < 2.8 ? 58 : 66;
+      const minDy = viewportBounds.zoom < 2.8 ? 22 : 26;
       for (const c of candidates) {
-        if (visibleCities.length >= 22) break;
+        if (visibleCities.length >= maxPills) break;
         const pt = map.project([c.lng, c.lat]);
         const collides = placed.some(
           (p) => Math.abs(p.x - pt.x) < minDx && Math.abs(p.y - pt.y) < minDy
