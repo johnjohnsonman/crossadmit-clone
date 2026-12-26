@@ -433,6 +433,7 @@ function main() {
       ca: sanitizeCreatedAt(s.createdAt, s.id.startsWith("user-ca-")),
     };
     rows.push(rec);
+    consumedAdmIds.add(s.id);
   }
 
   for (const a of admRecords) {
@@ -518,13 +519,23 @@ function main() {
     });
   }
 
-  // Deduplicate template seeds AND any cross-file/same-content duplicates (keep richer record)
+  // Deduplicate template seeds, exact-ID twins, AND cross-file/same-content duplicates (keep richer record)
   const deduped: CompactLiveWireRecord[] = [];
   const seenTemplateKeys = new Set<string>();
+  const seenIdIdx = new Map<string, number>();
   const seenContentIdx = new Map<string, number>();
   let droppedContentDups = 0;
 
   for (const r of rows) {
+    const existingIdIdx = seenIdIdx.get(r.id);
+    if (existingIdIdx !== undefined) {
+      droppedContentDups++;
+      if (recordRichness(r) > recordRichness(deduped[existingIdIdx])) {
+        deduped[existingIdIdx] = r;
+      }
+      continue;
+    }
+
     const isSeed = !r.us && /^(?:ca|adm)-2027-/.test(r.id);
     if (isSeed) {
       const key = `${r.rs || r.ru || ""}|${r.mj}|${(r.rv || "").slice(0, 40)}`;
@@ -551,6 +562,7 @@ function main() {
       }
       seenContentIdx.set(contentKey, deduped.length);
     }
+    seenIdIdx.set(r.id, deduped.length);
     deduped.push(r);
   }
   console.log(`Dedup summary: consumedAdmIds=${consumedAdmIds.size}, droppedContentDups=${droppedContentDups}, finalRows=${deduped.length}`);
