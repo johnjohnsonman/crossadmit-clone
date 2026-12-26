@@ -866,19 +866,31 @@ export default function RawDatasetExplorer() {
           label: meta ? formatUniversityName(meta.nameLocalized, lang, meta.region) : sl,
         };
       });
-    return [...pinned, ...base].slice(0, 9);
+    return [...pinned, ...base].slice(0, 10);
   }, [regionFilter, lang, schoolFacets, facetBySlug, chipSeed, selectedSchools]);
 
-  const quickTrackPills = useMemo(() => {
+  // Show only ONE randomly-selected specialty/grad track pill (woven randomly among the university chips,
+  // or pinned right after "All" when actively filtered) instead of crowding the front with all 6!
+  const featuredTrackChip = useMemo(() => {
     const showKoreanMed =
       lang === "ko" || regionFilter === "CC:KR" || regionFilter === "KR";
     const keys: SpecialTrackKey[] = showKoreanMed
-      ? ["med", "dent", "oriental", "pharm", "vet", "law"]
+      ? ["med", "dent", "oriental", "pharm", "vet", "law", "mba"]
       : ["med", "dent", "pharm", "mba", "law"];
-    return keys
+    const pool = keys
       .map((k) => SPECIAL_TRACKS.find((tr) => tr.key === k))
       .filter((tr): tr is NonNullable<typeof tr> => Boolean(tr));
-  }, [lang, regionFilter]);
+    if (pool.length === 0) return null;
+
+    if (trackFilter !== "ALL") {
+      const activeHit = SPECIAL_TRACKS.find((tr) => tr.key === trackFilter);
+      if (activeHit) return { track: activeHit, insertIndex: 0 };
+    }
+    const idx = Math.abs(chipSeed) % pool.length;
+    // Place naturally at a random slot inside the row (1..8) instead of fixed at the front
+    const insertIndex = 1 + (Math.abs(chipSeed * 7 + 3) % Math.max(1, Math.min(8, popularSchools.length)));
+    return { track: pool[idx], insertIndex };
+  }, [lang, regionFilter, chipSeed, trackFilter, popularSchools.length]);
 
   const getScopeCount = useCallback(
     (scopeVal: string): number => {
@@ -1546,7 +1558,7 @@ export default function RawDatasetExplorer() {
             )}
           </div>
 
-          {/* ROW 2: Quick Med/Dent/Oriental/Pharm Track Pills + Randomized Diverse Universities (incl. Regional & Local) */}
+          {/* ROW 2: Randomized Diverse Universities + 1 Randomly-Woven Specialty Track Chip */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
             <button
               type="button"
@@ -1566,63 +1578,73 @@ export default function RawDatasetExplorer() {
               {isKo ? "전체" : lang === "ja" ? "すべて" : lang === "fr" ? "Tous" : "All"}
             </button>
 
-            {/* Quick Specialty Track Chips: 의대 · 치대 · 한의대 · 약대 · 수의대 · 로스쿨 / MBA */}
-            {quickTrackPills.map((tr) => {
-              const active = trackFilter === tr.key;
-              return (
-                <button
-                  key={tr.key}
-                  type="button"
-                  onClick={() => {
-                    setTrackFilter(active ? "ALL" : tr.key);
-                    setExpandedRowId(null);
-                  }}
-                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition whitespace-nowrap shrink-0 ${
-                    active
-                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                      : "bg-white text-stone-700 border-stone-200 hover:border-[#18181B] hover:bg-[#FEF9C3]"
-                  }`}
-                >
-                  <span>{tr.icon}</span>
-                  <span>{pickLang(lang, tr.shortLabel)}</span>
-                </button>
-              );
-            })}
+            {(() => {
+              const items: Array<
+                | { kind: "school"; chip: (typeof popularSchools)[number] }
+                | { kind: "track"; tr: NonNullable<typeof featuredTrackChip>["track"] }
+              > = popularSchools.map((chip) => ({ kind: "school", chip }));
 
-            <span className="h-4 w-px bg-stone-300/80 mx-0.5 shrink-0" aria-hidden="true" />
+              if (featuredTrackChip) {
+                const pos = Math.min(featuredTrackChip.insertIndex, items.length);
+                items.splice(pos, 0, { kind: "track", tr: featuredTrackChip.track });
+              }
 
-            {/* Randomized Diverse Universities (지방대·거점국립대·사립대·해외대 랜덤 믹스) */}
-            {popularSchools.map((chip) => {
-              const meta = facetBySlug.get(chip.slug);
-              const active = selectedSchools.includes(chip.slug);
-              return (
-                <button
-                  key={chip.slug}
-                  type="button"
-                  onClick={() => {
-                    if (active) removeSchoolFilter(chip.slug);
-                    else setSingleSchoolFilter(chip.slug);
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold cursor-pointer transition whitespace-nowrap shrink-0 ${
-                    active
-                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                      : "bg-white text-stone-700 border-stone-200 hover:border-[#18181B] hover:bg-[#FEF9C3]"
-                  }`}
-                >
-                  {meta?.logoUrl && (
-                    <span className="w-3.5 h-3.5 rounded bg-white p-[1px] inline-flex items-center justify-center shrink-0">
-                      <img
-                        src={meta.logoUrl}
-                        alt={chip.label}
-                        loading="lazy"
-                        className="w-full h-full object-contain"
-                      />
-                    </span>
-                  )}
-                  <span>{chip.label}</span>
-                </button>
-              );
-            })}
+              return items.map((item) => {
+                if (item.kind === "track") {
+                  const tr = item.tr;
+                  const active = trackFilter === tr.key;
+                  return (
+                    <button
+                      key={`tr-${tr.key}`}
+                      type="button"
+                      onClick={() => {
+                        setTrackFilter(active ? "ALL" : tr.key);
+                        setExpandedRowId(null);
+                      }}
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-black cursor-pointer transition whitespace-nowrap shrink-0 ${
+                        active
+                          ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                          : "bg-white text-stone-700 border-stone-200 hover:border-[#18181B] hover:bg-[#FEF9C3]"
+                      }`}
+                    >
+                      <span>{tr.icon}</span>
+                      <span>{pickLang(lang, tr.shortLabel)}</span>
+                    </button>
+                  );
+                }
+
+                const chip = item.chip;
+                const meta = facetBySlug.get(chip.slug);
+                const active = selectedSchools.includes(chip.slug);
+                return (
+                  <button
+                    key={chip.slug}
+                    type="button"
+                    onClick={() => {
+                      if (active) removeSchoolFilter(chip.slug);
+                      else setSingleSchoolFilter(chip.slug);
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold cursor-pointer transition whitespace-nowrap shrink-0 ${
+                      active
+                        ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                        : "bg-white text-stone-700 border-stone-200 hover:border-[#18181B] hover:bg-[#FEF9C3]"
+                    }`}
+                  >
+                    {meta?.logoUrl && (
+                      <span className="w-3.5 h-3.5 rounded bg-white p-[1px] inline-flex items-center justify-center shrink-0">
+                        <img
+                          src={meta.logoUrl}
+                          alt={chip.label}
+                          loading="lazy"
+                          className="w-full h-full object-contain"
+                        />
+                      </span>
+                    )}
+                    <span>{chip.label}</span>
+                  </button>
+                );
+              });
+            })()}
 
             <button
               type="button"
