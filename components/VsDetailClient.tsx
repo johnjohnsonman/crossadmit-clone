@@ -35,6 +35,7 @@ import { VsAnimatedBar, useAnimatedPct } from "./VsAnimatedBar";
 import VsReasonsSection, { type VsReasonsMeta } from "./VsReasonsSection";
 import VsDebateComments from "./VsDebateComments";
 import GiveToGetGuideModal from "./GiveToGetGuideModal";
+import VsRelatedCommunityStrip from "./VsRelatedCommunityStrip";
 import AffiliateToolkitStrip from "./AffiliateToolkitStrip";
 import AmazonContextualShelf from "./AmazonContextualShelf";
 import type { Lang, UniversityProfile, CrossAdmitSubmission, LocalizedText, WorldRegion } from "@/lib/types";
@@ -1606,52 +1607,14 @@ export default function VsDetailClient({
         lang={lang}
       />
 
-      {/* 5. Side-by-Side Official Notices & News */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {[left, right].map((u) => (
-          <div key={u.slug} className="nb-box bg-white p-5 space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-2">
-              <h3 className="text-sm font-black inline-flex items-center gap-1.5">
-                <Bell className="w-4 h-4" />
-                <span>
-                  {tpl(vc.recentNoticesTitle, {
-                    name: formatUniversityName(u.name, lang, u.countryCode),
-                  })}
-                </span>
-              </h3>
-              <Link href={`/univ/${u.slug}`} className="text-xs font-black underline">
-                {vc.viewAllArrow}
-              </Link>
-            </div>
-            <div className="space-y-2.5">
-              {u.notices.slice(0, 2).map((n) => (
-                <div key={n.id} className="bg-[#FFFBEB] border-2 border-[#111111] p-3 space-y-1">
-                  <div className="flex justify-between text-[11px] font-black">
-                    <span className="bg-[#FDE047] border border-[#111111] px-1.5 tabular">
-                      {lang === "ko"
-                        ? `${n.dday} · ${n.tag}`
-                        : `${/[가-힣]/.test(n.dday || "") ? "OFFICIAL" : n.dday} · ${localizeNoticeBadge(n.tag)}`}
-                    </span>
-                    <span className="text-stone-500">{n.date}</span>
-                  </div>
-                  <div className="text-xs font-black leading-snug">{pickText(n.title, lang)}</div>
-                </div>
-              ))}
-              {u.news.slice(0, 1).map((nw) => (
-                <div key={nw.id} className="bg-white border-2 border-[#111111] p-3 space-y-1">
-                  <div className="text-[11px] font-black text-blue-700 inline-flex items-center gap-1">
-                    <Newspaper className="w-3 h-3" />
-                    <span>
-                      {nw.source} · {nw.date}
-                    </span>
-                  </div>
-                  <div className="text-xs font-bold leading-snug">{pickText(nw.title, lang)}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
+      {/* 5. Related Anonymous Community Threads (SEO -> Community Retention Loop) */}
+      <VsRelatedCommunityStrip
+        leftSlug={left.slug}
+        rightSlug={right.slug}
+        leftDisplay={leftDisplay}
+        rightDisplay={rightDisplay}
+        lang={lang}
+      />
 
       {/* 6.5 Student Essential Partner Toolkit */}
       <AffiliateToolkitStrip

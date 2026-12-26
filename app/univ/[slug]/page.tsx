@@ -13,6 +13,7 @@ import {
 } from "@/lib/dataStore";
 import { getHubsForUniversity } from "@/lib/rankingHubs";
 import { resolveUniNativeLang } from "@/lib/pageLang";
+import { queryCommunityFeed } from "@/lib/communityStore";
 
 const BASE_URL = "https://www.crossadmit.com";
 
@@ -302,6 +303,12 @@ export default async function UniversityLoungePage({ params }: PageProps) {
     return names.en;
   };
 
+  const initialCommunity = await queryCommunityFeed({
+    school: baseUni.slug,
+    board: "all",
+    limit: 30,
+  });
+
   return (
     <>
       <StructuredData data={jsonLd} />
@@ -311,6 +318,7 @@ export default async function UniversityLoungePage({ params }: PageProps) {
         initialComparisons={comparisons}
         initialAdmissions={admissions}
         initialRawCount={initialRawCount}
+        initialCommunityPosts={initialCommunity.posts}
         ssrLang={nativeLang}
       />
       <GiveToGetGuideModal

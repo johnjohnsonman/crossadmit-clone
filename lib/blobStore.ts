@@ -6,6 +6,7 @@ const PREFIX_CA = `${PREFIX_ROOT}/crossadmit/`;
 const PREFIX_ADM = `${PREFIX_ROOT}/admissions/`;
 const PREFIX_VS_COMMENTS = `${PREFIX_ROOT}/vs-comments/`;
 const PREFIX_POLLS = `${PREFIX_ROOT}/polls/`;
+const PREFIX_COMMUNITY = `${PREFIX_ROOT}/community/`;
 
 const DEFAULT_CACHE_TTL_MS = 60_000;
 const cacheMap = new Map<string, { ts: number; items: unknown[] }>();
@@ -159,4 +160,31 @@ export async function deleteUserPollFromBlob(id: string) {
 
 export async function fetchUserPollsFromBlob<T>(forceFresh = false): Promise<T[]> {
   return listJsonBlobs<T>(PREFIX_POLLS, forceFresh, 60_000, 100);
+}
+
+export async function saveCommunityPostToBlob<T extends { id: string }>(post: T) {
+  return putJsonBlob(`${PREFIX_COMMUNITY}${safeKey(post.id)}.json`, post);
+}
+
+export async function deleteCommunityPostFromBlob(id: string) {
+  return delJsonBlob(`${PREFIX_COMMUNITY}${safeKey(id)}.json`);
+}
+
+export async function fetchCommunityPostsFromBlob<T>(forceFresh = false): Promise<T[]> {
+  return listJsonBlobs<T>(PREFIX_COMMUNITY, forceFresh, 30_000, 250);
+}
+
+export async function fetchSingleCommunityPostFromBlob<T>(id: string): Promise<T | null> {
+  if (!isBlobConfigured()) return null;
+  const pathname = `${PREFIX_COMMUNITY}${safeKey(id)}.json`;
+  try {
+    const res = await list({ prefix: pathname, limit: 3 });
+    const exact = res.blobs.find((b) => b.pathname === pathname);
+    if (!exact) return null;
+    const r = await fetch(exact.url, { cache: "no-store" });
+    if (!r.ok) return null;
+    return (await r.json()) as T;
+  } catch {
+    return null;
+  }
 }

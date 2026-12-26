@@ -9,6 +9,7 @@ import { GUIDE_ARTICLES } from "@/lib/guidesData";
 import { SEED_DECISION_POLLS } from "@/lib/decisionPolls";
 import { RANKING_HUBS } from "@/lib/rankingHubs";
 import { getMapFeaturedCities, getMapSummaryBundle } from "@/lib/mapStore";
+import { getAllCommunityPosts } from "@/lib/communityStore";
 
 /**
  * Google-Safe High-Signal Sitemap (2026 Compliance)
@@ -20,7 +21,7 @@ import { getMapFeaturedCities, getMapSummaryBundle } from "@/lib/mapStore";
  * - 20 high-authority curated /rankings/[group] hubs
  * - ONLY genuinely rich long-form /admissions/[id] profiles (review >= 260 chars, max 300) instead of 15,000 thin rows
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.crossadmit.com";
   const now = new Date();
 
@@ -136,12 +137,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: c.totalDbCount >= 2000 ? 0.9 : 0.84,
   }));
 
+  // High-quality community discussions only (Google 2026 compliance: skip thin 1-liners)
+  const communityPosts = await getAllCommunityPosts(false);
+  const communityRoutes: MetadataRoute.Sitemap = communityPosts
+    .filter((p) => {
+      const votes = p.poll ? p.poll.options.reduce((s, o) => s + o.votes, 0) : 0;
+      return p.content.trim().length >= 90 || p.comments.length >= 2 || votes >= 10;
+    })
+    .slice(0, 250)
+    .map((p) => ({
+      url: `${baseUrl}/lounge/${encodeURIComponent(p.id)}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: p.source === "user" ? 0.84 : 0.76,
+    }));
+
   return [
     ...staticRoutes,
     ...cityMapRoutes,
     ...rankingHubRoutes,
     ...pollRoutes,
     ...guideRoutes,
+    ...communityRoutes,
     ...uniRoutes,
     ...vsRoutes,
     ...richAdmissionRoutes,
