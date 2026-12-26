@@ -239,17 +239,13 @@ export default async function UniversityLoungePage({ params }: PageProps) {
     allAdms
   );
 
-  // Strip any private passwordHash before SSR hydration
+  // Strip unused notices & private passwordHash before SSR hydration (lighter payload, zero stale notices!)
   const safeUni = {
     ...baseUni,
-    freePosts: baseUni.freePosts.map(({ passwordHash: _p, ...rest }) => {
-      void _p;
-      return rest;
-    }),
-    careerPosts: baseUni.careerPosts.map(({ passwordHash: _p, ...rest }) => {
-      void _p;
-      return rest;
-    }),
+    notices: [],
+    freePosts: [],
+    careerPosts: [],
+    lifeQA: [],
   };
 
   const jsonLd = {
@@ -305,6 +301,7 @@ export default async function UniversityLoungePage({ params }: PageProps) {
 
   const initialCommunity = await queryCommunityFeed({
     school: baseUni.slug,
+    locale: nativeLang === "ko" ? "ko" : nativeLang === "ja" ? "ja" : nativeLang === "zh" ? "zh" : "en",
     board: "all",
     limit: 30,
   });

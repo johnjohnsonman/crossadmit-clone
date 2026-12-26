@@ -182,11 +182,12 @@ function UniversityLoungeDetailInner({
   };
 
   const loadSchoolCommunity = useCallback(
-    async (targetSlug: string, bFilter: string) => {
+    async (targetSlug: string, bFilter: string, targetLang: Lang) => {
       setPostsLoading(true);
       try {
         const sp = new URLSearchParams();
         sp.set("school", targetSlug);
+        sp.set("locale", targetLang === "ko" ? "ko" : targetLang === "ja" ? "ja" : targetLang === "zh" ? "zh" : "en");
         sp.set("board", bFilter);
         sp.set("limit", "40");
         const res = await fetch(`/api/community?${sp.toString()}`);
@@ -230,8 +231,8 @@ function UniversityLoungeDetailInner({
   }, [slug, initialUniversity]);
 
   useEffect(() => {
-    loadSchoolCommunity(slug, boardFilter);
-  }, [slug, boardFilter, loadSchoolCommunity]);
+    loadSchoolCommunity(slug, boardFilter, lang);
+  }, [slug, boardFilter, lang, loadSchoolCommunity]);
 
   const galleryPhotos: UniversityPhoto[] = (() => {
     if (!university) return [];
@@ -311,7 +312,7 @@ function UniversityLoungeDetailInner({
       if (json.post?.id) {
         router.push(`/lounge/${encodeURIComponent(json.post.id)}`);
       } else {
-        await loadSchoolCommunity(university.slug, boardFilter);
+        await loadSchoolCommunity(university.slug, boardFilter, lang);
       }
     } finally {
       setSubmitting(false);

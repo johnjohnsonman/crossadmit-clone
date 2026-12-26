@@ -431,7 +431,15 @@ export async function queryCommunityFeed(params: CommunityFeedQuery) {
   const offset = Math.max(0, Number(params.offset) || 0);
   const limit = Math.min(60, Math.max(1, Number(params.limit) || 24));
 
-  // Filter by locale first (unless filtering by a specific school or pair, or locale=all)
+  // Filter by school/pair + locale (for school boards, prefer viewer's locale first, fallback to all if 0)
+  const matchesLocale = (p: CommunityPost) => {
+    if (locale === "all") return true;
+    if (locale === "ko") return p.locale === "ko";
+    if (locale === "ja") return p.locale === "ja";
+    if (locale === "zh") return p.locale === "zh";
+    return p.locale === "en";
+  };
+
   let base = all.filter((p) => {
     if (school) {
       return (
@@ -447,19 +455,18 @@ export async function queryCommunityFeed(params: CommunityFeedQuery) {
         (u1 === pairSlugs[0] && u2 === pairSlugs[1]) ||
         (u1 === pairSlugs[1] && u2 === pairSlugs[0]);
       const matchesOne = u1 === pairSlugs[0] || u1 === pairSlugs[1] || u2 === pairSlugs[0] || u2 === pairSlugs[1];
-      if (locale !== "all" && p.locale !== locale) return false;
+      if (!matchesLocale(p)) return false;
       return matchesBoth || (matchesOne && (p.board === "vs" || hay.includes("vs")));
     }
-    if (locale !== "all") {
-      if (locale === "en") return p.locale === "en";
-      if (locale === "ko") return p.locale === "ko";
-      if (locale === "ja") return p.locale === "ja";
-      if (locale === "zh") return p.locale === "zh";
-      // Other non-KO/JA/ZH languages default to English global community
-      return p.locale === "en";
-    }
-    return true;
+    return matchesLocale(p);
   });
+
+  if (school && locale !== "all") {
+    const localizedSchoolPosts = base.filter(matchesLocale);
+    if (localizedSchoolPosts.length > 0) {
+      base = localizedSchoolPosts;
+    }
+  }
 
   // Compute board counts before applying board filter
   const boardCounts: Record<string, number> = {
