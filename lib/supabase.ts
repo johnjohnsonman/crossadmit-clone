@@ -62,10 +62,18 @@ export function getSupabasePublic(): SupabaseClient | null {
 // In-memory cache for live user submissions written to Supabase (10-min TTL + timeout & circuit breaker)
 const CACHE_TTL_MS = 10 * 60_000;
 const POSTS_CACHE_TTL_MS = 5 * 60_000;
-const SUPABASE_FAST_TIMEOUT_MS = 1200;
-const SUPABASE_WRITE_TIMEOUT_MS = 2500;
+const SUPABASE_FAST_TIMEOUT_MS = 650;
+const SUPABASE_WRITE_TIMEOUT_MS = 2200;
 const CIRCUIT_BACKOFF_MS = 5 * 60_000;
 let supabaseCircuitUntil = 0;
+
+export function isSupabaseCircuitOpen(): boolean {
+  return Date.now() < supabaseCircuitUntil;
+}
+
+export function markSupabaseCircuitOpen(backoffMs = CIRCUIT_BACKOFF_MS): void {
+  supabaseCircuitUntil = Date.now() + backoffMs;
+}
 let liveCaCache: { ts: number; rows: CrossAdmitSubmission[] } | null = null;
 let liveAdmCache: { ts: number; rows: AdmissionRecord[] } | null = null;
 const livePostsCache = new Map<

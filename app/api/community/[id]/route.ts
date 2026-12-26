@@ -32,11 +32,14 @@ export async function GET(
       limit: 6,
     });
 
-    return NextResponse.json({
-      success: true,
-      post: sanitizeCommunityPost(post),
-      related: related.posts.filter((p) => p.id !== post.id).slice(0, 5),
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        post: sanitizeCommunityPost(post),
+        related: related.posts.filter((p) => p.id !== post.id).slice(0, 5),
+      },
+      { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=120" } }
+    );
   } catch (err) {
     console.error("[GET /api/community/[id]]", err);
     return NextResponse.json({ success: false, error: "Failed to load post" }, { status: 500 });

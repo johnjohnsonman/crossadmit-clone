@@ -1,6 +1,19 @@
+import fs from "fs";
+import path from "path";
 import zlib from "zlib";
 import { NextResponse } from "next/server";
-import { getUniversities, getTrackGroupConfigs } from "@/lib/dataStore";
+import { getUniversities, getUniversitiesLite, getTrackGroupConfigs } from "@/lib/dataStore";
+
+let cachedPickerGz: Buffer | null = null;
+let cachedPickerRaw: Buffer | null = null;
+
+function getPrebuiltPickerGz(): Buffer | null {
+  if (cachedPickerGz) return cachedPickerGz;
+  const p = path.join(process.cwd(), "data", "universities-picker.json.gz");
+  if (!fs.existsSync(p)) return null;
+  cachedPickerGz = fs.readFileSync(p);
+  return cachedPickerGz;
+}
 
 export async function GET(request: Request) {
   try {
@@ -13,6 +26,92 @@ export async function GET(request: Request) {
     const compact = searchParams.get("compact") === "true";
     const mode = searchParams.get("mode") || "";
     const includeTracks = searchParams.get("includeTracks") === "true";
+
+    // Ultra-fast static pre-gzipped response for unfiltered picker / register requests (<5ms, zero 45MB JSON parse!)
+    const isUnfilteredPicker =
+      (mode === "picker" || mode === "register") &&
+      (!region || region === "ALL") &&
+      !q &&
+      !studyInKorea &&
+      !englishTrack &&
+      !hasMedical &&
+      !includeTracks;
+
+    if (isUnfilteredPicker) {
+      const gz = getPrebuiltPickerGz();
+      if (gz) {
+        const acceptEncoding = request.headers.get("accept-encoding") || "";
+        if (/\bgzip\b/i.test(acceptEncoding)) {
+          return new NextResponse(new Uint8Array(gz), {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "Content-Encoding": "gzip",
+              Vary: "Accept-Encoding",
+              "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+            },
+          });
+        }
+        if (!cachedPickerRaw) cachedPickerRaw = zlib.gunzipSync(gz);
+        return new NextResponse(new Uint8Array(cachedPickerRaw), {
+          status: 200,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        });
+      }
+    }
+
+    // Fast path for filtered picker/register using universities-lite.json (3.4MB vs 45.7MB!)
+    if ((mode === "picker" || mode === "register") && !studyInKorea && !englishTrack && !hasMedical) {
+      let liteList = includeTracks
+        ? [...getTrackGroupConfigs().map((t) => t.profile), ...getUniversitiesLite()]
+        : getUniversitiesLite();
+      if (region && region !== "ALL") {
+        liteList =
+          region === "EU"
+            ? liteList.filter((u) => u.region === "EU" || u.region === "UK")
+            : liteList.filter((u) => u.region === region);
+      }
+      if (q) {
+        liteList = liteList.filter(
+          (u) =>
+            u.name.ko.toLowerCase().includes(q) ||
+            u.name.en.toLowerCase().includes(q) ||
+            u.name.zh.toLowerCase().includes(q) ||
+            u.name.ja.toLowerCase().includes(q) ||
+            u.shortName.toLowerCase().includes(q) ||
+            u.city.toLowerCase().includes(q) ||
+            u.country.toLowerCase().includes(q)
+        );
+      }
+      const bodyJson = JSON.stringify({
+        success: true,
+        total: liteList.length,
+        universities: liteList,
+      });
+      const acceptEncoding = request.headers.get("accept-encoding") || "";
+      if (bodyJson.length > 65536 && /\bgzip\b/i.test(acceptEncoding)) {
+        const gz = zlib.gzipSync(bodyJson, { level: 6 });
+        return new NextResponse(new Uint8Array(gz), {
+          status: 200,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Content-Encoding": "gzip",
+            Vary: "Accept-Encoding",
+            "Cache-Control": "public, max-age=120, s-maxage=600, stale-while-revalidate=600",
+          },
+        });
+      }
+      return new NextResponse(bodyJson, {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=120, s-maxage=600, stale-while-revalidate=600",
+        },
+      });
+    }
 
     let list = includeTracks
       ? [...getTrackGroupConfigs().map((t) => t.profile), ...getUniversities()]

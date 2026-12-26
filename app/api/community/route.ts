@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getUniversityBySlugOrName } from "@/lib/dataStore";
+import { getLeanUniversityBySlugOrName } from "@/lib/fastUnivStore";
 import {
   hashCommunityPin,
   persistCommunityPost,
@@ -44,7 +44,7 @@ export async function GET(request: Request) {
 
     return NextResponse.json(
       { success: true, ...data },
-      { headers: { "Cache-Control": "public, s-maxage=15, stale-while-revalidate=60" } }
+      { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=120" } }
     );
   } catch (err) {
     console.error("[GET /api/community]", err);
@@ -78,8 +78,8 @@ export async function POST(request: Request) {
     const specSummary = String(body.specSummary || "").trim().slice(0, 140) || undefined;
     const passwordHash = hashCommunityPin(body.password);
 
-    const uni1 = body.universitySlug ? getUniversityBySlugOrName(String(body.universitySlug)) : undefined;
-    const uni2 = body.compareSlug ? getUniversityBySlugOrName(String(body.compareSlug)) : undefined;
+    const uni1 = body.universitySlug ? getLeanUniversityBySlugOrName(String(body.universitySlug)) : undefined;
+    const uni2 = body.compareSlug ? getLeanUniversityBySlugOrName(String(body.compareSlug)) : undefined;
 
     // Optional poll (2-4 clean options)
     let poll: { options: CommunityPollOption[] } | undefined;

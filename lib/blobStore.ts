@@ -9,7 +9,23 @@ const PREFIX_POLLS = `${PREFIX_ROOT}/polls/`;
 const PREFIX_COMMUNITY = `${PREFIX_ROOT}/community/`;
 
 const DEFAULT_CACHE_TTL_MS = 60_000;
+const BLOB_READ_TIMEOUT_MS = 1500;
 const cacheMap = new Map<string, { ts: number; items: unknown[] }>();
+const singlePostCache = new Map<string, { ts: number; item: unknown | null }>();
+
+async function withBlobTimeout<T>(promise: Promise<T>, fallback: T, ms = BLOB_READ_TIMEOUT_MS): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<T>((resolve) => {
+        timer = setTimeout(() => resolve(fallback), ms);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 
 export function isBlobConfigured(): boolean {
   const token = (process.env.BLOB_READ_WRITE_TOKEN || "").trim();
@@ -25,6 +41,7 @@ function invalidatePrefix(pathname: string) {
       cacheMap.delete(key);
     }
   }
+  singlePostCache.delete(pathname);
 }
 
 function safeKey(raw: string): string {
@@ -76,7 +93,8 @@ async function listJsonBlobs<T>(
     return cached.items as T[];
   }
   try {
-    const res = await list({ prefix, limit });
+    const res = await withBlobTimeout(list({ prefix, limit }), null, BLOB_READ_TIMEOUT_MS);
+    if (!res) return (cached?.items as T[]) || [];
     const jsonBlobs = res.blobs
       .filter((b) => b.pathname.endsWith(".json"))
       .sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime());
@@ -88,7 +106,10 @@ async function listJsonBlobs<T>(
       const fetched = await Promise.all(
         slice.map(async (b) => {
           try {
-            const r = await fetch(b.url, { cache: "no-store" });
+            const r = await fetch(b.url, {
+              cache: "no-store",
+              signal: AbortSignal.timeout(BLOB_READ_TIMEOUT_MS),
+            });
             if (!r.ok) return null;
             return (await r.json()) as T;
           } catch {
@@ -171,19 +192,42 @@ export async function deleteCommunityPostFromBlob(id: string) {
 }
 
 export async function fetchCommunityPostsFromBlob<T>(forceFresh = false): Promise<T[]> {
-  return listJsonBlobs<T>(PREFIX_COMMUNITY, forceFresh, 30_000, 250);
+  return listJsonBlobs<T>(PREFIX_COMMUNITY, forceFresh, 60_000, 250);
 }
 
 export async function fetchSingleCommunityPostFromBlob<T>(id: string): Promise<T | null> {
   if (!isBlobConfigured()) return null;
   const pathname = `${PREFIX_COMMUNITY}${safeKey(id)}.json`;
+
+  // 1. Check warm full-list cache first (0ms, zero network round-trip!)
+  const listCached = cacheMap.get(PREFIX_COMMUNITY);
+  if (listCached && Date.now() - listCached.ts < 60_000) {
+    const found = (listCached.items as Array<{ id?: string }>).find((p) => p?.id === id);
+    return (found as T | undefined) ?? null;
+  }
+
+  // 2. Check single-post memory cache (30s TTL, invalidated immediately on writes)
+  const singleCached = singlePostCache.get(pathname);
+  if (singleCached && Date.now() - singleCached.ts < 30_000) {
+    return singleCached.item as T | null;
+  }
+
   try {
-    const res = await list({ prefix: pathname, limit: 3 });
+    const res = await withBlobTimeout(list({ prefix: pathname, limit: 2 }), null, 1200);
+    if (!res) return null;
     const exact = res.blobs.find((b) => b.pathname === pathname);
-    if (!exact) return null;
-    const r = await fetch(exact.url, { cache: "no-store" });
+    if (!exact) {
+      singlePostCache.set(pathname, { ts: Date.now(), item: null });
+      return null;
+    }
+    const r = await fetch(exact.url, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(1200),
+    });
     if (!r.ok) return null;
-    return (await r.json()) as T;
+    const data = (await r.json()) as T;
+    singlePostCache.set(pathname, { ts: Date.now(), item: data });
+    return data;
   } catch {
     return null;
   }

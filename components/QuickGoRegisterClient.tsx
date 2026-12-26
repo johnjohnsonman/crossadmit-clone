@@ -24,6 +24,7 @@ import { trackGaEvent } from "@/lib/analytics";
 import AmazonContextualShelf from "@/components/AmazonContextualShelf";
 import { pickText } from "@/lib/i18n";
 import { getUi12 } from "@/lib/locales12";
+import { POPULAR_DECISION_REASON_TAGS, pickReasonTagLabel } from "@/lib/reasonTags";
 import type { WorldRegion } from "@/lib/types";
 
 interface QuickUni {
@@ -210,8 +211,9 @@ export default function QuickGoRegisterClient() {
   const [rowSearchText, setRowSearchText] = useState<Record<string, string>>({});
   const [enrolledEntryId, setEnrolledEntryId] = useState<string>("");
 
-  // Required year + simple optional reason
+  // Required year + simple optional reason (10 clickable popular tags + optional direct text)
   const [admissionYear, setAdmissionYear] = useState<number | null>(null);
+  const [selectedReasonKeys, setSelectedReasonKeys] = useState<string[]>([]);
   const [reasonText, setReasonText] = useState("");
 
   // Optional collapsible detailed specs (multi-select rounds + custom input!)
@@ -344,6 +346,16 @@ export default function QuickGoRegisterClient() {
     );
   };
 
+  const toggleReasonTag = (key: string) => {
+    setSelectedReasonKeys((prev) =>
+      prev.includes(key)
+        ? prev.filter((k) => k !== key)
+        : prev.length < 5
+        ? [...prev, key]
+        : prev
+    );
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
@@ -437,6 +449,10 @@ export default function QuickGoRegisterClient() {
           : undefined;
 
       const joinedRounds = [...selectedRounds, customRound.trim()].filter(Boolean).join(" / ");
+      const selectedTagLabels = POPULAR_DECISION_REASON_TAGS.filter((t) =>
+        selectedReasonKeys.includes(t.key)
+      ).map((t) => pickReasonTagLabel(t, uiLang));
+      const finalQuote = reasonText.trim() || selectedTagLabels.join(" · ");
 
       const res = await fetch("/api/crossadmit", {
         method: "POST",
@@ -455,8 +471,8 @@ export default function QuickGoRegisterClient() {
           primaryStatus,
           admittedMajors,
           registeredMajor: cleanRegMajor,
-          reasonTags: [],
-          quote: reasonText.trim(),
+          reasonTags: selectedTagLabels,
+          quote: finalQuote,
           verified: false,
           year: admissionYear,
           ...(nicknameText.trim() ? { username: nicknameText.trim() } : {}),
@@ -595,6 +611,7 @@ export default function QuickGoRegisterClient() {
     setEnrolledEntryId("");
     setRowSearchText({});
     setAdmissionYear(null);
+    setSelectedReasonKeys([]);
     setReasonText("");
     setSelectedRounds([]);
     setCustomRound("");
@@ -761,7 +778,7 @@ export default function QuickGoRegisterClient() {
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-lg sm:text-xl font-black text-[#111111]">
-                {isKo ? "1. 합격한 학교 · 학과" : "1. Admitted schools & majors"}
+                {isKo ? "1. 지원 · 합격한 학교 · 학과" : "1. Schools & majors (admitted / WL / applied / rejected)"}
               </h2>
               <span className="bg-[#A3E635] border-2 border-[#111111] px-2.5 py-0.5 text-xs font-black tabular shrink-0">
                 {validEntries.length} / 10
@@ -997,22 +1014,56 @@ export default function QuickGoRegisterClient() {
             />
           </div>
 
-          {/* 3. Simple One-line Reason (Optional) */}
-          <div className="space-y-2.5 border-t-2 border-stone-200 pt-6">
-            <h2 className="text-lg sm:text-xl font-black text-[#111111]">
-              {isKo ? "3. 최종 선택 이유" : "3. Why you chose it"}{" "}
-              <span className="text-sm font-bold text-stone-400">
-                {isKo ? "(선택)" : "(optional)"}
-              </span>
-            </h2>
+          {/* 3. Simple Decision Reason (10 Popular Clickable Tags + Optional Direct Input) */}
+          <div className="space-y-3 border-t-2 border-stone-200 pt-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-lg sm:text-xl font-black text-[#111111]">
+                {isKo ? "3. 최종 선택 이유" : "3. Why you chose it"}{" "}
+                <span className="text-sm font-bold text-stone-400">
+                  {isKo ? "(선택 · 클릭만 해도 OK)" : "(optional · tap tags or type)"}
+                </span>
+              </h2>
+              {selectedReasonKeys.length > 0 && (
+                <span className="rounded-md bg-[#FDE047] border border-[#111111] px-2 py-0.5 text-xs font-black tabular text-[#111111]">
+                  {selectedReasonKeys.length} / 5
+                </span>
+              )}
+            </div>
+
+            {/* 10 Popular Clickable Tags */}
+            <div className="flex flex-wrap gap-2">
+              {POPULAR_DECISION_REASON_TAGS.map((tag) => {
+                const active = selectedReasonKeys.includes(tag.key);
+                const label = pickReasonTagLabel(tag, uiLang);
+                return (
+                  <button
+                    key={tag.key}
+                    type="button"
+                    onClick={() => toggleReasonTag(tag.key)}
+                    className={`rounded-xl border-2 px-3 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 cursor-pointer transition ${
+                      active
+                        ? "bg-[#FDE047] text-[#111111] border-[#111111] shadow-[2px_2px_0px_#111111]"
+                        : "bg-white text-stone-700 border-stone-300 hover:border-[#111111] ca-chip-hover"
+                    }`}
+                  >
+                    <span>{tag.emoji}</span>
+                    <span>{label}</span>
+                    {active && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                  </button>
+                );
+              })}
+            </div>
+
             <input
               type="text"
               value={reasonText}
               onChange={(e) => setReasonText(e.target.value.slice(0, 140))}
               placeholder={
-                isKo ? "예: 장학금, 통학 거리, 취업, 전공 커리큘럼" : "e.g. aid, location, program"
+                isKo
+                  ? "직접 입력도 가능 (선택 · 비워둬도 바로 등록됩니다)"
+                  : "Or write your own one-liner (optional — leave blank to submit right away)"
               }
-              className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-4 py-3.5 text-base font-bold placeholder:text-stone-400 focus:outline-none"
+              className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-4 py-3 text-sm sm:text-base font-bold placeholder:text-stone-400 focus:outline-none rounded-xl"
             />
           </div>
 

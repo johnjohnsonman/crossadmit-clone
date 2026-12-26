@@ -22,10 +22,19 @@ const nextConfig = {
       "./data/curated-matchups.json",
       "./data/universities.json",
       "./data/universities-lite.json",
+      "./data/universities-picker.json.gz",
+      "./data/univ-profiles-lean.json.gz",
+      "./data/community-seeds.json.gz",
       "./data/livewire-prebuilt.json.gz",
       "./data/livewire-meta.json",
       "./data/map-summary.json.gz",
       "./data/map-details.json.gz",
+    ],
+    "/lounge": [
+      "./data/community-seeds.json.gz",
+    ],
+    "/lounge/**/*": [
+      "./data/community-seeds.json.gz",
     ],
     "/admissions/**/*": [
       "./data/all-admissions.json",
@@ -45,10 +54,11 @@ const nextConfig = {
       "./data/universities.json",
     ],
     "/univ/**/*": [
-      "./data/all-admissions.json",
-      "./data/crossadmit.json",
-      "./data/curated-matchups.json",
-      "./data/universities.json",
+      "./data/univ-profiles-lean.json.gz",
+      "./data/universities-lite.json",
+      "./data/community-seeds.json.gz",
+      "./data/map-summary.json.gz",
+      "./data/map-details.json.gz",
     ],
     "/card/**/*": [
       "./data/crossadmit.json",

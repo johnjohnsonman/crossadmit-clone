@@ -1,6 +1,10 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { getSupabaseAdmin } from "@/lib/supabase";
+import {
+  getSupabaseAdmin,
+  isSupabaseCircuitOpen,
+  markSupabaseCircuitOpen,
+} from "@/lib/supabase";
 import {
   saveUserPollToBlob,
   deleteUserPollFromBlob,
@@ -96,6 +100,7 @@ async function loadAllPollsFromStore(forceFresh = false): Promise<DecisionPoll[]
 
   const shouldQueryDb =
     Boolean(sb) &&
+    !isSupabaseCircuitOpen() &&
     (forceFresh || (Date.now() - pollsCacheTs > POLLS_CACHE_TTL_MS && Date.now() >= pollsCircuitUntil));
 
   if (sb && shouldQueryDb) {
@@ -108,7 +113,7 @@ async function loadAllPollsFromStore(forceFresh = false): Promise<DecisionPoll[]
             .eq("university_slug", POLLS_SLUG)
             .order("created_at", { ascending: false })
             .limit(80),
-          1500,
+          650,
           null
         ),
         withTimeout(
@@ -117,13 +122,14 @@ async function loadAllPollsFromStore(forceFresh = false): Promise<DecisionPoll[]
             .select("id, payload")
             .eq("university_slug", POLL_VOTES_SLUG)
             .limit(120),
-          1500,
+          650,
           null
         ),
       ]);
 
       if ((!pollsRes || pollsRes.error) && (!votesRes || votesRes.error)) {
         pollsCircuitUntil = Date.now() + POLLS_CIRCUIT_MS;
+        markSupabaseCircuitOpen();
       } else {
         pollsCacheTs = Date.now();
       }
@@ -190,7 +196,7 @@ async function loadCommentsForPoll(pollId: string): Promise<PollComment[]> {
   const sb = getSupabaseAdmin();
   let live: PollComment[] = memPollComments.get(pollId) || [];
 
-  if (sb) {
+  if (sb && !isSupabaseCircuitOpen()) {
     try {
       const res = await withTimeout(
         sb
@@ -199,17 +205,19 @@ async function loadCommentsForPoll(pollId: string): Promise<PollComment[]> {
           .eq("university_slug", slug)
           .order("created_at", { ascending: false })
           .limit(120),
-        2000,
+        650,
         null
       );
-      if (res?.data && Array.isArray(res.data)) {
+      if (!res || res.error) {
+        markSupabaseCircuitOpen();
+      } else if (res.data && Array.isArray(res.data)) {
         live = res.data
           .map((row) => row.payload as PollComment | null)
           .filter((c): c is PollComment => Boolean(c && c.id && c.text && !c.hidden));
         memPollComments.set(pollId, live);
       }
     } catch {
-      // use memory
+      markSupabaseCircuitOpen();
     }
   }
 
@@ -267,7 +275,7 @@ export async function GET(request: Request) {
         polls: allPolls.map(stripPollSecrets),
         categoryCounts,
       },
-      { headers: { "Cache-Control": "public, max-age=10, s-maxage=15" } }
+      { headers: { "Cache-Control": "public, max-age=15, s-maxage=30, stale-while-revalidate=120" } }
     );
   } catch (err) {
     console.error("[API /polls GET] Error:", err);

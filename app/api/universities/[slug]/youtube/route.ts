@@ -1,7 +1,22 @@
 import { NextResponse } from "next/server";
-import { getUniversityBySlugOrName } from "@/lib/dataStore";
-import { getSupabaseAdmin } from "@/lib/supabase";
+import { getLeanUniversityBySlugOrName } from "@/lib/fastUnivStore";
+import {
+  getSupabaseAdmin,
+  isSupabaseCircuitOpen,
+  markSupabaseCircuitOpen,
+} from "@/lib/supabase";
 import type { UniversityVideo } from "@/lib/types";
+
+const YT_CDN_HEADERS = {
+  "Cache-Control": "public, max-age=600, s-maxage=3600, stale-while-revalidate=86400",
+};
+
+function withFastYtTimeout<T>(p: PromiseLike<T>, fallback: T, ms = 650): Promise<T> {
+  return Promise.race([
+    Promise.resolve(p),
+    new Promise<T>((resolve) => setTimeout(() => resolve(fallback), ms)),
+  ]);
+}
 
 const YT_MEM_CACHE = new Map<string, { ts: number; videos: UniversityVideo[] }>();
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
@@ -77,7 +92,7 @@ export async function GET(
 ) {
   try {
     const { slug } = await context.params;
-    const uni = getUniversityBySlugOrName(slug);
+    const uni = getLeanUniversityBySlugOrName(slug);
     if (!uni) {
       return NextResponse.json({ success: false, error: "University not found" }, { status: 404 });
     }
@@ -85,39 +100,54 @@ export async function GET(
     // 1. Check in-memory cache first
     const cached = YT_MEM_CACHE.get(uni.slug);
     if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
-      return NextResponse.json({
-        success: true,
-        source: "cache",
-        videos: cached.videos,
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          source: "cache",
+          videos: cached.videos,
+        },
+        { headers: YT_CDN_HEADERS }
+      );
     }
 
-    // 2. Check Supabase cached videos on ca_universities + guest-shared youtube posts
-    const sb = getSupabaseAdmin();
+    // 2. Check local real videos first; only query Supabase if circuit isn't open (with strict 650ms cap!)
+    const sb = isSupabaseCircuitOpen() ? null : getSupabaseAdmin();
     const guestShared: UniversityVideo[] = [];
     let sbCachedVideos: UniversityVideo[] = [];
 
     if (sb) {
       try {
-        const [{ data: uRow }, { data: postRows }] = await Promise.all([
-          sb
-            .from("ca_universities")
-            .select("profile")
-            .eq("slug", uni.slug)
-            .maybeSingle(),
-          sb
-            .from("university_posts")
-            .select("payload")
-            .eq("university_slug", uni.slug)
-            .eq("board", "gallery")
-            .order("created_at", { ascending: false })
-            .limit(40),
+        const [uRes, postRes] = await Promise.all([
+          withFastYtTimeout(
+            sb
+              .from("ca_universities")
+              .select("profile")
+              .eq("slug", uni.slug)
+              .maybeSingle(),
+            null,
+            650
+          ),
+          withFastYtTimeout(
+            sb
+              .from("university_posts")
+              .select("payload")
+              .eq("university_slug", uni.slug)
+              .eq("board", "gallery")
+              .order("created_at", { ascending: false })
+              .limit(40),
+            null,
+            650
+          ),
         ]);
 
-        const profYt = (uRow?.profile as { youtube?: UniversityVideo[] } | null)?.youtube || [];
+        if (!uRes && !postRes) {
+          markSupabaseCircuitOpen();
+        }
+
+        const profYt = (uRes?.data?.profile as { youtube?: UniversityVideo[] } | null)?.youtube || [];
         sbCachedVideos = profYt.filter((v) => Boolean(v.youtubeId));
 
-        for (const r of postRows || []) {
+        for (const r of postRes?.data || []) {
           const p = r.payload as Record<string, unknown> | null;
           if (p && p.kind === "youtube" && typeof p.youtubeId === "string") {
             guestShared.push({
@@ -145,11 +175,14 @@ export async function GET(
     if (existingReal.length >= 3) {
       const merged = dedupeVideos([...guestShared, ...existingReal]);
       YT_MEM_CACHE.set(uni.slug, { ts: Date.now(), videos: merged });
-      return NextResponse.json({
-        success: true,
-        source: sbCachedVideos.length >= 3 ? "supabase-cache" : "local",
-        videos: merged,
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          source: sbCachedVideos.length >= 3 ? "supabase-cache" : "local",
+          videos: merged,
+        },
+        { headers: YT_CDN_HEADERS }
+      );
     }
 
     // 3. Fetch real playable videos via official Google YouTube Data API v3 (uses Vercel YOUTUBE_API_KEY)
@@ -184,11 +217,14 @@ export async function GET(
     ]);
 
     YT_MEM_CACHE.set(uni.slug, { ts: Date.now(), videos: finalVideos });
-    return NextResponse.json({
-      success: true,
-      source: fetched.length > 0 ? "youtube-api" : "fallback",
-      videos: finalVideos,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        source: fetched.length > 0 ? "youtube-api" : "fallback",
+        videos: finalVideos,
+      },
+      { headers: YT_CDN_HEADERS }
+    );
   } catch (err) {
     console.error("[GET /api/universities/[slug]/youtube] Error:", err);
     return NextResponse.json({ success: false, error: "Failed to load videos" }, { status: 500 });

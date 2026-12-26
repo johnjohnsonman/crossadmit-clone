@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -136,10 +136,20 @@ function UniversityLoungeDetailInner({
   const [schoolRawCount, setSchoolRawCount] = useState<number | null>(initialRawCount);
   const [loading, setLoading] = useState(!initialUniversity);
 
-  // Unified bidirectional community posts for this university
+  // Unified bidirectional community posts for this university (SSR-seeded, zero double-fetch on mount!)
+  const ssrLocaleKey =
+    ssrLang === "ko" ? "ko" : ssrLang === "ja" ? "ja" : ssrLang === "zh" ? "zh" : "en";
   const [posts, setPosts] = useState<CommunityPost[]>(initialCommunityPosts);
   const [boardFilter, setBoardFilter] = useState<string>("all");
-  const [postsLoading, setPostsLoading] = useState(initialCommunityPosts.length === 0);
+  const [postsLoading, setPostsLoading] = useState(false);
+  const schoolFeedCacheRef = useRef(
+    new Map<string, { ts: number; posts: CommunityPost[] }>(
+      initialUniversity
+        ? [[`${initialUniversity.slug}|all|${ssrLocaleKey}`, { ts: Date.now(), posts: initialCommunityPosts }]]
+        : []
+    )
+  );
+  const ytLoadedForSlugRef = useRef<string | null>(null);
 
   // Zero-login anonymous composer (publishes straight to /api/community with universitySlug -> visible here AND on /lounge!)
   const [showWriteForm, setShowWriteForm] = useState(false);
@@ -182,18 +192,29 @@ function UniversityLoungeDetailInner({
   };
 
   const loadSchoolCommunity = useCallback(
-    async (targetSlug: string, bFilter: string, targetLang: Lang) => {
+    async (targetSlug: string, bFilter: string, targetLang: Lang, bypassCache = false) => {
+      const loc = targetLang === "ko" ? "ko" : targetLang === "ja" ? "ja" : targetLang === "zh" ? "zh" : "en";
+      const cacheKey = `${targetSlug}|${bFilter}|${loc}`;
+      if (!bypassCache) {
+        const hit = schoolFeedCacheRef.current.get(cacheKey);
+        if (hit && Date.now() - hit.ts < 60_000) {
+          setPosts(hit.posts);
+          setPostsLoading(false);
+          return;
+        }
+      }
       setPostsLoading(true);
       try {
         const sp = new URLSearchParams();
         sp.set("school", targetSlug);
-        sp.set("locale", targetLang === "ko" ? "ko" : targetLang === "ja" ? "ja" : targetLang === "zh" ? "zh" : "en");
+        sp.set("locale", loc);
         sp.set("board", bFilter);
         sp.set("limit", "40");
         const res = await fetch(`/api/community?${sp.toString()}`);
         const json = await res.json();
         if (json?.success && Array.isArray(json.posts)) {
           setPosts(json.posts);
+          schoolFeedCacheRef.current.set(cacheKey, { ts: Date.now(), posts: json.posts });
         }
       } catch {
         // ignore
@@ -215,6 +236,7 @@ function UniversityLoungeDetailInner({
             setUniversity(json.university);
             setComparisons(json.comparisons || []);
             setAdmissions(json.admissions || []);
+            if (typeof json.rawCount === "number") setSchoolRawCount(json.rawCount);
           } else {
             setUniversity(null);
           }
@@ -222,13 +244,21 @@ function UniversityLoungeDetailInner({
         .finally(() => setLoading(false));
     }
     setLiveYoutube(null);
+    ytLoadedForSlugRef.current = null;
+  }, [slug, initialUniversity]);
+
+  // Lazy-fetch live YouTube API ONLY when user opens the Media tab (saves ~1s on initial board load!)
+  useEffect(() => {
+    if (activeTab !== "media") return;
+    if (ytLoadedForSlugRef.current === slug) return;
+    ytLoadedForSlugRef.current = slug;
     fetch(`/api/universities/${encodeURIComponent(slug)}/youtube`)
       .then((r) => r.json())
       .then((json) => {
         if (json?.success && Array.isArray(json.videos)) setLiveYoutube(json.videos);
       })
       .catch(() => {});
-  }, [slug, initialUniversity]);
+  }, [activeTab, slug]);
 
   useEffect(() => {
     loadSchoolCommunity(slug, boardFilter, lang);
@@ -309,10 +339,11 @@ function UniversityLoungeDetailInner({
       setCSpecSummary("");
       setCPollOpts(["", ""]);
       setShowWriteForm(false);
+      schoolFeedCacheRef.current.clear();
       if (json.post?.id) {
         router.push(`/lounge/${encodeURIComponent(json.post.id)}`);
       } else {
-        await loadSchoolCommunity(university.slug, boardFilter, lang);
+        await loadSchoolCommunity(university.slug, boardFilter, lang, true);
       }
     } finally {
       setSubmitting(false);
@@ -861,7 +892,7 @@ function UniversityLoungeDetailInner({
 
                 {/* Clean Bulletin Board Post Rows (Every post has its own SEO /lounge/[id] page!) */}
                 <div className="nb-box bg-white overflow-hidden">
-                  {postsLoading ? (
+                  {postsLoading && posts.length === 0 ? (
                     <div className="p-8 text-center text-xs font-bold text-stone-500">
                       {isKo ? "게시글 불러오는 중..." : "Loading board..."}
                     </div>
@@ -881,7 +912,11 @@ function UniversityLoungeDetailInner({
                       </button>
                     </div>
                   ) : (
-                    <div className="divide-y divide-stone-100">
+                    <div
+                      className={`divide-y divide-stone-100 transition-opacity duration-150 ${
+                        postsLoading ? "opacity-55 pointer-events-none" : "opacity-100"
+                      }`}
+                    >
                       {posts.map((p) => (
                         <Link
                           key={p.id}

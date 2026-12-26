@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -13,7 +13,7 @@ import {
   X,
   Plus,
   Building2,
-  Map,
+  Map as MapIcon,
   ChevronRight,
 } from "lucide-react";
 import { useApp } from "./AppContext";
@@ -139,6 +139,34 @@ export default function GlobalCommunityBoardClient({
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
   const [urlHydrated, setUrlHydrated] = useState<boolean>(false);
 
+  // Instant 0ms client cache seeded with SSR initial payload (prevents double-fetch spinner flash & makes tab switching instant!)
+  const feedCacheRef = useRef(
+    new Map<
+      string,
+      {
+        ts: number;
+        posts: CommunityPost[];
+        hotPosts: CommunityPost[];
+        boardCounts: Record<string, number>;
+        total: number;
+        hasMore: boolean;
+      }
+    >([
+      [
+        "ko|all|recent||",
+        {
+          ts: Date.now(),
+          posts: initialPosts,
+          hotPosts: initialHotPosts,
+          boardCounts: initialBoardCounts,
+          total: initialTotal,
+          hasMore: initialHasMore,
+        },
+      ],
+    ])
+  );
+  const ssrConsumedRef = useRef(false);
+
   // Lazy picker list (7,054 schools) for sidebar school jump & composer school tag
   const [pickerUnis, setPickerUnis] = useState<PickerUni[]>([]);
   const [sidebarSchoolQuery, setSidebarSchoolQuery] = useState("");
@@ -260,7 +288,21 @@ export default function GlobalCommunityBoardClient({
   }, [showComposer, sidebarSchoolQuery, pickerUnis.length]);
 
   const fetchFeed = useCallback(
-    async (offset: number, append: boolean) => {
+    async (offset: number, append: boolean, bypassCache = false) => {
+      const cacheKey = `${feedLocale}|${board}|${sort}|${schoolFilter}|${debouncedQ}`;
+      if (!append && offset === 0 && !bypassCache) {
+        const hit = feedCacheRef.current.get(cacheKey);
+        if (hit && Date.now() - hit.ts < 60_000) {
+          setPosts(hit.posts);
+          if (hit.hotPosts.length > 0) setHotPosts(hit.hotPosts);
+          setBoardCounts(hit.boardCounts);
+          setTotal(hit.total);
+          setHasMore(hit.hasMore);
+          setLoading(false);
+          return;
+        }
+      }
+
       if (append) setLoadingMore(true);
       else setLoading(true);
       try {
@@ -276,11 +318,22 @@ export default function GlobalCommunityBoardClient({
         const res = await fetch(`/api/community?${sp.toString()}`);
         const json = await res.json();
         if (json?.success) {
-          setPosts((prev) => (append ? [...prev, ...(json.posts || [])] : json.posts || []));
+          const nextPosts: CommunityPost[] = json.posts || [];
+          setPosts((prev) => (append ? [...prev, ...nextPosts] : nextPosts));
           if (json.hotPosts) setHotPosts(json.hotPosts);
           if (json.boardCounts) setBoardCounts(json.boardCounts);
           setTotal(Number(json.total) || 0);
           setHasMore(Boolean(json.hasMore));
+          if (!append && offset === 0) {
+            feedCacheRef.current.set(cacheKey, {
+              ts: Date.now(),
+              posts: nextPosts,
+              hotPosts: json.hotPosts || [],
+              boardCounts: json.boardCounts || {},
+              total: Number(json.total) || 0,
+              hasMore: Boolean(json.hasMore),
+            });
+          }
         }
       } finally {
         setLoading(false);
@@ -292,8 +345,15 @@ export default function GlobalCommunityBoardClient({
 
   useEffect(() => {
     if (!urlHydrated) return;
+    // Skip redundant mount fetch when SSR already delivered the exact initial feed!
+    const currentKey = `${feedLocale}|${board}|${sort}|${schoolFilter}|${debouncedQ}`;
+    if (!ssrConsumedRef.current && currentKey === "ko|all|recent||") {
+      ssrConsumedRef.current = true;
+      return;
+    }
+    ssrConsumedRef.current = true;
     fetchFeed(0, false);
-  }, [urlHydrated, fetchFeed]);
+  }, [urlHydrated, fetchFeed, feedLocale, board, sort, schoolFilter, debouncedQ]);
 
   const filterPicker = (qStr: string) => {
     const q = qStr.trim().toLowerCase();
@@ -364,10 +424,11 @@ export default function GlobalCommunityBoardClient({
       setCSpecSummary("");
       setCPollOpts(["", ""]);
       setShowComposer(false);
+      feedCacheRef.current.clear();
       if (json.post?.id) {
         router.push(`/lounge/${encodeURIComponent(json.post.id)}`);
       } else {
-        fetchFeed(0, false);
+        fetchFeed(0, false, true);
       }
     } finally {
       setCSubmitting(false);
@@ -417,7 +478,7 @@ export default function GlobalCommunityBoardClient({
             href="/map"
             className="rounded-lg border border-stone-300 bg-white hover:bg-stone-50 px-3 py-2 text-xs font-bold text-stone-700 inline-flex items-center gap-1.5 transition"
           >
-            <Map className="w-3.5 h-3.5" />
+            <MapIcon className="w-3.5 h-3.5" />
             <span>{isKo ? "대학 지도" : "World Map"}</span>
           </Link>
           <button
@@ -830,7 +891,7 @@ export default function GlobalCommunityBoardClient({
 
           {/* BULLETIN BOARD LIST */}
           <div className="nb-box bg-white overflow-hidden">
-            {loading ? (
+            {loading && posts.length === 0 ? (
               <div className="p-10 text-center text-xs font-bold text-stone-500">
                 {isKo ? "게시글을 불러오는 중..." : "Loading discussions..."}
               </div>
@@ -848,7 +909,11 @@ export default function GlobalCommunityBoardClient({
                 </button>
               </div>
             ) : (
-              <div className="divide-y divide-stone-100">
+              <div
+                className={`divide-y divide-stone-100 transition-opacity duration-150 ${
+                  loading ? "opacity-55 pointer-events-none" : "opacity-100"
+                }`}
+              >
                 {posts.map((p) => {
                   const uniLabel =
                     lang === "ko"

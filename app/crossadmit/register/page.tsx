@@ -7,6 +7,7 @@ import { Search, CheckCircle2, ArrowRight, ArrowLeft } from "lucide-react";
 import { useApp } from "@/components/AppContext";
 import MajorAutocomplete from "@/components/MajorAutocomplete";
 import { pickText } from "@/lib/i18n";
+import { POPULAR_DECISION_REASON_TAGS, pickReasonTagLabel } from "@/lib/reasonTags";
 import type { UniversityMajor, WorldRegion } from "@/lib/types";
 
 interface RegisterUni {
@@ -136,7 +137,7 @@ function RegisterFlowInner() {
 
   const toggleReason = (chip: string) => {
     setReasonTags((prev) =>
-      prev.includes(chip) ? prev.filter((c) => c !== chip) : prev.length < 3 ? [...prev, chip] : prev
+      prev.includes(chip) ? prev.filter((c) => c !== chip) : prev.length < 5 ? [...prev, chip] : prev
     );
   };
 
@@ -169,7 +170,7 @@ function RegisterFlowInner() {
           admittedMajors,
           registeredMajor: admittedMajors[enrolledUni.name.ko],
           reasonTags,
-          quote: quote.trim() || `${enrolledUni.name.ko} 전공 커리큘럼과 진로 방향을 고려해 최종 등록했습니다.`,
+          quote: quote.trim() || reasonTags.join(" · "),
           verified,
           year: 2027,
         }),
@@ -245,8 +246,8 @@ function RegisterFlowInner() {
               </h2>
               <p className="text-xs font-semibold text-stone-500">
                 {lang === "ko"
-                  ? `전 세계 120개국 ${universities.length.toLocaleString() || "5,353"}개 수록 대학 중에서 검색해 담을 수 있습니다.`
-                  : `Search across ${universities.length.toLocaleString() || "5,353"} universities in 120 countries.`}
+                  ? `전 세계 170개국 ${universities.length.toLocaleString() || "7,054"}개 수록 대학 중에서 검색해 담을 수 있습니다.`
+                  : `Search across ${universities.length.toLocaleString() || "7,054"} universities in 170 countries.`}
               </p>
             </div>
             <span className="bg-[#A3E635] border-2 border-[#111111] px-3 py-1 text-xs font-black tabular">
@@ -475,21 +476,37 @@ function RegisterFlowInner() {
             </div>
           </div>
 
-          <div className="space-y-2">
-            <div className="text-xs font-black">선택 사유 키워드 (최대 3개)</div>
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-xs sm:text-sm font-black">
+                {lang === "ko"
+                  ? "인기 선택 사유 태그 (클릭만 해도 OK · 최대 5개)"
+                  : "Popular Decision Tags (tap to select · up to 5)"}
+              </div>
+              {reasonTags.length > 0 && (
+                <span className="rounded bg-[#FDE047] border border-[#111111] px-2 py-0.5 text-[11px] font-black text-[#111111] tabular">
+                  {reasonTags.length} / 5
+                </span>
+              )}
+            </div>
             <div className="flex flex-wrap gap-2">
-              {t.reasonChips.map((chip) => {
+              {POPULAR_DECISION_REASON_TAGS.map((tag) => {
+                const chip = pickReasonTagLabel(tag, lang);
                 const active = reasonTags.includes(chip);
                 return (
                   <button
-                    key={chip}
+                    key={tag.key}
                     type="button"
                     onClick={() => toggleReason(chip)}
-                    className={`nb-btn px-3 py-1.5 text-xs font-black cursor-pointer ${
-                      active ? "bg-[#FDE047]" : "bg-white"
+                    className={`rounded-xl border-2 px-3 py-2 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 cursor-pointer transition ${
+                      active
+                        ? "bg-[#FDE047] text-[#111111] border-[#111111] shadow-[2px_2px_0_#111]"
+                        : "bg-white text-stone-700 border-stone-300 hover:border-[#111111] ca-chip-hover"
                     }`}
                   >
-                    {chip}
+                    <span>{tag.emoji}</span>
+                    <span>{chip}</span>
+                    {active && <span>✓</span>}
                   </button>
                 );
               })}
@@ -497,12 +514,20 @@ function RegisterFlowInner() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-black block">간단한 선택 이유 (기록 카드 하단에 표시)</label>
+            <label className="text-xs font-black block">
+              {lang === "ko"
+                ? "직접 입력 (선택 · 비워둬도 태그만으로 바로 등록됩니다)"
+                : "Write your own reason (optional — tags alone are enough)"}
+            </label>
             <input
               type="text"
               value={quote}
               onChange={(e) => setQuote(e.target.value)}
-              placeholder="예: 전공 커리큘럼과 연구 환경, 장학 조건을 종합해 최종 등록을 결정했습니다."
+              placeholder={
+                lang === "ko"
+                  ? "예: 전액 장학금 + 집에서 통학 25분 거리라 결정했습니다."
+                  : "e.g. Full scholarship + stronger CS lab placements"
+              }
               className="w-full border-[2.5px] border-[#111111] px-3.5 py-2.5 text-sm font-semibold bg-[#FFFBEB]"
             />
           </div>

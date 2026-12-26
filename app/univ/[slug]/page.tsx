@@ -6,11 +6,11 @@ import GiveToGetGuideModal from "@/components/GiveToGetGuideModal";
 import AmazonContextualShelf from "@/components/AmazonContextualShelf";
 import StructuredData from "@/components/StructuredData";
 import {
-  getUniversityBySlugOrName,
-  getUniversitiesLite,
-  buildAllComparisons,
-  getAdmissionRecords,
-} from "@/lib/dataStore";
+  getLeanUniversityBySlugOrName,
+  buildLeanComparisonsForUniversity,
+  getLeanUniversityDbCount,
+} from "@/lib/fastUnivStore";
+import { getUniversitiesLite } from "@/lib/dataStore";
 import { getHubsForUniversity } from "@/lib/rankingHubs";
 import { resolveUniNativeLang } from "@/lib/pageLang";
 import { queryCommunityFeed } from "@/lib/communityStore";
@@ -47,39 +47,9 @@ interface PageProps {
   params: Promise<{ slug: string }> | { slug: string };
 }
 
-function countAppliedForUniversity(
-  slug: string,
-  koName: string,
-  enName: string,
-  allAdms: ReturnType<typeof getAdmissionRecords>
-): number {
-  const sLow = slug.toLowerCase();
-  const koLow = koName.toLowerCase();
-  const enLow = enName.toLowerCase();
-  const matchesSchool = (val?: string) => {
-    if (!val) return false;
-    const v = val.trim().toLowerCase();
-    return v === sLow || v === koLow || v === enLow;
-  };
-  let count = 0;
-  for (const a of allAdms) {
-    if (
-      matchesSchool(a.universitySlug) ||
-      matchesSchool(a.university) ||
-      matchesSchool(a.universityEn) ||
-      (a.alsoAdmitted || []).some(matchesSchool) ||
-      (a.waitlistedSchools || []).some(matchesSchool) ||
-      (a.rejectedSchools || []).some(matchesSchool)
-    ) {
-      count++;
-    }
-  }
-  return count;
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await Promise.resolve(params);
-  const uni = getUniversityBySlugOrName(slug);
+  const uni = getLeanUniversityBySlugOrName(slug);
   if (!uni) {
     return {
       title: "University Lounge | CrossAdmit",
@@ -198,55 +168,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function UniversityLoungePage({ params }: PageProps) {
   const { slug } = await Promise.resolve(params);
-  const baseUni = getUniversityBySlugOrName(slug);
+  const baseUni = getLeanUniversityBySlugOrName(slug);
   if (!baseUni) {
     notFound();
   }
 
-  const comparisons = buildAllComparisons(false)
-    .filter(
-      (c) =>
-        c.slug1 === baseUni.slug ||
-        c.slug2 === baseUni.slug ||
-        c.university1 === baseUni.name.ko ||
-        c.university2 === baseUni.name.ko
-    )
-    .slice(0, 40)
-    .map((c) => ({ ...c, reasonsLeft: [], reasonsRight: [], subBreakdown: [] }));
+  const comparisons = buildLeanComparisonsForUniversity(baseUni);
+  const initialRawCount = getLeanUniversityDbCount(baseUni.slug);
 
-  const allAdms = getAdmissionRecords();
-  const mixHash = (str: string) => {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return h >>> 0;
-  };
-  const admissions = allAdms
-    .filter(
-      (a) =>
-        a.universitySlug === baseUni.slug ||
-        a.university === baseUni.name.ko ||
-        (a.universityEn || "").toLowerCase() === baseUni.name.en.toLowerCase()
-    )
-    .sort((a, b) => mixHash(`${a.id}|${a.year}`) - mixHash(`${b.id}|${b.year}`))
-    .slice(0, 60);
-  const initialRawCount = countAppliedForUniversity(
-    baseUni.slug,
-    baseUni.name.ko,
-    baseUni.name.en,
-    allAdms
-  );
-
-  // Strip unused notices & private passwordHash before SSR hydration (lighter payload, zero stale notices!)
-  const safeUni = {
-    ...baseUni,
-    notices: [],
-    freePosts: [],
-    careerPosts: [],
-    lifeQA: [],
-  };
+  // baseUni from lean store already has empty notices/freePosts/careerPosts/lifeQA (zero stale bloat!)
+  const safeUni = baseUni;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -313,7 +244,7 @@ export default async function UniversityLoungePage({ params }: PageProps) {
         slug={baseUni.slug}
         initialUniversity={safeUni}
         initialComparisons={comparisons}
-        initialAdmissions={admissions}
+        initialAdmissions={[]}
         initialRawCount={initialRawCount}
         initialCommunityPosts={initialCommunity.posts}
         ssrLang={nativeLang}
