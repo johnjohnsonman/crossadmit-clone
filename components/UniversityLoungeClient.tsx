@@ -23,6 +23,9 @@ import {
   Plus,
 } from "lucide-react";
 import { usePageEffectiveLang } from "@/components/usePageEffectiveLang";
+import { usePassEntitlement } from "@/components/usePassEntitlement";
+import { PASS_STORAGE_KEY } from "@/lib/premium";
+import CommunityFlairPicker, { type FlairSelection } from "@/components/CommunityFlairPicker";
 import { pickText, formatUniversityName } from "@/lib/i18n";
 import { pickLang } from "@/lib/siteTranslations";
 import { getUi12 } from "@/lib/locales12";
@@ -95,6 +98,7 @@ function UniversityLoungeDetailInner({
   const searchParams = useSearchParams();
   const slug = propSlug || String(params.slug || "snu");
   const lang = usePageEffectiveLang(ssrLang);
+  const { refresh: refreshEntitlement } = usePassEntitlement();
   const ui = getUi12(lang);
   const isKo = lang === "ko";
   const isEnUI = lang !== "ko";
@@ -163,6 +167,7 @@ function UniversityLoungeDetailInner({
   const [cPollOpts, setCPollOpts] = useState<string[]>(["", ""]);
   const [cShowSpec, setCShowSpec] = useState(false);
   const [cSpecSummary, setCSpecSummary] = useState("");
+  const [cFlair, setCFlair] = useState<FlairSelection>({ enabled: false, label: "", verified: false });
   const [submitting, setSubmitting] = useState(false);
   const [boardNotice, setBoardNotice] = useState<string | null>(null);
 
@@ -322,6 +327,8 @@ function UniversityLoungeDetailInner({
           content: newPostContent.trim() || newPostTitle.trim(),
           author: guestNick.trim() || undefined,
           authorRole: cRole,
+          authorFlair: cFlair.enabled && cFlair.label ? cFlair.label : undefined,
+          authorFlairVerified: cFlair.enabled && cFlair.verified ? true : undefined,
           password: guestPass.trim() || undefined,
           universitySlug: university.slug,
           specSummary: cShowSpec && cSpecSummary.trim() ? cSpecSummary.trim() : undefined,
@@ -340,6 +347,23 @@ function UniversityLoungeDetailInner({
       setCPollOpts(["", ""]);
       setShowWriteForm(false);
       schoolFeedCacheRef.current.clear();
+      try {
+        const days = Number(json.g2gUnlockedDays) || 30;
+        const now = Date.now();
+        window.localStorage.setItem(
+          PASS_STORAGE_KEY,
+          JSON.stringify({
+            unlocked: true,
+            tier: "g2g",
+            orderId: `g2g-community_post-${now.toString(36)}`,
+            unlockedAt: new Date(now).toISOString(),
+            expiresAt: new Date(now + days * 24 * 60 * 60 * 1000).toISOString(),
+          })
+        );
+      } catch {
+        // ignore
+      }
+      void refreshEntitlement();
       if (json.post?.id) {
         router.push(`/lounge/${encodeURIComponent(json.post.id)}`);
       } else {
@@ -417,6 +441,7 @@ function UniversityLoungeDetailInner({
   const boardFilterKeys: Array<CommunityBoardKey | "all" | "hot"> = [
     "all",
     "hot",
+    "exchange",
     "vs",
     "free",
     "specs",
@@ -424,6 +449,66 @@ function UniversityLoungeDetailInner({
     "career",
     "parent",
   ];
+
+  // Contextual starter question chips tailored to school type (junior college / regional / global exchange!)
+  const isKrJunior =
+    university.region === "KR" &&
+    /전문|공전|문화대|보건대|과학대|여자대|폴리텍|예술대|동양미래|배화여|명지전문|인하공전|백석문화/.test(
+      university.name.ko
+    );
+  const starterPrompts: Array<{ label: string; title: string; board: CommunityBoardKey }> = isKo
+    ? isKrJunior
+      ? [
+          {
+            label: "💼 취업·실습 질문",
+            title: `${displayName} 실습 분위기랑 졸업 후 취업 현실 어떤가요?`,
+            board: "career",
+          },
+          {
+            label: "📚 편입·학과 분위기",
+            title: `${displayName} 학점 따기랑 4년제 편입 준비 많이들 하나요?`,
+            board: "life",
+          },
+          {
+            label: "🎯 면접·입결 질문",
+            title: `${displayName} 내신·면접 어느 정도면 안정권인가요?`,
+            board: "specs",
+          },
+        ]
+      : [
+          {
+            label: "✈️ 교환·유학 질문",
+            title: `${displayName} 교환학생·국제학생 기숙사/수업 분위기 궁금해요`,
+            board: "exchange",
+          },
+          {
+            label: "🆕 무전공·신설학과",
+            title: `${displayName} 신설학과/무전공 커리큘럼이랑 분위기 어떤가요?`,
+            board: "specs",
+          },
+          {
+            label: "🏫 기숙사·통학·학점",
+            title: `${displayName} 1학년 기숙사·수강신청 꿀팁 있나요?`,
+            board: "life",
+          },
+        ]
+    : [
+        {
+          label: "✈️ Exchange / Abroad",
+          title: `Thinking about ${displayName} for exchange — housing & English courses?`,
+          board: "exchange",
+        },
+        {
+          label: "🎓 Transfer / Admissions",
+          title: `${displayName} transfer / admissions stats & major tips?`,
+          board: "specs",
+        },
+        {
+          label: "🏫 Campus Life",
+          title: `Honest take on dorms, workload & student vibe at ${displayName}?`,
+          board: "life",
+        },
+      ];
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-4 sm:py-5 space-y-4">
@@ -757,7 +842,7 @@ function UniversityLoungeDetailInner({
                         onChange={(e) => setCBoard(e.target.value as CommunityBoardKey)}
                         className="rounded-lg border border-stone-300 bg-[#FAFAF9] px-2.5 py-1.5 text-xs font-bold"
                       >
-                        {(["free", "vs", "specs", "life", "career", "parent"] as CommunityBoardKey[]).map((k) => (
+                        {(["free", "exchange", "vs", "specs", "life", "career", "parent"] as CommunityBoardKey[]).map((k) => (
                           <option key={k} value={k}>
                             {pick4(BOARD_LABELS[k], lang)}
                           </option>
@@ -780,6 +865,8 @@ function UniversityLoungeDetailInner({
                         )
                       )}
                     </div>
+
+                    <CommunityFlairPicker isKo={isKo} compact onChange={setCFlair} />
 
                     <div className="grid grid-cols-2 gap-2">
                       <input
@@ -897,12 +984,35 @@ function UniversityLoungeDetailInner({
                       {isKo ? "게시글 불러오는 중..." : "Loading board..."}
                     </div>
                   ) : posts.length === 0 ? (
-                    <div className="p-10 text-center space-y-3">
-                      <p className="text-sm font-bold text-stone-600">
-                        {isKo
-                          ? `아직 ${displayName} 게시판에 등록된 글이 없습니다.`
-                          : `No discussions for ${displayName} yet.`}
-                      </p>
+                    <div className="p-8 sm:p-10 text-center space-y-4">
+                      <div className="space-y-1">
+                        <p className="text-sm font-black text-stone-700">
+                          {isKo
+                            ? `${displayName}에 대해 재학생·합격생에게 익명으로 물어보세요`
+                            : `Ask current students & admits about ${displayName} anonymously`}
+                        </p>
+                        <p className="text-xs text-stone-500">
+                          {isKo
+                            ? "🎁 첫 질문·글 작성 시 10만+ 전체 합격 DB가 30일 무료 해제됩니다."
+                            : "🎁 Asking a question unlocks the full 100K+ Raw Admissions DB for 30 days."}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        {starterPrompts.map((sp) => (
+                          <button
+                            key={sp.label}
+                            type="button"
+                            onClick={() => {
+                              setCBoard(sp.board);
+                              setNewPostTitle(sp.title);
+                              setShowWriteForm(true);
+                            }}
+                            className="rounded-xl border border-stone-300 bg-[#FAFAF9] hover:border-[#18181B] px-3 py-1.5 text-xs font-bold text-stone-700 cursor-pointer transition ca-chip-hover"
+                          >
+                            {sp.label}
+                          </button>
+                        ))}
+                      </div>
                       <button
                         type="button"
                         onClick={() => setShowWriteForm(true)}
@@ -946,8 +1056,20 @@ function UniversityLoungeDetailInner({
                               </span>
                             )}
                           </div>
-                          <div className="flex items-center gap-2 text-[11px] text-stone-500 mt-1 tabular">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-500 mt-1 tabular">
                             <span className="font-semibold text-stone-600">{p.author}</span>
+                            {p.authorFlair && (
+                              <span
+                                className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-black border ${
+                                  p.authorFlairVerified
+                                    ? "bg-emerald-100 text-emerald-950 border-emerald-300"
+                                    : "bg-amber-100 text-amber-950 border-amber-300"
+                                }`}
+                              >
+                                <span>🎓 {p.authorFlair}</span>
+                                {p.authorFlairVerified && <span>✓</span>}
+                              </span>
+                            )}
                             {p.authorRole !== "anon" && (
                               <span>({pick4(ROLE_LABELS[p.authorRole], lang)})</span>
                             )}

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { attachG2gCookie } from "@/lib/premiumServer";
 import {
   getCommunityPostById,
   hashCommunityPin,
@@ -104,6 +105,8 @@ export async function POST(
       const author = String(body.author || "").trim().slice(0, 24) || defaultAnon;
       const schoolLabel = String(body.schoolLabel || "").trim().slice(0, 30) || undefined;
       const schoolSlug = String(body.schoolSlug || "").trim().slice(0, 64) || undefined;
+      const authorFlair = String(body.authorFlair || "").trim().slice(0, 52) || undefined;
+      const authorFlairVerified = Boolean(body.authorFlairVerified && authorFlair);
       const pinHash = hashCommunityPin(body.password);
 
       const comment: CommunityComment = {
@@ -112,6 +115,7 @@ export async function POST(
         role,
         ...(schoolLabel ? { schoolLabel } : {}),
         ...(schoolSlug ? { schoolSlug } : {}),
+        ...(authorFlair ? { authorFlair, ...(authorFlairVerified ? { authorFlairVerified: true } : {}) } : {}),
         text,
         likes: 0,
         createdAt: new Date().toISOString(),
@@ -124,7 +128,14 @@ export async function POST(
         comments: [...(existing.comments || []), comment],
       };
       await persistCommunityPost(updated);
-      return NextResponse.json({ success: true, post: sanitizeCommunityPost(updated), comment: { ...comment, passwordHash: undefined } });
+      const res = NextResponse.json({
+        success: true,
+        post: sanitizeCommunityPost(updated),
+        comment: { ...comment, passwordHash: undefined },
+        g2gUnlockedDays: 30,
+      });
+      attachG2gCookie(res, "community_comment", 30);
+      return res;
     }
 
     // 4. Like comment

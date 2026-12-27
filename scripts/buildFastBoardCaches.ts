@@ -94,6 +94,8 @@ function main() {
       content: hp.content,
       author: hp.author,
       authorRole: hp.authorRole,
+      ...(hp.authorFlair ? { authorFlair: hp.authorFlair } : {}),
+      ...(hp.authorFlairVerified ? { authorFlairVerified: true } : {}),
       ...(u
         ? {
             universitySlug: u.slug,
@@ -113,6 +115,8 @@ function main() {
         author: c.author,
         role: c.role,
         ...(c.schoolLabel ? { schoolLabel: c.schoolLabel } : {}),
+        ...(c.authorFlair ? { authorFlair: c.authorFlair } : {}),
+        ...(c.authorFlairVerified ? { authorFlairVerified: true } : {}),
         text: c.text,
         likes: c.likes,
         createdAt: new Date(nowMs - c.hoursAgo * 3_600_000).toISOString(),

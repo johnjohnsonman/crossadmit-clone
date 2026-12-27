@@ -2976,6 +2976,20 @@ export default function RawDatasetExplorer() {
                       </Link>
                     </div>
                   </div>
+
+                  {/* Option 3 (Subtle zero-friction path for applicants without admit results yet): Community Q&A */}
+                  <div className="pt-1 text-center">
+                    <Link
+                      href="/lounge?compose=1"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-[#111111] underline underline-offset-4"
+                    >
+                      <span>
+                        {lang === "ko"
+                          ? "💬 아직 합격 기록이 없으신가요? 커뮤니티에 질문·답변 1개만 남겨도 전체 DB가 바로 무료 해제됩니다 →"
+                          : "💬 No admission results yet? Post 1 question or answer in Community to unlock the full DB free →"}
+                      </span>
+                    </Link>
+                  </div>
                 </div>
               ) : remainingCount > 0 ? (
                 <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-stone-500 text-center">

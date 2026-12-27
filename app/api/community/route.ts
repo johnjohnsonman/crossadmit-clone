@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getLeanUniversityBySlugOrName } from "@/lib/fastUnivStore";
+import { attachG2gCookie } from "@/lib/premiumServer";
 import {
   hashCommunityPin,
   persistCommunityPost,
@@ -17,7 +18,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const VALID_BOARDS = new Set<CommunityBoardKey>(["free", "vs", "specs", "life", "career", "parent"]);
+const VALID_BOARDS = new Set<CommunityBoardKey>(["free", "vs", "exchange", "specs", "life", "career", "parent"]);
 const VALID_ROLES = new Set<AuthorRoleKey>(["anon", "student", "admit", "applicant", "parent", "alumni"]);
 
 export async function GET(request: Request) {
@@ -81,6 +82,8 @@ export async function POST(request: Request) {
     const defaultAnon = locale === "ko" ? "익명" : locale === "ja" ? "匿名" : locale === "zh" ? "匿名" : "Anonymous";
     const author = String(body.author || "").trim().slice(0, 24) || defaultAnon;
     const authorSchool = String(body.authorSchool || "").trim().slice(0, 36) || undefined;
+    const authorFlair = String(body.authorFlair || "").trim().slice(0, 52) || undefined;
+    const authorFlairVerified = Boolean(body.authorFlairVerified && authorFlair);
     const specSummary = String(body.specSummary || "").trim().slice(0, 140) || undefined;
     const passwordHash = hashCommunityPin(body.password);
 
@@ -133,6 +136,7 @@ export async function POST(request: Request) {
       author,
       authorRole,
       ...(authorSchool ? { authorSchool } : {}),
+      ...(authorFlair ? { authorFlair, ...(authorFlairVerified ? { authorFlairVerified: true } : {}) } : {}),
       ...(uni1
         ? {
             universitySlug: uni1.slug,
@@ -166,10 +170,13 @@ export async function POST(request: Request) {
 
     const vsReality = uni1 && uni2 ? lookupVsRealityCheck(uni1.slug, uni2.slug) : null;
 
-    return NextResponse.json({
+    const res = NextResponse.json({
       success: true,
       post: sanitizeCommunityPost({ ...newPost, vsReality }),
+      g2gUnlockedDays: 30,
     });
+    attachG2gCookie(res, "community_post", 30);
+    return res;
   } catch (err) {
     console.error("[POST /api/community]", err);
     return NextResponse.json({ success: false, error: "글 작성 중 오류가 발생했습니다." }, { status: 500 });

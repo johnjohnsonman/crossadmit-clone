@@ -256,12 +256,17 @@ export async function queryCommunityFeed(params: CommunityFeedQuery) {
         if (!matchesLocale(p)) return false;
         return matchesBoth || (matchesOne && (p.board === "vs" || hay.includes("vs")));
       }
+      // Cross-border Exchange & Abroad board ALWAYS unites all languages (e.g. US student asking Yonsei students!)
+      if (board === "exchange" || p.board === "exchange") {
+        return true;
+      }
       return matchesLocale(p);
     });
   }
 
   if (school && locale !== "all") {
-    const localizedSchoolPosts = base.filter(matchesLocale);
+    // Always keep cross-border exchange threads visible on school boards regardless of language!
+    const localizedSchoolPosts = base.filter((p) => matchesLocale(p) || p.board === "exchange");
     if (localizedSchoolPosts.length > 0) {
       base = localizedSchoolPosts;
     }
@@ -272,6 +277,7 @@ export async function queryCommunityFeed(params: CommunityFeedQuery) {
     all: base.length,
     hot: 0,
     vs: 0,
+    exchange: 0,
     free: 0,
     specs: 0,
     life: 0,

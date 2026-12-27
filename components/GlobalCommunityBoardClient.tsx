@@ -17,6 +17,9 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { usePassEntitlement } from "./usePassEntitlement";
+import { PASS_STORAGE_KEY } from "@/lib/premium";
+import CommunityFlairPicker, { type FlairSelection } from "./CommunityFlairPicker";
 import { useRouteLang } from "./usePageEffectiveLang";
 import { pickLang } from "@/lib/siteTranslations";
 import {
@@ -119,6 +122,7 @@ export default function GlobalCommunityBoardClient({
 }) {
   const router = useRouter();
   const { lang: appLang, langChangeNonce } = useApp();
+  const { refresh: refreshEntitlement } = usePassEntitlement();
   const routeLang = useRouteLang();
   const lang: Lang = routeLang || appLang || "ko";
   const isKo = lang === "ko";
@@ -189,6 +193,7 @@ export default function GlobalCommunityBoardClient({
   const [cPollOpts, setCPollOpts] = useState<string[]>(["", ""]);
   const [cShowSpec, setCShowSpec] = useState(false);
   const [cSpecSummary, setCSpecSummary] = useState("");
+  const [cFlair, setCFlair] = useState<FlairSelection>({ enabled: false, label: "", verified: false });
   const [cSubmitting, setCSubmitting] = useState(false);
   const [cError, setCError] = useState<string | null>(null);
 
@@ -406,6 +411,8 @@ export default function GlobalCommunityBoardClient({
           content: cContent.trim() || cTitle.trim(),
           author: cAuthor.trim() || undefined,
           authorRole: cRole,
+          authorFlair: cFlair.enabled && cFlair.label ? cFlair.label : undefined,
+          authorFlairVerified: cFlair.enabled && cFlair.verified ? true : undefined,
           password: cPin.trim() || undefined,
           universitySlug: cSchoolSlug || undefined,
           compareSlug: cCompareSlug || undefined,
@@ -425,6 +432,23 @@ export default function GlobalCommunityBoardClient({
       setCPollOpts(["", ""]);
       setShowComposer(false);
       feedCacheRef.current.clear();
+      try {
+        const days = Number(json.g2gUnlockedDays) || 30;
+        const now = Date.now();
+        window.localStorage.setItem(
+          PASS_STORAGE_KEY,
+          JSON.stringify({
+            unlocked: true,
+            tier: "g2g",
+            orderId: `g2g-community_post-${now.toString(36)}`,
+            unlockedAt: new Date(now).toISOString(),
+            expiresAt: new Date(now + days * 24 * 60 * 60 * 1000).toISOString(),
+          })
+        );
+      } catch {
+        // ignore
+      }
+      void refreshEntitlement();
       if (json.post?.id) {
         router.push(`/lounge/${encodeURIComponent(json.post.id)}`);
       } else {
@@ -442,6 +466,7 @@ export default function GlobalCommunityBoardClient({
   const boardTabs: Array<CommunityBoardKey | "all" | "hot"> = [
     "all",
     "hot",
+    "exchange",
     "vs",
     "free",
     "specs",
@@ -504,9 +529,14 @@ export default function GlobalCommunityBoardClient({
       {showComposer && (
         <form onSubmit={handleCreatePost} className="nb-box bg-white p-4 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-stone-200">
-            <span className="text-xs sm:text-sm font-black text-[#111111]">
-              {isKo ? "새 글 작성 (로그인 없음 · 익명)" : "Write Anonymous Post (No Login)"}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs sm:text-sm font-black text-[#111111]">
+                {isKo ? "새 글 작성 (로그인 없음 · 익명)" : "Write Anonymous Post (No Login)"}
+              </span>
+              <span className="rounded-md bg-[#A3E635] border border-[#111111] px-2 py-0.5 text-[10px] font-black text-[#111111]">
+                {isKo ? "🎁 글·질문 작성 시 전체 합격 DB 30일 무료 해제" : "🎁 Posting unlocks full 100K+ Raw DB for 30 days"}
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => setShowComposer(false)}
@@ -523,7 +553,7 @@ export default function GlobalCommunityBoardClient({
               onChange={(e) => setCBoard(e.target.value as CommunityBoardKey)}
               className="rounded-lg border border-stone-300 bg-[#FAFAF9] px-3 py-1.5 text-xs font-bold"
             >
-              {(["free", "vs", "specs", "life", "career", "parent"] as CommunityBoardKey[]).map((k) => (
+              {(["free", "exchange", "vs", "specs", "life", "career", "parent"] as CommunityBoardKey[]).map((k) => (
                 <option key={k} value={k}>
                   {pick4(BOARD_LABELS[k], lang)}
                 </option>
@@ -549,6 +579,9 @@ export default function GlobalCommunityBoardClient({
               )}
             </div>
           </div>
+
+          {/* Optional Self-Disclosed School Flair Badge */}
+          <CommunityFlairPicker isKo={isKo} onChange={setCFlair} />
 
           {/* Row 2: Optional School Tag + Nickname + Delete PIN */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -1011,6 +1044,18 @@ export default function GlobalCommunityBoardClient({
                           {/* Bottom Author / Date / Stats Row */}
                           <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-500 pt-0.5">
                             <span className="font-semibold text-stone-600">{p.author}</span>
+                            {p.authorFlair && (
+                              <span
+                                className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-black border ${
+                                  p.authorFlairVerified
+                                    ? "bg-emerald-100 text-emerald-950 border-emerald-300"
+                                    : "bg-amber-100 text-amber-950 border-amber-300"
+                                }`}
+                              >
+                                <span>🎓 {p.authorFlair}</span>
+                                {p.authorFlairVerified && <span>✓</span>}
+                              </span>
+                            )}
                             {p.authorRole !== "anon" && (
                               <span className="text-[10px] font-bold text-stone-500">
                                 ({pick4(ROLE_LABELS[p.authorRole], lang)})

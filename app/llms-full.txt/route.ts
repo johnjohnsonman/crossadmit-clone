@@ -45,7 +45,7 @@ export async function GET() {
 
   const body = `# CrossAdmit — Full Structured Reference (llms-full.txt)
 
-> CrossAdmit (https://www.crossadmit.com) is an open global university admissions and Cross-Admit (Revealed Preference) statistical archive covering **${unis.length.toLocaleString()} universities across 120 countries**, **${adms.length.toLocaleString()}+ individual admissions records**, and **${subs.length.toLocaleString()}+ multi-offer Cross-Admit decisions**.
+> CrossAdmit (https://www.crossadmit.com) is an open global university admissions archive, Cross-Admit (Revealed Preference) dataset, and borderless university student community covering **${unis.length.toLocaleString()} universities across 170 countries**, **${adms.length.toLocaleString()}+ individual admissions records**, and **${subs.length.toLocaleString()}+ multi-offer Cross-Admit decisions**.
 
 ## Methodology: What Is Cross-Admit Revealed Preference?
 Unlike subjective reputation surveys, Cross-Admit Revealed Preference measures what students actually do when admitted to **both** University A and University B simultaneously.
@@ -69,10 +69,18 @@ ${regionsOrder.map((r) => `- **${r}**: ${byRegion[r] || 0} universities`).join("
   - Middle East & Africa: https://www.crossadmit.com/en?region=MEA
   - Asia-Pacific: https://www.crossadmit.com/en?region=ASIA
   - Europe: https://www.crossadmit.com/en?region=EU
+- Global Anonymous University Community (Global Everytime + Cross-Border Exchange Q&A): https://www.crossadmit.com/lounge
+- Cross-Border Exchange & Study Abroad Board (US ↔ Korea, Japan, Europe): https://www.crossadmit.com/lounge?board=exchange
 - Interactive Head-to-Head VS Arena: https://www.crossadmit.com/vs
 - Raw Admissions Dataset Explorer: https://www.crossadmit.com/raw
 - Spec Matcher (Find Similar Admits): https://www.crossadmit.com/match
 - Global Cross-Admit Rankings: https://www.crossadmit.com/rankings
+- Underserved / Blue-Ocean Higher-Ed Comparison Hubs:
+  - Korean Junior & Vocational Colleges (전문대 취업·편입): https://www.crossadmit.com/rankings/kr-junior-colleges
+  - Korean Regional National & Local Universities (지거국·지역대): https://www.crossadmit.com/rankings/kr-regional-national
+  - Korea 2026–2027 New Majors & Undeclared (무전공·AI·반도체 신설학과): https://www.crossadmit.com/rankings/kr-new-majors
+  - US Community College Transfer Destinations (SMC/De Anza → UCLA/Berkeley/UVA): https://www.crossadmit.com/rankings/us-community-college-transfer
+  - Best Korean Universities for Foreign Exchange Students (Yonsei/KU/SNU/SKKU): https://www.crossadmit.com/rankings/kr-exchange-universities
 - University Tier List & 16-School World Cup: https://www.crossadmit.com/tier
 - Global Campus Map: https://www.crossadmit.com/map
 - University YouTube Video Archive (Campus Tours, Admissions, Vlogs, Study Abroad): https://www.crossadmit.com/youtube

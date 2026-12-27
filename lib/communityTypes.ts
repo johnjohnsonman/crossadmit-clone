@@ -1,6 +1,7 @@
 export type CommunityBoardKey =
   | "free"
   | "vs"
+  | "exchange"
   | "specs"
   | "life"
   | "career"
@@ -29,6 +30,8 @@ export interface CommunityComment {
   role: AuthorRoleKey;
   schoolLabel?: string;
   schoolSlug?: string;
+  authorFlair?: string;
+  authorFlairVerified?: boolean;
   text: string;
   likes: number;
   createdAt: string;
@@ -58,6 +61,8 @@ export interface CommunityPost {
   author: string;
   authorRole: AuthorRoleKey;
   authorSchool?: string;
+  authorFlair?: string;
+  authorFlairVerified?: boolean;
   universitySlug?: string;
   universityNameKo?: string;
   universityNameEn?: string;
@@ -106,10 +111,11 @@ export const BOARD_LABELS: Record<
   all: { ko: "전체", en: "All", ja: "すべて", zh: "全部" },
   hot: { ko: "인기", en: "Hot", ja: "人気", zh: "热门" },
   vs: { ko: "고민·VS", en: "Decide / VS", ja: "進学相談・VS", zh: "选校·VS" },
+  exchange: { ko: "✈️ 교환·유학", en: "✈️ Exchange & Abroad", ja: "✈️ 交換留学・海外", zh: "✈️ 交换与留学" },
   free: { ko: "자유", en: "General", ja: "雑談", zh: "自由讨论" },
   specs: { ko: "입결·스펙", en: "Stats & Chances", ja: "合格ライン", zh: "录取背景" },
   life: { ko: "캠퍼스·생활", en: "Campus Life", ja: "キャンパス生活", zh: "校园生活" },
-  career: { ko: "취업·유학", en: "Careers & Abroad", ja: "就活・留学", zh: "就业·留学" },
+  career: { ko: "취업·진로", en: "Careers", ja: "就活・進路", zh: "就业·发展" },
   parent: { ko: "학부모", en: "Parents", ja: "保護者", zh: "家长交流" },
 };
 
@@ -149,10 +155,11 @@ export function localizeLegacyTag(rawTag: string | undefined, locale: string): s
 
 export function mapLegacyTagToBoard(rawTag?: string, fallback: CommunityBoardKey = "free"): CommunityBoardKey {
   const t = (rawTag || "").toLowerCase();
+  if (/교환|유학|exchange|study abroad|어학당|gks|international/.test(t)) return "exchange";
   if (/vs|고민|poll|비교|선택/.test(t)) return "vs";
   if (/입시|합격|스펙|입결|admit|stat|chance/.test(t)) return "specs";
   if (/생활|기숙사|수강|학점|캠퍼스|dorm|campus|life|housing/.test(t)) return "life";
-  if (/취업|진로|인턴|유학|장학|career|job|intern|abroad|aid/.test(t)) return "career";
+  if (/취업|진로|인턴|career|job|intern/.test(t)) return "career";
   if (/학부모|parent/.test(t)) return "parent";
   return fallback;
 }

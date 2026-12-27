@@ -34,8 +34,85 @@ export default function Navbar() {
   const t = I18N[lang];
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Streamlined 6 core top-level navigation items (localized across all 12 supported languages)
+  // Streamlined core top-level navigation items — VS #1, Community #2 (localized across all 12 languages)
   const navItems = [
+    {
+      href: "/vs",
+      label: t.nav.home,
+      compactLabel: pickLang(lang, {
+        ko: "VS 비교",
+        en: "VS",
+        zh: "高校对比",
+        ja: "大学比較",
+        es: "VS",
+        fr: "VS",
+        de: "VS",
+        pt: "VS",
+        vi: "So sánh",
+        id: "VS",
+        th: "เทียบ VS",
+        hi: "VS",
+      }),
+      icon: BarChart3,
+      match: (p: string) => p === "/vs" || p.startsWith("/vs/") || p.startsWith("/crossadmit"),
+    },
+    {
+      href: "/lounge",
+      label: pickLang(lang, {
+        ko: "커뮤니티",
+        en: "Community",
+        zh: "社区",
+        ja: "コミュニティ",
+        es: "Comunidad",
+        fr: "Communauté",
+        de: "Community",
+        pt: "Comunidade",
+        vi: "Cộng đồng",
+        id: "Komunitas",
+        th: "ชุมชน",
+        hi: "कम्युनिटी",
+      }),
+      compactLabel: pickLang(lang, {
+        ko: "커뮤니티",
+        en: "Community",
+        zh: "社区",
+        ja: "掲示板",
+        es: "Foro",
+        fr: "Forum",
+        de: "Forum",
+        pt: "Fórum",
+        vi: "Diễn đàn",
+        id: "Forum",
+        th: "บอร์ด",
+        hi: "फ़ोरम",
+      }),
+      icon: MessageSquare,
+      match: (p: string) =>
+        p.startsWith("/lounge") ||
+        p.startsWith("/univ") ||
+        p.startsWith("/forum") ||
+        p.startsWith("/study-in-korea"),
+    },
+    {
+      href: "/raw",
+      label: lang === "ko" ? "합격 DB" : t.nav.raw,
+      compactLabel: pickLang(lang, {
+        ko: "합격 DB",
+        en: "Raw DB",
+        zh: "原始库",
+        ja: "合格DB",
+        es: "Datos",
+        fr: "Base",
+        de: "Daten",
+        pt: "Dados",
+        vi: "Dữ liệu",
+        id: "Data",
+        th: "ฐานข้อมูล",
+        hi: "डेटाबेस",
+      }),
+      icon: Database,
+      match: (p: string) => p.startsWith("/raw") || p.startsWith("/admissions"),
+    },
     {
       href: "/poll",
       label: pickLang(lang, {
@@ -68,46 +145,6 @@ export default function Navbar() {
       }),
       icon: Flame,
       match: (p: string) => p.startsWith("/poll"),
-    },
-    {
-      href: "/vs",
-      label: t.nav.home,
-      compactLabel: pickLang(lang, {
-        ko: "VS 비교",
-        en: "VS",
-        zh: "高校对比",
-        ja: "大学比較",
-        es: "VS",
-        fr: "VS",
-        de: "VS",
-        pt: "VS",
-        vi: "So sánh",
-        id: "VS",
-        th: "เทียบ VS",
-        hi: "VS",
-      }),
-      icon: BarChart3,
-      match: (p: string) => p === "/vs" || p.startsWith("/vs/") || p.startsWith("/crossadmit"),
-    },
-    {
-      href: "/raw",
-      label: lang === "ko" ? "합격 DB" : t.nav.raw,
-      compactLabel: pickLang(lang, {
-        ko: "합격 DB",
-        en: "Raw DB",
-        zh: "原始库",
-        ja: "合格DB",
-        es: "Datos",
-        fr: "Base",
-        de: "Daten",
-        pt: "Dados",
-        vi: "Dữ liệu",
-        id: "Data",
-        th: "ฐานข้อมูล",
-        hi: "डेटाबेस",
-      }),
-      icon: Database,
-      match: (p: string) => p.startsWith("/raw") || p.startsWith("/admissions"),
     },
     {
       href: "/rankings",
@@ -161,43 +198,6 @@ export default function Navbar() {
       }),
       icon: Map,
       match: (p: string) => p.startsWith("/map"),
-    },
-    {
-      href: "/lounge",
-      label: pickLang(lang, {
-        ko: "커뮤니티",
-        en: "Community",
-        zh: "社区",
-        ja: "コミュニティ",
-        es: "Comunidad",
-        fr: "Communauté",
-        de: "Community",
-        pt: "Comunidade",
-        vi: "Cộng đồng",
-        id: "Komunitas",
-        th: "ชุมชน",
-        hi: "कम्युनिटी",
-      }),
-      compactLabel: pickLang(lang, {
-        ko: "커뮤니티",
-        en: "Community",
-        zh: "社区",
-        ja: "掲示板",
-        es: "Foro",
-        fr: "Forum",
-        de: "Forum",
-        pt: "Fórum",
-        vi: "Diễn đàn",
-        id: "Forum",
-        th: "บอร์ด",
-        hi: "फ़ोरम",
-      }),
-      icon: MessageSquare,
-      match: (p: string) =>
-        p.startsWith("/lounge") ||
-        p.startsWith("/univ") ||
-        p.startsWith("/forum") ||
-        p.startsWith("/study-in-korea"),
     },
     {
       href: "/store",
@@ -348,16 +348,20 @@ export default function Navbar() {
           <div className="grid grid-cols-5 gap-1">
             {[
               {
-                href: "/poll",
-                label: navItems[0].compactLabel,
-                icon: Flame,
-                active: Boolean(pathname?.startsWith("/poll")),
-              },
-              {
                 href: "/vs",
-                label: navItems[1].compactLabel,
+                label: navItems[0].compactLabel,
                 icon: BarChart3,
                 active: pathname === "/" || pathname === "/vs" || pathname?.startsWith("/vs/"),
+              },
+              {
+                href: "/lounge",
+                label: navItems[1].compactLabel,
+                icon: MessageSquare,
+                active: Boolean(
+                  pathname?.startsWith("/lounge") ||
+                    pathname?.startsWith("/univ") ||
+                    pathname?.startsWith("/study-in-korea")
+                ),
               },
               {
                 href: "/raw",
@@ -366,14 +370,14 @@ export default function Navbar() {
                 active: Boolean(pathname?.startsWith("/raw") || pathname?.startsWith("/admissions")),
               },
               {
-                href: "/rankings",
+                href: "/poll",
                 label: navItems[3].compactLabel,
-                icon: Award,
-                active: Boolean(pathname?.startsWith("/rankings") || pathname?.startsWith("/tier")),
+                icon: Flame,
+                active: Boolean(pathname?.startsWith("/poll")),
               },
               {
                 href: "/map",
-                label: navItems[4].compactLabel,
+                label: navItems[5].compactLabel,
                 icon: Map,
                 active: Boolean(pathname?.startsWith("/map")),
               },

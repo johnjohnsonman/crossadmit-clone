@@ -623,6 +623,133 @@ export const RANKING_HUBS: RankingHubConfig[] = [
       "best economics colleges revealed preference 2026",
     ],
   },
+  // ==================== BLUE-OCEAN SEO / GEO HUBS ====================
+  {
+    slug: "kr-junior-colleges",
+    localePrimary: "ko",
+    badge: "KR · 전문대학 취업·편입",
+    titleEn: "Top Korean Junior & Vocational Colleges Cross-Admit Rankings (2026–2027)",
+    titleKo: "한국 주요 전문대학 크로스어드밋 스코어 & 취업·편입 비교 (2026–2027)",
+    seoTitle: "2026–2027 한국 전문대학 순위·동시합격 비교 (인하공전·동양미래·명지전문·한양여대·배화여대)",
+    seoDescription:
+      "인하공전·동양미래대·명지전문대·한양여대·배화여대·부천대·대림대·연성대·백석문화대·서울예대·동아방송예대 등 한국 주요 전문대학 실측 동시합격 선택률과 학과·취업 후기 비교.",
+    introEn:
+      "Real dual-admit enrollment preferences across South Korea's leading vocational and junior colleges (2-3 year tracks), covering practical employment, nursing, aviation, arts, and 4-year transfer outcomes.",
+    introKo:
+      "인하공전·동양미래대·명지전문대·한양여대·배화여대·백석문화대 등 수도권·전국 주요 전문대학 동시합격자들의 실제 최종 등록 선택 통계와 학과별 후기입니다.",
+    schoolSlugs: [
+      "inhatc", "dongyang", "mjc", "hywoman", "baewha", "seoularts", "dima",
+      "daelim", "bc-kr", "yeonsung", "yuhan", "shingu", "induk", "sewc",
+      "du-kr", "bscu", "sammyung-h", "kopo", "kiwu",
+    ],
+    keywords: [
+      "전문대 순위 2026",
+      "수도권 전문대 비교",
+      "인하공전 동양미래대 명지전문대 비교",
+      "명지전문대 배화여대 한양여대 동시합격",
+      "전문대 편입 취업률 순위",
+    ],
+  },
+  {
+    slug: "kr-regional-national",
+    localePrimary: "ko",
+    badge: "KR · 지거국 & 지역 주요대",
+    titleEn: "Korean Regional National & Major Local Universities Cross-Admit Rankings (2026–2027)",
+    titleKo: "지거국(지방거점국립대) & 지역 주요 대학 동시합격 선호도 랭킹 (2026–2027)",
+    seoTitle: "2026–2027 지거국(지방거점국립대)·지역 주요대 순위 및 동시합격 비교 (부산대·경북대·전북대·충남대)",
+    seoDescription:
+      "부산대·경북대·전남대·충남대·전북대·충북대·강원대·경상국립대·제주대(지거국 9개교)와 부경대·인천대·동아대·영남대·계명대·경성대 등 지역 주요 대학 실제 동시합격 선호도 비교.",
+    introEn:
+      "Head-to-head enrollment choices across South Korea's 9 Flagship Regional National Universities (지거국) and top regional private universities, factoring in public tuition ROI and regional public-enterprise quotas.",
+    introKo:
+      "등록금 가성비와 공기업 지역인재 채용 메리트로 인기 높은 지거국 9개교(부산·경북·전남·충남·전북·충북·강원·경상국립·제주대) 및 주요 지역 대학의 실측 동시합격 비교입니다.",
+    schoolSlugs: [
+      "pnu", "knu", "jnu", "cnu-daejeon", "jbnu", "cbnu", "kangwon", "gnu", "jejunu",
+      "pknu", "inu", "donga", "yu", "kmu", "chosun", "wku", "ks-kr",
+    ],
+    keywords: [
+      "지거국 순위 2026",
+      "지방거점국립대 동시합격",
+      "부산대 경북대 충남대 전북대 비교",
+      "동아대 경성대 부경대 비교",
+      "지역인재 공기업 대학 추천",
+    ],
+  },
+  {
+    slug: "kr-new-majors",
+    localePrimary: "ko",
+    badge: "KR · 2026–2027 무전공 · 신설·첨단학과",
+    titleEn: "Korea 2026–2027 New Majors, Undeclared (무전공) & AI/Semiconductor Track Universities",
+    titleKo: "2026–2027 신설·첨단학과 & 무전공(자유전공학부) 인기 대학 비교",
+    seoTitle: "2026–2027 무전공(자유전공학부)·AI·반도체 신설 첨단학과 대학 순위 및 입결 비교",
+    seoDescription:
+      "2025~2027 대거 신설된 자유전공학부(무전공·전공자율선택제), 계약학과(반도체·배터리), AI·데이터·첨단융합학과 보유 주요 대학의 실측 동시합격 선택률과 재학생 후기.",
+    introEn:
+      "Comparing leading Korean universities expanding undeclared (무전공 / 자유전공학부), AI, semiconductor contract, and cutting-edge interdisciplinary majors for the 2026–2027 admissions cycle.",
+    introKo:
+      "과거 입결 데이터가 부족한 2026~2027 신설 무전공(자유전공학부) 및 AI·반도체·첨단융합학과 주요 대학의 실측 선호도·복수합격 데이터와 재학생 커뮤니티 Q&A를 모았습니다.",
+    schoolSlugs: [
+      "snu", "yonsei", "korea", "kaist", "postech", "unist", "skku", "sogang",
+      "hanyang", "cau", "khu", "uos", "konkuk", "dongguk", "ajou", "inha", "gachon",
+    ],
+    keywords: [
+      "무전공 입결 2026 2027",
+      "자유전공학부 대학 비교",
+      "반도체 계약학과 동시합격 순위",
+      "신설학과 AI 융합 대학 비교",
+      "전공자율선택제 대학 순위",
+    ],
+  },
+  {
+    slug: "us-community-college-transfer",
+    localePrimary: "en",
+    badge: "US · COMMUNITY COLLEGE TRANSFER",
+    titleEn: "Best US Universities for Community College Transfer Students (2026–2027)",
+    titleKo: "미국 커뮤니티 칼리지(CC) 편입 인기 TOP 대학 비교 (UCLA·버클리·UVA, 2026–2027)",
+    seoTitle: "Best US Transfer Destinations from Community College (2026–2027): UCLA, Berkeley, UCSD, UVA",
+    seoDescription:
+      "Compare top transfer-friendly US public & private universities for Community College (SMC, De Anza, NVCC) transfer students: UCLA, UC Berkeley, UCSD, UCI, UCSB, UC Davis, UVA, UMich, UT Austin, and USC.",
+    introEn:
+      "Revealed enrollment preferences among transfer students moving from US Community Colleges (California CCC TAG/TAP, Virginia NVCC, Texas CC) into top 4-year universities.",
+    introKo:
+      "산타모니카 칼리지(SMC)·디안자 칼리지(De Anza) 등 미국 커뮤니티 칼리지에서 4년제 명문대(UC 계열·USC·UVA·미시간·UT오스틴)로 편입하는 학생들의 실측 선택 통계입니다.",
+    schoolSlugs: [
+      "ucla", "uc-berkeley", "ucsd", "uci", "ucsb", "uc-davis", "usc",
+      "umich", "uva", "unc", "ut-austin", "gatech", "uf", "uw", "nyu",
+    ],
+    keywords: [
+      "community college transfer to ucla vs berkeley",
+      "smc to ucla transfer stats 2026",
+      "de anza to uc berkeley transfer",
+      "best uc transfer schools cross admit",
+      "미국 커뮤니티 칼리지 편입 순위",
+    ],
+  },
+  {
+    slug: "kr-exchange-universities",
+    localePrimary: "en",
+    badge: "GLOBAL · EXCHANGE IN KOREA",
+    titleEn: "Best Korean Universities for Foreign Exchange & Study Abroad Students (2026–2027)",
+    titleKo: "외국인 교환학생·유학생이 가장 선호하는 한국 대학 랭킹 (2026–2027)",
+    seoTitle: "Best Korean Universities for Exchange Students (2026–2027): Yonsei vs Korea U vs SNU vs SKKU",
+    seoDescription:
+      "Compare Yonsei, Korea University, SNU, SKKU, Hanyang, Sogang, Ewha, Kyung Hee, CAU, HUFS, KAIST, and Pusan National for international exchange semesters, English courses, dorms, and real student Q&A.",
+    introEn:
+      "Choosing a semester exchange or degree program in South Korea? Compare top Korean host universities by student preference, English-taught courses, campus life, and cross-border student Q&A.",
+    introKo:
+      "미국·유럽·일본 교환학생과 유학생들이 가장 많이 지원하는 한국 주요 대학의 영어 강의, 기숙사, 캠퍼스 분위기 및 실제 교환학생 Q&A 허브입니다.",
+    schoolSlugs: [
+      "yonsei", "korea", "snu", "skku", "hanyang", "sogang", "ewha",
+      "khu", "cau", "hufs", "kaist", "pnu", "uos", "konkuk",
+    ],
+    keywords: [
+      "yonsei vs korea university exchange",
+      "best university for exchange in korea 2026",
+      "study abroad in seoul snu vs yonsei vs ku",
+      "korean university english courses exchange",
+      "한국 교환학생 대학 비교",
+    ],
+  },
 ];
 
 export function getRankingHubBySlug(slug: string): RankingHubConfig | undefined {

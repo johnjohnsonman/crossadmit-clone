@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import StudyInKoreaClient, {
   type StudyInKoreaComparison,
   type StudyInKoreaUniversity,
@@ -173,6 +174,33 @@ export default function StudyInKoreaPage() {
         featuredComparisons={featuredComparisons}
       />
       <div className="max-w-7xl mx-auto px-4 pb-6 space-y-5">
+        <section className="nb-box bg-white p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <span className="inline-block rounded bg-[#FDE047] border border-[#18181B] px-2 py-0.5 text-[11px] font-black text-[#111111]">
+              ✈️ CROSS-BORDER STUDENT COMMUNITY · NO LOGIN
+            </span>
+            <h2 className="text-base sm:text-lg font-black text-[#111111]">
+              Ask Korean Students Directly About Exchange, Dorms &amp; English Courses
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-600 font-medium">
+              Post in English, Korean, Japanese, or Chinese with 1-click auto-translate — Yonsei, Korea U, SNU, SKKU, KAIST &amp; more.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Link
+              href="/lounge?board=exchange"
+              className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2.5 text-xs sm:text-sm font-black"
+            >
+              ✈️ Exchange Q&amp;A Board →
+            </Link>
+            <Link
+              href="/rankings/kr-exchange-universities"
+              className="rounded-xl border border-stone-300 bg-[#FAFAF9] hover:border-[#18181B] px-3.5 py-2.5 text-xs font-bold text-stone-700"
+            >
+              Top Korea Exchange Schools
+            </Link>
+          </div>
+        </section>
         <AffiliateToolkitStrip context="study-in-korea" sourcePath="/study-in-korea" />
         <AmazonContextualShelf mode="korea" sourcePath="/study-in-korea" />
       </div>
