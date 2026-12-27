@@ -29,7 +29,8 @@ export default function VsRelatedConnectStrip({
 
   useEffect(() => {
     let active = true;
-    fetch(`/api/connect?pair=${encodeURIComponent(`${leftSlug},${rightSlug}`)}&limit=4`)
+    const seed = Math.floor(Math.random() * 999_999) + 1;
+    fetch(`/api/connect?pair=${encodeURIComponent(`${leftSlug},${rightSlug}`)}&sort=random&seed=${seed}&limit=4`)
       .then((r) => r.json())
       .then((j) => {
         if (!active) return;

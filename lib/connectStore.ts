@@ -115,8 +115,19 @@ export interface ConnectFeedQuery {
   school?: string; // university slug
   pair?: string; // "slug1,slug2"
   q?: string;
+  sort?: "random" | "active" | "latest";
+  seed?: number;
   offset?: number;
   limit?: number;
+}
+
+function seededMentorHash(seed: number, id: string): number {
+  let h = ((seed >>> 0) ^ 2166136261) >>> 0;
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h >>> 0;
 }
 
 export async function queryConnectMentors(params: ConnectFeedQuery) {
@@ -129,6 +140,11 @@ export async function queryConnectMentors(params: ConnectFeedQuery) {
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
   const q = (params.q || "").toLowerCase().trim();
+  const sort = params.sort === "active" || params.sort === "latest" ? params.sort : "random";
+  const seed =
+    typeof params.seed === "number" && Number.isFinite(params.seed) && params.seed > 0
+      ? Math.floor(params.seed)
+      : Math.floor(Math.random() * 999_999) + 1;
   const offset = Math.max(0, Number(params.offset) || 0);
   const limit = Math.min(60, Math.max(1, Number(params.limit) || 24));
 
@@ -183,6 +199,33 @@ export async function queryConnectMentors(params: ConnectFeedQuery) {
     });
   }
 
+  // Sort: default "random" keeps live 2026-2027 + active legacy (145) randomly shuffled first,
+  // and open legacy (213) randomly shuffled right behind them (zero pagination duplicates via seed!)
+  let ordered = base;
+  if (sort === "random") {
+    const liveGroup: ConnectMentor[] = [];
+    const activeGroup: ConnectMentor[] = [];
+    const openGroup: ConnectMentor[] = [];
+    for (const m of base) {
+      if (m.tier === "live_2026") liveGroup.push(m);
+      else if (m.isActiveLegacy) activeGroup.push(m);
+      else openGroup.push(m);
+    }
+    const cmp = (a: ConnectMentor, b: ConnectMentor) =>
+      seededMentorHash(seed, a.id) - seededMentorHash(seed, b.id);
+    liveGroup.sort(cmp);
+    activeGroup.sort(cmp);
+    openGroup.sort(cmp);
+    ordered = [...liveGroup, ...activeGroup, ...openGroup];
+  } else if (sort === "latest") {
+    ordered = [...base].sort((a, b) => {
+      const la = a.tier === "live_2026" ? 1 : 0;
+      const lb = b.tier === "live_2026" ? 1 : 0;
+      if (lb !== la) return lb - la;
+      return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+    });
+  }
+
   // Region totals across full catalog
   const regionCounts = {
     all: all.length,
@@ -192,19 +235,21 @@ export async function queryConnectMentors(params: ConnectFeedQuery) {
     INTL: all.filter((m) => m.schools.some((s) => s.countryCode !== "KR")).length,
   };
 
-  const pageItems = base.slice(offset, offset + limit).map(sanitizePublicMentor);
+  const pageItems = ordered.slice(offset, offset + limit).map(sanitizePublicMentor);
 
   return {
-    total: base.length,
+    total: ordered.length,
     catalogTotal: all.length,
-    hasMore: offset + limit < base.length,
+    hasMore: offset + limit < ordered.length,
+    sort,
+    seed,
     purposeCounts,
     regionCounts,
     mentors: pageItems,
   };
 }
 
-export async function getMentorsForUniversity(slug: string, limit = 4) {
+export async function getMentorsForUniversity(slug: string, limit = 4, seed?: number) {
   const k = (slug || "").toLowerCase().trim();
   if (!k) return { total: 0, mentors: [] as Array<Omit<ConnectMentor, "privateContact">> };
   const seedMatches = loadSeedIndex().bySchoolSlug.get(k) || [];
@@ -212,12 +257,20 @@ export async function getMentorsForUniversity(slug: string, limit = 4) {
   const liveMatches = live.filter((m) => m.schools.some((s) => s.slug?.toLowerCase() === k));
 
   const seen = new Set<string>();
-  const combined: ConnectMentor[] = [];
+  const activePool: ConnectMentor[] = [];
+  const openPool: ConnectMentor[] = [];
   for (const m of [...liveMatches, ...seedMatches]) {
     if (seen.has(m.id)) continue;
     seen.add(m.id);
-    combined.push(m);
+    if (m.tier === "live_2026" || m.isActiveLegacy) activePool.push(m);
+    else openPool.push(m);
   }
+  const s = seed && seed > 0 ? Math.floor(seed) : Math.floor(Math.random() * 999_999) + 1;
+  const cmp = (a: ConnectMentor, b: ConnectMentor) =>
+    seededMentorHash(s, a.id) - seededMentorHash(s, b.id);
+  activePool.sort(cmp);
+  openPool.sort(cmp);
+  const combined = [...activePool, ...openPool];
   return {
     total: combined.length,
     mentors: combined.slice(0, limit).map(sanitizePublicMentor),

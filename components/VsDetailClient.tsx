@@ -22,6 +22,7 @@ import {
   ChevronRight,
   Award,
   Loader2,
+  Shuffle,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { usePageEffectiveLang } from "./usePageEffectiveLang";
@@ -119,6 +120,11 @@ export default function VsDetailClient({
   const [yearFilter, setYearFilter] = useState<string>("ALL");
   const [typeFilter, setTypeFilter] = useState<string>("ALL");
   const [specsOnly, setSpecsOnly] = useState<boolean>(false);
+  const [rawShuffleSeed, setRawShuffleSeed] = useState<number>(0);
+
+  useEffect(() => {
+    setRawShuffleSeed(1 + Math.floor(Math.random() * 999_999));
+  }, [leftSlug, rightSlug]);
   const [rawQuery, setRawQuery] = useState<string>("");
   const [rawVisible, setRawVisible] = useState<number>(15);
   const [expandedRawId, setExpandedRawId] = useState<string | null>(null);
@@ -226,7 +232,7 @@ export default function VsDetailClient({
   const filteredRawRows = useMemo(() => {
     if (!leftMeta || !rightMeta) return [];
     const q = rawQuery.trim().toLowerCase();
-    return rawSubmissions.filter((s) => {
+    const matched = rawSubmissions.filter((s) => {
       const isLeft =
         s.choiceSide === "LEFT" ||
         (!s.choiceSide &&
@@ -259,7 +265,17 @@ export default function VsDetailClient({
       }
       return true;
     });
-  }, [rawSubmissions, choiceFilter, majorFilter, yearFilter, typeFilter, specsOnly, rawQuery, leftMeta, rightMeta]);
+    if (rawShuffleSeed <= 0 || matched.length <= 1) return matched;
+    const hashId = (id: string) => {
+      let h = ((rawShuffleSeed >>> 0) ^ 2166136261) >>> 0;
+      for (let i = 0; i < id.length; i++) {
+        h ^= id.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h >>> 0;
+    };
+    return [...matched].sort((a, b) => hashId(a.id) - hashId(b.id));
+  }, [rawSubmissions, choiceFilter, majorFilter, yearFilter, typeFilter, specsOnly, rawQuery, leftMeta, rightMeta, rawShuffleSeed]);
 
   const navigatePair = (nextLeft: string, nextRight: string) => {
     router.push(`/vs/${encodeURIComponent(nextLeft)}-vs-${encodeURIComponent(nextRight)}`);
@@ -896,6 +912,16 @@ export default function VsDetailClient({
                 }`}
               >
                 {vc.withSpecsOnly}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setRawShuffleSeed(1 + Math.floor(Math.random() * 999_999))}
+                className="rounded-lg border border-stone-300 bg-white hover:border-[#18181B] px-2.5 py-1.5 text-xs font-black text-stone-700 inline-flex items-center gap-1 cursor-pointer"
+                title={isKo ? "랜덤 다시 섞기" : "Shuffle rows"}
+              >
+                <Shuffle className="w-3 h-3" />
+                <span>{isKo ? "다시 섞기" : "Shuffle"}</span>
               </button>
 
               <div className="relative">

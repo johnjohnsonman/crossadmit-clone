@@ -210,8 +210,13 @@ export default function VsHubClient({
         return (b.isCurated ? 1 : 0) - (a.isCurated ? 1 : 0);
       });
       if (shuffleSeed > 0 && sorted.length > 2) {
-        const hotSlice = sorted.slice(0, 40).sort((a, b) => seededVsScore(shuffleSeed, a.id) - seededVsScore(shuffleSeed, b.id));
-        return [...hotSlice, ...sorted.slice(40)];
+        const hotSlice = sorted
+          .slice(0, 80)
+          .sort((a, b) => seededVsScore(shuffleSeed, a.id) - seededVsScore(shuffleSeed, b.id));
+        const tailSlice = sorted
+          .slice(80)
+          .sort((a, b) => seededVsScore(shuffleSeed ^ 0x9e3779b9, a.id) - seededVsScore(shuffleSeed ^ 0x9e3779b9, b.id));
+        return [...hotSlice, ...tailSlice];
       }
       return sorted;
     } else if (sortMode === "popular") {

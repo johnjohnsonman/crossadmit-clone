@@ -14,6 +14,7 @@ import {
   Plus,
   X,
   Sparkles,
+  Shuffle,
 } from "lucide-react";
 import type { LiveWireRecord } from "@/app/api/livewire/route";
 import UniversityEmblem from "./UniversityEmblem";
@@ -70,6 +71,9 @@ export default function SchoolRawDbPanel({
   const [query, setQuery] = useState<string>("");
   const [debouncedQuery, setDebouncedQuery] = useState<string>("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [shuffleSeed, setShuffleSeed] = useState<number>(
+    () => Math.floor(Math.random() * 999_999) + 1
+  );
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedQuery(query), 200);
@@ -92,6 +96,8 @@ export default function SchoolRawDbPanel({
     (offset: number, limit: number) => {
       const p = new URLSearchParams();
       p.set("school", schoolSlug);
+      p.set("sort", "random");
+      p.set("seed", String(shuffleSeed));
       p.set("offset", String(offset));
       p.set("limit", String(limit));
       if (roleFilter !== "ALL") p.set("role", roleFilter);
@@ -102,7 +108,7 @@ export default function SchoolRawDbPanel({
       if (debouncedQuery.trim()) p.set("q", debouncedQuery.trim());
       return p;
     },
-    [schoolSlug, roleFilter, companionSlug, yearFilter, typeFilter, specsOnly, debouncedQuery]
+    [schoolSlug, shuffleSeed, roleFilter, companionSlug, yearFilter, typeFilter, specsOnly, debouncedQuery]
   );
 
   useEffect(() => {
@@ -389,6 +395,16 @@ export default function SchoolRawDbPanel({
               }`}
             >
               {ui.specsOnly}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShuffleSeed(Math.floor(Math.random() * 999_999) + 1)}
+              className="rounded-lg border border-stone-300 bg-white hover:border-[#18181B] px-2.5 py-1 text-xs font-black text-stone-700 inline-flex items-center gap-1 cursor-pointer"
+              title={isKo ? "랜덤 다시 섞기" : "Shuffle"}
+            >
+              <Shuffle className="w-3 h-3" />
+              <span>{isKo ? "섞기" : "Shuffle"}</span>
             </button>
 
             <div className="relative">

@@ -12,6 +12,7 @@ import {
   Sparkles,
   Globe,
   Star,
+  Shuffle,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { useRouteLang } from "./usePageEffectiveLang";
@@ -54,6 +55,7 @@ export default function ConnectHubClient({
   initialHasMore,
   initialPurposeCounts,
   initialRegionCounts,
+  initialSeed = 1,
 }: {
   initialMentors: PublicMentor[];
   initialTotal: number;
@@ -61,6 +63,7 @@ export default function ConnectHubClient({
   initialHasMore: boolean;
   initialPurposeCounts: Record<string, number>;
   initialRegionCounts: Record<string, number>;
+  initialSeed?: number;
 }) {
   const { lang: appLang } = useApp();
   const routeLang = useRouteLang();
@@ -69,6 +72,8 @@ export default function ConnectHubClient({
 
   const [region, setRegion] = useState<string>("all");
   const [purpose, setPurpose] = useState<string>("all");
+  const [sort, setSort] = useState<"random" | "active" | "latest">("random");
+  const [seed, setSeed] = useState<number>(initialSeed);
   const [schoolFilter, setSchoolFilter] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [debouncedQ, setDebouncedQ] = useState<string>("");
@@ -96,7 +101,7 @@ export default function ConnectHubClient({
       }
     >([
       [
-        "all|all||",
+        `all|all|random|${initialSeed}||`,
         {
           ts: Date.now(),
           mentors: initialMentors,
@@ -117,6 +122,8 @@ export default function ConnectHubClient({
     if (r) setRegion(r);
     const p = sp.get("purpose");
     if (p) setPurpose(p);
+    const st = sp.get("sort");
+    if (st === "active" || st === "latest" || st === "random") setSort(st);
     const s = sp.get("school");
     if (s) setSchoolFilter(s);
     const q = sp.get("q");
@@ -154,7 +161,7 @@ export default function ConnectHubClient({
 
   const fetchMentors = useCallback(
     async (offset: number, append: boolean) => {
-      const cacheKey = `${region}|${purpose}|${schoolFilter}|${debouncedQ}`;
+      const cacheKey = `${region}|${purpose}|${sort}|${seed}|${schoolFilter}|${debouncedQ}`;
       if (!append && offset === 0) {
         const hit = cacheRef.current.get(cacheKey);
         if (hit && Date.now() - hit.ts < 60_000) {
@@ -175,6 +182,8 @@ export default function ConnectHubClient({
         const sp = new URLSearchParams();
         sp.set("region", region);
         sp.set("purpose", purpose);
+        sp.set("sort", sort);
+        if (sort === "random") sp.set("seed", String(seed));
         sp.set("offset", String(offset));
         sp.set("limit", "24");
         if (schoolFilter) sp.set("school", schoolFilter);
@@ -205,19 +214,19 @@ export default function ConnectHubClient({
         setLoadingMore(false);
       }
     },
-    [region, purpose, schoolFilter, debouncedQ]
+    [region, purpose, sort, seed, schoolFilter, debouncedQ]
   );
 
   useEffect(() => {
     if (!urlHydrated) return;
-    const key = `${region}|${purpose}|${schoolFilter}|${debouncedQ}`;
-    if (!ssrConsumedRef.current && key === "all|all||") {
+    const key = `${region}|${purpose}|${sort}|${seed}|${schoolFilter}|${debouncedQ}`;
+    if (!ssrConsumedRef.current && key === `all|all|random|${initialSeed}||`) {
       ssrConsumedRef.current = true;
       return;
     }
     ssrConsumedRef.current = true;
     fetchMentors(0, false);
-  }, [urlHydrated, region, purpose, schoolFilter, debouncedQ, fetchMentors]);
+  }, [urlHydrated, region, purpose, sort, seed, schoolFilter, debouncedQ, initialSeed, fetchMentors]);
 
   const purposeKeys: Array<ConnectPurposeKey | "all"> = [
     "all",
@@ -333,30 +342,55 @@ export default function ConnectHubClient({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-          {purposeKeys.map((k) => {
-            const active = purpose === k;
-            const cnt = purposeCounts[k];
-            return (
-              <button
-                key={k}
-                type="button"
-                onClick={() => setPurpose(k)}
-                className={`rounded-lg border px-2.5 py-1 text-xs font-bold whitespace-nowrap cursor-pointer transition inline-flex items-center gap-1 ${
-                  active
-                    ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                    : "bg-white text-stone-600 border-stone-200 hover:border-stone-400"
-                }`}
-              >
-                <span>{pick4(PURPOSE_LABELS[k], lang)}</span>
-                {typeof cnt === "number" && cnt > 0 && (
-                  <span className={`text-[10px] font-mono ${active ? "text-[#FDE047]/80" : "text-stone-400"}`}>
-                    {cnt}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            {purposeKeys.map((k) => {
+              const active = purpose === k;
+              const cnt = purposeCounts[k];
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setPurpose(k)}
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-bold whitespace-nowrap cursor-pointer transition inline-flex items-center gap-1 ${
+                    active
+                      ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
+                      : "bg-white text-stone-600 border-stone-200 hover:border-stone-400"
+                  }`}
+                >
+                  <span>{pick4(PURPOSE_LABELS[k], lang)}</span>
+                  {typeof cnt === "number" && cnt > 0 && (
+                    <span className={`text-[10px] font-mono ${active ? "text-[#FDE047]/80" : "text-stone-400"}`}>
+                      {cnt}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setSort("random");
+                setSeed(Math.floor(Math.random() * 999_999) + 1);
+              }}
+              className="rounded-lg border border-stone-300 bg-[#FAFAF9] hover:border-[#18181B] px-2.5 py-1 text-xs font-black text-[#111111] inline-flex items-center gap-1 cursor-pointer transition"
+            >
+              <Shuffle className="w-3 h-3" />
+              <span>{isKo ? "다시 섞기" : "Shuffle"}</span>
+            </button>
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as "random" | "active" | "latest")}
+              className="rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-bold text-stone-700"
+            >
+              <option value="random">{isKo ? "🔀 랜덤순" : "🔀 Random"}</option>
+              <option value="active">{isKo ? "후기·활동순" : "Most Active"}</option>
+              <option value="latest">{isKo ? "최신 등록순" : "Newest"}</option>
+            </select>
+          </div>
         </div>
       </section>
 

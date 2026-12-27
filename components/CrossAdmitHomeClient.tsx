@@ -306,8 +306,8 @@ export default function CrossAdmitHomeClient({
     if (vsShuffleSeed <= 0 || filtered.length <= 6) {
       return filtered.slice(0, 6);
     }
-    // Mix among the top 24 high-sample popular matchups so every visit surfaces fresh engaging VS cards
-    const topPool = filtered.slice(0, 24);
+    // Mix among the top 60 high-sample popular matchups so every visit surfaces fresh engaging VS cards
+    const topPool = filtered.slice(0, 60);
     const score = (id: string) => {
       let h = vsShuffleSeed * 2654435761;
       for (let i = 0; i < id.length; i++) {

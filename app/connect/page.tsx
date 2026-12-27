@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ConnectHubClient from "@/components/ConnectHubClient";
 import { queryConnectMentors } from "@/lib/connectStore";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "학과 선배 커넥팅 · 재학생·졸업생 1:1 질문 & 커피챗 | CrossAdmit Connect",
@@ -20,9 +20,12 @@ export const metadata: Metadata = {
 };
 
 export default async function ConnectHubPage() {
+  const initialSeed = Math.floor(Math.random() * 999_999) + 1;
   const initial = await queryConnectMentors({
     region: "all",
     purpose: "all",
+    sort: "random",
+    seed: initialSeed,
     offset: 0,
     limit: 24,
   });
@@ -35,6 +38,7 @@ export default async function ConnectHubPage() {
       initialHasMore={initial.hasMore}
       initialPurposeCounts={initial.purposeCounts}
       initialRegionCounts={initial.regionCounts}
+      initialSeed={initial.seed}
     />
   );
 }

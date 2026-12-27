@@ -578,19 +578,26 @@ export default function RawDatasetExplorer() {
   const [submittedId, setSubmittedId] = useState<string | null>(submittedIdParam);
 
   const rawSortParam = searchParams.get("sort");
-  const initialSort: "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc" =
+  const initialSort: "random" | "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc" =
+    rawSortParam === "rich" ||
     rawSortParam === "latest" ||
     rawSortParam === "year_desc" ||
     rawSortParam === "year_asc" ||
     rawSortParam === "offers_desc" ||
-    rawSortParam === "univ_asc"
+    rawSortParam === "univ_asc" ||
+    rawSortParam === "random"
       ? rawSortParam
       : submittedIdParam
         ? "latest"
-        : "rich";
+        : "random";
   const [sortBy, setSortBy] = useState<
-    "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc"
+    "random" | "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc"
   >(initialSort);
+  const [shuffleSeed, setShuffleSeed] = useState<number>(() => {
+    const sParam = Number(searchParams.get("seed") || 0);
+    if (Number.isFinite(sParam) && sParam > 0) return Math.floor(sParam);
+    return Math.floor(Math.random() * 999_999) + 1;
+  });
 
   // Persist current /raw filters directly into URL history entry so Browser Back from /admissions/[id] restores exact view!
   const rawUrlMountedRef = useRef<boolean>(false);
@@ -631,7 +638,7 @@ export default function RawDatasetExplorer() {
       setOrDel("review", reviewOnly ? "1" : null);
       setOrDel("scholarship", scholarshipOnly ? "1" : null);
       setOrDel("q", debouncedQuery.trim() || null);
-      setOrDel("sort", sortBy !== "rich" ? sortBy : null);
+      setOrDel("sort", sortBy !== "random" ? sortBy : null);
       const nextHref = `${url.pathname}${url.search}${url.hash}`;
       const curHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
       if (nextHref !== curHref) {
@@ -691,7 +698,8 @@ export default function RawDatasetExplorer() {
       if (reviewOnly) p.set("review", "1");
       if (scholarshipOnly) p.set("scholarship", "1");
       if (debouncedQuery.trim()) p.set("q", debouncedQuery.trim());
-      if (sortBy !== "rich") p.set("sort", sortBy);
+      p.set("sort", sortBy);
+      if (sortBy === "random") p.set("seed", String(shuffleSeed));
       if (submittedId) p.set("submitted", submittedId);
       return p;
     },
@@ -711,6 +719,7 @@ export default function RawDatasetExplorer() {
       scholarshipOnly,
       debouncedQuery,
       sortBy,
+      shuffleSeed,
       submittedId,
     ]
   );
@@ -1022,7 +1031,8 @@ export default function RawDatasetExplorer() {
     setScholarshipOnly(false);
     setQuery("");
     setDebouncedQuery("");
-    setSortBy("rich");
+    setSortBy("random");
+    setShuffleSeed(Math.floor(Math.random() * 999_999) + 1);
     setExpandedRowId(null);
   };
 
@@ -2125,15 +2135,46 @@ export default function RawDatasetExplorer() {
                 </span>
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => {
+                setSortBy("random");
+                setShuffleSeed(Math.floor(Math.random() * 999_999) + 1);
+              }}
+              className="inline-flex items-center gap-1 rounded border border-stone-300 bg-[#FAFAF9] hover:border-[#18181B] px-2 py-0.5 text-[11px] font-black text-stone-700 hover:text-[#111111] cursor-pointer transition"
+              title={lang === "ko" ? "새로운 랜덤 순서로 다시 섞기" : "Shuffle rows"}
+            >
+              <Shuffle className="w-3 h-3" />
+              <span>{lang === "ko" ? "다시 섞기" : "Shuffle"}</span>
+            </button>
             <select
               value={sortBy}
               onChange={(e) =>
                 setSortBy(
-                  e.target.value as "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc"
+                  e.target.value as
+                    | "random"
+                    | "rich"
+                    | "latest"
+                    | "year_desc"
+                    | "year_asc"
+                    | "offers_desc"
+                    | "univ_asc"
                 )
               }
               className="rounded border border-stone-300 bg-white px-2 py-0.5 text-[11px] font-black text-stone-700"
             >
+              <option value="random">
+                {pickLang(lang, {
+                  ko: "🔀 랜덤순",
+                  en: "🔀 Random",
+                  ja: "🔀 ランダム順",
+                  zh: "🔀 随机排序",
+                  es: "🔀 Aleatorio",
+                  fr: "🔀 Aléatoire",
+                  de: "🔀 Zufällig",
+                  pt: "🔀 Aleatório",
+                })}
+              </option>
               <option value="latest">{lang === "ko" ? "최신 등록순" : "Latest Submitted"}</option>
               <option value="rich">{t.raw.sortRich}</option>
               <option value="year_desc">{t.raw.sortYearDesc}</option>

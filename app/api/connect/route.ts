@@ -24,6 +24,10 @@ export async function GET(request: Request) {
     const school = searchParams.get("school") || "";
     const pair = searchParams.get("pair") || "";
     const q = searchParams.get("q") || "";
+    const sortRaw = (searchParams.get("sort") || "random").toLowerCase();
+    const sort: "random" | "active" | "latest" =
+      sortRaw === "active" || sortRaw === "latest" ? sortRaw : "random";
+    const seedParam = Number(searchParams.get("seed") || 0);
     const offset = Number(searchParams.get("offset") || 0);
     const limit = Number(searchParams.get("limit") || 24);
 
@@ -33,6 +37,8 @@ export async function GET(request: Request) {
       school,
       pair,
       q,
+      sort,
+      seed: Number.isFinite(seedParam) && seedParam > 0 ? seedParam : undefined,
       offset,
       limit,
     });
@@ -41,7 +47,10 @@ export async function GET(request: Request) {
       { success: true, ...data },
       {
         headers: {
-          "Cache-Control": "public, max-age=15, s-maxage=60, stale-while-revalidate=300",
+          "Cache-Control":
+            sort === "random" && !(seedParam > 0)
+              ? "no-store, max-age=0"
+              : "public, max-age=15, s-maxage=60, stale-while-revalidate=300",
         },
       }
     );

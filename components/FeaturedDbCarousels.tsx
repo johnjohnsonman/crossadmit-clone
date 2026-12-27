@@ -161,11 +161,11 @@ export function FeaturedHeroCarousel({
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (records.length > 0 && deck.length === 0) {
-      setDeck(buildSpotlightDeck(records, false));
+    if (records.length > 0) {
+      setDeck(buildSpotlightDeck(records, true));
       setIndex(0);
     }
-  }, [records, deck.length]);
+  }, [records]);
 
   useEffect(() => {
     if (paused || deck.length <= 1) return;
@@ -625,6 +625,11 @@ export function FeaturedDbShelf({
 
   const [theme, setTheme] = useState<FeaturedTheme>("all");
   const [shuffleSeed, setShuffleSeed] = useState(0);
+
+  // Hydration-safe random shuffle on every visit so featured DB cards never feel static
+  useEffect(() => {
+    setShuffleSeed(1 + Math.floor(Math.random() * 99_999));
+  }, []);
 
   const tabs: Array<{ key: FeaturedTheme; label: string }> = [
     { key: "all", label: pickLang(lang, SITE_COPY.featuredDb.tabAll) },
