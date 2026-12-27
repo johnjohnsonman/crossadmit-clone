@@ -20,6 +20,7 @@ export const PASS_PLANS: Record<
     tier: PassTier;
     priceUsd: number;
     priceDisplayUsd: string;
+    originalPriceDisplayUsd?: string;
     priceDisplayKrw: string;
     periodKo: string;
     periodEn: string;
@@ -32,28 +33,29 @@ export const PASS_PLANS: Record<
 > = {
   season: {
     tier: "season",
-    priceUsd: 9.9,
-    priceDisplayUsd: "$9.90",
-    priceDisplayKrw: "약 ₩13,900",
+    priceUsd: 4.5,
+    priceDisplayUsd: "$4.50",
+    originalPriceDisplayUsd: "$9.90",
+    priceDisplayKrw: "₩5,900",
     periodKo: "3년 무제한 이용권 · 1회 결제 (자동갱신 없음)",
     periodEn: "3-Year All-Access Pass · One-time (No auto-renewal)",
-    badgeKo: "론칭 특가 · 3년 무제한 (수시·정시·편입·대학원)",
-    badgeEn: "LAUNCH SPECIAL · 3-YEAR PASS",
-    nameKo: "CrossAdmit 3년 패스",
-    nameEn: "CrossAdmit 3-Year Pass",
+    badgeKo: "얼리버드 특가 · 55% 할인 (수시·정시·편입·대학원)",
+    badgeEn: "EARLY BIRD · 55% OFF · 3-YEAR PASS",
+    nameKo: "CrossAdmit 어드미션 패스",
+    nameEn: "CrossAdmit Admissions Pass",
     exportLimit: 1000,
   },
   pro: {
     tier: "pro",
     priceUsd: 29,
     priceDisplayUsd: "$29",
-    priceDisplayKrw: "약 ₩39,000",
+    priceDisplayKrw: "₩39,000",
     periodKo: "평생 소장 · 1회 결제 (학부모·컨설턴트 추천)",
     periodEn: "Lifetime Access · One-time (Parents & Counselors)",
     badgeKo: "무제한 리서치 · 컨설턴트용",
-    badgeEn: "LIFETIME PRO · COUNSELORS",
-    nameKo: "CrossAdmit Pro 패스",
-    nameEn: "Pro & Counselor Pass",
+    badgeEn: "LIFETIME ULTRA · COUNSELORS",
+    nameKo: "CrossAdmit Ultra 패스 (평생)",
+    nameEn: "CrossAdmit Ultra Pass (Lifetime)",
     exportLimit: 5000,
   },
 };

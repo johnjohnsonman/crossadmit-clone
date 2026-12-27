@@ -271,6 +271,11 @@ export default function PremiumPassClient() {
                 {isKo ? PASS_PLANS.season.nameKo : PASS_PLANS.season.nameEn}
               </h2>
               <div className="mt-2 flex items-baseline gap-2">
+                {PASS_PLANS.season.originalPriceDisplayUsd ? (
+                  <span className="text-lg font-bold text-stone-400 line-through tabular">
+                    {PASS_PLANS.season.originalPriceDisplayUsd}
+                  </span>
+                ) : null}
                 <span className="text-4xl font-black tabular text-[#111111]">
                   {PASS_PLANS.season.priceDisplayUsd}
                 </span>
@@ -320,7 +325,7 @@ export default function PremiumPassClient() {
             >
               <Zap className="w-4 h-4" />
               <span>
-                {isKo ? "3년 패스 $9.90 결제 안내 보기 →" : "Review & Unlock 3-Year Pass ($9.90) →"}
+                {isKo ? "어드미션 패스 ₩5,900 ($4.50) 결제 안내 보기 →" : "Unlock Admissions Pass ($4.50) →"}
               </span>
             </button>
             <p className="text-[11px] font-bold text-stone-600 text-center">

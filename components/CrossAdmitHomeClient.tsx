@@ -413,7 +413,7 @@ export default function CrossAdmitHomeClient({
         selectedRegion={selectedRegion}
       />
 
-      {/* 1.5 HIGH-VISIBILITY MONETIZATION STRIP (3-Year Pass $9.90 + B2B Partners) */}
+      {/* 1.5 HIGH-VISIBILITY MONETIZATION STRIP (3-Year Pass $4.50 + B2B Partners) */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="nb-box bg-[#FFFBEB] border-2 border-[#18181B] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
@@ -436,14 +436,14 @@ export default function CrossAdmitHomeClient({
               </span>
               <span className="text-amber-900">
                 {pickLang(lang, {
-                  ko: "$9.90 (약 ₩13,900 · 기관용 $199/월)",
-                  en: "$9.90 one-time (vs $199/mo Enterprise)",
-                  ja: "$9.90 買い切り (法人向け $199/月)",
-                  zh: "$9.90 一次性买断 (机构版 $199/月)",
-                  es: "$9.90 pago único (vs $199/mes Empresas)",
-                  fr: "$9.90 paiement unique (vs $199/mois Pro)",
-                  de: "$9.90 einmalig (vs $199/Monat Enterprise)",
-                  pt: "$9.90 pagamento único (vs $199/mês)",
+                  ko: "$4.50 (₩5,900 · 기관용 $199/월)",
+                  en: "$4.50 one-time (vs $199/mo Enterprise)",
+                  ja: "$4.50 買い切り (法人向け $199/月)",
+                  zh: "$4.50 一次性买断 (机构版 $199/月)",
+                  es: "$4.50 pago único (vs $199/mes Empresas)",
+                  fr: "$4.50 paiement unique (vs $199/mois Pro)",
+                  de: "$4.50 einmalig (vs $199/Monat Enterprise)",
+                  pt: "$4.50 pagamento único (vs $199/mês)",
                 })}
               </span>
             </div>
@@ -481,18 +481,18 @@ export default function CrossAdmitHomeClient({
             className="nb-btn bg-[#18181B] hover:bg-stone-800 text-[#FDE047] px-4 py-2.5 text-xs font-black whitespace-nowrap text-center shrink-0"
           >
             {pickLang(lang, {
-              ko: "3년 패스 $9.90 →",
-              en: "Unlock $9.90 →",
-              ja: "3年パス $9.90 →",
-              zh: "解锁 $9.90 →",
-              es: "Desbloquear $9.90 →",
-              fr: "Débloquer $9.90 →",
-              de: "Freischalten $9.90 →",
-              pt: "Liberar $9.90 →",
-              vi: "Mở khóa $9.90 →",
-              id: "Buka $9.90 →",
-              th: "ปลดล็อก $9.90 →",
-              hi: "अनलॉक $9.90 →",
+              ko: "3년 패스 $4.50 →",
+              en: "Unlock $4.50 →",
+              ja: "3年パス $4.50 →",
+              zh: "解锁 $4.50 →",
+              es: "Desbloquear $4.50 →",
+              fr: "Débloquer $4.50 →",
+              de: "Freischalten $4.50 →",
+              pt: "Liberar $4.50 →",
+              vi: "Mở khóa $4.50 →",
+              id: "Buka $4.50 →",
+              th: "ปลดล็อก $4.50 →",
+              hi: "अनलॉक $4.50 →",
             })}
           </Link>
         </div>

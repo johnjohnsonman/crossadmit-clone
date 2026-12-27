@@ -2103,8 +2103,8 @@ export default function RawDatasetExplorer() {
                 <Lock className="w-3 h-3" />
                 <span>
                   {lang === "ko"
-                    ? `나머지 ${remainingCount.toLocaleString()}건 열기 (무료 입력 / $9.90)`
-                    : `Unlock ${remainingCount.toLocaleString()} more (Free w/ 1 Entry or $9.90)`}
+                    ? `나머지 ${remainingCount.toLocaleString()}건 열기 (무료 입력 / $4.50)`
+                    : `Unlock ${remainingCount.toLocaleString()} more (Free w/ 1 Entry or $4.50)`}
                 </span>
               </button>
             )}
@@ -2952,7 +2952,7 @@ export default function RawDatasetExplorer() {
                       </Link>
                     </div>
 
-                    {/* Option 2: Direct One-Time Pass ($9.90) */}
+                    {/* Option 2: Direct One-Time Pass ($4.50) */}
                     <div className="rounded-xl border-2 border-[#18181B] bg-[#18181B] text-white p-4 flex flex-col justify-between gap-3">
                       <div className="space-y-1.5">
                         <span className="inline-block rounded bg-[#FDE047] px-2 py-0.5 text-[10px] font-black text-[#111111]">
