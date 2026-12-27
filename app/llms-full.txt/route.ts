@@ -5,12 +5,14 @@ import {
   getAdmissionRecords,
   buildAllComparisons,
 } from "@/lib/dataStore";
+import { getAllConnectMentors } from "@/lib/connectStore";
 
 export async function GET() {
   const unis = getUniversities();
   const subs = getCrossAdmitSubmissions();
   const adms = getAdmissionRecords();
   const comparisons = buildAllComparisons(false);
+  const mentors = await getAllConnectMentors(false);
 
   const byRegion: Record<string, number> = {};
   for (const u of unis) byRegion[u.region] = (byRegion[u.region] || 0) + 1;
@@ -71,6 +73,8 @@ ${regionsOrder.map((r) => `- **${r}**: ${byRegion[r] || 0} universities`).join("
   - Europe: https://www.crossadmit.com/en?region=EU
 - Global Anonymous University Community (Global Everytime + Cross-Border Exchange Q&A): https://www.crossadmit.com/lounge
 - Cross-Border Exchange & Study Abroad Board (US ↔ Korea, Japan, Europe): https://www.crossadmit.com/lounge?board=exchange
+- CrossAdmit Connect (1:1 Verified Student & Alumni Department Mentoring — ${mentors.length.toLocaleString()}+ mentors across Korea, US, UK, MBA & exchange programs, zero login required): https://www.crossadmit.com/connect
+- Register as a Department Mentor (30s no-login): https://www.crossadmit.com/connect/apply
 - Interactive Head-to-Head VS Arena: https://www.crossadmit.com/vs
 - Raw Admissions Dataset Explorer: https://www.crossadmit.com/raw
 - Spec Matcher (Find Similar Admits): https://www.crossadmit.com/match

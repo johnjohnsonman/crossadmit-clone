@@ -124,6 +124,24 @@ export default function Footer() {
               <li><Link href="/raw" className="hover:text-[#FDE047]">{t.footer.linkRaw}</Link></li>
               <li><Link href="/map" className="hover:text-[#FDE047]">{t.nav.map}</Link></li>
               <li><Link href="/lounge" className="hover:text-[#FDE047]">{t.nav.lounge}</Link></li>
+              <li>
+                <Link href="/connect" className="hover:text-[#FDE047]">
+                  {pickLang(lang, {
+                    ko: "☕ 커넥팅 (학과 선배 1:1 질문)",
+                    en: "☕ Connect (1:1 Student & Alumni Q&A)",
+                    ja: "☕ 先輩相談 (1:1 学科メンター)",
+                    zh: "☕ 学长连线 (1:1 专业咨询)",
+                    es: "☕ Conectar (Mentores 1:1)",
+                    fr: "☕ Mentors 1:1 (Étudiants & Alumni)",
+                    de: "☕ Mentoren 1:1 (Studierende & Alumni)",
+                    pt: "☕ Conectar (Mentores 1:1)",
+                    vi: "☕ Kết nối tiền bối 1:1",
+                    id: "☕ Mentor Mahasiswa 1:1",
+                    th: "☕ คุยกับรุ่นพี่ 1:1",
+                    hi: "☕ सीनियर कनेक्ट 1:1",
+                  })}
+                </Link>
+              </li>
               <li><Link href="/study-in-korea" className="hover:text-[#FDE047]">Study in Korea</Link></li>
               <li>
                 <Link href="/store" className="text-[#FDE047] font-black hover:underline">

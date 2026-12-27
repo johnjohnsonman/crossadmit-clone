@@ -10,6 +10,7 @@ import { SEED_DECISION_POLLS } from "@/lib/decisionPolls";
 import { RANKING_HUBS } from "@/lib/rankingHubs";
 import { getMapFeaturedCities, getMapSummaryBundle } from "@/lib/mapStore";
 import { getAllCommunityPosts } from "@/lib/communityStore";
+import { getAllConnectMentors } from "@/lib/connectStore";
 
 /**
  * Google-Safe High-Signal Sitemap (2026 Compliance)
@@ -36,6 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/tier`, lastModified: now, changeFrequency: "daily", priority: 0.93 },
     { url: `${baseUrl}/map`, lastModified: now, changeFrequency: "weekly", priority: 0.92 },
     { url: `${baseUrl}/lounge`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
+    { url: `${baseUrl}/connect`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
+    { url: `${baseUrl}/connect/apply`, lastModified: now, changeFrequency: "weekly", priority: 0.82 },
     { url: `${baseUrl}/study-in-korea`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
     { url: `${baseUrl}/guides`, lastModified: now, changeFrequency: "daily", priority: 0.93 },
     { url: `${baseUrl}/store`, lastModified: now, changeFrequency: "weekly", priority: 0.88 },
@@ -152,6 +155,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: p.source === "user" ? 0.84 : 0.76,
     }));
 
+  // High-signal CrossAdmit Connect mentor profiles (active with real intro / reviews / Q&As only)
+  const allMentors = await getAllConnectMentors(false);
+  const connectRoutes: MetadataRoute.Sitemap = allMentors
+    .filter(
+      (m) =>
+        m.isActiveLegacy &&
+        (m.intro.trim().length >= 30 || m.reviews.length > 0 || m.qnas.length > 0)
+    )
+    .slice(0, 200)
+    .map((m) => ({
+      url: `${baseUrl}/connect/${encodeURIComponent(m.id)}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: m.tier === "live_2026" || m.reviews.length > 0 ? 0.82 : 0.76,
+    }));
+
   return [
     ...staticRoutes,
     ...cityMapRoutes,
@@ -159,6 +178,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pollRoutes,
     ...guideRoutes,
     ...communityRoutes,
+    ...connectRoutes,
     ...uniRoutes,
     ...vsRoutes,
     ...richAdmissionRoutes,

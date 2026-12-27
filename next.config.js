@@ -25,6 +25,7 @@ const nextConfig = {
       "./data/universities-picker.json.gz",
       "./data/univ-profiles-lean.json.gz",
       "./data/community-seeds.json.gz",
+      "./data/connect-mentors.json.gz",
       "./data/livewire-prebuilt.json.gz",
       "./data/livewire-meta.json",
       "./data/map-summary.json.gz",
@@ -35,6 +36,12 @@ const nextConfig = {
     ],
     "/lounge/**/*": [
       "./data/community-seeds.json.gz",
+    ],
+    "/connect": [
+      "./data/connect-mentors.json.gz",
+    ],
+    "/connect/**/*": [
+      "./data/connect-mentors.json.gz",
     ],
     "/admissions/**/*": [
       "./data/all-admissions.json",
@@ -57,6 +64,7 @@ const nextConfig = {
       "./data/univ-profiles-lean.json.gz",
       "./data/universities-lite.json",
       "./data/community-seeds.json.gz",
+      "./data/connect-mentors.json.gz",
       "./data/map-summary.json.gz",
       "./data/map-details.json.gz",
     ],
@@ -70,6 +78,7 @@ const nextConfig = {
       "./data/curated-matchups.json",
       "./data/universities.json",
       "./data/map-summary.json.gz",
+      "./data/connect-mentors.json.gz",
     ],
     "/videos": [
       "./data/universities.json",
@@ -80,10 +89,12 @@ const nextConfig = {
     "/map": [
       "./data/universities.json",
       "./data/map-summary.json.gz",
+      "./data/connect-mentors.json.gz",
     ],
     "/map/**/*": [
       "./data/universities.json",
       "./data/map-summary.json.gz",
+      "./data/connect-mentors.json.gz",
     ],
     "/llms.txt": [
       "./data/all-admissions.json",
@@ -96,6 +107,7 @@ const nextConfig = {
       "./data/crossadmit.json",
       "./data/curated-matchups.json",
       "./data/universities.json",
+      "./data/connect-mentors.json.gz",
     ],
     "/study-in-korea": [
       "./data/all-admissions.json",
@@ -172,8 +184,8 @@ const nextConfig = {
       { source: "/admissions/new", destination: "/crossadmit/register", permanent: true },
       { source: "/submit", destination: "/crossadmit/register", permanent: true },
       { source: "/submit/:path*", destination: "/crossadmit/register", permanent: true },
-      { source: "/mentors", destination: "/lounge", permanent: true },
-      { source: "/mentors/:path*", destination: "/lounge", permanent: true },
+      { source: "/mentors", destination: "/connect", permanent: true },
+      { source: "/mentors/:path*", destination: "/connect", permanent: true },
       { source: "/r/:category", destination: "/raw", permanent: true },
       { source: "/r/:category/:slug", destination: "/raw", permanent: true },
       { source: "/search", destination: "/rankings", permanent: true },

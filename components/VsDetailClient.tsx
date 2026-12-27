@@ -36,6 +36,7 @@ import VsReasonsSection, { type VsReasonsMeta } from "./VsReasonsSection";
 import VsDebateComments from "./VsDebateComments";
 import GiveToGetGuideModal from "./GiveToGetGuideModal";
 import VsRelatedCommunityStrip from "./VsRelatedCommunityStrip";
+import VsRelatedConnectStrip from "./VsRelatedConnectStrip";
 import AffiliateToolkitStrip from "./AffiliateToolkitStrip";
 import AmazonContextualShelf from "./AmazonContextualShelf";
 import type { Lang, UniversityProfile, CrossAdmitSubmission, LocalizedText, WorldRegion } from "@/lib/types";
@@ -1609,6 +1610,15 @@ export default function VsDetailClient({
 
       {/* 5. Related Anonymous Community Threads (SEO -> Community Retention Loop) */}
       <VsRelatedCommunityStrip
+        leftSlug={left.slug}
+        rightSlug={right.slug}
+        leftDisplay={leftDisplay}
+        rightDisplay={rightDisplay}
+        lang={lang}
+      />
+
+      {/* 5.5 1:1 Department Seniors (CrossAdmit Connect) */}
+      <VsRelatedConnectStrip
         leftSlug={left.slug}
         rightSlug={right.slug}
         leftDisplay={leftDisplay}

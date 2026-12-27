@@ -14,6 +14,7 @@ import { getUniversitiesLite } from "@/lib/dataStore";
 import { getHubsForUniversity } from "@/lib/rankingHubs";
 import { resolveUniNativeLang } from "@/lib/pageLang";
 import { queryCommunityFeed } from "@/lib/communityStore";
+import { getMentorsForUniversity } from "@/lib/connectStore";
 
 const BASE_URL = "https://www.crossadmit.com";
 
@@ -230,12 +231,15 @@ export default async function UniversityLoungePage({ params }: PageProps) {
     return names.en;
   };
 
-  const initialCommunity = await queryCommunityFeed({
-    school: baseUni.slug,
-    locale: nativeLang === "ko" ? "ko" : nativeLang === "ja" ? "ja" : nativeLang === "zh" ? "zh" : "en",
-    board: "all",
-    limit: 30,
-  });
+  const [initialCommunity, initialConnect] = await Promise.all([
+    queryCommunityFeed({
+      school: baseUni.slug,
+      locale: nativeLang === "ko" ? "ko" : nativeLang === "ja" ? "ja" : nativeLang === "zh" ? "zh" : "en",
+      board: "all",
+      limit: 30,
+    }),
+    getMentorsForUniversity(baseUni.slug, 3),
+  ]);
 
   return (
     <>
@@ -247,6 +251,8 @@ export default async function UniversityLoungePage({ params }: PageProps) {
         initialAdmissions={[]}
         initialRawCount={initialRawCount}
         initialCommunityPosts={initialCommunity.posts}
+        initialMentors={initialConnect.mentors}
+        initialMentorCount={initialConnect.total}
         ssrLang={nativeLang}
       />
       <GiveToGetGuideModal

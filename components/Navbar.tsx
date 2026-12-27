@@ -18,6 +18,7 @@ import {
   Flame,
   ShoppingBag,
   BookOpen,
+  Coffee,
 } from "lucide-react";
 import { useApp } from "./AppContext";
 import { useRouteLang } from "./usePageEffectiveLang";
@@ -92,6 +93,39 @@ export default function Navbar() {
         p.startsWith("/univ") ||
         p.startsWith("/forum") ||
         p.startsWith("/study-in-korea"),
+    },
+    {
+      href: "/connect",
+      label: pickLang(lang, {
+        ko: "커넥팅",
+        en: "Connect",
+        zh: "学长连线",
+        ja: "先輩相談",
+        es: "Conectar",
+        fr: "Mentors",
+        de: "Mentoren",
+        pt: "Conectar",
+        vi: "Kết nối",
+        id: "Mentor",
+        th: "รุ่นพี่ 1:1",
+        hi: "कनेक्ट",
+      }),
+      compactLabel: pickLang(lang, {
+        ko: "커넥팅",
+        en: "Connect",
+        zh: "连线",
+        ja: "先輩",
+        es: "Connect",
+        fr: "Mentors",
+        de: "Mentors",
+        pt: "Connect",
+        vi: "Kết nối",
+        id: "Mentor",
+        th: "รุ่นพี่",
+        hi: "कनेक्ट",
+      }),
+      icon: Coffee,
+      match: (p: string) => p.startsWith("/connect") || p.startsWith("/mentors"),
     },
     {
       href: "/raw",
@@ -249,8 +283,8 @@ export default function Navbar() {
             <VisitorCounterPill />
           </div>
 
-          {/* Desktop Navigation (6 Core Tabs) */}
-          <nav className="hidden xl:flex flex-1 items-center justify-center gap-1 min-w-0 overflow-hidden px-2">
+          {/* Desktop Navigation (Core Tabs — VS #1, Community #2, Connect #3) */}
+          <nav className="hidden xl:flex flex-1 items-center justify-center gap-0.5 2xl:gap-1 min-w-0 overflow-hidden px-1.5">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = item.match(pathname || "/");
@@ -258,7 +292,7 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-xl px-3 py-1.5 text-xs 2xl:text-[13.5px] font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition border ${
+                  className={`rounded-xl px-2 2xl:px-2.5 py-1.5 text-xs 2xl:text-[13px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0 transition border ${
                     active
                       ? "bg-[#1E293B] text-[#FDE047] border-slate-600 font-black shadow-sm"
                       : "text-slate-300 border-transparent hover:bg-slate-800/80 hover:text-white"
@@ -364,20 +398,20 @@ export default function Navbar() {
                 ),
               },
               {
-                href: "/raw",
+                href: "/connect",
                 label: navItems[2].compactLabel,
+                icon: Coffee,
+                active: Boolean(pathname?.startsWith("/connect")),
+              },
+              {
+                href: "/raw",
+                label: navItems[3].compactLabel,
                 icon: Database,
                 active: Boolean(pathname?.startsWith("/raw") || pathname?.startsWith("/admissions")),
               },
               {
-                href: "/poll",
-                label: navItems[3].compactLabel,
-                icon: Flame,
-                active: Boolean(pathname?.startsWith("/poll")),
-              },
-              {
                 href: "/map",
-                label: navItems[5].compactLabel,
+                label: navItems[6].compactLabel,
                 icon: Map,
                 active: Boolean(pathname?.startsWith("/map")),
               },

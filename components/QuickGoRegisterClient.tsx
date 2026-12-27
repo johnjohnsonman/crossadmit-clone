@@ -246,6 +246,7 @@ export default function QuickGoRegisterClient() {
   // Post-submit state
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [submittedSummary, setSubmittedSummary] = useState<{
+    enrolledSlug: string;
     enrolledName: string;
     enrolledNameEn: string;
     enrolledMajor: string;
@@ -607,6 +608,7 @@ export default function QuickGoRegisterClient() {
 
       setSubmittedId(json.id);
       setSubmittedSummary({
+        enrolledSlug: enrolledUni.slug,
         enrolledName: pickText(enrolledUni.name, uiLang),
         enrolledNameEn: enrolledUni.name.en,
         enrolledMajor: cleanRegMajor,
@@ -839,6 +841,28 @@ export default function QuickGoRegisterClient() {
               </Link>
             </div>
           )}
+
+          {/* CrossAdmit Connect 1-click Mentor Signup CTA (auto-prefilled with school & major!) */}
+          <div className="rounded-xl border-2 border-[#111111] bg-white p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="text-xs sm:text-sm font-black text-[#111111]">
+                {isKo
+                  ? `☕ 후배에게 ${submittedSummary.enrolledName}${submittedSummary.enrolledMajor ? ` ${submittedSummary.enrolledMajor}` : ""} 알려주기`
+                  : `☕ Share real insights on ${submittedSummary.enrolledName} with future applicants`}
+              </div>
+              <p className="text-xs text-stone-600">
+                {isKo
+                  ? "학교·학과는 자동 채워집니다. 얼굴 사진·실명 비공개 · 1:1 질문 요청 시에만 답변 (30초 완료)"
+                  : "School & major are prefilled. No face photos or real name required — takes 30 seconds."}
+              </p>
+            </div>
+            <Link
+              href={`/connect/apply?school=${encodeURIComponent(submittedSummary.enrolledSlug)}&major=${encodeURIComponent(submittedSummary.enrolledMajor || "")}`}
+              className="nb-btn bg-[#FDE047] text-[#111111] px-3.5 py-2 text-xs font-black inline-flex items-center gap-1 shrink-0"
+            >
+              <span>{isKo ? "30초 선배 등록하기 →" : "Register as Mentor →"}</span>
+            </Link>
+          </div>
 
           <AmazonContextualShelf
             mode="congrats"

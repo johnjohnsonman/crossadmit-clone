@@ -7,6 +7,8 @@ const PREFIX_ADM = `${PREFIX_ROOT}/admissions/`;
 const PREFIX_VS_COMMENTS = `${PREFIX_ROOT}/vs-comments/`;
 const PREFIX_POLLS = `${PREFIX_ROOT}/polls/`;
 const PREFIX_COMMUNITY = `${PREFIX_ROOT}/community/`;
+const PREFIX_CONNECT_MENTORS = `${PREFIX_ROOT}/connect-mentors/`;
+const PREFIX_CONNECT_REQUESTS = `${PREFIX_ROOT}/connect-requests/`;
 
 const DEFAULT_CACHE_TTL_MS = 60_000;
 const BLOB_READ_TIMEOUT_MS = 1500;
@@ -231,4 +233,16 @@ export async function fetchSingleCommunityPostFromBlob<T>(id: string): Promise<T
   } catch {
     return null;
   }
+}
+
+export async function saveConnectMentorToBlob<T extends { id: string }>(mentor: T) {
+  return putJsonBlob(`${PREFIX_CONNECT_MENTORS}${safeKey(mentor.id)}.json`, mentor);
+}
+
+export async function fetchConnectMentorsFromBlob<T>(forceFresh = false): Promise<T[]> {
+  return listJsonBlobs<T>(PREFIX_CONNECT_MENTORS, forceFresh, 60_000, 200);
+}
+
+export async function saveConnectRequestToBlob<T extends { id: string }>(reqRecord: T) {
+  return putJsonBlob(`${PREFIX_CONNECT_REQUESTS}${safeKey(reqRecord.id)}.json`, reqRecord);
 }

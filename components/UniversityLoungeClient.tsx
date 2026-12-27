@@ -21,6 +21,9 @@ import {
   PenSquare,
   Flame,
   Plus,
+  Coffee,
+  UserPlus,
+  CheckCircle2,
 } from "lucide-react";
 import { usePageEffectiveLang } from "@/components/usePageEffectiveLang";
 import { usePassEntitlement } from "@/components/usePassEntitlement";
@@ -46,6 +49,9 @@ import type {
   UniversityPhoto,
 } from "@/lib/types";
 import type { ComputedComparison } from "@/lib/dataStore";
+import type { ConnectMentor } from "@/lib/connectTypes";
+
+type PublicConnectMentor = Omit<ConnectMentor, "privateContact">;
 
 type TabKey = "free" | "db" | "media";
 
@@ -56,6 +62,8 @@ export interface UniversityLoungeClientProps {
   initialAdmissions?: AdmissionRecord[];
   initialRawCount?: number | null;
   initialCommunityPosts?: CommunityPost[];
+  initialMentors?: PublicConnectMentor[];
+  initialMentorCount?: number;
   ssrLang?: Lang;
 }
 
@@ -91,6 +99,8 @@ function UniversityLoungeDetailInner({
   initialAdmissions = [],
   initialRawCount = null,
   initialCommunityPosts = [],
+  initialMentors = [],
+  initialMentorCount = 0,
   ssrLang,
 }: UniversityLoungeClientProps) {
   const params = useParams();
@@ -1220,7 +1230,88 @@ function UniversityLoungeDetailInner({
               </div>
             )}
 
-            {/* Card 2: Admissions DB Jump */}
+            {/* Card 2: Connecting 1:1 Department Seniors */}
+            <div className="nb-box bg-white p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-black text-[#111111] inline-flex items-center gap-1.5">
+                  <Coffee className="w-3.5 h-3.5 text-amber-600" />
+                  <span>
+                    {isKo
+                      ? `학과 선배 커넥팅${initialMentorCount > 0 ? ` (${initialMentorCount}명)` : ""}`
+                      : `1:1 Senior Connect${initialMentorCount > 0 ? ` (${initialMentorCount})` : ""}`}
+                  </span>
+                </h3>
+                {initialMentorCount > 0 && (
+                  <Link
+                    href={`/connect?school=${encodeURIComponent(university.slug)}`}
+                    className="text-[11px] font-bold text-stone-500 hover:text-[#111111] underline"
+                  >
+                    {isKo ? "전체 보기 →" : "View all →"}
+                  </Link>
+                )}
+              </div>
+
+              {initialMentors.length > 0 ? (
+                <div className="space-y-2">
+                  {initialMentors.map((m) => (
+                    <Link
+                      key={m.id}
+                      href={`/connect/${encodeURIComponent(m.id)}`}
+                      className="ca-board-row block rounded-lg border border-stone-200 hover:border-[#18181B] bg-[#FAFAF9] p-2.5 space-y-1 transition"
+                    >
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="text-xs font-black text-[#111111] truncate inline-flex items-center gap-1">
+                          <span>{m.primarySchool.major || (isKo ? "재학생·졸업생" : "Student/Alumni")}</span>
+                          {m.verifiedSchool && (
+                            <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                          )}
+                        </span>
+                        <span className="text-[10.5px] font-bold text-stone-500 shrink-0">
+                          {m.nickname}
+                        </span>
+                      </div>
+                      {(m.greeting || m.intro) && (
+                        <p className="text-[11px] text-stone-600 line-clamp-1">
+                          {m.greeting || m.intro}
+                        </p>
+                      )}
+                    </Link>
+                  ))}
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <Link
+                      href={`/connect?school=${encodeURIComponent(university.slug)}`}
+                      className="text-[11px] font-black text-[#111111] hover:underline"
+                    >
+                      {isKo ? "선배에게 1:1 질문하기 →" : "Ask a senior 1:1 →"}
+                    </Link>
+                    <Link
+                      href={`/connect/apply?school=${encodeURIComponent(university.slug)}`}
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-stone-500 hover:text-[#111111]"
+                    >
+                      <UserPlus className="w-3 h-3" />
+                      <span>{isKo ? "선배 등록" : "Join"}</span>
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    {isKo
+                      ? `${displayName} 재학생·졸업생이라면 30초 선배 등록하고 후배 질문에 답해 보세요 (전체 DB 30일 무료).`
+                      : `Current student or alum at ${displayName}? Register in 30s to answer 1:1 questions (30-day Raw DB unlock).`}
+                  </p>
+                  <Link
+                    href={`/connect/apply?school=${encodeURIComponent(university.slug)}`}
+                    className="w-full rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] py-2 text-xs font-black inline-flex items-center justify-center gap-1.5 transition"
+                  >
+                    <UserPlus className="w-3.5 h-3.5" />
+                    <span>{isKo ? `${displayName} 첫 선배 등록하기` : "Be First Senior Mentor"}</span>
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Card 3: Admissions DB Jump */}
             <div className="nb-box bg-[#18181B] text-white p-4 space-y-2.5">
               <div className="flex items-center justify-between text-xs font-black">
                 <span className="text-[#FDE047] inline-flex items-center gap-1.5">
