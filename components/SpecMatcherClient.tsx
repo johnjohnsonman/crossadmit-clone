@@ -18,6 +18,9 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/components/AppContext";
+import { usePassEntitlement } from "@/components/usePassEntitlement";
+import SoftBlurPaywallCard from "@/components/SoftBlurPaywallCard";
+import { FREE_MATCH_LIMIT } from "@/lib/premium";
 import { getUi12 } from "@/lib/locales12";
 import MajorAutocomplete from "@/components/MajorAutocomplete";
 import { formatUniversityName } from "@/lib/i18n";
@@ -165,6 +168,7 @@ const PRESETS = [
 
 export default function SpecMatcherClient() {
   const { lang } = useApp();
+  const { unlocked: passUnlocked } = usePassEntitlement();
   const searchParams = useSearchParams();
   const isKo = lang === "ko";
   const ui = getUi12(lang);
@@ -984,7 +988,8 @@ export default function SpecMatcherClient() {
                 : "No matching applicants found. Try a quick preset above or broaden your profile filters."}
             </div>
           ) : (
-            result.matches.map((m) => {
+            <>
+              {(passUnlocked ? result.matches : result.matches.slice(0, FREE_MATCH_LIMIT)).map((m) => {
               const isOpen = expandedId === m.id;
               const badgeStatus = m.targetOutcome || m.status;
               const formatStatus = (st: string) => {
@@ -1193,7 +1198,44 @@ export default function SpecMatcherClient() {
                   )}
                 </article>
               );
-            })
+            })}
+
+              {!passUnlocked && result.matches.length > FREE_MATCH_LIMIT && (
+                <div className="relative bg-[#FAFAF9]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none select-none blur-[4.5px] opacity-65 divide-y divide-stone-200 bg-white"
+                  >
+                    {result.matches.slice(FREE_MATCH_LIMIT, FREE_MATCH_LIMIT + 3).map((teaser) => (
+                      <div
+                        key={`m-blur-${teaser.id}`}
+                        className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-xs"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span className="rounded bg-[#FDE047] px-2 py-0.5 font-black text-[#111111]">
+                            {teaser.similarity}%
+                          </span>
+                          <span className="font-black text-[#111111]">{teaser.university}</span>
+                          <span className="text-stone-600 font-bold">{teaser.major}</span>
+                        </div>
+                        <span className="text-stone-500 font-bold">
+                          {teaser.gpa ? `GPA ${teaser.gpa}` : ""} {teaser.testDisplay || ""}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="px-4 py-6 -mt-10 relative z-10 bg-gradient-to-t from-[#FAFAF9] via-[#FAFAF9]/95 to-transparent pt-12">
+                    <SoftBlurPaywallCard
+                      source="match"
+                      lockedCount={Math.max(1, (result.matchedPoolSize || result.matches.length) - FREE_MATCH_LIMIT)}
+                      totalCount={Math.max(result.matches.length, result.matchedPoolSize || 0)}
+                      contextLabel={isKo ? "내 스펙 유사 지원자" : "similar-spec applicant"}
+                      compact
+                    />
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>

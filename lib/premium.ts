@@ -9,7 +9,12 @@ export interface PassEntitlement {
   expiresAt?: string;
 }
 
-export const FREE_RAW_LIMIT = 30;
+export const FREE_RAW_LIMIT = 8;
+export const FREE_VS_RAW_LIMIT = 5;
+export const FREE_UNIV_RAW_LIMIT = 8;
+export const FREE_MATCH_LIMIT = 3;
+export const G2G_ADMISSION_DAYS = 7;
+export const G2G_MENTOR_DAYS = 30;
 export const PASS_COOKIE_NAME = "ca_pass_v1";
 export const G2G_COOKIE_NAME = "ca_g2g_v1";
 export const PASS_STORAGE_KEY = "crossadmit_pass_v1";

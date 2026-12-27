@@ -17,6 +17,7 @@ export async function POST(request: Request) {
       preferredFormat?: string;
       message?: string;
       replyContact?: string;
+      isPassHolder?: boolean;
     };
 
     const mentorId = String(body.mentorId || "").trim();
@@ -41,6 +42,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: "선배 프로필을 찾을 수 없습니다." }, { status: 404 });
     }
 
+    const cookieHeader = request.headers.get("cookie") || "";
+    const hasPassCookie = cookieHeader.includes("ca_pass_v1=");
+
     const reqRecord: ConnectRequestRecord = {
       id: `creq-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
       mentorId: mentor.id,
@@ -57,6 +61,7 @@ export async function POST(request: Request) {
         : "text") as ConnectRequestRecord["preferredFormat"],
       message,
       replyContact,
+      isPassHolder: Boolean(hasPassCookie || body.isPassHolder),
       createdAt: new Date().toISOString(),
       status: "pending",
     };

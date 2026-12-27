@@ -38,6 +38,9 @@ import VsDebateComments from "./VsDebateComments";
 import GiveToGetGuideModal from "./GiveToGetGuideModal";
 import VsRelatedCommunityStrip from "./VsRelatedCommunityStrip";
 import VsRelatedConnectStrip from "./VsRelatedConnectStrip";
+import SoftBlurPaywallCard from "./SoftBlurPaywallCard";
+import { usePassEntitlement } from "./usePassEntitlement";
+import { FREE_VS_RAW_LIMIT } from "@/lib/premium";
 import AffiliateToolkitStrip from "./AffiliateToolkitStrip";
 import AmazonContextualShelf from "./AmazonContextualShelf";
 import type { Lang, UniversityProfile, CrossAdmitSubmission, LocalizedText, WorldRegion } from "@/lib/types";
@@ -105,6 +108,7 @@ export default function VsDetailClient({
 }) {
   const router = useRouter();
   const { verifiedOnly, t } = useApp();
+  const { unlocked: passUnlocked } = usePassEntitlement();
   const lang = usePageEffectiveLang(ssrLang);
 
   const [allUnis, setAllUnis] = useState<AutocompleteUniversity[]>([]);
@@ -968,7 +972,7 @@ export default function VsDetailClient({
           <>
             {/* Mobile Zero-Horizontal-Scroll Raw Selection Cards (< 768px) */}
             <div className="lg:hidden divide-y divide-stone-200">
-              {filteredRawRows.slice(0, rawVisible).map((s) => {
+              {filteredRawRows.slice(0, passUnlocked ? rawVisible : Math.min(rawVisible, FREE_VS_RAW_LIMIT)).map((s) => {
                 const isLeftChoice =
                   s.choiceSide === "LEFT" ||
                   (!s.choiceSide &&
@@ -1165,7 +1169,7 @@ export default function VsDetailClient({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-200">
-                  {filteredRawRows.slice(0, rawVisible).map((s) => {
+                  {filteredRawRows.slice(0, passUnlocked ? rawVisible : Math.min(rawVisible, FREE_VS_RAW_LIMIT)).map((s) => {
                     const isLeftChoice =
                       s.choiceSide === "LEFT" ||
                       (!s.choiceSide &&
@@ -1397,28 +1401,62 @@ export default function VsDetailClient({
               </table>
             </div>
 
-            {rawVisible < filteredRawRows.length && (
-              <div className="p-3.5 bg-[#FAFAF9] border-t border-stone-200 flex flex-wrap items-center justify-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setRawVisible(filteredRawRows.length)}
-                  className="nb-btn bg-[#18181B] text-[#FDE047] px-5 py-2 text-xs font-black cursor-pointer"
+            {!passUnlocked && filteredRawRows.length > FREE_VS_RAW_LIMIT ? (
+              <div className="relative bg-[#FAFAF9] border-t border-stone-200">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none select-none blur-[4.5px] opacity-65 divide-y divide-stone-200 bg-white px-4"
                 >
-                  {tpl(vc.expandAllBtn, {
-                    total: filteredRawRows.length.toLocaleString(),
-                    shown: Math.min(rawVisible, filteredRawRows.length),
-                  })}
-                </button>
-                <Link
-                  href={
-                    data.rawPageHref ||
-                    `/raw?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(right.slug)}`
-                  }
-                  className="nb-btn bg-[#FDE047] text-[#111111] px-4 py-2 text-xs font-black"
-                >
-                  {vc.openFullRawView}
-                </Link>
+                  {filteredRawRows.slice(FREE_VS_RAW_LIMIT, FREE_VS_RAW_LIMIT + 3).map((teaser) => (
+                    <div
+                      key={`vs-blur-${teaser.id}`}
+                      className="py-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-mono font-bold text-stone-500">{teaser.year || 2026}</span>
+                        <span className="font-black text-[#111111]">{teaser.registeredUniversity}</span>
+                        <span className="text-stone-600 font-bold">{teaser.registeredMajor}</span>
+                      </div>
+                      <span className="text-stone-500 truncate max-w-[260px]">
+                        {teaser.review || teaser.quote || "복수합격 스펙 및 최종 선택 사유 원문"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div className="px-4 py-6 -mt-10 relative z-10 bg-gradient-to-t from-[#FAFAF9] via-[#FAFAF9]/95 to-transparent pt-12">
+                  <SoftBlurPaywallCard
+                    source="vs_raw"
+                    lockedCount={Math.max(1, totalPairCount - FREE_VS_RAW_LIMIT)}
+                    totalCount={totalPairCount}
+                    contextLabel={`${leftDisplay} vs ${rightDisplay}`}
+                    compact
+                  />
+                </div>
               </div>
+            ) : (
+              rawVisible < filteredRawRows.length && (
+                <div className="p-3.5 bg-[#FAFAF9] border-t border-stone-200 flex flex-wrap items-center justify-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setRawVisible(filteredRawRows.length)}
+                    className="nb-btn bg-[#18181B] text-[#FDE047] px-5 py-2 text-xs font-black cursor-pointer"
+                  >
+                    {tpl(vc.expandAllBtn, {
+                      total: filteredRawRows.length.toLocaleString(),
+                      shown: Math.min(rawVisible, filteredRawRows.length),
+                    })}
+                  </button>
+                  <Link
+                    href={
+                      data.rawPageHref ||
+                      `/raw?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(right.slug)}`
+                    }
+                    className="nb-btn bg-[#FDE047] text-[#111111] px-4 py-2 text-xs font-black"
+                  >
+                    {vc.openFullRawView}
+                  </Link>
+                </div>
+              )
             )}
           </>
         )}

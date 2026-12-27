@@ -16,6 +16,8 @@ import {
   Trash2,
   Trophy,
   X,
+  Star,
+  EyeOff,
 } from "lucide-react";
 import type { Comment } from "@/lib/types";
 import { useApp } from "@/components/AppContext";
@@ -116,6 +118,62 @@ export default function AdmissionDetailView({
   const [deletePw, setDeletePw] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [deleteErr, setDeleteErr] = useState("");
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminPicked, setAdminPicked] = useState(false);
+  const [adminBadge, setAdminBadge] = useState("인기 추천");
+  const [adminMsg, setAdminMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/admin/me", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j) => {
+        if (j?.isAdmin) {
+          setIsAdmin(true);
+          fetch("/api/admissions/engage")
+            .then((er) => er.json())
+            .then((ej) => {
+              const hit = (ej?.popularPicks || []).find(
+                (p: { recordId: string; badge?: string }) => p.recordId === recordId
+              );
+              if (hit) {
+                setAdminPicked(true);
+                if (hit.badge) setAdminBadge(hit.badge);
+              }
+            })
+            .catch(() => {});
+        }
+      })
+      .catch(() => {});
+  }, [recordId]);
+
+  const handleAdminPickToggle = async () => {
+    setAdminMsg(null);
+    const next = !adminPicked;
+    const res = await fetch("/api/admin/picks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: next ? "add" : "remove",
+        recordId,
+        badge: adminBadge.trim() || "인기 추천",
+      }),
+    });
+    if (res.ok) {
+      setAdminPicked(next);
+      setAdminMsg(next ? "⭐ 인기 DB에 등록되었습니다!" : "인기 DB에서 해제되었습니다.");
+    }
+  };
+
+  const handleAdminHide = async () => {
+    const res = await fetch("/api/admin/hidden", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "hide", recordId }),
+    });
+    if (res.ok) {
+      setAdminMsg("🙈 이 기록이 라이브 목록에서 숨김 처리되었습니다.");
+    }
+  };
 
   useEffect(() => {
     if (!isUserSubmitted || typeof window === "undefined") return;
@@ -246,6 +304,50 @@ export default function AdmissionDetailView({
           </Link>
         </div>
       </div>
+
+      {/* Admin-Only Quick Curate & Hide Floating Bar (Invisible to normal users!) */}
+      {isAdmin && (
+        <div className="rounded-xl border-2 border-[#18181B] bg-[#FEFCE8] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded bg-[#18181B] text-[#FDE047] px-2 py-0.5 text-[10px] font-black">
+              ADMIN
+            </span>
+            <input
+              type="text"
+              value={adminBadge}
+              onChange={(e) => setAdminBadge(e.target.value.slice(0, 24))}
+              placeholder="인기 배지 (예: 의대 4관왕)"
+              className="rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-bold w-36"
+            />
+            <button
+              type="button"
+              onClick={() => void handleAdminPickToggle()}
+              className={`rounded-lg border px-3 py-1 font-black inline-flex items-center gap-1 cursor-pointer ${
+                adminPicked
+                  ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
+                  : "bg-white text-stone-700 border-stone-300 hover:border-[#18181B]"
+              }`}
+            >
+              <Star className={`w-3.5 h-3.5 ${adminPicked ? "fill-current" : ""}`} />
+              <span>{adminPicked ? "인기 DB 픽 해제" : "인기 DB로 픽"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleAdminHide()}
+              className="rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1 font-black inline-flex items-center gap-1 cursor-pointer"
+            >
+              <EyeOff className="w-3.5 h-3.5" />
+              <span>오염 DB 숨김</span>
+            </button>
+          </div>
+          <div className="flex items-center gap-2">
+            {adminMsg && <span className="font-black text-emerald-700">{adminMsg}</span>}
+            <Link href="/admin" className="underline font-black text-stone-600 hover:text-[#111111]">
+              어드민 열기 →
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Inline Owner / Password Delete Confirmation Panel */}
       {deleteOpen && isUserSubmitted && (

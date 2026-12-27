@@ -568,9 +568,9 @@ export default function QuickGoRegisterClient() {
         enrolled_slug: enrolledUni.slug,
       });
 
-      // Immediately unlock 30-day Give-to-Get access in client state & refresh server cookie state
+      // Immediately unlock 7-day Give-to-Get trial in client state & refresh server cookie state
       try {
-        const days = Number(json.g2gUnlockedDays) || 30;
+        const days = Number(json.g2gUnlockedDays) || 7;
         const now = Date.now();
         window.localStorage.setItem(
           PASS_STORAGE_KEY,

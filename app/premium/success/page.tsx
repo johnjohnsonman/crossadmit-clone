@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2, ArrowRight, AlertCircle } from "lucide-react";
 import { PASS_STORAGE_KEY } from "@/lib/premium";
+import { trackGaEvent } from "@/lib/analytics";
 import { useApp } from "@/components/AppContext";
 import { getUi12 } from "@/lib/locales12";
 
@@ -56,6 +57,7 @@ function PremiumSuccessInner() {
           } catch {
             // ignore
           }
+          trackGaEvent("pass_unlocked", { tier: json.tier || "season", source: "polar_checkout" });
           setStatus("success");
           return;
         }

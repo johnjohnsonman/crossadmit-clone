@@ -75,7 +75,28 @@ export default function Footer() {
             <p className="text-stone-500">
               © 2026–2027 CrossAdmit. Statistical transparency for university applicants worldwide.
             </p>
-            <p className="text-[11px] text-stone-400">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-stone-400">
+              <a href="mailto:hello@crossadmit.com" className="hover:text-[#FDE047] transition">
+                hello@crossadmit.com
+              </a>
+              <span className="text-stone-700">·</span>
+              <a href="mailto:support@crossadmit.com" className="hover:text-[#FDE047] transition">
+                support@crossadmit.com
+              </a>
+              <span className="text-stone-700">·</span>
+              <a href="mailto:sales@crossadmit.com" className="hover:text-[#A3E635] transition">
+                sales@crossadmit.com
+              </a>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold text-stone-400">
+              <Link href="/terms" className="hover:text-[#FDE047] underline underline-offset-2">
+                {lang === "ko" ? "이용약관 · 7일 환불정책" : "Terms & Refunds"}
+              </Link>
+              <Link href="/privacy" className="hover:text-[#FDE047] underline underline-offset-2">
+                {lang === "ko" ? "개인정보처리방침" : "Privacy Policy"}
+              </Link>
+            </div>
+            <p className="text-[11px] text-stone-500">
               As an Amazon Associate, CrossAdmit earns from qualifying purchases.
             </p>
           </div>

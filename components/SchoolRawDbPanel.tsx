@@ -18,7 +18,10 @@ import {
 } from "lucide-react";
 import type { LiveWireRecord } from "@/app/api/livewire/route";
 import UniversityEmblem from "./UniversityEmblem";
+import SoftBlurPaywallCard from "./SoftBlurPaywallCard";
 import { useApp } from "./AppContext";
+import { usePassEntitlement } from "./usePassEntitlement";
+import { FREE_UNIV_RAW_LIMIT } from "@/lib/premium";
 import { formatUniversityName } from "@/lib/i18n";
 import { pickLang } from "@/lib/siteTranslations";
 
@@ -54,6 +57,7 @@ export default function SchoolRawDbPanel({
   onCountLoaded?: (count: number) => void;
 }) {
   const { lang } = useApp();
+  const { unlocked: passUnlocked } = usePassEntitlement();
   const [records, setRecords] = useState<LiveWireRecord[]>([]);
   const [totalFiltered, setTotalFiltered] = useState<number>(0);
   const [hasMore, setHasMore] = useState<boolean>(false);
@@ -176,7 +180,8 @@ export default function SchoolRawDbPanel({
       )}`
     : `/crossadmit/register?left=${encodeURIComponent(schoolSlug)}`;
 
-  const visibleRows = records;
+  const visibleRows = passUnlocked ? records : records.slice(0, FREE_UNIV_RAW_LIMIT);
+  const isUnivPaywallGated = !passUnlocked && totalFiltered > FREE_UNIV_RAW_LIMIT;
   const remaining = Math.max(0, totalFiltered - visibleRows.length);
   const isKo = lang === "ko";
   const ui = {
@@ -849,46 +854,82 @@ export default function SchoolRawDbPanel({
             </table>
           </div>
 
-          {/* Footer: One-Click Expand All + Dedicated Page + Contribute CTA */}
-          <div className="px-4 py-3 bg-[#FAFAF9] border-t border-stone-200 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-            <div className="flex flex-wrap items-center gap-2">
-              {remaining > 0 ? (
-                <button
-                  type="button"
-                  disabled={loadingMore}
-                  onClick={() => void handleLoadMore(Math.min(remaining, 80))}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-[#18181B] text-[#FDE047] disabled:opacity-50 px-3.5 py-1.5 text-xs font-black cursor-pointer"
+          {/* Footer: Blur Paywall OR Expand All + Dedicated Page + Contribute CTA */}
+          {isUnivPaywallGated ? (
+            <div className="relative bg-[#FAFAF9] border-t border-stone-200">
+              {records.slice(FREE_UNIV_RAW_LIMIT, FREE_UNIV_RAW_LIMIT + 3).length > 0 && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none select-none blur-[4.5px] opacity-65 divide-y divide-stone-200 bg-white px-4"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>
-                    {loadingMore
-                      ? ui.loadingMore
-                      : remaining <= 80
-                      ? ui.showAllRem(remaining)
-                      : ui.loadMoreRem(remaining)}
-                  </span>
-                </button>
-              ) : (
-                <span className="font-bold text-stone-500">
-                  {ui.allShown}
-                </span>
+                  {records.slice(FREE_UNIV_RAW_LIMIT, FREE_UNIV_RAW_LIMIT + 3).map((teaser) => (
+                    <div
+                      key={`u-blur-${teaser.id}`}
+                      className="py-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-mono font-bold text-stone-500">{teaser.year}</span>
+                        <span className="font-black text-[#111111]">{teaser.registeredUniversity}</span>
+                        <span className="text-stone-600 font-bold">{teaser.major}</span>
+                      </div>
+                      <span className="text-stone-500 truncate max-w-[240px]">
+                        {teaser.review || "합격자 스펙 및 선택 사유 원문"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               )}
+              <div className="px-4 py-5 -mt-10 relative z-10 bg-gradient-to-t from-[#FAFAF9] via-[#FAFAF9]/95 to-transparent pt-12">
+                <SoftBlurPaywallCard
+                  source="univ_raw"
+                  lockedCount={remaining}
+                  totalCount={totalFiltered}
+                  contextLabel={schoolName}
+                  compact
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="px-4 py-3 bg-[#FAFAF9] border-t border-stone-200 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+              <div className="flex flex-wrap items-center gap-2">
+                {remaining > 0 ? (
+                  <button
+                    type="button"
+                    disabled={loadingMore}
+                    onClick={() => void handleLoadMore(Math.min(remaining, 80))}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#18181B] bg-[#18181B] text-[#FDE047] disabled:opacity-50 px-3.5 py-1.5 text-xs font-black cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>
+                      {loadingMore
+                        ? ui.loadingMore
+                        : remaining <= 80
+                        ? ui.showAllRem(remaining)
+                        : ui.loadMoreRem(remaining)}
+                    </span>
+                  </button>
+                ) : (
+                  <span className="font-bold text-stone-500">
+                    {ui.allShown}
+                  </span>
+                )}
+                <Link
+                  href={rawPageHref}
+                  className="rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-3 py-1.5 text-xs font-black"
+                >
+                  {ui.openRawPage}
+                </Link>
+              </div>
+
               <Link
-                href={rawPageHref}
-                className="rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-3 py-1.5 text-xs font-black"
+                href={registerHref}
+                className="inline-flex items-center gap-1 font-black text-[#111111] hover:underline"
               >
-                {ui.openRawPage}
+                <FilePlus2 className="w-3.5 h-3.5" />
+                <span>{ui.contributeCta}</span>
               </Link>
             </div>
-
-            <Link
-              href={registerHref}
-              className="inline-flex items-center gap-1 font-black text-[#111111] hover:underline"
-            >
-              <FilePlus2 className="w-3.5 h-3.5" />
-              <span>{ui.contributeCta}</span>
-            </Link>
-          </div>
+          )}
         </>
       )}
     </section>

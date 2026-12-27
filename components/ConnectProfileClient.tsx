@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -13,14 +14,18 @@ import {
   Star,
   Briefcase,
   Sparkles,
+  Trash2,
+  Zap,
+  UserPlus,
 } from "lucide-react";
 import { useApp } from "./AppContext";
+import { usePassEntitlement } from "./usePassEntitlement";
 import { useRouteLang } from "./usePageEffectiveLang";
 import UniversityEmblem from "./UniversityEmblem";
 import type { ConnectMentor } from "@/lib/connectTypes";
 import type { Lang } from "@/lib/types";
 
-type PublicMentor = Omit<ConnectMentor, "privateContact">;
+type PublicMentor = Omit<ConnectMentor, "privateContact" | "passwordHash" | "authorTokenHash">;
 
 export default function ConnectProfileClient({
   mentor,
@@ -29,14 +34,62 @@ export default function ConnectProfileClient({
   mentor: PublicMentor;
   related?: PublicMentor[];
 }) {
+  const router = useRouter();
   const { lang: appLang } = useApp();
+  const { unlocked: passUnlocked, tier: passTier } = usePassEntitlement();
   const routeLang = useRouteLang();
   const lang: Lang = routeLang || appLang || "ko";
   const isKo = lang === "ko";
+  const isPaidPass = passUnlocked && (passTier === "season" || passTier === "pro");
 
   const ps = mentor.primarySchool;
   const primarySchoolName = isKo ? ps.name.ko : ps.name.en || ps.name.ko;
   const displayTags = isKo ? mentor.tagsKo : mentor.tagsEn.length ? mentor.tagsEn : mentor.tagsKo;
+
+  const isLiveSelfMentor = mentor.id.startsWith("cm-live-");
+  const [isOwnerBrowser, setIsOwnerBrowser] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePw, setDeletePw] = useState("");
+  const [deleting, setDeleting] = useState(false);
+  const [deleteErr, setDeleteErr] = useState("");
+
+  useEffect(() => {
+    if (!isLiveSelfMentor || typeof window === "undefined") return;
+    try {
+      const mine = JSON.parse(window.localStorage.getItem("ca_my_mentors_v1") || "{}") as Record<string, boolean>;
+      if (mine[mentor.id]) setIsOwnerBrowser(true);
+    } catch {
+      // ignore
+    }
+  }, [isLiveSelfMentor, mentor.id]);
+
+  const handleDeleteProfile = async () => {
+    if (deleting) return;
+    setDeleteErr("");
+    setDeleting(true);
+    try {
+      const authorToken =
+        typeof window !== "undefined" ? window.localStorage.getItem("ca_author_token_v1") || "" : "";
+      const res = await fetch(`/api/connect/${encodeURIComponent(mentor.id)}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          password: deletePw.trim() || undefined,
+          authorToken: authorToken || undefined,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        setDeleteErr(json.error || (isKo ? "삭제에 실패했습니다." : "Failed to delete."));
+        setDeleting(false);
+        return;
+      }
+      router.push("/connect");
+    } catch {
+      setDeleteErr(isKo ? "네트워크 오류가 발생했습니다." : "Network error.");
+      setDeleting(false);
+    }
+  };
 
   // Zero-login 1:1 connection request form state
   const [reqRole, setReqRole] = useState<"applicant" | "student" | "parent" | "exchange">("applicant");
@@ -81,6 +134,7 @@ export default function ConnectProfileClient({
           preferredFormat,
           message: message.trim(),
           replyContact: replyContact.trim(),
+          isPassHolder: isPaidPass,
         }),
       });
       const json = await res.json();
@@ -118,13 +172,64 @@ export default function ConnectProfileClient({
             </Link>
           )}
         </div>
-        <Link
-          href="/connect/apply"
-          className="text-xs font-bold text-stone-600 hover:text-[#111111] underline"
-        >
-          {isKo ? "나도 선배 멘토 등록하기 →" : "Become a Mentor →"}
-        </Link>
+        <div className="flex items-center gap-2.5">
+          {isLiveSelfMentor && (isOwnerBrowser || mentor.hasPassword) && (
+            <button
+              type="button"
+              onClick={() => setDeleteOpen((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 px-2.5 py-1.5 text-xs font-bold text-rose-700 cursor-pointer"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>{isKo ? "내 프로필 삭제" : "Delete Profile"}</span>
+            </button>
+          )}
+          <Link
+            href={`/connect/apply${ps.slug ? `?school=${encodeURIComponent(ps.slug)}` : ""}`}
+            className="text-xs font-bold text-stone-600 hover:text-[#111111] underline"
+          >
+            {isKo ? "나도 선배 멘토 등록하기 →" : "Become a Mentor →"}
+          </Link>
+        </div>
       </div>
+
+      {deleteOpen && (
+        <div className="nb-box bg-rose-50 border-rose-300 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-0.5 text-xs">
+            <div className="font-black text-rose-900">
+              {isKo ? "이 선배 프로필을 영구 삭제할까요?" : "Permanently delete this mentor profile?"}
+            </div>
+            <div className="text-rose-700 font-medium">
+              {isOwnerBrowser
+                ? isKo
+                  ? "등록한 브라우저에서 확인되었습니다. 바로 삭제할 수 있습니다."
+                  : "Verified from your posting browser — ready to delete."
+                : isKo
+                ? "등록 시 설정한 삭제 비밀번호를 입력해 주세요."
+                : "Enter the delete PIN you set when publishing."}
+            </div>
+            {deleteErr && <p className="text-rose-700 font-black pt-1">{deleteErr}</p>}
+          </div>
+          <div className="flex items-center gap-2">
+            {!isOwnerBrowser && (
+              <input
+                type="password"
+                value={deletePw}
+                onChange={(e) => setDeletePw(e.target.value)}
+                placeholder={isKo ? "삭제 비밀번호" : "Delete PIN"}
+                className="rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-bold w-36"
+              />
+            )}
+            <button
+              type="button"
+              disabled={deleting}
+              onClick={() => void handleDeleteProfile()}
+              className="rounded-lg bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1.5 text-xs font-black cursor-pointer disabled:opacity-50"
+            >
+              {deleting ? "..." : isKo ? "삭제 확인" : "Confirm Delete"}
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* LEFT 8 COLS: MENTOR PROFILE, SCHOOLS, INTRO, REVIEWS, Q&A */}
@@ -551,6 +656,17 @@ export default function ConnectProfileClient({
                   </p>
                 </div>
 
+                {isPaidPass && (
+                  <div className="rounded-lg border border-[#18181B] bg-[#FEFCE8] px-3 py-1.5 text-[11px] font-black text-[#111111] flex items-center gap-1.5">
+                    <Zap className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <span>
+                      {isKo
+                        ? "⚡ CrossAdmit Pass 보유자 우선 연결 요청이 자동 적용됩니다"
+                        : "⚡ CrossAdmit Pass Priority Request applied automatically"}
+                    </span>
+                  </div>
+                )}
+
                 {errorMsg && <p className="text-xs font-bold text-rose-600">{errorMsg}</p>}
 
                 <button
@@ -564,6 +680,10 @@ export default function ConnectProfileClient({
                       ? isKo
                         ? "요청 전송 중..."
                         : "Sending..."
+                      : isPaidPass
+                      ? isKo
+                        ? "⚡ 우선 연결 요청 보내기 →"
+                        : "⚡ Send Priority Request →"
                       : isKo
                       ? "무료 연결 요청 보내기 →"
                       : "Send Free Connect Request →"}
@@ -571,6 +691,19 @@ export default function ConnectProfileClient({
                 </button>
               </form>
             )}
+
+            <div className="pt-3 border-t border-stone-200 flex items-center justify-between gap-2 text-[11px]">
+              <span className="font-semibold text-stone-500">
+                {isKo ? `${primarySchoolName} 재학생·졸업생이신가요?` : `Student or alum at ${primarySchoolName}?`}
+              </span>
+              <Link
+                href={`/connect/apply${ps.slug ? `?school=${encodeURIComponent(ps.slug)}` : ""}`}
+                className="font-black text-[#111111] hover:underline inline-flex items-center gap-1 shrink-0"
+              >
+                <UserPlus className="w-3 h-3" />
+                <span>{isKo ? "30초 프로필 등록 →" : "Join in 30s →"}</span>
+              </Link>
+            </div>
           </div>
         </aside>
       </div>

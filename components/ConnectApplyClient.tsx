@@ -75,6 +75,7 @@ export default function ConnectApplyClient() {
   const [selectedPurposes, setSelectedPurposes] = useState<ConnectPurposeKey[]>(["admissions"]);
   const [priceKrw, setPriceKrw] = useState<number>(0);
   const [privateContact, setPrivateContact] = useState("");
+  const [deletePassword, setDeletePassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [createdId, setCreatedId] = useState<string | null>(null);
@@ -155,6 +156,17 @@ export default function ConnectApplyClient() {
 
     setSubmitting(true);
     try {
+      let authorToken = "";
+      try {
+        authorToken = window.localStorage.getItem("ca_author_token_v1") || "";
+        if (!authorToken) {
+          authorToken = `tok_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+          window.localStorage.setItem("ca_author_token_v1", authorToken);
+        }
+      } catch {
+        // ignore
+      }
+
       const res = await fetch("/api/connect", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -170,6 +182,8 @@ export default function ConnectApplyClient() {
           purposes: selectedPurposes,
           priceKrw,
           privateContact: privateContact.trim(),
+          deletePassword: deletePassword.trim() || undefined,
+          authorToken: authorToken || undefined,
           verifiedSchool: Boolean(verifiedUniversity),
           year: 2027,
         }),
@@ -181,6 +195,11 @@ export default function ConnectApplyClient() {
       }
 
       try {
+        if (json.mentor?.id) {
+          const prevMine = JSON.parse(window.localStorage.getItem("ca_my_mentors_v1") || "{}") as Record<string, boolean>;
+          prevMine[json.mentor.id] = true;
+          window.localStorage.setItem("ca_my_mentors_v1", JSON.stringify(prevMine));
+        }
         const days = Number(json.g2gUnlockedDays) || 30;
         const now = Date.now();
         window.localStorage.setItem(
@@ -505,18 +524,32 @@ export default function ConnectApplyClient() {
             />
           </div>
 
-          {/* 6. Private Notification Contact */}
-          <div className="space-y-1">
-            <label className="text-xs font-black text-[#111111]">
-              {isKo ? "연결 요청 알림받을 이메일 (절대 비공개) *" : "Private Email for Request Alerts *"}
-            </label>
-            <input
-              type="text"
-              value={privateContact}
-              onChange={(e) => setPrivateContact(e.target.value.slice(0, 120))}
-              placeholder={isKo ? "예: mentor@gmail.com 또는 오픈카톡 주소" : "e.g. your.email@gmail.com"}
-              className="w-full rounded-xl border-2 border-stone-300 focus:border-[#111111] px-3 py-2.5 text-sm font-bold focus:outline-none"
-            />
+          {/* 6. Private Notification Contact + Optional Delete PIN */}
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div className="sm:col-span-8 space-y-1">
+              <label className="text-xs font-black text-[#111111]">
+                {isKo ? "연결 요청 알림받을 이메일/오픈카톡 (절대 비공개) *" : "Private Email / Contact (Never Public) *"}
+              </label>
+              <input
+                type="text"
+                value={privateContact}
+                onChange={(e) => setPrivateContact(e.target.value.slice(0, 120))}
+                placeholder={isKo ? "예: mentor@gmail.com 또는 오픈카톡 주소" : "e.g. your.email@gmail.com"}
+                className="w-full rounded-xl border-2 border-stone-300 focus:border-[#111111] px-3 py-2.5 text-sm font-bold focus:outline-none"
+              />
+            </div>
+            <div className="sm:col-span-4 space-y-1">
+              <label className="text-xs font-black text-stone-600">
+                {isKo ? "프로필 삭제 비밀번호 (선택)" : "Delete PIN (optional)"}
+              </label>
+              <input
+                type="password"
+                value={deletePassword}
+                onChange={(e) => setDeletePassword(e.target.value.slice(0, 16))}
+                placeholder={isKo ? "4자 이상 (나중에 내리기용)" : "4+ chars"}
+                className="w-full rounded-xl border-2 border-stone-300 focus:border-[#111111] px-3 py-2.5 text-sm font-bold focus:outline-none"
+              />
+            </div>
           </div>
 
           <button

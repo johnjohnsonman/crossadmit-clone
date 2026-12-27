@@ -7,7 +7,7 @@ const BASE_URL = "https://www.crossadmit.com";
 export const metadata: Metadata = {
   title: "내 스펙 유사 합격·불합격자 매칭기 · GPA/SAT/내신 입시 리얼리티 체크 | CrossAdmit",
   description:
-    "실제 8,205건의 글로벌 대학 합격·대기·불합격 데이터에서 내 GPA, SAT, ACT, 내신, 전공과 가장 비슷한 지원자들이 어디에 합격하고 어디서 불합격했는지 바로 비교하세요.",
+    "실제 105,700+건의 글로벌 대학 합격·대기·불합격 데이터에서 내 GPA, SAT, ACT, 내신, 전공과 가장 비슷한 지원자들이 어디에 합격하고 어디서 불합격했는지 바로 비교하세요.",
   alternates: { canonical: `${BASE_URL}/match` },
   keywords: [
     "합격자 스펙 매칭",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "내 스펙 유사 합격·불합격자 매칭기 | CrossAdmit",
     description:
-      "실제 8,205건의 합격·대기·불합격 DB에서 나와 스펙이 비슷한 지원자들의 결과를 바로 확인하세요.",
+      "실제 105,700+건의 합격·대기·불합격 DB에서 나와 스펙이 비슷한 지원자들의 결과를 바로 확인하세요.",
     url: `${BASE_URL}/match`,
     siteName: "CrossAdmit",
     type: "website",

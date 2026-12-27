@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Search,
@@ -25,7 +25,7 @@ import {
 } from "@/lib/connectTypes";
 import type { Lang } from "@/lib/types";
 
-type PublicMentor = Omit<ConnectMentor, "privateContact">;
+type PublicMentor = Omit<ConnectMentor, "privateContact" | "passwordHash" | "authorTokenHash">;
 
 function pick4(obj: { ko: string; en: string; ja: string; zh: string }, lang: Lang): string {
   if (lang === "ko") return obj.ko;
@@ -433,7 +433,7 @@ export default function ConnectHubClient({
             loading ? "opacity-55 pointer-events-none" : "opacity-100"
           }`}
         >
-          {mentors.map((m) => {
+          {mentors.map((m, idx) => {
             const ps = m.primarySchool;
             const schoolName = isKo ? ps.name.ko : ps.name.en || ps.name.ko;
             const coAdmitted = m.schools.filter(
@@ -442,11 +442,11 @@ export default function ConnectHubClient({
             const displayTags = isKo ? m.tagsKo : m.tagsEn.length ? m.tagsEn : m.tagsKo;
 
             return (
-              <Link
-                key={m.id}
-                href={`/connect/${encodeURIComponent(m.id)}`}
-                className="nb-box bg-white p-4 sm:p-5 flex flex-col justify-between gap-3.5 ca-board-row group"
-              >
+              <React.Fragment key={m.id}>
+                <Link
+                  href={`/connect/${encodeURIComponent(m.id)}`}
+                  className="nb-box bg-white p-4 sm:p-5 flex flex-col justify-between gap-3.5 ca-board-row group"
+                >
                 <div className="space-y-3">
                   {/* Top Header: Official School Logo Avatar (ZERO face photos!) + Identity */}
                   <div className="flex items-start gap-3">
@@ -550,7 +550,37 @@ export default function ConnectHubClient({
                     <span>{isKo ? "연결 요청 →" : "Connect →"}</span>
                   </span>
                 </div>
-              </Link>
+                </Link>
+
+                {idx === 5 && (
+                  <div className="md:col-span-2 rounded-2xl border-2 border-[#18181B] bg-[#FEFCE8] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-[3px_3px_0_#18181B]">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded bg-[#A3E635] border border-[#18181B] px-2 py-0.5 text-[10px] font-black text-[#111111]">
+                          {isKo ? "로그인 없음 · 30초 등록 · 전체 DB 30일 무료" : "NO LOGIN · 30s · FREE 30-DAY FULL DB"}
+                        </span>
+                      </div>
+                      <h3 className="text-sm sm:text-base font-black text-[#111111]">
+                        {isKo
+                          ? "☕ 대학생·합격생·졸업생이라면 내 학교·학과 선배 프로필을 직접 올려보세요!"
+                          : "☕ Student, admit, or alum? List your own department mentor profile in 30 seconds!"}
+                      </h3>
+                      <p className="text-xs text-stone-600 font-medium">
+                        {isKo
+                          ? "얼굴 사진·실명·연락처는 절대 공개되지 않으며, 등록 후 언제든 비밀번호로 프로필을 내릴 수 있습니다."
+                          : "No face photos or public contact info ever — and you can delete your profile anytime."}
+                      </p>
+                    </div>
+                    <Link
+                      href={`/connect/apply${schoolFilter ? `?school=${encodeURIComponent(schoolFilter)}` : ""}`}
+                      className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2.5 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shrink-0"
+                    >
+                      <UserPlus className="w-4 h-4" />
+                      <span>{isKo ? "내 선배 프로필 올리기 →" : "Publish My Profile →"}</span>
+                    </Link>
+                  </div>
+                )}
+              </React.Fragment>
             );
           })}
         </div>

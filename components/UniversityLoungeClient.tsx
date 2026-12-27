@@ -357,23 +357,6 @@ function UniversityLoungeDetailInner({
       setCPollOpts(["", ""]);
       setShowWriteForm(false);
       schoolFeedCacheRef.current.clear();
-      try {
-        const days = Number(json.g2gUnlockedDays) || 30;
-        const now = Date.now();
-        window.localStorage.setItem(
-          PASS_STORAGE_KEY,
-          JSON.stringify({
-            unlocked: true,
-            tier: "g2g",
-            orderId: `g2g-community_post-${now.toString(36)}`,
-            unlockedAt: new Date(now).toISOString(),
-            expiresAt: new Date(now + days * 24 * 60 * 60 * 1000).toISOString(),
-          })
-        );
-      } catch {
-        // ignore
-      }
-      void refreshEntitlement();
       if (json.post?.id) {
         router.push(`/lounge/${encodeURIComponent(json.post.id)}`);
       } else {
@@ -1003,8 +986,8 @@ function UniversityLoungeDetailInner({
                         </p>
                         <p className="text-xs text-stone-500">
                           {isKo
-                            ? "🎁 첫 질문·글 작성 시 10만+ 전체 합격 DB가 30일 무료 해제됩니다."
-                            : "🎁 Asking a question unlocks the full 100K+ Raw Admissions DB for 30 days."}
+                            ? "로그인 없이 바로 질문을 남기고 재학생·선배의 답변을 받아보세요."
+                            : "Ask freely with no login — students & admits can reply right away."}
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center justify-center gap-2">

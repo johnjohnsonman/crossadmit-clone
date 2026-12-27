@@ -76,6 +76,10 @@ export interface ConnectMentor {
   createdAt: string;
   /** Private notification contact — stripped before any public API response! */
   privateContact?: string;
+  /** Optional delete PIN / owner browser token hashes — stripped publicly! */
+  hasPassword?: boolean;
+  passwordHash?: string;
+  authorTokenHash?: string;
 }
 
 export interface ConnectRequestRecord {
@@ -90,13 +94,23 @@ export interface ConnectRequestRecord {
   preferredFormat: "text" | "video" | "offline";
   message: string;
   replyContact: string;
+  isPassHolder?: boolean;
   createdAt: string;
   status: "pending" | "notified" | "matched";
 }
 
-export function sanitizePublicMentor(m: ConnectMentor): Omit<ConnectMentor, "privateContact"> {
-  const { privateContact: _hidden, ...pub } = m;
+export function sanitizePublicMentor(
+  m: ConnectMentor
+): Omit<ConnectMentor, "privateContact" | "passwordHash" | "authorTokenHash"> {
+  const {
+    privateContact: _hidden,
+    passwordHash: _pw,
+    authorTokenHash: _tok,
+    ...pub
+  } = m;
   void _hidden;
+  void _pw;
+  void _tok;
   return pub;
 }
 

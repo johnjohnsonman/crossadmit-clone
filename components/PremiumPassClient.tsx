@@ -20,7 +20,8 @@ import {
 import { useApp } from "./AppContext";
 import { getUi12 } from "@/lib/locales12";
 import { usePassEntitlement } from "./usePassEntitlement";
-import { PASS_PLANS, type PassTier } from "@/lib/premium";
+import { G2G_ADMISSION_DAYS, PASS_PLANS, type PassTier } from "@/lib/premium";
+import { trackGaEvent } from "@/lib/analytics";
 
 export default function PremiumPassClient() {
   const { lang } = useApp();
@@ -29,7 +30,6 @@ export default function PremiumPassClient() {
   const { unlocked, tier: activeTier, email: activeEmail, startCheckout, restoreByEmail } =
     usePassEntitlement();
 
-  const [confirmTier, setConfirmTier] = useState<PassTier | null>(null);
   const [busyTier, setBusyTier] = useState<PassTier | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [restoreOpen, setRestoreOpen] = useState(false);
@@ -37,14 +37,18 @@ export default function PremiumPassClient() {
   const [restoreStatus, setRestoreStatus] = useState<string | null>(null);
   const [restoring, setRestoring] = useState(false);
 
-  const handleConfirmAndPay = async (tier: PassTier) => {
+  const handleDirectPay = async (tier: PassTier) => {
     setErrorMsg(null);
     setBusyTier(tier);
+    trackGaEvent("checkout_start", {
+      source: "premium_page",
+      tier,
+      price_usd: PASS_PLANS[tier].priceUsd,
+    });
     const result = await startCheckout(tier, { returnPath: "/raw" });
     if (!result.ok) {
       setErrorMsg(result.error);
       setBusyTier(null);
-      setConfirmTier(null);
     }
   };
 
@@ -72,7 +76,7 @@ export default function PremiumPassClient() {
             <span>{ui.premium.badge}</span>
           </span>
           <span className="rounded-md bg-white/10 border border-white/15 px-2.5 py-1 text-xs font-bold text-stone-200">
-            101,500+{ui.common.records} · 7,054
+            105,700+{ui.common.records} · 7,054
           </span>
         </div>
 
@@ -146,11 +150,11 @@ export default function PremiumPassClient() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {[
             {
-              num: "83,577+",
+              num: "105,700+",
               title: isKo ? "실측 합격·복수합격 원본 DB" : "Real Admissions & Cross-Admit Records",
               desc: isKo
                 ? "의대·치대·약대·SKY·KAIST·아이비리그·도쿄대·MBA·로스쿨 합격자 스펙·장학금·선택 이유 원문 전체"
-                : "Full verified specs, GPA, SAT/ACT, scholarships & real decision rationales across 83,577+ records.",
+                : "Full verified specs, GPA, SAT/ACT, scholarships & real decision rationales across 105,700+ records.",
             },
             {
               num: "7,054",
@@ -160,18 +164,18 @@ export default function PremiumPassClient() {
                 : "From Korea SKY/Med & US Ivy League to UK, Japan, China, Europe & grad schools.",
             },
             {
-              num: "CSV·JSON",
-              title: isKo ? "원클릭 엑셀 데이터 추출" : "Instant CSV & JSON Exports",
+              num: "스펙 매칭",
+              title: isKo ? "유사 스펙 합불 + 수시 6장 비교" : "Full Spec Match & Multi-VS Matrix",
               desc: isKo
-                ? "원하는 대학·학과·전형으로 필터링한 합격 스펙을 엑셀(CSV)로 바로 내려받아 보관"
-                : "Filter by school, major, GPA, or year and download clean spreadsheets anytime.",
+                ? "나와 비슷한 내신·수능·GPA 선배들의 전체 합불 결과, 3~6개 대학 동시 비교, 엑셀(CSV) 추출까지 포함"
+                : "See all similar-spec admit/reject outcomes, 3–6 school Multi-VS matrices & CSV/JSON exports.",
             },
             {
               num: "0원",
               title: isKo ? "자동결제 · 추가 청구 없음" : "Zero Recurring Billing Forever",
               desc: isKo
-                ? "정기 구독이 아닙니다. 3년 뒤에도 카드에서 1원도 자동 결제되지 않으며 2027·2028 DB 무료 포함"
-                : "Never a subscription. Pay once ($9.90 for 3 years) — zero surprise renewals ever.",
+                ? "정기 구독이 아닙니다. 얼리버드 1회 결제($4.50 / ₩5,900) 후 3년 내내 1원도 추가 청구되지 않습니다."
+                : "Never a subscription. Pay once ($4.50 early bird for 3 years) — zero surprise renewals ever.",
             },
           ].map((item) => (
             <div key={item.num} className="rounded-xl border-2 border-[#18181B] bg-[#FAFAF9] p-4 space-y-1.5">
@@ -186,8 +190,8 @@ export default function PremiumPassClient() {
         <div className="rounded-xl border-2 border-dashed border-stone-300 bg-[#FFFBEB] p-4 space-y-2.5">
           <div className="text-xs font-black text-[#111111]">
             {isKo
-              ? "🔓 패스 활성화 시 열람 가능한 실제 데이터 항목 예시 (31번째 ~ 83,577번째 전체)"
-              : "🔓 Real fields unlocked across all 83,577+ records (beyond the free 30-row preview)"}
+              ? "🔓 패스 활성화 시 열람 가능한 실제 데이터 항목 예시 (전체 105,700+건 무제한)"
+              : "🔓 Real fields unlocked across all 105,700+ records (beyond the free preview)"}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
             {[
@@ -238,15 +242,15 @@ export default function PremiumPassClient() {
               </li>
               <li className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>{isKo ? "로우 데이터셋 필터당 상위 30건 무료 열람" : "First 30 raw dataset records per query"}</span>
+                <span>{isKo ? "로우 데이터셋 필터당 상위 8건 무료 미리보기" : "First 8 raw dataset records per query"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>{isKo ? "대학별 라운지·게시판·유학 가이드 전체 무료" : "All university lounges, boards & guides"}</span>
+                <span>{isKo ? "대학별 라운지·게시판·커넥팅·유학 가이드 무료" : "All university lounges, Connect & guides"}</span>
               </li>
               <li className="flex items-start gap-2 text-stone-400">
                 <Lock className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>{isKo ? "31건 이후 전체 DB·CSV/JSON 추출 제한" : "Full 83,577+ records & CSV/JSON locked"}</span>
+                <span>{isKo ? "전체 105,700+건 DB·스펙 매칭 전체·CSV 제한" : "Full 105,700+ DB, full Spec Match & CSV locked"}</span>
               </li>
             </ul>
           </div>
@@ -291,15 +295,15 @@ export default function PremiumPassClient() {
             <ul className="space-y-2.5 text-xs sm:text-sm font-bold text-stone-800 pt-2 border-t border-stone-300">
               <li className="flex items-start gap-2">
                 <Database className="w-4 h-4 text-[#18181B] shrink-0 mt-0.5" />
-                <span>{isKo ? "전체 83,577+건 합격·복수합격·불합격 로우 DB 무제한 열람" : "Unlimited access to all 83,577+ raw admissions records"}</span>
+                <span>{isKo ? "전체 105,700+건 합격·복수합격·불합격 로우 DB 무제한 열람" : "Unlimited access to all 105,700+ raw admissions records"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Crown className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                <span>{isKo ? "3~6개 대학 동시 다자 VS 비교 & N×N 승률 매트릭스 무제한 (2개 비교 무료)" : "3–6 University Multi-VS All-vs-All Matrix (2-school VS stays free)"}</span>
+                <span>{isKo ? "유사 스펙 매칭 전체 + 수시 6장·정시 3장 다자 VS 매트릭스 무제한" : "Full Spec Matcher results + 3–6 University Multi-VS Matrix"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Download className="w-4 h-4 text-[#18181B] shrink-0 mt-0.5" />
-                <span>{isKo ? "필터링 결과 CSV · JSON 파일 즉시 다운로드 (회당 1,000건)" : "Instant CSV & JSON exports (up to 1,000 rows/export)"}</span>
+                <span>{isKo ? "필터링 결과 CSV · JSON 추출 (회당 1,000건) + 커넥팅 우선 배지" : "Instant CSV/JSON exports (1,000 rows) + Connect Priority Badge"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
@@ -320,16 +324,24 @@ export default function PremiumPassClient() {
             <button
               type="button"
               disabled={busyTier !== null}
-              onClick={() => setConfirmTier("season")}
+              onClick={() => void handleDirectPay("season")}
               className="w-full nb-btn bg-[#18181B] hover:bg-stone-800 text-[#FDE047] py-3 text-sm font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
               <Zap className="w-4 h-4" />
               <span>
-                {isKo ? "어드미션 패스 ₩5,900 ($4.50) 결제 안내 보기 →" : "Unlock Admissions Pass ($4.50) →"}
+                {busyTier === "season"
+                  ? isKo
+                    ? "안전 결제창 여는 중..."
+                    : "Opening secure checkout..."
+                  : isKo
+                    ? "3년 패스 ₩5,900 ($4.50) 바로 결제하기 →"
+                    : "Unlock 3-Year Pass ($4.50) Now →"}
               </span>
             </button>
             <p className="text-[11px] font-bold text-stone-600 text-center">
-              {isKo ? "자동결제 없음 · 1회 결제 · 7일 100% 환불" : "One-time · No auto-renewal · 7-day refund"}
+              {isKo
+                ? "자동결제 없음 · 1회 결제 · 해외결제 카드/Apple Pay · 7일 100% 환불"
+                : "One-time · No auto-renewal · Card/Apple Pay · 7-day refund"}
             </p>
           </div>
         </div>
@@ -382,12 +394,18 @@ export default function PremiumPassClient() {
             <button
               type="button"
               disabled={busyTier !== null}
-              onClick={() => setConfirmTier("pro")}
+              onClick={() => void handleDirectPay("pro")}
               className="w-full nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] py-3 text-sm font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
               <Crown className="w-4 h-4" />
               <span>
-                {isKo ? "Pro 평생 패스 $29 결제 안내 보기 →" : "Review & Get Lifetime Pro ($29) →"}
+                {busyTier === "pro"
+                  ? isKo
+                    ? "안전 결제창 여는 중..."
+                    : "Opening secure checkout..."
+                  : isKo
+                    ? "Pro 평생 패스 $29 바로 결제하기 →"
+                    : "Get Lifetime Pro ($29) Now →"}
               </span>
             </button>
             <p className="text-[11px] font-bold text-stone-500 text-center">
@@ -446,7 +464,7 @@ export default function PremiumPassClient() {
       </section>
 
       {/* Restore Pass + Trust Bar */}
-      <section className="nb-box bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section id="restore" className="nb-box bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="text-sm font-black text-[#111111] flex items-center gap-1.5">
             <Mail className="w-4 h-4 text-stone-600" />
@@ -512,112 +530,30 @@ export default function PremiumPassClient() {
         </Link>
       </section>
 
-      {/* Pre-Checkout Serious Reassurance Modal (NEVER jump blindly into Polar!) */}
-      {confirmTier && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => {
-            if (!busyTier) setConfirmTier(null);
-          }}
-        >
-          <div
-            className="nb-box bg-white w-full max-w-lg p-6 sm:p-7 space-y-5 relative"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              disabled={busyTier !== null}
-              onClick={() => setConfirmTier(null)}
-              aria-label="Close"
-              className="absolute right-4 top-4 rounded-lg border border-stone-300 p-1.5 text-stone-500 hover:text-[#111111] cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            <div className="space-y-1.5 pr-8">
-              <span className="inline-flex items-center gap-1 rounded-md bg-[#A3E635] border border-[#18181B] px-2.5 py-0.5 text-[11px] font-black text-[#111111]">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                {isKo ? "결제 전 최종 안내 · 1회 결제 (자동결제 없음)" : "BEFORE YOU PAY · ONE-TIME PAYMENT ONLY"}
-              </span>
-              <h3 className="text-xl font-black text-[#111111]">
-                {confirmTier === "pro"
-                  ? isKo
-                    ? "Pro 평생 패스 ($29 · 약 ₩39,900)"
-                    : "Lifetime Pro Pass ($29 One-Time)"
-                  : isKo
-                    ? "3년 무제한 패스 ($9.90 · 약 ₩13,900)"
-                    : "3-Year All-Access Pass ($9.90 One-Time)"}
-              </h3>
-            </div>
-
-            <div className="rounded-xl border-2 border-[#18181B] bg-[#FFFBEB] p-4 space-y-2.5 text-xs sm:text-sm font-bold text-[#111111]">
-              <div className="flex items-start gap-2">
-                <RefreshCw className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                <span>
-                  {isKo
-                    ? "자동결제(정기구독) 절대 없음 — 단 1번 결제 후 추가 청구가 0원입니다."
-                    : "Zero auto-renewal — this is a single one-time payment with no recurring charges."}
-                </span>
-              </div>
-              <div className="flex items-start gap-2">
-                <Database className="w-4 h-4 text-[#18181B] shrink-0 mt-0.5" />
-                <span>
-                  {isKo
-                    ? "결제 즉시 전 세계 7,054개 대학 83,577+건 실측 DB 전체 & CSV/JSON 추출이 열립니다."
-                    : "Instant access to all 83,577+ verified admissions records across 7,054 universities + CSV/JSON exports."}
-                </span>
-              </div>
-              <div className="flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                <span>
-                  {isKo
-                    ? "7일 이내 불만족 시 100% 환불 보장 · 결제 이메일 1개로 PC/모바일 평생 복원"
-                    : "7-day 100% refund guarantee · Instant restore on any device with your receipt email."}
-                </span>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5 text-xs font-semibold text-stone-600 leading-relaxed flex items-start gap-2.5">
-              <CreditCard className="w-4 h-4 text-stone-700 shrink-0 mt-0.5" />
-              <span>
-                {isKo
-                  ? "아래 버튼을 누르면 글로벌 안전 결제사 Polar.sh(영문 결제창)로 이동합니다. 해외결제 가능 VISA·Mastercard 신용/체크카드, Apple Pay, Google Pay로 10초 만에 결제됩니다."
-                  : "Clicking below opens our secure merchant-of-record checkout on Polar.sh (Card, Apple Pay, Google Pay). Your pass activates immediately upon return."}
-              </span>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <button
-                type="button"
-                disabled={busyTier !== null}
-                onClick={() => void handleConfirmAndPay(confirmTier)}
-                className="flex-1 nb-btn bg-[#18181B] hover:bg-stone-800 text-[#FDE047] py-3.5 px-4 text-sm font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
-              >
-                <Zap className="w-4 h-4" />
-                <span>
-                  {busyTier === confirmTier
-                    ? isKo
-                      ? "안전 결제창으로 이동 중..."
-                      : "Opening Polar checkout..."
-                    : isKo
-                      ? "확인했습니다 · Polar 안전 결제창 열기 →"
-                      : "Continue to Secure Checkout (Polar.sh) →"}
-                </span>
-              </button>
-              <button
-                type="button"
-                disabled={busyTier !== null}
-                onClick={() => setConfirmTier(null)}
-                className="rounded-xl border-2 border-stone-300 px-4 py-3 text-xs font-black text-stone-700 hover:bg-stone-100 cursor-pointer"
-              >
-                {isKo ? "닫기" : "Cancel"}
-              </button>
-            </div>
-          </div>
+      {/* Legal & Refund Support Footnote */}
+      <section className="rounded-xl border border-stone-200 bg-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-stone-600">
+        <div className="flex flex-wrap items-center gap-3">
+          <span>
+            {isKo
+              ? "결제·환불·복원 문의: support@crossadmit.com (7일 이내 100% 환불)"
+              : "Billing & 7-day refund support: support@crossadmit.com"}
+          </span>
+          <span className="text-stone-300">|</span>
+          <span>
+            {isKo
+              ? `합격 기록 1건 익명 등록 시 ${G2G_ADMISSION_DAYS}일 무료 체험 가능`
+              : `Or submit 1 real admit record for a ${G2G_ADMISSION_DAYS}-day free trial`}
+          </span>
         </div>
-      )}
+        <div className="flex items-center gap-3 font-bold">
+          <Link href="/terms" className="underline hover:text-[#111111]">
+            {isKo ? "이용약관 · 환불정책" : "Terms & Refunds"}
+          </Link>
+          <Link href="/privacy" className="underline hover:text-[#111111]">
+            {isKo ? "개인정보처리방침" : "Privacy"}
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

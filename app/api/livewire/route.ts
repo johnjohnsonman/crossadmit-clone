@@ -10,6 +10,11 @@ import {
 } from "@/lib/specialTracks";
 import { getReviewQualityBoost } from "@/lib/reviewQuality";
 import {
+  getDbEngageIndex,
+  getHiddenRecordIds,
+  getPopularDbPicks,
+} from "@/lib/dbEngageStore";
+import {
   loadPrebuiltMeta,
   loadPrebuiltBaseDataset,
   overlayLiveSupabaseRecords,
@@ -105,6 +110,10 @@ export interface LiveWireRecord {
   isUserSubmitted?: boolean;
   sourceLabel: string;
   createdAt: string;
+  likes?: number;
+  commentCount?: number;
+  isPopularPick?: boolean;
+  popularBadge?: string;
 }
 
 const CDN_HEADERS = {
@@ -545,7 +554,16 @@ export async function GET(request: Request) {
         role: "ENROLLED" | "ADMITTED" | "WAITLISTED" | "APPLIED" | "REJECTED" | null
       ) => role === "ENROLLED" || role === "ADMITTED";
 
+      const [engageIndex, popularPicks, hiddenIds] = await Promise.all([
+        getDbEngageIndex(forceFresh),
+        getPopularDbPicks(forceFresh),
+        getHiddenRecordIds(forceFresh),
+      ]);
+      const pickById = new Map(popularPicks.map((p) => [p.recordId, p]));
+      const engageCounts = engageIndex.counts || {};
+
       const baseFiltered = candidatePool.filter((r) => {
+        if (hiddenIds.size > 0 && hiddenIds.has(r.id)) return false;
         if (selectedSchools.length >= 2) {
           // Cross-Admit comparison mode (2+ schools selected):
           // STRICTLY require the applicant to have been ADMITTED (ENROLLED or ADMITTED)
@@ -761,12 +779,41 @@ export async function GET(request: Request) {
             })
           : baseFiltered;
 
+      const decorateLiveRecord = (rec: LiveWireRecord): LiveWireRecord => {
+        const ec = engageCounts[rec.id];
+        const pk = pickById.get(rec.id);
+        return {
+          ...rec,
+          likes: (rec.likes || 0) + (ec?.likes || 0),
+          commentCount: ec?.comments || 0,
+          ...(pk ? { isPopularPick: true, ...(pk.badge ? { popularBadge: pk.badge } : {}) } : {}),
+        };
+      };
+
       let pageRecords: LiveWireRecord[];
       const totalFiltered = finalFiltered.length;
 
-      if (sortBy === "random") {
+      if (sortBy === "popular") {
+        // 1. Admin Picks first (by explicit rank) -> 2. Real Likes/Comments score -> 3. Rich auto-popular fallback
+        const scorePopular = (r: CompactLiveWireRecord): number => {
+          const pk = pickById.get(r.id);
+          if (pk) return 1_000_000 - (pk.rank || 50) * 100;
+          const ec = engageCounts[r.id];
+          const engScore = (ec?.likes || 0) * 30 + (ec?.comments || 0) * 55;
+          if (engScore > 0) return 100_000 + engScore;
+          const isUser = r.us === 1 || r.id.startsWith("user-ca-") ? 250 : 0;
+          const revLen = r.rv ? Math.min(300, r.rv.length) : 0;
+          const specPts = (r.gp ? 120 : 0) + (r.ts ? 120 : 0) + (r.sc ? 140 : 0);
+          const offerPts = Math.min(6, r.oc) * 65;
+          return isUser + revLen + specPts + offerPts + getReviewQualityBoost(r.id, r.rv, r.sl) * 20;
+        };
+        const popSorted = [...finalFiltered].sort((a, b) => scorePopular(b) - scorePopular(a));
+        pageRecords = popSorted
+          .slice(offset, offset + limit)
+          .map((c) => decorateLiveRecord(hydrateCompactRecord(c, uniBySlug)));
+      } else if (sortBy === "random") {
         const sliced = seededRandomPageSlice(finalFiltered, offset, limit, randomSeed, submittedId);
-        pageRecords = sliced.map((c) => hydrateCompactRecord(c, uniBySlug));
+        pageRecords = sliced.map((c) => decorateLiveRecord(hydrateCompactRecord(c, uniBySlug)));
       } else {
         let sorted = finalFiltered;
         if (sortBy === "latest") {
@@ -828,7 +875,7 @@ export async function GET(request: Request) {
         // Hydrate ONLY the small page slice!
         pageRecords = sorted
           .slice(offset, offset + limit)
-          .map((c) => hydrateCompactRecord(c, uniBySlug));
+          .map((c) => decorateLiveRecord(hydrateCompactRecord(c, uniBySlug)));
       }
 
       let mapCounts: Array<{ slug: string; enrolled: number; also: number }> | undefined;
@@ -962,7 +1009,15 @@ export async function GET(request: Request) {
         ? matched.length
         : Math.min(300, Math.max(1, parseInt(limitParam || "40", 10) || 40));
 
+      const [schoolEngage, schoolPicks, schoolHidden] = await Promise.all([
+        getDbEngageIndex(false),
+        getPopularDbPicks(false),
+        getHiddenRecordIds(false),
+      ]);
+      const schoolPickMap = new Map(schoolPicks.map((p) => [p.recordId, p]));
+
       const filteredSchool = matched.filter((r) => {
+        if (schoolHidden.size > 0 && schoolHidden.has(r.id)) return false;
         const isEnrolledHere = r.rs?.toLowerCase() === schoolParam;
         if (roleFilter === "ENROLLED" && !isEnrolledHere) return false;
         if (roleFilter === "CO_ADMIT" && isEnrolledHere) return false;
@@ -990,7 +1045,17 @@ export async function GET(request: Request) {
         schoolSort === "random"
           ? seededRandomPageSlice(filteredSchool, offset, limit, schoolSeed)
           : filteredSchool.slice(offset, offset + limit)
-      ).map((c) => hydrateCompactRecord(c, uniBySlug));
+      ).map((c) => {
+        const h = hydrateCompactRecord(c, uniBySlug);
+        const ec = schoolEngage.counts?.[h.id];
+        const pk = schoolPickMap.get(h.id);
+        return {
+          ...h,
+          likes: (h.likes || 0) + (ec?.likes || 0),
+          commentCount: ec?.comments || 0,
+          ...(pk ? { isPopularPick: true, ...(pk.badge ? { popularBadge: pk.badge } : {}) } : {}),
+        };
+      });
 
       return NextResponse.json(
         {

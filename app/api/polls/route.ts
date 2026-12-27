@@ -448,15 +448,10 @@ export async function POST(request: Request) {
         );
       }
 
-      const res = NextResponse.json({
+      return NextResponse.json({
         success: true,
         poll: stripPollSecrets(created),
-        g2gUnlocked24h: true,
-        g2gUnlockedDays: 30,
       });
-      // Reward contributor with signed 30-day Give-to-Get unlock cookie!
-      attachG2gCookie(res, "poll_create", 30);
-      return res;
     }
 
     // 3. EDIT / CLOSE / DELETE USER POLL (verified via authorToken OR password)

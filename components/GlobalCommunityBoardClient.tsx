@@ -432,23 +432,6 @@ export default function GlobalCommunityBoardClient({
       setCPollOpts(["", ""]);
       setShowComposer(false);
       feedCacheRef.current.clear();
-      try {
-        const days = Number(json.g2gUnlockedDays) || 30;
-        const now = Date.now();
-        window.localStorage.setItem(
-          PASS_STORAGE_KEY,
-          JSON.stringify({
-            unlocked: true,
-            tier: "g2g",
-            orderId: `g2g-community_post-${now.toString(36)}`,
-            unlockedAt: new Date(now).toISOString(),
-            expiresAt: new Date(now + days * 24 * 60 * 60 * 1000).toISOString(),
-          })
-        );
-      } catch {
-        // ignore
-      }
-      void refreshEntitlement();
       if (json.post?.id) {
         router.push(`/lounge/${encodeURIComponent(json.post.id)}`);
       } else {
@@ -532,9 +515,6 @@ export default function GlobalCommunityBoardClient({
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs sm:text-sm font-black text-[#111111]">
                 {isKo ? "새 글 작성 (로그인 없음 · 익명)" : "Write Anonymous Post (No Login)"}
-              </span>
-              <span className="rounded-md bg-[#A3E635] border border-[#111111] px-2 py-0.5 text-[10px] font-black text-[#111111]">
-                {isKo ? "🎁 글·질문 작성 시 전체 합격 DB 30일 무료 해제" : "🎁 Posting unlocks full 100K+ Raw DB for 30 days"}
               </span>
             </div>
             <button

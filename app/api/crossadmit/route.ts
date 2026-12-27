@@ -362,9 +362,9 @@ export async function POST(request: Request) {
       submission: stripSecrets(newSubmission),
       persistedToSupabase: sbCa.ok && sbAdm.ok,
       g2gUnlocked24h: true,
-      g2gUnlockedDays: 30,
+      g2gUnlockedDays: 7,
     });
-    const entitlement = attachG2gCookie(res, "admission_submit", 30);
+    const entitlement = attachG2gCookie(res, "admission_submit", 7);
     res.headers.set("x-ca-g2g-expires", entitlement.expiresAt || "");
     return res;
   } catch (error) {

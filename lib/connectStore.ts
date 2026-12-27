@@ -2,7 +2,9 @@ import fs from "fs";
 import path from "path";
 import zlib from "zlib";
 import {
+  deleteConnectMentorFromBlob,
   fetchConnectMentorsFromBlob,
+  fetchConnectRequestsFromBlob,
   saveConnectMentorToBlob,
   saveConnectRequestToBlob,
 } from "./blobStore";
@@ -26,6 +28,8 @@ interface ConnectSeedIndex {
 }
 
 const LOCAL_LIVE_MENTORS = new Map<string, ConnectMentor>();
+const LOCAL_DELETED_MENTOR_IDS = new Set<string>();
+const LOCAL_CONNECT_REQUESTS = new Map<string, ConnectRequestRecord>();
 let SEED_CACHE: ConnectSeedIndex | null = null;
 
 function loadSeedIndex(): ConnectSeedIndex {
@@ -74,21 +78,23 @@ export async function getAllConnectMentors(forceFresh = false): Promise<ConnectM
   // Live 2026-2027 mentors always appear FIRST, followed by legacy active (145) -> legacy open (213)
   const liveById = new Map<string, ConnectMentor>();
   for (const b of blobMentors) {
-    if (b && typeof b.id === "string") liveById.set(b.id, b);
+    if (b && typeof b.id === "string" && !LOCAL_DELETED_MENTOR_IDS.has(b.id)) liveById.set(b.id, b);
   }
   for (const [id, lm] of LOCAL_LIVE_MENTORS.entries()) {
-    liveById.set(id, lm);
+    if (!LOCAL_DELETED_MENTOR_IDS.has(id)) liveById.set(id, lm);
   }
 
   const liveSorted = Array.from(liveById.values()).sort((a, b) =>
     String(b.createdAt || "").localeCompare(String(a.createdAt || ""))
   );
-  const seedFiltered = seed.mentors.filter((m) => !liveById.has(m.id));
+  const seedFiltered = seed.mentors.filter(
+    (m) => !liveById.has(m.id) && !LOCAL_DELETED_MENTOR_IDS.has(m.id)
+  );
   return [...liveSorted, ...seedFiltered];
 }
 
 export async function getConnectMentorById(id: string): Promise<ConnectMentor | null> {
-  if (!id) return null;
+  if (!id || LOCAL_DELETED_MENTOR_IDS.has(id)) return null;
   if (LOCAL_LIVE_MENTORS.has(id)) return LOCAL_LIVE_MENTORS.get(id)!;
 
   const seedHit = loadSeedIndex().byId.get(id);
@@ -99,14 +105,50 @@ export async function getConnectMentorById(id: string): Promise<ConnectMentor | 
 }
 
 export async function persistNewConnectMentor(mentor: ConnectMentor): Promise<{ ok: boolean }> {
+  LOCAL_DELETED_MENTOR_IDS.delete(mentor.id);
   LOCAL_LIVE_MENTORS.set(mentor.id, mentor);
   const res = await saveConnectMentorToBlob(mentor);
   return { ok: res.ok || true };
 }
 
+export async function deleteConnectMentorById(id: string): Promise<{ ok: boolean }> {
+  LOCAL_LIVE_MENTORS.delete(id);
+  LOCAL_DELETED_MENTOR_IDS.add(id);
+  await deleteConnectMentorFromBlob(id);
+  return { ok: true };
+}
+
 export async function persistConnectRequest(rec: ConnectRequestRecord): Promise<{ ok: boolean }> {
+  LOCAL_CONNECT_REQUESTS.set(rec.id, rec);
   const res = await saveConnectRequestToBlob(rec);
   return { ok: res.ok || true };
+}
+
+export async function getAllConnectRequests(forceFresh = false): Promise<ConnectRequestRecord[]> {
+  const blobReqs = await fetchConnectRequestsFromBlob<ConnectRequestRecord>(forceFresh);
+  const byId = new Map<string, ConnectRequestRecord>();
+  for (const r of blobReqs) {
+    if (r && typeof r.id === "string") byId.set(r.id, r);
+  }
+  for (const [id, r] of LOCAL_CONNECT_REQUESTS.entries()) {
+    byId.set(id, r);
+  }
+  return Array.from(byId.values()).sort((a, b) =>
+    String(b.createdAt || "").localeCompare(String(a.createdAt || ""))
+  );
+}
+
+export async function updateConnectRequestStatus(
+  id: string,
+  status: ConnectRequestRecord["status"]
+): Promise<ConnectRequestRecord | null> {
+  const all = await getAllConnectRequests(true);
+  const target = all.find((r) => r.id === id);
+  if (!target) return null;
+  const updated: ConnectRequestRecord = { ...target, status };
+  LOCAL_CONNECT_REQUESTS.set(id, updated);
+  await saveConnectRequestToBlob(updated);
+  return updated;
 }
 
 export interface ConnectFeedQuery {

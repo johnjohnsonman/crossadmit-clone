@@ -6,6 +6,7 @@ import {
   getUniversities,
 } from "@/lib/dataStore";
 import { resolveAdmissionById } from "@/lib/admissionLookup";
+import { getDbEngageRecord, sanitizeDbComment } from "@/lib/dbEngageStore";
 import type { AdmissionRecord, CrossAdmitSubmission, UniversityProfile } from "@/lib/types";
 import AdmissionDetailView, {
   type AdmissionDetailRelated,
@@ -382,8 +383,20 @@ export default async function AdmissionDetailPage({ params }: PageProps) {
     (sk) => sk.replace(/^🏆\s*/, "") !== scholarshipEntry
   );
   const review = record.review || linkedCross?.review || "";
-  const likes = record.likes || 0;
-  const comments = record.comments || [];
+  const liveEngage = await getDbEngageRecord(record.id, false);
+  const likes = (record.likes || 0) + (liveEngage.likes || 0);
+  const baseComments = record.comments || [];
+  const seenCmt = new Set(baseComments.map((c) => c.id));
+  const mergedComments = [
+    ...baseComments,
+    ...(liveEngage.comments || [])
+      .filter((c) => !seenCmt.has(c.id))
+      .map((c) => ({
+        ...sanitizeDbComment(c),
+        createdAt: new Date(c.createdAt),
+      })),
+  ];
+  const comments = mergedComments;
 
   // Related real admissions (same school or co-admitted overlap, deduplicated, with logos)
   const relatedRecords: AdmissionDetailRelated[] = [];

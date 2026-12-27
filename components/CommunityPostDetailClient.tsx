@@ -272,24 +272,6 @@ export default function CommunityPostDetailClient({
         setPost(json.post);
         setCommentText("");
         setCommentPin("");
-        try {
-          const days = Number(json.g2gUnlockedDays) || 30;
-          const now = Date.now();
-          window.localStorage.setItem(
-            PASS_STORAGE_KEY,
-            JSON.stringify({
-              unlocked: true,
-              tier: "g2g",
-              orderId: `g2g-community_comment-${now.toString(36)}`,
-              unlockedAt: new Date(now).toISOString(),
-              expiresAt: new Date(now + days * 24 * 60 * 60 * 1000).toISOString(),
-            })
-          );
-        } catch {
-          // ignore
-        }
-        void refreshEntitlement();
-        setG2gUnlockedNotice(true);
       } else {
         setStatusMsg(json.error || (isKo ? "댓글 등록에 실패했습니다." : "Failed to post comment."));
       }

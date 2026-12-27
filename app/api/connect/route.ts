@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { getLeanUniversityBySlugOrName } from "@/lib/fastUnivStore";
 import { attachG2gCookie } from "@/lib/premiumServer";
@@ -15,6 +16,10 @@ import {
 export const dynamic = "force-dynamic";
 
 const VALID_PURPOSES = new Set<ConnectPurposeKey>(["admissions", "abroad", "med", "career"]);
+
+function sha256(raw: string): string {
+  return crypto.createHash("sha256").update(`ca-connect:${raw}`).digest("hex");
+}
 
 export async function GET(request: Request) {
   try {
@@ -77,6 +82,8 @@ export async function POST(request: Request) {
       privateContact?: string;
       verifiedSchool?: boolean;
       year?: number;
+      deletePassword?: string;
+      authorToken?: string;
     };
 
     const schoolKey = String(body.schoolSlug || body.schoolName || "").trim();
@@ -168,6 +175,10 @@ export async function POST(request: Request) {
     const priceKrw = Math.max(0, Math.min(200_000, Number(body.priceKrw) || 0));
     const greeting = String(body.greeting || "").trim().slice(0, 90);
     const intro = String(body.intro || "").trim().slice(0, 800);
+    const rawPw = String(body.deletePassword || "").trim();
+    const rawTok = String(body.authorToken || "").trim();
+    const passwordHash = rawPw.length >= 4 ? sha256(rawPw) : undefined;
+    const authorTokenHash = rawTok.length >= 6 ? sha256(rawTok) : undefined;
 
     const newMentor: ConnectMentor = {
       id,
@@ -193,6 +204,9 @@ export async function POST(request: Request) {
       registeredYear: 2027,
       createdAt: new Date().toISOString(),
       privateContact,
+      hasPassword: Boolean(passwordHash),
+      ...(passwordHash ? { passwordHash } : {}),
+      ...(authorTokenHash ? { authorTokenHash } : {}),
     };
 
     await persistNewConnectMentor(newMentor);

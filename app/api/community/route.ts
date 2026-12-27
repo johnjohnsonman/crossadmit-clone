@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { getLeanUniversityBySlugOrName } from "@/lib/fastUnivStore";
-import { attachG2gCookie } from "@/lib/premiumServer";
 import {
   hashCommunityPin,
   persistCommunityPost,
@@ -170,13 +169,10 @@ export async function POST(request: Request) {
 
     const vsReality = uni1 && uni2 ? lookupVsRealityCheck(uni1.slug, uni2.slug) : null;
 
-    const res = NextResponse.json({
+    return NextResponse.json({
       success: true,
       post: sanitizeCommunityPost({ ...newPost, vsReality }),
-      g2gUnlockedDays: 30,
     });
-    attachG2gCookie(res, "community_post", 30);
-    return res;
   } catch (err) {
     console.error("[POST /api/community]", err);
     return NextResponse.json({ success: false, error: "글 작성 중 오류가 발생했습니다." }, { status: 500 });

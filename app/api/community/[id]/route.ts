@@ -128,14 +128,11 @@ export async function POST(
         comments: [...(existing.comments || []), comment],
       };
       await persistCommunityPost(updated);
-      const res = NextResponse.json({
+      return NextResponse.json({
         success: true,
         post: sanitizeCommunityPost(updated),
         comment: { ...comment, passwordHash: undefined },
-        g2gUnlockedDays: 30,
       });
-      attachG2gCookie(res, "community_comment", 30);
-      return res;
     }
 
     // 4. Like comment

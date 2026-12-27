@@ -15,6 +15,7 @@ import type { Lang } from "@/lib/types";
 
 export type FeaturedTheme =
   | "all"
+  | "popular"
   | "snu_med"
   | "twist_rej"
   | "multi4"
@@ -625,14 +626,24 @@ export function FeaturedDbShelf({
 
   const [theme, setTheme] = useState<FeaturedTheme>("all");
   const [shuffleSeed, setShuffleSeed] = useState(0);
+  const [livePopular, setLivePopular] = useState<LiveWireRecord[]>([]);
 
-  // Hydration-safe random shuffle on every visit so featured DB cards never feel static
+  // Hydration-safe random shuffle + live Admin-Picked Popular DB fetch on mount
   useEffect(() => {
     setShuffleSeed(1 + Math.floor(Math.random() * 99_999));
+    fetch("/api/livewire?mode=query&sort=popular&limit=6")
+      .then((r) => r.json())
+      .then((j) => {
+        if (j?.success && Array.isArray(j.records) && j.records.length > 0) {
+          setLivePopular(j.records);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const tabs: Array<{ key: FeaturedTheme; label: string }> = [
     { key: "all", label: pickLang(lang, SITE_COPY.featuredDb.tabAll) },
+    { key: "popular", label: isKo ? "🔥 인기 DB (추천·좋아요)" : "🔥 Popular DB" },
     { key: "snu_med", label: pickLang(lang, SITE_COPY.featuredDb.tabSnuMed) },
     { key: "twist_rej", label: pickLang(lang, SITE_COPY.featuredDb.tabTwist) },
     { key: "multi4", label: pickLang(lang, SITE_COPY.featuredDb.tabMulti4) },
@@ -642,12 +653,21 @@ export function FeaturedDbShelf({
 
   const items = useMemo(() => {
     void shuffleSeed;
+    if (theme === "popular" && livePopular.length > 0) {
+      return livePopular.slice(0, 6);
+    }
     if (records.length === 0) return [];
     const rich = records.filter((r) => (r.review?.length || 0) >= 60);
     let pool: LiveWireRecord[] = [];
 
     if (theme === "all") {
-      pool = buildSpotlightDeck(records, shuffleSeed > 0);
+      // Pin any Admin-Picked Popular DB records first on Home, then fresh random spotlight deck!
+      const adminPicked = livePopular.filter((r) => r.isPopularPick);
+      const spotlight = buildSpotlightDeck(records, shuffleSeed > 0);
+      const seen = new Set(adminPicked.map((r) => r.id));
+      pool = [...adminPicked, ...spotlight.filter((r) => !seen.has(r.id))];
+    } else if (theme === "popular") {
+      pool = buildSpotlightDeck(records, false);
     } else if (theme === "snu_med") {
       pool = shuffleSeed > 0 ? shuffleArray(rich.filter(isSnuVsMed)) : rich.filter(isSnuVsMed);
     } else if (theme === "twist_rej") {
@@ -662,7 +682,7 @@ export function FeaturedDbShelf({
 
     if (pool.length === 0) pool = buildSpotlightDeck(records, false);
     return pool.slice(0, 6);
-  }, [records, theme, shuffleSeed]);
+  }, [records, theme, shuffleSeed, livePopular]);
 
   if (records.length === 0) return null;
 
@@ -690,6 +710,12 @@ export function FeaturedDbShelf({
             <Shuffle className="w-3.5 h-3.5" />
             <span>{pickLang(lang, SITE_COPY.home.shuffleBtn)}</span>
           </button>
+          <Link
+            href="/raw?sort=popular"
+            className="rounded-lg border border-[#18181B] bg-[#FDE047] hover:bg-[#FEF08A] px-3 py-2 text-xs font-black text-[#111111] inline-flex items-center gap-1 transition"
+          >
+            <span>{isKo ? "🔥 인기 DB" : "🔥 Popular DB"}</span>
+          </Link>
           <Link
             href="/raw"
             className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2 text-xs font-black inline-flex items-center gap-1.5"

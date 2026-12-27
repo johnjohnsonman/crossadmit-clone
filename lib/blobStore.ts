@@ -9,6 +9,8 @@ const PREFIX_POLLS = `${PREFIX_ROOT}/polls/`;
 const PREFIX_COMMUNITY = `${PREFIX_ROOT}/community/`;
 const PREFIX_CONNECT_MENTORS = `${PREFIX_ROOT}/connect-mentors/`;
 const PREFIX_CONNECT_REQUESTS = `${PREFIX_ROOT}/connect-requests/`;
+const PREFIX_DB_ENGAGE = `${PREFIX_ROOT}/db-engage/`;
+const PREFIX_ADMIN_CONFIG = `${PREFIX_ROOT}/admin-config/`;
 
 const DEFAULT_CACHE_TTL_MS = 60_000;
 const BLOB_READ_TIMEOUT_MS = 1500;
@@ -239,10 +241,69 @@ export async function saveConnectMentorToBlob<T extends { id: string }>(mentor: 
   return putJsonBlob(`${PREFIX_CONNECT_MENTORS}${safeKey(mentor.id)}.json`, mentor);
 }
 
+export async function deleteConnectMentorFromBlob(id: string) {
+  return delJsonBlob(`${PREFIX_CONNECT_MENTORS}${safeKey(id)}.json`);
+}
+
 export async function fetchConnectMentorsFromBlob<T>(forceFresh = false): Promise<T[]> {
   return listJsonBlobs<T>(PREFIX_CONNECT_MENTORS, forceFresh, 60_000, 200);
 }
 
 export async function saveConnectRequestToBlob<T extends { id: string }>(reqRecord: T) {
   return putJsonBlob(`${PREFIX_CONNECT_REQUESTS}${safeKey(reqRecord.id)}.json`, reqRecord);
+}
+
+export async function fetchConnectRequestsFromBlob<T>(forceFresh = false): Promise<T[]> {
+  return listJsonBlobs<T>(PREFIX_CONNECT_REQUESTS, forceFresh, 30_000, 200);
+}
+
+export async function fetchSingleJsonBlob<T>(pathname: string, forceFresh = false, ttlMs = 30_000): Promise<T | null> {
+  if (!isBlobConfigured()) return null;
+  const cached = singlePostCache.get(pathname);
+  if (!forceFresh && cached && Date.now() - cached.ts < ttlMs) {
+    return cached.item as T | null;
+  }
+  try {
+    const res = await withBlobTimeout(list({ prefix: pathname, limit: 3 }), null, 1500);
+    if (!res) return (cached?.item as T | null) ?? null;
+    const exact = res.blobs.find((b) => b.pathname === pathname);
+    if (!exact) {
+      singlePostCache.set(pathname, { ts: Date.now(), item: null });
+      return null;
+    }
+    const r = await fetch(exact.url, {
+      ...(forceFresh ? { cache: "no-store" as const } : { next: { revalidate: 30 } }),
+      signal: AbortSignal.timeout(1500),
+    });
+    if (!r.ok) return null;
+    const data = (await r.json()) as T;
+    singlePostCache.set(pathname, { ts: Date.now(), item: data });
+    return data;
+  } catch {
+    return (cached?.item as T | null) ?? null;
+  }
+}
+
+export async function saveDbEngageRecordToBlob<T>(recordId: string, data: T) {
+  return putJsonBlob(`${PREFIX_DB_ENGAGE}rec-${safeKey(recordId)}.json`, data);
+}
+
+export async function fetchDbEngageRecordFromBlob<T>(recordId: string, forceFresh = false): Promise<T | null> {
+  return fetchSingleJsonBlob<T>(`${PREFIX_DB_ENGAGE}rec-${safeKey(recordId)}.json`, forceFresh, 20_000);
+}
+
+export async function saveDbEngageIndexToBlob<T>(indexData: T) {
+  return putJsonBlob(`${PREFIX_DB_ENGAGE}_index.json`, indexData);
+}
+
+export async function fetchDbEngageIndexFromBlob<T>(forceFresh = false): Promise<T | null> {
+  return fetchSingleJsonBlob<T>(`${PREFIX_DB_ENGAGE}_index.json`, forceFresh, 30_000);
+}
+
+export async function saveAdminConfigBlob<T>(key: string, data: T) {
+  return putJsonBlob(`${PREFIX_ADMIN_CONFIG}${safeKey(key)}.json`, data);
+}
+
+export async function fetchAdminConfigBlob<T>(key: string, forceFresh = false): Promise<T | null> {
+  return fetchSingleJsonBlob<T>(`${PREFIX_ADMIN_CONFIG}${safeKey(key)}.json`, forceFresh, 30_000);
 }

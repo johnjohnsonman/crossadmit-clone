@@ -31,10 +31,16 @@ import {
   Globe2,
   MoreHorizontal,
   Shuffle,
+  Flame,
+  MessageSquare,
+  Star,
+  EyeOff,
 } from "lucide-react";
 import type { LiveWireRecord, LiveWireSchoolFacet } from "@/app/api/livewire/route";
 import UniversityEmblem from "./UniversityEmblem";
 import AmazonContextualShelf from "./AmazonContextualShelf";
+import SoftBlurPaywallCard from "./SoftBlurPaywallCard";
+import LikeButton from "./admission/LikeButton";
 import { useApp } from "./AppContext";
 import { usePassEntitlement } from "./usePassEntitlement";
 import { FREE_RAW_LIMIT, PASS_PLANS } from "@/lib/premium";
@@ -578,7 +584,8 @@ export default function RawDatasetExplorer() {
   const [submittedId, setSubmittedId] = useState<string | null>(submittedIdParam);
 
   const rawSortParam = searchParams.get("sort");
-  const initialSort: "random" | "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc" =
+  const initialSort: "random" | "popular" | "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc" =
+    rawSortParam === "popular" ||
     rawSortParam === "rich" ||
     rawSortParam === "latest" ||
     rawSortParam === "year_desc" ||
@@ -591,8 +598,66 @@ export default function RawDatasetExplorer() {
         ? "latest"
         : "random";
   const [sortBy, setSortBy] = useState<
-    "random" | "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc"
+    "random" | "popular" | "rich" | "latest" | "year_desc" | "year_asc" | "offers_desc" | "univ_asc"
   >(initialSort);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminPickedIds, setAdminPickedIds] = useState<Record<string, boolean>>({});
+  const [adminHiddenIds, setAdminHiddenIds] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    fetch("/api/admin/me", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j) => {
+        if (j?.isAdmin) setIsAdmin(true);
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleAdminTogglePick = async (e: React.MouseEvent, recId: string, currentlyPicked: boolean) => {
+    e.stopPropagation();
+    e.preventDefault();
+    try {
+      const res = await fetch("/api/admin/picks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: currentlyPicked ? "remove" : "add",
+          recordId: recId,
+          badge: "인기 추천",
+        }),
+      });
+      if (res.ok) {
+        setAdminPickedIds((prev) => ({ ...prev, [recId]: !currentlyPicked }));
+        setRecords((prev) =>
+          prev.map((r) =>
+            r.id === recId
+              ? { ...r, isPopularPick: !currentlyPicked, popularBadge: !currentlyPicked ? "인기 추천" : undefined }
+              : r
+          )
+        );
+      }
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleAdminHideRecord = async (e: React.MouseEvent, recId: string) => {
+    e.stopPropagation();
+    e.preventDefault();
+    try {
+      const res = await fetch("/api/admin/hidden", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "hide", recordId: recId }),
+      });
+      if (res.ok) {
+        setAdminHiddenIds((prev) => ({ ...prev, [recId]: true }));
+        setRecords((prev) => prev.filter((r) => r.id !== recId));
+      }
+    } catch {
+      // ignore
+    }
+  };
   const [shuffleSeed, setShuffleSeed] = useState<number>(() => {
     const sParam = Number(searchParams.get("seed") || 0);
     if (Number.isFinite(sParam) && sParam > 0) return Math.floor(sParam);
@@ -1250,9 +1315,9 @@ export default function RawDatasetExplorer() {
   return (
     <main className="max-w-[1640px] mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-3">
       <section className="nb-box bg-white overflow-visible">
-        {/* Ultra-Clean Compact Header (No duplicate Navbar Pass/Submit clutter!) */}
-        <div className="bg-[#18181B] text-white px-4 py-2.5 rounded-t-[10px] flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
+        {/* Ultra-Clean Compact Header + 1-Tap Popular DB Toggle */}
+        <div className="bg-[#18181B] text-white px-4 py-2.5 rounded-t-[10px] flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
             <span className="inline-flex items-center gap-1 bg-[#FDE047] text-[#111111] rounded-md px-2 py-0.5 text-[11px] font-black shrink-0">
               <Database className="w-3 h-3" />
               <span>RAW DB</span>
@@ -1265,6 +1330,37 @@ export default function RawDatasetExplorer() {
                 ? t.hero.loading
                 : `${totalFiltered.toLocaleString()} / ${(summary?.total || totalFiltered).toLocaleString()}`}
             </span>
+
+            {/* Popular DB vs All DB 1-Tap Mode Switcher */}
+            <div className="inline-flex items-center rounded-lg bg-white/10 p-0.5 border border-white/15">
+              <button
+                type="button"
+                onClick={() => setSortBy("popular")}
+                className={`rounded-md px-2.5 py-1 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer transition ${
+                  sortBy === "popular"
+                    ? "bg-[#FDE047] text-[#111111]"
+                    : "text-stone-200 hover:text-white"
+                }`}
+              >
+                <Flame className="w-3 h-3" />
+                <span>{isKo ? "인기 DB" : "Popular DB"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSortBy("random");
+                  setShuffleSeed(Math.floor(Math.random() * 999_999) + 1);
+                }}
+                className={`rounded-md px-2.5 py-1 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer transition ${
+                  sortBy !== "popular"
+                    ? "bg-white text-[#111111]"
+                    : "text-stone-200 hover:text-white"
+                }`}
+              >
+                <Shuffle className="w-3 h-3" />
+                <span>{isKo ? "전체 랜덤" : "All Random"}</span>
+              </button>
+            </div>
           </div>
 
           {/* Single Compact Export / Share Menu */}
@@ -2153,6 +2249,7 @@ export default function RawDatasetExplorer() {
                 setSortBy(
                   e.target.value as
                     | "random"
+                    | "popular"
                     | "rich"
                     | "latest"
                     | "year_desc"
@@ -2173,6 +2270,14 @@ export default function RawDatasetExplorer() {
                   fr: "🔀 Aléatoire",
                   de: "🔀 Zufällig",
                   pt: "🔀 Aleatório",
+                })}
+              </option>
+              <option value="popular">
+                {pickLang(lang, {
+                  ko: "🔥 인기 DB (좋아요·댓글·추천)",
+                  en: "🔥 Popular DB (Likes & Comments)",
+                  ja: "🔥 人気DB (いいね・コメント)",
+                  zh: "🔥 热门库 (点赞与评论)",
                 })}
               </option>
               <option value="latest">{lang === "ko" ? "최신 등록순" : "Latest Submitted"}</option>
@@ -2407,6 +2512,53 @@ export default function RawDatasetExplorer() {
                         {row.review}
                       </p>
                     )}
+
+                    {/* Inline Engagement Row: Like + Comment Jump + Admin Pick */}
+                    <div
+                      className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-stone-100"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        {row.isPopularPick && (
+                          <span className="inline-flex items-center gap-0.5 rounded bg-[#FDE047] border border-[#18181B] px-1.5 py-0.5 text-[10px] font-black text-[#111111]">
+                            <Star className="w-2.5 h-2.5 fill-current" />
+                            <span>{row.popularBadge || (isKo ? "인기" : "Hot")}</span>
+                          </span>
+                        )}
+                        <LikeButton admissionId={row.id} initialLikes={row.likes || 0} compact />
+                        <Link
+                          href={`${row.detailHref}#comments`}
+                          className="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-stone-50 hover:border-stone-400 px-2 py-0.5 text-[11px] font-black text-stone-600 tabular"
+                        >
+                          <MessageSquare className="w-3 h-3" />
+                          <span>{row.commentCount || 0}</span>
+                        </Link>
+                      </div>
+                      {isAdmin && !adminHiddenIds[row.id] && (
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={(e) =>
+                              void handleAdminTogglePick(e, row.id, Boolean(adminPickedIds[row.id] ?? row.isPopularPick))
+                            }
+                            className={`rounded border px-1.5 py-0.5 text-[10px] font-black cursor-pointer ${
+                              (adminPickedIds[row.id] ?? row.isPopularPick)
+                                ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
+                                : "bg-white text-stone-600 border-stone-300"
+                            }`}
+                          >
+                            ⭐ {(adminPickedIds[row.id] ?? row.isPopularPick) ? "픽됨" : "픽"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => void handleAdminHideRecord(e, row.id)}
+                            className="rounded border border-rose-300 bg-rose-50 px-1.5 py-0.5 text-[10px] font-black text-rose-700 cursor-pointer"
+                          >
+                            숨김
+                          </button>
+                        </div>
+                      )}
+                    </div>
 
                     {isExpanded && (
                       <div className="pt-2 border-t border-amber-200 flex items-center justify-between gap-2">
@@ -2729,7 +2881,50 @@ export default function RawDatasetExplorer() {
                             )}
                           </div>
                         </td>
-                        <td className="py-3 px-2.5 align-top text-stone-700 text-[13.5px] font-medium leading-relaxed">
+                        <td className="py-3 px-2.5 align-top text-stone-700 text-[13.5px] font-medium leading-relaxed space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+                            {row.isPopularPick && (
+                              <span className="inline-flex items-center gap-0.5 rounded bg-[#FDE047] border border-[#18181B] px-1.5 py-0.5 text-[10px] font-black text-[#111111]">
+                                <Star className="w-2.5 h-2.5 fill-current" />
+                                <span>{row.popularBadge || (isKo ? "인기" : "Hot")}</span>
+                              </span>
+                            )}
+                            <LikeButton admissionId={row.id} initialLikes={row.likes || 0} compact />
+                            <Link
+                              href={`${row.detailHref}#comments`}
+                              className="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-stone-50 hover:border-stone-400 px-2 py-0.5 text-[11px] font-black text-stone-600 tabular"
+                              title={isKo ? "댓글 보기 · 작성" : "View & post comments"}
+                            >
+                              <MessageSquare className="w-3 h-3" />
+                              <span>{row.commentCount || 0}</span>
+                            </Link>
+                            {isAdmin && !adminHiddenIds[row.id] && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={(e) =>
+                                    void handleAdminTogglePick(e, row.id, Boolean(adminPickedIds[row.id] ?? row.isPopularPick))
+                                  }
+                                  className={`rounded border px-1.5 py-0.5 text-[10px] font-black cursor-pointer ${
+                                    (adminPickedIds[row.id] ?? row.isPopularPick)
+                                      ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
+                                      : "bg-white text-stone-600 border-stone-300 hover:border-[#18181B]"
+                                  }`}
+                                  title="어드민 인기 DB 픽 토글"
+                                >
+                                  ⭐ {(adminPickedIds[row.id] ?? row.isPopularPick) ? "픽됨" : "픽"}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={(e) => void handleAdminHideRecord(e, row.id)}
+                                  className="rounded border border-rose-300 bg-rose-50 hover:bg-rose-100 px-1.5 py-0.5 text-[10px] font-black text-rose-700 inline-flex items-center gap-0.5 cursor-pointer"
+                                  title="어드민 즉시 숨김"
+                                >
+                                  <EyeOff className="w-2.5 h-2.5" />
+                                </button>
+                              </>
+                            )}
+                          </div>
                           <div className={`[overflow-wrap:anywhere] ${expandAllReviews ? "whitespace-pre-line" : "line-clamp-3"}`}>
                             {row.review || <span className="text-stone-400">—</span>}
                           </div>
@@ -2753,7 +2948,54 @@ export default function RawDatasetExplorer() {
                         </td>
                       </tr>
 
-                      {isExpanded && (
+                      {/* Inline Engagement Row: Like + Comment Jump + Admin Pick */}
+                    <div
+                      className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-stone-100"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        {row.isPopularPick && (
+                          <span className="inline-flex items-center gap-0.5 rounded bg-[#FDE047] border border-[#18181B] px-1.5 py-0.5 text-[10px] font-black text-[#111111]">
+                            <Star className="w-2.5 h-2.5 fill-current" />
+                            <span>{row.popularBadge || (isKo ? "인기" : "Hot")}</span>
+                          </span>
+                        )}
+                        <LikeButton admissionId={row.id} initialLikes={row.likes || 0} compact />
+                        <Link
+                          href={`${row.detailHref}#comments`}
+                          className="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-stone-50 hover:border-stone-400 px-2 py-0.5 text-[11px] font-black text-stone-600 tabular"
+                        >
+                          <MessageSquare className="w-3 h-3" />
+                          <span>{row.commentCount || 0}</span>
+                        </Link>
+                      </div>
+                      {isAdmin && !adminHiddenIds[row.id] && (
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={(e) =>
+                              void handleAdminTogglePick(e, row.id, Boolean(adminPickedIds[row.id] ?? row.isPopularPick))
+                            }
+                            className={`rounded border px-1.5 py-0.5 text-[10px] font-black cursor-pointer ${
+                              (adminPickedIds[row.id] ?? row.isPopularPick)
+                                ? "bg-[#FDE047] text-[#111111] border-[#18181B]"
+                                : "bg-white text-stone-600 border-stone-300"
+                            }`}
+                          >
+                            ⭐ {(adminPickedIds[row.id] ?? row.isPopularPick) ? "픽됨" : "픽"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => void handleAdminHideRecord(e, row.id)}
+                            className="rounded border border-rose-300 bg-rose-50 px-1.5 py-0.5 text-[10px] font-black text-rose-700 cursor-pointer"
+                          >
+                            숨김
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    {isExpanded && (
                         <tr className="bg-[#FEFCE8]/80">
                           <td colSpan={9} className="px-5 py-4 border-t border-amber-200">
                             <div className="space-y-3 text-xs">
@@ -2934,106 +3176,57 @@ export default function RawDatasetExplorer() {
             </table>
             </div>
 
-            {/* Auto-Infinite-Scroll Sentinel OR Value-First CrossAdmit Pass Soft Paywall */}
-            <div ref={sentinelRef} className="px-4 py-6 bg-[#FAFAF9] border-t border-stone-200">
+            {/* Auto-Infinite-Scroll Sentinel OR Value-First Blur Teaser + 1-Click Polar Paywall */}
+            <div ref={sentinelRef} className="bg-[#FAFAF9] border-t border-stone-200">
               {isPaywallGated ? (
-                <div className="max-w-3xl mx-auto rounded-2xl border-2 border-[#18181B] bg-[#FFFBEB] p-5 sm:p-6 shadow-[4px_4px_0_#18181B] text-left space-y-4">
-                  {paywallToast && (
-                    <div className="rounded-lg bg-[#18181B] text-[#FDE047] px-3 py-2 text-xs font-black">
-                      {paywallToast}
+                <div className="relative">
+                  {/* Real Blurred Teaser Rows peeking right behind the paywall (Blind / Glassdoor style) */}
+                  {records.slice(FREE_RAW_LIMIT, FREE_RAW_LIMIT + 3).length > 0 && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none select-none blur-[4.5px] opacity-65 divide-y divide-stone-200 bg-white px-4"
+                    >
+                      {records.slice(FREE_RAW_LIMIT, FREE_RAW_LIMIT + 3).map((teaser) => (
+                        <div
+                          key={`blur-${teaser.id}`}
+                          className="py-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="font-mono font-bold text-stone-500">{teaser.year}</span>
+                            <span className="font-black text-[#111111]">{teaser.registeredUniversity}</span>
+                            <span className="text-stone-600 font-bold">{teaser.major}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {teaser.gpa && (
+                              <span className="rounded bg-sky-50 px-2 py-0.5 font-bold text-sky-900">
+                                {teaser.gpa}
+                              </span>
+                            )}
+                            {teaser.testScore && (
+                              <span className="rounded bg-sky-50 px-2 py-0.5 font-bold text-sky-900">
+                                {teaser.testScore}
+                              </span>
+                            )}
+                            <span className="text-stone-500 truncate max-w-[220px]">
+                              {teaser.review || "합격자 스펙 및 최종 선택 사유 원문"}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   )}
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#18181B] text-[#FDE047] px-2.5 py-1 text-[11px] font-black">
-                      <Lock className="w-3.5 h-3.5" />
-                      <span>
-                        {fmt12(ui.raw.paywallBadge, { rem: remainingCount.toLocaleString() })}
-                      </span>
-                    </span>
-                    <Link
-                      href="/premium"
-                      className="text-[11px] font-black text-stone-600 hover:text-[#111111] underline"
-                    >
-                      {ui.raw.alreadyHavePass}
-                    </Link>
-                  </div>
 
-                  <div className="space-y-1">
-                    <h3 className="text-base sm:text-xl font-black text-[#111111]">
-                      {fmt12(ui.raw.paywallTitle, { rem: remainingCount.toLocaleString() })}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed">
-                      {ui.raw.paywallDesc}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    {/* Option 1: Give-to-Get Free Instant Unlock (Primary for data growth) */}
-                    <div className="rounded-xl border-2 border-[#18181B] bg-white p-4 flex flex-col justify-between gap-3">
-                      <div className="space-y-1.5">
-                        <span className="inline-block rounded bg-[#A3E635] border border-[#18181B] px-2 py-0.5 text-[10px] font-black text-[#111111]">
-                          {ui.raw.opt1Badge}
-                        </span>
-                        <h4 className="text-sm sm:text-base font-black text-[#111111]">
-                          {ui.raw.opt1Title}
-                        </h4>
-                        <p className="text-xs font-medium text-stone-600 leading-relaxed">
-                          {ui.raw.opt1Desc}
-                        </p>
-                      </div>
-                      <Link
-                        href={`/crossadmit/register?unlock=1&returnTo=${encodeURIComponent(
-                          typeof window !== "undefined"
-                            ? `${window.location.pathname}${window.location.search}`
-                            : "/raw"
-                        )}`}
-                        className="nb-btn bg-[#A3E635] hover:bg-[#bef264] text-[#111111] w-full py-2.5 px-4 text-xs sm:text-sm font-black inline-flex items-center justify-center gap-1.5"
-                      >
-                        <span>{ui.raw.opt1Cta}</span>
-                      </Link>
-                    </div>
-
-                    {/* Option 2: Direct One-Time Pass ($4.50) */}
-                    <div className="rounded-xl border-2 border-[#18181B] bg-[#18181B] text-white p-4 flex flex-col justify-between gap-3">
-                      <div className="space-y-1.5">
-                        <span className="inline-block rounded bg-[#FDE047] px-2 py-0.5 text-[10px] font-black text-[#111111]">
-                          {ui.raw.opt2Badge}
-                        </span>
-                        <h4 className="text-sm sm:text-base font-black text-white">
-                          {ui.raw.opt2Title}
-                        </h4>
-                        <p className="text-xs font-medium text-stone-300 leading-relaxed">
-                          {ui.raw.opt2Desc}
-                        </p>
-                      </div>
-                      <Link
-                        href={`/premium?from=raw&locked=${remainingCount}`}
-                        className="nb-btn bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] w-full py-2.5 px-4 text-xs sm:text-sm font-black inline-flex items-center justify-center gap-1.5"
-                      >
-                        <Crown className="w-4 h-4" />
-                        <span>
-                          {fmt12(ui.raw.opt2Cta, { tot: totalFiltered.toLocaleString() })}
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Option 3 (Subtle zero-friction path for applicants without admit results yet): Community Q&A */}
-                  <div className="pt-1 text-center">
-                    <Link
-                      href="/lounge?compose=1"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-[#111111] underline underline-offset-4"
-                    >
-                      <span>
-                        {lang === "ko"
-                          ? "💬 아직 합격 기록이 없으신가요? 커뮤니티에 질문·답변 1개만 남겨도 전체 DB가 바로 무료 해제됩니다 →"
-                          : "💬 No admission results yet? Post 1 question or answer in Community to unlock the full DB free →"}
-                      </span>
-                    </Link>
+                  <div className="px-4 py-6 -mt-10 relative z-10 bg-gradient-to-t from-[#FAFAF9] via-[#FAFAF9]/95 to-transparent pt-12">
+                    <SoftBlurPaywallCard
+                      source="raw"
+                      lockedCount={remainingCount}
+                      totalCount={totalFiltered}
+                      toastMessage={paywallToast}
+                    />
                   </div>
                 </div>
               ) : remainingCount > 0 ? (
-                <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-stone-500 text-center">
+                <div className="px-4 py-6 flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-stone-500 text-center">
                   <span>
                     {loadingMore
                       ? rui.scrollNextLoading
@@ -3053,7 +3246,7 @@ export default function RawDatasetExplorer() {
                   </button>
                 </div>
               ) : (
-                <div className="text-xs font-black text-stone-500 text-center">
+                <div className="px-4 py-6 text-xs font-black text-stone-500 text-center">
                   {rui.allDoneMsg(totalFiltered)}
                 </div>
               )}
