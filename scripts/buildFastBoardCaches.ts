@@ -9,6 +9,10 @@ import {
 import { SEED_DECISION_POLLS } from "../lib/decisionPolls";
 import { HUMAN_COMMUNITY_POSTS } from "../lib/communityHumanSeed";
 import {
+  isRoboticOrGenericHandle,
+  pickRealisticHandle,
+} from "../lib/realisticHandles";
+import {
   type AuthorRoleKey,
   type CommunityBoardKey,
   type CommunityLocaleKey,
@@ -27,13 +31,22 @@ function detectLocale(text: string, countryCode?: string): CommunityLocaleKey {
   return "en";
 }
 
-function cleanAuthor(raw?: string, locale: CommunityLocaleKey = "ko"): string {
+function cleanAuthor(
+  raw?: string,
+  locale: CommunityLocaleKey = "ko",
+  seedKey?: string,
+  allowAnon = false
+): string {
   const cleaned = String(raw || "")
     .replace(/\(\s*\)/g, "")
     .replace(/\s+/g, " ")
     .trim();
-  if (!cleaned || cleaned === "ㅇㅇ") {
-    return locale === "ko" ? "익명" : locale === "ja" ? "匿名" : locale === "zh" ? "匿名" : "Anonymous";
+  const wrongScriptForLocale =
+    (locale === "en" && /[가-힣\u3040-\u30FF\u4E00-\u9FFF]/.test(cleaned)) ||
+    (locale === "ja" && /[가-힣]/.test(cleaned)) ||
+    (locale === "zh" && /[가-힣\u3040-\u30FF]/.test(cleaned));
+  if (!cleaned || wrongScriptForLocale || isRoboticOrGenericHandle(cleaned)) {
+    return pickRealisticHandle(seedKey || `${locale}:${cleaned}`, locale, { allowAnon });
   }
   return cleaned.slice(0, 24);
 }
@@ -147,7 +160,7 @@ function main() {
       locale: "ko",
       title: p.titleKo,
       content: p.bodyKo,
-      author: cleanAuthor(p.author, "ko"),
+      author: cleanAuthor(p.author, "ko", `dp-ko-${p.id}`),
       authorRole: "admit",
       universitySlug: leftUni?.slug,
       universityNameKo: leftUni?.name.ko,
@@ -171,7 +184,7 @@ function main() {
       views: Math.max(120, Math.round(totalVotes * 2.4)),
       comments: (p.seedComments || []).map((c, idx) => ({
         id: `dpc-ko-${p.id}-${idx}`,
-        author: cleanAuthor(c.author, "ko"),
+        author: cleanAuthor(c.author, "ko", `dpc-ko-${p.id}-${idx}`, true),
         role: inferRoleFromAuthor(c.author, "vs"),
         text: c.textKo,
         likes: c.likes,
@@ -190,7 +203,7 @@ function main() {
         locale: "en",
         title: p.titleEn,
         content: p.bodyEn,
-        author: cleanAuthor(p.author, "en"),
+        author: cleanAuthor(p.author, "en", `dp-en-${p.id}`),
         authorRole: "admit",
         universitySlug: leftUni?.slug,
         universityNameKo: leftUni?.name.ko,
@@ -214,7 +227,7 @@ function main() {
         views: Math.max(110, Math.round(totalVotes * 2.1)),
         comments: (p.seedComments || []).map((c, idx) => ({
           id: `dpc-en-${p.id}-${idx}`,
-          author: cleanAuthor(c.author, "en"),
+          author: cleanAuthor(c.author, "en", `dpc-en-${p.id}-${idx}`, true),
           role: inferRoleFromAuthor(c.author, "vs"),
           text: c.textEn,
           likes: c.likes,
@@ -267,7 +280,7 @@ function main() {
         locale,
         title: fp.title,
         content: fp.content || fp.title,
-        author: cleanAuthor(fp.user, locale),
+        author: cleanAuthor(fp.user, locale, `up-${u.slug}-${fp.id}`),
         authorRole: inferRoleFromAuthor(fp.user, board),
         universitySlug: u.slug,
         universityNameKo: u.name.ko,
@@ -280,7 +293,7 @@ function main() {
         views: Math.max(40, (fp.likes || 1) * 11 + (fp.comments || 0) * 19),
         comments: (fp.commentList || []).map((c, idx) => ({
           id: c.id || `upc-${u.slug}-${fp.id}-${idx}`,
-          author: cleanAuthor(c.user, locale),
+          author: cleanAuthor(c.user, locale, c.id || `upc-${u.slug}-${fp.id}-${idx}`, true),
           role: inferRoleFromAuthor(c.user, board),
           text: c.text,
           likes: 0,
@@ -301,7 +314,7 @@ function main() {
         locale,
         title: cp.title,
         content: cp.content || cp.title,
-        author: cleanAuthor(cp.user, locale),
+        author: cleanAuthor(cp.user, locale, `up-${u.slug}-car-${cp.id}`),
         authorRole: inferRoleFromAuthor(cp.user, "career"),
         universitySlug: u.slug,
         universityNameKo: u.name.ko,
@@ -314,7 +327,7 @@ function main() {
         views: Math.max(35, (cp.likes || 1) * 10 + (cp.comments || 0) * 15),
         comments: (cp.commentList || []).map((c, idx) => ({
           id: c.id || `upcc-${u.slug}-${cp.id}-${idx}`,
-          author: cleanAuthor(c.user, locale),
+          author: cleanAuthor(c.user, locale, c.id || `upcc-${u.slug}-${cp.id}-${idx}`, true),
           role: inferRoleFromAuthor(c.user, "career"),
           text: c.text,
           likes: 0,
@@ -334,7 +347,7 @@ function main() {
         locale,
         title: qa.q,
         content: qa.q,
-        author: cleanAuthor(qa.user, locale),
+        author: cleanAuthor(qa.user, locale, `up-${u.slug}-qa-${qa.id}`),
         authorRole: "applicant",
         universitySlug: u.slug,
         universityNameKo: u.name.ko,
@@ -349,7 +362,7 @@ function main() {
           ? [
               {
                 id: `upqa-${u.slug}-${qa.id}-0`,
-                author: locale === "ko" ? "재학생" : locale === "ja" ? "在学生" : "Student",
+                author: pickRealisticHandle(`upqa-${u.slug}-${qa.id}-0`, locale, { allowAnon: true }),
                 role: "student",
                 text: qa.a,
                 likes: Math.max(1, Math.round((qa.likes || 2) * 0.6)),
