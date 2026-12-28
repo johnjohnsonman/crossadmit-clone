@@ -413,17 +413,17 @@ export default function CrossAdmitHomeClient({
         selectedRegion={selectedRegion}
       />
 
-      {/* 1.5 HIGH-VISIBILITY MONETIZATION STRIP (3-Year Pass $4.50 + B2B Partners) */}
+      {/* 1.5 HIGH-VISIBILITY MONETIZATION STRIP (Season Pass 4,500원 / $4.5 + B2B Partners) */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="nb-box bg-[#FFFBEB] border-2 border-[#18181B] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-black">
               <span className="rounded bg-[#18181B] text-[#FDE047] px-2 py-0.5">
                 {pickLang(lang, {
-                  ko: "⚡ 3년 무제한 패스",
-                  en: "⚡ 3-YEAR ALL-ACCESS PASS",
-                  ja: "⚡ 3年間無制限パス",
-                  zh: "⚡ 3年无限畅享通行证",
+                  ko: "⚡ 크로스어드밋 시즌 패스",
+                  en: "⚡ 3-YEAR SEASON PASS",
+                  ja: "⚡ 3年間シーズンパス",
+                  zh: "⚡ 3年季卡通行证",
                   es: "⚡ PASE 3 AÑOS ILIMITADO",
                   fr: "⚡ PASS 3 ANS ILLIMITÉ",
                   de: "⚡ 3-JAHRES-VOLLZUGANG",
@@ -436,14 +436,14 @@ export default function CrossAdmitHomeClient({
               </span>
               <span className="text-amber-900">
                 {pickLang(lang, {
-                  ko: "$4.50 (₩5,900 · 기관용 $199/월)",
-                  en: "$4.50 one-time (vs $199/mo Enterprise)",
-                  ja: "$4.50 買い切り (法人向け $199/月)",
-                  zh: "$4.50 一次性买断 (机构版 $199/月)",
-                  es: "$4.50 pago único (vs $199/mes Empresas)",
-                  fr: "$4.50 paiement unique (vs $199/mois Pro)",
-                  de: "$4.50 einmalig (vs $199/Monat Enterprise)",
-                  pt: "$4.50 pagamento único (vs $199/mês)",
+                  ko: "4,500원 · 1회 결제 (3년 무제한)",
+                  en: "$4.5 one-time (vs $199/mo Enterprise)",
+                  ja: "$4.5 買い切り (法人向け $199/月)",
+                  zh: "$4.5 一次性买断 (机构版 $199/月)",
+                  es: "$4.5 pago único (vs $199/mes Empresas)",
+                  fr: "$4.5 paiement unique (vs $199/mois Pro)",
+                  de: "$4.5 einmalig (vs $199/Monat Enterprise)",
+                  pt: "$4.5 pagamento único (vs $199/mês)",
                 })}
               </span>
             </div>
@@ -481,18 +481,18 @@ export default function CrossAdmitHomeClient({
             className="nb-btn bg-[#18181B] hover:bg-stone-800 text-[#FDE047] px-4 py-2.5 text-xs font-black whitespace-nowrap text-center shrink-0"
           >
             {pickLang(lang, {
-              ko: "3년 패스 $4.50 →",
-              en: "Unlock $4.50 →",
-              ja: "3年パス $4.50 →",
-              zh: "解锁 $4.50 →",
-              es: "Desbloquear $4.50 →",
-              fr: "Débloquer $4.50 →",
-              de: "Freischalten $4.50 →",
-              pt: "Liberar $4.50 →",
-              vi: "Mở khóa $4.50 →",
-              id: "Buka $4.50 →",
-              th: "ปลดล็อก $4.50 →",
-              hi: "अनलॉक $4.50 →",
+              ko: "시즌 패스 4,500원 →",
+              en: "Unlock $4.5 →",
+              ja: "3年パス $4.5 →",
+              zh: "解锁 $4.5 →",
+              es: "Desbloquear $4.5 →",
+              fr: "Débloquer $4.5 →",
+              de: "Freischalten $4.5 →",
+              pt: "Liberar $4.5 →",
+              vi: "Mở khóa $4.5 →",
+              id: "Buka $4.5 →",
+              th: "ปลดล็อก $4.5 →",
+              hi: "अनलॉक $4.5 →",
             })}
           </Link>
         </div>
@@ -539,7 +539,7 @@ export default function CrossAdmitHomeClient({
             </h2>
             <p className="text-xs font-medium text-stone-300">
               {pickLang(lang, {
-                ko: "특정 대학 VS·라운지 상단 고정, 성과형 CPA 상담 리드, 기관용 Enterprise($199/월) 도입 안내.",
+                ko: "특정 대학 VS·라운지 상단 고정, 성과형 CPA 상담 리드, 기관용 Enterprise(월 269,000원) 도입 안내.",
                 en: "Pin your academy, housing, or visa service right where dual-admitted students decide.",
                 ja: "W合格者が最終進学先を決める瞬間に、貴校・予備校・留学サービスを最上部へ掲載できます。",
                 zh: "在双录取学生做最终选校决策的页面顶部精准展示您的机构、住宿或签证服务。",

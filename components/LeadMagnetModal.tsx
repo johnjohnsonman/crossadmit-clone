@@ -156,7 +156,7 @@ export default function LeadMagnetModal({ sourcePath }: LeadMagnetModalProps) {
                       onClick={handleClose}
                       className="nb-btn bg-[#A3E635] text-[#111111] px-4 py-2.5 text-xs font-black inline-flex items-center justify-center gap-1.5"
                     >
-                      <span>{isKo ? "전체 83,577건 Pass 보기 ($4.50)" : "Explore CrossAdmit Pass ($4.50)"}</span>
+                      <span>{isKo ? "크로스어드밋 시즌 패스 보기 (4,500원)" : "Explore CrossAdmit Season Pass ($4.5)"}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>

@@ -215,18 +215,18 @@ export default function Footer() {
               <li>
                 <Link href="/premium" className="text-[#A3E635] font-black hover:underline">
                   {pickLang(lang, {
-                    ko: "⚡ CrossAdmit 3년 패스 ($4.50 · 전체 DB 열람)",
-                    en: "⚡ CrossAdmit 3-Year Pass ($4.50 · Full Dataset Unlock)",
-                    ja: "⚡ CrossAdmit 3年パス ($4.50 · 全データ解放)",
-                    zh: "⚡ CrossAdmit 3年通行证 ($4.50 · 解锁全部数据)",
-                    es: "⚡ Pase 3 años ($4.50 · Acceso completo a la BD)",
-                    fr: "⚡ Pass 3 ans ($4.50 · Accès complet à la base)",
-                    de: "⚡ 3-Jahres-Pass ($4.50 · Voller Datenbank-Zugriff)",
-                    pt: "⚡ Passe 3 Anos ($4.50 · Acesso total ao banco)",
-                    vi: "⚡ Gói 3 năm ($4.50 · Mở khóa toàn bộ DB)",
-                    id: "⚡ Pass 3 Tahun ($4.50 · Buka Semua Data)",
-                    th: "⚡ แพ็ก 3 ปี ($4.50 · ปลดล็อกข้อมูลทั้งหมด)",
-                    hi: "⚡ 3-वर्ष पास ($4.50 · पूरा डेटाबेस अनलॉक)",
+                    ko: "⚡ 크로스어드밋 시즌 패스 (4,500원 · 전체 DB 열람)",
+                    en: "⚡ CrossAdmit Season Pass ($4.5 · Full Dataset Unlock)",
+                    ja: "⚡ CrossAdmit 3年パス ($4.5 · 全データ解放)",
+                    zh: "⚡ CrossAdmit 3年通行证 ($4.5 · 解锁全部数据)",
+                    es: "⚡ Pase 3 años ($4.5 · Acceso completo a la BD)",
+                    fr: "⚡ Pass 3 ans ($4.5 · Accès complet à la base)",
+                    de: "⚡ 3-Jahres-Pass ($4.5 · Voller Datenbank-Zugriff)",
+                    pt: "⚡ Passe 3 Anos ($4.5 · Acesso total ao banco)",
+                    vi: "⚡ Gói 3 năm ($4.5 · Mở khóa toàn bộ DB)",
+                    id: "⚡ Pass 3 Tahun ($4.5 · Buka Semua Data)",
+                    th: "⚡ แพ็ก 3 ปี ($4.5 · ปลดล็อกข้อมูลทั้งหมด)",
+                    hi: "⚡ 3-वर्ष पास ($4.5 · पूरा डेटाबेस अनलॉक)",
                   })}
                 </Link>
               </li>

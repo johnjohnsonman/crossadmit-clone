@@ -88,8 +88,9 @@ export default function SoftBlurPaywallCard({
   const lockedStr = Math.max(1, lockedCount).toLocaleString();
   const totalStr = Math.max(lockedCount, totalCount).toLocaleString();
   const priceUsd = PASS_PLANS.season.priceDisplayUsd;
-  const origUsd = PASS_PLANS.season.originalPriceDisplayUsd || "$9.90";
+  const origUsd = PASS_PLANS.season.originalPriceDisplayUsd || "$9.9";
   const priceKrw = PASS_PLANS.season.priceDisplayKrw;
+  const origKrw = PASS_PLANS.season.originalPriceDisplayKrw || "9,900원";
 
   const titleText = contextLabel
     ? isKo
@@ -144,24 +145,24 @@ export default function SoftBlurPaywallCard({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
-        {/* PRIMARY: 1-Click Direct Polar Checkout ($4.50 / ₩5,900) */}
+        {/* PRIMARY: 1-Click Direct Polar Checkout (4,500원 / $4.5) */}
         <div className="md:col-span-7 rounded-xl border-2 border-[#18181B] bg-[#18181B] text-white p-4 flex flex-col justify-between gap-3">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="inline-block rounded bg-[#FDE047] px-2 py-0.5 text-[10px] font-black text-[#111111]">
-                {isKo ? "가장 빠름 · 10초 즉시 열람" : "INSTANT UNLOCK · 3-YEAR PASS"}
+                {isKo ? "가장 빠름 · 10초 즉시 열람" : "INSTANT UNLOCK · SEASON PASS"}
               </span>
               <span className="text-[11px] font-bold text-stone-400 line-through tabular">
-                {origUsd}
+                {isKo ? origKrw : origUsd}
               </span>
               <span className="text-sm font-black text-[#FDE047] tabular">
-                {priceUsd} ({priceKrw})
+                {isKo ? priceKrw : priceUsd}
               </span>
             </div>
             <h4 className="text-sm sm:text-base font-black text-white">
               {isKo
-                ? `데이터 입력 없이 3년 패스 바로 열기 (월 ₩160 꼴)`
-                : `3-Year All-Access Pass — ${priceUsd} One-Time`}
+                ? `데이터 입력 없이 크로스어드밋 시즌 패스 바로 열기 (월 125원 꼴)`
+                : `CrossAdmit Season Pass — ${priceUsd} One-Time`}
             </h4>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold text-stone-300">
               <span>✓ {isKo ? "정기구독·자동결제 0원" : "No auto-renewal"}</span>
@@ -188,7 +189,7 @@ export default function SoftBlurPaywallCard({
                     ? "안전 결제창 여는 중..."
                     : "Opening secure checkout..."
                   : isKo
-                    ? `${priceKrw} (${priceUsd})로 전체 ${totalStr}건 바로 열기 →`
+                    ? `${priceKrw}으로 전체 ${totalStr}건 바로 열기 →`
                     : `Unlock All ${totalStr} Records (${priceUsd}) →`}
               </span>
             </button>
@@ -205,7 +206,7 @@ export default function SoftBlurPaywallCard({
                     ? "이동 중..."
                     : "Opening..."
                   : isKo
-                    ? "학부모·컨설턴트용 평생 Pro ($29) →"
+                    ? `학부모·컨설턴트용 평생 Pro (${PASS_PLANS.pro.priceDisplayKrw}) →`
                     : "Lifetime Pro ($29) →"}
               </button>
               <Link href="/premium" className="hover:text-white underline font-bold">

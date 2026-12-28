@@ -323,31 +323,31 @@ export default function Navbar() {
               href="/premium"
               className="hidden md:inline-flex rounded-xl border border-[#FDE047] bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111] px-2.5 py-1.5 text-xs font-black items-center gap-1 whitespace-nowrap shadow-sm transition"
               title={pickLang(lang, {
-                ko: "CrossAdmit 3년 무제한 패스 ($4.50)",
-                en: "CrossAdmit 3-Year All-Access Pass ($4.50)",
-                ja: "CrossAdmit 3年間パス ($4.50)",
-                zh: "CrossAdmit 3年无限通行证 ($4.50)",
-                es: "Pase 3 años CrossAdmit ($4.50)",
-                fr: "Pass 3 ans CrossAdmit ($4.50)",
-                de: "CrossAdmit 3-Jahres-Pass ($4.50)",
-                pt: "Passe 3 Anos CrossAdmit ($4.50)",
+                ko: "크로스어드밋 시즌 패스 (4,500원)",
+                en: "CrossAdmit Season Pass ($4.5)",
+                ja: "CrossAdmit 3年間パス ($4.5)",
+                zh: "CrossAdmit 3年通行证 ($4.5)",
+                es: "Pase 3 años CrossAdmit ($4.5)",
+                fr: "Pass 3 ans CrossAdmit ($4.5)",
+                de: "CrossAdmit 3-Jahres-Pass ($4.5)",
+                pt: "Passe 3 Anos CrossAdmit ($4.5)",
               })}
             >
               <span>
                 ⚡{" "}
                 {pickLang(lang, {
-                  ko: "3년 패스",
-                  en: "Pass $4.50",
-                  ja: "3年パス",
-                  zh: "3年通行证",
-                  es: "Pase $4.50",
-                  fr: "Pass $4.50",
-                  de: "Pass $4.50",
-                  pt: "Passe $4.50",
-                  vi: "Gói 3 năm",
-                  id: "Pass $4.50",
-                  th: "แพ็ก 3 ปี",
-                  hi: "पास $4.50",
+                  ko: "시즌 패스",
+                  en: "Pass $4.5",
+                  ja: "パス $4.5",
+                  zh: "通行证 $4.5",
+                  es: "Pase $4.5",
+                  fr: "Pass $4.5",
+                  de: "Pass $4.5",
+                  pt: "Passe $4.5",
+                  vi: "Pass $4.5",
+                  id: "Pass $4.5",
+                  th: "Pass $4.5",
+                  hi: "पास $4.5",
                 })}
               </span>
             </Link>
@@ -511,18 +511,18 @@ export default function Navbar() {
               >
                 <span className="truncate">
                   {pickLang(lang, {
-                    ko: "⚡ 3년 패스 ($4.50)",
-                    en: "⚡ 3-Year Pass ($4.50)",
-                    ja: "⚡ 3年パス ($4.50)",
-                    zh: "⚡ 3年通行证 ($4.50)",
-                    es: "⚡ Pase 3 años ($4.50)",
-                    fr: "⚡ Pass 3 ans ($4.50)",
-                    de: "⚡ 3-Jahres-Pass ($4.50)",
-                    pt: "⚡ Passe 3 Anos ($4.50)",
-                    vi: "⚡ Gói 3 năm ($4.50)",
-                    id: "⚡ Pass 3 Tahun ($4.50)",
-                    th: "⚡ แพ็ก 3 ปี ($4.50)",
-                    hi: "⚡ 3-वर्ष पास ($4.50)",
+                    ko: "⚡ 시즌 패스 (4,500원)",
+                    en: "⚡ Season Pass ($4.5)",
+                    ja: "⚡ 3年パス ($4.5)",
+                    zh: "⚡ 3年通行证 ($4.5)",
+                    es: "⚡ Pase 3 años ($4.5)",
+                    fr: "⚡ Pass 3 ans ($4.5)",
+                    de: "⚡ 3-Jahres-Pass ($4.5)",
+                    pt: "⚡ Passe 3 Anos ($4.5)",
+                    vi: "⚡ Gói 3 năm ($4.5)",
+                    id: "⚡ Pass 3 Tahun ($4.5)",
+                    th: "⚡ แพ็ก 3 ปี ($4.5)",
+                    hi: "⚡ 3-वर्ष पास ($4.5)",
                   })}
                 </span>
               </Link>

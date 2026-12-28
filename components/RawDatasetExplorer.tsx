@@ -2209,8 +2209,8 @@ export default function RawDatasetExplorer() {
                 <Lock className="w-3 h-3" />
                 <span>
                   {lang === "ko"
-                    ? `나머지 ${remainingCount.toLocaleString()}건 열기 (무료 입력 / $4.50)`
-                    : `Unlock ${remainingCount.toLocaleString()} more (Free w/ 1 Entry or $4.50)`}
+                    ? `나머지 ${remainingCount.toLocaleString()}건 열기 (무료 입력 / 4,500원)`
+                    : `Unlock ${remainingCount.toLocaleString()} more (Free w/ 1 Entry or $4.5)`}
                 </span>
               </button>
             )}

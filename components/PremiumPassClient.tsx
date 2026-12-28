@@ -174,8 +174,8 @@ export default function PremiumPassClient() {
               num: "0원",
               title: isKo ? "자동결제 · 추가 청구 없음" : "Zero Recurring Billing Forever",
               desc: isKo
-                ? "정기 구독이 아닙니다. 얼리버드 1회 결제($4.50 / ₩5,900) 후 3년 내내 1원도 추가 청구되지 않습니다."
-                : "Never a subscription. Pay once ($4.50 early bird for 3 years) — zero surprise renewals ever.",
+                ? "정기 구독이 아닙니다. 크로스어드밋 시즌 패스 1회 결제(4,500원) 후 3년 내내 1원도 추가 청구되지 않습니다."
+                : "Never a subscription. Pay once ($4.5 early bird for 3 years) — zero surprise renewals ever.",
             },
           ].map((item) => (
             <div key={item.num} className="rounded-xl border-2 border-[#18181B] bg-[#FAFAF9] p-4 space-y-1.5">
@@ -228,7 +228,7 @@ export default function PremiumPassClient() {
                 {isKo ? "무료 기본 탐색" : "Free Explorer"}
               </h2>
               <div className="mt-2 flex items-baseline gap-1.5">
-                <span className="text-3xl font-black tabular">$0</span>
+                <span className="text-3xl font-black tabular">{isKo ? "0원" : "$0"}</span>
                 <span className="text-xs font-bold text-stone-500">
                   {isKo ? "영구 무료" : "Forever free"}
                 </span>
@@ -275,17 +275,29 @@ export default function PremiumPassClient() {
                 {isKo ? PASS_PLANS.season.nameKo : PASS_PLANS.season.nameEn}
               </h2>
               <div className="mt-2 flex items-baseline gap-2">
-                {PASS_PLANS.season.originalPriceDisplayUsd ? (
-                  <span className="text-lg font-bold text-stone-400 line-through tabular">
-                    {PASS_PLANS.season.originalPriceDisplayUsd}
-                  </span>
-                ) : null}
-                <span className="text-4xl font-black tabular text-[#111111]">
-                  {PASS_PLANS.season.priceDisplayUsd}
-                </span>
-                <span className="text-xs font-black text-amber-800 bg-[#FDE047] px-2 py-0.5 rounded">
-                  {PASS_PLANS.season.priceDisplayKrw}
-                </span>
+                {isKo ? (
+                  <>
+                    {PASS_PLANS.season.originalPriceDisplayKrw ? (
+                      <span className="text-lg font-bold text-stone-400 line-through tabular">
+                        {PASS_PLANS.season.originalPriceDisplayKrw}
+                      </span>
+                    ) : null}
+                    <span className="text-4xl font-black tabular text-[#111111]">
+                      {PASS_PLANS.season.priceDisplayKrw}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    {PASS_PLANS.season.originalPriceDisplayUsd ? (
+                      <span className="text-lg font-bold text-stone-400 line-through tabular">
+                        {PASS_PLANS.season.originalPriceDisplayUsd}
+                      </span>
+                    ) : null}
+                    <span className="text-4xl font-black tabular text-[#111111]">
+                      {PASS_PLANS.season.priceDisplayUsd}
+                    </span>
+                  </>
+                )}
               </div>
               <p className="text-xs font-bold text-stone-600 mt-1">
                 {isKo ? PASS_PLANS.season.periodKo : PASS_PLANS.season.periodEn}
@@ -334,8 +346,8 @@ export default function PremiumPassClient() {
                     ? "안전 결제창 여는 중..."
                     : "Opening secure checkout..."
                   : isKo
-                    ? "3년 패스 ₩5,900 ($4.50) 바로 결제하기 →"
-                    : "Unlock 3-Year Pass ($4.50) Now →"}
+                    ? "시즌 패스 4,500원 바로 결제하기 →"
+                    : "Unlock Season Pass ($4.5) Now →"}
               </span>
             </button>
             <p className="text-[11px] font-bold text-stone-600 text-center">
@@ -359,10 +371,7 @@ export default function PremiumPassClient() {
               </h2>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="text-4xl font-black tabular text-[#111111]">
-                  {PASS_PLANS.pro.priceDisplayUsd}
-                </span>
-                <span className="text-xs font-bold text-stone-600 bg-stone-100 px-2 py-0.5 rounded">
-                  {PASS_PLANS.pro.priceDisplayKrw}
+                  {isKo ? PASS_PLANS.pro.priceDisplayKrw : PASS_PLANS.pro.priceDisplayUsd}
                 </span>
               </div>
               <p className="text-xs font-bold text-stone-500 mt-1">
@@ -404,7 +413,7 @@ export default function PremiumPassClient() {
                     ? "안전 결제창 여는 중..."
                     : "Opening secure checkout..."
                   : isKo
-                    ? "Pro 평생 패스 $29 바로 결제하기 →"
+                    ? "Pro 평생 패스 39,000원 바로 결제하기 →"
                     : "Get Lifetime Pro ($29) Now →"}
               </span>
             </button>
@@ -426,9 +435,11 @@ export default function PremiumPassClient() {
                 {isKo ? "학원 · 기관 Enterprise" : "Academy & Institution"}
               </h2>
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="text-4xl font-black tabular text-[#FDE047]">$199</span>
+                <span className="text-4xl font-black tabular text-[#FDE047]">
+                  {isKo ? "269,000원" : "$199"}
+                </span>
                 <span className="text-xs font-bold text-stone-300">
-                  {isKo ? "/ 월 (약 ₩269,000)" : "/ month"}
+                  {isKo ? "/ 월" : "/ month"}
                 </span>
               </div>
               <p className="text-xs font-bold text-stone-400 mt-1">

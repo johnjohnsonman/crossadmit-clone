@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "이용약관 및 환불정책 · Terms of Service & Refund Policy | CrossAdmit",
   description:
-    "CrossAdmit 이용약관, 디지털 패스(3년 패스 / 평생 Pro) 7일 100% 환불정책, 데이터 이용 기준 및 공식 고객지원 연락처(support@crossadmit.com).",
+    "CrossAdmit 이용약관, 디지털 패스(크로스어드밋 시즌 패스 / 평생 Pro) 7일 100% 환불정책, 데이터 이용 기준 및 공식 고객지원 연락처(support@crossadmit.com).",
   alternates: { canonical: "https://www.crossadmit.com/terms" },
 };
 
@@ -46,8 +46,8 @@ export default function TermsPage() {
           </h2>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>
-              <strong>1회 결제(구독 없음)</strong>: CrossAdmit 3년 패스($4.50 얼리버드 / 정가 $9.90) 및 Pro 평생
-              패스($29)는 모두 <strong>자동갱신이 없는 단건 1회 결제</strong>입니다.
+              <strong>1회 결제(구독 없음)</strong>: 크로스어드밋 시즌 패스(4,500원 · 3년 무제한 / 정가 9,900원) 및 Pro 평생
+              패스(39,000원)는 모두 <strong>자동갱신이 없는 단건 1회 결제</strong>입니다.
             </li>
             <li>
               <strong>결제 대행(Merchant of Record)</strong>: 모든 글로벌 카드·Apple Pay·Google Pay 결제는 공식

@@ -18,7 +18,7 @@ function PremiumSuccessInner() {
   const nextPath = searchParams.get("next") || "/raw";
 
   const [status, setStatus] = useState<"verifying" | "success" | "pending">("verifying");
-  const [tierLabel, setTierLabel] = useState<string>(isKo ? "3년 패스" : "3-Year Pass");
+  const [tierLabel, setTierLabel] = useState<string>(isKo ? "크로스어드밋 시즌 패스" : "Season Pass");
   const [message, setMessage] = useState<string>("");
 
   useEffect(() => {
@@ -49,8 +49,8 @@ function PremiumSuccessInner() {
                 ? "Pro 평생 패스"
                 : "Pro Lifetime Pass"
               : isKo
-              ? "3년 패스"
-              : "3-Year Pass"
+              ? "크로스어드밋 시즌 패스"
+              : "Season Pass"
           );
           try {
             window.localStorage.setItem(PASS_STORAGE_KEY, JSON.stringify(json));
