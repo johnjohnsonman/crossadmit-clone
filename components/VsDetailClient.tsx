@@ -111,10 +111,11 @@ export default function VsDetailClient({
   const { unlocked: passUnlocked } = usePassEntitlement();
   const lang = usePageEffectiveLang(ssrLang);
 
-  const [allUnis, setAllUnis] = useState<AutocompleteUniversity[]>([]);
+  const [allUnis, setAllUnis] = useState<AutocompleteUniversity[]>(() =>
+    initialData ? [initialData.left, initialData.right] : []
+  );
   const [data, setData] = useState<VsApiResponse | null>(initialData);
   const [loading, setLoading] = useState<boolean>(!initialData);
-  const initialUsedRef = useRef<boolean>(Boolean(initialData));
   const [imgErr, setImgErr] = useState<Record<string, boolean>>({});
   const [copiedLink, setCopiedLink] = useState(false);
 
@@ -143,20 +144,7 @@ export default function VsDetailClient({
   }, []);
 
   useEffect(() => {
-    // Skip blocking client fetch when SSR already provided exact initialData for this pair!
-    if (
-      initialUsedRef.current &&
-      initialData &&
-      !verifiedOnly &&
-      initialData.pairSlug === `${leftSlug}-vs-${rightSlug}`
-    ) {
-      initialUsedRef.current = false;
-      setData(initialData);
-      setLoading(false);
-      return;
-    }
-    let active = true;
-    setLoading(true);
+    const targetPairSlug = `${leftSlug}-vs-${rightSlug}`;
     setChoiceFilter("ALL");
     setMajorFilter("ALL");
     setYearFilter("ALL");
@@ -165,6 +153,36 @@ export default function VsDetailClient({
     setRawQuery("");
     setRawVisible(15);
     setExpandedRawId(null);
+
+    const hasExactInitial =
+      !verifiedOnly && initialData && initialData.pairSlug === targetPairSlug;
+
+    if (hasExactInitial) {
+      setData(initialData);
+      setLoading(false);
+      // If SSR sent a lean preview subset (< total), silently upgrade to full rows in background!
+      const totalCnt = initialData.totalPairSubmissionsCount ?? initialData.pairSubmissions.length;
+      if (initialData.pairSubmissions.length >= Math.min(totalCnt, 400)) {
+        return;
+      }
+      let bgActive = true;
+      fetch(
+        `/api/vs?left=${encodeURIComponent(leftSlug)}&right=${encodeURIComponent(rightSlug)}&verified=false`
+      )
+        .then((r) => r.json())
+        .then((json) => {
+          if (bgActive && json?.success && json.pairSlug === targetPairSlug) {
+            setData(json);
+          }
+        })
+        .catch(() => {});
+      return () => {
+        bgActive = false;
+      };
+    }
+
+    let active = true;
+    setLoading(true);
     fetch(
       `/api/vs?left=${encodeURIComponent(leftSlug)}&right=${encodeURIComponent(rightSlug)}&verified=${
         verifiedOnly ? "true" : "false"
@@ -344,6 +362,8 @@ export default function VsDetailClient({
 
   const isKo = lang === "ko";
   const vc = getVsCopy(lang);
+
+  const isTransitioning = loading && data?.pairSlug !== `${leftSlug}-vs-${rightSlug}`;
 
   if (loading && !data) {
     return (
@@ -585,7 +605,15 @@ export default function VsDetailClient({
       </div>
 
       {/* 1. Spacious, High-Contrast Logo vs Logo Hero Scoreboard */}
-      <section className="nb-box bg-white p-6 sm:p-10 space-y-7">
+      <section className={`nb-box bg-white p-6 sm:p-10 space-y-7 relative transition-opacity ${isTransitioning ? "opacity-60" : ""}`}>
+        {isTransitioning && (
+          <div className="absolute inset-0 z-20 bg-white/70 backdrop-blur-[1px] flex items-center justify-center rounded-xl">
+            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#18181B] bg-[#FDE047] px-4 py-2 text-xs sm:text-sm font-black text-[#111111] shadow-md">
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>{vc.loading}</span>
+            </div>
+          </div>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="bg-[#FDE047] border border-[#18181B] rounded-md px-2.5 py-0.5 text-xs font-black">
             {vc.heroBadge}
@@ -634,17 +662,16 @@ export default function VsDetailClient({
                   : vc.zeroRecords}
               </div>
             </div>
-            {allUnis.length > 0 && (
-              <div className="w-full pt-1 text-left">
-                <UniversityAutocomplete
-                  universities={allUnis}
-                  selectedSlug={left.slug}
-                  excludeSlug={right.slug}
-                  onSelect={(u) => navigatePair(u.slug, right.slug)}
-                  placeholder={vc.switchUniA}
-                />
-              </div>
-            )}
+            <div className="w-full pt-1 text-left">
+              <UniversityAutocomplete
+                universities={allUnis.length > 0 ? allUnis : [left, right]}
+                selectedSlug={left.slug}
+                excludeSlug={right.slug}
+                fallbackLabel={leftDisplay}
+                onSelect={(u) => navigatePair(u.slug, right.slug)}
+                placeholder={vc.switchUniA}
+              />
+            </div>
           </div>
 
           {/* Center VS + Swap */}
@@ -693,17 +720,16 @@ export default function VsDetailClient({
                   : vc.zeroRecords}
               </div>
             </div>
-            {allUnis.length > 0 && (
-              <div className="w-full pt-1 text-left">
-                <UniversityAutocomplete
-                  universities={allUnis}
-                  selectedSlug={right.slug}
-                  excludeSlug={left.slug}
-                  onSelect={(u) => navigatePair(left.slug, u.slug)}
-                  placeholder={vc.switchUniB}
-                />
-              </div>
-            )}
+            <div className="w-full pt-1 text-left">
+              <UniversityAutocomplete
+                universities={allUnis.length > 0 ? allUnis : [left, right]}
+                selectedSlug={right.slug}
+                excludeSlug={left.slug}
+                fallbackLabel={rightDisplay}
+                onSelect={(u) => navigatePair(left.slug, u.slug)}
+                placeholder={vc.switchUniB}
+              />
+            </div>
           </div>
         </div>
 

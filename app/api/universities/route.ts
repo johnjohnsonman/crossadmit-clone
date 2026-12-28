@@ -6,6 +6,8 @@ import { getUniversities, getUniversitiesLite, getTrackGroupConfigs } from "@/li
 
 let cachedPickerGz: Buffer | null = null;
 let cachedPickerRaw: Buffer | null = null;
+let cachedPickerTracksGz: Buffer | null = null;
+let cachedPickerTracksRaw: Buffer | null = null;
 
 function getPrebuiltPickerGz(): Buffer | null {
   if (cachedPickerGz) return cachedPickerGz;
@@ -61,6 +63,48 @@ export async function GET(request: Request) {
           },
         });
       }
+    }
+
+    // Ultra-fast cached gzipped response for unfiltered picker+tracks (used by /, /vs, /vs/[pair]!)
+    const isUnfilteredPickerWithTracks =
+      (mode === "picker" || mode === "register") &&
+      (!region || region === "ALL") &&
+      !q &&
+      !studyInKorea &&
+      !englishTrack &&
+      !hasMedical &&
+      includeTracks;
+
+    if (isUnfilteredPickerWithTracks) {
+      if (!cachedPickerTracksRaw) {
+        const combined = [...getTrackGroupConfigs().map((t) => t.profile), ...getUniversitiesLite()];
+        const jsonStr = JSON.stringify({
+          success: true,
+          total: combined.length,
+          universities: combined,
+        });
+        cachedPickerTracksRaw = Buffer.from(jsonStr, "utf8");
+        cachedPickerTracksGz = zlib.gzipSync(cachedPickerTracksRaw, { level: 6 });
+      }
+      const acceptEncoding = request.headers.get("accept-encoding") || "";
+      if (/\bgzip\b/i.test(acceptEncoding) && cachedPickerTracksGz) {
+        return new NextResponse(new Uint8Array(cachedPickerTracksGz), {
+          status: 200,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Content-Encoding": "gzip",
+            Vary: "Accept-Encoding",
+            "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        });
+      }
+      return new NextResponse(new Uint8Array(cachedPickerTracksRaw), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+        },
+      });
     }
 
     // Fast path for filtered picker/register using universities-lite.json (3.4MB vs 45.7MB!)

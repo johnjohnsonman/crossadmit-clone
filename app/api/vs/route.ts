@@ -13,7 +13,7 @@ export async function GET(request: Request) {
       rightParam,
       verifiedOnly,
       includeLiveSupabase: true,
-      maxSubmissions: 200,
+      maxSubmissions: 600,
     });
 
     if (!payload) {

@@ -173,7 +173,7 @@ const TRACK_GROUP_CONFIGS: TrackGroupMeta[] = [
   },
   {
     slug: "dent",
-    regex: /치예|치대|치의예|치의학/,
+    regex: /(?<![정자유가])치대|치예|치의예|치의학|치과대학/,
     rawQuery: "치의",
     aliases: ["dent", "dental", "치대", "치의예과", "전국 치대", "치대 (치의예과)"],
     profile: {
@@ -259,7 +259,7 @@ const TRACK_GROUP_CONFIGS: TrackGroupMeta[] = [
   },
   {
     slug: "oriental",
-    regex: /한의예|한의대|한의학/,
+    regex: /한의예|한의학|(?<!대구)한의대/,
     rawQuery: "한의",
     aliases: ["oriental", "hanui", "한의대", "한의예과", "전국 한의대", "한의대 (한의예과)"],
     profile: {
@@ -549,10 +549,11 @@ export function submissionMatchesEntity(
     const admittedMajorsText = s.admittedMajors
       ? Object.values(s.admittedMajors).filter(Boolean).join(" ")
       : "";
-    // Strip non-MD medical words when matching pure MD ("med") track so 한의예과/치의예과/수의예과 never leak in
-    const rawHay = `${s.registeredMajor || ""} ${admittedMajorsText} ${s.review || ""} ${s.quote || ""} ${(
-      s.admittedUniversities || []
-    ).join(" ")}`;
+    // Strip non-medical school names whose substrings contain "한의대"/"치대" (e.g. 대구한의대학교, 파리정치대학)
+    const sanitizedUnisText = (s.admittedUniversities || [])
+      .join(" ")
+      .replace(/대구한의대학교?|파리정치대학/g, " ");
+    const rawHay = `${s.registeredMajor || ""} ${admittedMajorsText} ${s.review || ""} ${s.quote || ""} ${sanitizedUnisText}`;
     if (track.slug === "med") {
       const majorStr = s.registeredMajor || "";
       const nonRegHay = `${admittedMajorsText} ${s.review || ""} ${s.quote || ""}`.replace(
@@ -655,11 +656,32 @@ export function getUniversityMaps() {
   }
   const bySlug = new Map<string, UniversityProfile>();
   const byName = new Map<string, UniversityProfile>();
-  for (const u of list) {
+  // Prefer higher-yield flagship universities when two schools share a shortName or alternate label
+  const sorted = [...list].sort((a, b) => (b.yieldRate || 0) - (a.yieldRate || 0));
+  const setIfBest = (key: string | undefined, u: UniversityProfile) => {
+    if (!key) return;
+    const k = key.trim().toLowerCase();
+    if (!k || byName.has(k)) return;
+    byName.set(k, u);
+  };
+  for (const u of sorted) {
     bySlug.set(u.slug.toLowerCase(), u);
-    byName.set(u.name.ko.toLowerCase(), u);
-    byName.set(u.name.en.toLowerCase(), u);
-    byName.set(u.shortName.toLowerCase(), u);
+    setIfBest(u.name.ko, u);
+    setIfBest(u.name.en, u);
+    const strippedKo = u.name.ko.replace(/\([^)]*캠\)$/, "").trim();
+    if (strippedKo) setIfBest(strippedKo, u);
+  }
+  // Only index shortNames that don't collide with full names (and skip generic truncated prefixes)
+  const shortCounts = new Map<string, number>();
+  for (const u of sorted) {
+    const sk = (u.shortName || "").trim().toLowerCase();
+    if (sk) shortCounts.set(sk, (shortCounts.get(sk) || 0) + 1);
+  }
+  for (const u of sorted) {
+    const sk = (u.shortName || "").trim().toLowerCase();
+    if (sk && shortCounts.get(sk) === 1) {
+      setIfBest(sk, u);
+    }
   }
   UNI_MAPS_CACHE = { sourceRef: list, bySlug, byName };
   return UNI_MAPS_CACHE;
@@ -917,6 +939,7 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
         : submissions;
     for (const s of candidateSubs) {
       if (verifiedOnly && !s.verified) continue;
+      if (/^(?:ca|adm)-2027-/.test(s.id)) continue;
       const hasLeft = leftUni
         ? submissionMatchesEntity(s, leftUni)
         : (s.admittedSlugs && s.admittedSlugs.includes(m.leftSlug)) ||
@@ -1006,21 +1029,58 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
   >();
 
   for (const s of submissions) {
-    const unis = s.admittedUniversities;
-    for (let i = 0; i < unis.length; i++) {
-      for (let j = i + 1; j < unis.length; j++) {
-        const [u1, u2] = [unis[i], unis[j]].sort();
-        const prof1 = uniByName.get(u1);
-        const prof2 = uniByName.get(u2);
-        const slugPair = [prof1?.slug || u1, prof2?.slug || u2].sort().join("::");
+    if (/^(?:ca|adm)-2027-/.test(s.id)) continue;
+    const excludedSlugs = new Set<string>([
+      ...(s.waitlistedSlugs || []).map((x) => x.toLowerCase()),
+      ...(s.rejectedSlugs || []).map((x) => x.toLowerCase()),
+    ]);
+    // Resolve canonical admitted entries (matching buildVsPairData 1:1!)
+    const resolvedEntries: Array<{ slug?: string; label: string; prof?: UniversityProfile }> = [];
+    const seenCanon = new Set<string>();
+    const names = s.admittedUniversities || [];
+    const slugs = s.admittedSlugs || [];
+    const maxLen = Math.max(names.length, slugs.length);
+    for (let idx = 0; idx < maxLen; idx++) {
+      const rawSlug = slugs[idx]?.trim().toLowerCase();
+      const rawName = names[idx]?.trim();
+      const prof =
+        (rawSlug ? uniBySlug.get(rawSlug) : undefined) ||
+        (rawName ? uniByName.get(rawName) : undefined);
+      const canonSlug = prof?.slug || rawSlug;
+      if (canonSlug && excludedSlugs.has(canonSlug.toLowerCase())) continue;
+      const canonKey = (canonSlug || rawName || "").toLowerCase();
+      if (!canonKey || seenCanon.has(canonKey)) continue;
+      seenCanon.add(canonKey);
+      resolvedEntries.push({
+        slug: prof?.slug,
+        label: prof ? (prof.region === "KR" ? prof.name.ko : prof.name.en) : rawName || canonKey,
+        prof,
+      });
+    }
+
+    const regProf =
+      (s.registeredSlug ? uniBySlug.get(s.registeredSlug.toLowerCase()) : undefined) ||
+      uniByName.get(s.registeredUniversity);
+    const regCanonKey = (regProf?.slug || s.registeredSlug || s.registeredUniversity || "").toLowerCase();
+
+    for (let i = 0; i < resolvedEntries.length; i++) {
+      for (let j = i + 1; j < resolvedEntries.length; j++) {
+        const [e1, e2] =
+          (resolvedEntries[i].slug || resolvedEntries[i].label) <=
+          (resolvedEntries[j].slug || resolvedEntries[j].label)
+            ? [resolvedEntries[i], resolvedEntries[j]]
+            : [resolvedEntries[j], resolvedEntries[i]];
+        const key1 = (e1.slug || e1.label).toLowerCase();
+        const key2 = (e2.slug || e2.label).toLowerCase();
+        const slugPair = [key1, key2].sort().join("::");
         if (usedPairs.has(slugPair)) continue;
 
-        const key = `${u1} vs ${u2}`;
-        const existing = pairStats.get(key) || {
-          u1,
-          u2,
-          slug1: prof1?.slug,
-          slug2: prof2?.slug,
+        const key = `${e1.label} vs ${e2.label}`;
+        const existing = pairStats.get(slugPair) || {
+          u1: e1.label,
+          u2: e2.label,
+          slug1: e1.slug,
+          slug2: e2.slug,
           chose1: 0,
           chose2: 0,
           total: 0,
@@ -1030,9 +1090,9 @@ export function buildAllComparisons(verifiedOnly: boolean = false): ComputedComp
         existing.total++;
         if ((s.year || 0) > existing.latestYear) existing.latestYear = s.year || existing.latestYear;
         if (s.createdAt && s.createdAt > existing.latestDate) existing.latestDate = s.createdAt;
-        if (s.registeredUniversity === u1) existing.chose1++;
-        else if (s.registeredUniversity === u2) existing.chose2++;
-        pairStats.set(key, existing);
+        if (regCanonKey === key1 || s.registeredUniversity === e1.label) existing.chose1++;
+        else if (regCanonKey === key2 || s.registeredUniversity === e2.label) existing.chose2++;
+        pairStats.set(slugPair, existing);
       }
     }
   }

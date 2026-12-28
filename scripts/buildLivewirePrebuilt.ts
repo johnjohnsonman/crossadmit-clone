@@ -297,12 +297,18 @@ function main() {
       findUni(s.registeredUniversity, bySlug, byName);
 
     let linkedAdmId: string | undefined;
+    const lastDash = s.id.lastIndexOf("-");
+    const withTrailingAdm =
+      lastDash > 0 ? `${s.id.slice(0, lastDash)}-adm-${s.id.slice(lastDash + 1)}` : "";
     if (s.id.startsWith("bridge-")) {
       const baseId = s.id.slice(7);
       if (admById.has(baseId)) {
         linkedAdmId = baseId;
         consumedAdmIds.add(baseId);
       }
+    } else if (withTrailingAdm && admById.has(withTrailingAdm)) {
+      linkedAdmId = withTrailingAdm;
+      consumedAdmIds.add(withTrailingAdm);
     } else if (s.id.includes("-ca-")) {
       const c = s.id.replace("-ca-", "-adm-");
       if (admById.has(c)) { linkedAdmId = c; consumedAdmIds.add(c); }

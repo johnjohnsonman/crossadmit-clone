@@ -353,7 +353,7 @@ export default async function VsPairPage({
     leftParam: leftSlug,
     rightParam: rightSlug,
     includeLiveSupabase: false,
-    maxSubmissions: 50,
+    maxSubmissions: 80,
   });
 
   const nativeLang = initialData

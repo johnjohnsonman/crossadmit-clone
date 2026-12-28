@@ -427,19 +427,18 @@ export async function buildVsPairData(options: {
   });
 
   if (leftTrack || rightTrack) {
-    const siblingTracks = [
-      { slug: "med", name: "의대 (전국 의예과)", short: "의대" },
-      { slug: "dent", name: "치대 (전국 치의예과)", short: "치대" },
-      { slug: "pharm", name: "약대 (전국 약학과)", short: "약대" },
-      { slug: "oriental", name: "한의대 (전국 한의예과)", short: "한의대" },
-    ].filter((t) => t.slug !== leftUni.slug && t.slug !== rightUni.slug);
+    const siblingTrackSlugs = ["med", "dent", "pharm", "oriental"].filter(
+      (sl) => sl !== leftUni.slug && sl !== rightUni.slug
+    );
     const anchorUni = leftTrack ? rightUni : leftUni;
-    for (const st of siblingTracks) {
+    for (const sl of siblingTrackSlugs) {
+      const cfg = getTrackGroupBySlugOrName(sl);
+      if (!cfg) continue;
       relatedPairs.unshift({
-        pairSlug: `${st.slug}-vs-${anchorUni.slug}`,
-        leftName: { ko: st.name, en: st.name, zh: st.name, ja: st.name },
+        pairSlug: `${cfg.slug}-vs-${anchorUni.slug}`,
+        leftName: cfg.profile.name,
         rightName: anchorUni.name,
-        leftShort: st.short,
+        leftShort: cfg.profile.shortName,
         rightShort: anchorUni.shortName,
       });
     }

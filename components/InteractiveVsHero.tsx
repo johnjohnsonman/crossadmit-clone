@@ -430,6 +430,8 @@ export default function InteractiveVsHero({
     slug2?: string;
     percentage1: number;
     percentage2: number;
+    choseUniversity1?: number;
+    choseUniversity2?: number;
     totalAdmitted: number;
     ciMargin?: string;
   }>;
@@ -461,12 +463,23 @@ export default function InteractiveVsHero({
     const leftPct = directOrder ? matched.percentage1 : matched.percentage2;
     const rightPct = directOrder ? matched.percentage2 : matched.percentage1;
     const total = matched.totalAdmitted || 0;
-    const choseLeft = Math.round((total * leftPct) / 100);
+    const choseLeft =
+      typeof matched.choseUniversity1 === "number" && typeof matched.choseUniversity2 === "number"
+        ? directOrder
+          ? matched.choseUniversity1
+          : matched.choseUniversity2
+        : Math.round((total * leftPct) / 100);
+    const choseRight =
+      typeof matched.choseUniversity1 === "number" && typeof matched.choseUniversity2 === "number"
+        ? directOrder
+          ? matched.choseUniversity2
+          : matched.choseUniversity1
+        : Math.max(0, total - choseLeft);
     return {
       leftPct,
       rightPct,
       choseLeft,
-      choseRight: Math.max(0, total - choseLeft),
+      choseRight,
       totalAdmitted: total,
       ciMargin: matched.ciMargin || "±5.0%",
       dataSource: "curated" as const,
@@ -490,6 +503,10 @@ export default function InteractiveVsHero({
   const [pairRows, setPairRows] = useState<RawPairRow[]>([]);
   const [totalPairCount, setTotalPairCount] = useState<number>(0);
   const [rawPageHref, setRawPageHref] = useState<string | null>(null);
+  const [resolvedMeta, setResolvedMeta] = useState<{
+    left: AutocompleteUniversity;
+    right: AutocompleteUniversity;
+  } | null>(null);
   const [previewFilter, setPreviewFilter] = useState<"ALL" | "LEFT" | "RIGHT">("ALL");
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(!initialMatch);
@@ -508,17 +525,19 @@ export default function InteractiveVsHero({
       const sp = new URLSearchParams(window.location.search);
       const qLeft = (sp.get("left") || sp.get("u1"))?.trim();
       const qRight = (sp.get("right") || sp.get("u2"))?.trim();
+      const isSlugLike = (s?: string | null): s is string =>
+        Boolean(s && /^[a-z0-9][a-z0-9-]{0,80}$/i.test(s));
       const [dLeft, dRight] = getRegionDefaultPair(selectedRegion, lang);
-      if (qLeft && qRight && qLeft !== qRight && validSlugs.has(qLeft) && validSlugs.has(qRight)) {
+      if (isSlugLike(qLeft) && isSlugLike(qRight) && qLeft !== qRight) {
         restoredLeft = qLeft;
         restoredRight = qRight;
-      } else if (qLeft && validSlugs.has(qLeft)) {
+      } else if (isSlugLike(qLeft)) {
         restoredLeft = qLeft;
         const fallbackRight = dRight !== qLeft ? dRight : dLeft !== qLeft ? dLeft : qLeft === "harvard" ? "stanford" : "harvard";
-        restoredRight = validSlugs.has(fallbackRight) ? fallbackRight : universities.find((u) => u.slug !== qLeft)?.slug || "stanford";
-      } else if (qRight && validSlugs.has(qRight)) {
+        restoredRight = fallbackRight;
+      } else if (isSlugLike(qRight)) {
         const fallbackLeft = dLeft !== qRight ? dLeft : dRight !== qRight ? dRight : qRight === "stanford" ? "harvard" : "stanford";
-        restoredLeft = validSlugs.has(fallbackLeft) ? fallbackLeft : universities.find((u) => u.slug !== qRight)?.slug || "harvard";
+        restoredLeft = fallbackLeft;
         restoredRight = qRight;
       } else {
         // Only restore from sessionStorage on browser Back/Forward so returning from Full Breakdown keeps the user's matchup!
@@ -532,11 +551,9 @@ export default function InteractiveVsHero({
           if (raw) {
             const parsed = JSON.parse(raw) as { left?: string; right?: string };
             if (
-              parsed.left &&
-              parsed.right &&
-              parsed.left !== parsed.right &&
-              validSlugs.has(parsed.left) &&
-              validSlugs.has(parsed.right)
+              isSlugLike(parsed.left) &&
+              isSlugLike(parsed.right) &&
+              parsed.left !== parsed.right
             ) {
               restoredLeft = parsed.left;
               restoredRight = parsed.right;
@@ -629,12 +646,23 @@ export default function InteractiveVsHero({
         const leftPct = directOrder ? matched.percentage1 : matched.percentage2;
         const rightPct = directOrder ? matched.percentage2 : matched.percentage1;
         const total = matched.totalAdmitted || 0;
-        const choseLeft = Math.round((total * leftPct) / 100);
+        const choseLeft =
+          typeof matched.choseUniversity1 === "number" && typeof matched.choseUniversity2 === "number"
+            ? directOrder
+              ? matched.choseUniversity1
+              : matched.choseUniversity2
+            : Math.round((total * leftPct) / 100);
+        const choseRight =
+          typeof matched.choseUniversity1 === "number" && typeof matched.choseUniversity2 === "number"
+            ? directOrder
+              ? matched.choseUniversity2
+              : matched.choseUniversity1
+            : Math.max(0, total - choseLeft);
         setStats({
           leftPct,
           rightPct,
           choseLeft,
-          choseRight: Math.max(0, total - choseLeft),
+          choseRight,
           totalAdmitted: total,
           ciMargin: matched.ciMargin || "±5.0%",
           dataSource: "curated",
@@ -667,6 +695,32 @@ export default function InteractiveVsHero({
       .then((json) => {
         if (controller.signal.aborted) return;
         if (json.success) {
+          if (json.left && json.right) {
+            setResolvedMeta({
+              left: {
+                slug: json.left.slug,
+                name: json.left.name,
+                shortName: json.left.shortName,
+                country: json.left.country,
+                countryCode: json.left.countryCode,
+                city: json.left.city,
+                color: json.left.color,
+                logoUrl: json.left.logoUrl,
+                yieldRate: json.left.yieldRate,
+              },
+              right: {
+                slug: json.right.slug,
+                name: json.right.name,
+                shortName: json.right.shortName,
+                country: json.right.country,
+                countryCode: json.right.countryCode,
+                city: json.right.city,
+                color: json.right.color,
+                logoUrl: json.right.logoUrl,
+                yieldRate: json.right.yieldRate,
+              },
+            });
+          }
           if (json.stats) setStats(json.stats);
           const rows: RawPairRow[] = Array.isArray(json.pairSubmissions) ? json.pairSubmissions : [];
           setPairRows(rows);
@@ -687,8 +741,15 @@ export default function InteractiveVsHero({
     };
   }, [leftSlug, rightSlug, verifiedOnly, initialComparisons, pairInitialized]);
 
-  const leftUni = universities.find((u) => u.slug === leftSlug) || universities[0];
-  const rightUni = universities.find((u) => u.slug === rightSlug) || universities[1];
+  // Never silently substitute universities[0] ("med") when the requested slug hasn't hydrated yet!
+  const leftUni =
+    universities.find((u) => u.slug === leftSlug) ||
+    (resolvedMeta?.left.slug === leftSlug ? resolvedMeta.left : null) ||
+    (!loading ? universities[0] : null);
+  const rightUni =
+    universities.find((u) => u.slug === rightSlug) ||
+    (resolvedMeta?.right.slug === rightSlug ? resolvedMeta.right : null) ||
+    (!loading ? universities[1] : null);
 
   const previewCounts = useMemo(() => {
     let l = 0;
@@ -881,6 +942,7 @@ export default function InteractiveVsHero({
               universities={universities}
               selectedSlug={leftUni.slug}
               excludeSlug={rightUni.slug}
+              fallbackLabel={leftDisplayName}
               onSelect={(u) => setLeftSlug(u.slug)}
               placeholder={t.hero.searchLeft}
             />
@@ -963,6 +1025,7 @@ export default function InteractiveVsHero({
               universities={universities}
               selectedSlug={rightUni.slug}
               excludeSlug={leftUni.slug}
+              fallbackLabel={rightDisplayName}
               onSelect={(u) => setRightSlug(u.slug)}
               placeholder={t.hero.searchRight}
             />

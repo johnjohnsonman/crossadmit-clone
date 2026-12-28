@@ -1,7 +1,8 @@
 import {
-  getUniversities,
   getCrossAdmitSubmissions,
   getAdmissionRecords,
+  getAdmissionIdSet,
+  getUniversityMaps,
   getTrackGroupBySlugOrName,
   submissionMatchesEntity,
   resolveSubmissionChoiceSide,
@@ -158,10 +159,18 @@ export function buildAllReasonsForSide(params: {
   const allSubs = getCrossAdmitSubmissions();
   const subs = verifiedOnly ? allSubs.filter((s) => s.verified) : allSubs;
   const allAdmissions = getAdmissionRecords();
-  const admIds = new Set(allAdmissions.map((a) => a.id));
+  const admIds = getAdmissionIdSet();
 
   const resolveDetailHref = (id: string) => {
     if (admIds.has(id)) return `/admissions/${id}`;
+    if (id.startsWith("bridge-") && admIds.has(id.slice(7))) {
+      return `/admissions/${id.slice(7)}`;
+    }
+    const lastDash = id.lastIndexOf("-");
+    if (lastDash > 0) {
+      const withAdm = `${id.slice(0, lastDash)}-adm-${id.slice(lastDash + 1)}`;
+      if (admIds.has(withAdm)) return `/admissions/${withAdm}`;
+    }
     if (id.startsWith("kr-dc-") && admIds.has(`kr-dc-adm-${id.slice(6)}`)) {
       return `/admissions/kr-dc-adm-${id.slice(6)}`;
     }
@@ -201,14 +210,7 @@ export function buildAllReasonsForSide(params: {
     return `/admissions/${encodeURIComponent(id)}`;
   };
 
-  const allUnis = getUniversities();
-  const uniBySlugMap = new Map(allUnis.map((u) => [u.slug.toLowerCase(), u]));
-  const uniByNameMap = new Map<string, UniversityProfile>();
-  for (const u of allUnis) {
-    uniByNameMap.set(u.name.ko.toLowerCase(), u);
-    uniByNameMap.set(u.name.en.toLowerCase(), u);
-    uniByNameMap.set(u.shortName.toLowerCase(), u);
-  }
+  const { bySlug: uniBySlugMap, byName: uniByNameMap } = getUniversityMaps();
   const lookupUni = (slugOrName?: string) => {
     if (!slugOrName) return undefined;
     const k = slugOrName.trim().toLowerCase();

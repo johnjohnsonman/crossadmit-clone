@@ -51,9 +51,26 @@ export default function VsHubClient({
   const [comparisons, setComparisons] = useState<ComputedComparison[]>(
     () => initialSnapshot.comparisons
   );
-  const [universities] = useState<PickerUniversity[]>(
+  const [universities, setUniversities] = useState<PickerUniversity[]>(
     () => initialSnapshot.universities
   );
+
+  // Lazily hydrate full 7,063 university + track picker list on /vs so EVERY school is searchable!
+  useEffect(() => {
+    if (universities.length >= 400) return;
+    let active = true;
+    fetch("/api/universities?mode=picker&includeTracks=true")
+      .then((r) => r.json())
+      .then((j) => {
+        if (active && j?.success && Array.isArray(j.universities) && j.universities.length > universities.length) {
+          setUniversities(j.universities);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [universities.length]);
 
   // Interactive comparator external pair trigger
   const [externalPair, setExternalPair] = useState<{

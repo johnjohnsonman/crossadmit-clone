@@ -138,11 +138,30 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   // Ensure every university referenced by SSR comparisons or Hero default presets is included in `universities` immediately (no undefined region before lazy picker load!)
   const ssrUniSlugs = new Set(universities.map((u) => u.slug));
   const mustIncludeSlugs = new Set<string>([
+    // Major Korean 4-year flagships, ISTs, regional nationals & popular branches (0ms instant VS picker!)
+    "snu", "yonsei", "korea", "kaist", "postech", "skku", "sogang", "hanyang",
+    "cau", "khu", "khu-global-campus", "hufs", "khu-global", "uos",
+    "konkuk", "dongguk", "hongik", "ewha", "sookmyung",
+    "gist", "dgist", "unist", "kentech",
+    "ajou", "inha", "kookmin", "soongsil", "sejong", "dankook", "kwangwoon", "myongji", "sangmyung",
+    "catholic-med", "ulsan-med", "gachon", "seoultech", "hanyang-erica", "korea-sejong", "yonsei-mirae",
+    "pnu", "knu", "jnu", "cnu-daejeon", "jbnu", "cbnu", "gnu", "kangwon", "jejunu",
+    "snue", "karts", "knpu", "seoularts", "dima", "handong", "koreatech",
+    // Japan & Greater China
     "utokyo", "kyoto", "waseda", "keio", "osaka", "tohoku", "hitotsubashi", "nagoya", "kyushu", "science-tokyo",
-    "tsinghua", "peking", "fudan", "sjtu", "zju", "ustc", "hku", "hkust",
-    "iit-bombay", "iit-delhi", "iit-madras", "iit-kanpur", "iisc", "bits-pilani", "iiit-hyderabad",
+    "meiji", "aoyama", "rikkyo", "doshisha", "ritsumeikan",
+    "tsinghua", "peking", "fudan", "sjtu", "zju", "ustc", "hku", "hkust", "cuhk",
+    // India, LatAm, MEA, Asia-Pacific
+    "iit-bombay", "iit-delhi", "iit-madras", "iit-kanpur", "iisc", "bits-pilani", "iiit-hyderabad", "nit-trichy",
     "usp", "unicamp", "fgv", "unam", "tec-monterrey", "itam", "uc-chile", "uchile", "uniandes", "unal", "uba",
-    "harvard", "stanford", "mit", "oxford", "cambridge", "eth-zurich", "epfl", "nus", "ntu-sg", "kaust", "kfupm",
+    "nus", "ntu-sg", "kaust", "kfupm", "koc", "metu", "unimelb", "usyd",
+    // US, UK, Canada & Europe
+    "harvard", "stanford", "mit", "yale", "princeton", "columbia", "upenn", "cornell", "brown", "dartmouth",
+    "uchicago", "duke", "northwestern", "jhu", "caltech", "uc-berkeley", "ucla", "ucsd", "uci", "ucsb",
+    "usc", "nyu", "cmu", "umich", "ut-austin", "gatech", "bu",
+    "oxford", "cambridge", "imperial", "ucl", "lse", "edinburgh", "kcl",
+    "eth-zurich", "epfl", "tum", "lmu-munich", "sorbonne", "polytechnique", "hec-paris", "sciences-po",
+    "utoronto", "waterloo", "ubc", "mcgill",
   ]);
   for (const c of comparisons) {
     if (c.slug1) mustIncludeSlugs.add(c.slug1);
@@ -215,6 +234,13 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
 
   const admIdSet = new Set(adms.map((a) => a.id));
   const resolveDetail = (id: string) => {
+    if (admIdSet.has(id)) return `/admissions/${id}`;
+    if (id.startsWith("bridge-") && admIdSet.has(id.slice(7))) return `/admissions/${id.slice(7)}`;
+    const lastDash = id.lastIndexOf("-");
+    if (lastDash > 0) {
+      const withAdm = `${id.slice(0, lastDash)}-adm-${id.slice(lastDash + 1)}`;
+      if (admIdSet.has(withAdm)) return `/admissions/${withAdm}`;
+    }
     if (id.startsWith("kr-snumed-") && admIdSet.has(`kr-snumed-adm-${id.slice(10)}`))
       return `/admissions/kr-snumed-adm-${id.slice(10)}`;
     if (id.startsWith("kr-snuyon-") && admIdSet.has(`kr-snuyon-adm-${id.slice(10)}`))

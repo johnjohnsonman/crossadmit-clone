@@ -18,6 +18,7 @@ import { useApp } from "./AppContext";
 import { usePassEntitlement } from "./usePassEntitlement";
 import { formatShortLabel, formatUniversityName } from "@/lib/i18n";
 import { getUi12, fmt12 } from "@/lib/locales12";
+import { searchUniversities } from "@/lib/universitySearch";
 import UniversityEmblem from "./UniversityEmblem";
 import type { PickerUniversity } from "@/lib/homeSnapshot";
 import type {
@@ -121,19 +122,14 @@ export default function MultiSchoolVsMatrix({
   );
 
   const searchMatches = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = search.trim();
     if (!q) return [];
-    return universities
-      .filter(
-        (u) =>
-          !selectedSlugs.includes(u.slug) &&
-          (u.name.ko.toLowerCase().includes(q) ||
-            u.name.en.toLowerCase().includes(q) ||
-            u.shortName.toLowerCase().includes(q) ||
-            u.slug.toLowerCase().includes(q))
-      )
-      .slice(0, 8);
-  }, [search, universities, selectedSlugs]);
+    return searchUniversities(universities, q, {
+      excludeSlugs: new Set(selectedSlugs),
+      lang,
+      limit: 10,
+    });
+  }, [search, universities, selectedSlugs, lang]);
 
   const addSchool = (slug: string) => {
     if (selectedSlugs.length >= 6 || selectedSlugs.includes(slug)) return;
@@ -259,7 +255,10 @@ export default function MultiSchoolVsMatrix({
                         <button
                           key={u.slug}
                           type="button"
-                          onClick={() => addSchool(u.slug)}
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            addSchool(u.slug);
+                          }}
                           className="w-full px-3 py-2 text-left hover:bg-[#FEF9C3] flex items-center justify-between text-xs font-black cursor-pointer"
                         >
                           <span className="inline-flex items-center gap-1.5">
