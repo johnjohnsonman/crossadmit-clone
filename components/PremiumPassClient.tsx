@@ -38,7 +38,7 @@ export default function PremiumPassClient() {
       tier,
       price_usd: PASS_PLANS[tier].priceUsd,
     });
-    const result = await startCheckout(tier, { returnPath: "/raw" });
+    const result = await startCheckout(tier, { returnPath: "/raw", lang });
     if (!result.ok) {
       setErrorMsg(result.error);
       setBusyTier(null);
@@ -174,7 +174,7 @@ export default function PremiumPassClient() {
                   {isKo ? PASS_PLANS.season.priceDisplayKrw : PASS_PLANS.season.priceDisplayUsd}
                 </span>
                 <span className="text-xs font-bold text-stone-600">
-                  {isKo ? "($4.5 · 3년 일시불)" : "(3-year one-time)"}
+                  {isKo ? "(3년 일시불 · 원화 결제)" : "(3-year one-time)"}
                 </span>
               </div>
             </div>
@@ -219,7 +219,7 @@ export default function PremiumPassClient() {
             </button>
             <p className="text-[11px] font-bold text-stone-500 text-center">
               {isKo
-                ? "Polar.sh 글로벌 안전 결제 ($4.5 USD · 해외결제 카드 · Apple Pay)"
+                ? "Polar.sh 안전 결제 (₩4,500 원화 결제 · 카드 · Apple Pay)"
                 : "Secured by Polar.sh · Card · Apple Pay · Google Pay"}
             </p>
           </div>
@@ -238,7 +238,7 @@ export default function PremiumPassClient() {
           </span>
           <span className="text-xs sm:text-sm font-black text-[#111111]">
             {isKo
-              ? `${PASS_PLANS.pro.priceDisplayKrw} ($29 · 평생 소장 + 5,000건 대량 CSV)`
+              ? `${PASS_PLANS.pro.priceDisplayKrw} (평생 소장 + 5,000건 대량 CSV)`
               : `${PASS_PLANS.pro.priceDisplayUsd} Lifetime + 5,000-row CSV`}
           </span>
           <button

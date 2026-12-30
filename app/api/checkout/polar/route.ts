@@ -13,6 +13,8 @@ export async function POST(request: Request) {
       tier?: string;
       email?: string;
       returnPath?: string;
+      currency?: string;
+      locale?: string;
     };
 
     const tier: PassTier = body.tier === "pro" ? "pro" : "season";
@@ -23,6 +25,16 @@ export async function POST(request: Request) {
       typeof body.returnPath === "string" && body.returnPath.startsWith("/")
         ? body.returnPath
         : "/raw";
+
+    const rawLocale = typeof body.locale === "string" ? body.locale.trim().toLowerCase() : "";
+    const vercelCountry = (request.headers.get("x-vercel-ip-country") || "").toUpperCase();
+    const acceptLang = (request.headers.get("accept-language") || "").toLowerCase();
+    const isKorean =
+      body.currency?.toLowerCase() === "krw" ||
+      rawLocale === "ko" ||
+      (!rawLocale && (vercelCountry === "KR" || acceptLang.startsWith("ko")));
+    const checkoutCurrency = isKorean ? "krw" : "usd";
+    const checkoutLocale = rawLocale || (isKorean ? "ko" : "en");
 
     const origin =
       process.env.NEXT_PUBLIC_SITE_URL ||
@@ -56,11 +68,14 @@ export async function POST(request: Request) {
         },
         body: JSON.stringify({
           products: [productId],
+          currency: checkoutCurrency,
+          locale: checkoutLocale,
           success_url: successUrl,
           ...(customerEmail ? { customer_email: customerEmail } : {}),
           metadata: {
             site: "crossadmit",
             tier,
+            currency: checkoutCurrency,
             returnPath,
           },
         }),

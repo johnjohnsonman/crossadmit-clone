@@ -74,13 +74,17 @@ export function usePassEntitlement() {
   }, [refresh]);
 
   const startCheckout = useCallback(
-    async (tier: PassTier, opts?: { email?: string; returnPath?: string }) => {
+    async (tier: PassTier, opts?: { email?: string; returnPath?: string; lang?: string }) => {
+      const locale = opts?.lang || "en";
+      const currency = locale === "ko" ? "krw" : "usd";
       const res = await fetch("/api/checkout/polar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           tier,
           email: opts?.email,
+          locale,
+          currency,
           returnPath: opts?.returnPath || (typeof window !== "undefined" ? window.location.pathname : "/raw"),
         }),
       });

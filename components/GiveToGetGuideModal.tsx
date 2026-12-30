@@ -33,7 +33,7 @@ const COPY: Record<Lang, PopupCopy> = {
     freeTitle: "내 등록 대학 입력하고 무료로 보기",
     freeSub: "로그인 없음 · 10초 익명 입력 → 7일 무료",
     paidTitle: "4,500원으로 3년 무제한 데이터 이용하기",
-    paidSub: "1회 결제($4.5) · 자동결제 없음 · 바로 열림",
+    paidSub: "1회 결제 · 자동결제 없음 · 바로 열림",
     closeLabel: "닫기",
     pillLabel: "🔓 무료 열기 · 4,500원 패스",
   },
@@ -220,7 +220,7 @@ export default function GiveToGetGuideModal({
       tier: "season",
       price_usd: PASS_PLANS.season.priceUsd,
     });
-    const res = await startCheckout("season", { returnPath: sourcePath || "/raw" });
+    const res = await startCheckout("season", { returnPath: sourcePath || "/raw", lang });
     if (!res.ok) {
       setPayErr(res.error);
       setBusyPay(false);

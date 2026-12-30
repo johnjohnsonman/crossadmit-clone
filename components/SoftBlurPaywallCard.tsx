@@ -78,7 +78,7 @@ export default function SoftBlurPaywallCard({
       price_usd: PASS_PLANS[tier].priceUsd,
       locked_count: lockedCount,
     });
-    const res = await startCheckout(tier, { returnPath: resolvedReturn });
+    const res = await startCheckout(tier, { returnPath: resolvedReturn, lang });
     if (!res.ok) {
       setErrMsg(res.error);
       setBusyTier(null);
@@ -186,7 +186,7 @@ export default function SoftBlurPaywallCard({
           </div>
           <p className="mt-1.5 pl-7 text-xs font-bold text-stone-300">
             {isKo
-              ? "1회 결제($4.5) · 자동결제 없음 · 바로 열림"
+              ? "1회 결제 · 자동결제 없음 · 바로 열림"
               : "One-time · No auto-renewal · Instant unlock"}
           </p>
         </button>
