@@ -56,7 +56,7 @@ export const PASS_PLANS: Record<
     tier: "pro",
     priceUsd: 29,
     priceDisplayUsd: "$29",
-    priceDisplayKrw: "39,000원",
+    priceDisplayKrw: "29,000원",
     periodKo: "평생 소장 · 1회 결제 (학부모·컨설턴트 추천)",
     periodEn: "Lifetime Access · One-time (Parents & Counselors)",
     badgeKo: "무제한 리서치 · 컨설턴트용",
