@@ -36,8 +36,6 @@ import UniversityEmblem from "@/components/UniversityEmblem";
 import SchoolRawDbPanel from "@/components/SchoolRawDbPanel";
 import {
   BOARD_LABELS,
-  ROLE_LABELS,
-  type AuthorRoleKey,
   type CommunityBoardKey,
   type CommunityPost,
 } from "@/lib/communityTypes";
@@ -168,7 +166,6 @@ function UniversityLoungeDetailInner({
   // Zero-login anonymous composer (publishes straight to /api/community with universitySlug -> visible here AND on /lounge!)
   const [showWriteForm, setShowWriteForm] = useState(false);
   const [cBoard, setCBoard] = useState<CommunityBoardKey>("free");
-  const [cRole, setCRole] = useState<AuthorRoleKey>("anon");
   const [guestNick, setGuestNick] = useState("");
   const [guestPass, setGuestPass] = useState("");
   const [newPostTitle, setNewPostTitle] = useState("");
@@ -336,7 +333,7 @@ function UniversityLoungeDetailInner({
           title: newPostTitle.trim(),
           content: newPostContent.trim() || newPostTitle.trim(),
           author: guestNick.trim() || undefined,
-          authorRole: cRole,
+          authorRole: "anon",
           authorFlair: cFlair.enabled && cFlair.label ? cFlair.label : undefined,
           authorFlairVerified: cFlair.enabled && cFlair.verified ? true : undefined,
           password: guestPass.trim() || undefined,
@@ -440,7 +437,6 @@ function UniversityLoungeDetailInner({
     "specs",
     "life",
     "career",
-    "parent",
   ];
 
   // Contextual starter question chips tailored to school type (junior college / regional / global exchange!)
@@ -1033,28 +1029,12 @@ function UniversityLoungeDetailInner({
                         onChange={(e) => setCBoard(e.target.value as CommunityBoardKey)}
                         className="rounded-lg border border-stone-300 bg-[#FAFAF9] px-2.5 py-1.5 text-xs font-bold"
                       >
-                        {(["free", "exchange", "vs", "specs", "life", "career", "parent"] as CommunityBoardKey[]).map((k) => (
+                        {(["free", "exchange", "vs", "specs", "life", "career"] as CommunityBoardKey[]).map((k) => (
                           <option key={k} value={k}>
                             {pick4(BOARD_LABELS[k], lang)}
                           </option>
                         ))}
                       </select>
-                      {(["anon", "student", "admit", "applicant", "parent", "alumni"] as AuthorRoleKey[]).map(
-                        (r) => (
-                          <button
-                            key={r}
-                            type="button"
-                            onClick={() => setCRole(r)}
-                            className={`rounded-md border px-2 py-1 text-[11px] font-bold cursor-pointer ${
-                              cRole === r
-                                ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                                : "bg-stone-50 text-stone-600 border-stone-200"
-                            }`}
-                          >
-                            {pick4(ROLE_LABELS[r], lang)}
-                          </button>
-                        )
-                      )}
                     </div>
 
                     <CommunityFlairPicker isKo={isKo} compact onChange={setCFlair} />
@@ -1226,7 +1206,7 @@ function UniversityLoungeDetailInner({
                         >
                           <div className="flex flex-wrap items-center gap-1.5 text-[11px] mb-1">
                             <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 font-bold text-stone-600">
-                              {pick4(BOARD_LABELS[p.board] || BOARD_LABELS.free, lang)}
+                              {pick4(BOARD_LABELS[p.board === "parent" ? "free" : p.board] || BOARD_LABELS.free, lang)}
                             </span>
                             {p.poll && (
                               <span className="rounded bg-amber-50 border border-amber-200 px-1.5 py-0.5 font-bold text-amber-800">
@@ -1260,9 +1240,6 @@ function UniversityLoungeDetailInner({
                                 <span>🎓 {p.authorFlair}</span>
                                 {p.authorFlairVerified && <span>✓</span>}
                               </span>
-                            )}
-                            {p.authorRole !== "anon" && (
-                              <span>({pick4(ROLE_LABELS[p.authorRole], lang)})</span>
                             )}
                             <span>·</span>
                             <span>{formatShortDate(p.createdAt, lang)}</span>

@@ -101,12 +101,12 @@ function main() {
     const createdIso = new Date(nowMs - hp.hoursAgo * 3_600_000).toISOString();
     posts.push({
       id: hp.id,
-      board: hp.board,
+      board: hp.board === "parent" ? "free" : hp.board,
       locale: hp.locale,
       title: hp.title,
       content: hp.content,
       author: hp.author,
-      authorRole: hp.authorRole,
+      authorRole: "anon",
       ...(hp.authorFlair ? { authorFlair: hp.authorFlair } : {}),
       ...(hp.authorFlairVerified ? { authorFlairVerified: true } : {}),
       ...(u
@@ -272,7 +272,8 @@ function main() {
     for (const fp of u.freePosts || []) {
       if (isRoboticTemplate(fp.title, u)) continue;
       const locale = detectLocale(`${fp.title} ${fp.content}`, u.countryCode);
-      const board = mapLegacyTagToBoard(fp.tag, "free");
+      const rawBoard = mapLegacyTagToBoard(fp.tag, "free");
+      const board: CommunityBoardKey = rawBoard === "parent" ? "free" : rawBoard;
       const createdIso = normalizeIsoDate(fp.createdAt);
       posts.push({
         id: `up-${u.slug}-${fp.id}`,
@@ -281,7 +282,7 @@ function main() {
         title: fp.title,
         content: fp.content || fp.title,
         author: cleanAuthor(fp.user, locale, `up-${u.slug}-${fp.id}`),
-        authorRole: inferRoleFromAuthor(fp.user, board),
+        authorRole: "anon",
         universitySlug: u.slug,
         universityNameKo: u.name.ko,
         universityNameEn: u.name.en,

@@ -25,8 +25,6 @@ import { pickLang } from "@/lib/siteTranslations";
 import UniversityEmblem from "./UniversityEmblem";
 import {
   BOARD_LABELS,
-  ROLE_LABELS,
-  type AuthorRoleKey,
   type CommunityPost,
 } from "@/lib/communityTypes";
 import type { Lang } from "@/lib/types";
@@ -91,7 +89,6 @@ export default function CommunityPostDetailClient({
   // Comment form
   const [commentText, setCommentText] = useState("");
   const [commentAuthor, setCommentAuthor] = useState("");
-  const [commentRole, setCommentRole] = useState<AuthorRoleKey>("anon");
   const [commentSchool, setCommentSchool] = useState("");
   const [commentPin, setCommentPin] = useState("");
   const [commentFlair, setCommentFlair] = useState<FlairSelection>({ enabled: false, label: "", verified: false });
@@ -260,7 +257,7 @@ export default function CommunityPostDetailClient({
           action: "comment",
           text: commentText.trim(),
           author: commentAuthor.trim() || undefined,
-          role: commentRole,
+          role: "anon",
           schoolLabel: commentSchool.trim() || undefined,
           authorFlair: commentFlair.enabled && commentFlair.label ? commentFlair.label : undefined,
           authorFlairVerified: commentFlair.enabled && commentFlair.verified ? true : undefined,
@@ -382,7 +379,7 @@ export default function CommunityPostDetailClient({
             {/* Category + School Flair Row */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-stone-100 border border-stone-300 px-2.5 py-0.5 text-xs font-bold text-stone-700">
-                {pickLabel4(BOARD_LABELS[post.board] || BOARD_LABELS.free, lang)}
+                {pickLabel4(BOARD_LABELS[post.board === "parent" ? "free" : post.board] || BOARD_LABELS.free, lang)}
               </span>
 
               {post.universitySlug && uniDisplayName && (
@@ -461,11 +458,6 @@ export default function CommunityPostDetailClient({
                   >
                     <span>🎓 {post.authorFlair}</span>
                     {post.authorFlairVerified && <span>✓</span>}
-                  </span>
-                )}
-                {post.authorRole !== "anon" && (
-                  <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[11px] font-bold text-stone-600">
-                    {pickLabel4(ROLE_LABELS[post.authorRole], lang)}
                   </span>
                 )}
                 {post.authorSchool && (
@@ -647,25 +639,6 @@ export default function CommunityPostDetailClient({
 
             {/* Zero-Login Comment Composer */}
             <form onSubmit={handleCommentSubmit} className="space-y-2.5 pb-4 border-b border-stone-200">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {(["anon", "student", "admit", "applicant", "parent", "alumni"] as AuthorRoleKey[]).map(
-                  (r) => (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => setCommentRole(r)}
-                      className={`rounded-md border px-2.5 py-1 text-[11px] font-bold cursor-pointer transition ${
-                        commentRole === r
-                          ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                          : "bg-stone-50 text-stone-600 border-stone-200 hover:border-stone-400"
-                      }`}
-                    >
-                      {pickLabel4(ROLE_LABELS[r], lang)}
-                    </button>
-                  )
-                )}
-              </div>
-
               <CommunityFlairPicker isKo={isKo} compact onChange={setCommentFlair} />
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -745,11 +718,6 @@ export default function CommunityPostDetailClient({
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="font-bold text-stone-800">{c.author}</span>
-                        {c.role !== "anon" && (
-                          <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 text-[10px] font-bold text-stone-600">
-                            {pickLabel4(ROLE_LABELS[c.role], lang)}
-                          </span>
-                        )}
                         {c.authorFlair && (
                           <span
                             className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-black border ${

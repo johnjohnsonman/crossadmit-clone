@@ -24,8 +24,6 @@ import { useRouteLang } from "./usePageEffectiveLang";
 import { pickLang } from "@/lib/siteTranslations";
 import {
   BOARD_LABELS,
-  ROLE_LABELS,
-  type AuthorRoleKey,
   type CommunityBoardKey,
   type CommunityPost,
 } from "@/lib/communityTypes";
@@ -76,34 +74,34 @@ function defaultFeedLocale(lang: Lang): string {
 
 const POPULAR_SCHOOLS_BY_LOCALE: Record<string, Array<{ slug: string; ko: string; en: string; ja: string }>> = {
   ko: [
-    { slug: "snu", ko: "서울대", en: "SNU", ja: "ソウル大" },
-    { slug: "yonsei", ko: "연세대", en: "Yonsei", ja: "延世大" },
-    { slug: "korea", ko: "고려대", en: "Korea U", ja: "高麗大" },
-    { slug: "skku", ko: "성균관대", en: "SKKU", ja: "成均館大" },
-    { slug: "kaist", ko: "KAIST", en: "KAIST", ja: "KAIST" },
-    { slug: "hanyang", ko: "한양대", en: "Hanyang", ja: "漢陽大" },
-    { slug: "cau", ko: "중앙대", en: "CAU", ja: "中央大" },
+    { slug: "inu", ko: "인천대", en: "INU", ja: "仁川大" },
+    { slug: "gachon", ko: "가천대", en: "Gachon", ja: "嘉泉大" },
+    { slug: "myongji", ko: "명지대", en: "Myongji", ja: "明知大" },
     { slug: "pnu", ko: "부산대", en: "PNU", ja: "釜山大" },
+    { slug: "jnu", ko: "전남대", en: "JNU", ja: "全南大" },
+    { slug: "ks-kr", ko: "경성대", en: "Kyungsung", ja: "慶星大" },
+    { slug: "hanbat", ko: "한밭대", en: "Hanbat", ja: "ハンバッ大" },
+    { slug: "mjc", ko: "명지전문대", en: "MJC", ja: "明知専門大" },
   ],
   ja: [
-    { slug: "utokyo", ko: "도쿄대", en: "UTokyo", ja: "東京大学" },
-    { slug: "kyoto", ko: "교토대", en: "Kyoto U", ja: "京都大学" },
-    { slug: "waseda", ko: "와세다대", en: "Waseda", ja: "早稲田大学" },
-    { slug: "keio", ko: "게이오대", en: "Keio", ja: "慶應義塾大学" },
-    { slug: "osaka", ko: "오사카대", en: "Osaka U", ja: "大阪大学" },
-    { slug: "tohoku", ko: "도호쿠대", en: "Tohoku U", ja: "東北大学" },
     { slug: "meiji", ko: "메이지대", en: "Meiji U", ja: "明治大学" },
     { slug: "doshisha", ko: "도시샤대", en: "Doshisha", ja: "同志社大学" },
+    { slug: "ritsumeikan", ko: "리쓰메이칸대", en: "Ritsumeikan", ja: "立命館大学" },
+    { slug: "aoyama", ko: "아오야마학원대", en: "Aoyama Gakuin", ja: "青山学院大学" },
+    { slug: "chuo", ko: "주오대", en: "Chuo U", ja: "中央大学" },
+    { slug: "nihon-u", ko: "니혼대", en: "Nihon U", ja: "日本大学" },
+    { slug: "chiba", ko: "치바대", en: "Chiba U", ja: "千葉大学" },
+    { slug: "kobe", ko: "고베대", en: "Kobe U", ja: "神戸大学" },
   ],
   en: [
-    { slug: "harvard", ko: "Harvard", en: "Harvard", ja: "Harvard" },
-    { slug: "stanford", ko: "Stanford", en: "Stanford", ja: "Stanford" },
-    { slug: "mit", ko: "MIT", en: "MIT", ja: "MIT" },
-    { slug: "ucla", ko: "UCLA", en: "UCLA", ja: "UCLA" },
-    { slug: "uc-berkeley", ko: "UC Berkeley", en: "UC Berkeley", ja: "UC Berkeley" },
-    { slug: "nyu", ko: "NYU", en: "NYU", ja: "NYU" },
-    { slug: "oxford", ko: "Oxford", en: "Oxford", ja: "Oxford" },
-    { slug: "utoronto", ko: "U of Toronto", en: "U of Toronto", ja: "U of Toronto" },
+    { slug: "ucsb", ko: "UCSB", en: "UCSB", ja: "UCSB" },
+    { slug: "purdue", ko: "Purdue", en: "Purdue", ja: "Purdue" },
+    { slug: "uiuc", ko: "UIUC", en: "UIUC", ja: "UIUC" },
+    { slug: "bu", ko: "Boston U", en: "Boston U", ja: "Boston U" },
+    { slug: "northeastern", ko: "Northeastern", en: "Northeastern", ja: "Northeastern" },
+    { slug: "ohio-state", ko: "Ohio State", en: "Ohio State", ja: "Ohio State" },
+    { slug: "edinburgh", ko: "Edinburgh", en: "Edinburgh", ja: "Edinburgh" },
+    { slug: "ubc", ko: "UBC", en: "UBC", ja: "UBC" },
   ],
 };
 
@@ -178,7 +176,6 @@ export default function GlobalCommunityBoardClient({
   // Composer state (collapsed by default so page opens directly to clean board!)
   const [showComposer, setShowComposer] = useState(false);
   const [cBoard, setCBoard] = useState<CommunityBoardKey>("free");
-  const [cRole, setCRole] = useState<AuthorRoleKey>("anon");
   const [cAuthor, setCAuthor] = useState("");
   const [cPin, setCPin] = useState("");
   const [cTitle, setCTitle] = useState("");
@@ -410,7 +407,7 @@ export default function GlobalCommunityBoardClient({
           title: cTitle.trim(),
           content: cContent.trim() || cTitle.trim(),
           author: cAuthor.trim() || undefined,
-          authorRole: cRole,
+          authorRole: "anon",
           authorFlair: cFlair.enabled && cFlair.label ? cFlair.label : undefined,
           authorFlairVerified: cFlair.enabled && cFlair.verified ? true : undefined,
           password: cPin.trim() || undefined,
@@ -455,7 +452,6 @@ export default function GlobalCommunityBoardClient({
     "specs",
     "life",
     "career",
-    "parent",
   ];
 
   return (
@@ -526,38 +522,19 @@ export default function GlobalCommunityBoardClient({
             </button>
           </div>
 
-          {/* Row 1: Category + Role */}
+          {/* Row 1: Category */}
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={cBoard}
               onChange={(e) => setCBoard(e.target.value as CommunityBoardKey)}
               className="rounded-lg border border-stone-300 bg-[#FAFAF9] px-3 py-1.5 text-xs font-bold"
             >
-              {(["free", "exchange", "vs", "specs", "life", "career", "parent"] as CommunityBoardKey[]).map((k) => (
+              {(["free", "exchange", "vs", "specs", "life", "career"] as CommunityBoardKey[]).map((k) => (
                 <option key={k} value={k}>
                   {pick4(BOARD_LABELS[k], lang)}
                 </option>
               ))}
             </select>
-
-            <div className="flex flex-wrap items-center gap-1">
-              {(["anon", "student", "admit", "applicant", "parent", "alumni"] as AuthorRoleKey[]).map(
-                (r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => setCRole(r)}
-                    className={`rounded-md border px-2 py-1 text-[11px] font-bold cursor-pointer transition ${
-                      cRole === r
-                        ? "bg-[#18181B] text-[#FDE047] border-[#18181B]"
-                        : "bg-stone-50 text-stone-600 border-stone-200 hover:border-stone-400"
-                    }`}
-                  >
-                    {pick4(ROLE_LABELS[r], lang)}
-                  </button>
-                )
-              )}
-            </div>
           </div>
 
           {/* Optional Self-Disclosed School Flair Badge */}
@@ -954,7 +931,7 @@ export default function GlobalCommunityBoardClient({
                           {/* Top Meta Line: Category + School Flair + Poll/Spec indicator */}
                           <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                             <span className="rounded bg-stone-100 border border-stone-200 px-1.5 py-0.5 font-bold text-stone-600">
-                              {pick4(BOARD_LABELS[p.board] || BOARD_LABELS.free, lang)}
+                              {pick4(BOARD_LABELS[p.board === "parent" ? "free" : p.board] || BOARD_LABELS.free, lang)}
                             </span>
                             {p.universitySlug && uniLabel && (
                               <Link
@@ -1034,11 +1011,6 @@ export default function GlobalCommunityBoardClient({
                               >
                                 <span>🎓 {p.authorFlair}</span>
                                 {p.authorFlairVerified && <span>✓</span>}
-                              </span>
-                            )}
-                            {p.authorRole !== "anon" && (
-                              <span className="text-[10px] font-bold text-stone-500">
-                                ({pick4(ROLE_LABELS[p.authorRole], lang)})
                               </span>
                             )}
                             <span>·</span>
