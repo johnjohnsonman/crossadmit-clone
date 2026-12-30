@@ -58,6 +58,15 @@ const REGIONAL_KR_SLUGS = new Set([
   "inje", "handong", "koreatech", "changwon-u", "snue", "ginue", "knue",
 ]);
 
+const ULTRA_ELITE_SLUGS = new Set([
+  "snu", "yonsei", "korea", "kaist", "postech", "skku", "sogang", "hanyang", "med", "dent", "pharm", "oriental",
+  "harvard", "stanford", "mit", "yale", "princeton", "columbia", "upenn", "cornell", "brown", "dartmouth", "caltech", "uchicago", "uc-berkeley", "ucla",
+  "oxford", "cambridge", "imperial", "lse", "ucl",
+  "utokyo", "kyoto", "waseda", "keio",
+  "tsinghua", "peking", "fudan", "sjtu",
+  "iit-bombay", "iit-delhi", "iit-madras", "iit-kanpur",
+]);
+
 let cachedSnapshot: { key: string; value: HomeSsrSnapshot } | null = null;
 
 /**
@@ -101,15 +110,53 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   }));
 
   const allComparisons = buildAllComparisons(false);
-  const topComp = allComparisons.slice(0, 28);
-  const seenCompId = new Set(topComp.map((c) => c.id));
-  // Guarantee EVERY global region (JP, CN, UK, EU, IN, LATAM, MEA, ASIA, US, KR) has at least 6 valid non-100% displayable comparisons!
   const uniRegionBySlug = new Map(allUnis.map((u) => [u.slug, u.region]));
   const isDisplayableComp = (c: ComputedComparison) =>
     Boolean(c.isCurated) || (c.percentage1 !== 100 && c.percentage2 !== 100);
+  const isNonEliteComp = (c: ComputedComparison) =>
+    Boolean(c.slug1 && c.slug2 && !ULTRA_ELITE_SLUGS.has(c.slug1) && !ULTRA_ELITE_SLUGS.has(c.slug2));
+
+  // Prioritize diverse non-elite mid-tier & regional matchups with solid real sample data first!
+  const topComp: ComputedComparison[] = [];
+  const seenCompId = new Set<string>();
+  const addComp = (c: ComputedComparison) => {
+    if (seenCompId.has(c.id)) return;
+    seenCompId.add(c.id);
+    topComp.push(c);
+  };
+
+  // 1. Seed diverse solid-sample non-elite matchups per region (KR: 36, US: 22, JP: 16, EU/UK: 16, others: 8)
+  const midRegionCaps: Array<[WorldRegion, number, number]> = [
+    ["KR", 36, 10],
+    ["US", 22, 8],
+    ["JP", 16, 6],
+    ["EU", 14, 8],
+    ["UK", 10, 8],
+    ["CA", 8, 4],
+    ["CN", 8, 6],
+    ["IN", 8, 4],
+    ["LATAM", 10, 6],
+    ["ASIA", 10, 6],
+    ["MEA", 8, 4],
+  ];
+  for (const [targetReg, cap, minN] of midRegionCaps) {
+    let added = 0;
+    for (const c of allComparisons) {
+      if (added >= cap) break;
+      if (seenCompId.has(c.id) || !isDisplayableComp(c) || !isNonEliteComp(c) || c.totalAdmitted < minN) {
+        continue;
+      }
+      const r1 = c.slug1 ? uniRegionBySlug.get(c.slug1) : undefined;
+      const r2 = c.slug2 ? uniRegionBySlug.get(c.slug2) : undefined;
+      if (r1 !== targetReg && r2 !== targetReg) continue;
+      addComp(c);
+      added++;
+    }
+  }
+
+  // 2. Also guarantee every region has at least 6 displayable pairs + top 12 overall flagships for search/fallback
   const perRegionCompCount = new Map<string, number>();
   for (const c of topComp) {
-    if (!isDisplayableComp(c)) continue;
     const r1 = c.slug1 ? uniRegionBySlug.get(c.slug1) : undefined;
     const r2 = c.slug2 ? uniRegionBySlug.get(c.slug2) : undefined;
     if (r1) perRegionCompCount.set(r1, (perRegionCompCount.get(r1) || 0) + 1);
@@ -123,10 +170,12 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
       const r1 = c.slug1 ? uniRegionBySlug.get(c.slug1) : undefined;
       const r2 = c.slug2 ? uniRegionBySlug.get(c.slug2) : undefined;
       if (r1 !== targetReg && r2 !== targetReg) continue;
-      topComp.push(c);
-      seenCompId.add(c.id);
+      addComp(c);
       perRegionCompCount.set(targetReg, (perRegionCompCount.get(targetReg) || 0) + 1);
     }
+  }
+  for (const c of allComparisons.slice(0, 12)) {
+    if (isDisplayableComp(c)) addComp(c);
   }
   const comparisons: ComputedComparison[] = topComp.map((c) => ({
     ...c,
@@ -146,10 +195,14 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     "ajou", "inha", "kookmin", "soongsil", "sejong", "dankook", "kwangwoon", "myongji", "sangmyung",
     "catholic-med", "ulsan-med", "gachon", "seoultech", "hanyang-erica", "korea-sejong", "yonsei-mirae",
     "pnu", "knu", "jnu", "cnu-daejeon", "jbnu", "cbnu", "gnu", "kangwon", "jejunu",
+    "pknu", "donga", "deu", "ks-kr", "baekseok", "hoseo", "hannam", "sunmoon", "sch",
+    "inu", "kyonggi", "suwon-u", "kangnam-u", "yongin-u", "anyang-u", "sungkyul", "hanbat", "kongju",
+    "inhatc", "dongyang", "mjc", "chungkang", "kaywon", "chosun", "wku", "daegu-u", "kmu",
     "snue", "karts", "knpu", "seoularts", "dima", "handong", "koreatech",
     // Japan & Greater China
     "utokyo", "kyoto", "waseda", "keio", "osaka", "tohoku", "hitotsubashi", "nagoya", "kyushu", "science-tokyo",
-    "meiji", "aoyama", "rikkyo", "doshisha", "ritsumeikan",
+    "meiji", "aoyama", "rikkyo", "chuo", "hosei", "doshisha", "ritsumeikan", "kansai", "kwansei",
+    "nihon-u", "toyo-jp", "kindai", "ryukoku-u", "komazawa-u", "senshu-u", "chiba", "tsukuba", "ynu", "musabi", "tamabi", "kobe", "hokkaido",
     "tsinghua", "peking", "fudan", "sjtu", "zju", "ustc", "hku", "hkust", "cuhk",
     // India, LatAm, MEA, Asia-Pacific
     "iit-bombay", "iit-delhi", "iit-madras", "iit-kanpur", "iisc", "bits-pilani", "iiit-hyderabad", "nit-trichy",
@@ -524,8 +577,37 @@ export function buildVsHubSnapshot(): VsHubSsrSnapshot {
   const base = buildHomeSsrSnapshot();
   const allComparisons = buildAllComparisons(false);
   const subs = getCrossAdmitSubmissions();
+
+  // Combine diverse non-elite mid-tier/regional matchups (n >= 8) with top overall comparisons for rich /vs variety
+  const picked: ComputedComparison[] = [];
+  const seen = new Set<string>();
+  const add = (c: ComputedComparison) => {
+    if (seen.has(c.id)) return;
+    seen.add(c.id);
+    picked.push({
+      ...c,
+      reasonsLeft: [],
+      reasonsRight: [],
+      subBreakdown: [],
+    });
+  };
+  for (const c of base.comparisons) add(c);
+  let extraMid = 0;
+  for (const c of allComparisons) {
+    if (extraMid >= 120) break;
+    if (seen.has(c.id) || c.totalAdmitted < 8) continue;
+    if (!c.isCurated && (c.percentage1 === 100 || c.percentage2 === 100)) continue;
+    if (c.slug1 && c.slug2 && !ULTRA_ELITE_SLUGS.has(c.slug1) && !ULTRA_ELITE_SLUGS.has(c.slug2)) {
+      add(c);
+      extraMid++;
+    }
+  }
+  for (const c of allComparisons.slice(0, 80)) {
+    add(c);
+  }
+
   return {
-    comparisons: allComparisons.slice(0, 160),
+    comparisons: picked,
     universities: base.universities,
     totalCrossAdmitCount: subs.length,
     totalRawCount: base.totalRawCount,

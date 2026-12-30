@@ -21,7 +21,6 @@ import { useApp } from "./AppContext";
 import { formatShortLabel, formatUniversityName, pickText } from "@/lib/i18n";
 import { localizeMatchupTag, pickLang } from "@/lib/siteTranslations";
 import { getUi12, fmt12 } from "@/lib/locales12";
-import { SPECIAL_TRACKS } from "@/lib/specialTracks";
 import InteractiveVsHero from "./InteractiveVsHero";
 import MultiSchoolVsMatrix from "./MultiSchoolVsMatrix";
 import UniversityEmblem from "./UniversityEmblem";
@@ -128,9 +127,22 @@ export default function VsHubClient({
     [universities]
   );
 
-  // Pool for fun Random VS & Blind Guess Quiz (only real decisive comparisons with n >= 6 and non-50/50 tie)
+  const ULTRA_ELITE_VS_SLUGS = useMemo(
+    () =>
+      new Set([
+        "snu", "yonsei", "korea", "kaist", "postech", "skku", "sogang", "hanyang", "med", "dent", "pharm", "oriental",
+        "harvard", "stanford", "mit", "yale", "princeton", "columbia", "upenn", "cornell", "brown", "dartmouth", "caltech", "uchicago", "uc-berkeley", "ucla",
+        "oxford", "cambridge", "imperial", "lse", "ucl",
+        "utokyo", "kyoto", "waseda", "keio",
+        "tsinghua", "peking", "fudan", "sjtu",
+        "iit-bombay", "iit-delhi", "iit-madras", "iit-kanpur",
+      ]),
+    []
+  );
+
+  // Pool for fun Random VS & Blind Guess Quiz (diverse non-elite mid-tier matchups with real data n >= 6 first!)
   const quizPool = useMemo(() => {
-    return comparisons.filter(
+    const valid = comparisons.filter(
       (c) =>
         c.slug1 &&
         c.slug2 &&
@@ -138,24 +150,26 @@ export default function VsHubClient({
         c.percentage1 !== 50 &&
         (c.isCurated || (c.percentage1 > 0 && c.percentage2 > 0))
     );
-  }, [comparisons]);
+    const nonElite = valid.filter(
+      (c) => !ULTRA_ELITE_VS_SLUGS.has(c.slug1!) && !ULTRA_ELITE_VS_SLUGS.has(c.slug2!)
+    );
+    return nonElite.length >= 12 ? nonElite : valid;
+  }, [comparisons, ULTRA_ELITE_VS_SLUGS]);
 
   const activeQuiz = quizPool.length > 0 ? quizPool[quizIdx % quizPool.length] : null;
 
   const handleRandomVs = () => {
     const rawPool = quizPool.length > 0 ? quizPool : comparisons.filter((c) => c.slug1 && c.slug2);
     if (rawPool.length === 0) return;
-    // Prefer high-sample exciting matchups (top 50 by sample size) and avoid repeating the current externalPair
-    const hotPool = [...rawPool]
-      .sort((a, b) => b.totalAdmitted - a.totalAdmitted)
-      .slice(0, 50)
-      .filter(
-        (c) =>
-          !externalPair ||
+    // Rotate across diverse solid-sample non-elite/regional pairs (n >= 8 preferred, avoiding repeats)
+    const solidMid = rawPool.filter(
+      (c) =>
+        c.totalAdmitted >= 8 &&
+        (!externalPair ||
           !((c.slug1 === externalPair.left && c.slug2 === externalPair.right) ||
-            (c.slug1 === externalPair.right && c.slug2 === externalPair.left))
-      );
-    const pool = hotPool.length > 0 ? hotPool : rawPool;
+            (c.slug1 === externalPair.right && c.slug2 === externalPair.left)))
+    );
+    const pool = solidMid.length > 0 ? solidMid : rawPool;
     const pick = pool[Math.floor(Math.random() * pool.length)];
     if (!pick.slug1 || !pick.slug2) return;
     setStageMode("single");
@@ -222,20 +236,30 @@ export default function VsHubClient({
 
     const sorted = [...filtered];
     if (sortMode === "mixed") {
-      sorted.sort((a, b) => {
-        if (b.totalAdmitted !== a.totalAdmitted) return b.totalAdmitted - a.totalAdmitted;
-        return (b.isCurated ? 1 : 0) - (a.isCurated ? 1 : 0);
-      });
-      if (shuffleSeed > 0 && sorted.length > 2) {
-        const hotSlice = sorted
-          .slice(0, 80)
-          .sort((a, b) => seededVsScore(shuffleSeed, a.id) - seededVsScore(shuffleSeed, b.id));
-        const tailSlice = sorted
-          .slice(80)
-          .sort((a, b) => seededVsScore(shuffleSeed ^ 0x9e3779b9, a.id) - seededVsScore(shuffleSeed ^ 0x9e3779b9, b.id));
-        return [...hotSlice, ...tailSlice];
+      // Egalitarian random mix: showcase diverse non-elite mid-tier & regional schools with solid data (n >= 6) first!
+      const nonEliteSolid: ComputedComparison[] = [];
+      const restSolid: ComputedComparison[] = [];
+      const tailLow: ComputedComparison[] = [];
+      for (const c of sorted) {
+        const isMid =
+          c.slug1 &&
+          c.slug2 &&
+          !ULTRA_ELITE_VS_SLUGS.has(c.slug1) &&
+          !ULTRA_ELITE_VS_SLUGS.has(c.slug2);
+        if (c.totalAdmitted >= 6 && isMid) nonEliteSolid.push(c);
+        else if (c.totalAdmitted >= 6) restSolid.push(c);
+        else tailLow.push(c);
       }
-      return sorted;
+      if (shuffleSeed > 0) {
+        nonEliteSolid.sort((a, b) => seededVsScore(shuffleSeed, a.id) - seededVsScore(shuffleSeed, b.id));
+        restSolid.sort(
+          (a, b) => seededVsScore(shuffleSeed ^ 0x517cc1b7, a.id) - seededVsScore(shuffleSeed ^ 0x517cc1b7, b.id)
+        );
+        tailLow.sort(
+          (a, b) => seededVsScore(shuffleSeed ^ 0x9e3779b9, a.id) - seededVsScore(shuffleSeed ^ 0x9e3779b9, b.id)
+        );
+      }
+      return [...nonEliteSolid, ...restSolid, ...tailLow];
     } else if (sortMode === "popular") {
       sorted.sort((a, b) => {
         if (b.totalAdmitted !== a.totalAdmitted) return b.totalAdmitted - a.totalAdmitted;
@@ -259,7 +283,7 @@ export default function VsHubClient({
       });
     }
     return sorted;
-  }, [comparisons, category, searchQuery, sortMode, shuffleSeed, uniBySlug]);
+  }, [comparisons, category, searchQuery, sortMode, shuffleSeed, uniBySlug, ULTRA_ELITE_VS_SLUGS]);
 
   const visibleItems = filteredSorted.slice(0, visibleCount);
   const catKeys = ["all", "medical", "global", "koreaStudy", "rival", "contract"] as const;
@@ -335,31 +359,6 @@ export default function VsHubClient({
             </span>
           </button>
         </div>
-      </div>
-
-      {/* Special Categories Quick Bar (Law, MBA, Med/MD, Dent/DDS, Pharm, Oriental, Vet, PhD) */}
-      <div className="flex flex-wrap items-center gap-1.5 bg-white border-2 border-[#18181B] rounded-xl px-3.5 py-2.5 shadow-[3px_3px_0px_#18181B]">
-        <span className="text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
-          {pickLang(lang, {
-            ko: "특별 카테고리",
-            en: "Pro & Grad Tracks",
-            zh: "专业学院",
-            ja: "専門大学院",
-            es: "Posgrado",
-            pt: "Pós & Prof.",
-          })}
-        </span>
-        {SPECIAL_TRACKS.map((tr) => (
-          <Link
-            key={tr.key}
-            href={`/raw?track=${tr.key}&region=ALL`}
-            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-black transition border ${tr.accentBg} ${tr.accentText} ${tr.accentBorder} hover:border-[#18181B] hover:bg-[#FEF9C3] hover:text-[#111111]`}
-            title={pickLang(lang, tr.description)}
-          >
-            <span>{tr.icon}</span>
-            <span>{pickLang(lang, tr.label)}</span>
-          </Link>
-        ))}
       </div>
 
       {/* 2. Core Stage: Either Clean Focused VS Comparator OR Interactive Blind Guess Quiz */}

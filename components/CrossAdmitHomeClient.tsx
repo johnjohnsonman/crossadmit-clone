@@ -26,7 +26,6 @@ import {
   isSupportedLang,
 } from "@/lib/i18n";
 import { pickLang, REGION_LABELS, SITE_COPY, localizeMatchupTag } from "@/lib/siteTranslations";
-import { SPECIAL_TRACKS } from "@/lib/specialTracks";
 import InteractiveVsHero from "./InteractiveVsHero";
 import { FeaturedDbShelf } from "./FeaturedDbCarousels";
 import UniversityEmblem from "./UniversityEmblem";
@@ -297,17 +296,34 @@ export default function CrossAdmitHomeClient({
     return inRegion.length >= 1 ? [...inRegion, ...rest] : comparisons;
   }, [comparisons, selectedRegion, uniBySlug]);
 
+const ULTRA_ELITE_VS_SLUGS = new Set([
+  "snu", "yonsei", "korea", "kaist", "postech", "skku", "sogang", "hanyang", "med", "dent", "pharm", "oriental",
+  "harvard", "stanford", "mit", "yale", "princeton", "columbia", "upenn", "cornell", "brown", "dartmouth", "caltech", "uchicago", "uc-berkeley", "ucla",
+  "oxford", "cambridge", "imperial", "lse", "ucl",
+  "utokyo", "kyoto", "waseda", "keio",
+  "tsinghua", "peking", "fudan", "sjtu",
+  "iit-bombay", "iit-delhi", "iit-madras", "iit-kanpur",
+]);
+
   const visibleComparisons = useMemo(() => {
     const filtered = regionComparisons.filter((c) => {
       if (!c.isCurated && (c.percentage1 === 100 || c.percentage2 === 100)) return false;
       if (category !== "all" && c.category !== category) return false;
       return true;
     });
-    if (vsShuffleSeed <= 0 || filtered.length <= 6) {
-      return filtered.slice(0, 6);
+    // Prefer relatable mid-tier / regional / less-famous matchups with real data (n >= 6) over elite-only battles
+    const nonEliteSolid = filtered.filter(
+      (c) =>
+        c.totalAdmitted >= 6 &&
+        c.slug1 &&
+        c.slug2 &&
+        !ULTRA_ELITE_VS_SLUGS.has(c.slug1) &&
+        !ULTRA_ELITE_VS_SLUGS.has(c.slug2)
+    );
+    const pool = nonEliteSolid.length >= 6 ? nonEliteSolid : filtered;
+    if (vsShuffleSeed <= 0 || pool.length <= 6) {
+      return pool.slice(0, 6);
     }
-    // Mix among the top 60 high-sample popular matchups so every visit surfaces fresh engaging VS cards
-    const topPool = filtered.slice(0, 60);
     const score = (id: string) => {
       let h = vsShuffleSeed * 2654435761;
       for (let i = 0; i < id.length; i++) {
@@ -315,7 +331,7 @@ export default function CrossAdmitHomeClient({
       }
       return (h >>> 0);
     };
-    return [...topPool].sort((a, b) => score(a.id) - score(b.id)).slice(0, 6);
+    return [...pool].sort((a, b) => score(a.id) - score(b.id)).slice(0, 6);
   }, [regionComparisons, category, vsShuffleSeed]);
 
   // Top 6 Ranked Universities for the selected Region
@@ -343,9 +359,9 @@ export default function CrossAdmitHomeClient({
 
   return (
     <main className="max-w-7xl mx-auto px-3 sm:px-4 py-3.5 sm:py-8 space-y-8 sm:space-y-14">
-      {/* 0. CLEAN WRAPPED REGION BAR + SPECIAL PROFESSIONAL TRACKS (Zero Horizontal Scroll) */}
-      <section aria-label="Region and special track selector" className="space-y-2">
-        <div className="bg-white border-2 border-[#18181B] rounded-xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 shadow-[3px_3px_0px_0px_#18181B] space-y-2">
+      {/* 0. CLEAN SINGLE-ROW REGION BAR (Egalitarian — Special Tracks Live Inside /raw DB) */}
+      <section aria-label="Region selector" className="space-y-2">
+        <div className="bg-white border-2 border-[#18181B] rounded-xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 shadow-[3px_3px_0px_0px_#18181B]">
           <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
             <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
               <span className="hidden sm:inline text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
@@ -376,30 +392,6 @@ export default function CrossAdmitHomeClient({
                 <span>GEO:{autoGeoCountry}</span>
               </span>
             )}
-          </div>
-
-          <div className="pt-1.5 sm:pt-2 border-t border-stone-200/80 flex flex-wrap items-center gap-1 sm:gap-1.5">
-            <span className="hidden sm:inline text-[11px] font-black uppercase tracking-wider text-stone-500 pr-2 mr-0.5 border-r border-stone-200">
-              {pickLang(lang, {
-                ko: "특별 트랙",
-                en: "Pro & Grad",
-                zh: "专业学院",
-                ja: "専門大学院",
-                es: "Posgrado",
-                pt: "Pós & Prof.",
-              })}
-            </span>
-            {SPECIAL_TRACKS.map((tr) => (
-              <Link
-                key={tr.key}
-                href={`/raw?track=${tr.key}&region=ALL`}
-                className={`inline-flex items-center gap-1 rounded-lg px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-black transition border ${tr.accentBg} ${tr.accentText} ${tr.accentBorder} hover:border-[#18181B] hover:bg-[#FEF9C3] hover:text-[#111111]`}
-                title={pickLang(lang, tr.description)}
-              >
-                <span>{tr.icon}</span>
-                <span>{pickLang(lang, tr.shortLabel)}</span>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
