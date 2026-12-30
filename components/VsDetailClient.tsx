@@ -492,6 +492,80 @@ export default function VsDetailClient({
       leftVal: formatApplicantCounts(left),
       rightVal: formatApplicantCounts(right),
     },
+    ...(left.officialStats?.tuitionAnnualKrw != null || right.officialStats?.tuitionAnnualKrw != null
+      ? [
+          {
+            label: isKo ? "연간 평균 등록금" : "Annual Tuition (Avg)",
+            leftVal: left.officialStats?.tuitionAnnualKrw
+              ? isKo
+                ? `연 ${left.officialStats.tuitionAnnualKrw.toLocaleString()}만원${left.type === "국립" ? " (국립)" : ""}`
+                : `${left.officialStats.tuitionAnnualKrw.toLocaleString()}0k KRW/yr`
+              : "-",
+            rightVal: right.officialStats?.tuitionAnnualKrw
+              ? isKo
+                ? `연 ${right.officialStats.tuitionAnnualKrw.toLocaleString()}만원${right.type === "국립" ? " (국립)" : ""}`
+                : `${right.officialStats.tuitionAnnualKrw.toLocaleString()}0k KRW/yr`
+              : "-",
+          },
+        ]
+      : []),
+    ...(left.officialStats?.scholarshipPerStudentKrw != null ||
+    right.officialStats?.scholarshipPerStudentKrw != null
+      ? [
+          {
+            label: isKo ? "1인당 연 장학금 (실질부담)" : "Avg Scholarship / Student",
+            leftVal: left.officialStats?.scholarshipPerStudentKrw
+              ? isKo
+                ? `연 ${left.officialStats.scholarshipPerStudentKrw.toLocaleString()}만원${
+                    left.officialStats.tuitionAnnualKrw != null
+                      ? ` (실질 약 ${Math.max(0, Math.round(left.officialStats.tuitionAnnualKrw - left.officialStats.scholarshipPerStudentKrw)).toLocaleString()}만원)`
+                      : ""
+                  }`
+                : `${left.officialStats.scholarshipPerStudentKrw.toLocaleString()}0k KRW/yr`
+              : "-",
+            rightVal: right.officialStats?.scholarshipPerStudentKrw
+              ? isKo
+                ? `연 ${right.officialStats.scholarshipPerStudentKrw.toLocaleString()}만원${
+                    right.officialStats.tuitionAnnualKrw != null
+                      ? ` (실질 약 ${Math.max(0, Math.round(right.officialStats.tuitionAnnualKrw - right.officialStats.scholarshipPerStudentKrw)).toLocaleString()}만원)`
+                      : ""
+                  }`
+                : `${right.officialStats.scholarshipPerStudentKrw.toLocaleString()}0k KRW/yr`
+              : "-",
+          },
+        ]
+      : []),
+    ...(left.officialStats?.employmentRate != null || right.officialStats?.employmentRate != null
+      ? [
+          {
+            label: isKo ? "졸업생 취업률 (공시)" : "Graduate Employment Rate",
+            leftVal: left.officialStats?.employmentRate != null ? `${left.officialStats.employmentRate}%` : "-",
+            rightVal: right.officialStats?.employmentRate != null ? `${right.officialStats.employmentRate}%` : "-",
+          },
+        ]
+      : []),
+    ...(left.officialStats?.dormRate != null || right.officialStats?.dormRate != null
+      ? [
+          {
+            label: isKo ? "기숙사 수용률" : "Dormitory Capacity Rate",
+            leftVal: left.officialStats?.dormRate != null ? `${left.officialStats.dormRate}%` : "-",
+            rightVal: right.officialStats?.dormRate != null ? `${right.officialStats.dormRate}%` : "-",
+          },
+        ]
+      : []),
+    ...(left.officialStats?.campusTransitKo || right.officialStats?.campusTransitKo
+      ? [
+          {
+            label: isKo ? "캠퍼스 입지 · 교통" : "Campus Transit & Location",
+            leftVal: isKo
+              ? left.officialStats?.campusTransitKo || `${left.city}, ${left.country}`
+              : left.officialStats?.campusTransitEn || `${left.city}, ${left.country}`,
+            rightVal: isKo
+              ? right.officialStats?.campusTransitKo || `${right.city}, ${right.country}`
+              : right.officialStats?.campusTransitEn || `${right.city}, ${right.country}`,
+          },
+        ]
+      : []),
     ...(left.officialStats?.susiRatio != null || right.officialStats?.susiRatio != null
       ? [
           {
@@ -1499,79 +1573,163 @@ export default function VsDetailClient({
           </span>
         </div>
 
-        {/* Campus Photos Side-by-Side */}
+        {/* Campus Photos & Key Strengths Showcase Side-by-Side */}
         <div className="grid grid-cols-1 md:grid-cols-2 border-b-[3px] border-[#111111]">
-          {[left, right].map((u, idx) => (
-            <div
-              key={u.slug}
-              className={`p-4 flex flex-col gap-3 ${idx === 0 ? "md:border-r-[3px] border-[#111111]" : ""}`}
-            >
+          {[left, right].map((u, idx) => {
+            const fallbackCampus =
+              u.type === "국립" ? "/images/campus/kr-tech-campus.jpg" : "/images/campus/kr-arts-college.jpg";
+            const heroSrc = imgErr[u.slug]
+              ? u.region === "KR"
+                ? fallbackCampus
+                : undefined
+              : u.coverPhotoUrl || (u.region === "KR" ? fallbackCampus : undefined);
+            const highlights = u.highlights || [];
+            return (
               <div
-                className="h-44 relative border-[2.5px] border-[#111111] p-3.5 flex flex-col justify-between text-white overflow-hidden"
-                style={{ background: u.coverGradient }}
+                key={u.slug}
+                className={`p-4 sm:p-5 flex flex-col justify-between gap-3.5 ${
+                  idx === 0 ? "md:border-r-[3px] border-[#111111]" : ""
+                }`}
               >
-                {u.coverPhotoUrl && !imgErr[u.slug] && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={u.coverPhotoUrl}
-                    alt={u.name.en}
-                    onError={() => setImgErr((p) => ({ ...p, [u.slug]: true }))}
-                    className="absolute inset-0 w-full h-full object-cover opacity-75"
-                  />
-                )}
-                <div className="relative z-10 flex justify-between items-center text-xs font-black">
-                  <span className="bg-[#111111] text-[#FDE047] px-2 py-0.5">{u.shortName}</span>
-                  <span className="bg-white text-[#111111] border border-[#111111] px-2 py-0.5">
-                    {u.country}
-                  </span>
-                </div>
-                <div className="relative z-10 flex items-end gap-2.5 self-start max-w-full">
-                  {u.logoUrl && (
-                    <div className="w-14 h-14 bg-white border-2 border-[#111111] shadow-[3px_3px_0px_#111111] p-2 flex items-center justify-center shrink-0">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                <div className="space-y-3.5">
+                  <div
+                    className="h-52 relative rounded-xl border-[2.5px] border-[#111111] p-3.5 flex flex-col justify-between text-white overflow-hidden group shadow-[4px_4px_0px_#111111]"
+                    style={{ background: u.coverGradient }}
+                  >
+                    {heroSrc && (
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={u.logoUrl}
-                        alt={u.shortName}
-                        className="max-w-full max-h-full w-auto h-auto object-contain"
+                        src={heroSrc}
+                        alt={`${u.name.en} campus`}
+                        onError={() => {
+                          if (!imgErr[u.slug]) {
+                            setImgErr((p) => ({ ...p, [u.slug]: true }));
+                          }
+                        }}
+                        className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500"
                       />
-                    </div>
-                  )}
-                  <div className="bg-[#111111]/85 px-3 py-1.5 min-w-0">
-                    <div className="text-sm font-black truncate">
-                      {formatUniversityName(u.name, lang, u.countryCode)}
-                    </div>
-                    <div className="text-[11px] text-stone-300 flex items-center gap-1">
-                      <MapPin className="w-3 h-3 shrink-0" />
-                      <span className="truncate">
-                        {u.city}, {u.country}
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20" />
+
+                    {/* Top badges */}
+                    <div className="relative z-10 flex flex-wrap justify-between items-center gap-1.5 text-[11px] font-black">
+                      <span className="bg-[#111111]/90 text-[#FDE047] border border-[#FDE047]/40 rounded-md px-2.5 py-0.5">
+                        {u.shortName}
                       </span>
+                      <div className="flex items-center gap-1.5">
+                        {u.officialStats?.employmentRate != null && (
+                          <span className="bg-emerald-500/95 text-white rounded-md px-2 py-0.5 tabular">
+                            {isKo ? `취업률 ${u.officialStats.employmentRate}%` : `${u.officialStats.employmentRate}% Jobs`}
+                          </span>
+                        )}
+                        {u.officialStats?.tuitionAnnualKrw != null && (
+                          <span className="bg-white/95 text-[#111111] rounded-md px-2 py-0.5 tabular">
+                            {isKo
+                              ? `연 ${u.officialStats.tuitionAnnualKrw}만`
+                              : `${u.officialStats.tuitionAnnualKrw}0k KRW`}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Bottom emblem + title + transit */}
+                    <div className="relative z-10 flex items-end gap-3 max-w-full">
+                      {u.logoUrl && (
+                        <div className="w-14 h-14 bg-white rounded-xl border-2 border-[#111111] shadow-[3px_3px_0px_#111111] p-1.5 flex items-center justify-center shrink-0">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={u.logoUrl}
+                            alt={u.shortName}
+                            className="max-w-full max-h-full w-auto h-auto object-contain"
+                          />
+                        </div>
+                      )}
+                      <div className="min-w-0 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                        <div className="text-base sm:text-lg font-black truncate leading-tight">
+                          {formatUniversityName(u.name, lang, u.countryCode)}
+                        </div>
+                        <div className="text-[11px] text-stone-200 font-semibold flex items-center gap-1 mt-0.5">
+                          <MapPin className="w-3 h-3 shrink-0 text-[#FDE047]" />
+                          <span className="truncate">
+                            {isKo
+                              ? u.officialStats?.campusTransitKo || `${u.city}, ${u.country}`
+                              : u.officialStats?.campusTransitEn || `${u.city}, ${u.country}`}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
+
+                  {/* Promotional intro */}
+                  <p className="text-xs sm:text-[13px] font-semibold text-stone-700 leading-relaxed">
+                    {pickText(u.description, lang)}
+                  </p>
+
+                  {/* Key University Strengths Showcase */}
+                  {highlights.length > 0 && (
+                    <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-black text-[#111111] tracking-tight">
+                          ✨ {isKo ? `${u.shortName} 핵심 강점` : `Why Students Choose ${u.shortName}`}
+                        </span>
+                        {u.officialStats?.dormRate != null && u.officialStats.dormRate > 0 && (
+                          <span className="text-[10px] font-black text-stone-500 tabular">
+                            {isKo ? `기숙사 ${u.officialStats.dormRate}%` : `Dorms ${u.officialStats.dormRate}%`}
+                          </span>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {highlights.slice(0, 4).map((hl, hIdx) => (
+                          <div
+                            key={`${u.slug}-hl-${hIdx}`}
+                            className="rounded-lg bg-white border border-stone-200/90 p-2.5 space-y-0.5"
+                          >
+                            <div className="text-xs font-black text-[#111111] flex items-center gap-1.5 leading-snug">
+                              <span className="shrink-0">{hl.icon}</span>
+                              <span className="truncate">{isKo ? hl.labelKo : hl.labelEn}</span>
+                            </div>
+                            <p className="text-[11px] font-medium text-stone-600 leading-snug line-clamp-2">
+                              {isKo ? hl.detailKo : hl.detailEn}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Action buttons */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div className="flex flex-wrap gap-2">
+                    <Link
+                      href={`/univ/${u.slug}`}
+                      className="nb-btn bg-[#FDE047] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+                    >
+                      <Building2 className="w-3.5 h-3.5" />
+                      <span>{tpl(vc.visitLounge, { name: u.shortName })}</span>
+                    </Link>
+                    <a
+                      href={u.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+                    >
+                      <span>{vc.officialWebsite}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                  {isKo && u.region === "KR" && (
+                    <Link
+                      href="/partners#university-promo"
+                      className="text-[11px] font-bold text-stone-400 hover:text-[#111111] underline underline-offset-2"
+                    >
+                      입학처 공식 홍보 문의 →
+                    </Link>
+                  )}
                 </div>
               </div>
-              <p className="text-xs font-semibold text-stone-700 leading-relaxed">
-                {pickText(u.description, lang)}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <Link
-                  href={`/univ/${u.slug}`}
-                  className="nb-btn bg-[#FDE047] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
-                >
-                  <Building2 className="w-3.5 h-3.5" />
-                  <span>{tpl(vc.visitLounge, { name: u.shortName })}</span>
-                </Link>
-                <a
-                  href={u.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nb-btn bg-white px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
-                >
-                  <span>{vc.officialWebsite}</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Structured Spec Rows — Mobile Stacked Cards (< 640px) + Desktop Table (>= 640px) */}

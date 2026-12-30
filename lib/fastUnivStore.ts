@@ -46,6 +46,7 @@ function ensureLeanUniversities(): LeanUnivMaps | null {
       website: u.website || "",
       description: u.description || { ko: "", en: "", zh: "", ja: "" },
       officialStats: u.officialStats,
+      highlights: u.highlights,
       studyInKorea: u.studyInKorea,
       majors: [],
       notices: [],

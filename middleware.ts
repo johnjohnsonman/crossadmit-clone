@@ -361,6 +361,15 @@ export function middleware(req: NextRequest, event: NextFetchEvent) {
   // ── B. ALL HTML PAGES (Global Shield + Protected DB Routes) ──────────────────
   if (isVerifiedSeoAiBot) {
     recordEdgeHit(req, event, ip, country, "seo_bot");
+    // Consolidate duplicate ?lang=ko URLs (e.g. /vs/hanyang-vs-unist?lang=ko) to clean canonical URL for search bots
+    if (
+      (pathname.startsWith("/vs/") || pathname.startsWith("/univ/")) &&
+      req.nextUrl.searchParams.get("lang") === "ko"
+    ) {
+      const cleanUrl = req.nextUrl.clone();
+      cleanUrl.searchParams.delete("lang");
+      return NextResponse.redirect(cleanUrl, 301);
+    }
     return NextResponse.next();
   }
 

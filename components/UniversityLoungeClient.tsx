@@ -536,82 +536,236 @@ function UniversityLoungeDetailInner({
         )}
       </div>
 
-      {/* Compact University Header + 3 Clean Tabs */}
+      {/* Cinematic Campus Hero + Strengths Showcase + 3 Clean Tabs */}
       <section className="nb-box bg-white overflow-hidden">
-        {university.coverPhotoUrl && !coverImgErr ? (
-          <div
-            onClick={() => setLightboxIdx(0)}
-            className="relative h-24 sm:h-32 w-full overflow-hidden border-b border-stone-200 bg-stone-900 cursor-pointer group"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={university.coverPhotoUrl}
-              alt={`${university.name.en} campus`}
-              onError={() => setCoverImgErr(true)}
-              className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition duration-500"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-            <div className="absolute bottom-2 left-4 right-4 flex items-center justify-between gap-2 text-xs font-bold text-white">
-              <span className="inline-flex items-center gap-1 rounded-md bg-black/60 backdrop-blur-sm px-2.5 py-0.5">
-                <MapPin className="w-3 h-3 text-[#FDE047]" />
-                <span>
-                  {university.city}, {university.country}
-                </span>
-              </span>
-              {galleryPhotos.length > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-black/60 backdrop-blur-sm px-2.5 py-0.5 text-[11px]">
-                  <Camera className="w-3 h-3" />
-                  <span>{galleryPhotos.length}</span>
-                </span>
+        {(() => {
+          const fallbackCampus =
+            university.type === "국립"
+              ? "/images/campus/kr-tech-campus.jpg"
+              : "/images/campus/kr-arts-college.jpg";
+          const heroPhoto = coverImgErr
+            ? university.region === "KR"
+              ? fallbackCampus
+              : undefined
+            : university.coverPhotoUrl || (university.region === "KR" ? fallbackCampus : undefined);
+          const transitText = isKo
+            ? university.officialStats?.campusTransitKo || `${university.city}, ${university.country}`
+            : university.officialStats?.campusTransitEn || `${university.city}, ${university.country}`;
+          return heroPhoto ? (
+            <div
+              onClick={() => galleryPhotos.length > 0 && setLightboxIdx(0)}
+              className="relative h-48 sm:h-64 w-full overflow-hidden border-b border-stone-200 bg-stone-900 cursor-pointer group"
+              style={{ background: university.coverGradient }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={heroPhoto}
+                alt={`${university.name.en} campus`}
+                onError={() => {
+                  if (!coverImgErr) setCoverImgErr(true);
+                }}
+                className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20" />
+
+              {/* Top Overlay Row */}
+              <div className="absolute top-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-black text-white">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-black/65 backdrop-blur-sm border border-white/15 px-2.5 py-1">
+                    <MapPin className="w-3 h-3 text-[#FDE047]" />
+                    <span className="truncate max-w-[230px] sm:max-w-md">{transitText}</span>
+                  </span>
+                  {university.type && (
+                    <span className="rounded-md bg-[#FDE047] text-[#111111] px-2 py-1">
+                      {university.type}
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {galleryPhotos.length > 0 && (
+                    <span className="inline-flex items-center gap-1 rounded-md bg-black/65 backdrop-blur-sm px-2.5 py-1">
+                      <Camera className="w-3 h-3 text-[#FDE047]" />
+                      <span>{galleryPhotos.length}</span>
+                    </span>
+                  )}
+                  {isKo && university.region === "KR" && (
+                    <Link
+                      href="/partners#university-promo"
+                      onClick={(e) => e.stopPropagation()}
+                      className="hidden sm:inline-flex items-center gap-1 rounded-md bg-white/90 hover:bg-[#FDE047] text-[#111111] px-2.5 py-1 transition"
+                    >
+                      <span>🏫 입학처 공식 홍보 등록</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+
+              {/* Bottom Hero Title & Emblem */}
+              <div className="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="rounded-xl bg-white p-1 border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] shrink-0">
+                    <UniversityEmblem
+                      shortName={university.shortName}
+                      color={university.color}
+                      logoUrl={university.logoUrl}
+                      countryCode={university.countryCode}
+                      size="lg"
+                    />
+                  </div>
+                  <div className="min-w-0 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                    <h1 className="text-xl sm:text-3xl font-black tracking-tight truncate">
+                      {displayName}
+                    </h1>
+                    <div className="text-xs sm:text-sm font-semibold text-stone-200 truncate">
+                      {university.name.en} · {university.city}, {university.country}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quick Hero Action CTA */}
+                <Link
+                  href={`/crossadmit/register?left=${encodeURIComponent(university.slug)}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="nb-btn bg-[#A3E635] text-[#111111] px-4 py-2.5 text-xs font-black inline-flex items-center gap-1.5 self-start sm:self-end shrink-0"
+                >
+                  <FilePlus2 className="w-4 h-4" />
+                  <span>{ui.lounge.submitResult}</span>
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stone-200">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <UniversityEmblem
+                  shortName={university.shortName}
+                  color={university.color}
+                  logoUrl={university.logoUrl}
+                  countryCode={university.countryCode}
+                  size="lg"
+                />
+                <div className="min-w-0 space-y-0.5">
+                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#111111] truncate">
+                    {displayName}
+                  </h1>
+                  <div className="text-xs font-medium text-stone-500 flex items-center gap-1.5 flex-wrap">
+                    <span>{university.name.en}</span>
+                    <span>·</span>
+                    <span>
+                      {university.city}, {university.country}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <Link
+                href={`/crossadmit/register?left=${encodeURIComponent(university.slug)}`}
+                className="nb-btn bg-[#A3E635] text-[#111111] px-3.5 py-2.5 text-xs font-black inline-flex items-center gap-1.5 self-start"
+              >
+                <FilePlus2 className="w-4 h-4" />
+                <span>{ui.lounge.submitResult}</span>
+              </Link>
+            </div>
+          );
+        })()}
+
+        {/* Promotional University Overview + Official KPI Strip + Key Strengths Showcase */}
+        <div className="p-4 sm:p-5 space-y-4">
+          {/* Promo Description & Compact Official KPI Strip */}
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl">
+              <p className="text-xs sm:text-sm font-semibold text-stone-700 leading-relaxed">
+                {pickText(university.description, lang)}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap items-stretch gap-2 shrink-0">
+              <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3 py-2 text-center min-w-[82px]">
+                <div className="text-[10px] font-bold text-stone-500">{ui.lounge.admissionsDb}</div>
+                <div className="text-base font-black tabular text-[#111111]">
+                  {rawTotalCount.toLocaleString()}
+                </div>
+              </div>
+              <div className="rounded-xl border border-stone-200 bg-[#FFFBEB] px-3 py-2 text-center min-w-[82px]">
+                <div className="text-[10px] font-bold text-stone-600">{ui.lounge.yieldRate}</div>
+                <div className="text-base font-black tabular text-[#111111]">{university.yieldRate}%</div>
+              </div>
+              {university.officialStats?.employmentRate != null && (
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-center min-w-[82px]">
+                  <div className="text-[10px] font-bold text-emerald-700">
+                    {isKo ? "졸업생 취업률" : "Employment"}
+                  </div>
+                  <div className="text-base font-black tabular text-emerald-900">
+                    {university.officialStats.employmentRate}%
+                  </div>
+                </div>
+              )}
+              {university.officialStats?.tuitionAnnualKrw != null && (
+                <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3 py-2 text-center min-w-[92px]">
+                  <div className="text-[10px] font-bold text-stone-500">
+                    {isKo ? "연간 등록금" : "Annual Tuition"}
+                  </div>
+                  <div className="text-base font-black tabular text-[#111111]">
+                    {isKo
+                      ? `${university.officialStats.tuitionAnnualKrw}만`
+                      : `${university.officialStats.tuitionAnnualKrw}0k`}
+                  </div>
+                </div>
+              )}
+              {university.officialStats?.scholarshipPerStudentKrw != null && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50/60 px-3 py-2 text-center min-w-[92px]">
+                  <div className="text-[10px] font-bold text-amber-800">
+                    {isKo ? "1인당 장학금" : "Avg Aid/yr"}
+                  </div>
+                  <div className="text-base font-black tabular text-amber-950">
+                    {isKo
+                      ? `${university.officialStats.scholarshipPerStudentKrw}만`
+                      : `${university.officialStats.scholarshipPerStudentKrw}0k`}
+                  </div>
+                </div>
+              )}
+              {university.officialStats?.dormRate != null && university.officialStats.dormRate > 0 && (
+                <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3 py-2 text-center min-w-[82px]">
+                  <div className="text-[10px] font-bold text-stone-500">
+                    {isKo ? "기숙사 수용률" : "Dorms"}
+                  </div>
+                  <div className="text-base font-black tabular text-[#111111]">
+                    {university.officialStats.dormRate}%
+                  </div>
+                </div>
               )}
             </div>
           </div>
-        ) : (
-          <div className="h-1.5 w-full" style={{ backgroundColor: university.color }} />
-        )}
 
-        <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <UniversityEmblem
-              shortName={university.shortName}
-              color={university.color}
-              logoUrl={university.logoUrl}
-              countryCode={university.countryCode}
-              size="lg"
-            />
-            <div className="min-w-0 space-y-0.5">
-              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#111111] truncate">
-                {displayName}
-              </h1>
-              <div className="text-xs font-medium text-stone-500 flex items-center gap-1.5 flex-wrap">
-                <span>{university.name.en}</span>
-                <span>·</span>
-                <span>
-                  {university.city}, {university.country}
-                </span>
+          {/* Key University Strengths Showcase Cards */}
+          {university.highlights && university.highlights.length > 0 && (
+            <div className="pt-3 border-t border-stone-100 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-xs sm:text-sm font-black text-[#111111]">
+                  ✨ {isKo ? `${displayName} 핵심 강점 & 추천 포인트` : `Why Students Choose ${displayName}`}
+                </h2>
+                {university.officialStats?.source && (
+                  <span className="text-[11px] font-semibold text-stone-400">
+                    {university.officialStats.source}
+                  </span>
+                )}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                {university.highlights.slice(0, 4).map((hl, idx) => (
+                  <div
+                    key={`uni-hl-${idx}`}
+                    className="rounded-xl border border-stone-200 bg-[#FAFAF9] hover:border-[#18181B] hover:bg-white p-3 space-y-1 transition"
+                  >
+                    <div className="text-xs font-black text-[#111111] flex items-center gap-1.5 leading-snug">
+                      <span className="text-sm shrink-0">{hl.icon}</span>
+                      <span className="truncate">{isKo ? hl.labelKo : hl.labelEn}</span>
+                    </div>
+                    <p className="text-[11px] font-medium text-stone-600 leading-relaxed line-clamp-2">
+                      {isKo ? hl.detailKo : hl.detailEn}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3 py-1.5 text-center min-w-[80px]">
-              <div className="text-[10px] font-bold text-stone-500">{ui.lounge.admissionsDb}</div>
-              <div className="text-base font-black tabular text-[#111111]">
-                {rawTotalCount.toLocaleString()}
-              </div>
-            </div>
-            <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] px-3 py-1.5 text-center min-w-[80px]">
-              <div className="text-[10px] font-bold text-stone-500">{ui.lounge.yieldRate}</div>
-              <div className="text-base font-black tabular text-[#111111]">{university.yieldRate}%</div>
-            </div>
-            <Link
-              href={`/crossadmit/register?left=${encodeURIComponent(university.slug)}`}
-              className="nb-btn bg-[#A3E635] text-[#111111] px-3.5 py-2.5 text-xs font-black inline-flex items-center gap-1.5"
-            >
-              <FilePlus2 className="w-4 h-4" />
-              <span>{ui.lounge.submitResult}</span>
-            </Link>
-          </div>
+          )}
         </div>
 
         {/* Clean 3-Tab Bar */}
@@ -706,6 +860,50 @@ function UniversityLoungeDetailInner({
                       </div>
                       <div className="text-lg font-black tabular text-[#111111] mt-0.5">
                         {university.officialStats.totalStudents.toLocaleString()}
+                      </div>
+                    </div>
+                  )}
+                  {university.officialStats.tuitionAnnualKrw != null && (
+                    <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                      <div className="text-[11px] font-bold text-stone-500">
+                        {isKo ? "연간 평균 등록금" : "Annual Tuition"}
+                      </div>
+                      <div className="text-lg font-black tabular text-[#111111] mt-0.5">
+                        {isKo
+                          ? `연 ${university.officialStats.tuitionAnnualKrw.toLocaleString()}만원`
+                          : `${university.officialStats.tuitionAnnualKrw.toLocaleString()}0k KRW`}
+                      </div>
+                    </div>
+                  )}
+                  {university.officialStats.scholarshipPerStudentKrw != null && (
+                    <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3">
+                      <div className="text-[11px] font-bold text-amber-800">
+                        {isKo ? "1인당 연 장학금" : "Avg Scholarship"}
+                      </div>
+                      <div className="text-lg font-black tabular text-amber-950 mt-0.5">
+                        {isKo
+                          ? `연 ${university.officialStats.scholarshipPerStudentKrw.toLocaleString()}만원`
+                          : `${university.officialStats.scholarshipPerStudentKrw.toLocaleString()}0k KRW`}
+                      </div>
+                    </div>
+                  )}
+                  {university.officialStats.employmentRate != null && (
+                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
+                      <div className="text-[11px] font-bold text-emerald-700">
+                        {isKo ? "졸업생 취업률" : "Graduate Employment"}
+                      </div>
+                      <div className="text-lg font-black tabular text-emerald-900 mt-0.5">
+                        {university.officialStats.employmentRate}%
+                      </div>
+                    </div>
+                  )}
+                  {university.officialStats.dormRate != null && university.officialStats.dormRate > 0 && (
+                    <div className="rounded-xl border border-stone-200 bg-[#FAFAF9] p-3">
+                      <div className="text-[11px] font-bold text-stone-500">
+                        {isKo ? "기숙사 수용률" : "Dormitory Capacity"}
+                      </div>
+                      <div className="text-lg font-black tabular text-[#111111] mt-0.5">
+                        {university.officialStats.dormRate}%
                       </div>
                     </div>
                   )}

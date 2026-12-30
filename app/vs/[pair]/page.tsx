@@ -34,7 +34,31 @@ const PREBUILT_TOP_PAIRS = [
   "dongguk-vs-hongik",
   "pnu-vs-knu",
   "gist-vs-unist",
+  "dgist-vs-unist",
+  "hanyang-vs-unist",
   "inha-vs-ajou",
+  "ks-kr-vs-deu",
+  "inu-vs-myongji",
+  "korea-sejong-vs-dankook-cheonan",
+  "hanbat-vs-kongju",
+  "anyang-u-vs-sungkyul",
+  "seoultech-vs-sejong",
+  "seoultech-vs-kookmin",
+  "baekseok-vs-hoseo",
+  "jnu-vs-cbnu",
+  "cbnu-vs-kangwon",
+  "cbnu-vs-jbnu",
+  "gachon-vs-sangmyung",
+  "suwon-u-vs-kangnam-u",
+  "donga-vs-changwon-u",
+  "handong-vs-soongsil",
+  "shinhan-u-vs-daejin",
+  "gnu-vs-kangwon",
+  "myongji-vs-kyonggi",
+  "ajou-vs-sejong",
+  "knu-vs-inha",
+  "inu-vs-cbnu",
+  "cau-vs-uos",
   "seoularts-vs-dima",
   "harvard-vs-stanford",
   "mit-vs-stanford",
@@ -162,13 +186,15 @@ export async function generateMetadata({
 
   if (bothKr) {
     title = hasRealData
-      ? `${leftShortKo} vs ${rightShortKo}: 크로스어드밋 스코어 ${winPct}% ${winNameKo} (n=${totalAdmitted})`
-      : `${leftShortKo} vs ${rightShortKo} 크로스어드밋 스코어 비교 (2026–2027)`;
+      ? `${leftShortKo} vs ${rightShortKo} 비교: 크로스어드밋 스코어 ${winPct}% ${winNameKo} (n=${totalAdmitted}) · 등록금·취업률`
+      : `${leftShortKo} vs ${rightShortKo} 비교 · 등록금·취업률·기숙사·크로스어드밋 스코어 (2026–2027)`;
+    const leftEmp = left.officialStats?.employmentRate ? ` 취업률 ${left.officialStats.employmentRate}%` : "";
+    const rightEmp = right.officialStats?.employmentRate ? ` 취업률 ${right.officialStats.employmentRate}%` : "";
     description = `${
       hasRealData
-        ? `[2026–2027 크로스어드밋 스코어 n=${totalAdmitted}] ${left.name.ko} ${leftPct}% vs ${right.name.ko} ${rightPct}%. `
+        ? `[2026–2027 실측 n=${totalAdmitted}] ${left.name.ko} ${leftPct}% vs ${right.name.ko} ${rightPct}%. `
         : `아직 실측 크로스어드밋 스코어 데이터가 없습니다. 첫 번째 실제 선택 기록을 남겨보세요. `
-    }${left.name.ko}와 ${right.name.ko} 크로스어드밋 스코어, 장학금·전공별 합격 스펙 및 솔직 후기를 비교하세요.`;
+    }${left.name.ko}(${left.officialStats?.tuitionAnnualKrw ? `연 ${left.officialStats.tuitionAnnualKrw}만` : ""}${leftEmp}) vs ${right.name.ko}(${right.officialStats?.tuitionAnnualKrw ? `연 ${right.officialStats.tuitionAnnualKrw}만` : ""}${rightEmp}) 등록금·장학금·기숙사·추합·복수합격 후기까지 한눈에 비교하세요.`;
   } else if (sameCountry === "BR") {
     title = hasRealData
       ? `${leftShortEn} vs ${rightShortEn}: CrossAdmit Score ${winPct}% ${winNameEn} (n=${totalAdmitted})`
@@ -422,6 +448,19 @@ export default async function VsPairPage({
                             : `현재 ${initialData.left.name.ko}와 ${initialData.right.name.ko} 간 실측 동시합격 데이터가 아직 없습니다. 두 대학에 동시 합격한 학생이 익명으로 기록을 남기면 실시간으로 통계가 공개됩니다.`,
                       },
                     },
+                    ...(initialData.left.officialStats?.tuitionAnnualKrw ||
+                    initialData.right.officialStats?.tuitionAnnualKrw
+                      ? [
+                          {
+                            "@type": "Question",
+                            name: `${initialData.left.name.ko}와 ${initialData.right.name.ko}의 등록금·장학금·기숙사·취업률은 어떻게 다른가요?`,
+                            acceptedAnswer: {
+                              "@type": "Answer",
+                              text: `대학알리미 공시 기준 ${initialData.left.name.ko}는 연간 등록금 ${initialData.left.officialStats?.tuitionAnnualKrw ?? "-"}만원·1인당 장학금 ${initialData.left.officialStats?.scholarshipPerStudentKrw ?? "-"}만원·취업률 ${initialData.left.officialStats?.employmentRate ?? "-"}%·기숙사 수용률 ${initialData.left.officialStats?.dormRate ?? "-"}%이며, ${initialData.right.name.ko}는 연간 등록금 ${initialData.right.officialStats?.tuitionAnnualKrw ?? "-"}만원·1인당 장학금 ${initialData.right.officialStats?.scholarshipPerStudentKrw ?? "-"}만원·취업률 ${initialData.right.officialStats?.employmentRate ?? "-"}%·기숙사 수용률 ${initialData.right.officialStats?.dormRate ?? "-"}%입니다.`,
+                            },
+                          },
+                        ]
+                      : []),
                   ]
                 : [
                     {
@@ -565,12 +604,13 @@ export default async function VsPairPage({
       }
     : null;
 
-  // Build SSR Related Matchups (8 high-sample rivals) & Parent Ranking Hubs for tight internal linking
+  // Build SSR Related Matchups (8 high-sample rivals; falls back to n>=2 so mid-tier regional schools link tightly!)
   const uniNameBySlug = new Map(getUniversitiesLite().map((u) => [u.slug, u.name]));
-  const relatedMatchups = initialData
-    ? buildAllComparisons(false)
+  const allComparisonsForRelated = initialData ? buildAllComparisons(false) : [];
+  const relatedPrimary = initialData
+    ? allComparisonsForRelated
         .filter((c) => {
-          if (!c.slug1 || !c.slug2 || c.totalAdmitted < 5) return false;
+          if (!c.slug1 || !c.slug2 || c.totalAdmitted < 2) return false;
           const isSamePair =
             (c.slug1 === initialData.left.slug && c.slug2 === initialData.right.slug) ||
             (c.slug1 === initialData.right.slug && c.slug2 === initialData.left.slug);
@@ -585,6 +625,7 @@ export default async function VsPairPage({
         .sort((a, b) => b.totalAdmitted - a.totalAdmitted)
         .slice(0, 8)
     : [];
+  const relatedMatchups = relatedPrimary;
 
   const relatedHubs = initialData
     ? Array.from(
@@ -628,6 +669,8 @@ export default async function VsPairPage({
           rightNameEn={initialData.right.name.en}
           rightNameJa={initialData.right.name.ja}
           rightShort={initialData.right.shortName}
+          leftStats={initialData.left.officialStats}
+          rightStats={initialData.right.officialStats}
           leftPct={initialData.stats.leftPct}
           rightPct={initialData.stats.rightPct}
           totalAdmitted={initialData.stats.totalAdmitted}

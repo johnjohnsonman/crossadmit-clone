@@ -434,6 +434,7 @@ function main() {
     ...(u.website ? { website: u.website } : {}),
     ...(u.description ? { description: u.description } : {}),
     ...(u.officialStats ? { officialStats: u.officialStats } : {}),
+    ...(u.highlights && u.highlights.length > 0 ? { highlights: u.highlights } : {}),
     ...(u.studyInKorea ? { studyInKorea: u.studyInKorea } : {}),
     gallery: (u.gallery || []).slice(0, 12),
     youtube: (u.youtube || []).slice(0, 10),

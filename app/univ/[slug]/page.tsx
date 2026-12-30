@@ -24,8 +24,14 @@ export const dynamicParams = true;
 const PREBUILT_TOP_UNIS = [
   "snu", "yonsei", "korea", "kaist", "postech", "skku", "sogang", "hanyang",
   "cau", "khu", "hufs", "uos", "ewha", "konkuk", "dongguk", "hongik",
-  "pnu", "knu", "karts", "seoularts", "ajou", "inha", "unist", "gist",
-  "kookmin", "soongsil", "sejong", "sookmyung", "cnu", "jnu",
+  "pnu", "knu", "karts", "seoularts", "ajou", "inha", "unist", "gist", "dgist",
+  "kookmin", "soongsil", "sejong", "sookmyung", "cnu-daejeon", "jnu",
+  "mjc", "inu", "myongji", "kyonggi", "gachon", "sangmyung", "seoultech",
+  "hanbat", "kongju", "baekseok", "hoseo", "ks-kr", "deu", "donga", "changwon-u",
+  "anyang-u", "sungkyul", "suwon-u", "kangnam-u", "shinhan-u", "daejin",
+  "korea-sejong", "dankook-cheonan", "cbnu", "jbnu", "kangwon", "gnu",
+  "inhatc", "dongyang", "hywoman", "baewha", "bscu", "dima", "handong",
+  "hanyang-erica", "yonsei-mirae", "konkuk-glocal", "dongguk-wise", "cau-davinci",
   "harvard", "stanford", "mit", "yale", "princeton", "columbia", "upenn",
   "cornell", "brown", "uchicago", "northwestern", "jhu", "uc-berkeley", "ucla",
   "usc", "nyu", "bu", "duke", "cmu", "umich", "ut-austin", "gatech", "uiuc",
@@ -70,16 +76,37 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   let extraKeywords: string[] = [];
 
   if (isKr) {
-    title = `${uni.name.ko} 크로스어드밋 스코어(${uni.yieldRate}%) · 2027 정시·수시 입결 · 합격 스펙 · 입학처`;
-    description = `[2026–2027 최신] ${uni.name.ko}(${uni.name.en}) 크로스어드밋 스코어(${uni.yieldRate}%) · 합격자 스펙 · 정시/수시 입결 · 입학처 합격자 발표 일정 및 라이벌 대학 크로스어드밋 스코어 비교를 한눈에 확인하세요.`;
+    const empPart =
+      uni.officialStats?.employmentRate != null ? ` · 취업률 ${uni.officialStats.employmentRate}%` : "";
+    const tuitionPart =
+      uni.officialStats?.tuitionAnnualKrw != null
+        ? `연 등록금 ${uni.officialStats.tuitionAnnualKrw}만원`
+        : "";
+    const scholPart =
+      uni.officialStats?.scholarshipPerStudentKrw != null
+        ? `1인당 장학금 ${uni.officialStats.scholarshipPerStudentKrw}만원`
+        : "";
+    const dormPart =
+      uni.officialStats?.dormRate != null && uni.officialStats.dormRate > 0
+        ? `기숙사 수용률 ${uni.officialStats.dormRate}%`
+        : "";
+    const statLine = [tuitionPart, scholPart, dormPart].filter(Boolean).join(" · ");
+    title = `${uni.name.ko} 2026~2027 수시·정시 입결${empPart} · 등록금 · 기숙사 · 복수합격 비교`;
+    description = `[2026–2027 최신 공시] ${uni.name.ko}(${uni.name.en}) 수시·정시 입결 및 실제 합격자 스펙${
+      statLine ? ` (${statLine})` : ""
+    } · 주요 라이벌 대학 복수합격 선택 비율(크로스어드밋 스코어 ${uni.yieldRate}%)과 학교 핵심 강점·재학생 익명 게시판을 한눈에 확인하세요.`;
     extraKeywords = [
-      `${uni.name.ko} 크로스어드밋 스코어`,
-      `${uni.name.ko} 크로스어드밋 스코어`,
-      `${uni.name.ko} 입학처`,
-      `${uni.name.ko} 합격자 발표`,
       `${uni.name.ko} 입결`,
-      `${uni.name.ko} 정시`,
+      `${uni.name.ko} 취업률`,
+      `${uni.name.ko} 등록금`,
+      `${uni.name.ko} 장학금`,
+      `${uni.name.ko} 기숙사`,
       `${uni.name.ko} 수시`,
+      `${uni.name.ko} 정시`,
+      `${uni.name.ko} 추합`,
+      `${uni.name.ko} 입학처`,
+      `${uni.name.ko} 복수합격`,
+      `${uni.name.ko} 크로스어드밋 스코어`,
       `${uni.name.ko} 경쟁률`,
     ];
   } else if (cc === "JP") {

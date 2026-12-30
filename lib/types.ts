@@ -161,9 +161,28 @@ export interface UniversityProfile {
     applied?: number;
     admitted?: number;
     enrolled?: number;
+    /** Annual average tuition in 10,000 KRW units (e.g. 418 = 연 418만원) */
+    tuitionAnnualKrw?: number;
+    /** Average annual scholarship per student in 10,000 KRW units (e.g. 365 = 연 365만원) */
+    scholarshipPerStudentKrw?: number;
+    /** Dormitory capacity / acceptance rate in % (e.g. 28.4 = 28.4%) */
+    dormRate?: number;
+    /** Graduate employment rate in % (e.g. 68.5 = 68.5%) */
+    employmentRate?: number;
+    /** Short campus transit & location highlight */
+    campusTransitKo?: string;
+    campusTransitEn?: string;
     year?: number;
     source?: string;
   };
+  /** 3–4 promotional strength highlights showcased on /univ and /vs */
+  highlights?: Array<{
+    icon: string;
+    labelKo: string;
+    labelEn: string;
+    detailKo: string;
+    detailEn: string;
+  }>;
   members: number;
   logoUrl?: string;
   coverPhotoUrl?: string;

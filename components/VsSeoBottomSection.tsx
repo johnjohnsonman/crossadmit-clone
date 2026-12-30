@@ -27,6 +27,15 @@ interface RelatedHubItem {
   titleJa?: string;
 }
 
+interface OfficialStatsSnippet {
+  tuitionAnnualKrw?: number;
+  scholarshipPerStudentKrw?: number;
+  dormRate?: number;
+  employmentRate?: number;
+  campusTransitKo?: string;
+  campusTransitEn?: string;
+}
+
 interface Props {
   leftNameKo: string;
   leftNameEn: string;
@@ -36,6 +45,8 @@ interface Props {
   rightNameEn: string;
   rightNameJa?: string;
   rightShort: string;
+  leftStats?: OfficialStatsSnippet;
+  rightStats?: OfficialStatsSnippet;
   leftPct: number;
   rightPct: number;
   totalAdmitted: number;
@@ -54,6 +65,8 @@ export default function VsSeoBottomSection({
   rightNameEn,
   rightNameJa,
   rightShort,
+  leftStats,
+  rightStats,
   leftPct,
   rightPct,
   totalAdmitted,
@@ -68,6 +81,13 @@ export default function VsSeoBottomSection({
   const vc = getVsCopy(lang);
   const leftLabel = isKo ? leftNameKo : isJa && leftNameJa ? leftNameJa : leftNameEn;
   const rightLabel = isKo ? rightNameKo : isJa && rightNameJa ? rightNameJa : rightNameEn;
+  const hasKrOfficialCompare = Boolean(
+    isKo &&
+      (leftStats?.tuitionAnnualKrw ||
+        rightStats?.tuitionAnnualKrw ||
+        leftStats?.employmentRate ||
+        rightStats?.employmentRate)
+  );
 
   return (
     <section className="max-w-6xl mx-auto px-4 pb-8 space-y-6">
@@ -98,7 +118,7 @@ export default function VsSeoBottomSection({
                 : tpl(vc.faqA1Empty, { left: leftLabel, right: rightLabel })}
             </p>
           </div>
-          <div className="py-2.5 last:pb-0 space-y-1">
+          <div className="py-2.5 space-y-1">
             <h3 className="text-sm font-black text-[#111111]">
               {tpl(vc.faqQ2, { left: isKo ? leftNameKo : leftShort, right: isKo ? rightNameKo : rightShort })}
             </h3>
@@ -106,6 +126,45 @@ export default function VsSeoBottomSection({
               {vc.faqA2}
             </p>
           </div>
+          {hasKrOfficialCompare && (
+            <>
+              <div className="py-2.5 space-y-1">
+                <h3 className="text-sm font-black text-[#111111]">
+                  {leftNameKo}와 {rightNameKo}의 등록금·장학금·기숙사·취업률은 어떻게 다른가요?
+                </h3>
+                <p className="text-sm font-medium text-stone-600 leading-relaxed">
+                  대학알리미 공식 공시 기준{" "}
+                  <strong>{leftNameKo}</strong>는{" "}
+                  {[
+                    leftStats?.tuitionAnnualKrw ? `연간 평균 등록금 ${leftStats.tuitionAnnualKrw}만원` : null,
+                    leftStats?.scholarshipPerStudentKrw ? `1인당 장학금 연 ${leftStats.scholarshipPerStudentKrw}만원` : null,
+                    leftStats?.employmentRate ? `졸업생 취업률 ${leftStats.employmentRate}%` : null,
+                    leftStats?.dormRate ? `기숙사 수용률 ${leftStats.dormRate}%` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                  이며, <strong>{rightNameKo}</strong>는{" "}
+                  {[
+                    rightStats?.tuitionAnnualKrw ? `연간 평균 등록금 ${rightStats.tuitionAnnualKrw}만원` : null,
+                    rightStats?.scholarshipPerStudentKrw ? `1인당 장학금 연 ${rightStats.scholarshipPerStudentKrw}만원` : null,
+                    rightStats?.employmentRate ? `졸업생 취업률 ${rightStats.employmentRate}%` : null,
+                    rightStats?.dormRate ? `기숙사 수용률 ${rightStats.dormRate}%` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                  입니다. 상단 비교표에서 교통·입지와 두 대학의 핵심 강점까지 한눈에 비교할 수 있습니다.
+                </p>
+              </div>
+              <div className="py-2.5 last:pb-0 space-y-1">
+                <h3 className="text-sm font-black text-[#111111]">
+                  {leftNameKo} · {rightNameKo} 수시·정시 추가합격(전화추합)과 실제 합격자 스펙은 어디서 확인하나요?
+                </h3>
+                <p className="text-sm font-medium text-stone-600 leading-relaxed">
+                  이 페이지 상단의 <strong>복수합격 원본 DB</strong>에서 수시(학종·교과·논술) 및 정시 전형별 실제 합격·등록·추합 사례와 내신·수능 백분위 스펙을 바로 필터링할 수 있습니다. 두 대학 간 복수합격 시 이탈 비율(크로스어드밋 스코어)이 높을수록 추가합격(추합·전화추합) 회전율 역시 활발한 경향을 보입니다.
+                </p>
+              </div>
+            </>
+          )}
         </div>
       </div>
 

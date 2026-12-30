@@ -324,6 +324,165 @@ export default function PartnersHubClient() {
         </div>
       </section>
 
+      {/* SECTION 0: KOREAN UNIVERSITY ADMISSIONS & STUDENT RECRUITMENT OFFICIAL PACKAGE */}
+      <section
+        id="university-promo"
+        className="nb-box bg-gradient-to-br from-[#FFFBEB] via-white to-[#F0FDF4] p-5 sm:p-7 space-y-5 scroll-mt-24"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-1.5 max-w-3xl">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#18181B] text-[#FDE047] px-3 py-1 text-[11px] font-black">
+              <Landmark className="w-3.5 h-3.5" />
+              <span>
+                {isEn
+                  ? "UNIVERSITY ADMISSIONS & RECRUITMENT SPONSORSHIP"
+                  : "대학 입학처 · 지역대학 · 전문대 신입생 유치 공식 패키지"}
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-[#111111] tracking-tight">
+              {isEn
+                ? "Reach High-Intent Applicants Directly on Head-to-Head VS Pages"
+                : "수험생이 경쟁 대학과 마지막으로 고민하는 바로 그 페이지에서 우리 대학의 강점을 알리세요"}
+            </h2>
+            <p className="text-xs sm:text-sm font-semibold text-stone-600 leading-relaxed">
+              {isEn
+                ? "CrossAdmit ranks on Page 1 of Google across 16,800+ Korean regional, mid-tier, branch-campus, and junior-college comparison queries (186K+ monthly impressions, 55–72% engagement rate)."
+                : "크로스어드밋은 구글 자연 검색 월 18.6만+ 노출, 16,800+개 대학 비교 페이지 1페이지 상위 점유(평균 참여율 55~72%)를 기록 중입니다. 원서 접수·등록 결정 직전의 진성 수험생과 학부모에게 장학금·취업률·신설학과·기숙사 혜택을 공식 카드로 직접 전달합니다."}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setInquiryType("대학 입학처 · 신입생 유치 홍보");
+              setCategory("대학 입학처 · 국제처 공식 홍보관");
+              setBudgetRange("연 350만원~ (대학 입학처 패키지)");
+              setTargetCountries(["🇰🇷 한국 (Korea)"]);
+              document.getElementById("partner-inquiry-form")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="nb-btn bg-[#18181B] text-[#FDE047] px-4 py-2.5 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+          >
+            <span>{isEn ? "Request University Media Kit" : "대학 입학처 맞춤 제안서 요청"}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            {
+              tag: isEn ? "HIGHEST INTENT" : "결정 직전 수험생 타겟",
+              title: isEn ? "VS Rivalry Official Card Pin" : "① VS 라이벌전 공식 강점 카드 고정",
+              price: isEn ? "$380 / mo (Season $900)" : "월 50만원 · 수시/정시 시즌 120만원",
+              points: isEn
+                ? [
+                    "Pinned official scholarship, employment & major card on top rival VS pages",
+                    "Direct CTA button to your Official Admissions Guide & Info Session",
+                    "Monthly click, impression & applicant interest report",
+                  ]
+                : [
+                    "우리 대학 vs 주요 경쟁 대학 비교 페이지 상단에 공식 장학·취업·학과 카드 고정",
+                    "입학처 모집요강 · 수시/정시 입학설명회 · 입시 상담 직통 버튼 연동",
+                    "월간 검색 노출 · 클릭 · 주요 비교 상대 리포트 제공",
+                  ],
+              highlight: true,
+            },
+            {
+              tag: isEn ? "REGIONAL & COLLEGE SPECIAL" : "지역대학 · 분교 · 전문대 특화",
+              title: isEn ? "Verified Campus Showcase Hub" : "② 대학 공식 홍보관 인증 + 리드 수집",
+              price: isEn ? "$2,600 / year" : "연 350만원 (얼리버드 특가)",
+              points: isEn
+                ? [
+                    "Official Verified University badge + custom high-res campus gallery",
+                    "Highlight new departments, dorm rates, scholarships & career outcomes",
+                    "Real-time admissions consultation / open-house lead form integration",
+                  ]
+                : [
+                    "/univ/[우리대학] 공식 인증 배지 + 고화질 캠퍼스 사진·홍보영상 큐레이션",
+                    "신설학과·장학금·취업률·기숙사 핵심 강점 4종 공식 검증 및 상단 노출",
+                    "수험생·외국인 유학생 입학상담/설명회 사전 신청 DB 실시간 전달",
+                  ],
+              highlight: false,
+            },
+            {
+              tag: isEn ? "FULL ADMISSIONS SEASON" : "수시·정시 올인원 부스트",
+              title: isEn ? "Season Full Pack + Short-Form" : "③ 수시·정시 집중 패키지 (웹 + 숏폼)",
+              price: isEn ? "$3,600 / season" : "시즌 490만원 (3개월 집중)",
+              points: isEn
+                ? [
+                    "Exclusive VS rivalry sponsorship + Verified Campus Hub included",
+                    "Branded YouTube Shorts & Instagram Reels spotlighting your strengths",
+                    "12-language international recruitment support for foreign applicants",
+                  ]
+                : [
+                    "핵심 라이벌전 독점 스폰서 + 대학 공식 홍보관 인증 전 항목 포함",
+                    "크로스어드밋 공식 유튜브 쇼츠·릴스 우리 대학 강점 브랜디드 영상 제작",
+                    "12개국어 자동 번역으로 외국인 유학생(D-2/어학당) 유치까지 동시 지원",
+                  ],
+              highlight: false,
+            },
+          ].map((pkg) => (
+            <article
+              key={pkg.title}
+              className={`rounded-2xl border-2 p-5 flex flex-col justify-between gap-4 transition ${
+                pkg.highlight
+                  ? "bg-[#18181B] text-white border-[#18181B] shadow-[5px_5px_0_#A3E635]"
+                  : "bg-white text-[#111111] border-[#18181B] shadow-[4px_4px_0_#18181B]"
+              }`}
+            >
+              <div className="space-y-2.5">
+                <span
+                  className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-black ${
+                    pkg.highlight
+                      ? "bg-[#A3E635] text-[#111111]"
+                      : "bg-[#FEF9C3] text-[#111111] border border-amber-300"
+                  }`}
+                >
+                  {pkg.tag}
+                </span>
+                <h3 className="text-base font-black leading-snug">{pkg.title}</h3>
+                <div
+                  className={`text-sm font-black tabular ${
+                    pkg.highlight ? "text-[#FDE047]" : "text-emerald-700"
+                  }`}
+                >
+                  {pkg.price}
+                </div>
+                <ul className="space-y-1.5 pt-1 text-xs font-medium leading-relaxed">
+                  {pkg.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-1.5">
+                      <CheckCircle2
+                        className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
+                          pkg.highlight ? "text-[#A3E635]" : "text-emerald-600"
+                        }`}
+                      />
+                      <span className={pkg.highlight ? "text-stone-200" : "text-stone-700"}>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setInquiryType("대학 입학처 · 신입생 유치 홍보");
+                  setCategory("대학 입학처 · 국제처 공식 홍보관");
+                  setMessage(`[${pkg.title}] 관련하여 우리 대학 맞춤 노출 지면 및 제안서를 요청합니다.`);
+                  setTargetCountries(["🇰🇷 한국 (Korea)"]);
+                  document.getElementById("partner-inquiry-form")?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className={`w-full rounded-xl py-2.5 text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                  pkg.highlight
+                    ? "bg-[#FDE047] hover:bg-[#FEF08A] text-[#111111]"
+                    : "border-2 border-[#18181B] bg-[#FAFAF9] hover:bg-[#FDE047] text-[#111111]"
+                }`}
+              >
+                <span>{isEn ? "Inquire for This Package" : "이 패키지 문의하기"}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* SECTION 1: STUDY IN KOREA PARTNERS DIRECTORY (7 CATEGORIES) */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -563,10 +722,10 @@ export default function PartnersHubClient() {
                     sub: isEn ? "Pay per qualified lead" : "실제 상담 신청 건당 정산",
                   },
                   {
-                    value: "숏폼 브랜디드 협업",
-                    emoji: "🎬",
-                    title: isEn ? "Shorts / Uni Promo" : "숏폼 · 대학 공식 제휴",
-                    sub: isEn ? "YT Shorts & IG Reels" : "다국어 영상·입학처 홍보",
+                    value: "대학 입학처 · 신입생 유치 홍보",
+                    emoji: "🏫",
+                    title: isEn ? "University Admissions" : "대학 입학처 · 신입생 홍보",
+                    sub: isEn ? "VS cards · Verified Hub · Shorts" : "VS 공식카드·홍보관·숏폼",
                   },
                 ].map((opt) => {
                   const active = inquiryType === opt.value;
