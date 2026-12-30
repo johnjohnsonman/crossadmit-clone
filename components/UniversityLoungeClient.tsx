@@ -1,8 +1,8 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ChevronLeft,
@@ -105,7 +105,6 @@ function UniversityLoungeDetailInner({
 }: UniversityLoungeClientProps) {
   const params = useParams();
   const router = useRouter();
-  const searchParams = useSearchParams();
   const slug = propSlug || String(params.slug || "snu");
   const lang = usePageEffectiveLang(ssrLang);
   const { refresh: refreshEntitlement } = usePassEntitlement();
@@ -113,18 +112,19 @@ function UniversityLoungeDetailInner({
   const isKo = lang === "ko";
   const isEnUI = lang !== "ko";
 
-  const initialTabParam = searchParams.get("tab");
-  const resolveInitialTab = (): TabKey => {
-    if (initialTabParam === "db") return "db";
-    if (initialTabParam === "media" || initialTabParam === "gallery" || initialTabParam === "youtube") {
-      return "media";
-    }
-    return "free";
-  };
-  const [activeTab, setActiveTab] = useState<TabKey>(resolveInitialTab);
+  const [activeTab, setActiveTab] = useState<TabKey>("free");
   const [tabHydrated, setTabHydrated] = useState(false);
 
   useEffect(() => {
+    try {
+      const tabParam = new URLSearchParams(window.location.search).get("tab");
+      if (tabParam === "db") setActiveTab("db");
+      else if (tabParam === "media" || tabParam === "gallery" || tabParam === "youtube") {
+        setActiveTab("media");
+      }
+    } catch {
+      // ignore
+    }
     setTabHydrated(true);
   }, []);
 
@@ -1608,17 +1608,5 @@ function UniversityLoungeDetailInner({
 }
 
 export default function UniversityLoungeClient(props: UniversityLoungeClientProps) {
-  return (
-    <Suspense
-      fallback={
-        <main className="max-w-6xl mx-auto px-4 py-12">
-          <div className="nb-box bg-white p-10 text-center text-sm font-black text-stone-600">
-            Loading...
-          </div>
-        </main>
-      }
-    >
-      <UniversityLoungeDetailInner {...props} />
-    </Suspense>
-  );
+  return <UniversityLoungeDetailInner {...props} />;
 }
