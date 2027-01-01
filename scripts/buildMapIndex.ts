@@ -2,6 +2,11 @@ import fs from "fs";
 import path from "path";
 import zlib from "zlib";
 import { getUniversities, getCrossAdmitSubmissions } from "../lib/dataStore";
+import {
+  recordEloMatch,
+  finalizeEloCrossAdmitScore,
+  type EloAccumulator,
+} from "../lib/crossAdmitScore";
 import type { PrebuiltLiveWireBundle } from "./buildLivewirePrebuilt";
 import type {
   LocalizedLabel4,
@@ -434,6 +439,7 @@ function main() {
   const subs = getCrossAdmitSubmissions();
   const winsByUni = new Map<string, number>();
   const lossesByUni = new Map<string, number>();
+  const eloMap = new Map<string, EloAccumulator>();
   // pairStats: slugA -> Map<slugB, { wins, losses }>
   const pairStats = new Map<string, Map<string, { wins: number; losses: number }>>();
 
@@ -468,9 +474,19 @@ function main() {
       if (sl) admittedSet.add(sl);
     }
     if (admittedSet.size < 2 || !admittedSet.has(regSlug)) continue;
+    const regUni = uniBySlug.get(regSlug.toLowerCase());
     for (const other of admittedSet) {
       if (other === regSlug) continue;
       recordOutcome(regSlug, other);
+      const otherUni = uniBySlug.get(other.toLowerCase());
+      recordEloMatch(
+        eloMap,
+        regSlug,
+        other,
+        regUni?.yieldRate ?? 50,
+        otherUni?.yieldRate ?? 50,
+        { winnerMajor: s.registeredMajor, winnerRegion: regUni?.region }
+      );
     }
   }
 
@@ -535,12 +551,8 @@ function main() {
       const totalH2H = wins + losses;
       const measured = totalH2H >= 5;
 
-      // Exact same Bayesian Revealed Preference Score formula as /api/rankings (prior = u.yieldRate, weight = 12)
-      const blendedPref =
-        totalH2H > 0
-          ? (u.yieldRate * 12 + (wins / totalH2H) * 100 * totalH2H) / (12 + totalH2H)
-          : u.yieldRate;
-      const crossAdmitRate = Math.round(blendedPref * 10) / 10;
+      // Exact same opponent-strength-adjusted CrossAdmit Score as /api/rankings (synced 1:1)
+      const crossAdmitRate = finalizeEloCrossAdmitScore(u.yieldRate, eloMap.get(slug));
 
       const { citySlug, cityBase } = getCitySlugForUni(u);
 

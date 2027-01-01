@@ -206,18 +206,11 @@ export default function QuickGoRegisterClient() {
   const [universities, setUniversities] = useState<QuickUni[]>([]);
   const [loadingList, setLoadingList] = useState(true);
 
-  // Repeatable admitted school + major rows (clean 10-second default!)
+  // Unified repeatable school + major + 5-state outcome rows (10-second speed + zero status confusion!)
   const [entries, setEntries] = useState<AdmitEntry[]>([makeEntry(), makeEntry()]);
   const [activeSearchRowId, setActiveSearchRowId] = useState<string | null>(null);
   const [rowSearchText, setRowSearchText] = useState<Record<string, string>>({});
   const [enrolledEntryId, setEnrolledEntryId] = useState<string>("");
-
-  // Optional collapsible Rejected / Waitlisted / Applied drawer (zero clutter unless expanded!)
-  const [showOtherOutcomes, setShowOtherOutcomes] = useState(false);
-  const [otherEntries, setOtherEntries] = useState<AdmitEntry[]>([]);
-  const [otherPickOutcome, setOtherPickOutcome] = useState<"rejected" | "waitlisted" | "applied">("rejected");
-  const [otherSearch, setOtherSearch] = useState("");
-  const [otherMajorDraft, setOtherMajorDraft] = useState("");
   const [savedFlair, setSavedFlair] = useState<StoredUserFlair | null>(null);
 
   // Required year + simple optional reason (10 clickable popular tags + optional direct text)
@@ -246,11 +239,15 @@ export default function QuickGoRegisterClient() {
   // Post-submit state
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [submittedSummary, setSubmittedSummary] = useState<{
+    primaryStatus: "등록" | "합격" | "대기" | "지원" | "불합격";
     enrolledSlug: string;
     enrolledName: string;
     enrolledNameEn: string;
     enrolledMajor: string;
     admittedLabels: string[];
+    waitlistedLabels: string[];
+    appliedLabels: string[];
+    rejectedLabels: string[];
     pairSlug: string | null;
   } | null>(null);
   const [liveSplit, setLiveSplit] = useState<LiveSplitPreview | null>(null);
@@ -292,28 +289,23 @@ export default function QuickGoRegisterClient() {
 
   const uniMap = useMemo(() => new Map(universities.map((u) => [u.slug, u])), [universities]);
 
-  const validAdmittedEntries = useMemo(
+  const validEntries = useMemo(
     () => entries.filter((e) => e.slug && uniMap.has(e.slug)),
     [entries, uniMap]
   );
 
-  const validOtherEntries = useMemo(
-    () => otherEntries.filter((e) => e.slug && uniMap.has(e.slug)),
-    [otherEntries, uniMap]
-  );
-
-  const validEntries = useMemo(
-    () => [...validAdmittedEntries, ...validOtherEntries],
-    [validAdmittedEntries, validOtherEntries]
+  const validAdmittedEntries = useMemo(
+    () => validEntries.filter((e) => e.outcome === "admitted"),
+    [validEntries]
   );
 
   const enrolledEntry = useMemo(
     () =>
       validAdmittedEntries.find((e) => e.id === enrolledEntryId) ||
       validAdmittedEntries[0] ||
-      validOtherEntries[0] ||
+      validEntries[0] ||
       null,
-    [validAdmittedEntries, validOtherEntries, enrolledEntryId]
+    [validAdmittedEntries, validEntries, enrolledEntryId]
   );
 
   useEffect(() => {
@@ -338,13 +330,39 @@ export default function QuickGoRegisterClient() {
   };
 
   const selectUniForRow = (rowId: string, u: QuickUni) => {
+    const targetRow = entries.find((e) => e.id === rowId);
     setEntries((prev) => prev.map((e) => (e.id === rowId ? { ...e, slug: u.slug } : e)));
     setRowSearchText((prev) => ({ ...prev, [rowId]: "" }));
     setActiveSearchRowId(null);
     setErrorMsg("");
-    if (!enrolledEntryId || !validEntries.some((e) => e.id === enrolledEntryId)) {
+    if (
+      targetRow?.outcome === "admitted" &&
+      (!enrolledEntryId || !validAdmittedEntries.some((e) => e.id === enrolledEntryId))
+    ) {
       setEnrolledEntryId(rowId);
     }
+  };
+
+  const setRowOutcome = (rowId: string, outcome: EntryOutcome | "enrolled") => {
+    if (outcome === "enrolled") {
+      setEntries((prev) => prev.map((e) => (e.id === rowId ? { ...e, outcome: "admitted" } : e)));
+      setEnrolledEntryId(rowId);
+      return;
+    }
+    setEntries((prev) => {
+      const next = prev.map((e) => (e.id === rowId ? { ...e, outcome } : e));
+      if (outcome !== "admitted" && enrolledEntryId === rowId) {
+        const fallback = next.find((e) => e.id !== rowId && e.slug && e.outcome === "admitted");
+        setEnrolledEntryId(fallback?.id || "");
+      } else if (outcome === "admitted" && !enrolledEntryId) {
+        const hasOtherEnrolled = next.some((e) => e.id === enrolledEntryId && e.outcome === "admitted");
+        if (!hasOtherEnrolled) {
+          const firstAdmitted = next.find((e) => e.slug && e.outcome === "admitted");
+          if (firstAdmitted) setEnrolledEntryId(firstAdmitted.id);
+        }
+      }
+      return next;
+    });
   };
 
   const addEntryRow = () => {
@@ -357,26 +375,11 @@ export default function QuickGoRegisterClient() {
       if (prev.length <= 1) return [makeEntry()];
       const next = prev.filter((e) => e.id !== rowId);
       if (enrolledEntryId === rowId) {
-        const nextValid = next.find((e) => e.slug);
+        const nextValid = next.find((e) => e.slug && e.outcome === "admitted") || next.find((e) => e.slug);
         setEnrolledEntryId(nextValid?.id || "");
       }
       return next;
     });
-  };
-
-  const addOtherOutcomeSchool = (u: QuickUni) => {
-    if (otherEntries.length >= 8) return;
-    setOtherEntries((prev) => [
-      ...prev,
-      makeEntry(u.slug, otherMajorDraft.trim(), otherPickOutcome),
-    ]);
-    setOtherSearch("");
-    setOtherMajorDraft("");
-    setErrorMsg("");
-  };
-
-  const removeOtherOutcomeRow = (rowId: string) => {
-    setOtherEntries((prev) => prev.filter((e) => e.id !== rowId));
   };
 
   const toggleRound = (round: string) => {
@@ -558,13 +561,13 @@ export default function QuickGoRegisterClient() {
         // ignore storage errors
       }
 
-      const otherEntry = validEntries.find((ev) => ev.slug !== enrolledUni.slug) || null;
+      const otherEntry = admittedEntries.find((ev) => ev.slug !== enrolledUni.slug) || null;
       const otherUni = otherEntry ? uniMap.get(otherEntry.slug) || null : null;
       const pairSlug = otherUni ? `${enrolledUni.slug}-vs-${otherUni.slug}` : null;
 
       trackGaEvent("admission_submit_complete", {
         pair: pairSlug || enrolledUni.slug,
-        admitted_count: validEntries.length,
+        admitted_count: admittedEntries.length,
         enrolled_slug: enrolledUni.slug,
       });
 
@@ -606,18 +609,26 @@ export default function QuickGoRegisterClient() {
       });
       setSavedFlair(createdFlair);
 
+      const fmtLabel = (ev: AdmitEntry) => {
+        const u = uniMap.get(ev.slug)!;
+        return ev.major.trim()
+          ? `${pickText(u.name, uiLang)} (${ev.major.trim()})`
+          : pickText(u.name, uiLang);
+      };
+
       setSubmittedId(json.id);
       setSubmittedSummary({
+        primaryStatus,
         enrolledSlug: enrolledUni.slug,
         enrolledName: pickText(enrolledUni.name, uiLang),
         enrolledNameEn: enrolledUni.name.en,
         enrolledMajor: cleanRegMajor,
-        admittedLabels: validEntries.map((ev) => {
-          const u = uniMap.get(ev.slug)!;
-          return ev.major.trim()
-            ? `${pickText(u.name, uiLang)} (${ev.major.trim()})`
-            : pickText(u.name, uiLang);
-        }),
+        admittedLabels: admittedEntries
+          .filter((ev) => ev.id !== primaryEntry.id)
+          .map(fmtLabel),
+        waitlistedLabels: waitlistedEntries.map(fmtLabel),
+        appliedLabels: appliedEntries.map(fmtLabel),
+        rejectedLabels: rejectedEntries.map(fmtLabel),
         pairSlug,
       });
 
@@ -675,10 +686,6 @@ export default function QuickGoRegisterClient() {
     setLiveSplit(null);
     setEntries([makeEntry(), makeEntry()]);
     setEnrolledEntryId("");
-    setOtherEntries([]);
-    setShowOtherOutcomes(false);
-    setOtherSearch("");
-    setOtherMajorDraft("");
     setSavedFlair(null);
     setRowSearchText({});
     setAdmissionYear(null);
@@ -748,17 +755,36 @@ export default function QuickGoRegisterClient() {
 
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-8 h-8 text-emerald-600 shrink-0 mt-0.5" />
-            <div>
+            <div className="space-y-1">
               <h2 className="text-2xl font-black text-[#111111]">
                 {isKo ? "등록 완료!" : "Recorded!"}
               </h2>
-              <p className="text-sm sm:text-base font-bold text-stone-700 mt-1">
-                {isKo ? "최종 등록:" : "Enrolled:"} {submittedSummary.enrolledName}
-                {submittedSummary.enrolledMajor ? ` (${submittedSummary.enrolledMajor})` : ""}
-              </p>
-              <p className="text-xs sm:text-sm font-semibold text-stone-500 mt-1">
-                {isKo ? "합격:" : "Admitted:"} {submittedSummary.admittedLabels.join(" · ")}
-              </p>
+              {submittedSummary.primaryStatus === "등록" && (
+                <p className="text-sm sm:text-base font-bold text-stone-800">
+                  {isKo ? "✓ 최종 등록:" : "✓ Enrolled:"} {submittedSummary.enrolledName}
+                  {submittedSummary.enrolledMajor ? ` (${submittedSummary.enrolledMajor})` : ""}
+                </p>
+              )}
+              {submittedSummary.admittedLabels.length > 0 && (
+                <p className="text-xs sm:text-sm font-bold text-emerald-700">
+                  {isKo ? "🟢 추가 합격:" : "🟢 Also Admitted:"} {submittedSummary.admittedLabels.join(" · ")}
+                </p>
+              )}
+              {submittedSummary.waitlistedLabels.length > 0 && (
+                <p className="text-xs sm:text-sm font-bold text-amber-700">
+                  {isKo ? "⏳ 대기(예비):" : "⏳ Waitlisted:"} {submittedSummary.waitlistedLabels.join(" · ")}
+                </p>
+              )}
+              {submittedSummary.appliedLabels.length > 0 && (
+                <p className="text-xs sm:text-sm font-bold text-sky-700">
+                  {isKo ? "📝 지원 중:" : "📝 Applied:"} {submittedSummary.appliedLabels.join(" · ")}
+                </p>
+              )}
+              {submittedSummary.rejectedLabels.length > 0 && (
+                <p className="text-xs sm:text-sm font-bold text-rose-700">
+                  {isKo ? "❌ 불합격:" : "❌ Rejected:"} {submittedSummary.rejectedLabels.join(" · ")}
+                </p>
+              )}
             </div>
           </div>
 
@@ -890,15 +916,22 @@ export default function QuickGoRegisterClient() {
             </div>
           )}
 
-          {/* 1. Clean Admitted & Enrolled Rows (10-second core path!) */}
+          {/* 1. Unified 5-State School Rows (clear per-row status pills so Applied / Rejected never leak into Admitted!) */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg sm:text-xl font-black text-[#111111]">
-                {isKo ? "1. 합격 · 최종 등록한 학교" : "1. Admitted & enrolled schools"}
-              </h2>
-              <span className="bg-[#A3E635] border-2 border-[#111111] px-2.5 py-0.5 text-xs font-black tabular shrink-0">
-                {validEntries.length} / 10
-              </span>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-lg sm:text-xl font-black text-[#111111]">
+                  {isKo ? "1. 지원 · 합격 · 최종 등록한 학교" : "1. Schools & exact admission status"}
+                </h2>
+                <span className="bg-[#A3E635] border-2 border-[#111111] px-2.5 py-0.5 text-xs font-black tabular shrink-0">
+                  {validEntries.length} / 10
+                </span>
+              </div>
+              <p className="text-xs font-bold text-stone-500 leading-relaxed">
+                {isKo
+                  ? "각 학교마다 [최종등록 · 합격 · 대기 · 지원 · 불합격] 상태를 정확히 눌러주세요. 지원·불합격 기록만 남겨도 전체 DB가 바로 무료 해제됩니다."
+                  : "Pick the exact status on each row (Enrolled / Admitted / Waitlisted / Applied / Rejected). Even Applied or Rejected records unlock the full DB for free."}
+              </p>
             </div>
 
             {loadingList ? (
@@ -910,51 +943,91 @@ export default function QuickGoRegisterClient() {
                 {entries.map((entry, idx) => {
                   const selectedUni = entry.slug ? uniMap.get(entry.slug) : null;
                   const isEnrolled =
+                    entry.outcome === "admitted" &&
                     validAdmittedEntries.length > 0 &&
                     enrolledEntry?.id === entry.id &&
                     Boolean(selectedUni);
                   const query = rowSearchText[entry.id] || "";
                   const matches = activeSearchRowId === entry.id ? getMatchesForQuery(query) : [];
 
+                  const cardBorderClass = isEnrolled
+                    ? "border-[#111111] bg-[#F7FEE7] shadow-[3px_3px_0px_#111111]"
+                    : entry.outcome === "rejected"
+                    ? "border-rose-300 bg-rose-50/40"
+                    : entry.outcome === "waitlisted"
+                    ? "border-amber-300 bg-amber-50/40"
+                    : entry.outcome === "applied"
+                    ? "border-sky-300 bg-sky-50/40"
+                    : "border-stone-300 bg-[#FAFAF9]";
+
                   return (
                     <div
                       key={entry.id}
-                      className={`rounded-xl border-2 p-3.5 sm:p-4 space-y-3 transition-colors ${
-                        isEnrolled
-                          ? "border-[#111111] bg-[#F7FEE7] shadow-[3px_3px_0px_#111111]"
-                          : "border-stone-300 bg-[#FAFAF9]"
-                      }`}
+                      className={`rounded-xl border-2 p-3.5 sm:p-4 space-y-3 transition-colors ${cardBorderClass}`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs font-black text-stone-500">
-                          {isKo ? `합격 학교 ${idx + 1}` : `Admitted School ${idx + 1}`}
+                          {isKo ? `학교 ${idx + 1}` : `School ${idx + 1}`}
                         </span>
-                        <div className="flex items-center gap-1.5">
-                          {selectedUni && (
+                        <div className="flex flex-wrap items-center gap-1">
+                          {(
+                            [
+                              {
+                                key: "enrolled" as const,
+                                ko: "✓ 최종등록",
+                                en: "✓ Enrolled",
+                                active: isEnrolled,
+                                activeCls: "bg-[#111111] text-[#A3E635] border-[#111111]",
+                              },
+                              {
+                                key: "admitted" as const,
+                                ko: "합격",
+                                en: "Admitted",
+                                active: !isEnrolled && entry.outcome === "admitted",
+                                activeCls: "bg-emerald-600 text-white border-emerald-700",
+                              },
+                              {
+                                key: "waitlisted" as const,
+                                ko: "⏳ 대기",
+                                en: "⏳ Waitlist",
+                                active: entry.outcome === "waitlisted",
+                                activeCls: "bg-amber-500 text-white border-amber-600",
+                              },
+                              {
+                                key: "applied" as const,
+                                ko: "📝 지원",
+                                en: "📝 Applied",
+                                active: entry.outcome === "applied",
+                                activeCls: "bg-sky-600 text-white border-sky-700",
+                              },
+                              {
+                                key: "rejected" as const,
+                                ko: "❌ 불합격",
+                                en: "❌ Rejected",
+                                active: entry.outcome === "rejected",
+                                activeCls: "bg-rose-600 text-white border-rose-700",
+                              },
+                            ] as const
+                          ).map((pill) => (
                             <button
+                              key={pill.key}
                               type="button"
-                              onClick={() => setEnrolledEntryId(entry.id)}
-                              className={`px-3 py-1 text-xs font-black border border-[#111111] rounded-md cursor-pointer transition ${
-                                isEnrolled
-                                  ? "bg-[#111111] text-[#A3E635]"
-                                  : "bg-white text-[#111111] hover:bg-[#FDE047]"
+                              onClick={() => setRowOutcome(entry.id, pill.key)}
+                              className={`px-2.5 py-1 text-[11px] sm:text-xs font-black border rounded-md cursor-pointer transition ${
+                                pill.active
+                                  ? pill.activeCls
+                                  : "bg-white text-stone-600 border-stone-300 hover:border-[#111111] hover:text-[#111111]"
                               }`}
                             >
-                              {isEnrolled
-                                ? isKo
-                                  ? "✓ 최종 등록"
-                                  : "✓ Enrolled"
-                                : isKo
-                                ? "최종 등록으로 선택"
-                                : "Set as Enrolled"}
+                              {isKo ? pill.ko : pill.en}
                             </button>
-                          )}
+                          ))}
                           {entries.length > 1 && (
                             <button
                               type="button"
                               onClick={() => removeEntryRow(entry.id)}
                               aria-label={isKo ? "삭제" : "Remove"}
-                              className="p-1 text-stone-400 hover:text-rose-600 cursor-pointer"
+                              className="p-1 ml-0.5 text-stone-400 hover:text-rose-600 cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -1052,6 +1125,14 @@ export default function QuickGoRegisterClient() {
                   );
                 })}
 
+                {validAdmittedEntries.length >= 4 && (
+                  <div className="rounded-xl border-2 border-amber-400 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-950">
+                    {isKo
+                      ? "💡 합격으로 선택된 학교가 4곳 이상입니다. 결과 발표 전이거나 불합격·대기인 학교는 각 칸 위에서 [📝 지원]·[⏳ 대기]·[❌ 불합격]으로 정확히 체크해 주세요!"
+                      : "💡 You marked 4+ schools as Admitted. If any are still pending, waitlisted, or rejected, please switch their status pill above so VS stats stay accurate."}
+                  </div>
+                )}
+
                 {entries.length < 10 && (
                   <button
                     type="button"
@@ -1059,152 +1140,13 @@ export default function QuickGoRegisterClient() {
                     className="w-full border-2 border-dashed border-stone-400 hover:border-[#111111] bg-white hover:bg-[#FEFCE8] py-3 px-4 text-sm font-black text-[#111111] inline-flex items-center justify-center gap-2 cursor-pointer transition rounded-xl"
                   >
                     <Plus className="w-4 h-4" />
-                    <span>{isKo ? "합격 학교 추가하기" : "Add another admitted school"}</span>
+                    <span>
+                      {isKo
+                        ? "학교 추가하기 (합격 · 대기 · 지원 · 불합격)"
+                        : "Add another school (Admitted / Waitlisted / Applied / Rejected)"}
+                    </span>
                   </button>
                 )}
-
-                {/* Collapsible Rejected / Waitlisted / Applied Drawer (keeps core 10-second flow ultra-clean!) */}
-                <div className="pt-1 space-y-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setShowOtherOutcomes((v) => !v)}
-                    className="w-full flex items-center justify-between gap-2 rounded-xl border-2 border-stone-300 hover:border-[#111111] bg-[#FAFAF9] hover:bg-[#FEFCE8] px-4 py-3 text-left cursor-pointer transition"
-                  >
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-black text-[#111111]">
-                        {isKo
-                          ? "+ 불합격 · 대기(예비) · 지원한 학교도 추가하기 (선택)"
-                          : "+ Add rejected / waitlisted / applied schools (optional)"}
-                      </span>
-                      {validOtherEntries.length > 0 && (
-                        <span className="rounded-md bg-[#FDE047] border border-[#111111] px-2 py-0.5 text-[11px] font-black text-[#111111] tabular">
-                          {validOtherEntries.length}
-                        </span>
-                      )}
-                    </div>
-                    {showOtherOutcomes ? (
-                      <ChevronUp className="w-4 h-4 text-[#111111] shrink-0" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-[#111111] shrink-0" />
-                    )}
-                  </button>
-
-                  {!showOtherOutcomes && (
-                    <p className="text-[11px] font-semibold text-stone-500 px-1">
-                      {isKo
-                        ? "💡 합격 발표 전(지원) · 대기 · 불합격 기록만 남겨도 전체 DB가 바로 무료 해제됩니다."
-                        : "💡 Even applied / waitlisted / rejected-only records unlock the full DB for free."}
-                    </p>
-                  )}
-
-                  {showOtherOutcomes && (
-                    <div className="rounded-xl border-2 border-[#111111] bg-[#FAFAF9] p-4 space-y-3">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {(
-                          [
-                            { k: "rejected" as const, ko: "❌ 불합격", en: "❌ Rejected", activeCls: "bg-rose-600 text-white border-rose-700" },
-                            { k: "waitlisted" as const, ko: "⏳ 대기(예비)", en: "⏳ Waitlisted", activeCls: "bg-amber-500 text-white border-amber-600" },
-                            { k: "applied" as const, ko: "📝 지원 중", en: "📝 Applied", activeCls: "bg-sky-600 text-white border-sky-700" },
-                          ] as const
-                        ).map((st) => (
-                          <button
-                            key={st.k}
-                            type="button"
-                            onClick={() => setOtherPickOutcome(st.k)}
-                            className={`rounded-lg border-2 px-3 py-1.5 text-xs font-black cursor-pointer transition ${
-                              otherPickOutcome === st.k
-                                ? st.activeCls
-                                : "bg-white text-stone-600 border-stone-300 hover:border-[#111111]"
-                            }`}
-                          >
-                            {isKo ? st.ko : st.en}
-                          </button>
-                        ))}
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <div className="relative">
-                          <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                          <input
-                            type="text"
-                            value={otherSearch}
-                            onChange={(e) => setOtherSearch(e.target.value)}
-                            placeholder={
-                              isKo ? "학교 검색 후 클릭해 추가..." : "Search school to add..."
-                            }
-                            className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] pl-9 pr-3 py-2.5 text-sm font-bold rounded-lg focus:outline-none"
-                          />
-                          {otherSearch.trim().length > 0 && (
-                            <div className="absolute left-0 right-0 top-full mt-1 z-30 border-2 border-[#111111] bg-white shadow-xl max-h-52 overflow-y-auto divide-y divide-stone-100 rounded-lg">
-                              {getMatchesForQuery(otherSearch).length === 0 ? (
-                                <div className="px-3 py-2.5 text-xs font-semibold text-stone-500">
-                                  {isKo ? "검색 결과 없음" : "No matches"}
-                                </div>
-                              ) : (
-                                getMatchesForQuery(otherSearch).map((u) => (
-                                  <button
-                                    key={u.slug}
-                                    type="button"
-                                    onClick={() => addOtherOutcomeSchool(u)}
-                                    className="w-full text-left px-3 py-2.5 text-xs font-black hover:bg-[#FEF9C3] flex items-center justify-between gap-2 cursor-pointer"
-                                  >
-                                    <span className="truncate">{pickText(u.name, uiLang)}</span>
-                                    <span className="text-[11px] font-semibold text-stone-400 shrink-0">
-                                      + {otherPickOutcome === "rejected" ? (isKo ? "불합격" : "Rej") : otherPickOutcome === "waitlisted" ? (isKo ? "대기" : "WL") : isKo ? "지원" : "App"}
-                                    </span>
-                                  </button>
-                                ))
-                              )}
-                            </div>
-                          )}
-                        </div>
-                        <input
-                          type="text"
-                          value={otherMajorDraft}
-                          onChange={(e) => setOtherMajorDraft(e.target.value.slice(0, 50))}
-                          placeholder={isKo ? "학과/전공 먼저 입력 (선택)" : "Major (optional)"}
-                          className="w-full bg-white border-2 border-stone-300 focus:border-[#111111] px-3 py-2.5 text-sm font-bold rounded-lg focus:outline-none"
-                        />
-                      </div>
-
-                      {validOtherEntries.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {validOtherEntries.map((ev) => {
-                            const u = uniMap.get(ev.slug)!;
-                            const badgeCls =
-                              ev.outcome === "rejected"
-                                ? "bg-rose-100 text-rose-900 border-rose-300"
-                                : ev.outcome === "waitlisted"
-                                ? "bg-amber-100 text-amber-900 border-amber-300"
-                                : "bg-sky-100 text-sky-900 border-sky-300";
-                            const icon =
-                              ev.outcome === "rejected" ? "❌" : ev.outcome === "waitlisted" ? "⏳" : "📝";
-                            return (
-                              <span
-                                key={ev.id}
-                                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-black ${badgeCls}`}
-                              >
-                                <span>{icon}</span>
-                                <span>
-                                  {pickText(u.name, uiLang)}
-                                  {ev.major ? ` (${ev.major})` : ""}
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() => removeOtherOutcomeRow(ev.id)}
-                                  className="hover:opacity-70 cursor-pointer"
-                                  aria-label="Remove"
-                                >
-                                  <X className="w-3.5 h-3.5" />
-                                </button>
-                              </span>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
               </div>
             )}
           </div>

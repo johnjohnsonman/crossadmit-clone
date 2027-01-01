@@ -6,6 +6,11 @@ import {
   getAdmissionRecords,
 } from "@/lib/dataStore";
 import { US_NEWS_RANKINGS } from "@/lib/usNewsRankings";
+import {
+  recordEloMatch,
+  finalizeEloCrossAdmitScore,
+  type EloAccumulator,
+} from "@/lib/crossAdmitScore";
 import type { WorldRegion } from "@/lib/types";
 
 export interface RankedUniversityRow {
@@ -124,11 +129,13 @@ export async function GET(request: Request) {
 
     const winsMap = new Map<string, number>();
     const lossesMap = new Map<string, number>();
+    const eloMap = new Map<string, EloAccumulator>();
     const rivalMap = new Map<string, Map<string, { wins: number; total: number }>>();
 
     for (const s of subs) {
       const regSlug = resolveSlug(s.registeredSlug, s.registeredUniversity);
       if (!regSlug) continue;
+      const regUni = uniBySlug.get(regSlug);
       const admittedSet = new Set<string>();
       const rawSlugs = s.admittedSlugs || [];
       const rawNames = s.admittedUniversities || [];
@@ -143,6 +150,15 @@ export async function GET(request: Request) {
         if (other === regSlug) continue;
         winsMap.set(regSlug, (winsMap.get(regSlug) || 0) + 1);
         lossesMap.set(other, (lossesMap.get(other) || 0) + 1);
+        const otherUni = uniBySlug.get(other);
+        recordEloMatch(
+          eloMap,
+          regSlug,
+          other,
+          regUni?.yieldRate ?? 50,
+          otherUni?.yieldRate ?? 50,
+          { winnerMajor: s.registeredMajor, winnerRegion: regUni?.region }
+        );
 
         if (!rivalMap.has(regSlug)) rivalMap.set(regSlug, new Map());
         const r1 = rivalMap.get(regSlug)!.get(other) || { wins: 0, total: 0 };
@@ -179,16 +195,12 @@ export async function GET(request: Request) {
       const caWinRate = caTotal > 0 ? Math.round((caWins / caTotal) * 100) : null;
       const admissionsCount = admCountMap.get(u.slug) || 0;
 
-      // Bayesian-blended Revealed Preference Score (prior = university.yieldRate, weight = 12)
-      const blended =
-        caTotal > 0
-          ? (u.yieldRate * 12 + (caWins / caTotal) * 100 * caTotal) / (12 + caTotal)
-          : u.yieldRate;
-      const preferenceScore = Math.round(blended * 10) / 10;
+      // Opponent-strength-adjusted CrossAdmit Score (Elo performance model, synced 1:1 with /map)
+      const rMap = rivalMap.get(u.slug);
+      const preferenceScore = finalizeEloCrossAdmitScore(u.yieldRate, eloMap.get(u.slug));
 
       // Top rival with most H2H comparisons
       let topRival: RankedUniversityRow["topRival"];
-      const rMap = rivalMap.get(u.slug);
       if (rMap && rMap.size > 0) {
         let bestSlug = "";
         let bestTotal = 0;

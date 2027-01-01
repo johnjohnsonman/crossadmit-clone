@@ -822,8 +822,8 @@ export async function GET(request: Request) {
               if (a.id === submittedId) return -1;
               if (b.id === submittedId) return 1;
             }
-            const uA = a.us === 1 || a.id.startsWith("user-ca-") ? 1 : 0;
-            const uB = b.us === 1 || b.id.startsWith("user-ca-") ? 1 : 0;
+            const uA = a.us === 1 || a.id.startsWith("user-") ? 1 : 0;
+            const uB = b.us === 1 || b.id.startsWith("user-") ? 1 : 0;
             if (uB !== uA) return uB - uA;
             if (b.ca !== a.ca) return b.ca > a.ca ? 1 : -1;
             return b.yr - a.yr;
