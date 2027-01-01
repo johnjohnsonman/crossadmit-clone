@@ -83,12 +83,12 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   }
 
   const tracks = getTrackGroupConfigs().map((t) => t.profile);
-  // Keep SSR picker lean (~185 top regional & flagship schools); client lazily hydrates full 5,353 picker list!
+  // Keep SSR picker ultra-lean (~145 preset & comparison schools); client lazily hydrates full 7,054 picker list!
   const sortedByYield = [...allUnis].sort((a, b) => (b.yieldRate || 0) - (a.yieldRate || 0));
   const perRegUniCount = new Map<string, number>();
   const ssrUnis: UniversityProfile[] = [];
   for (const u of sortedByYield) {
-    const cap = u.region === "KR" ? 36 : u.region === "US" ? 26 : 16;
+    const cap = u.region === "KR" ? 6 : u.region === "US" ? 4 : 2;
     const cnt = perRegUniCount.get(u.region) || 0;
     if (cnt >= cap) continue;
     perRegUniCount.set(u.region, cnt + 1);
@@ -125,19 +125,19 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     topComp.push(c);
   };
 
-  // 1. Seed diverse solid-sample non-elite matchups per region (KR: 36, US: 22, JP: 16, EU/UK: 16, others: 8)
+  // 1. Seed diverse solid-sample non-elite matchups per region (lean caps for <280KB SSR HTML budget)
   const midRegionCaps: Array<[WorldRegion, number, number]> = [
-    ["KR", 36, 10],
-    ["US", 22, 8],
-    ["JP", 16, 6],
-    ["EU", 14, 8],
-    ["UK", 10, 8],
-    ["CA", 8, 4],
-    ["CN", 8, 6],
-    ["IN", 8, 4],
-    ["LATAM", 10, 6],
-    ["ASIA", 10, 6],
-    ["MEA", 8, 4],
+    ["KR", 12, 10],
+    ["US", 10, 8],
+    ["JP", 6, 6],
+    ["EU", 5, 8],
+    ["UK", 4, 8],
+    ["CA", 3, 4],
+    ["CN", 3, 6],
+    ["IN", 3, 4],
+    ["LATAM", 4, 6],
+    ["ASIA", 4, 6],
+    ["MEA", 3, 4],
   ];
   for (const [targetReg, cap, minN] of midRegionCaps) {
     let added = 0;
@@ -154,7 +154,7 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     }
   }
 
-  // 2. Also guarantee every region has at least 6 displayable pairs + top 12 overall flagships for search/fallback
+  // 2. Guarantee every region has at least 3 displayable pairs + top 4 overall flagships
   const perRegionCompCount = new Map<string, number>();
   for (const c of topComp) {
     const r1 = c.slug1 ? uniRegionBySlug.get(c.slug1) : undefined;
@@ -165,7 +165,7 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   const requiredRegions: WorldRegion[] = ["JP", "CN", "UK", "EU", "IN", "LATAM", "MEA", "ASIA", "US", "KR"];
   for (const targetReg of requiredRegions) {
     for (const c of allComparisons) {
-      if ((perRegionCompCount.get(targetReg) || 0) >= 6) break;
+      if ((perRegionCompCount.get(targetReg) || 0) >= 3) break;
       if (seenCompId.has(c.id) || !isDisplayableComp(c)) continue;
       const r1 = c.slug1 ? uniRegionBySlug.get(c.slug1) : undefined;
       const r2 = c.slug2 ? uniRegionBySlug.get(c.slug2) : undefined;
@@ -174,47 +174,31 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
       perRegionCompCount.set(targetReg, (perRegionCompCount.get(targetReg) || 0) + 1);
     }
   }
-  for (const c of allComparisons.slice(0, 12)) {
+  for (const c of allComparisons.slice(0, 4)) {
     if (isDisplayableComp(c)) addComp(c);
   }
+  const emptyLoc = { ko: "", en: "", zh: "", ja: "" };
   const comparisons: ComputedComparison[] = topComp.map((c) => ({
     ...c,
-    reasonsLeft: [],
-    reasonsRight: [],
-    subBreakdown: [],
+    subtitle: emptyLoc,
+    insight: emptyLoc,
+    reasonsLeft: undefined,
+    reasonsRight: undefined,
+    subBreakdown: undefined,
+    majorStats: undefined,
   }));
 
-  // Ensure every university referenced by SSR comparisons or Hero default presets is included in `universities` immediately (no undefined region before lazy picker load!)
+  // Ensure every university referenced by SSR comparisons or core Hero defaults is included at 0ms
   const ssrUniSlugs = new Set(universities.map((u) => u.slug));
   const mustIncludeSlugs = new Set<string>([
-    // Major Korean 4-year flagships, ISTs, regional nationals & popular branches (0ms instant VS picker!)
-    "snu", "yonsei", "korea", "kaist", "postech", "skku", "sogang", "hanyang",
-    "cau", "khu", "khu-global-campus", "hufs", "khu-global", "uos",
-    "konkuk", "dongguk", "hongik", "ewha", "sookmyung",
-    "gist", "dgist", "unist", "kentech",
-    "ajou", "inha", "kookmin", "soongsil", "sejong", "dankook", "kwangwoon", "myongji", "sangmyung",
-    "catholic-med", "ulsan-med", "gachon", "seoultech", "hanyang-erica", "korea-sejong", "yonsei-mirae",
-    "pnu", "knu", "jnu", "cnu-daejeon", "jbnu", "cbnu", "gnu", "kangwon", "jejunu",
-    "pknu", "donga", "deu", "ks-kr", "baekseok", "hoseo", "hannam", "sunmoon", "sch",
-    "inu", "kyonggi", "suwon-u", "kangnam-u", "yongin-u", "anyang-u", "sungkyul", "hanbat", "kongju",
-    "inhatc", "dongyang", "mjc", "chungkang", "kaywon", "chosun", "wku", "daegu-u", "kmu",
-    "snue", "karts", "knpu", "seoularts", "dima", "handong", "koreatech",
-    // Japan & Greater China
-    "utokyo", "kyoto", "waseda", "keio", "osaka", "tohoku", "hitotsubashi", "nagoya", "kyushu", "science-tokyo",
-    "meiji", "aoyama", "rikkyo", "chuo", "hosei", "doshisha", "ritsumeikan", "kansai", "kwansei",
-    "nihon-u", "toyo-jp", "kindai", "ryukoku-u", "komazawa-u", "senshu-u", "chiba", "tsukuba", "ynu", "musabi", "tamabi", "kobe", "hokkaido",
-    "tsinghua", "peking", "fudan", "sjtu", "zju", "ustc", "hku", "hkust", "cuhk",
-    // India, LatAm, MEA, Asia-Pacific
-    "iit-bombay", "iit-delhi", "iit-madras", "iit-kanpur", "iisc", "bits-pilani", "iiit-hyderabad", "nit-trichy",
-    "usp", "unicamp", "fgv", "unam", "tec-monterrey", "itam", "uc-chile", "uchile", "uniandes", "unal", "uba",
-    "nus", "ntu-sg", "kaust", "kfupm", "koc", "metu", "unimelb", "usyd",
-    // US, UK, Canada & Europe
-    "harvard", "stanford", "mit", "yale", "princeton", "columbia", "upenn", "cornell", "brown", "dartmouth",
-    "uchicago", "duke", "northwestern", "jhu", "caltech", "uc-berkeley", "ucla", "ucsd", "uci", "ucsb",
-    "usc", "nyu", "cmu", "umich", "ut-austin", "gatech", "bu",
-    "oxford", "cambridge", "imperial", "ucl", "lse", "edinburgh", "kcl",
-    "eth-zurich", "epfl", "tum", "lmu-munich", "sorbonne", "polytechnique", "hec-paris", "sciences-po",
-    "utoronto", "waterloo", "ubc", "mcgill",
+    // Core KR rotating & default presets
+    "snu", "yonsei", "korea", "kaist", "ajou", "inha", "donga", "pknu",
+    "myongji", "sangmyung", "inu", "kyonggi", "dongyang", "inhatc",
+    "kookmin", "soongsil", "gachon", "sejong", "pnu", "knu", "seoultech", "dankook",
+    // Core US / JP / EU / UK defaults
+    "ucsb", "ucsd", "purdue", "uiuc", "bu", "northeastern", "uci", "umich", "ut-austin", "nyu", "usc",
+    "doshisha", "ritsumeikan", "aoyama", "meiji", "kansai", "kwansei", "nihon-u", "toyo-jp",
+    "edinburgh", "manchester", "warwick", "bristol", "durham", "rwth-aachen", "tu-delft",
   ]);
   for (const c of comparisons) {
     if (c.slug1) mustIncludeSlugs.add(c.slug1);
@@ -263,7 +247,7 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     const nArr = names || [];
     const sArr = slugs || [];
     const len = Math.max(nArr.length, sArr.length);
-    for (let i = 0; i < len; i++) {
+    for (let i = 0; i < len && out.length < 5; i++) {
       const u = findU(sArr[i]) || findU(nArr[i]);
       const nm = nArr[i] || u?.name.en || sArr[i];
       if (!nm) continue;
@@ -272,14 +256,10 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
       seen.add(k);
       out.push({
         name: u ? (u.region === "KR" ? u.name.ko : u.name.en) : nm,
-        nameLocalized: u?.name,
         slug: u?.slug,
         shortName: u?.shortName || nm.slice(0, 8),
         color: u?.color || "#334155",
-        logoUrl: u?.logoUrl,
         region: u?.region,
-        country: u?.country,
-        countryCode: u?.countryCode,
       });
     }
     return out;
@@ -347,14 +327,14 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
       gpa: s.specs?.gpa,
       testScore: s.specs?.testScore,
       scholarship: s.specs?.scholarship,
-      review: rev.length > 200 ? `${rev.slice(0, 197)}...` : rev,
+      review: rev.length > 155 ? `${rev.slice(0, 152)}...` : rev,
       verified: Boolean(s.verified),
       sourceLabel: s.subreddit || "archive",
       createdAt: s.createdAt,
     });
   };
 
-  // Pick rich, flagship-prioritized & school-diverse featured records per region (6 per region so EVERY language/country sees its top 6 flagship schools!)
+  // Pick lean, school-diverse featured records per region (keeps Home SSR HTML < 260KB)
   const richSubs = subs.filter((s) => (s.review?.length || 0) >= 60);
   const pickFlagshipSubs = (
     predicate: (s: (typeof subs)[number], u?: UniversityProfile) => boolean,
@@ -386,30 +366,30 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
 
   const krMulti = pickFlagshipSubs(
     (s, u) => (s.admittedUniversities?.length || 0) >= 2 && (u?.region === "KR" || /[가-힣]/.test(s.registeredUniversity)),
-    6,
+    3,
     1
   );
   const glMulti = pickFlagshipSubs(
     (s, u) => (s.admittedUniversities?.length || 0) >= 2 && u?.region === "US" && Boolean(s.specs?.gpa || s.specs?.testScore || s.specs?.scholarship),
-    6,
+    3,
     1
   );
-  const snuMed = richSubs.filter((s) => s.id.startsWith("kr-snumed-")).slice(0, 3);
-  const regional = richSubs.filter((s) => Boolean(s.registeredSlug && REGIONAL_KR_SLUGS.has(s.registeredSlug))).slice(0, 3);
-  const multi4 = pickFlagshipSubs((s) => (s.admittedUniversities?.length || 0) >= 4, 4, 1);
-  const scholar = pickFlagshipSubs((s) => Boolean(s.specs?.scholarship), 4, 1);
-  const withRej = pickFlagshipSubs((s) => (s.rejectedUniversities?.length || 0) >= 1, 4, 1);
-  const jpSubs = pickFlagshipSubs((_, u) => u?.region === "JP", 6, 1);
-  const cnSubs = pickFlagshipSubs((_, u) => u?.region === "CN", 6, 1);
-  const ukSubs = pickFlagshipSubs((_, u) => u?.region === "UK", 6, 1);
-  const euSubs = pickFlagshipSubs((_, u) => u?.region === "EU", 6, 1);
-  const inSubs = pickFlagshipSubs((_, u) => u?.region === "IN", 6, 1);
-  const latamSubs = pickFlagshipSubs((_, u) => u?.region === "LATAM", 6, 1);
-  const asiaSubs = pickFlagshipSubs((_, u) => u?.region === "ASIA", 6, 1);
-  const meaSubs = pickFlagshipSubs((_, u) => u?.region === "MEA", 6, 1);
+  const snuMed = richSubs.filter((s) => s.id.startsWith("kr-snumed-")).slice(0, 1);
+  const regional = richSubs.filter((s) => Boolean(s.registeredSlug && REGIONAL_KR_SLUGS.has(s.registeredSlug))).slice(0, 2);
+  const multi4 = pickFlagshipSubs((s) => (s.admittedUniversities?.length || 0) >= 4, 1, 1);
+  const scholar = pickFlagshipSubs((s) => Boolean(s.specs?.scholarship), 1, 1);
+  const withRej = pickFlagshipSubs((s) => (s.rejectedUniversities?.length || 0) >= 1, 1, 1);
+  const jpSubs = pickFlagshipSubs((_, u) => u?.region === "JP", 2, 1);
+  const cnSubs = pickFlagshipSubs((_, u) => u?.region === "CN", 2, 1);
+  const ukSubs = pickFlagshipSubs((_, u) => u?.region === "UK", 2, 1);
+  const euSubs = pickFlagshipSubs((_, u) => u?.region === "EU", 2, 1);
+  const inSubs = pickFlagshipSubs((_, u) => u?.region === "IN", 2, 1);
+  const latamSubs = pickFlagshipSubs((_, u) => u?.region === "LATAM", 2, 1);
+  const asiaSubs = pickFlagshipSubs((_, u) => u?.region === "ASIA", 2, 1);
+  const meaSubs = pickFlagshipSubs((_, u) => u?.region === "MEA", 2, 1);
 
   const buckets = [krMulti, glMulti, snuMed, regional, multi4, scholar, withRej];
-  for (let round = 0; round < 6; round++) {
+  for (let round = 0; round < 3; round++) {
     for (const b of buckets) {
       if (b[round]) pushSub(b[round]);
     }
@@ -418,13 +398,13 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     for (const s of regBucket) pushSub(s);
   }
 
-  // Guarantee every region has at least 6 featured cards (supplementing from rich admissions if a region had < 6 cross-admits)
+  // Guarantee every region has at least 2 featured cards
   const regTargets: WorldRegion[] = ["JP", "CN", "UK", "EU", "IN", "LATAM", "ASIA", "MEA", "US", "KR"];
   for (const targetReg of regTargets) {
     let have = featured.filter((f) => f.registeredRegion === targetReg).length;
-    if (have >= 6) continue;
+    if (have >= 2) continue;
     for (const a of adms) {
-      if (have >= 6) break;
+      if (have >= 2) break;
       if (seenIds.has(a.id)) continue;
       if ((a.review?.length || 0) < 60) continue;
       const u = findU(a.universitySlug) || findU(a.university) || findU(a.universityEn);
@@ -457,7 +437,7 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
         gpa: a.gpa?.unweighted || a.gpa?.weighted,
         testScore: [a.testScores?.type, a.testScores?.score].filter(Boolean).join(" ") || undefined,
         scholarship: a.scholarships?.[0],
-        review: a.review && a.review.length > 220 ? `${a.review.slice(0, 217)}...` : a.review,
+        review: a.review && a.review.length > 155 ? `${a.review.slice(0, 152)}...` : a.review,
         verified: a.source === "verified",
         sourceLabel: a.source,
         createdAt: String(a.createdAt || ""),
@@ -468,7 +448,7 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
   // Also add high-spec rejection twists from all-admissions.json
   let twistAdded = 0;
   for (const a of adms) {
-    if (twistAdded >= 4) break;
+    if (twistAdded >= 1) break;
     if (seenIds.has(a.id)) continue;
     const hasRej = (a.rejectedSchools?.length || 0) >= 2 || a.status === "불합격";
     if (!hasRej || (a.review?.length || 0) < 95) continue;
@@ -506,7 +486,7 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
       status: a.status,
       gpa: gpaStr || undefined,
       testScore: testStr || undefined,
-      review: a.review && a.review.length > 420 ? `${a.review.slice(0, 417)}...` : a.review,
+      review: a.review && a.review.length > 165 ? `${a.review.slice(0, 162)}...` : a.review,
       verified: a.source === "verified",
       sourceLabel: a.source,
       createdAt: String(a.createdAt || ""),
@@ -518,7 +498,7 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     if ((a.alsoAdmitted?.length || 0) >= 1) multiOfferCount++;
   }
 
-  // Pick a compact regional set of top YouTube campus/admissions videos (~24 items, < 3 KB)
+  // Pick a compact regional set of top YouTube campus/admissions videos (~22 items)
   const featuredVideos: HomeFeaturedVideo[] = [];
   let totalVideoCount = 0;
   let videoSchoolCount = 0;
@@ -531,7 +511,8 @@ export function buildHomeSsrSnapshot(): HomeSsrSnapshot {
     totalVideoCount += vids.length;
     const regKey = u.region === "CA" ? "US" : u.region === "AU" ? "ASIA" : u.region;
     const currentRegCount = perRegVidCount.get(regKey) || 0;
-    if (currentRegCount >= 4) continue;
+    const maxVids = regKey === "KR" || regKey === "US" ? 3 : 2;
+    if (currentRegCount >= maxVids) continue;
     const v = vids[0];
     featuredVideos.push({
       id: v.id,
@@ -581,14 +562,18 @@ export function buildVsHubSnapshot(): VsHubSsrSnapshot {
   // Combine diverse non-elite mid-tier/regional matchups (n >= 8) with top overall comparisons for rich /vs variety
   const picked: ComputedComparison[] = [];
   const seen = new Set<string>();
+  const emptyLoc = { ko: "", en: "", zh: "", ja: "" };
   const add = (c: ComputedComparison) => {
     if (seen.has(c.id)) return;
     seen.add(c.id);
     picked.push({
       ...c,
-      reasonsLeft: [],
-      reasonsRight: [],
-      subBreakdown: [],
+      subtitle: emptyLoc,
+      insight: emptyLoc,
+      reasonsLeft: undefined,
+      reasonsRight: undefined,
+      subBreakdown: undefined,
+      majorStats: undefined,
     });
   };
   for (const c of base.comparisons) add(c);

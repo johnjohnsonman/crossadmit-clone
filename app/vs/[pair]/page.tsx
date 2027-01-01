@@ -158,8 +158,19 @@ export async function generateMetadata({
   const { left, right, stats } = payload;
   const { leftPct, rightPct, totalAdmitted, dataSource } = stats;
   const hasRealData = totalAdmitted > 0 && dataSource !== "none" && dataSource !== "estimated";
-  const isIndexable = hasRealData && totalAdmitted >= 3;
   const bothKr = left.region === "KR" && right.region === "KR";
+  const bothHaveOfficialStats = Boolean(
+    left.officialStats?.tuitionAnnualKrw &&
+      right.officialStats?.tuitionAnnualKrw &&
+      left.countryCode &&
+      left.countryCode === right.countryCode
+  );
+  const canonicalPairKey = `${left.slug}-vs-${right.slug}`;
+  const isPrebuiltPair =
+    PREBUILT_TOP_PAIRS.includes(canonicalPairKey) ||
+    PREBUILT_TOP_PAIRS.includes(`${right.slug}-vs-${left.slug}`);
+  // Index ANY pair with n >= 1 real cross-admit record OR rich same-country official disclosure comparison (e.g. all KR pairs) OR prebuilt pairs!
+  const isIndexable = (hasRealData && totalAdmitted >= 1) || bothHaveOfficialStats || isPrebuiltPair;
   const canonicalUrl = `${BASE_URL}/vs/${encodeURIComponent(left.slug)}-vs-${encodeURIComponent(right.slug)}`;
   const ogUrl = `${BASE_URL}/api/og/vs?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(right.slug)}`;
 

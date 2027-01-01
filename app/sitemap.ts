@@ -85,12 +85,56 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       };
     });
 
-  // ONLY real data-backed /vs/[pair] pages with n >= 15 (strictly capped at 1,000 highest-signal pairs)
+  // High-value /vs/[pair] pages:
+  // 1. Always include proven high-demand GA4 Korean mid-tier/regional/branch pairs (backed by full official tuition/employment/dorm comparison tables)
+  // 2. Include ALL real data-backed /vs/[pair] pages with n >= 1 (prioritizing higher sample counts & KR/global diversity, up to 6,000)
   const seenPairs = new Set<string>();
   const vsRoutes: MetadataRoute.Sitemap = [];
 
+  const PRIORITY_GA4_VS_PAIRS: Array<[string, string]> = [
+    ["dgist", "unist"],
+    ["hanyang", "unist"],
+    ["ks-kr", "deu"],
+    ["inu", "myongji"],
+    ["korea-sejong", "dankook-cheonan"],
+    ["hanbat", "kongju"],
+    ["anyang-u", "sungkyul"],
+    ["seoultech", "sejong"],
+    ["seoultech", "kookmin"],
+    ["seoultech", "soongsil"],
+    ["baekseok", "hoseo"],
+    ["jnu", "cbnu"],
+    ["cbnu", "kangwon"],
+    ["cbnu", "jbnu"],
+    ["gachon", "sangmyung"],
+    ["suwon-u", "kangnam-u"],
+    ["inu", "cbnu"],
+    ["handong", "soongsil"],
+    ["donga", "changwon-u"],
+    ["ajou", "sejong"],
+    ["knu", "inha"],
+    ["gnu", "kangwon"],
+    ["knpu", "snu"],
+    ["myongji", "kyonggi"],
+    ["shinhan-u", "daejin"],
+    ["cau", "uos"],
+  ];
+
+  for (const [a, b] of PRIORITY_GA4_VS_PAIRS) {
+    if (!validSlugs.has(a) || !validSlugs.has(b)) continue;
+    const key = [a, b].sort().join("__");
+    if (seenPairs.has(key)) continue;
+    seenPairs.add(key);
+    vsRoutes.push({
+      url: `${baseUrl}/vs/${a}-vs-${b}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    });
+  }
+
   const comparisons = buildAllComparisons(false)
-    .filter((c) => c.slug1 && c.slug2 && c.slug1 !== c.slug2 && c.totalAdmitted >= 15)
+    .filter((c) => c.slug1 && c.slug2 && c.slug1 !== c.slug2 && c.totalAdmitted >= 1)
     .sort((a, b) => b.totalAdmitted - a.totalAdmitted);
 
   for (const c of comparisons) {
@@ -102,9 +146,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/vs/${c.slug1}-vs-${c.slug2}`,
       lastModified: now,
       changeFrequency: "weekly",
-      priority: c.totalAdmitted >= 50 ? 0.9 : 0.82,
+      priority: c.totalAdmitted >= 30 ? 0.9 : c.totalAdmitted >= 5 ? 0.84 : 0.78,
     });
-    if (vsRoutes.length >= 1000) break;
+    if (vsRoutes.length >= 6000) break;
   }
 
   // ONLY genuinely rich long-form admission profiles (e.g. detailed Reddit/essay posts >= 260 chars, max 300)
