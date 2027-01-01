@@ -759,6 +759,43 @@ body.ca-light .bg-\[\#0D131D\] .text-slate-300,
 body.ca-light .bg-\[\#0D131D\] .text-slate-400 {
   color: #57534e !important;
 }
+/* Ensure poll vote buttons, stance filter pills, and selected vote bars stay crisp in Light Mode */
+body.ca-light .bg-\[\#17202E\] .bg-slate-800,
+body.ca-light .bg-\[\#151D2B\] .bg-slate-800,
+body.ca-light .bg-\[\#0D131D\] .bg-slate-800 {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+body.ca-light .bg-\[\#17202E\] .bg-slate-800:hover,
+body.ca-light .bg-\[\#151D2B\] .bg-slate-800:hover,
+body.ca-light .bg-\[\#0D131D\] .bg-slate-800:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+body.ca-light .bg-\[\#1E2B40\] {
+  background-color: #fefce8 !important;
+  color: #111111 !important;
+  border-color: #eab308 !important;
+}
+body.ca-light .bg-\[\#1A2F4B\] {
+  background-color: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border-color: #93c5fd !important;
+}
+body.ca-light .bg-\[\#1A2F4B\]:hover {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+}
+body.ca-light .bg-\[\#17202E\] .text-\[\#FDE047\],
+body.ca-light .bg-\[\#151D2B\] .text-\[\#FDE047\],
+body.ca-light .bg-\[\#1E2B40\] .text-\[\#FDE047\] {
+  color: #b45309 !important;
+}
+body.ca-light .bg-\[\#FDE047\] {
+  background-color: #fde047 !important;
+  color: #111111 !important;
+}
 /* Keep Footer crisp dark slate with white text in Light Mode */
 body.ca-light footer {
   background-color: #090d14 !important;

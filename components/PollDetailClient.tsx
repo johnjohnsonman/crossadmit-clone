@@ -105,8 +105,8 @@ export default function PollDetailClient({
     setLoadingComments(true);
 
     Promise.all([
-      fetch(`/api/polls?id=${encodeURIComponent(pollId)}`).then((r) => (r.ok ? r.json() : null)),
-      fetch("/api/polls").then((r) => (r.ok ? r.json() : null)),
+      fetch(`/api/polls?id=${encodeURIComponent(pollId)}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+      fetch("/api/polls", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
     ])
       .then(([detail, list]) => {
         if (!alive) return;

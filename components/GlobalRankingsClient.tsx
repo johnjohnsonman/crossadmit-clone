@@ -418,7 +418,7 @@ export default function GlobalRankingsClient() {
                   <th className="py-3 px-3.5 w-44">{t.rankings.colPrefIndex}</th>
                   <th className="py-3 px-3.5 w-36">{t.rankings.colDirectH2h}</th>
                   <th className="py-3 px-3.5 w-44">
-                    {lang === "ko" ? "US News · 국가 순위" : "US News & Country Rank"}
+                    {lang === "ko" ? "US News · 국내 순위" : "US News & Domestic Rank"}
                   </th>
                   <th className="py-3 px-3.5 w-24 text-right">{t.rankings.colDb}</th>
                   <th className="py-3 px-3.5 w-48 text-right">{t.rankings.colTopRival}</th>
@@ -556,8 +556,8 @@ export default function GlobalRankingsClient() {
                                 ) : u.countryTotal != null && u.countryTotal > 1 ? (
                                   <span className="text-stone-400">
                                     {lang === "ko"
-                                      ? `국가 내 #${u.countryRank} / ${u.countryTotal}개교`
-                                      : `#${u.countryRank} of ${u.countryTotal} in ${cInfo.en}`}
+                                      ? `크로스어드밋 국내 #${u.countryRank} / ${u.countryTotal}개교`
+                                      : `CrossAdmit #${u.countryRank} of ${u.countryTotal} in ${cInfo.en}`}
                                   </span>
                                 ) : (
                                   <span className="text-stone-400">

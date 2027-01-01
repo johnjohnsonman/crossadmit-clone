@@ -5,6 +5,7 @@ import {
   deleteConnectMentorFromBlob,
   fetchConnectMentorsFromBlob,
   fetchConnectRequestsFromBlob,
+  fetchSingleConnectMentorFromBlob,
   saveConnectMentorToBlob,
   saveConnectRequestToBlob,
 } from "./blobStore";
@@ -100,8 +101,17 @@ export async function getConnectMentorById(id: string): Promise<ConnectMentor | 
   const seedHit = loadSeedIndex().byId.get(id);
   if (seedHit) return seedHit;
 
-  const live = await fetchConnectMentorsFromBlob<ConnectMentor>(false);
-  return live.find((m) => m.id === id) || null;
+  // Direct single-blob lookup with forceFresh bypasses stale list caches right after mentor signup
+  const direct = await fetchSingleConnectMentorFromBlob<ConnectMentor>(id, true);
+  if (direct && direct.id === id) {
+    LOCAL_LIVE_MENTORS.set(id, direct);
+    return direct;
+  }
+
+  const live = await fetchConnectMentorsFromBlob<ConnectMentor>(true);
+  const found = live.find((m) => m.id === id) || null;
+  if (found) LOCAL_LIVE_MENTORS.set(id, found);
+  return found;
 }
 
 export async function persistNewConnectMentor(mentor: ConnectMentor): Promise<{ ok: boolean }> {

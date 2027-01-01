@@ -6,6 +6,8 @@ const PREFIX_CA = `${PREFIX_ROOT}/crossadmit/`;
 const PREFIX_ADM = `${PREFIX_ROOT}/admissions/`;
 const PREFIX_VS_COMMENTS = `${PREFIX_ROOT}/vs-comments/`;
 const PREFIX_POLLS = `${PREFIX_ROOT}/polls/`;
+const PREFIX_POLL_COMMENTS = `${PREFIX_ROOT}/poll-comments/`;
+const PREFIX_POLL_VOTES = `${PREFIX_ROOT}/poll-votes/`;
 const PREFIX_COMMUNITY = `${PREFIX_ROOT}/community/`;
 const PREFIX_CONNECT_MENTORS = `${PREFIX_ROOT}/connect-mentors/`;
 const PREFIX_CONNECT_REQUESTS = `${PREFIX_ROOT}/connect-requests/`;
@@ -111,7 +113,7 @@ async function listJsonBlobs<T>(
         slice.map(async (b) => {
           try {
             const r = await fetch(b.url, {
-              next: { revalidate: 30 },
+              ...(forceFresh ? { cache: "no-store" as const } : { next: { revalidate: 30 } }),
               signal: AbortSignal.timeout(BLOB_READ_TIMEOUT_MS),
             });
             if (!r.ok) return null;
@@ -187,6 +189,52 @@ export async function fetchUserPollsFromBlob<T>(forceFresh = false): Promise<T[]
   return listJsonBlobs<T>(PREFIX_POLLS, forceFresh, 60_000, 100);
 }
 
+export async function savePollCommentToBlob<T extends { id: string }>(pollId: string, comment: T) {
+  const dir = `${PREFIX_POLL_COMMENTS}${safeKey(pollId)}/`;
+  return putJsonBlob(`${dir}${safeKey(comment.id)}.json`, comment);
+}
+
+export async function deletePollCommentFromBlob(pollId: string, commentId: string) {
+  const pathname = `${PREFIX_POLL_COMMENTS}${safeKey(pollId)}/${safeKey(commentId)}.json`;
+  return delJsonBlob(pathname);
+}
+
+export async function fetchPollCommentsFromBlob<T>(pollId: string, forceFresh = false): Promise<T[]> {
+  const dir = `${PREFIX_POLL_COMMENTS}${safeKey(pollId)}/`;
+  return listJsonBlobs<T>(dir, forceFresh, 15_000, 120);
+}
+
+export async function savePollVotesToBlob(pollId: string, deltas: Record<string, number>) {
+  return putJsonBlob(`${PREFIX_POLL_VOTES}${safeKey(pollId)}.json`, { pollId, deltas });
+}
+
+export async function fetchPollVotesFromBlob(
+  pollId: string,
+  forceFresh = false
+): Promise<Record<string, number> | null> {
+  const rec = await fetchSingleJsonBlob<{ pollId?: string; deltas?: Record<string, number> }>(
+    `${PREFIX_POLL_VOTES}${safeKey(pollId)}.json`,
+    forceFresh,
+    15_000
+  );
+  return rec?.deltas ?? null;
+}
+
+export async function fetchAllPollVotesFromBlob(
+  forceFresh = false
+): Promise<Array<{ pollId: string; deltas: Record<string, number> }>> {
+  const rows = await listJsonBlobs<{ pollId?: string; deltas?: Record<string, number> }>(
+    PREFIX_POLL_VOTES,
+    forceFresh,
+    30_000,
+    200
+  );
+  return rows.filter(
+    (r): r is { pollId: string; deltas: Record<string, number> } =>
+      Boolean(r && typeof r.pollId === "string" && r.deltas)
+  );
+}
+
 export async function saveCommunityPostToBlob<T extends { id: string }>(post: T) {
   return putJsonBlob(`${PREFIX_COMMUNITY}${safeKey(post.id)}.json`, post);
 }
@@ -247,6 +295,17 @@ export async function deleteConnectMentorFromBlob(id: string) {
 
 export async function fetchConnectMentorsFromBlob<T>(forceFresh = false): Promise<T[]> {
   return listJsonBlobs<T>(PREFIX_CONNECT_MENTORS, forceFresh, 60_000, 200);
+}
+
+export async function fetchSingleConnectMentorFromBlob<T>(
+  id: string,
+  forceFresh = false
+): Promise<T | null> {
+  return fetchSingleJsonBlob<T>(
+    `${PREFIX_CONNECT_MENTORS}${safeKey(id)}.json`,
+    forceFresh,
+    15_000
+  );
 }
 
 export async function saveConnectRequestToBlob<T extends { id: string }>(reqRecord: T) {

@@ -44531,39 +44531,6 @@
     ]
   },
   {
-    "id": "legacy-ca-1682",
-    "admittedUniversities": [
-      "연세대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "연세대학교(서울캠)",
-    "admittedSlugs": [
-      "yonsei",
-      "khu"
-    ],
-    "registeredSlug": "yonsei",
-    "admittedMajors": {
-      "연세대학교(서울캠)": "기계공학과",
-      "경희대학교(서울캠)": "치의학전문대학원"
-    },
-    "registeredMajor": "기계공학과",
-    "reasonTags": [
-      "국내·레거시 실측"
-    ],
-    "quote": "경희대학교 포기하기 아까웠지만 전공 취업률 때문에 마음이 확 기울어서 여기 선택함 (만족)",
-    "specs": {
-      "testScore": "345",
-      "gpa": "1등급"
-    },
-    "admissionType": "정시",
-    "verified": true,
-    "year": 2007,
-    "source": "direct",
-    "sourceHash": "0fb57ebc2512c167",
-    "createdAt": "2007-03-01T00:00:00.000Z",
-    "review": "경희대학교 포기하기 아까웠지만 전공 취업률 때문에 마음이 확 기울어서 여기 선택함 (만족)"
-  },
-  {
     "id": "legacy-ca-1625",
     "admittedUniversities": [
       "고려대학교(서울캠)",
@@ -46469,52 +46436,6 @@
     ]
   },
   {
-    "id": "legacy-ca-1802",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "동국대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "dongguk"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "사회기반시스템공학과",
-      "동국대학교(서울캠)": "건설환경공학과"
-    },
-    "registeredMajor": "사회기반시스템공학과",
-    "reasonTags": [
-      "학생부종합"
-    ],
-    "verified": true,
-    "year": 2021,
-    "source": "direct",
-    "sourceHash": "legacy-1802",
-    "createdAt": "2021-02-15T00:00:00.000Z",
-    "specs": {
-      "gpa": "내신 : 2.5~2.7",
-      "extracurriculars": [
-        "3년 전부 회장",
-        "자율",
-        "상설 동아리 부장",
-        "고2-2부터 내신 급상승"
-      ]
-    },
-    "admissionType": "학생부종합",
-    "review": "동국대학교보다 사회기반시스템공학과 실험실 장비 수준 비교해보고 여기 확정함",
-    "quote": "동국대학교보다 사회기반시스템공학과 실험실 장비 수준 비교해보고 여기 확정함",
-    "appliedUniversities": [
-      "성균관대학교",
-      "서울시립대학교"
-    ],
-    "appliedSlugs": [
-      "skku",
-      "uos"
-    ]
-  },
-  {
     "id": "legacy-ca-1800",
     "admittedUniversities": [
       "명지대학교",
@@ -47395,45 +47316,6 @@
     },
     "review": "Okay okay, so this might sound annoying buuuuuut, I’m honestly not that smart. I would like to think I’m just a hard worker and honestly that’s your best ticket for college admissions. Work hard. Do what you love. I know it doesn’t always work out for everyone but I would like to think it does for a lot of people. Interviews MIT interview: First and best int",
     "admissionType": "일반"
-  },
-  {
-    "id": "legacy-ca-1760",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교",
-      "경북대학교",
-      "아주대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos",
-      "knu",
-      "ajou"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "서울시립대학교": "컴퓨터과학과",
-      "경북대학교": "컴퓨터학부",
-      "아주대학교": "금융공학과"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "공개 아카이브 실측"
-    ],
-    "quote": "진로가 많이 바뀌었는데 그걸 다양한 경험으로 잘 포장했습니다. 다양한 활동을 많이 하세요 !",
-    "verified": true,
-    "year": 2021,
-    "source": "direct",
-    "sourceHash": "legacy-1760",
-    "createdAt": "2021-02-15T00:00:00.000Z",
-    "specs": {
-      "testScore": "3.8등급",
-      "gpa": "국영수과 1.6등급"
-    },
-    "review": "진로가 많이 바뀌었는데 그걸 다양한 경험으로 잘 포장했습니다. 다양한 활동을 많이 하세요 !",
-    "admissionType": "고교연계"
   },
   {
     "id": "legacy-ca-1759",
@@ -48950,38 +48832,6 @@
     "quote": ""
   },
   {
-    "id": "legacy-ca-1676",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "충북대학교",
-      "서울과학기술대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cbnu",
-      "seoultech"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "화학공학과",
-      "충북대학교": "화학공학과",
-      "서울과학기술대학교": "화학생명공학과"
-    },
-    "registeredMajor": "화학공학과",
-    "reasonTags": [
-      "고교연계전형"
-    ],
-    "verified": true,
-    "year": 2021,
-    "source": "direct",
-    "sourceHash": "legacy-1676",
-    "createdAt": "2021-02-15T00:00:00.000Z",
-    "admissionType": "고교연계전형",
-    "review": "충북대 포기하고 대기업 산학협력 택함",
-    "quote": "충북대 포기하고 대기업 산학협력 택함"
-  },
-  {
     "id": "legacy-ca-1675",
     "admittedUniversities": [
       "서울과학기술대학교",
@@ -49374,45 +49224,6 @@
     },
     "review": "저는 교대를 지망했고 현역 때 교대에 합격한 학생입니다! 다시 생각해보니 교대가 제 길이 아닌 것 같아 다시 한 번 \"수시\" 전형에 도전해 \"미디어학부\"에 합격할 수 있었습니다. 자소서에 교대 관련 활동이었다 하더라도 미디어학부와 연관지을 수 있는 부분을 잘 찾아서 연결했고, 또 솔직하게 하고 싶은 일이 이 길이었다고 어필했던 기억이 납니다. 연세대의 경우 면접을 잘 보긴 했던 것 같아요! 고려대가 자소서가 선택 제출, 면접은 P/F이었다는 걸 고려할 때 제 교대 생기부로도 충분히 미디어학부에서 학업 가능하다고 봐주신 것 같아요. 제가 꼭 하고 싶은 말은... \"하고 싶은 일, 가고 싶은 대학 1-2개는 꼭 쓰길 바란다\"는 것입니다.",
     "admissionType": "학업우수형"
-  },
-  {
-    "id": "legacy-ca-1658",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "성신여자대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "sungshin"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "시각디자인학과",
-      "성신여자대학교": "서비스디자인공학과"
-    },
-    "registeredMajor": "시각디자인학과",
-    "reasonTags": [
-      "공개 아카이브 실측"
-    ],
-    "quote": "기록을 생활화하세요ㅠㅠㅠㅠ적어도 사진이라도 찍어두고 일기 한줄이라도 메모라도...지금은 기억날 것 같아도 자소서 미활보 쓸때 세세한 부분이 기억 안나서 고통스럽습니다. 또 저는 주위에서 경희대 쓰지 말라고 다들 말렸었는데 수능도 당시 6모가 제기준 꽤 잘 나왔었고 다른 학교 쓰기도 싫고 그래서 그냥 썼는데 오히려 경희대랑 성신여대만 붙었습니다. 개인적으로는 억지로 다른사람 말 듣기보다는 본인이 판단해서 원서 쓰면 좋겠습니다. 물론 본인 내신에서 엄청 상향으로 쓰고 수능 공부도 안하고 자소서랑 면접으로 해볼 생각으로 쓰는 것은 조금 위험합니다!! 수시 될 것 같더라도 공부는 어느 정도 꾸준히 하세요..! 어떻게 될지도 모르는거고 저는 수능",
-    "verified": true,
-    "year": 2021,
-    "source": "direct",
-    "sourceHash": "legacy-1658",
-    "createdAt": "2021-02-15T00:00:00.000Z",
-    "specs": {
-      "testScore": "241111",
-      "gpa": "2.5",
-      "extracurriculars": [
-        "생기부 18장정도",
-        "미술영재학급",
-        "미술 관련 봉사활동 1년에 2-3번 정도",
-        "상장 교과우수상 제외 7개. 미술 관련 아닌 상도 많고 2학년때는 대회란 대회는 다 나갔는데 상을 못받았어요...."
-      ]
-    },
-    "review": "기록을 생활화하세요ㅠㅠㅠㅠ적어도 사진이라도 찍어두고 일기 한줄이라도 메모라도...지금은 기억날 것 같아도 자소서 미활보 쓸때 세세한 부분이 기억 안나서 고통스럽습니다. 또 저는 주위에서 경희대 쓰지 말라고 다들 말렸었는데 수능도 당시 6모가 제기준 꽤 잘 나왔었고 다른 학교 쓰기도 싫고 그래서 그냥 썼는데 오히려 경희대랑 성신여대만 붙었습니다. 개인적으로는 억지로 다른사람 말 듣기보다는 본인이 판단해서 원서 쓰면 좋겠습니다. 물론 본인 내신에서 엄청 상향으로 쓰고 수능 공부도 안하고 자소서랑 면접으로 해볼 생각으로 쓰는 것은 조금 위험합니다!! 수시 될 것 같더라도 공부는 어느 정도 꾸준히 하세요..! 어떻게 될지도 모르는거고 저는 수능",
-    "admissionType": "네오르네상스"
   },
   {
     "id": "legacy-ca-1657",
@@ -51967,35 +51778,6 @@
     "admissionType": "일반전형",
     "review": "",
     "quote": ""
-  },
-  {
-    "id": "legacy-ca-1570",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "산업경영공학과",
-      "서울시립대학교": "인공지능학과"
-    },
-    "registeredMajor": "산업경영공학과",
-    "reasonTags": [
-      "정시"
-    ],
-    "verified": true,
-    "year": 2020,
-    "source": "direct",
-    "sourceHash": "legacy-1570",
-    "createdAt": "2020-02-15T00:00:00.000Z",
-    "admissionType": "정시",
-    "review": "주변에선 서울시립대학교 가라는 사람도 있었는데 산업경영공학과 산학장학생 기회 비교해보고 여기로 오기로 했어요.",
-    "quote": "주변에선 서울시립대학교 가라는 사람도 있었는데 산업경영공학과 산학장학생 기회 비교해보고 여기로 오기로 했어요."
   },
   {
     "id": "legacy-ca-1569",
@@ -56499,41 +56281,6 @@
     "review": "한국외국어대학교도 꽤 끌렸는데 캠퍼스 위치랑 통학이랑 학점 따기 분위기 따져보니까 여기가 맞아서 그냥 여기로 옴"
   },
   {
-    "id": "legacy-ca-1435",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "건국대학교(서울캠)",
-      "홍익대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "konkuk",
-      "hongik"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학과",
-      "건국대학교(서울캠)": "화학공학과",
-      "홍익대학교": "컴퓨터학부"
-    },
-    "registeredMajor": "컴퓨터공학과",
-    "reasonTags": [
-      "정시"
-    ],
-    "verified": true,
-    "year": 2021,
-    "source": "direct",
-    "sourceHash": "legacy-1435",
-    "createdAt": "2021-02-15T00:00:00.000Z",
-    "specs": {
-      "testScore": "수능 국어66(4등급) 수학92(1등급) 영어92(1등급) 생물1 45(1등급) 화학1 48(1등급)"
-    },
-    "admissionType": "정시",
-    "review": "간판보다 실속 · IT 기업 리크루팅",
-    "quote": "간판보다 실속 · IT 기업 리크루팅"
-  },
-  {
     "id": "legacy-ca-1434",
     "admittedUniversities": [
       "고려대학교(서울캠)",
@@ -56974,38 +56721,6 @@
     },
     "admissionType": "정시",
     "review": "원래 경희대학교 가려다가 실무 프로젝트 수업 보고 미련 없이 그냥 여기로 옴"
-  },
-  {
-    "id": "legacy-ca-1415",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "홍익대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hongik"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학과",
-      "홍익대학교": "컴퓨터학부"
-    },
-    "registeredMajor": "컴퓨터공학과",
-    "reasonTags": [
-      "정시"
-    ],
-    "quote": "교통·입지 비교해보고 여기로 확정",
-    "verified": true,
-    "year": 2021,
-    "source": "direct",
-    "sourceHash": "legacy-1415",
-    "createdAt": "2021-02-15T00:00:00.000Z",
-    "specs": {
-      "testScore": "수능 국어66(4등급) 수학92(1등급) 영어92(1등급) 생물1 45(1등급) 화학1 48(1등급)"
-    },
-    "admissionType": "정시",
-    "review": "교통·입지 비교해보고 여기로 확정"
   },
   {
     "id": "legacy-ca-1409",
@@ -250728,41 +250443,6 @@
     "createdAt": "2026-03-09T09:00:00.000Z"
   },
   {
-    "id": "w25-dent-snu-034",
-    "admittedUniversities": [
-      "서울대학교",
-      "경희대학교(서울캠)",
-      "연세대학교(서울캠)"
-    ],
-    "registeredUniversity": "서울대학교",
-    "admittedSlugs": [
-      "snu",
-      "khu",
-      "yonsei"
-    ],
-    "registeredSlug": "snu",
-    "admittedMajors": {
-      "서울대학교": "컴퓨터공학부",
-      "경희대학교(서울캠)": "치의예과",
-      "연세대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "경희대랑 끝까지 고민했는데 관심 있는 분야 랩실이 여기 여러 곳 있어서 학부연구생 노리고 최종 결정했습니다.",
-    "review": "경희대랑 끝까지 고민했는데 관심 있는 분야 랩실이 여기 여러 곳 있어서 학부연구생 노리고 최종 결정했습니다.",
-    "specs": {
-      "testScore": "수능 백분위 99.5%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-06-01T09:00:00.000Z"
-  },
-  {
     "id": "w25-dent-snu-035",
     "admittedUniversities": [
       "전남대학교",
@@ -251507,38 +251187,6 @@
     "createdAt": "2025-07-09T09:00:00.000Z"
   },
   {
-    "id": "w25-dent-snu-057",
-    "admittedUniversities": [
-      "서울대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서울대학교",
-    "admittedSlugs": [
-      "snu",
-      "khu"
-    ],
-    "registeredSlug": "snu",
-    "admittedMajors": {
-      "서울대학교": "컴퓨터공학부",
-      "경희대학교(서울캠)": "치의학과"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 99.6%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-05T09:00:00.000Z"
-  },
-  {
     "id": "w25-dent-snu-058",
     "admittedUniversities": [
       "경북대학교",
@@ -252021,38 +251669,6 @@
     "appliedUniversities": [
       "경희대학교(서울캠)"
     ]
-  },
-  {
-    "id": "w25-oriental-snu-010",
-    "admittedUniversities": [
-      "서울대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서울대학교",
-    "admittedSlugs": [
-      "snu",
-      "khu"
-    ],
-    "registeredSlug": "snu",
-    "admittedMajors": {
-      "서울대학교": "기계공학부",
-      "경희대학교(서울캠)": "한의예과"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 97.6%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-16T09:00:00.000Z"
   },
   {
     "id": "w25-oriental-snu-011",
@@ -280621,42 +280237,6 @@
     "createdAt": "2025-10-06T09:00:00.000Z"
   },
   {
-    "id": "w25-sogang-skku-002",
-    "admittedUniversities": [
-      "성균관대학교",
-      "서강대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "sogang",
-      "khu"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "전기전자공학부",
-      "서강대학교": "신소재공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "커리큘럼",
-      "취업아웃풋"
-    ],
-    "quote": "생각해 보니 기숙사 경쟁률이 덜 빡세고 시설도 깔끔해서 바로 성균관대로 최종 등록했어요.",
-    "review": "생각해 보니 기숙사 경쟁률이 덜 빡세고 시설도 깔끔해서 바로 성균관대로 최종 등록했어요.",
-    "specs": {
-      "gpa": "내신 1.18",
-      "testScore": "수능 최저 충족 · 모평 상위 2.2%"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-09-14T09:00:00.000Z"
-  },
-  {
     "id": "w25-sogang-skku-003",
     "admittedUniversities": [
       "서강대학교",
@@ -281233,43 +280813,6 @@
     "createdAt": "2025-06-20T09:00:00.000Z"
   },
   {
-    "id": "w25-sogang-skku-020",
-    "admittedUniversities": [
-      "성균관대학교",
-      "서강대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "sogang",
-      "khu"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "전기전자공학부",
-      "서강대학교": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "주변에선 서강대 얘기도 많이 했는데 결국 기숙사 시설이랑 캠퍼스 생활 여건이 괜찮아서 여기로 등록함.",
-    "review": "주변에선 서강대 얘기도 많이 했는데 결국 기숙사 시설이랑 캠퍼스 생활 여건이 괜찮아서 여기로 등록함.",
-    "specs": {
-      "gpa": "내신 1.84",
-      "testScore": "수능 최저 충족 · 모평 상위 3.5%",
-      "scholarship": "4년 등록금 전액 장학"
-    },
-    "admissionType": "수시(학종)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-17T09:00:00.000Z"
-  },
-  {
     "id": "w25-sogang-skku-021",
     "admittedUniversities": [
       "서강대학교",
@@ -281438,42 +280981,6 @@
     "createdAt": "2025-04-02T09:00:00.000Z"
   },
   {
-    "id": "w25-sogang-skku-026",
-    "admittedUniversities": [
-      "서강대학교",
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서강대학교",
-    "admittedSlugs": [
-      "sogang",
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "sogang",
-    "admittedMajors": {
-      "서강대학교": "기계공학부",
-      "성균관대학교": "컴퓨터공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "학부연구생 참여 비율이 높다고 해서 미리 경험 쌓으려고 등록하게 됐어요.",
-    "review": "학부연구생 참여 비율이 높다고 해서 미리 경험 쌓으려고 등록하게 됐어요.",
-    "specs": {
-      "gpa": "내신 1.75",
-      "testScore": "수능 최저 충족 · 모평 상위 2.2%"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-03-19T09:00:00.000Z"
-  },
-  {
     "id": "w25-sogang-skku-027",
     "admittedUniversities": [
       "성균관대학교",
@@ -281540,41 +281047,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-08-25T09:00:00.000Z"
-  },
-  {
-    "id": "w25-sogang-skku-029",
-    "admittedUniversities": [
-      "성균관대학교",
-      "서강대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "sogang",
-      "khu"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "인공지능학과",
-      "서강대학교": "데이터사이언스학과",
-      "경희대학교(서울캠)": "인공지능학과"
-    },
-    "registeredMajor": "인공지능학과",
-    "reasonTags": [
-      "커리큘럼",
-      "취업아웃풋"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 96.3%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-02T09:00:00.000Z"
   },
   {
     "id": "w25-sogang-skku-030",
@@ -281720,42 +281192,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-03-21T09:00:00.000Z"
-  },
-  {
-    "id": "w25-sogang-skku-034",
-    "admittedUniversities": [
-      "서강대학교",
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서강대학교",
-    "admittedSlugs": [
-      "sogang",
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "sogang",
-    "admittedMajors": {
-      "서강대학교": "기계공학부",
-      "성균관대학교": "전기전자공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "입학 장학 조건이 너무 좋아서 서강대로 정했음.",
-    "review": "입학 장학 조건이 너무 좋아서 서강대로 정했음.",
-    "specs": {
-      "testScore": "수능 백분위 97.1%",
-      "scholarship": "성적우수 반액 장학"
-    },
-    "admissionType": "정시(나군)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-13T09:00:00.000Z"
   },
   {
     "id": "w25-sogang-skku-035",
@@ -287398,42 +286834,6 @@
     "createdAt": "2025-09-21T09:00:00.000Z"
   },
   {
-    "id": "w25-sogang-hanyang-026",
-    "admittedUniversities": [
-      "한양대학교",
-      "서강대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한양대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "sogang",
-      "khu"
-    ],
-    "registeredSlug": "hanyang",
-    "admittedMajors": {
-      "한양대학교": "기계공학부",
-      "서강대학교": "화학생물공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "서강대랑 두고 계속 저울질하다가 장학금 받으면서 기계공학부 다니는 게 훨씬 이득이라 생각해서 크게 망설이지 않고 정했어요.",
-    "review": "서강대랑 두고 계속 저울질하다가 장학금 받으면서 기계공학부 다니는 게 훨씬 이득이라 생각해서 크게 망설이지 않고 정했어요.",
-    "specs": {
-      "testScore": "수능 백분위 96.5%",
-      "scholarship": "국가이공계 장학"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-15T09:00:00.000Z"
-  },
-  {
     "id": "w25-sogang-hanyang-027",
     "admittedUniversities": [
       "서강대학교",
@@ -287948,42 +287348,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-10-11T09:00:00.000Z"
-  },
-  {
-    "id": "w25-sogang-hanyang-042",
-    "admittedUniversities": [
-      "서강대학교",
-      "한양대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서강대학교",
-    "admittedSlugs": [
-      "sogang",
-      "hanyang",
-      "khu"
-    ],
-    "registeredSlug": "sogang",
-    "admittedMajors": {
-      "서강대학교": "기계공학부",
-      "한양대학교": "기계공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "여러모로 따져보니 전공 트랙이 세분화돼 있어서 적성에 맞춰 듣기 좋을 듯해 확정함.",
-    "review": "여러모로 따져보니 전공 트랙이 세분화돼 있어서 적성에 맞춰 듣기 좋을 듯해 확정함.",
-    "specs": {
-      "testScore": "수능 백분위 96.7%",
-      "scholarship": "입학성적 우수장학"
-    },
-    "admissionType": "정시(수능)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-06-25T09:00:00.000Z"
   },
   {
     "id": "w25-sogang-hanyang-043",
@@ -288672,41 +288036,6 @@
     "createdAt": "2024-08-02T09:00:00.000Z"
   },
   {
-    "id": "w25-sogang-hanyang-063",
-    "admittedUniversities": [
-      "한양대학교",
-      "서강대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한양대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "sogang",
-      "khu"
-    ],
-    "registeredSlug": "hanyang",
-    "admittedMajors": {
-      "한양대학교": "전기전자공학부",
-      "서강대학교": "신소재공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "랩실 선배들 진학 실적이 괜찮아서 믿고 한양대로 정했어요.",
-    "review": "랩실 선배들 진학 실적이 괜찮아서 믿고 한양대로 정했어요.",
-    "specs": {
-      "testScore": "수능 백분위 98.2%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-05-14T09:00:00.000Z"
-  },
-  {
     "id": "w25-sogang-hanyang-064",
     "admittedUniversities": [
       "한양대학교",
@@ -289188,42 +288517,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-03-07T09:00:00.000Z"
-  },
-  {
-    "id": "w25-hanyang-cau-008",
-    "admittedUniversities": [
-      "중앙대학교",
-      "한양대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "hanyang",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "전기전자공학부",
-      "한양대학교": "인공지능학과",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.33",
-      "testScore": "수능 최저 충족 · 모평 상위 1.5%"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-26T09:00:00.000Z"
   },
   {
     "id": "w25-hanyang-cau-009",
@@ -291215,75 +290508,6 @@
     "createdAt": "2025-01-17T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-003",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부",
-      "한국외국어대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 96.8%",
-      "scholarship": "성적우수 반액 장학"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-11-07T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-004",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "기계공학부",
-      "경희대학교(서울캠)": "의예과"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.63",
-      "testScore": "수능 최저 충족 · 모평 상위 3.5%"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-07-16T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-005",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -291387,42 +290611,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-11-26T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-008",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "인공지능학과",
-      "중앙대학교": "화학생물공학부",
-      "한국외국어대학교": "인공지능학과"
-    },
-    "registeredMajor": "인공지능학과",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.51",
-      "testScore": "수능 최저 충족 · 모평 상위 2.7%"
-    },
-    "admissionType": "수시(학종)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-04-11T09:00:00.000Z"
   },
   {
     "id": "w25-cau-khu-009",
@@ -291592,42 +290780,6 @@
     "createdAt": "2025-05-09T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-014",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "인공지능학과",
-      "중앙대학교": "인공지능학과",
-      "서울시립대학교": "인공지능학과"
-    },
-    "registeredMajor": "인공지능학과",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "개인적으로는 오래 꿈꾸던 인공지능학과에 붙어서 기분 좋게 바로 마음 굳힘.",
-    "review": "개인적으로는 오래 꿈꾸던 인공지능학과에 붙어서 기분 좋게 바로 마음 굳힘.",
-    "specs": {
-      "testScore": "수능 백분위 99.0%",
-      "scholarship": "국가이공계 장학"
-    },
-    "admissionType": "정시(수능)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-05-14T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-015",
     "admittedUniversities": [
       "중앙대학교",
@@ -291736,42 +290888,6 @@
     "createdAt": "2026-03-02T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-018",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "기계공학부",
-      "중앙대학교": "기계공학부",
-      "서울시립대학교": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 96.1%",
-      "scholarship": "입학성적 우수장학"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-10-09T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-019",
     "admittedUniversities": [
       "중앙대학교",
@@ -291877,41 +290993,6 @@
     "createdAt": "2026-03-21T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-022",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부",
-      "서울시립대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 98.4%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-08T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-023",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -292014,41 +291095,6 @@
     "createdAt": "2026-03-15T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-026",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "전기전자공학부",
-      "경희대학교(서울캠)": "기계공학부",
-      "한국외국어대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "커리큘럼",
-      "취업아웃풋"
-    ],
-    "quote": "경희대도 괜찮았지만 입시 준비할 때부터 제일 가고 싶던 곳이라 고민 없이 중앙대로 정했어요.",
-    "review": "경희대도 괜찮았지만 입시 준비할 때부터 제일 가고 싶던 곳이라 고민 없이 중앙대로 정했어요.",
-    "specs": {
-      "testScore": "수능 백분위 98.1%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-13T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-027",
     "admittedUniversities": [
       "중앙대학교",
@@ -292117,142 +291163,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-02-10T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-029",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "컴퓨터공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "서울시립대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.06",
-      "testScore": "수능 최저 충족 · 모평 상위 2.7%"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-06-02T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-030",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "전기전자공학부",
-      "경희대학교(서울캠)": "인공지능학과"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.35",
-      "testScore": "수능 최저 충족 · 모평 상위 3.5%"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-04-09T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-031",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "인공지능학과",
-      "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "인공지능학과"
-    },
-    "registeredMajor": "인공지능학과",
-    "reasonTags": [
-      "커리큘럼",
-      "취업아웃풋"
-    ],
-    "quote": "경희대도 괜찮았지만 통학이 편해야 학점 관리나 대외활동도 챙길 수 있을 것 같아서 정했음.",
-    "review": "경희대도 괜찮았지만 통학이 편해야 학점 관리나 대외활동도 챙길 수 있을 것 같아서 정했음.",
-    "specs": {
-      "testScore": "수능 백분위 97.7%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-25T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-032",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "기계공학부",
-      "중앙대학교": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "커리큘럼",
-      "취업아웃풋"
-    ],
-    "quote": "중앙대 포기하는 게 아쉽긴 했지만 대학원 진학까지 염두에 두고 있어서 연구 환경 좋은 경희대 쪽으로 정했어요.",
-    "review": "중앙대 포기하는 게 아쉽긴 했지만 대학원 진학까지 염두에 두고 있어서 연구 환경 좋은 경희대 쪽으로 정했어요.",
-    "specs": {
-      "testScore": "수능 백분위 99.3%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-25T09:00:00.000Z"
   },
   {
     "id": "w25-cau-khu-033",
@@ -292325,74 +291235,6 @@
     "createdAt": "2025-08-11T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-035",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "컴퓨터공학부",
-      "경희대학교(서울캠)": "인공지능학과",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 99.6%"
-    },
-    "admissionType": "정시(수능)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-05-18T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-036",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "전기전자공학부",
-      "경희대학교(서울캠)": "인공지능학과"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.93",
-      "testScore": "수능 최저 충족 · 모평 상위 2.8%"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-14T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-037",
     "admittedUniversities": [
       "중앙대학교",
@@ -292428,38 +291270,6 @@
     "createdAt": "2025-02-11T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-038",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "인공지능학과",
-      "중앙대학교": "데이터사이언스학과"
-    },
-    "registeredMajor": "인공지능학과",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 99.4%"
-    },
-    "admissionType": "정시(수능)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-21T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-039",
     "admittedUniversities": [
       "중앙대학교",
@@ -292490,41 +291300,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-03-11T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-040",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "인공지능학과",
-      "경희대학교(서울캠)": "기계공학부",
-      "한국외국어대학교": "인공지능학과"
-    },
-    "registeredMajor": "인공지능학과",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 98.2%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-06T09:00:00.000Z"
   },
   {
     "id": "w25-cau-khu-041",
@@ -292658,42 +291433,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-01-20T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-045",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교",
-      "이화여자대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau",
-      "ewha"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "인공지능학과",
-      "중앙대학교": "전기전자공학부",
-      "이화여자대학교": "인공지능학과"
-    },
-    "registeredMajor": "인공지능학과",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.20",
-      "testScore": "수능 최저 충족 · 모평 상위 1.3%"
-    },
-    "admissionType": "수시(교과)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-15T09:00:00.000Z"
   },
   {
     "id": "w25-cau-khu-046",
@@ -292870,39 +291609,6 @@
     "createdAt": "2024-02-05T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-051",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "기계공학부",
-      "중앙대학교": "게임공학과"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "커리큘럼",
-      "취업아웃풋"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.89",
-      "testScore": "수능 최저 충족 · 모평 상위 2.5%"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-07T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-052",
     "admittedUniversities": [
       "중앙대학교",
@@ -293072,77 +291778,6 @@
     "createdAt": "2026-03-23T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-057",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "인공지능학과",
-      "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "인공지능학과"
-    },
-    "registeredMajor": "인공지능학과",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.44",
-      "testScore": "수능 최저 충족 · 모평 상위 2.2%"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-03T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-058",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "기계공학부",
-      "중앙대학교": "신소재공학부",
-      "한국외국어대학교": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "중앙대도 괜찮았지만 학생 복지랑 기숙사 조건이 생각보다 괜찮아서 경희대로 확정 지었어요.",
-    "review": "중앙대도 괜찮았지만 학생 복지랑 기숙사 조건이 생각보다 괜찮아서 경희대로 확정 지었어요.",
-    "specs": {
-      "testScore": "수능 백분위 99.1%"
-    },
-    "admissionType": "정시(수능)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-05-11T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-059",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -293177,75 +291812,6 @@
     "createdAt": "2025-01-27T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-060",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "인공지능학과",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "인공지능학과",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.55",
-      "testScore": "수능 최저 충족 · 모평 상위 2.4%"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-02T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-061",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교",
-      "이화여자대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau",
-      "ewha"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "중앙대학교": "화학생물공학부",
-      "이화여자대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "가족들이랑 얘기해 보고 성적 장학 유지 조건까지 확인해 보고 부담이 덜한 경희대 쪽으로 정했어요.",
-    "review": "가족들이랑 얘기해 보고 성적 장학 유지 조건까지 확인해 보고 부담이 덜한 경희대 쪽으로 정했어요.",
-    "specs": {
-      "testScore": "수능 백분위 98.6%",
-      "scholarship": "국가이공계 장학"
-    },
-    "admissionType": "정시(수능)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-01T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-062",
     "admittedUniversities": [
       "중앙대학교",
@@ -293276,70 +291842,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-09-24T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-063",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "중앙대학교": "인공지능학과"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 95.5%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-03T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-064",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "인공지능학과",
-      "경희대학교(서울캠)": "신소재공학부"
-    },
-    "registeredMajor": "인공지능학과",
-    "reasonTags": [
-      "커리큘럼",
-      "취업아웃풋"
-    ],
-    "quote": "가족들이랑 얘기해 보고 캠퍼스 위치랑 교통편이 워낙 편해서 생활하기 좋을 것 같아 미련 없이 정했어요.",
-    "review": "가족들이랑 얘기해 보고 캠퍼스 위치랑 교통편이 워낙 편해서 생활하기 좋을 것 같아 미련 없이 정했어요.",
-    "specs": {
-      "testScore": "수능 백분위 97.6%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-17T09:00:00.000Z"
   },
   {
     "id": "w25-cau-khu-065",
@@ -293376,40 +291878,6 @@
     "createdAt": "2024-02-02T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-066",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "중앙대학교": "화학생물공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.95",
-      "testScore": "수능 최저 충족 · 모평 상위 2.3%",
-      "scholarship": "국가이공계 장학"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-09-15T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-067",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -293444,77 +291912,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-03-12T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-068",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)",
-      "이화여자대학교"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu",
-      "ewha"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "컴퓨터공학부",
-      "경희대학교(서울캠)": "인공지능학과",
-      "이화여자대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "커리큘럼",
-      "취업아웃풋"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 98.9%",
-      "scholarship": "성적우수 반액 장학"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-04-08T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-069",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "기계공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 99.0%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-02-17T09:00:00.000Z"
   },
   {
     "id": "w25-cau-khu-070",
@@ -293589,39 +291986,6 @@
     "createdAt": "2024-10-17T09:00:00.000Z"
   },
   {
-    "id": "w25-cau-khu-072",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "중앙대학교": "응용수학·계산과학"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.29",
-      "testScore": "수능 최저 충족 · 모평 상위 2.6%"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-13T09:00:00.000Z"
-  },
-  {
     "id": "w25-cau-khu-073",
     "admittedUniversities": [
       "중앙대학교",
@@ -293653,103 +292017,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-10T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-074",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "중앙대학교": "인공지능학과"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "가족들이랑 얘기해 보고 실제로 통학 동선 한 번 타보고 나서 바로 경희대로 크게 망설이지 않고 정했어요.",
-    "review": "가족들이랑 얘기해 보고 실제로 통학 동선 한 번 타보고 나서 바로 경희대로 크게 망설이지 않고 정했어요.",
-    "specs": {
-      "testScore": "수능 백분위 97.9%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-21T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-075",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "중앙대학교": "인공지능학과"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "커리큘럼",
-      "취업아웃풋"
-    ],
-    "quote": "가족들이랑 얘기해 보고 처음부터 1순위로 두고 준비한 곳이라 다른 학교 붙어도 고민이 없었어요.",
-    "review": "가족들이랑 얘기해 보고 처음부터 1순위로 두고 준비한 곳이라 다른 학교 붙어도 고민이 없었어요.",
-    "specs": {
-      "gpa": "내신 1.38",
-      "testScore": "수능 최저 충족 · 모평 상위 1.4%"
-    },
-    "admissionType": "수시(학종)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-18T09:00:00.000Z"
-  },
-  {
-    "id": "w25-cau-khu-076",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "기계공학부",
-      "경희대학교(서울캠)": "신소재공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 96.0%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-10T09:00:00.000Z"
   },
   {
     "id": "w25-hufs-uos-001",
@@ -293883,42 +292150,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-10-15T09:00:00.000Z"
-  },
-  {
-    "id": "w25-hufs-uos-005",
-    "admittedUniversities": [
-      "한국외국어대학교",
-      "서울시립대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "hufs",
-      "uos",
-      "khu"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "한국외국어대학교": "기계공학부",
-      "서울시립대학교": "기계공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "결국 기업 연계 인턴이나 현장실습 기회가 많아서 취업 준비에 유리할 것 같아 결정함.",
-    "review": "결국 기업 연계 인턴이나 현장실습 기회가 많아서 취업 준비에 유리할 것 같아 결정함.",
-    "specs": {
-      "testScore": "수능 백분위 99.2%",
-      "scholarship": "4년 등록금 전액 장학"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-08T09:00:00.000Z"
   },
   {
     "id": "w25-hufs-uos-006",
@@ -294298,43 +292529,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-10-16T09:00:00.000Z"
-  },
-  {
-    "id": "w25-hufs-uos-017",
-    "admittedUniversities": [
-      "서울시립대학교",
-      "한국외국어대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "uos",
-      "hufs",
-      "khu"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "서울시립대학교": "전기전자공학부",
-      "한국외국어대학교": "LD학부(Language & Diplomacy)",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "막판까지 한국외국어대랑 여기 중 어디 갈지 못 정하다가 국립대라 등록금 차이가 꽤 커서 서울시립대로 등록했어요.",
-    "review": "막판까지 한국외국어대랑 여기 중 어디 갈지 못 정하다가 국립대라 등록금 차이가 꽤 커서 서울시립대로 등록했어요.",
-    "specs": {
-      "gpa": "내신 1.49",
-      "testScore": "수능 최저 충족 · 모평 상위 2.6%",
-      "scholarship": "입학성적 우수장학"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-27T09:00:00.000Z"
   },
   {
     "id": "w25-hufs-uos-018",
@@ -294745,41 +292939,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-25T09:00:00.000Z"
-  },
-  {
-    "id": "w25-hufs-uos-030",
-    "admittedUniversities": [
-      "서울시립대학교",
-      "한국외국어대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "uos",
-      "hufs",
-      "khu"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "서울시립대학교": "컴퓨터공학부",
-      "한국외국어대학교": "인공지능학과",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "장학금",
-      "연구환경"
-    ],
-    "quote": "여러모로 따져보니 학교 주변 상권이랑 생활 환경이 편해서 자취하기 좋을 것 같아 등록하게 됐어요.",
-    "review": "여러모로 따져보니 학교 주변 상권이랑 생활 환경이 편해서 자취하기 좋을 것 같아 등록하게 됐어요.",
-    "specs": {
-      "testScore": "수능 백분위 99.1%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-14T09:00:00.000Z"
   },
   {
     "id": "w25-hufs-uos-031",
@@ -295292,42 +293451,6 @@
     "createdAt": "2026-03-15T09:00:00.000Z"
   },
   {
-    "id": "w25-hufs-uos-046",
-    "admittedUniversities": [
-      "서울시립대학교",
-      "한국외국어대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "uos",
-      "hufs",
-      "khu"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "서울시립대학교": "컴퓨터공학부",
-      "한국외국어대학교": "전기전자공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.06",
-      "testScore": "수능 최저 충족 · 모평 상위 1.4%"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-23T09:00:00.000Z"
-  },
-  {
     "id": "w25-hufs-uos-047",
     "admittedUniversities": [
       "한국외국어대학교",
@@ -295492,42 +293615,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-05-27T09:00:00.000Z"
-  },
-  {
-    "id": "w25-hufs-uos-052",
-    "admittedUniversities": [
-      "서울시립대학교",
-      "한국외국어대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "uos",
-      "hufs",
-      "khu"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "서울시립대학교": "전기전자공학부",
-      "한국외국어대학교": "컴퓨터공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.45",
-      "testScore": "수능 최저 충족 · 모평 상위 0.6%"
-    },
-    "admissionType": "수시(학종)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-12T09:00:00.000Z"
   },
   {
     "id": "w25-hufs-uos-053",
@@ -296628,42 +294715,6 @@
     "createdAt": "2026-03-14T09:00:00.000Z"
   },
   {
-    "id": "w25-ewha-cau-021",
-    "admittedUniversities": [
-      "중앙대학교",
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "컴퓨터공학부",
-      "이화여자대학교": "화학생물공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "커리큘럼",
-      "취업아웃풋"
-    ],
-    "quote": "이화여자대랑 비교해 보다가 동아리나 학생 자치 활동이 활발해 보여서 대학 생활 재밌게 하려고 마음 굳혔어요.",
-    "review": "이화여자대랑 비교해 보다가 동아리나 학생 자치 활동이 활발해 보여서 대학 생활 재밌게 하려고 마음 굳혔어요.",
-    "specs": {
-      "gpa": "내신 1.86",
-      "testScore": "수능 최저 충족 · 모평 상위 2.7%"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-05-06T09:00:00.000Z"
-  },
-  {
     "id": "w25-ewha-cau-022",
     "admittedUniversities": [
       "이화여자대학교",
@@ -296763,42 +294814,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-14T09:00:00.000Z"
-  },
-  {
-    "id": "w25-ewha-cau-025",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "기계공학부",
-      "중앙대학교": "화학생물공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "커리큘럼",
-      "취업아웃풋"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.18",
-      "testScore": "수능 최저 충족 · 모평 상위 1.8%"
-    },
-    "admissionType": "수시(교과)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-19T09:00:00.000Z"
   },
   {
     "id": "w25-ewha-cau-026",
@@ -297106,42 +295121,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-17T09:00:00.000Z"
-  },
-  {
-    "id": "w25-ewha-cau-035",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "인공지능학과",
-      "중앙대학교": "농업·식물생명과학과",
-      "경희대학교(서울캠)": "인공지능학과"
-    },
-    "registeredMajor": "인공지능학과",
-    "reasonTags": [
-      "전공적성",
-      "진로안정"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.38",
-      "testScore": "수능 최저 충족 · 모평 상위 1.7%"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-07-12T09:00:00.000Z"
   },
   {
     "id": "w25-ewha-cau-036",
@@ -298909,41 +296888,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-03-08T09:00:00.000Z"
-  },
-  {
-    "id": "w25-konkuk-dongguk-030",
-    "admittedUniversities": [
-      "건국대학교(서울캠)",
-      "동국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "건국대학교(서울캠)",
-    "admittedSlugs": [
-      "konkuk",
-      "dongguk",
-      "khu"
-    ],
-    "registeredSlug": "konkuk",
-    "admittedMajors": {
-      "건국대학교(서울캠)": "기계공학부",
-      "동국대학교(서울캠)": "건축학과",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "캠퍼스·입지",
-      "동문네트워크"
-    ],
-    "quote": "학부 때 프로젝트나 논문 참여할 기회가 열려 있어서 건국대로 등록했습니다.",
-    "review": "학부 때 프로젝트나 논문 참여할 기회가 열려 있어서 건국대로 등록했습니다.",
-    "specs": {
-      "testScore": "수능 백분위 97.8%"
-    },
-    "admissionType": "정시(수능)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-27T09:00:00.000Z"
   },
   {
     "id": "w25-konkuk-dongguk-031",
@@ -485661,69 +483605,6 @@
     "createdAt": "2026-05-12T10:59:00.000Z"
   },
   {
-    "id": "ca-w26-00657",
-    "admittedUniversities": [
-      "건국대학교(서울캠)",
-      "동국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "건국대학교(서울캠)",
-    "admittedSlugs": [
-      "konkuk",
-      "dongguk",
-      "khu"
-    ],
-    "registeredSlug": "konkuk",
-    "admittedMajors": {
-      "건국대학교(서울캠)": "컴퓨터공학부",
-      "동국대학교(서울캠)": "컴퓨터공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "석박사까지 생각 중이라 연구실 분위기 좋은 곳 위주로 보고 결정했어요.",
-    "review": "석박사까지 생각 중이라 연구실 분위기 좋은 곳 위주로 보고 결정했어요.",
-    "specs": {
-      "csat": "백분위 96.2%"
-    },
-    "admissionType": "정시 일반",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-06-27T21:13:00.000Z"
-  },
-  {
-    "id": "ca-w26-00658",
-    "admittedUniversities": [
-      "건국대학교(서울캠)",
-      "동국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "건국대학교(서울캠)",
-    "admittedSlugs": [
-      "konkuk",
-      "dongguk",
-      "khu"
-    ],
-    "registeredSlug": "konkuk",
-    "admittedMajors": {
-      "건국대학교(서울캠)": "컴퓨터공학부",
-      "동국대학교(서울캠)": "컴퓨터공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.20등급",
-      "scholarship": "성적우수 장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-04-20T18:15:00.000Z"
-  },
-  {
     "id": "ca-w26-00659",
     "admittedUniversities": [
       "건국대학교(서울캠)",
@@ -485874,37 +483755,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-28T22:10:00.000Z"
-  },
-  {
-    "id": "ca-w26-00664",
-    "admittedUniversities": [
-      "건국대학교(서울캠)",
-      "동국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "건국대학교(서울캠)",
-    "admittedSlugs": [
-      "konkuk",
-      "dongguk",
-      "khu"
-    ],
-    "registeredSlug": "konkuk",
-    "admittedMajors": {
-      "건국대학교(서울캠)": "컴퓨터공학부",
-      "동국대학교(서울캠)": "컴퓨터공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "여러모로 따져보니 동아리나 학생 자치 활동이 활발해 보여서 대학 생활 재밌게 하려고 등록했어요.",
-    "review": "여러모로 따져보니 동아리나 학생 자치 활동이 활발해 보여서 대학 생활 재밌게 하려고 등록했어요.",
-    "specs": {
-      "gpa": "1.28등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-09T22:36:00.000Z"
   },
   {
     "id": "ca-w26-00665",
@@ -486265,37 +484115,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-06-26T17:16:00.000Z"
-  },
-  {
-    "id": "ca-w26-00677",
-    "admittedUniversities": [
-      "건국대학교(서울캠)",
-      "동국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "건국대학교(서울캠)",
-    "admittedSlugs": [
-      "konkuk",
-      "dongguk",
-      "khu"
-    ],
-    "registeredSlug": "konkuk",
-    "admittedMajors": {
-      "건국대학교(서울캠)": "전기전자공학부",
-      "동국대학교(서울캠)": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "집이랑 가까워서 통학 스트레스 적을 것 같아 이쪽으로 가기로 했어요.",
-    "review": "집이랑 가까워서 통학 스트레스 적을 것 같아 이쪽으로 가기로 했어요.",
-    "specs": {
-      "gpa": "1.61등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-11-02T20:00:00.000Z"
   },
   {
     "id": "ca-w26-00678",
@@ -487175,37 +484994,6 @@
     "createdAt": "2024-03-22T21:14:00.000Z"
   },
   {
-    "id": "ca-w26-00708",
-    "admittedUniversities": [
-      "건국대학교(서울캠)",
-      "동국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "동국대학교(서울캠)",
-    "admittedSlugs": [
-      "konkuk",
-      "dongguk",
-      "khu"
-    ],
-    "registeredSlug": "dongguk",
-    "admittedMajors": {
-      "건국대학교(서울캠)": "전기전자공학부",
-      "동국대학교(서울캠)": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "건국대랑 고민하다 가족들이랑 상의한 끝에 과 분위기랑 학풍이 나랑 잘 어울릴 것 같아서 동국대로 왔어요.",
-    "review": "건국대랑 고민하다 가족들이랑 상의한 끝에 과 분위기랑 학풍이 나랑 잘 어울릴 것 같아서 동국대로 왔어요.",
-    "specs": {
-      "gpa": "1.94등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-04-02T12:34:00.000Z"
-  },
-  {
     "id": "ca-w26-00709",
     "admittedUniversities": [
       "건국대학교(서울캠)",
@@ -487560,37 +485348,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-09-03T21:45:00.000Z"
-  },
-  {
-    "id": "ca-w26-00721",
-    "admittedUniversities": [
-      "건국대학교(서울캠)",
-      "동국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "동국대학교(서울캠)",
-    "admittedSlugs": [
-      "konkuk",
-      "dongguk",
-      "khu"
-    ],
-    "registeredSlug": "dongguk",
-    "admittedMajors": {
-      "건국대학교(서울캠)": "전기전자공학부",
-      "동국대학교(서울캠)": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.81등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-07-20T17:40:00.000Z"
   },
   {
     "id": "ca-w26-00722",
@@ -488055,99 +485812,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-01-18T18:29:00.000Z"
-  },
-  {
-    "id": "ca-w26-00738",
-    "admittedUniversities": [
-      "건국대학교(서울캠)",
-      "동국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "동국대학교(서울캠)",
-    "admittedSlugs": [
-      "konkuk",
-      "dongguk",
-      "khu"
-    ],
-    "registeredSlug": "dongguk",
-    "admittedMajors": {
-      "건국대학교(서울캠)": "전기전자공학부",
-      "동국대학교(서울캠)": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 99.3%"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-15T21:07:00.000Z"
-  },
-  {
-    "id": "ca-w26-00739",
-    "admittedUniversities": [
-      "건국대학교(서울캠)",
-      "동국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "동국대학교(서울캠)",
-    "admittedSlugs": [
-      "konkuk",
-      "dongguk",
-      "khu"
-    ],
-    "registeredSlug": "dongguk",
-    "admittedMajors": {
-      "건국대학교(서울캠)": "컴퓨터공학부",
-      "동국대학교(서울캠)": "컴퓨터공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.89등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-07-08T10:40:00.000Z"
-  },
-  {
-    "id": "ca-w26-00740",
-    "admittedUniversities": [
-      "건국대학교(서울캠)",
-      "동국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "동국대학교(서울캠)",
-    "admittedSlugs": [
-      "konkuk",
-      "dongguk",
-      "khu"
-    ],
-    "registeredSlug": "dongguk",
-    "admittedMajors": {
-      "건국대학교(서울캠)": "컴퓨터공학부",
-      "동국대학교(서울캠)": "컴퓨터공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.48등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-10-01T18:59:00.000Z"
   },
   {
     "id": "ca-w26-00741",
@@ -491648,37 +489312,6 @@
     "createdAt": "2024-07-24T20:39:00.000Z"
   },
   {
-    "id": "ca-w26-00863",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학과",
-      "중앙대학교": "컴퓨터공학과",
-      "경희대학교(서울캠)": "컴퓨터공학과"
-    },
-    "registeredMajor": "컴퓨터공학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.78등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-19T18:05:00.000Z"
-  },
-  {
     "id": "ca-w26-00864",
     "admittedUniversities": [
       "이화여자대학교",
@@ -492119,37 +489752,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-03-22T13:49:00.000Z"
-  },
-  {
-    "id": "ca-w26-00879",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학과",
-      "중앙대학교": "컴퓨터공학과",
-      "경희대학교(서울캠)": "컴퓨터공학과"
-    },
-    "registeredMajor": "컴퓨터공학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.34등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-07-20T19:38:00.000Z"
   },
   {
     "id": "ca-w26-00880",
@@ -493023,37 +490625,6 @@
     "createdAt": "2025-11-20T20:24:00.000Z"
   },
   {
-    "id": "ca-w26-00909",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "ewha",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학과",
-      "중앙대학교": "컴퓨터공학과",
-      "경희대학교(서울캠)": "컴퓨터공학과"
-    },
-    "registeredMajor": "컴퓨터공학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.62등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-09T17:08:00.000Z"
-  },
-  {
     "id": "ca-w26-00910",
     "admittedUniversities": [
       "이화여자대학교",
@@ -493346,37 +490917,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-06-11T13:11:00.000Z"
-  },
-  {
-    "id": "ca-w26-00920",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "ewha",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학과",
-      "중앙대학교": "컴퓨터공학과",
-      "경희대학교(서울캠)": "컴퓨터공학과"
-    },
-    "registeredMajor": "컴퓨터공학과",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.24등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-07-06T10:16:00.000Z"
   },
   {
     "id": "ca-w26-00921",
@@ -579475,35 +577015,6 @@
     "createdAt": "2024-07-26T12:00:00.000Z"
   },
   {
-    "id": "ca-w26-03803",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울대학교"
-    ],
-    "registeredUniversity": "서울대학교",
-    "admittedSlugs": [
-      "khu",
-      "snu"
-    ],
-    "registeredSlug": "snu",
-    "admittedMajors": {
-      "서울대학교": "컴퓨터공학부",
-      "경희대학교(서울캠)": "한의예과"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "현실적으로 봤을 때 입학 장학 조건 확인하고 부모님도 여기가 낫겠다 하셔서 최종 결정했습니다.",
-    "review": "현실적으로 봤을 때 입학 장학 조건 확인하고 부모님도 여기가 낫겠다 하셔서 최종 결정했습니다.",
-    "specs": {
-      "gpa": "1.06등급",
-      "scholarship": "성적우수 장학금"
-    },
-    "admissionType": "수시(일반전형)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-19T12:00:00.000Z"
-  },
-  {
     "id": "ca-w26-03804",
     "admittedUniversities": [
       "가천대학교",
@@ -592640,34 +590151,6 @@
     "createdAt": "2024-02-18T19:46:00.000Z"
   },
   {
-    "id": "ca-w26-04268",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 96.4%"
-    },
-    "admissionType": "정시 일반",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-24T20:25:00.000Z"
-  },
-  {
     "id": "ca-w26-04269",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -592722,119 +590205,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-04-02T13:14:00.000Z"
-  },
-  {
-    "id": "ca-w26-04271",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "한국외국어대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "여러모로 따져보니 학비랑 생활비 다 따져보니 여기가 훨씬 합리적이라 등록했어요.",
-    "review": "여러모로 따져보니 학비랑 생활비 다 따져보니 여기가 훨씬 합리적이라 등록했어요.",
-    "specs": {
-      "gpa": "1.35등급",
-      "scholarship": "국가장학금"
-    },
-    "admissionType": "수시 논술",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-08-06T21:38:00.000Z"
-  },
-  {
-    "id": "ca-w26-04272",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "한국외국어대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.46등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-04-14T18:42:00.000Z"
-  },
-  {
-    "id": "ca-w26-04273",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.55등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-05-11T21:18:00.000Z"
-  },
-  {
-    "id": "ca-w26-04274",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "솔직히 실험실 장비랑 연구 지원 분위기가 괜찮다는 얘기를 듣고 경희대로 확정 지었어요.",
-    "review": "솔직히 실험실 장비랑 연구 지원 분위기가 괜찮다는 얘기를 듣고 경희대로 확정 지었어요.",
-    "specs": {
-      "csat": "백분위 96.4%"
-    },
-    "admissionType": "정시 일반",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-08-14T15:16:00.000Z"
   },
   {
     "id": "ca-w26-04275",
@@ -592922,62 +590292,6 @@
     "createdAt": "2024-09-10T17:55:00.000Z"
   },
   {
-    "id": "ca-w26-04278",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.88등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-05-19T10:23:00.000Z"
-  },
-  {
-    "id": "ca-w26-04279",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.78등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-07-04T14:06:00.000Z"
-  },
-  {
     "id": "ca-w26-04280",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -593004,34 +590318,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-11-03T17:00:00.000Z"
-  },
-  {
-    "id": "ca-w26-04281",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "한국외국어대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.72등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-11-05T11:19:00.000Z"
   },
   {
     "id": "ca-w26-04282",
@@ -593061,62 +590347,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-02-06T15:46:00.000Z"
-  },
-  {
-    "id": "ca-w26-04283",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.22등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-02-11T21:31:00.000Z"
-  },
-  {
-    "id": "ca-w26-04284",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "한국외국어대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.42등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-16T14:45:00.000Z"
   },
   {
     "id": "ca-w26-04285",
@@ -593201,35 +590431,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-11-15T20:35:00.000Z"
-  },
-  {
-    "id": "ca-w26-04288",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "개인적으로는 수험 기간 내내 목표였던 컴퓨터공학부라 합격 뜨자마자 바로 등록했어요.",
-    "review": "개인적으로는 수험 기간 내내 목표였던 컴퓨터공학부라 합격 뜨자마자 바로 등록했어요.",
-    "specs": {
-      "csat": "백분위 95.5%",
-      "scholarship": "전액 장학금"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-10-18T11:01:00.000Z"
   },
   {
     "id": "ca-w26-04289",
@@ -593375,35 +590576,6 @@
     "createdAt": "2026-06-18T08:01:00.000Z"
   },
   {
-    "id": "ca-w26-04294",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "가성비 좋게 컴퓨터공학부 공부할 수 있는 곳 같아서 이쪽으로 정하게 됐어요.",
-    "review": "가성비 좋게 컴퓨터공학부 공부할 수 있는 곳 같아서 이쪽으로 정하게 됐어요.",
-    "specs": {
-      "gpa": "1.84등급",
-      "scholarship": "성적우수 장학금"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-04-20T09:11:00.000Z"
-  },
-  {
     "id": "ca-w26-04295",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -593489,34 +590661,6 @@
     "createdAt": "2024-07-27T16:52:00.000Z"
   },
   {
-    "id": "ca-w26-04298",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.28등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-18T14:29:00.000Z"
-  },
-  {
     "id": "ca-w26-04299",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -593544,34 +590688,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-09-22T13:23:00.000Z"
-  },
-  {
-    "id": "ca-w26-04300",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "길게 보고 주변 선배들 조언 듣고 고민 끝에 한국외국어대로 등록함.",
-    "review": "길게 보고 주변 선배들 조언 듣고 고민 끝에 한국외국어대로 등록함.",
-    "specs": {
-      "gpa": "1.42등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-04-26T15:36:00.000Z"
   },
   {
     "id": "ca-w26-04301",
@@ -593632,63 +590748,6 @@
     "createdAt": "2024-08-16T20:12:00.000Z"
   },
   {
-    "id": "ca-w26-04303",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "한국외국어대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.39등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-03T15:21:00.000Z"
-  },
-  {
-    "id": "ca-w26-04304",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "한국외국어대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.13등급",
-      "scholarship": "반액 장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-10T19:02:00.000Z"
-  },
-  {
     "id": "ca-w26-04305",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -593715,91 +590774,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-05-22T12:04:00.000Z"
-  },
-  {
-    "id": "ca-w26-04306",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "한국외국어대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.81등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-08-21T21:33:00.000Z"
-  },
-  {
-    "id": "ca-w26-04307",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.21등급",
-      "scholarship": "국가장학금"
-    },
-    "admissionType": "수시 논술",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-11-11T15:45:00.000Z"
-  },
-  {
-    "id": "ca-w26-04308",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.87등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-06-01T21:40:00.000Z"
   },
   {
     "id": "ca-w26-04309",
@@ -593831,34 +590805,6 @@
     "createdAt": "2025-03-19T16:45:00.000Z"
   },
   {
-    "id": "ca-w26-04310",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "경희대도 괜찮았지만 목표 대학에 딱 붙어줘서 미련 하나 없이 바로 정했음.",
-    "review": "경희대도 괜찮았지만 목표 대학에 딱 붙어줘서 미련 하나 없이 바로 정했음.",
-    "specs": {
-      "gpa": "1.33등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-08-20T18:43:00.000Z"
-  },
-  {
     "id": "ca-w26-04311",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -593885,62 +590831,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-09-24T10:51:00.000Z"
-  },
-  {
-    "id": "ca-w26-04312",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "의예과",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.90등급"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-05-24T21:14:00.000Z"
-  },
-  {
-    "id": "ca-w26-04313",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "한국외국어대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 97.0%"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-08-03T15:05:00.000Z"
   },
   {
     "id": "ca-w26-04314",
@@ -594397,34 +591287,6 @@
     "createdAt": "2025-01-05T21:16:00.000Z"
   },
   {
-    "id": "ca-w26-04330",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "서울시립대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "생각해 보니 관심 있는 분야 랩실이 여기 여러 곳 있어서 학부연구생 노리고 확정함.",
-    "review": "생각해 보니 관심 있는 분야 랩실이 여기 여러 곳 있어서 학부연구생 노리고 확정함.",
-    "specs": {
-      "gpa": "1.63등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-05-25T14:07:00.000Z"
-  },
-  {
     "id": "ca-w26-04331",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -594483,34 +591345,6 @@
     "createdAt": "2026-10-12T16:51:00.000Z"
   },
   {
-    "id": "ca-w26-04333",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "서울시립대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "서울시립대도 괜찮았지만 취업률이랑 진로 지원 시스템 비교해 보고 이쪽으로 왔어요.",
-    "review": "서울시립대도 괜찮았지만 취업률이랑 진로 지원 시스템 비교해 보고 이쪽으로 왔어요.",
-    "specs": {
-      "csat": "백분위 99.1%"
-    },
-    "admissionType": "정시 일반",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-04-18T21:16:00.000Z"
-  },
-  {
     "id": "ca-w26-04334",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -594539,34 +591373,6 @@
     "createdAt": "2025-01-21T15:49:00.000Z"
   },
   {
-    "id": "ca-w26-04335",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "서울시립대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.81등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-11-09T13:13:00.000Z"
-  },
-  {
     "id": "ca-w26-04336",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -594593,35 +591399,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-06-06T16:26:00.000Z"
-  },
-  {
-    "id": "ca-w26-04337",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "서울시립대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "여러모로 따져보니 졸업생 취업 현황이랑 동문 아웃풋 찾아보고 경희대로 마음 굳힘.",
-    "review": "여러모로 따져보니 졸업생 취업 현황이랑 동문 아웃풋 찾아보고 경희대로 마음 굳힘.",
-    "specs": {
-      "gpa": "1.26등급",
-      "scholarship": "반액 장학금"
-    },
-    "admissionType": "수시 교과",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-11T19:09:00.000Z"
   },
   {
     "id": "ca-w26-04338",
@@ -594734,63 +591511,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-07-19T20:47:00.000Z"
-  },
-  {
-    "id": "ca-w26-04342",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "서울시립대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "csat": "백분위 96.7%",
-      "scholarship": "반액 장학금"
-    },
-    "admissionType": "정시 일반",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-04-17T21:57:00.000Z"
-  },
-  {
-    "id": "ca-w26-04343",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "서울시립대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "생각해 보니 통학 시간 계산해 보니 왕복 1시간 넘게 차이 나서 경희대 쪽으로 최종 결정했습니다.",
-    "review": "생각해 보니 통학 시간 계산해 보니 왕복 1시간 넘게 차이 나서 경희대 쪽으로 최종 결정했습니다.",
-    "specs": {
-      "gpa": "1.62등급"
-    },
-    "admissionType": "수시 논술",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-04-04T19:31:00.000Z"
   },
   {
     "id": "ca-w26-04344",
@@ -594962,35 +591682,6 @@
     "createdAt": "2025-08-14T21:15:00.000Z"
   },
   {
-    "id": "ca-w26-04350",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "서울시립대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.92등급",
-      "scholarship": "전액 장학금"
-    },
-    "admissionType": "수시 교과",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-06T08:16:00.000Z"
-  },
-  {
     "id": "ca-w26-04351",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -595105,34 +591796,6 @@
     "createdAt": "2026-05-27T12:09:00.000Z"
   },
   {
-    "id": "ca-w26-04355",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "서울시립대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "경희대랑 두고 계속 저울질하다가 재학생 선배들한테 물어보니 전기전자공학부 분위기가 괜찮다고 해서 최종 등록했어요.",
-    "review": "경희대랑 두고 계속 저울질하다가 재학생 선배들한테 물어보니 전기전자공학부 분위기가 괜찮다고 해서 최종 등록했어요.",
-    "specs": {
-      "gpa": "1.18등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-05-02T13:26:00.000Z"
-  },
-  {
     "id": "ca-w26-04356",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -595188,34 +591851,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-07-11T22:35:00.000Z"
-  },
-  {
-    "id": "ca-w26-04358",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "한의예과",
-      "서울시립대학교": "기계공학과"
-    },
-    "registeredMajor": "기계공학과",
-    "quote": "경희대랑 고민하다 가족들이랑 상의한 끝에 실습 수업 비중이랑 전공 선택 폭이 마음에 들어서 서울시립대로 미련 없이 정했어요.",
-    "review": "경희대랑 고민하다 가족들이랑 상의한 끝에 실습 수업 비중이랑 전공 선택 폭이 마음에 들어서 서울시립대로 미련 없이 정했어요.",
-    "specs": {
-      "csat": "백분위 98.8%"
-    },
-    "admissionType": "정시 일반",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-09-01T17:11:00.000Z"
   },
   {
     "id": "ca-w26-04359",
@@ -595331,62 +591966,6 @@
     "createdAt": "2025-03-04T14:09:00.000Z"
   },
   {
-    "id": "ca-w26-04363",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "서울시립대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.40등급"
-    },
-    "admissionType": "수시 교과",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-11-10T19:58:00.000Z"
-  },
-  {
-    "id": "ca-w26-04364",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "서울시립대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.27등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-08-27T14:11:00.000Z"
-  },
-  {
     "id": "ca-w26-04365",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -595414,34 +591993,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-09T16:10:00.000Z"
-  },
-  {
-    "id": "ca-w26-04366",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "서울시립대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.54등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-21T19:00:00.000Z"
   },
   {
     "id": "ca-w26-04367",
@@ -595498,34 +592049,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-09-06T18:43:00.000Z"
-  },
-  {
-    "id": "ca-w26-04369",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "서울시립대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.76등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-21T09:48:00.000Z"
   },
   {
     "id": "ca-w26-04370",
@@ -595611,34 +592134,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-11-22T19:48:00.000Z"
-  },
-  {
-    "id": "ca-w26-04373",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학부",
-      "서울시립대학교": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "1.49등급"
-    },
-    "admissionType": "수시 학생부종합",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-05-28T15:05:00.000Z"
   },
   {
     "id": "ca-w26-04374",
@@ -678999,41 +675494,6 @@
     "createdAt": "2024-02-01T09:41:00.000Z"
   },
   {
-    "id": "ca-w27kr-sogang-vs-cau-031",
-    "admittedUniversities": [
-      "서강대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서강대학교",
-    "admittedSlugs": [
-      "sogang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "sogang",
-    "admittedMajors": {
-      "서강대학교": "컴퓨터공학과",
-      "중앙대학교": "컴퓨터공학과",
-      "경희대학교(서울캠)": "컴퓨터공학과"
-    },
-    "registeredMajor": "컴퓨터공학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(학종)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.16등급"
-    },
-    "admissionType": "수시(학종)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-03T09:50:00.000Z"
-  },
-  {
     "id": "ca-w27kr-sogang-vs-cau-032",
     "admittedUniversities": [
       "서강대학교",
@@ -679689,43 +676149,6 @@
     "createdAt": "2025-01-08T09:23:00.000Z"
   },
   {
-    "id": "ca-w27kr-sogang-vs-cau-052",
-    "admittedUniversities": [
-      "서강대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서강대학교",
-    "admittedSlugs": [
-      "sogang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "sogang",
-    "admittedMajors": {
-      "서강대학교": "전자공학과",
-      "중앙대학교": "전자공학과",
-      "경희대학교(서울캠)": "전자공학과"
-    },
-    "registeredMajor": "전자공학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "외국인 특별전형"
-    ],
-    "quote": "결국 지하철 한 번에 갈 수 있는 거리라 4년 다닐 거 생각해서 확정함.",
-    "review": "결국 지하철 한 번에 갈 수 있는 거리라 4년 다닐 거 생각해서 확정함.",
-    "specs": {
-      "gpa": "GPA 3.52/4.0",
-      "testScore": "TOPIK 6급",
-      "scholarship": "TOPIK 100% 감면"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-02-15T09:35:00.000Z"
-  },
-  {
     "id": "ca-w27kr-sogang-vs-cau-053",
     "admittedUniversities": [
       "서강대학교",
@@ -680262,41 +676685,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-02-09T09:32:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-sogang-vs-cau-069",
-    "admittedUniversities": [
-      "서강대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서강대학교",
-    "admittedSlugs": [
-      "sogang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "sogang",
-    "admittedMajors": {
-      "서강대학교": "컴퓨터공학과",
-      "중앙대학교": "컴퓨터공학과",
-      "경희대학교(서울캠)": "컴퓨터공학과"
-    },
-    "registeredMajor": "컴퓨터공학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 97.5%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-12T09:10:00.000Z"
   },
   {
     "id": "ca-w27kr-sogang-vs-cau-070",
@@ -681430,41 +677818,6 @@
     "createdAt": "2025-02-28T09:38:00.000Z"
   },
   {
-    "id": "ca-w27kr-sogang-vs-cau-104",
-    "admittedUniversities": [
-      "서강대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "sogang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "서강대학교": "전자공학과",
-      "중앙대학교": "전자공학과",
-      "경희대학교(서울캠)": "전자공학과"
-    },
-    "registeredMajor": "전자공학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(학종)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.56등급"
-    },
-    "admissionType": "수시(학종)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-07T09:12:00.000Z"
-  },
-  {
     "id": "ca-w27kr-sogang-vs-cau-105",
     "admittedUniversities": [
       "서강대학교",
@@ -682402,41 +678755,6 @@
     "createdAt": "2025-01-20T09:55:00.000Z"
   },
   {
-    "id": "ca-w27kr-hanyang-vs-cau-003",
-    "admittedUniversities": [
-      "한양대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한양대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "hanyang",
-    "admittedMajors": {
-      "한양대학교": "화학공학과",
-      "중앙대학교": "화학공학과",
-      "경희대학교(서울캠)": "화학공학과"
-    },
-    "registeredMajor": "화학공학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(가군)"
-    ],
-    "quote": "솔직히 석박사까지 생각 중이라 연구실 분위기 좋은 곳 위주로 보고 마음 굳혔어요.",
-    "review": "솔직히 석박사까지 생각 중이라 연구실 분위기 좋은 곳 위주로 보고 마음 굳혔어요.",
-    "specs": {
-      "testScore": "수능 백분위 97.9%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-18T09:54:00.000Z"
-  },
-  {
     "id": "ca-w27kr-hanyang-vs-cau-004",
     "admittedUniversities": [
       "한양대학교",
@@ -682976,41 +679294,6 @@
     "createdAt": "2026-01-21T09:17:00.000Z"
   },
   {
-    "id": "ca-w27kr-hanyang-vs-cau-020",
-    "admittedUniversities": [
-      "한양대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한양대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "hanyang",
-    "admittedMajors": {
-      "한양대학교": "기계공학부",
-      "중앙대학교": "기계공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 98.4%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-12T09:55:00.000Z"
-  },
-  {
     "id": "ca-w27kr-hanyang-vs-cau-021",
     "admittedUniversities": [
       "한양대학교",
@@ -683044,41 +679327,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-02-22T09:57:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-hanyang-vs-cau-022",
-    "admittedUniversities": [
-      "한양대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한양대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "hanyang",
-    "admittedMajors": {
-      "한양대학교": "기계공학부",
-      "중앙대학교": "기계공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.42등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-24T09:56:00.000Z"
   },
   {
     "id": "ca-w27kr-hanyang-vs-cau-023",
@@ -683215,41 +679463,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-10T09:58:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-hanyang-vs-cau-027",
-    "admittedUniversities": [
-      "한양대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한양대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "hanyang",
-    "admittedMajors": {
-      "한양대학교": "기계공학부",
-      "중앙대학교": "기계공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 98.5%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-28T09:44:00.000Z"
   },
   {
     "id": "ca-w27kr-hanyang-vs-cau-028",
@@ -683522,41 +679735,6 @@
     "createdAt": "2026-01-20T09:34:00.000Z"
   },
   {
-    "id": "ca-w27kr-hanyang-vs-cau-036",
-    "admittedUniversities": [
-      "한양대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한양대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "hanyang",
-    "admittedMajors": {
-      "한양대학교": "기계공학부",
-      "중앙대학교": "기계공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(가군)"
-    ],
-    "quote": "개인적으로는 에타랑 합격자 후기들 찾아보다가 한양대 쪽이 나랑 맞겠다 싶어 등록했어요.",
-    "review": "개인적으로는 에타랑 합격자 후기들 찾아보다가 한양대 쪽이 나랑 맞겠다 싶어 등록했어요.",
-    "specs": {
-      "testScore": "수능 백분위 96.8%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-12T09:29:00.000Z"
-  },
-  {
     "id": "ca-w27kr-hanyang-vs-cau-037",
     "admittedUniversities": [
       "한양대학교",
@@ -683689,76 +679867,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-04T09:42:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-hanyang-vs-cau-041",
-    "admittedUniversities": [
-      "한양대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한양대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "hanyang",
-    "admittedMajors": {
-      "한양대학교": "화학공학과",
-      "중앙대학교": "화학공학과",
-      "경희대학교(서울캠)": "화학공학과"
-    },
-    "registeredMajor": "화학공학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(교과)"
-    ],
-    "quote": "중앙대랑 끝까지 고민했는데 학부 때 프로젝트나 논문 참여할 기회가 열려 있어서 여기로 가기로 했어요.",
-    "review": "중앙대랑 끝까지 고민했는데 학부 때 프로젝트나 논문 참여할 기회가 열려 있어서 여기로 가기로 했어요.",
-    "specs": {
-      "gpa": "내신 1.18등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-20T09:24:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-hanyang-vs-cau-042",
-    "admittedUniversities": [
-      "한양대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한양대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "hanyang",
-    "admittedMajors": {
-      "한양대학교": "기계공학부",
-      "중앙대학교": "기계공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.39등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-02-14T09:48:00.000Z"
   },
   {
     "id": "ca-w27kr-hanyang-vs-cau-043",
@@ -683930,41 +680038,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-22T09:26:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-hanyang-vs-cau-048",
-    "admittedUniversities": [
-      "한양대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한양대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "hanyang",
-    "admittedMajors": {
-      "한양대학교": "기계공학부",
-      "중앙대학교": "기계공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(학종)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.26등급"
-    },
-    "admissionType": "수시(학종)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-21T09:17:00.000Z"
   },
   {
     "id": "ca-w27kr-hanyang-vs-cau-049",
@@ -685166,41 +681239,6 @@
     "createdAt": "2026-02-21T09:49:00.000Z"
   },
   {
-    "id": "ca-w27kr-hanyang-vs-cau-085",
-    "admittedUniversities": [
-      "한양대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "한양대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "hanyang",
-    "admittedMajors": {
-      "한양대학교": "기계공학부",
-      "중앙대학교": "기계공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(학종)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.68등급"
-    },
-    "admissionType": "수시(학종)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-01T09:54:00.000Z"
-  },
-  {
     "id": "ca-w27kr-hanyang-vs-cau-086",
     "admittedUniversities": [
       "한양대학교",
@@ -685773,41 +681811,6 @@
     "createdAt": "2024-01-15T09:42:00.000Z"
   },
   {
-    "id": "ca-w27kr-hanyang-vs-cau-103",
-    "admittedUniversities": [
-      "한양대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "한양대학교": "기계공학부",
-      "중앙대학교": "기계공학부",
-      "경희대학교(서울캠)": "기계공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(논술)"
-    ],
-    "quote": "한양대 쪽도 끌렸지만 학부연구생 참여 비율이 높다고 해서 미리 경험 쌓으려고 결정했어요.",
-    "review": "한양대 쪽도 끌렸지만 학부연구생 참여 비율이 높다고 해서 미리 경험 쌓으려고 결정했어요.",
-    "specs": {
-      "gpa": "내신 1.65등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-02T09:42:00.000Z"
-  },
-  {
     "id": "ca-w27kr-hanyang-vs-cau-104",
     "admittedUniversities": [
       "한양대학교",
@@ -686347,73 +682350,6 @@
     "createdAt": "2025-02-28T09:41:00.000Z"
   },
   {
-    "id": "ca-w27kr-hanyang-vs-cau-120",
-    "admittedUniversities": [
-      "한양대학교",
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "hanyang",
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "한양대학교": "화학공학과",
-      "중앙대학교": "화학공학과",
-      "경희대학교(서울캠)": "화학공학과"
-    },
-    "registeredMajor": "화학공학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 97.7%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-11T09:57:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-001",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.26등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-20T09:21:00.000Z"
-  },
-  {
     "id": "ca-w27kr-skku-vs-khu-002",
     "admittedUniversities": [
       "성균관대학교",
@@ -686844,38 +682780,6 @@
     "createdAt": "2024-01-20T09:33:00.000Z"
   },
   {
-    "id": "ca-w27kr-skku-vs-khu-015",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(다군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 98.4%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-27T09:49:00.000Z"
-  },
-  {
     "id": "ca-w27kr-skku-vs-khu-016",
     "admittedUniversities": [
       "성균관대학교",
@@ -687112,41 +683016,6 @@
     "createdAt": "2024-02-01T09:10:00.000Z"
   },
   {
-    "id": "ca-w27kr-skku-vs-khu-023",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)",
-      "한양대학교"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu",
-      "hanyang"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과",
-      "한양대학교": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(다군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 99.0%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-14T09:29:00.000Z"
-  },
-  {
     "id": "ca-w27kr-skku-vs-khu-024",
     "admittedUniversities": [
       "성균관대학교",
@@ -687180,38 +683049,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-01T09:17:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-025",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 98.3%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-15T09:22:00.000Z"
   },
   {
     "id": "ca-w27kr-skku-vs-khu-026",
@@ -687345,41 +683182,6 @@
     "createdAt": "2026-01-26T09:14:00.000Z"
   },
   {
-    "id": "ca-w27kr-skku-vs-khu-030",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과",
-      "서울시립대학교": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(논술)"
-    ],
-    "quote": "현실적으로 봤을 때 국제학과 커리큘럼을 홈페이지에서 꼼꼼히 비교해 보고 성균관대로 최종 등록했어요.",
-    "review": "현실적으로 봤을 때 국제학과 커리큘럼을 홈페이지에서 꼼꼼히 비교해 보고 성균관대로 최종 등록했어요.",
-    "specs": {
-      "gpa": "내신 1.23등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-23T09:59:00.000Z"
-  },
-  {
     "id": "ca-w27kr-skku-vs-khu-031",
     "admittedUniversities": [
       "성균관대학교",
@@ -687410,73 +683212,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-03T09:10:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-032",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)",
-      "한양대학교"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu",
-      "hanyang"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과",
-      "한양대학교": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 98.8%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-22T09:52:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-033",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.65등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-21T09:31:00.000Z"
   },
   {
     "id": "ca-w27kr-skku-vs-khu-034",
@@ -687547,38 +683282,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-02-28T09:26:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-036",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(나군)"
-    ],
-    "quote": "수업 분위기랑 학생들 평판 찾아보고 결국 성균관대로 가기로 함.",
-    "review": "수업 분위기랑 학생들 평판 찾아보고 결국 성균관대로 가기로 함.",
-    "specs": {
-      "testScore": "수능 백분위 95.9%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-06T09:36:00.000Z"
   },
   {
     "id": "ca-w27kr-skku-vs-khu-037",
@@ -687712,41 +683415,6 @@
     "createdAt": "2026-02-27T09:21:00.000Z"
   },
   {
-    "id": "ca-w27kr-skku-vs-khu-041",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)",
-      "한양대학교"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu",
-      "hanyang"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과",
-      "한양대학교": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(다군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 97.6%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-19T09:26:00.000Z"
-  },
-  {
     "id": "ca-w27kr-skku-vs-khu-042",
     "admittedUniversities": [
       "성균관대학교",
@@ -687878,38 +683546,6 @@
     "createdAt": "2025-02-26T09:47:00.000Z"
   },
   {
-    "id": "ca-w27kr-skku-vs-khu-046",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.54등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-15T09:15:00.000Z"
-  },
-  {
     "id": "ca-w27kr-skku-vs-khu-047",
     "admittedUniversities": [
       "성균관대학교",
@@ -688007,38 +683643,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-26T09:46:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-050",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(가군)"
-    ],
-    "quote": "여러모로 따져보니 면접 보러 갔을 때 학교 분위기가 유독 마음에 남아서 성균관대로 크게 망설이지 않고 정했어요.",
-    "review": "여러모로 따져보니 면접 보러 갔을 때 학교 분위기가 유독 마음에 남아서 성균관대로 크게 망설이지 않고 정했어요.",
-    "specs": {
-      "testScore": "수능 백분위 99.1%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-28T09:57:00.000Z"
   },
   {
     "id": "ca-w27kr-skku-vs-khu-051",
@@ -688204,38 +683808,6 @@
     "createdAt": "2026-02-25T09:22:00.000Z"
   },
   {
-    "id": "ca-w27kr-skku-vs-khu-056",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(교과)"
-    ],
-    "quote": "생각해 보니 집에서 30분 안팎으로 다닐 수 있어서 체력 아끼려고 성균관대로 등록함.",
-    "review": "생각해 보니 집에서 30분 안팎으로 다닐 수 있어서 체력 아끼려고 성균관대로 등록함.",
-    "specs": {
-      "gpa": "내신 1.62등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-05T09:38:00.000Z"
-  },
-  {
     "id": "ca-w27kr-skku-vs-khu-057",
     "admittedUniversities": [
       "성균관대학교",
@@ -688266,41 +683838,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-02T09:43:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-058",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)",
-      "한양대학교"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu",
-      "hanyang"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과",
-      "한양대학교": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.46등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-06T09:22:00.000Z"
   },
   {
     "id": "ca-w27kr-skku-vs-khu-059",
@@ -689071,41 +684608,6 @@
     "createdAt": "2026-01-28T09:19:00.000Z"
   },
   {
-    "id": "ca-w27kr-skku-vs-khu-082",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과",
-      "중앙대학교": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.45등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-02-02T09:32:00.000Z"
-  },
-  {
     "id": "ca-w27kr-skku-vs-khu-083",
     "admittedUniversities": [
       "성균관대학교",
@@ -689136,41 +684638,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-01-28T09:49:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-084",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "성균관대학교",
-    "admittedSlugs": [
-      "skku",
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "skku",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과",
-      "중앙대학교": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.13등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-26T09:40:00.000Z"
   },
   {
     "id": "ca-w27kr-skku-vs-khu-085",
@@ -689507,73 +684974,6 @@
     "createdAt": "2025-01-12T09:19:00.000Z"
   },
   {
-    "id": "ca-w27kr-skku-vs-khu-095",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "skku",
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과",
-      "서울시립대학교": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(나군)"
-    ],
-    "quote": "길게 보고 통학 시간 계산해 보니 왕복 1시간 넘게 차이 나서 여기 쪽으로 등록하게 됐어요.",
-    "review": "길게 보고 통학 시간 계산해 보니 왕복 1시간 넘게 차이 나서 여기 쪽으로 등록하게 됐어요.",
-    "specs": {
-      "testScore": "수능 백분위 96.5%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-26T09:58:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-096",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.68등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-16T09:22:00.000Z"
-  },
-  {
     "id": "ca-w27kr-skku-vs-khu-097",
     "admittedUniversities": [
       "성균관대학교",
@@ -689636,73 +685036,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-02-18T09:11:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-099",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 99.0%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-10T09:49:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-100",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "skku",
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과",
-      "서울시립대학교": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 99.2%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-07T09:15:00.000Z"
   },
   {
     "id": "ca-w27kr-skku-vs-khu-101",
@@ -689836,102 +685169,6 @@
     "createdAt": "2025-02-17T09:21:00.000Z"
   },
   {
-    "id": "ca-w27kr-skku-vs-khu-105",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(논술)"
-    ],
-    "quote": "성균관대랑 비교해 보다가 수업 분위기랑 학생들 평판 찾아보고 결국 이쪽으로 크게 망설이지 않고 정했어요.",
-    "review": "성균관대랑 비교해 보다가 수업 분위기랑 학생들 평판 찾아보고 결국 이쪽으로 크게 망설이지 않고 정했어요.",
-    "specs": {
-      "gpa": "내신 1.37등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-26T09:10:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-106",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(가군)"
-    ],
-    "quote": "성균관대도 괜찮았지만 교수진 전공 분야 찾아보니 관심 있는 쪽 연구하시는 분이 여기 계셔서 마음 굳혔어요.",
-    "review": "성균관대도 괜찮았지만 교수진 전공 분야 찾아보니 관심 있는 쪽 연구하시는 분이 여기 계셔서 마음 굳혔어요.",
-    "specs": {
-      "testScore": "수능 백분위 97.1%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-02-27T09:22:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-107",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.49등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-28T09:24:00.000Z"
-  },
-  {
     "id": "ca-w27kr-skku-vs-khu-108",
     "admittedUniversities": [
       "성균관대학교",
@@ -690028,38 +685265,6 @@
     "createdAt": "2025-01-26T09:38:00.000Z"
   },
   {
-    "id": "ca-w27kr-skku-vs-khu-111",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 98.0%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-05T09:48:00.000Z"
-  },
-  {
     "id": "ca-w27kr-skku-vs-khu-112",
     "admittedUniversities": [
       "성균관대학교",
@@ -690122,41 +685327,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-04T09:10:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-114",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "skku",
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과",
-      "중앙대학교": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "정시(다군)"
-    ],
-    "quote": "무엇보다 글로벌 교류 프로그램이랑 어학 지원이 괜찮아 보여서 정했어요.",
-    "review": "무엇보다 글로벌 교류 프로그램이랑 어학 지원이 괜찮아 보여서 정했어요.",
-    "specs": {
-      "testScore": "수능 백분위 97.1%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-02-08T09:47:00.000Z"
   },
   {
     "id": "ca-w27kr-skku-vs-khu-115",
@@ -690259,73 +685429,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-02-24T09:20:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-118",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "skku",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.60등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-03T09:50:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-skku-vs-khu-119",
-    "admittedUniversities": [
-      "성균관대학교",
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "skku",
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "성균관대학교": "국제학과",
-      "경희대학교(서울캠)": "국제학과",
-      "중앙대학교": "국제학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [
-      "서성한 vs 중경외시",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.53등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-15T09:19:00.000Z"
   },
   {
     "id": "ca-w27kr-skku-vs-khu-120",
@@ -694457,38 +689560,6 @@
     "createdAt": "2025-01-20T09:22:00.000Z"
   },
   {
-    "id": "ca-w27kr-khu-vs-uos-004",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 94.3%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-26T09:28:00.000Z"
-  },
-  {
     "id": "ca-w27kr-khu-vs-uos-005",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -694621,70 +689692,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-02-12T09:43:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-khu-vs-uos-009",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.25등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-08T09:13:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-khu-vs-uos-010",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "정시(다군)"
-    ],
-    "quote": "가족들이랑 얘기해 보고 전자전기컴퓨터공학부 쪽으로 바로 입학해서 배울 수 있는 게 좋아서 마음 굳혔어요.",
-    "review": "가족들이랑 얘기해 보고 전자전기컴퓨터공학부 쪽으로 바로 입학해서 배울 수 있는 게 좋아서 마음 굳혔어요.",
-    "specs": {
-      "testScore": "수능 백분위 89.3%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-03T09:34:00.000Z"
   },
   {
     "id": "ca-w27kr-khu-vs-uos-011",
@@ -695029,38 +690036,6 @@
     "createdAt": "2026-02-11T09:26:00.000Z"
   },
   {
-    "id": "ca-w27kr-khu-vs-uos-021",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.89등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-05T09:50:00.000Z"
-  },
-  {
     "id": "ca-w27kr-khu-vs-uos-022",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -695091,38 +690066,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-01-16T09:19:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-khu-vs-uos-023",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "정시(다군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 92.6%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-19T09:28:00.000Z"
   },
   {
     "id": "ca-w27kr-khu-vs-uos-024",
@@ -695396,41 +690339,6 @@
     "createdAt": "2024-02-17T09:35:00.000Z"
   },
   {
-    "id": "ca-w27kr-khu-vs-uos-032",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부",
-      "중앙대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 90.1%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-16T09:39:00.000Z"
-  },
-  {
     "id": "ca-w27kr-khu-vs-uos-033",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -695624,41 +690532,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-02-24T09:10:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-khu-vs-uos-039",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부",
-      "한국외국어대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "정시(다군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 94.6%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-10T09:23:00.000Z"
   },
   {
     "id": "ca-w27kr-khu-vs-uos-040",
@@ -695931,41 +690804,6 @@
     "createdAt": "2025-02-17T09:44:00.000Z"
   },
   {
-    "id": "ca-w27kr-khu-vs-uos-048",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교",
-      "건국대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos",
-      "konkuk"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부",
-      "건국대학교(서울캠)": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "수시(논술)"
-    ],
-    "quote": "가족들이랑 얘기해 보고 실제로 통학 동선 한 번 타보고 나서 바로 경희대로 마음 굳혔어요.",
-    "review": "가족들이랑 얘기해 보고 실제로 통학 동선 한 번 타보고 나서 바로 경희대로 마음 굳혔어요.",
-    "specs": {
-      "gpa": "내신 2.79등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-14T09:27:00.000Z"
-  },
-  {
     "id": "ca-w27kr-khu-vs-uos-049",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -695996,38 +690834,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-10T09:42:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-khu-vs-uos-050",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "정시(다군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 91.7%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-21T09:28:00.000Z"
   },
   {
     "id": "ca-w27kr-khu-vs-uos-051",
@@ -696126,38 +690932,6 @@
     "createdAt": "2026-01-19T09:57:00.000Z"
   },
   {
-    "id": "ca-w27kr-khu-vs-uos-054",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.56등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-02T09:15:00.000Z"
-  },
-  {
     "id": "ca-w27kr-khu-vs-uos-055",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -696225,41 +690999,6 @@
     "createdAt": "2024-02-26T09:46:00.000Z"
   },
   {
-    "id": "ca-w27kr-khu-vs-uos-057",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부",
-      "한국외국어대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 91.4%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-02-15T09:11:00.000Z"
-  },
-  {
     "id": "ca-w27kr-khu-vs-uos-058",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -696324,38 +691063,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-02-12T09:58:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-khu-vs-uos-060",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "수시(교과)"
-    ],
-    "quote": "전자전기컴퓨터공학부 쪽으로 바로 입학해서 배울 수 있는 게 좋아서 왔음.",
-    "review": "전자전기컴퓨터공학부 쪽으로 바로 입학해서 배울 수 있는 게 좋아서 왔음.",
-    "specs": {
-      "gpa": "내신 2.32등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-27T09:43:00.000Z"
   },
   {
     "id": "ca-w27kr-khu-vs-uos-061",
@@ -696561,38 +691268,6 @@
     "createdAt": "2025-02-01T09:47:00.000Z"
   },
   {
-    "id": "ca-w27kr-khu-vs-uos-067",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "정시(가군)"
-    ],
-    "quote": "가장 가고 싶던 전자전기컴퓨터공학부라 다른 조건 안 따지고 결정함.",
-    "review": "가장 가고 싶던 전자전기컴퓨터공학부라 다른 조건 안 따지고 결정함.",
-    "specs": {
-      "testScore": "수능 백분위 92.2%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-04T09:53:00.000Z"
-  },
-  {
     "id": "ca-w27kr-khu-vs-uos-068",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -696626,38 +691301,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-20T09:21:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-khu-vs-uos-069",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.84등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-15T09:38:00.000Z"
   },
   {
     "id": "ca-w27kr-khu-vs-uos-070",
@@ -696961,38 +691604,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-19T09:41:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-khu-vs-uos-079",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 92.1%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-04T09:26:00.000Z"
   },
   {
     "id": "ca-w27kr-khu-vs-uos-080",
@@ -697668,38 +692279,6 @@
     "createdAt": "2026-02-10T09:30:00.000Z"
   },
   {
-    "id": "ca-w27kr-khu-vs-uos-100",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "정시(다군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 91.9%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-01T09:55:00.000Z"
-  },
-  {
     "id": "ca-w27kr-khu-vs-uos-101",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -697733,38 +692312,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-01-02T09:22:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-khu-vs-uos-102",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 92.9%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-10T09:12:00.000Z"
   },
   {
     "id": "ca-w27kr-khu-vs-uos-103",
@@ -697902,38 +692449,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-01-02T09:58:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-khu-vs-uos-107",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.64등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-24T09:33:00.000Z"
   },
   {
     "id": "ca-w27kr-khu-vs-uos-108",
@@ -698335,38 +692850,6 @@
     "createdAt": "2024-01-24T09:17:00.000Z"
   },
   {
-    "id": "ca-w27kr-khu-vs-uos-120",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "서울시립대학교"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "khu",
-      "uos"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부",
-      "서울시립대학교": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 라이벌",
-      "수시(학종)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.05등급"
-    },
-    "admissionType": "수시(학종)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-05T09:55:00.000Z"
-  },
-  {
     "id": "ca-w27kr-ewha-vs-khu-001",
     "admittedUniversities": [
       "이화여자대학교",
@@ -698400,38 +692883,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-25T09:36:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-ewha-vs-khu-002",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.59등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-15T09:42:00.000Z"
   },
   {
     "id": "ca-w27kr-ewha-vs-khu-003",
@@ -698874,38 +693325,6 @@
     "createdAt": "2025-02-10T09:26:00.000Z"
   },
   {
-    "id": "ca-w27kr-ewha-vs-khu-016",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.80등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-21T09:43:00.000Z"
-  },
-  {
     "id": "ca-w27kr-ewha-vs-khu-017",
     "admittedUniversities": [
       "이화여자대학교",
@@ -698971,38 +693390,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-05T09:14:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-ewha-vs-khu-019",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.20등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-26T09:21:00.000Z"
   },
   {
     "id": "ca-w27kr-ewha-vs-khu-020",
@@ -699479,38 +693866,6 @@
     "createdAt": "2024-01-21T09:52:00.000Z"
   },
   {
-    "id": "ca-w27kr-ewha-vs-khu-034",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "수시(학종)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.01등급"
-    },
-    "admissionType": "수시(학종)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-28T09:26:00.000Z"
-  },
-  {
     "id": "ca-w27kr-ewha-vs-khu-035",
     "admittedUniversities": [
       "이화여자대학교",
@@ -699546,38 +693901,6 @@
     "createdAt": "2026-01-14T09:32:00.000Z"
   },
   {
-    "id": "ca-w27kr-ewha-vs-khu-036",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "정시(다군)"
-    ],
-    "quote": "무엇보다 주변 선배들 조언 듣고 고민 끝에 이화여자대로 왔어요.",
-    "review": "무엇보다 주변 선배들 조언 듣고 고민 끝에 이화여자대로 왔어요.",
-    "specs": {
-      "testScore": "수능 백분위 92.0%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-03T09:32:00.000Z"
-  },
-  {
     "id": "ca-w27kr-ewha-vs-khu-037",
     "admittedUniversities": [
       "이화여자대학교",
@@ -699608,38 +693931,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-13T09:46:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-ewha-vs-khu-038",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "정시(다군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 93.2%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-27T09:20:00.000Z"
   },
   {
     "id": "ca-w27kr-ewha-vs-khu-039",
@@ -699841,38 +694132,6 @@
     "createdAt": "2024-01-24T09:28:00.000Z"
   },
   {
-    "id": "ca-w27kr-ewha-vs-khu-045",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "수시(학종)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.17등급"
-    },
-    "admissionType": "수시(학종)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-12T09:54:00.000Z"
-  },
-  {
     "id": "ca-w27kr-ewha-vs-khu-046",
     "admittedUniversities": [
       "이화여자대학교",
@@ -700010,38 +694269,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-02-20T09:31:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-ewha-vs-khu-050",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.28등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-27T09:18:00.000Z"
   },
   {
     "id": "ca-w27kr-ewha-vs-khu-051",
@@ -700219,102 +694446,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-02-15T09:19:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-ewha-vs-khu-056",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "수시(학종)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.72등급"
-    },
-    "admissionType": "수시(학종)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-07T09:33:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-ewha-vs-khu-057",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "수시(학종)"
-    ],
-    "quote": "솔직히 석박사까지 생각 중이라 연구실 분위기 좋은 곳 위주로 보고 가기로 했어요.",
-    "review": "솔직히 석박사까지 생각 중이라 연구실 분위기 좋은 곳 위주로 보고 가기로 했어요.",
-    "specs": {
-      "gpa": "내신 2.04등급"
-    },
-    "admissionType": "수시(학종)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-09T09:39:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-ewha-vs-khu-058",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "이화여자대학교",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "ewha",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 93.1%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-10T09:32:00.000Z"
   },
   {
     "id": "ca-w27kr-ewha-vs-khu-059",
@@ -700724,41 +694855,6 @@
     "createdAt": "2025-02-02T09:26:00.000Z"
   },
   {
-    "id": "ca-w27kr-ewha-vs-khu-071",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)",
-      "숙명여자대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "ewha",
-      "khu",
-      "sookmyung"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공",
-      "숙명여자대학교": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "정시(가군)"
-    ],
-    "quote": "여러모로 따져보니 실험·실습 환경이 잘 갖춰져 있어서 연구 쪽 진로 잡기 좋아 보였어요.",
-    "review": "여러모로 따져보니 실험·실습 환경이 잘 갖춰져 있어서 연구 쪽 진로 잡기 좋아 보였어요.",
-    "specs": {
-      "testScore": "수능 백분위 92.5%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-28T09:27:00.000Z"
-  },
-  {
     "id": "ca-w27kr-ewha-vs-khu-072",
     "admittedUniversities": [
       "이화여자대학교",
@@ -700988,72 +695084,6 @@
     "createdAt": "2025-01-13T09:36:00.000Z"
   },
   {
-    "id": "ca-w27kr-ewha-vs-khu-079",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.71등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-16T09:27:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-ewha-vs-khu-080",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "외국인 특별전형"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "GPA 3.66/4.0",
-      "testScore": "TOPIK 6급",
-      "scholarship": "GKS 정부장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-10T09:59:00.000Z"
-  },
-  {
     "id": "ca-w27kr-ewha-vs-khu-081",
     "admittedUniversities": [
       "이화여자대학교",
@@ -701119,43 +695149,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-01-24T09:37:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-ewha-vs-khu-083",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)",
-      "중앙대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "ewha",
-      "khu",
-      "cau"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공",
-      "중앙대학교": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "외국인 특별전형"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "GPA 3.50/4.0",
-      "testScore": "IELTS 6.5 / TOPIK 4급",
-      "scholarship": "입학성적 30% 장학"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-06T09:34:00.000Z"
   },
   {
     "id": "ca-w27kr-ewha-vs-khu-084",
@@ -701660,38 +695653,6 @@
     "createdAt": "2025-01-22T09:33:00.000Z"
   },
   {
-    "id": "ca-w27kr-ewha-vs-khu-099",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "수시(교과)"
-    ],
-    "quote": "솔직히 내가 배우고 싶은 세부 과목들이 이쪽에 더 잘 개설돼 있어서 왔음.",
-    "review": "솔직히 내가 배우고 싶은 세부 과목들이 이쪽에 더 잘 개설돼 있어서 왔음.",
-    "specs": {
-      "gpa": "내신 1.80등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-12T09:25:00.000Z"
-  },
-  {
     "id": "ca-w27kr-ewha-vs-khu-100",
     "admittedUniversities": [
       "이화여자대학교",
@@ -702033,41 +695994,6 @@
     "createdAt": "2025-02-28T09:54:00.000Z"
   },
   {
-    "id": "ca-w27kr-ewha-vs-khu-110",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)",
-      "숙명여자대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "ewha",
-      "khu",
-      "sookmyung"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공",
-      "숙명여자대학교": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 93.8%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-02T09:26:00.000Z"
-  },
-  {
     "id": "ca-w27kr-ewha-vs-khu-111",
     "admittedUniversities": [
       "이화여자대학교",
@@ -702168,38 +696094,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-01-17T09:38:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-ewha-vs-khu-114",
-    "admittedUniversities": [
-      "이화여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "ewha",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "이화여자대학교": "컴퓨터공학전공",
-      "경희대학교(서울캠)": "컴퓨터공학전공"
-    },
-    "registeredMajor": "컴퓨터공학전공",
-    "reasonTags": [
-      "인서울 상위권",
-      "수시(논술)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.73등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-10T09:21:00.000Z"
   },
   {
     "id": "ca-w27kr-ewha-vs-khu-115",
@@ -706653,41 +700547,6 @@
     "createdAt": "2026-02-22T09:11:00.000Z"
   },
   {
-    "id": "ca-w27kr-cau-vs-konkuk-023",
-    "admittedUniversities": [
-      "중앙대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "전기전자공학부",
-      "건국대학교(서울캠)": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "중경외시 vs 건동홍",
-      "정시(다군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 94.0%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-14T09:24:00.000Z"
-  },
-  {
     "id": "ca-w27kr-cau-vs-konkuk-024",
     "admittedUniversities": [
       "중앙대학교",
@@ -708029,41 +701888,6 @@
     "createdAt": "2026-02-28T09:14:00.000Z"
   },
   {
-    "id": "ca-w27kr-cau-vs-konkuk-064",
-    "admittedUniversities": [
-      "중앙대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "컴퓨터공학부",
-      "건국대학교(서울캠)": "컴퓨터공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 vs 건동홍",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.62등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-18T09:54:00.000Z"
-  },
-  {
     "id": "ca-w27kr-cau-vs-konkuk-065",
     "admittedUniversities": [
       "중앙대학교",
@@ -708097,43 +701921,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-01-23T09:18:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-cau-vs-konkuk-066",
-    "admittedUniversities": [
-      "중앙대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "컴퓨터공학부",
-      "건국대학교(서울캠)": "컴퓨터공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "중경외시 vs 건동홍",
-      "외국인 특별전형"
-    ],
-    "quote": "집에서 30분 안팎으로 다닐 수 있어서 체력 아끼려고 이쪽으로 마음 굳혔어요.",
-    "review": "집에서 30분 안팎으로 다닐 수 있어서 체력 아끼려고 이쪽으로 마음 굳혔어요.",
-    "specs": {
-      "gpa": "GPA 3.57/4.0",
-      "testScore": "TOPIK 4급",
-      "scholarship": "입학성적 30% 장학"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-25T09:36:00.000Z"
   },
   {
     "id": "ca-w27kr-cau-vs-konkuk-067",
@@ -708267,43 +702054,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-02-21T09:38:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-cau-vs-konkuk-071",
-    "admittedUniversities": [
-      "중앙대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "전기전자공학부",
-      "건국대학교(서울캠)": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "중경외시 vs 건동홍",
-      "외국인 특별전형"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "GPA 3.91/4.0",
-      "testScore": "TOPIK 6급",
-      "scholarship": "입학성적 30% 장학"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-14T09:35:00.000Z"
   },
   {
     "id": "ca-w27kr-cau-vs-konkuk-072",
@@ -708798,41 +702548,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-16T09:26:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-cau-vs-konkuk-087",
-    "admittedUniversities": [
-      "중앙대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "건국대학교(서울캠)",
-    "admittedSlugs": [
-      "cau",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "konkuk",
-    "admittedMajors": {
-      "중앙대학교": "전기전자공학부",
-      "건국대학교(서울캠)": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "중경외시 vs 건동홍",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.85등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-24T09:32:00.000Z"
   },
   {
     "id": "ca-w27kr-cau-vs-konkuk-088",
@@ -709630,41 +703345,6 @@
     "createdAt": "2024-01-13T09:34:00.000Z"
   },
   {
-    "id": "ca-w27kr-cau-vs-konkuk-112",
-    "admittedUniversities": [
-      "중앙대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "건국대학교(서울캠)",
-    "admittedSlugs": [
-      "cau",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "konkuk",
-    "admittedMajors": {
-      "중앙대학교": "전기전자공학부",
-      "건국대학교(서울캠)": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "중경외시 vs 건동홍",
-      "수시(학종)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.83등급"
-    },
-    "admissionType": "수시(학종)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-23T09:20:00.000Z"
-  },
-  {
     "id": "ca-w27kr-cau-vs-konkuk-113",
     "admittedUniversities": [
       "중앙대학교",
@@ -709695,41 +703375,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-27T09:15:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-cau-vs-konkuk-114",
-    "admittedUniversities": [
-      "중앙대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "건국대학교(서울캠)",
-    "admittedSlugs": [
-      "cau",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "konkuk",
-    "admittedMajors": {
-      "중앙대학교": "전기전자공학부",
-      "건국대학교(서울캠)": "전기전자공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "중경외시 vs 건동홍",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.90등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-12T09:55:00.000Z"
   },
   {
     "id": "ca-w27kr-cau-vs-konkuk-115",
@@ -711293,41 +704938,6 @@
     "createdAt": "2025-01-26T09:33:00.000Z"
   },
   {
-    "id": "ca-w27kr-uos-vs-konkuk-047",
-    "admittedUniversities": [
-      "서울시립대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "uos",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "서울시립대학교": "기계공학과",
-      "건국대학교(서울캠)": "기계공학과",
-      "경희대학교(서울캠)": "기계공학과"
-    },
-    "registeredMajor": "기계공학과",
-    "reasonTags": [
-      "인서울 핵심비교",
-      "정시(다군)"
-    ],
-    "quote": "건국대랑 비교해 보다가 신입생 기숙사 배정 조건이 좋아서 지방에서 올라와 살기 편할 것 같아 왔음.",
-    "review": "건국대랑 비교해 보다가 신입생 기숙사 배정 조건이 좋아서 지방에서 올라와 살기 편할 것 같아 왔음.",
-    "specs": {
-      "testScore": "수능 백분위 91.9%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-23T09:51:00.000Z"
-  },
-  {
     "id": "ca-w27kr-uos-vs-konkuk-048",
     "admittedUniversities": [
       "서울시립대학교",
@@ -711564,41 +705174,6 @@
     "createdAt": "2026-02-18T09:13:00.000Z"
   },
   {
-    "id": "ca-w27kr-uos-vs-konkuk-055",
-    "admittedUniversities": [
-      "서울시립대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "uos",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "서울시립대학교": "기계공학과",
-      "건국대학교(서울캠)": "기계공학과",
-      "경희대학교(서울캠)": "기계공학과"
-    },
-    "registeredMajor": "기계공학과",
-    "reasonTags": [
-      "인서울 핵심비교",
-      "정시(가군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 90.2%"
-    },
-    "admissionType": "정시(가군)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-16T09:23:00.000Z"
-  },
-  {
     "id": "ca-w27kr-uos-vs-konkuk-056",
     "admittedUniversities": [
       "서울시립대학교",
@@ -711632,41 +705207,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-01-19T09:59:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-uos-vs-konkuk-057",
-    "admittedUniversities": [
-      "서울시립대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "uos",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "서울시립대학교": "전자전기컴퓨터공학부",
-      "건국대학교(서울캠)": "전자전기컴퓨터공학부",
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "인서울 핵심비교",
-      "수시(논술)"
-    ],
-    "quote": "여러모로 따져보니 국립대라 등록금 차이가 꽤 커서 서울시립대로 최종 결정했습니다.",
-    "review": "여러모로 따져보니 국립대라 등록금 차이가 꽤 커서 서울시립대로 최종 결정했습니다.",
-    "specs": {
-      "gpa": "내신 2.59등급"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-06T09:50:00.000Z"
   },
   {
     "id": "ca-w27kr-uos-vs-konkuk-058",
@@ -711859,41 +705399,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-02-12T09:21:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-uos-vs-konkuk-064",
-    "admittedUniversities": [
-      "서울시립대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "서울시립대학교",
-    "admittedSlugs": [
-      "uos",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "uos",
-    "admittedMajors": {
-      "서울시립대학교": "기계공학과",
-      "건국대학교(서울캠)": "기계공학과",
-      "경희대학교(서울캠)": "기계공학과"
-    },
-    "registeredMajor": "기계공학과",
-    "reasonTags": [
-      "인서울 핵심비교",
-      "정시(다군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 94.5%"
-    },
-    "admissionType": "정시(다군)",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-01-25T09:33:00.000Z"
   },
   {
     "id": "ca-w27kr-uos-vs-konkuk-065",
@@ -712525,41 +706030,6 @@
     "createdAt": "2026-01-20T09:21:00.000Z"
   },
   {
-    "id": "ca-w27kr-uos-vs-konkuk-084",
-    "admittedUniversities": [
-      "서울시립대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "건국대학교(서울캠)",
-    "admittedSlugs": [
-      "uos",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "konkuk",
-    "admittedMajors": {
-      "서울시립대학교": "전자전기컴퓨터공학부",
-      "건국대학교(서울캠)": "전자전기컴퓨터공학부",
-      "경희대학교(서울캠)": "전자전기컴퓨터공학부"
-    },
-    "registeredMajor": "전자전기컴퓨터공학부",
-    "reasonTags": [
-      "인서울 핵심비교",
-      "수시(교과)"
-    ],
-    "quote": "가족들이랑 얘기해 보고 선배들 취업처 보니까 내가 가고 싶은 업계가 많아서 망설임 없이 마음 굳혔어요.",
-    "review": "가족들이랑 얘기해 보고 선배들 취업처 보니까 내가 가고 싶은 업계가 많아서 망설임 없이 마음 굳혔어요.",
-    "specs": {
-      "gpa": "내신 2.78등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-13T09:50:00.000Z"
-  },
-  {
     "id": "ca-w27kr-uos-vs-konkuk-085",
     "admittedUniversities": [
       "서울시립대학교",
@@ -712893,41 +706363,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-25T09:59:00.000Z"
-  },
-  {
-    "id": "ca-w27kr-uos-vs-konkuk-095",
-    "admittedUniversities": [
-      "서울시립대학교",
-      "건국대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "건국대학교(서울캠)",
-    "admittedSlugs": [
-      "uos",
-      "konkuk",
-      "khu"
-    ],
-    "registeredSlug": "konkuk",
-    "admittedMajors": {
-      "서울시립대학교": "기계공학과",
-      "건국대학교(서울캠)": "기계공학과",
-      "경희대학교(서울캠)": "기계공학과"
-    },
-    "registeredMajor": "기계공학과",
-    "reasonTags": [
-      "인서울 핵심비교",
-      "수시(교과)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.86등급"
-    },
-    "admissionType": "수시(교과)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-02T09:19:00.000Z"
   },
   {
     "id": "ca-w27kr-uos-vs-konkuk-096",
@@ -790692,38 +784127,6 @@
     "year": 2024,
     "source": "public-archive",
     "createdAt": "2024-01-16T10:28:00.000Z"
-  },
-  {
-    "id": "ca-w27fl-handong-001",
-    "admittedUniversities": [
-      "한동대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "handong",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "한동대학교": "컴퓨터공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "Seoul",
-      "정시(나군)"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "testScore": "수능 백분위 90.0%"
-    },
-    "admissionType": "정시(나군)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-01-07T10:13:00.000Z"
   },
   {
     "id": "ca-w27fl-handong-004",
@@ -882003,41 +875406,6 @@
     "createdAt": "2026-02-04T11:57:00.000Z"
   },
   {
-    "id": "ca-w28-intl-yonsei-korea-032",
-    "admittedUniversities": [
-      "연세대학교 미래캠퍼스",
-      "고려대학교(서울캠)"
-    ],
-    "registeredUniversity": "고려대학교(서울캠)",
-    "admittedSlugs": [
-      "yonsei-mirae",
-      "korea"
-    ],
-    "registeredSlug": "korea",
-    "admittedMajors": {
-      "고려대학교(서울캠)": "치위생학과",
-      "연세대학교 미래캠퍼스": "치위생학과"
-    },
-    "registeredMajor": "치위생학과",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "미국·유럽"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "GPA 3.53/4.0",
-      "testScore": "TOPIK 4급 + IELTS 6.5",
-      "scholarship": "영어트랙 장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-28T11:31:00.000Z"
-  },
-  {
     "id": "ca-w28-intl-yonsei-korea-033",
     "admittedUniversities": [
       "연세대학교(서울캠)",
@@ -882246,41 +875614,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-10T11:57:00.000Z"
-  },
-  {
-    "id": "ca-w28-intl-yonsei-korea-039",
-    "admittedUniversities": [
-      "연세대학교 미래캠퍼스",
-      "고려대학교(서울캠)"
-    ],
-    "registeredUniversity": "고려대학교(서울캠)",
-    "admittedSlugs": [
-      "yonsei-mirae",
-      "korea"
-    ],
-    "registeredSlug": "korea",
-    "admittedMajors": {
-      "고려대학교(서울캠)": "치위생학과",
-      "연세대학교 미래캠퍼스": "치위생학과"
-    },
-    "registeredMajor": "치위생학과",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "베트남"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "GPA 3.58/4.0",
-      "testScore": "TOPIK 6급",
-      "scholarship": "영어트랙 장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-03T11:40:00.000Z"
   },
   {
     "id": "ca-w28-intl-yonsei-korea-040",
@@ -895478,41 +888811,6 @@
     "createdAt": "2026-03-10T11:12:00.000Z"
   },
   {
-    "id": "ca-w28-intl-cau-khu-019",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "중앙대학교": "컴퓨터공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "중국"
-    ],
-    "quote": "학교 주변 환경이랑 캠퍼스 분위기가 깔끔해서 바로 왔음.",
-    "review": "학교 주변 환경이랑 캠퍼스 분위기가 깔끔해서 바로 왔음.",
-    "specs": {
-      "gpa": "GPA 3.52/4.0",
-      "testScore": "TOPIK 5급",
-      "scholarship": "TOPIK 100% 감면"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-08-25T11:56:00.000Z"
-  },
-  {
     "id": "ca-w28-intl-cau-khu-020",
     "admittedUniversities": [
       "중앙대학교",
@@ -895723,41 +889021,6 @@
     "createdAt": "2025-02-16T11:16:00.000Z"
   },
   {
-    "id": "ca-w28-intl-cau-khu-026",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "중앙대학교": "산업경영공학과",
-      "경희대학교(서울캠)": "산업경영공학과"
-    },
-    "registeredMajor": "산업경영공학과",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "베트남"
-    ],
-    "quote": "무엇보다 입학 장학 조건이 너무 좋아서 이쪽으로 등록하게 됐어요.",
-    "review": "무엇보다 입학 장학 조건이 너무 좋아서 이쪽으로 등록하게 됐어요.",
-    "specs": {
-      "gpa": "GPA 3.77/4.0",
-      "testScore": "IELTS 7.0",
-      "scholarship": "영어트랙 장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-02T11:56:00.000Z"
-  },
-  {
     "id": "ca-w28-intl-cau-khu-027",
     "admittedUniversities": [
       "중앙대학교",
@@ -895861,41 +889124,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-03-08T11:19:00.000Z"
-  },
-  {
-    "id": "ca-w28-intl-cau-khu-030",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "중앙대학교": "산업경영공학과",
-      "경희대학교(서울캠)": "산업경영공학과"
-    },
-    "registeredMajor": "산업경영공학과",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "베트남"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "GPA 3.53/4.0",
-      "testScore": "TOPIK 4급 + IELTS 6.5",
-      "scholarship": "TOPIK 100% 감면"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-09-11T11:46:00.000Z"
   },
   {
     "id": "ca-w28-intl-cau-khu-031",
@@ -896003,41 +889231,6 @@
     "createdAt": "2025-08-26T11:48:00.000Z"
   },
   {
-    "id": "ca-w28-intl-cau-khu-034",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "중앙대학교": "우주과학과",
-      "경희대학교(서울캠)": "우주과학과"
-    },
-    "registeredMajor": "우주과학과",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "미국·유럽"
-    ],
-    "quote": "중앙대랑 두고 계속 저울질하다가 입학 장학 조건 확인하고 부모님도 여기가 낫겠다 하셔서 등록했습니다.",
-    "review": "중앙대랑 두고 계속 저울질하다가 입학 장학 조건 확인하고 부모님도 여기가 낫겠다 하셔서 등록했습니다.",
-    "specs": {
-      "gpa": "GPA 3.45/4.0",
-      "testScore": "TOPIK 6급",
-      "scholarship": "영어트랙 장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-25T11:24:00.000Z"
-  },
-  {
     "id": "ca-w28-intl-cau-khu-035",
     "admittedUniversities": [
       "중앙대학교",
@@ -896071,41 +889264,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-02-17T11:36:00.000Z"
-  },
-  {
-    "id": "ca-w28-intl-cau-khu-036",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "중앙대학교": "전기·컴퓨터공학(EECS)",
-      "경희대학교(서울캠)": "전기·컴퓨터공학(EECS)"
-    },
-    "registeredMajor": "전기·컴퓨터공학(EECS)",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "중앙아시아·동남아·인도"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "GPA 3.76/4.0",
-      "testScore": "IELTS 7.0",
-      "scholarship": "GKS 정부장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-03-04T11:25:00.000Z"
   },
   {
     "id": "ca-w28-intl-cau-khu-037",
@@ -897158,41 +890316,6 @@
     "createdAt": "2026-02-06T11:46:00.000Z"
   },
   {
-    "id": "ca-w28-intl-cau-khu-068",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "중앙대학교": "산업경영공학과",
-      "경희대학교(서울캠)": "산업경영공학과"
-    },
-    "registeredMajor": "산업경영공학과",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "일본"
-    ],
-    "quote": "학부 때 프로젝트나 논문 참여할 기회가 열려 있어서 이쪽으로 정했어요.",
-    "review": "학부 때 프로젝트나 논문 참여할 기회가 열려 있어서 이쪽으로 정했어요.",
-    "specs": {
-      "gpa": "GPA 3.47/4.0",
-      "testScore": "TOPIK 6급",
-      "scholarship": "TOPIK 100% 감면"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-02-08T11:41:00.000Z"
-  },
-  {
     "id": "ca-w28-intl-cau-khu-069",
     "admittedUniversities": [
       "중앙대학교",
@@ -897226,41 +890349,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-09-24T11:28:00.000Z"
-  },
-  {
-    "id": "ca-w28-intl-cau-khu-070",
-    "admittedUniversities": [
-      "중앙대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "중앙대학교",
-    "admittedSlugs": [
-      "cau",
-      "khu"
-    ],
-    "registeredSlug": "cau",
-    "admittedMajors": {
-      "중앙대학교": "원자력공학과",
-      "경희대학교(서울캠)": "원자력공학과"
-    },
-    "registeredMajor": "원자력공학과",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "중국"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "GPA 3.77/4.0",
-      "testScore": "IELTS 7.0",
-      "scholarship": "GKS 정부장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-08-25T11:56:00.000Z"
   },
   {
     "id": "ca-w28-intl-cau-khu-071",
@@ -898348,41 +891436,6 @@
     "createdAt": "2026-03-13T11:46:00.000Z"
   },
   {
-    "id": "ca-w28-intl-khu-hufs-022",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "컴퓨터공학과",
-      "한국외국어대학교": "컴퓨터공학과"
-    },
-    "registeredMajor": "컴퓨터공학과",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "베트남"
-    ],
-    "quote": "대학원 진학까지 염두에 두고 있어서 연구 환경 좋은 한국외국어대 쪽으로 정했음.",
-    "review": "대학원 진학까지 염두에 두고 있어서 연구 환경 좋은 한국외국어대 쪽으로 정했음.",
-    "specs": {
-      "gpa": "GPA 3.63/4.0",
-      "testScore": "TOPIK 6급",
-      "scholarship": "TOPIK 100% 감면"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-08-13T11:57:00.000Z"
-  },
-  {
     "id": "ca-w28-intl-khu-hufs-023",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -898663,41 +891716,6 @@
     "createdAt": "2026-08-25T11:40:00.000Z"
   },
   {
-    "id": "ca-w28-intl-khu-hufs-032",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "화학공학과",
-      "한국외국어대학교": "화학공학과"
-    },
-    "registeredMajor": "화학공학과",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "중국"
-    ],
-    "quote": "생각해 보니 아침마다 통학 지옥 겪기 싫어서 가까운 여기 쪽으로 마음 굳힘.",
-    "review": "생각해 보니 아침마다 통학 지옥 겪기 싫어서 가까운 여기 쪽으로 마음 굳힘.",
-    "specs": {
-      "gpa": "GPA 3.68/4.0",
-      "testScore": "TOPIK 5급",
-      "scholarship": "TOPIK 50% 장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-02-13T11:54:00.000Z"
-  },
-  {
     "id": "ca-w28-intl-khu-hufs-033",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -898731,41 +891749,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-09-07T11:32:00.000Z"
-  },
-  {
-    "id": "ca-w28-intl-khu-hufs-034",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "한국외국어대학교",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "hufs",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "건축공학과",
-      "한국외국어대학교": "건축공학과"
-    },
-    "registeredMajor": "건축공학과",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "중국"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "GPA 3.83/4.0",
-      "testScore": "TOPIK 6급",
-      "scholarship": "GKS 정부장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-04T11:30:00.000Z"
   },
   {
     "id": "ca-w28-intl-khu-hufs-035",
@@ -898976,41 +891959,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-09-24T11:51:00.000Z"
-  },
-  {
-    "id": "ca-w28-intl-khu-hufs-041",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "한국외국어대학교": "전기전자공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "중앙아시아·동남아·인도"
-    ],
-    "quote": "한국외국어대랑 비교해 보다가 장학금 덕분에 생활비 걱정이 줄어서 편하게 경희대로 마음 굳힘.",
-    "review": "한국외국어대랑 비교해 보다가 장학금 덕분에 생활비 걱정이 줄어서 편하게 경희대로 마음 굳힘.",
-    "specs": {
-      "gpa": "GPA 3.59/4.0",
-      "testScore": "TOPIK 6급",
-      "scholarship": "TOPIK 100% 감면"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-12T11:22:00.000Z"
   },
   {
     "id": "ca-w28-intl-khu-hufs-042",
@@ -899398,41 +892346,6 @@
     "createdAt": "2026-02-17T11:33:00.000Z"
   },
   {
-    "id": "ca-w28-intl-khu-hufs-053",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기·컴퓨터공학(EECS)",
-      "한국외국어대학교": "전기·컴퓨터공학(EECS)"
-    },
-    "registeredMajor": "전기·컴퓨터공학(EECS)",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "중앙아시아·동남아·인도"
-    ],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "GPA 3.54/4.0",
-      "testScore": "IELTS 7.0",
-      "scholarship": "TOPIK 50% 장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-09-18T11:49:00.000Z"
-  },
-  {
     "id": "ca-w28-intl-khu-hufs-054",
     "admittedUniversities": [
       "경희대학교(서울캠)",
@@ -899501,41 +892414,6 @@
     "year": 2026,
     "source": "public-archive",
     "createdAt": "2026-08-20T11:50:00.000Z"
-  },
-  {
-    "id": "ca-w28-intl-khu-hufs-056",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "한국외국어대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "hufs"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "기계공학과",
-      "한국외국어대학교": "기계공학과"
-    },
-    "registeredMajor": "기계공학과",
-    "reasonTags": [
-      "Study in Korea",
-      "외국인 유학생",
-      "중국"
-    ],
-    "quote": "성적 장학 유지 조건까지 확인해 보고 부담이 덜한 여기 쪽으로 마음 굳힘.",
-    "review": "성적 장학 유지 조건까지 확인해 보고 부담이 덜한 여기 쪽으로 마음 굳힘.",
-    "specs": {
-      "gpa": "GPA 3.95/4.0",
-      "testScore": "IELTS 7.0",
-      "scholarship": "TOPIK 50% 장학금"
-    },
-    "admissionType": "외국인 특별전형",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-03-02T11:22:00.000Z"
   },
   {
     "id": "ca-w28-intl-khu-hufs-057",
@@ -1017148,36 +1010026,6 @@
     "createdAt": "2026-01-02T19:25:00.000Z"
   },
   {
-    "id": "w30-kr-ca-00658",
-    "admittedUniversities": [
-      "고려대학교(서울캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "고려대학교(서울캠)",
-    "admittedSlugs": [
-      "korea",
-      "khu"
-    ],
-    "registeredSlug": "korea",
-    "admittedMajors": {
-      "고려대학교(서울캠)": "컴퓨터공학부",
-      "경희대학교(서울캠)": "화학생물공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [],
-    "quote": "길게 보고 아는 선배가 여기 다니는데 만족도가 높다고 추천해 줘서 결정했어요.",
-    "review": "길게 보고 아는 선배가 여기 다니는데 만족도가 높다고 추천해 줘서 결정했어요.",
-    "specs": {
-      "gpa": "내신 1.79",
-      "testScore": "수능 최저 충족 (3합 6)"
-    },
-    "admissionType": "수시(학생부교과)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-06-17T11:34:00.000Z"
-  },
-  {
     "id": "w30-kr-ca-00660",
     "admittedUniversities": [
       "KAIST",
@@ -1018440,36 +1011288,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-11-20T21:00:00.000Z"
-  },
-  {
-    "id": "w30-kr-ca-00712",
-    "admittedUniversities": [
-      "경희대학교(국제캠)",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(국제캠)",
-    "admittedSlugs": [
-      "khu-global-campus",
-      "khu"
-    ],
-    "registeredSlug": "khu-global-campus",
-    "admittedMajors": {
-      "경희대학교(국제캠)": "국제학과",
-      "경희대학교(서울캠)": "심리학과"
-    },
-    "registeredMajor": "국제학과",
-    "reasonTags": [],
-    "quote": "무엇보다 과 분위기랑 학풍이 나랑 잘 어울릴 것 같아서 여기로 등록하게 됐어요.",
-    "review": "무엇보다 과 분위기랑 학풍이 나랑 잘 어울릴 것 같아서 여기로 등록하게 됐어요.",
-    "specs": {
-      "gpa": "내신 1.73",
-      "scholarship": "4년 등록금 일부 지원"
-    },
-    "admissionType": "수시(논술)",
-    "verified": true,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-01-09T22:26:00.000Z"
   },
   {
     "id": "w30-kr-ca-00714",
@@ -1022168,36 +1014986,6 @@
     "createdAt": "2026-07-14T15:12:00.000Z"
   },
   {
-    "id": "w30-kr-ca-00882",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "아주대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "ajou"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "기계공학부",
-      "아주대학교": "화학생물공학부"
-    },
-    "registeredMajor": "기계공학부",
-    "reasonTags": [],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.41",
-      "testScore": "수능 백분위 91.0%"
-    },
-    "admissionType": "정시(수능)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-04-25T13:54:00.000Z"
-  },
-  {
     "id": "w30-kr-ca-00883",
     "admittedUniversities": [
       "아주대학교",
@@ -1022227,35 +1015015,6 @@
     "year": 2025,
     "source": "public-archive",
     "createdAt": "2025-03-28T08:37:00.000Z"
-  },
-  {
-    "id": "w30-kr-ca-00884",
-    "admittedUniversities": [
-      "아주대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "아주대학교",
-    "admittedSlugs": [
-      "ajou",
-      "khu"
-    ],
-    "registeredSlug": "ajou",
-    "admittedMajors": {
-      "아주대학교": "컴퓨터공학부",
-      "경희대학교(서울캠)": "전기전자공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.68"
-    },
-    "admissionType": "수시(논술)",
-    "verified": false,
-    "year": 2026,
-    "source": "public-archive",
-    "createdAt": "2026-06-22T20:31:00.000Z"
   },
   {
     "id": "w30-kr-ca-00885",
@@ -1029189,36 +1021948,6 @@
     "createdAt": "2025-02-13T11:16:00.000Z"
   },
   {
-    "id": "w30-kr-ca-01109",
-    "admittedUniversities": [
-      "경희대학교(서울캠)",
-      "단국대학교"
-    ],
-    "registeredUniversity": "경희대학교(서울캠)",
-    "admittedSlugs": [
-      "khu",
-      "dankook"
-    ],
-    "registeredSlug": "khu",
-    "admittedMajors": {
-      "경희대학교(서울캠)": "전기전자공학부",
-      "단국대학교": "신소재공학부"
-    },
-    "registeredMajor": "전기전자공학부",
-    "reasonTags": [],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 2.29",
-      "testScore": "수능 백분위 87.7%"
-    },
-    "admissionType": "정시(수능)",
-    "verified": false,
-    "year": 2025,
-    "source": "public-archive",
-    "createdAt": "2025-12-27T16:15:00.000Z"
-  },
-  {
     "id": "w30-kr-ca-01110",
     "admittedUniversities": [
       "단국대학교",
@@ -1033118,45 +1025847,6 @@
     ],
     "rejectedSlugs": [
       "catholic-med"
-    ]
-  },
-  {
-    "id": "w30-kr-ca-01253",
-    "admittedUniversities": [
-      "경희대학교(국제캠)",
-      "덕성여자대학교",
-      "경희대학교(서울캠)"
-    ],
-    "registeredUniversity": "경희대학교(국제캠)",
-    "admittedSlugs": [
-      "khu-global-campus",
-      "duksung",
-      "khu"
-    ],
-    "registeredSlug": "khu-global-campus",
-    "admittedMajors": {
-      "경희대학교(국제캠)": "컴퓨터공학부",
-      "덕성여자대학교": "전기전자공학부",
-      "경희대학교(서울캠)": "컴퓨터공학부"
-    },
-    "registeredMajor": "컴퓨터공학부",
-    "reasonTags": [],
-    "quote": "",
-    "review": "",
-    "specs": {
-      "gpa": "내신 1.89",
-      "scholarship": "최초합 장학금 + 기숙사 우선배정"
-    },
-    "admissionType": "수시(학생부종합)",
-    "verified": false,
-    "year": 2024,
-    "source": "public-archive",
-    "createdAt": "2024-10-18T15:07:00.000Z",
-    "waitlistedUniversities": [
-      "POSTECH"
-    ],
-    "waitlistedSlugs": [
-      "postech"
     ]
   },
   {

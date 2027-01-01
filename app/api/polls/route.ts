@@ -9,6 +9,12 @@ import {
   saveUserPollToBlob,
   deleteUserPollFromBlob,
   fetchUserPollsFromBlob,
+  savePollCommentToBlob,
+  deletePollCommentFromBlob,
+  fetchPollCommentsFromBlob,
+  savePollVotesToBlob,
+  fetchPollVotesFromBlob,
+  fetchAllPollVotesFromBlob,
 } from "@/lib/blobStore";
 import { attachG2gCookie } from "@/lib/premiumServer";
 import {
@@ -89,13 +95,25 @@ async function loadAllPollsFromStore(forceFresh = false): Promise<DecisionPoll[]
   const userPolls = new Map<string, DecisionPoll>(memUserPolls);
   const voteDeltas = new Map<string, Record<string, number>>(memVoteDeltas);
 
-  // Always merge permanent Vercel Blob user polls
-  const blobPolls = await fetchUserPollsFromBlob<DecisionPoll>(forceFresh);
+  // Always merge permanent Vercel Blob user polls & vote deltas
+  const [blobPolls, blobVotes] = await Promise.all([
+    fetchUserPollsFromBlob<DecisionPoll>(forceFresh),
+    fetchAllPollVotesFromBlob(forceFresh),
+  ]);
   for (const p of blobPolls) {
     if (p && p.id && Array.isArray(p.options) && p.options.length >= 2) {
       userPolls.set(p.id, p);
       memUserPolls.set(p.id, p);
     }
+  }
+  for (const v of blobVotes) {
+    const existing = voteDeltas.get(v.pollId) || {};
+    const mergedDelta: Record<string, number> = { ...existing };
+    for (const [optId, cnt] of Object.entries(v.deltas)) {
+      mergedDelta[optId] = Math.max(mergedDelta[optId] || 0, Number(cnt) || 0);
+    }
+    voteDeltas.set(v.pollId, mergedDelta);
+    memVoteDeltas.set(v.pollId, mergedDelta);
   }
 
   const shouldQueryDb =
@@ -194,7 +212,17 @@ async function loadAllPollsFromStore(forceFresh = false): Promise<DecisionPoll[]
 async function loadCommentsForPoll(pollId: string): Promise<PollComment[]> {
   const slug = `poll:${pollId}`;
   const sb = getSupabaseAdmin();
-  let live: PollComment[] = memPollComments.get(pollId) || [];
+  const byId = new Map<string, PollComment>();
+
+  for (const c of memPollComments.get(pollId) || []) {
+    if (c && c.id && c.text && !c.hidden) byId.set(c.id, c);
+  }
+
+  // Always read durable Vercel Blob comments (forceFresh so cross-instance refreshes stay 100% consistent)
+  const blobComments = await fetchPollCommentsFromBlob<PollComment>(pollId, true);
+  for (const c of blobComments) {
+    if (c && c.id && c.text && !c.hidden) byId.set(c.id, c);
+  }
 
   if (sb && !isSupabaseCircuitOpen()) {
     try {
@@ -205,21 +233,26 @@ async function loadCommentsForPoll(pollId: string): Promise<PollComment[]> {
           .eq("university_slug", slug)
           .order("created_at", { ascending: false })
           .limit(120),
-        650,
+        2000,
         null
       );
       if (!res || res.error) {
         markSupabaseCircuitOpen();
       } else if (res.data && Array.isArray(res.data)) {
-        live = res.data
-          .map((row) => row.payload as PollComment | null)
-          .filter((c): c is PollComment => Boolean(c && c.id && c.text && !c.hidden));
-        memPollComments.set(pollId, live);
+        for (const row of res.data) {
+          const c = row.payload as PollComment | null;
+          if (c && c.id && c.text && !c.hidden) byId.set(c.id, c);
+        }
       }
     } catch {
       markSupabaseCircuitOpen();
     }
   }
+
+  const live = Array.from(byId.values()).sort((a, b) =>
+    String(b.createdAt || "").localeCompare(String(a.createdAt || ""))
+  );
+  memPollComments.set(pollId, live);
 
   // Append seed comments for curated seed polls (include textEn so non-Korean UI never leaks Korean!)
   const seedPoll = SEED_DECISION_POLLS.find((p) => p.id === pollId);
@@ -243,18 +276,30 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const pollId = searchParams.get("id")?.trim();
-    const allPolls = await loadAllPollsFromStore();
+    const allPolls = await loadAllPollsFromStore(Boolean(pollId));
 
     if (pollId) {
       const found = allPolls.find((p) => p.id === pollId);
       if (!found) {
         return NextResponse.json({ success: false, error: "Poll not found" }, { status: 404 });
       }
-      const comments = await loadCommentsForPoll(pollId);
+      const [comments, freshDeltas] = await Promise.all([
+        loadCommentsForPoll(pollId),
+        fetchPollVotesFromBlob(pollId, true),
+      ]);
+      const hydratedPoll: DecisionPoll = freshDeltas
+        ? {
+            ...found,
+            options: found.options.map((opt) => ({
+              ...opt,
+              votes: Math.max(opt.votes, Number(freshDeltas[opt.id] || 0)),
+            })),
+          }
+        : found;
       return NextResponse.json(
         {
           success: true,
-          poll: stripPollSecrets(found),
+          poll: stripPollSecrets(hydratedPoll),
           comments: comments.map(stripCommentSecrets),
         },
         { headers: { "Cache-Control": "no-store" } }
@@ -316,9 +361,14 @@ export async function POST(request: Request) {
         if (voteRateDedup.size > 20_000) voteRateDedup.clear();
         voteRateDedup.add(dedupKey);
 
-        const cur = { ...(memVoteDeltas.get(pollId) || {}) };
+        const existingBlob = (await fetchPollVotesFromBlob(pollId, true)) || {};
+        const cur: Record<string, number> = { ...existingBlob, ...(memVoteDeltas.get(pollId) || {}) };
+        for (const [k, v] of Object.entries(existingBlob)) {
+          cur[k] = Math.max(cur[k] || 0, Number(v) || 0);
+        }
         cur[optionId] = (cur[optionId] || 0) + 1;
         memVoteDeltas.set(pollId, cur);
+        await savePollVotesToBlob(pollId, cur);
 
         if (sb) {
           await withTimeout(
@@ -552,6 +602,7 @@ export async function POST(request: Request) {
 
       const existing = memPollComments.get(pollId) || [];
       memPollComments.set(pollId, [comment, ...existing]);
+      await savePollCommentToBlob(pollId, comment);
 
       if (sb) {
         await withTimeout(
@@ -598,6 +649,7 @@ export async function POST(request: Request) {
         pollId,
         (memPollComments.get(pollId) || []).filter((c) => c.id !== commentId)
       );
+      await deletePollCommentFromBlob(pollId, commentId);
       if (sb) {
         await withTimeout(sb.from("university_posts").delete().eq("id", commentId), 2000, null);
       }

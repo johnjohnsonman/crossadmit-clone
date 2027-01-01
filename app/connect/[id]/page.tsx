@@ -7,7 +7,7 @@ import { sanitizePublicMentor } from "@/lib/connectTypes";
 
 const BASE_URL = "https://www.crossadmit.com";
 
-export const revalidate = 120;
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ id: string }> | { id: string };
