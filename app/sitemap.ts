@@ -11,6 +11,7 @@ import { RANKING_HUBS } from "@/lib/rankingHubs";
 import { getMapFeaturedCities, getMapSummaryBundle } from "@/lib/mapStore";
 import { getAllCommunityPosts } from "@/lib/communityStore";
 import { getAllConnectMentors } from "@/lib/connectStore";
+import gscPriorityVsPairs from "@/data/gsc-priority-vs-pairs.json";
 
 /**
  * Google-Safe High-Signal Sitemap (2026 Compliance)
@@ -86,42 +87,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
 
   // High-value /vs/[pair] pages:
-  // 1. Always include proven high-demand GA4 Korean mid-tier/regional/branch pairs (backed by full official tuition/employment/dorm comparison tables)
-  // 2. Include ALL real data-backed /vs/[pair] pages with n >= 1 (prioritizing higher sample counts & KR/global diversity, up to 6,000)
+  // 1. ALL 2,084 GSC-proven /vs/ pairs in their EXACT Google-indexed slug order (eliminates missing & reversed-slug drift!)
+  // 2. Plus ALL remaining real data-backed /vs/[pair] pages with n >= 1 up to 8,000 VS URLs
   const seenPairs = new Set<string>();
   const vsRoutes: MetadataRoute.Sitemap = [];
 
-  const PRIORITY_GA4_VS_PAIRS: Array<[string, string]> = [
-    ["dgist", "unist"],
-    ["hanyang", "unist"],
-    ["ks-kr", "deu"],
-    ["inu", "myongji"],
-    ["korea-sejong", "dankook-cheonan"],
-    ["hanbat", "kongju"],
-    ["anyang-u", "sungkyul"],
-    ["seoultech", "sejong"],
-    ["seoultech", "kookmin"],
-    ["seoultech", "soongsil"],
-    ["baekseok", "hoseo"],
-    ["jnu", "cbnu"],
-    ["cbnu", "kangwon"],
-    ["cbnu", "jbnu"],
-    ["gachon", "sangmyung"],
-    ["suwon-u", "kangnam-u"],
-    ["inu", "cbnu"],
-    ["handong", "soongsil"],
-    ["donga", "changwon-u"],
-    ["ajou", "sejong"],
-    ["knu", "inha"],
-    ["gnu", "kangwon"],
-    ["knpu", "snu"],
-    ["myongji", "kyonggi"],
-    ["shinhan-u", "daejin"],
-    ["cau", "uos"],
-  ];
-
-  for (const [a, b] of PRIORITY_GA4_VS_PAIRS) {
-    if (!validSlugs.has(a) || !validSlugs.has(b)) continue;
+  const gscList: string[] = Array.isArray(gscPriorityVsPairs) ? (gscPriorityVsPairs as string[]) : [];
+  for (let i = 0; i < gscList.length; i++) {
+    const pair = gscList[i];
+    const sep = pair.indexOf("-vs-");
+    if (sep <= 0) continue;
+    const a = pair.slice(0, sep);
+    const b = pair.slice(sep + 4);
+    if (!a || !b || a === b || !validSlugs.has(a) || !validSlugs.has(b)) continue;
     const key = [a, b].sort().join("__");
     if (seenPairs.has(key)) continue;
     seenPairs.add(key);
@@ -129,7 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/vs/${a}-vs-${b}`,
       lastModified: now,
       changeFrequency: "weekly",
-      priority: 0.9,
+      priority: i < 200 ? 0.92 : i < 600 ? 0.88 : 0.84,
     });
   }
 
@@ -148,7 +126,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: c.totalAdmitted >= 30 ? 0.9 : c.totalAdmitted >= 5 ? 0.84 : 0.78,
     });
-    if (vsRoutes.length >= 6000) break;
+    if (vsRoutes.length >= 8000) break;
   }
 
   // ONLY genuinely rich long-form admission profiles (e.g. detailed Reddit/essay posts >= 260 chars, max 300)

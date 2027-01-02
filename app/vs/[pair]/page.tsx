@@ -5,6 +5,11 @@ import { buildVsPairData } from "@/lib/vsData";
 import { buildAllComparisons, getCuratedMatchups, getUniversitiesLite } from "@/lib/dataStore";
 import { getHubsForUniversity } from "@/lib/rankingHubs";
 import { resolveVsNativeLang } from "@/lib/pageLang";
+import gscPriorityVsPairs from "@/data/gsc-priority-vs-pairs.json";
+
+const GSC_PROVEN_VS_SET = new Set<string>(
+  Array.isArray(gscPriorityVsPairs) ? (gscPriorityVsPairs as string[]) : []
+);
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -166,11 +171,19 @@ export async function generateMetadata({
       left.countryCode === right.countryCode
   );
   const canonicalPairKey = `${left.slug}-vs-${right.slug}`;
+  const reversedPairKey = `${right.slug}-vs-${left.slug}`;
   const isPrebuiltPair =
     PREBUILT_TOP_PAIRS.includes(canonicalPairKey) ||
-    PREBUILT_TOP_PAIRS.includes(`${right.slug}-vs-${left.slug}`);
-  // Index ANY pair with n >= 1 real cross-admit record OR rich same-country official disclosure comparison (e.g. all KR pairs) OR prebuilt pairs!
-  const isIndexable = (hasRealData && totalAdmitted >= 1) || bothHaveOfficialStats || isPrebuiltPair;
+    PREBUILT_TOP_PAIRS.includes(reversedPairKey);
+  const isGscProvenPair =
+    GSC_PROVEN_VS_SET.has(canonicalPairKey) ||
+    GSC_PROVEN_VS_SET.has(reversedPairKey);
+  // Index ANY pair with n >= 1 real cross-admit record OR rich same-country official disclosure comparison (all KR pairs) OR prebuilt/GSC-proven pairs!
+  const isIndexable =
+    (hasRealData && totalAdmitted >= 1) ||
+    bothHaveOfficialStats ||
+    isPrebuiltPair ||
+    isGscProvenPair;
   const canonicalUrl = `${BASE_URL}/vs/${encodeURIComponent(left.slug)}-vs-${encodeURIComponent(right.slug)}`;
   const ogUrl = `${BASE_URL}/api/og/vs?left=${encodeURIComponent(left.slug)}&right=${encodeURIComponent(right.slug)}`;
 
